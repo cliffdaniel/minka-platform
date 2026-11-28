@@ -117,7 +117,12 @@ Decisiones abiertas:
   - `GET`/`PUT /api/users/organizers/me/profile` responden `logoUrl` en lugar de `logoDataUrl`.
   - El `PUT` sigue recibiendo `logoDataUrl`.
   - Web y Mobile ya están actualizados. Mobile manda el logo solo si cambió y su Storybook ya no usa imágenes externas.
-- **Pendiente manual:** vaciar `organizer_profiles.logoDataUrl` cuando se confirme que el volumen es persistente en el servidor. No se hizo automático para no perder datos.
+- **Vaciar el base64 (2026-11-28):** comando `npm run logos:clear-legacy` (`src/scripts`, caso de uso `ClearLegacyLogos`).
+  - Simula por defecto, con un contexto mínimo que no sincroniza el esquema ni ejecuta tareas de arranque.
+  - `--apply` exige `MINKA_STORAGE_DIR` y vacía solo si el archivo ya existía y es idéntico byte a byte. Lo copiado en la misma ejecución se vacía en la siguiente.
+  - Informa sin tocar los casos de archivo ausente o distinto, base64 inválido o error, y sale con código 2.
+  - **Base local `minka_db` (revisada el 2026-11-28):** 0 perfiles de organizador, así que no hubo nada que vaciar. No tiene aún `logoKey`; se crea al arrancar el backend.
+  - **Base del servidor:** pendiente correr el comando dentro del contenedor, primero sin `--apply`.
 
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.

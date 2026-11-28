@@ -26,7 +26,7 @@ Las disciplinas incluyen running, atletismo, trail, triatlón, duatlón, ciclism
 
 ## Perfil del organizador
 
-Disponible desde el menú de cuenta en Web y Mobile. El organizador puede guardar su nombre público, razón social, ciudad, correo de contacto, sitio web, descripción y un logo PNG o JPG de hasta 512 KB. El nombre público es obligatorio y los demás campos son opcionales. El logo se puede reemplazar o quitar y se guarda como archivo en el almacenamiento del backend, no en la base de datos. El perfil se guarda por separado de la cuenta de acceso. Lo consultan y modifican:
+Disponible desde el menú de cuenta en Web y Mobile. El organizador puede guardar su nombre público, razón social, ciudad, correo de contacto, sitio web, descripción y un logo PNG o JPG de hasta 512 KB. El nombre público es obligatorio y los demás campos son opcionales. El logo se puede reemplazar o quitar y se guarda como archivo en el almacenamiento del backend, no en la base de datos. Los logos antiguos en base64 se vacían con el comando `npm run logos:clear-legacy`, que solo borra los que ya están idénticos en el almacenamiento (ver el README del backend). El perfil se guarda por separado de la cuenta de acceso. Lo consultan y modifican:
 - su titular, con `/me/profile`;
 - el super administrador, para cualquier organizador.
 

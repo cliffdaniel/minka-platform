@@ -4,7 +4,7 @@ Verificado el 2026-11-27 ejecutando los comandos de CONTRIBUTING.md.
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
-| minka-backend | OK | `npm run build` OK | `npm test` OK (36 pruebas) y e2e 3/3 con base desechable; imagen Docker construida | — |
+| minka-backend | OK | `npm run build` OK | `npm test` OK (40 pruebas) y e2e 3/3 con base desechable; imagen Docker construida | — |
 | minka-web | OK | `tsc` y `npm run build` OK | Vitest 55/55, Playwright e2e 5/5 y 468 historias OK | Verificado en navegador y a 390 px. |
 | minka-mobile | OK (tras corregir) | `npm run typecheck` OK | `npm test` OK (473/473, todas las historias) | Android compila e instala; sin revisión visual en Android ni iOS. |
 | plataforma | — | `docker compose config` OK | — | Servicios no levantados. |
