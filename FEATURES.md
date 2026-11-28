@@ -45,7 +45,7 @@ Quién ve el historial, bajo el formulario del perfil en Web y Mobile:
 - el organizador ve el de su perfil, con el nombre y rol de quien editó pero sin el ID interno de otras cuentas;
 - el super administrador ve el de cualquier organizador.
 
-Se muestran los 50 cambios más recientes. Los anteriores se conservan en la base.
+Se muestran 20 cambios por vez. «Ver cambios anteriores» carga los siguientes, y si falla se conservan los ya cargados con la opción de reintentar.
 
 ## Organizador en los eventos y página pública
 
@@ -81,8 +81,8 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 | `POST /api/users/organizers` | Super administrador. Crea la cuenta de un organizador. |
 | `GET /api/users/{id}/organizer-profile` | Super administrador. Perfil de un organizador, o los valores iniciales de su cuenta si nunca lo guardó. 404 si la cuenta no es de organizador. |
 | `PUT /api/users/{id}/organizer-profile` | Super administrador. Guarda el perfil de un organizador; mismo cuerpo que `/me/profile`. 404 si la cuenta no es de organizador. |
-| `GET /api/users/organizers/me/profile/history` | Organizador autenticado. Historial de cambios de su perfil (hasta 50, del más reciente al más antiguo). |
-| `GET /api/users/{id}/organizer-profile/history` | Super administrador. Historial de cambios del perfil de un organizador. 404 si la cuenta no es de organizador. |
+| `GET /api/users/organizers/me/profile/history` | Organizador autenticado. Historial de cambios de su perfil, del más reciente al más antiguo, por páginas: `?cursor=&limit=` (20 por defecto, máximo 50). Responde `{ items, nextCursor }`; `nextCursor` es `null` en la última página. 400 si el cursor o el tamaño son inválidos. |
+| `GET /api/users/{id}/organizer-profile/history` | Super administrador. Historial del perfil de un organizador, con la misma paginación. 404 si la cuenta no es de organizador. |
 | `GET /api/organizers/{id}` | Público. Perfil público del organizador y sus eventos publicados que vienen. 404 si la cuenta no publica eventos. |
 | `GET /api/organizers/{id}/logo` | Público. Logo PNG o JPG, con caché larga (la URL lleva `?v=`). 404 si no tiene logo. |
 | `GET /api/users/organizers/me/profile` | Organizador autenticado. Devuelve su perfil o los valores iniciales de su cuenta. |
