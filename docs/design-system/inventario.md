@@ -63,7 +63,7 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 | 33 | `Surface` | `elevation`: flat, raised. `padding`, `radius` |
 | 34 | `Stack` | apila con `gap` y `align` |
 | 35 | `Inline` | fila con `gap`, `wrap`, `align` |
-| 36 | `Grid` | columnas con `gap`; `layout`: `quarters` (4 → 2 → 1), `thirds` (3 → 1), `main-aside` (2/3 + 1/3 → apilado) |
+| 36 | `Grid` | columnas con `gap`; `layout`: `quarters` (4 → 2 → 1), `thirds` (3 → 1), `main-aside` (2/3 + 1/3 → apilado), `fields` (campos de a dos → uno en móvil); `align="start"` para que cada celda tenga su altura. `GridItem span="full"` ocupa todo el ancho |
 | 37 | `Container` | ancho máximo centrado |
 | 38 | `Spacer` | espacio fijo con token |
 | 39 | `Image` | `src`, `alt`, `ratio`, `fit` |
@@ -89,7 +89,7 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 
 Piezas genéricas que componen átomos. Ninguna conoce el dominio de Minka.
 
-`FormField`, `PasswordInput`, `SearchField`, `SearchSelect`, `DatePicker`, `TimePicker`, `ScheduleField`, `FileUpload` (genérico: `label`, `help`, `accept`, `preview`, `error`), `Alert`, `Toast`, `Breadcrumbs`, `Pagination` (con `pageSize`, `pageSizeOptions`, `onPageSizeChange` y `total` se vuelve una barra: «Filas por página» y «1–10 de 24» a la izquierda, páginas a la derecha; se apila en móvil), `Tabs`, `SegmentedControl`, `ButtonGroup`, `Stepper`, `EmptyState`, `StatCard`, `Panel`, `Card` (`media`, `title`, `meta`, `actions`), `BreakdownList` (desglose en tarjeta: `items` con `label`, `value`, `percent`, `detail`, `leading`; barra con % debajo), `DropdownMenu` (disparador + `MenuItem`, `header`, opciones con `href`) y `AvatarGroup`. `Panel` vive en el catálogo con una anatomía fija: cabecera con `title` (y `description`) a la izquierda y `action` (botón, enlace o selector) a la derecha, separada por una línea; `metrics` (números clave); el contenido; y `footer` (`{ label, href }`, por ejemplo «Ver todo», con `linkAs`). `StatCard` acepta `detail` bajo el valor.
+`FormField`, `PasswordInput`, `SearchField`, `SearchSelect`, `DatePicker`, `TimePicker`, `ScheduleField`, `FileUpload` (genérico: `label`, `help`, `accept`, `preview`, `error`; se apila sola en columnas de menos de 420 px), `FormFooter` (pie de formulario: `note` a la izquierda y `actions` a la derecha, Descartar y la acción principal; se apila en móvil), `Alert`, `Toast`, `Breadcrumbs`, `Pagination` (con `pageSize`, `pageSizeOptions`, `onPageSizeChange` y `total` se vuelve una barra: «Filas por página» y «1–10 de 24» a la izquierda, páginas a la derecha; se apila en móvil), `Tabs`, `SegmentedControl`, `ButtonGroup`, `Stepper`, `EmptyState`, `StatCard`, `Panel`, `Card` (`media`, `title`, `meta`, `actions`), `BreakdownList` (desglose en tarjeta: `items` con `label`, `value`, `percent`, `detail`, `leading`; barra con % debajo), `DropdownMenu` (disparador + `MenuItem`, `header`, opciones con `href`) y `AvatarGroup`. `Panel` vive en el catálogo con una anatomía fija: cabecera con `title` (y `description`) a la izquierda y `action` (botón, enlace o selector) a la derecha, separada por una línea; `metrics` (números clave); el contenido; y `footer` (`{ label, href }`, por ejemplo «Ver todo», con `linkAs`). `StatCard` acepta `detail` bajo el valor.
 
 ## Organismos (Organisms), 16
 
@@ -153,3 +153,9 @@ Mobile implementa `DashboardLayout` (`topbar`, `sidebar`, `tabbar`, `wideFrom`) 
 
 - `toCsv(columns, rows)` y `downloadCsv(nombre, csv)` (`ui/csv.ts`): CSV según RFC 4180 (comillas, comas, saltos de línea, espacios en los bordes), líneas CRLF y BOM UTF-8 para Excel. Exporta las filas filtradas con los encabezados visibles.
 - `paginate(rows, page, pageSize)` y `pageCountOf(total, pageSize)` (`ui/logic.ts`): paginación en el cliente; una página fuera de rango tras filtrar se ajusta a la última.
+
+## Patrones de distribución
+
+Cómo se arman las pantallas del panel con estos componentes: [patrones.html](patrones.html#dist-shell) (shell, cabecera de página, grilla del dashboard, anatomía de tarjeta, páginas de lista, páginas de formulario y listas dentro de tarjetas).
+
+Campo obligatorio: la etiqueta de `Input`, `SearchSelect` y `Label` muestra el asterisco con CSS (`content: "*" / ""`), así no cambia el nombre accesible del campo.

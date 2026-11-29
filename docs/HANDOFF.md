@@ -263,6 +263,38 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **e2e actualizadas:** lista y barra de herramientas, programa en el panel lateral, organizador desde la columna de la tabla, alta de organizador en el diálogo.
   - El paso «Volver a usuarios» tras recargar reintenta el clic hasta navegar, por una carrera de hidratación.
 
+## Patrón de formulario y cierre de la tarea de distribución (2026-11-29)
+- **Tarea completa:** la distribución de la referencia (shell, cabecera, dashboard, tarjeta, listas, formularios y listas en tarjetas) quedó replicada en las pantallas web con el catálogo y los tokens, sin copiar componentes, colores ni código. Guía en [patrones.html](design-system/patrones.html#dist-shell).
+- **Componentes genéricos nuevos en este paso** (con historias):
+  - `Grid layout="fields"` (de a dos → uno por debajo de 768 px), `align="start"` y `GridItem span="full"`.
+  - Molécula `FormFooter` (`note` y `actions`; en móvil, «Descartar» arriba y la acción principal al final, a todo el ancho).
+  - Asterisco de obligatorio en las etiquetas de `Input` y `SearchSelect` con CSS (`content: "*" / ""`): no cambia el nombre accesible ni lo que buscan las pruebas.
+  - `FileUpload` se apila sola cuando su columna mide menos de 420 px (container query).
+- **Producto:**
+  - **Nuevo evento:** secciones «Datos generales», «Horarios» y «Modalidades», con el pie «* Campos obligatorios.», «Descartar» (vuelve a la lista) y «Publicar evento».
+    - Al publicar va a `/dashboard/eventos?publicado=1`. `PublishedNotice` muestra «Evento publicado.» y limpia la dirección con `history.replaceState`; `router.replace` volvía a pedir la página y borraba el aviso.
+    - `EventForm` acepta `redirectTo` y `discardHref`; sin ellos, el formulario se limpia y avisa, como en Storybook.
+  - **Perfil del organizador**, propio y del admin:
+    - a la izquierda, «Identidad», «Contacto», «Redes sociales» y «Presentación»;
+    - a la derecha, la tarjeta «Logo», con su altura natural;
+    - el pie con «Descartar» (vuelve a lo último guardado) y «Guardar perfil»;
+    - el historial debajo, a todo el ancho.
+  - Se quitó `.dashboard-detail`; `shell.css` quedó solo con el menú de cuenta.
+- **Documentación:**
+  - `patrones.html` suma el capítulo «Distribución de pantallas»: siete secciones con esquema SVG, qué va dónde, componentes y props, reglas por ancho y sí/no.
+  - Se corrigió la tabla «Panel por rol», que seguía con el shell anterior.
+  - `inventario.md` actualizado.
+- **Verificación:**
+  - `npm run verify` 14/14.
+  - Historias 522/522.
+  - e2e web 5/5: publicar vuelve al listado con el aviso y la dirección limpia.
+  - Sin desborde horizontal a 1440 ni a 390 px en ninguna pantalla.
+  - Capturas referencia | Minka de los siete patrones en el scratchpad de la sesión (`layout/final/`).
+- **Pendiente:**
+  - Mobile nativo no adoptó estos patrones: la tarea era web.
+  - Selección por casillas solo cuando exista una acción masiva.
+  - Notificaciones solo cuando exista la función.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.

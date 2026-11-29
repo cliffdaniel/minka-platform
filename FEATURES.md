@@ -34,7 +34,7 @@ Los eventos y las cuentas del panel del super administrador traen `createdAt`.
 
 ## Publicación de eventos deportivos
 
-«Nuevo evento» abre el formulario en una pantalla propia en Mobile y Web estrecha. En escritorio lleva al formulario junto al listado. Se registran el nombre, la disciplina, la ciudad, el lugar de inicio y la fecha y hora de inicio. La llegada y la fecha y hora de fin son opcionales. Un evento puede durar horas o abarcar varios días. El autor se toma de la sesión.
+«Nuevo evento» abre el formulario en una pantalla propia en Web y Mobile. En Web el formulario va en secciones (Datos generales, Horarios y Modalidades) con el pie «Descartar» y «Publicar evento»; al publicar vuelve a la lista de eventos con el aviso «Evento publicado.». El perfil del organizador sigue el mismo patrón, con el logo en una tarjeta lateral y «Descartar» para volver a lo último guardado. Se registran el nombre, la disciplina, la ciudad, el lugar de inicio y la fecha y hora de inicio. La llegada y la fecha y hora de fin son opcionales. Un evento puede durar horas o abarcar varios días. El autor se toma de la sesión.
 
 Cada modalidad puede indicar su nombre, categorías, salida, llegada, fechas y horas propias y un enlace a un trayecto público de Garmin Connect. Sin horario de inicio o lugar propio se usan los datos generales correspondientes. Si se indica fin para el evento, la programación de sus modalidades debe quedar dentro de ese intervalo. Web y Mobile muestran los detalles y enlaces en el listado del rol. El horario se captura con el calendario y el selector de hora de Minka y se muestra en hora de Perú. Se puede escribir la fecha u hora directamente. La disciplina usa un selector autocompletable con búsqueda local.
 

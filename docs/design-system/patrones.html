@@ -35,15 +35,359 @@
             <header class="intro">
                 <h1>Patrones y flujos</h1>
                 <p>
-                    Desde el acceso hasta la información publicada. Recorre ejemplos de formularios
-                    extensos, eventos con varias modalidades y perfil de organización.
+                    Cómo se distribuye cada pantalla del panel (shell, cabecera, dashboard, tarjetas, listas
+                    y formularios) y los flujos de ejemplo, desde el acceso hasta la información publicada.
                 </p>
             </header>
+            <nav class="chapter-bar" aria-label="Distribución de pantallas">
+                <a href="#dist-shell">Shell</a><a href="#dist-cabecera">Cabecera</a
+                ><a href="#dist-dashboard">Dashboard</a><a href="#dist-tarjeta">Tarjeta</a
+                ><a href="#dist-lista">Listas</a><a href="#dist-formulario">Formularios</a
+                ><a href="#dist-lista-en-tarjeta">Listas en tarjetas</a>
+            </nav>
             <nav class="chapter-bar" aria-label="Flujos de ejemplo">
                 <a href="#acceso">Acceso</a><a href="#panel">Panel por rol</a
                 ><a href="#publicacion">Publicación</a><a href="#detalle">Detalle</a
                 ><a href="#perfil">Perfil</a>
             </nav>
+
+            <section class="doc-section" id="dist-shell">
+                <h2>1. Shell</h2>
+                <p class="lede">Toda pantalla del panel usa la misma estructura: barra lateral con los destinos agrupados, barra superior con la acción principal y el menú de cuenta, y el contenido con su cabecera.</p>
+                <figure class="layout-schema">
+                    <svg viewBox="0 0 640 330" role="img" aria-labelledby="shell-title shell-desc">
+                        <title id="shell-title">Esquema de distribución: barra lateral con secciones y cuenta al pie, barra superior y cabecera</title>
+                        <desc id="shell-desc">A la izquierda, escritorio (1440 px); a la derecha, móvil (390 px).</desc>
+                        <g class="schema-desktop"><rect x="0" y="0" width="470" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="0" y="0" width="90" height="330" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="45" y="20" text-anchor="middle">Logo</text><text x="12" y="48">General</text><rect x="10" y="56" width="70" height="18" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="10" y="78" width="70" height="18" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="12" y="116">Administración</text><rect x="10" y="124" width="70" height="18" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="8" y="292" width="74" height="30" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="45.0" y="311.0" text-anchor="middle">Cuenta</text><rect x="90" y="0" width="380" height="36" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="300" y="8" width="100" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="350.0" y="22.0" text-anchor="middle">Acción principal</text><rect x="408" y="8" width="52" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="434.0" y="22.0" text-anchor="middle">Cuenta</text><rect x="104" y="48" width="352" height="50" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="112" y="77.0" text-anchor="start">PageHeader</text><rect x="104" y="108" width="352" height="210" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="280.0" y="217.0" text-anchor="middle">Contenido</text></g>
+                        <g class="schema-mobile" transform="translate(500 0)"><rect x="0" y="0" width="130" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="0" y="0" width="130" height="32" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="40" y="20" text-anchor="middle">Logo</text><rect x="80" y="6" width="20" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="104" y="6" width="20" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="8" y="42" width="114" height="46" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="69.0" text-anchor="middle">PageHeader</text><rect x="8" y="96" width="114" height="192" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="196.0" text-anchor="middle">Contenido</text><rect x="0" y="296" width="130" height="34" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="65.0" y="317.0" text-anchor="middle">TabBar</text></g>
+                    </svg>
+                    <figcaption>Escritorio (1440 px) · Móvil (390 px)</figcaption>
+                </figure>
+                <div class="spec-grid">
+                    <article class="spec">
+                        <h3>Qué va dónde</h3>
+                        <ul class="rule-list">
+                            <li>Barra lateral: logo, destinos bajo títulos pequeños («General», «Organización», «Administración») y la cuenta (avatar, nombre y correo) fija al pie.</li>
+                            <li>Barra superior: a la derecha, la acción principal (por ejemplo «Nuevo evento») y el menú de cuenta. Sin título: el título va en el <code>PageHeader</code>.</li>
+                            <li>Notificaciones: no se muestran hasta que exista la función.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Componentes y props</h3>
+                        <ul class="rule-list">
+                            <li>Plantilla <code>DashboardLayout</code>: zonas <code>sidebar</code>, <code>topbar</code>, <code>header</code> y <code>tabbar</code>.</li>
+                            <li><code>Sidebar</code>: <code>sections</code> con <code>title</code>, <code>collapsed="auto"</code>, <code>account</code> y <code>linkAs</code>.</li>
+                            <li><code>Navbar</code>: <code>leading</code> (volver), <code>brandOn="compact"</code> y <code>actions</code>.</li>
+                            <li><code>Button</code> con <code>compact="mobile"</code> para la acción principal.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Por ancho</h3>
+                        <ul class="rule-list">
+                            <li>1440 px: barra lateral completa.</li>
+                            <li>1024 px y menos: la barra lateral pasa a riel (íconos y avatar); el nombre aparece al pasar o enfocar.</li>
+                            <li>Menos de 768 px: sin barra lateral; logo en la barra superior y destinos en la barra inferior (<code>TabBar</code>).</li>
+                            <li>390 px: la acción principal se ve solo como ícono.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Sí y no</h3>
+                        <ul class="rule-list do-dont">
+                            <li><strong>Sí:</strong> agrupar destinos por sección cuando hay más de un tipo.</li>
+                            <li><strong>Sí:</strong> usar <code>next/link</code> a través de <code>linkAs</code>.</li>
+                            <li><strong>No:</strong> repetir el título de la pantalla en la barra superior.</li>
+                            <li><strong>No:</strong> poner estilos de producto para ocultar o mostrar piezas del shell.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+            <section class="doc-section" id="dist-cabecera">
+                <h2>2. Cabecera de página</h2>
+                <p class="lede">Ruta, título y subtítulo arriba del contenido, iguales en todas las pantallas. Las acciones de la pantalla, como el selector de periodo, van a la derecha del título.</p>
+                <figure class="layout-schema">
+                    <svg viewBox="0 0 640 330" role="img" aria-labelledby="cabecera-title cabecera-desc">
+                        <title id="cabecera-title">Esquema de distribución: ruta, título y subtítulo; acciones a la derecha del título</title>
+                        <desc id="cabecera-desc">A la izquierda, escritorio (1440 px); a la derecha, móvil (390 px).</desc>
+                        <g class="schema-desktop"><rect x="0" y="0" width="470" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><text x="20" y="34">Inicio › Sección › Pantalla</text><text x="20" y="76" class="schema-title">Título de la pantalla</text><text x="20" y="102">Subtítulo opcional</text><rect x="330" y="56" width="120" height="30" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="390.0" y="75.0" text-anchor="middle">Periodo ▾</text><rect x="20" y="130" width="430" height="180" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="235.0" y="224.0" text-anchor="middle">Contenido</text></g>
+                        <g class="schema-mobile" transform="translate(500 0)"><rect x="0" y="0" width="130" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><text x="8" y="28">Inicio › …</text><text x="8" y="58" class="schema-title">Título</text><text x="8" y="80">Subtítulo</text><rect x="8" y="92" width="114" height="26" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="65.0" y="109.0" text-anchor="middle">Periodo ▾</text><rect x="8" y="128" width="114" height="190" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="227.0" text-anchor="middle">Contenido</text></g>
+                    </svg>
+                    <figcaption>Escritorio (1440 px) · Móvil (390 px)</figcaption>
+                </figure>
+                <div class="spec-grid">
+                    <article class="spec">
+                        <h3>Qué va dónde</h3>
+                        <ul class="rule-list">
+                            <li>Ruta (breadcrumb) arriba: «Inicio › Sección › Pantalla»; el último tramo es la pantalla actual, sin enlace.</li>
+                            <li>Título (h1, 32 px) y subtítulo opcional en una línea.</li>
+                            <li>A la derecha del título: un selector (periodo) o acciones. En formularios, ninguna.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Componentes y props</h3>
+                        <ul class="rule-list">
+                            <li><code>PageHeader</code>: <code>title</code>, <code>description</code>, <code>breadcrumbs</code>, <code>actions</code> y <code>linkAs</code>.</li>
+                            <li>En producto, <code>DashboardShell</code> lo arma con <code>title</code>, <code>description</code>, <code>breadcrumbs</code> y <code>headerActions</code>.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Por ancho</h3>
+                        <ul class="rule-list">
+                            <li>1440 y 1024 px: acciones alineadas a la derecha del título.</li>
+                            <li>768 y 390 px: las acciones bajan debajo del subtítulo.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Sí y no</h3>
+                        <ul class="rule-list do-dont">
+                            <li><strong>Sí:</strong> una sola cabecera por pantalla, con un solo h1.</li>
+                            <li><strong>Sí:</strong> textos de subtítulo que digan para qué sirve la pantalla.</li>
+                            <li><strong>No:</strong> títulos ocultos solo para lectores de pantalla cuando ya hay uno visible.</li>
+                            <li><strong>No:</strong> botones en la cabecera de un formulario: van al pie.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+            <section class="doc-section" id="dist-dashboard">
+                <h2>3. Grilla del dashboard</h2>
+                <p class="lede">Cuatro métricas iguales, una fila principal con resumen, tres tarjetas iguales y una fila con tabla y actividad. Lo que no tiene datos muestra su estado vacío, no se oculta.</p>
+                <figure class="layout-schema">
+                    <svg viewBox="0 0 640 330" role="img" aria-labelledby="dashboard-title dashboard-desc">
+                        <title id="dashboard-title">Esquema de distribución: cuatro métricas, filas 8+4, tres tarjetas iguales y fila 8+4; en móvil todo apilado</title>
+                        <desc id="dashboard-desc">A la izquierda, escritorio (1440 px); a la derecha, móvil (390 px).</desc>
+                        <g class="schema-desktop"><rect x="0" y="0" width="470" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="20" y="20" width="100" height="50" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="70.0" y="49.0" text-anchor="middle">StatCard</text><rect x="130" y="20" width="100" height="50" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="180.0" y="49.0" text-anchor="middle">StatCard</text><rect x="240" y="20" width="100" height="50" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="290.0" y="49.0" text-anchor="middle">StatCard</text><rect x="350" y="20" width="100" height="50" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="400.0" y="49.0" text-anchor="middle">StatCard</text><rect x="20" y="80" width="290" height="80" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="165.0" y="124.0" text-anchor="middle">Panel principal (8)</text><rect x="320" y="80" width="130" height="80" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="385.0" y="124.0" text-anchor="middle">Resumen (4)</text><rect x="20" y="170" width="138" height="60" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="89.0" y="204.0" text-anchor="middle">Tarjeta</text><rect x="166" y="170" width="138" height="60" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="235.0" y="204.0" text-anchor="middle">Tarjeta</text><rect x="312" y="170" width="138" height="60" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="381.0" y="204.0" text-anchor="middle">Tarjeta</text><rect x="20" y="240" width="290" height="80" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="165.0" y="284.0" text-anchor="middle">Tabla (8)</text><rect x="320" y="240" width="130" height="80" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="385.0" y="284.0" text-anchor="middle">Actividad (4)</text></g>
+                        <g class="schema-mobile" transform="translate(500 0)"><rect x="0" y="0" width="130" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="8" y="10" width="114" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="26.0" text-anchor="middle">StatCard</text><rect x="8" y="40" width="114" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="56.0" text-anchor="middle">StatCard</text><rect x="8" y="70" width="114" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="86.0" text-anchor="middle">StatCard</text><rect x="8" y="100" width="114" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="116.0" text-anchor="middle">StatCard</text><rect x="8" y="132" width="114" height="44" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="158.0" text-anchor="middle">Panel principal</text><rect x="8" y="182" width="114" height="30" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="201.0" text-anchor="middle">Resumen</text><rect x="8" y="218" width="114" height="30" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="237.0" text-anchor="middle">Tarjetas ×3</text><rect x="8" y="254" width="114" height="36" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="276.0" text-anchor="middle">Tabla</text><rect x="8" y="296" width="114" height="26" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="313.0" text-anchor="middle">Actividad</text></g>
+                    </svg>
+                    <figcaption>Escritorio (1440 px) · Móvil (390 px)</figcaption>
+                </figure>
+                <div class="spec-grid">
+                    <article class="spec">
+                        <h3>Qué va dónde</h3>
+                        <ul class="rule-list">
+                            <li>Fila 1: cuatro <code>StatCard</code> iguales.</li>
+                            <li>Fila 2: panel principal (8) y panel de resumen (4).</li>
+                            <li>Fila 3: tres tarjetas iguales.</li>
+                            <li>Fila 4: tabla (8) y actividad reciente (4).</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Componentes y props</h3>
+                        <ul class="rule-list">
+                            <li><code>Grid layout="quarters"</code>, <code>layout="thirds"</code> y <code>layout="main-aside"</code>.</li>
+                            <li><code>StatCard</code> con <code>detail</code>; <code>Panel</code>, <code>BreakdownList</code>, <code>DataTable stackOn="mobile"</code> y <code>Timeline</code>.</li>
+                            <li>El periodo se guarda en la URL (<code>?periodo=</code>).</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Por ancho</h3>
+                        <ul class="rule-list">
+                            <li>1440 px: 4 · 8+4 · 3 · 8+4.</li>
+                            <li>1024 px y menos: las métricas pasan a 2 columnas; las filas 8+4 y las tres tarjetas se apilan.</li>
+                            <li>390 px: todo en una columna; la tabla pasa a filas como tarjetas.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Sí y no</h3>
+                        <ul class="rule-list do-dont">
+                            <li><strong>Sí:</strong> que las tarjetas de una misma fila tengan la misma altura.</li>
+                            <li><strong>Sí:</strong> el estado vacío de cada tarjeta.</li>
+                            <li><strong>No:</strong> inventar gráficos sin datos detrás.</li>
+                            <li><strong>No:</strong> columnas fijas con anchos en píxeles.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+            <section class="doc-section" id="dist-tarjeta">
+                <h2>4. Anatomía de tarjeta</h2>
+                <p class="lede">Toda tarjeta tiene el mismo orden: cabecera, números clave, contenido y un enlace al pie. Cada parte es opcional salvo el título.</p>
+                <figure class="layout-schema">
+                    <svg viewBox="0 0 640 330" role="img" aria-labelledby="tarjeta-title tarjeta-desc">
+                        <title id="tarjeta-title">Esquema de distribución: cabecera con título y acción, números clave, contenido y enlace al pie</title>
+                        <desc id="tarjeta-desc">A la izquierda, escritorio (1440 px); a la derecha, móvil (390 px).</desc>
+                        <g class="schema-desktop"><rect x="0" y="0" width="470" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="60" y="20" width="350" height="290" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="76" y="46" class="schema-title">Título</text><rect x="290" y="30" width="104" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="342.0" y="46.0" text-anchor="middle">Acción o selector</text><line x1="60" y1="66" x2="410" y2="66" stroke="var(--border)"/><text x="76" y="92">Número clave</text><text x="200" y="92">Número clave</text><rect x="76" y="106" width="318" height="150" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="235.0" y="185.0" text-anchor="middle">Contenido</text><line x1="60" y1="270" x2="410" y2="270" stroke="var(--border)"/><text x="76" y="294" class="schema-link">Ver todo ›</text></g>
+                        <g class="schema-mobile" transform="translate(500 0)"><rect x="0" y="0" width="130" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="6" y="20" width="118" height="290" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="14" y="44" class="schema-title">Título</text><rect x="80" y="30" width="38" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="99.0" y="44.0" text-anchor="middle">▾</text><line x1="6" y1="60" x2="124" y2="60" stroke="var(--border)"/><text x="14" y="84">Número</text><rect x="14" y="96" width="102" height="160" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="180.0" text-anchor="middle">Contenido</text><text x="14" y="292" class="schema-link">Ver todo ›</text></g>
+                    </svg>
+                    <figcaption>Escritorio (1440 px) · Móvil (390 px)</figcaption>
+                </figure>
+                <div class="spec-grid">
+                    <article class="spec">
+                        <h3>Qué va dónde</h3>
+                        <ul class="rule-list">
+                            <li>Cabecera: título (16 px) a la izquierda y acción o selector a la derecha, separada del cuerpo por una línea.</li>
+                            <li>Debajo, los números clave si los hay.</li>
+                            <li>Luego el contenido.</li>
+                            <li>Al pie, un enlace opcional como «Ver todos los eventos».</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Componentes y props</h3>
+                        <ul class="rule-list">
+                            <li><code>Panel</code>: <code>title</code>, <code>description</code>, <code>action</code>, <code>metrics</code>, <code>footer</code> y <code>linkAs</code>.</li>
+                            <li>Padding y espacios salen de los tokens de espacio; no se cambian por tarjeta.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Por ancho</h3>
+                        <ul class="rule-list">
+                            <li>Igual en todos los anchos; en móvil la acción se mantiene en la cabecera si cabe.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Sí y no</h3>
+                        <ul class="rule-list do-dont">
+                            <li><strong>Sí:</strong> un solo título por tarjeta.</li>
+                            <li><strong>Sí:</strong> enlaces al pie para ir a la lista completa.</li>
+                            <li><strong>No:</strong> títulos de tarjeta del tamaño del título de página.</li>
+                            <li><strong>No:</strong> tarjetas dentro de tarjetas para separar secciones.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+            <section class="doc-section" id="dist-lista">
+                <h2>5. Páginas de lista</h2>
+                <p class="lede">Cabecera de página y una tarjeta con la barra de herramientas, la tabla y la paginación. En móvil la barra se apila y cada fila pasa a ser una tarjeta.</p>
+                <figure class="layout-schema">
+                    <svg viewBox="0 0 640 330" role="img" aria-labelledby="lista-title lista-desc">
+                        <title id="lista-title">Esquema de distribución: barra de búsqueda, filtros y acciones; tabla con acciones; paginación; en móvil, filas como tarjetas</title>
+                        <desc id="lista-desc">A la izquierda, escritorio (1440 px); a la derecha, móvil (390 px).</desc>
+                        <g class="schema-desktop"><rect x="0" y="0" width="470" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><text x="20" y="34" class="schema-title">Título de la lista</text><rect x="20" y="50" width="430" height="270" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="36" y="64" width="150" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="44" y="82.0" text-anchor="start">Buscar</text><rect x="250" y="64" width="60" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="280.0" y="82.0" text-anchor="middle">Filtro</text><rect x="316" y="64" width="58" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="345.0" y="82.0" text-anchor="middle">Exportar</text><rect x="380" y="64" width="58" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="409.0" y="82.0" text-anchor="middle">Nuevo</text><rect x="36" y="100" width="398" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="44" y="116.0" text-anchor="start">Encabezados de columna</text><rect x="36" y="128" width="398" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="46" y="144">Fila</text><text x="408" y="144" text-anchor="end">Acciones</text><rect x="36" y="156" width="398" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="46" y="172">Fila</text><text x="408" y="172" text-anchor="end">Acciones</text><rect x="36" y="184" width="398" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="46" y="200">Fila</text><text x="408" y="200" text-anchor="end">Acciones</text><rect x="36" y="212" width="398" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="46" y="228">Fila</text><text x="408" y="228" text-anchor="end">Acciones</text><rect x="36" y="240" width="398" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="46" y="256">Fila</text><text x="408" y="256" text-anchor="end">Acciones</text><text x="36" y="300">Filas por página · 1–10 de 24</text><text x="434" y="300" text-anchor="end">‹ 1 2 ›</text></g>
+                        <g class="schema-mobile" transform="translate(500 0)"><rect x="0" y="0" width="130" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><text x="8" y="28" class="schema-title">Título</text><rect x="6" y="40" width="118" height="280" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="14" y="50" width="102" height="22" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="65.0" text-anchor="middle">Buscar</text><rect x="14" y="76" width="102" height="22" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="91.0" text-anchor="middle">Filtro</text><rect x="14" y="102" width="102" height="22" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="65.0" y="117.0" text-anchor="middle">Nuevo</text><rect x="14" y="132" width="102" height="48" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="160.0" text-anchor="middle">Fila como tarjeta</text><rect x="14" y="186" width="102" height="48" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="214.0" text-anchor="middle">Fila como tarjeta</text><rect x="14" y="240" width="102" height="48" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="268.0" text-anchor="middle">Fila como tarjeta</text><text x="14" y="310">‹ 1 2 ›</text></g>
+                    </svg>
+                    <figcaption>Escritorio (1440 px) · Móvil (390 px)</figcaption>
+                </figure>
+                <div class="spec-grid">
+                    <article class="spec">
+                        <h3>Qué va dónde</h3>
+                        <ul class="rule-list">
+                            <li>Barra en una fila: buscador a la izquierda; filtros y acciones («Exportar CSV», «Nuevo …») a la derecha.</li>
+                            <li>Tabla con la columna de acciones al final. Sin casillas de selección mientras no haya acciones masivas.</li>
+                            <li>Sin resultados: estado vacío con «Limpiar filtros».</li>
+                            <li>Debajo: «Filas por página», «1–10 de n» y la paginación.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Componentes y props</h3>
+                        <ul class="rule-list">
+                            <li><code>FilterBar</code> con <code>actions</code>; <code>DataTable</code> con columna de acciones, <code>stackOn="mobile"</code> y estado vacío con acción.</li>
+                            <li><code>Pagination</code> con tamaño de página (10, 25, 50).</li>
+                            <li>Exportación con la utilidad de CSV de <code>ui</code> (con BOM para Excel).</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Por ancho</h3>
+                        <ul class="rule-list">
+                            <li>1440 y 1024 px: barra en una fila.</li>
+                            <li>Menos de 768 px: la barra se apila.</li>
+                            <li>Menos de 640 px: cada fila es una tarjeta con sus etiquetas y las acciones al pie.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Sí y no</h3>
+                        <ul class="rule-list do-dont">
+                            <li><strong>Sí:</strong> exportar solo las filas filtradas, con las etiquetas visibles de las columnas.</li>
+                            <li><strong>Sí:</strong> formularios de alta en un diálogo o en su propia página.</li>
+                            <li><strong>No:</strong> formularios de alta al lado de la lista.</li>
+                            <li><strong>No:</strong> tablas con desplazamiento horizontal en móvil.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+            <section class="doc-section" id="dist-formulario">
+                <h2>6. Páginas de formulario</h2>
+                <p class="lede">El formulario se divide en secciones con título y una línea de ayuda. Los campos cortos van de a dos y las acciones al pie. Una tarjeta lateral sirve para lo complementario, como el logo.</p>
+                <figure class="layout-schema">
+                    <svg viewBox="0 0 640 330" role="img" aria-labelledby="formulario-title formulario-desc">
+                        <title id="formulario-title">Esquema de distribución: secciones con título y ayuda, campos de a dos, tarjeta lateral opcional y pie con obligatorios y acciones</title>
+                        <desc id="formulario-desc">A la izquierda, escritorio (1440 px); a la derecha, móvil (390 px).</desc>
+                        <g class="schema-desktop"><rect x="0" y="0" width="470" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><text x="20" y="34" class="schema-title">Título del formulario</text><rect x="20" y="50" width="290" height="90" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="32" y="70">Sección · línea de ayuda</text><rect x="32" y="80" width="266" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="165.0" y="94.0" text-anchor="middle">Campo a todo el ancho</text><rect x="32" y="106" width="130" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="97.0" y="120.0" text-anchor="middle">Campo</text><rect x="168" y="106" width="130" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="233.0" y="120.0" text-anchor="middle">Campo</text><rect x="20" y="150" width="290" height="110" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="32" y="170">Sección · línea de ayuda</text><rect x="32" y="180" width="130" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="97.0" y="194.0" text-anchor="middle">Campo</text><rect x="168" y="180" width="130" height="20" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="233.0" y="194.0" text-anchor="middle">Campo</text><rect x="32" y="206" width="266" height="42" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="165.0" y="231.0" text-anchor="middle">Textarea / carga a todo el ancho</text><rect x="320" y="50" width="130" height="120" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="385.0" y="114.0" text-anchor="middle">Tarjeta lateral (opcional)</text><rect x="20" y="272" width="430" height="44" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="32" y="298">* Obligatorios</text><rect x="300" y="282" width="66" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="333.0" y="298.0" text-anchor="middle">Descartar</text><rect x="372" y="282" width="66" height="24" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="405.0" y="298.0" text-anchor="middle">Guardar</text></g>
+                        <g class="schema-mobile" transform="translate(500 0)"><rect x="0" y="0" width="130" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><text x="8" y="28" class="schema-title">Título</text><rect x="6" y="40" width="118" height="100" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="94.0" text-anchor="middle">Sección</text><rect x="6" y="146" width="118" height="70" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="185.0" text-anchor="middle">Sección</text><rect x="6" y="222" width="118" height="40" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="246.0" text-anchor="middle">Tarjeta lateral</text><rect x="6" y="268" width="118" height="56" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><rect x="14" y="276" width="102" height="18" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="65.0" y="289.0" text-anchor="middle">Descartar</text><rect x="14" y="298" width="102" height="18" rx="6" fill="var(--surface, #fff)" stroke="var(--brand)"/><text x="65.0" y="311.0" text-anchor="middle">Guardar</text></g>
+                    </svg>
+                    <figcaption>Escritorio (1440 px) · Móvil (390 px)</figcaption>
+                </figure>
+                <div class="spec-grid">
+                    <article class="spec">
+                        <h3>Qué va dónde</h3>
+                        <ul class="rule-list">
+                            <li>Cabecera de página sin botones.</li>
+                            <li>Secciones (tarjetas) con título y ayuda; campos cortos de a dos; textarea y cargas a todo el ancho.</li>
+                            <li>Tarjeta lateral opcional con su altura natural.</li>
+                            <li>Pie: nota de campos obligatorios a la izquierda; «Descartar» y la acción principal a la derecha.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Componentes y props</h3>
+                        <ul class="rule-list">
+                            <li><code>Panel</code> por sección; <code>Grid layout="fields"</code> con <code>GridItem span="full"</code>.</li>
+                            <li><code>Grid layout="main-aside" align="start"</code> cuando hay tarjeta lateral.</li>
+                            <li><code>FormFooter</code> con <code>note</code> y <code>actions</code>.</li>
+                            <li>Campo obligatorio: el asterisco lo pone la etiqueta (<code>required</code>); no cambia el nombre accesible.</li>
+                            <li><code>FileUpload</code> se apila sola en columnas angostas.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Por ancho</h3>
+                        <ul class="rule-list">
+                            <li>1440 px: campos de a dos; tarjeta lateral a la derecha.</li>
+                            <li>1024 px y menos: la tarjeta lateral baja debajo de las secciones.</li>
+                            <li>Menos de 768 px: un campo por fila; el pie apila «Descartar» y la acción principal a todo el ancho.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Sí y no</h3>
+                        <ul class="rule-list do-dont">
+                            <li><strong>Sí:</strong> volver al listado con un aviso después de guardar algo nuevo.</li>
+                            <li><strong>Sí:</strong> que «Descartar» vuelva a lo último guardado.</li>
+                            <li><strong>No:</strong> botones de guardar en medio del formulario.</li>
+                            <li><strong>No:</strong> secciones sin título.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+            <section class="doc-section" id="dist-lista-en-tarjeta">
+                <h2>7. Listas dentro de tarjetas</h2>
+                <p class="lede">Repartos como por disciplina, por ciudad o por rol: cada fila con ícono o avatar, etiqueta, valor a la derecha y una barra con su porcentaje.</p>
+                <figure class="layout-schema">
+                    <svg viewBox="0 0 640 330" role="img" aria-labelledby="lista-en-tarjeta-title lista-en-tarjeta-desc">
+                        <title id="lista-en-tarjeta-title">Esquema de distribución: ícono, etiqueta, valor a la derecha y barra con porcentaje debajo</title>
+                        <desc id="lista-en-tarjeta-desc">A la izquierda, escritorio (1440 px); a la derecha, móvil (390 px).</desc>
+                        <g class="schema-desktop"><rect x="0" y="0" width="470" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="60" y="20" width="350" height="290" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="76" y="46" class="schema-title">Por categoría</text><rect x="80" y="70" width="28" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="118" y="88">Etiqueta</text><text x="390" y="88" text-anchor="end">Valor</text><rect x="118" y="100" width="230" height="6" rx="3" fill="var(--border)"/><rect x="118" y="100" width="150" height="6" rx="3" fill="var(--brand)"/><text x="390" y="108" text-anchor="end">%</text><rect x="80" y="130" width="28" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="118" y="148">Etiqueta</text><text x="390" y="148" text-anchor="end">Valor</text><rect x="118" y="160" width="230" height="6" rx="3" fill="var(--border)"/><rect x="118" y="160" width="110" height="6" rx="3" fill="var(--brand)"/><text x="390" y="168" text-anchor="end">%</text><rect x="80" y="190" width="28" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="118" y="208">Etiqueta</text><text x="390" y="208" text-anchor="end">Valor</text><rect x="118" y="220" width="230" height="6" rx="3" fill="var(--border)"/><rect x="118" y="220" width="70" height="6" rx="3" fill="var(--brand)"/><text x="390" y="228" text-anchor="end">%</text><rect x="80" y="250" width="28" height="28" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="118" y="268">Etiqueta</text><text x="390" y="268" text-anchor="end">Valor</text><rect x="118" y="280" width="230" height="6" rx="3" fill="var(--border)"/><rect x="118" y="280" width="30" height="6" rx="3" fill="var(--brand)"/><text x="390" y="288" text-anchor="end">%</text></g>
+                        <g class="schema-mobile" transform="translate(500 0)"><rect x="0" y="0" width="130" height="330" rx="6" fill="var(--canvas)" stroke="var(--border)"/><rect x="6" y="20" width="118" height="290" rx="6" fill="var(--surface, #fff)" stroke="var(--border)"/><text x="14" y="44" class="schema-title">Por categoría</text><text x="14" y="80">Etiqueta</text><text x="116" y="80" text-anchor="end">Valor</text><rect x="14" y="90" width="102" height="6" rx="3" fill="var(--border)"/><rect x="14" y="90" width="70" height="6" rx="3" fill="var(--brand)"/><text x="14" y="134">Etiqueta</text><text x="116" y="134" text-anchor="end">Valor</text><rect x="14" y="144" width="102" height="6" rx="3" fill="var(--border)"/><rect x="14" y="144" width="55" height="6" rx="3" fill="var(--brand)"/><text x="14" y="188">Etiqueta</text><text x="116" y="188" text-anchor="end">Valor</text><rect x="14" y="198" width="102" height="6" rx="3" fill="var(--border)"/><rect x="14" y="198" width="40" height="6" rx="3" fill="var(--brand)"/><text x="14" y="242">Etiqueta</text><text x="116" y="242" text-anchor="end">Valor</text><rect x="14" y="252" width="102" height="6" rx="3" fill="var(--border)"/><rect x="14" y="252" width="25" height="6" rx="3" fill="var(--brand)"/></g>
+                    </svg>
+                    <figcaption>Escritorio (1440 px) · Móvil (390 px)</figcaption>
+                </figure>
+                <div class="spec-grid">
+                    <article class="spec">
+                        <h3>Qué va dónde</h3>
+                        <ul class="rule-list">
+                            <li>Ícono o avatar a la izquierda (opcional).</li>
+                            <li>Etiqueta y, si hace falta, un detalle debajo.</li>
+                            <li>Valor a la derecha.</li>
+                            <li>Barra de progreso con el porcentaje debajo.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Componentes y props</h3>
+                        <ul class="rule-list">
+                            <li><code>BreakdownList</code>: <code>items</code> con <code>label</code>, <code>value</code>, <code>percent</code>, <code>detail</code> y <code>leading</code>.</li>
+                            <li>Dentro de un <code>Panel</code>, que da el título y el número total en <code>metrics</code>.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Por ancho</h3>
+                        <ul class="rule-list">
+                            <li>Igual en todos los anchos; la etiqueta se ajusta en varias líneas si es larga.</li>
+                        </ul>
+                    </article>
+                    <article class="spec">
+                        <h3>Sí y no</h3>
+                        <ul class="rule-list do-dont">
+                            <li><strong>Sí:</strong> ordenar de mayor a menor.</li>
+                            <li><strong>Sí:</strong> agrupar el resto en «Otros» cuando hay muchas filas.</li>
+                            <li><strong>No:</strong> colores distintos por fila sin significado.</li>
+                            <li><strong>No:</strong> porcentajes sin el valor absoluto.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
 
             <section class="doc-section" id="acceso">
                 <h2>Acceso y registro</h2>
@@ -101,8 +445,8 @@
                         <tbody>
                             <tr>
                                 <th scope="row">Organizador</th>
-                                <td>Inicio · Mis eventos. Perfil en el menú de cuenta.</td>
-                                <td>Nuevo evento en Inicio o Mis eventos.</td>
+                                <td>General: Inicio · Mis eventos. Organización: Perfil (también en el menú de cuenta).</td>
+                                <td>«Nuevo evento» en la barra superior y en la lista; abre su propia página.</td>
                             </tr>
                             <tr>
                                 <th scope="row">Runner</th>
@@ -111,8 +455,8 @@
                             </tr>
                             <tr>
                                 <th scope="row">Super administrador</th>
-                                <td>Inicio · Todos los eventos · Usuarios.</td>
-                                <td>Nuevo evento y alta de organizadores en Usuarios.</td>
+                                <td>General: Inicio · Todos los eventos. Administración: Usuarios.</td>
+                                <td>«Nuevo evento» y, en Usuarios, «Nuevo organizador» (diálogo) y «Editar perfil».</td>
                             </tr>
                         </tbody>
                     </table>
