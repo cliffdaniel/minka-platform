@@ -2,6 +2,20 @@
 
 Actualiza este registro cuando agregues o cambies una funcionalidad. Describe quién la usa, en qué superficies está disponible y qué endpoints la respaldan. El contrato de la API vive en Swagger UI (`/api/docs`) y OpenAPI JSON (`/api/docs-json`).
 
+## Portada (Web)
+
+`/` es una portada de promoción en una sola página. Tiene un menú con anclas a cada sección:
+- presentación;
+- qué puedes hacer hoy: descubrir eventos, revisar el programa y conocer a quien organiza;
+- disciplinas, como lista abierta;
+- para organizadores;
+- por qué Minka: centralizado, parejo y abierto a todos;
+- cierre con «Crear cuenta gratis».
+
+Solo anuncia funciones que existen. No nombra una ciudad ni integraciones que no hay. Tiene título, descripción, enlace canónico e imagen de Open Graph de 1200 × 630, todo con `MINKA_SITE_URL`.
+
+El botón «Escríbenos para publicar tus eventos» aparece solo si se define `MINKA_CONTACT_EMAIL`. Sin esa variable, la portada dice «Pide tu cuenta de organizador al equipo de Minka». Las variables se leen al arrancar el contenedor, por eso la página se arma en cada pedido.
+
 ## Datos de demostración (desarrollo)
 
 `npm run seed:demo` en `minka-backend` carga cuentas, perfiles y eventos de ejemplo de varias regiones y deportes. Se puede repetir, no borra nada y no corre con `NODE_ENV=production`. Las cuentas y cómo usarlo están en [docs/DEV_USERS.md](docs/DEV_USERS.md).

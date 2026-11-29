@@ -134,6 +134,8 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `OrganizerPublicProfile` | `Surface`, `Avatar`, `Heading`, `Link`, `Panel` y `EventList` |
 | `DashboardShell` (Web) / `AppDashboardLayout` (Mobile) | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
 | `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |
+| `LandingView` (`/`, solo Web) | Portada de una página: `Navbar` con anclas, `Hero`, `Card`, `Surface`, `Icon`, `Button` y `Footer`; un solo `h1` |
+| `DisciplineMosaic` (solo Web) | Lista de mosaicos con `DisciplineIcon` y el nombre de cada disciplina |
 | `ProfileHistory` | `Panel` con `Timeline`, `EmptyState`, `Alert` y «Ver cambios anteriores» |
 | `ProfileCompletionNotice` | `Alert` de aviso con `Button` «Completar perfil» |
 | `EventCard`, `EventList` | `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |

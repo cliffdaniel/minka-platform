@@ -324,6 +324,18 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Hidratación:** `formatPeruTime` normaliza los espacios. Node escribe un espacio de no separación en «p. m.» y Chrome no, y React marcaba el error #418 en las pantallas con hora.
 - **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
 
+## Portada de una página, Fase 3 de PROMPT_v2 (2026-11-29, rama `portada` en web y en la plataforma)
+- **Componentes:** `LandingView` y `DisciplineMosaic` en `src/presentation/components/Landing/`. Los textos están en `landing-content.ts` y describen solo funciones que existen. Una prueba (`landing-metadata.test.ts`) y la historia `Product/LandingView` fallan si aparecen Arequipa, Strava, Garmin, «Grupos activos» o «Próximamente».
+- **Decisiones del dueño:**
+  - No hay sección «Próximamente».
+  - Se publica «Nadie paga por aparecer primero».
+  - Las cuentas de organizador se piden al equipo; el botón de correo aparece solo con `MINKA_CONTACT_EMAIL`, que está en `docker-compose.yml` y `.env.example`, vacía por defecto.
+- **SEO y vista previa:** `landingMetadata()` y `app/(landing)/opengraph-image.tsx`, que reutiliza `OrganizerShareImage` sin organizador. El sitio declara `lang="es-PE"`.
+- **Pendientes:**
+  - Términos y política de privacidad, necesarios por la Ley 29733: el dueño no ha entregado los textos.
+  - La foto multideporte.
+  - Revisar la portada en pantalla: no se levantó un servidor, por pedido del dueño; la cubren las historias con axe a 1440, tableta y 390 px.
+
 ## Pulido del dashboard, Fase 2 de PROMPT_v2 (2026-11-29, ramas `dashboard-pulido`)
 - **Contrato nuevo de API:** `GET /api/dashboard/stats?period=` (ver FEATURES.md). Web lo pide en `app/(dashboard)/dashboard/page.tsx` y Mobile en `useDashboardStats`. Si falla, los dos usan los conteos locales de `dashboardStats` (`@minka/rules`) sin variación.
 - **Reglas nuevas en `@minka/rules`:** `dashboardStats`, `periodWindows`, `trend`, `timeAgo` y `daysUntil`. Los textos de tiempo relativo son propios porque Hermes no garantiza `Intl.RelativeTimeFormat`.
