@@ -16,6 +16,8 @@ Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienv
 
 En progreso: rediseño de los controles de formulario (ver HANDOFF.md).
 
+Textos inclusivos (2026-11-29): el rol `runner` se muestra como «Deportista» y el registro, el acceso y la frase de mobile ya no se limitan a un deporte ni a una ciudad. La portada se ajusta en la Fase 3.
+
 ## Deuda y riesgos conocidos
 
 - `DB_SYNC=true` por defecto en `docker-compose.yml`: el esquema se sincroniza solo, sin migraciones versionadas por defecto.

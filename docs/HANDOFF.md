@@ -324,6 +324,17 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Hidratación:** `formatPeruTime` normaliza los espacios. Node escribe un espacio de no separación en «p. m.» y Chrome no, y React marcaba el error #418 en las pantallas con hora.
 - **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
 
+## Textos inclusivos, Fase 1 de PROMPT_v2 (2026-11-29, ramas `textos-inclusivos`)
+- **Rol `runner`:** la interfaz lo muestra como «Deportista» en web y mobile, en el `RoleBadge` y en `dashboardRoles`. El identificador `runner`, el contrato de la API y la base de datos no cambian; el renombre técnico es la Fase 4, que por ahora es solo un plan.
+- **Registro:** dice «Crear cuenta». El enlace para cambiar de modo dice «Crear una cuenta» en web y «Regístrate» en mobile. Ya no aparecen «Crear cuenta de runner» ni «Registrarme como runner».
+- **Perfil del organizador** (aviso, panel de contacto y cabecera): «los runners» pasa a «los deportistas».
+- **Frase del login y del inicio en mobile:** dice «Todos los eventos deportivos del Perú, en un solo lugar.» Ya no muestra «Arequipa, Perú». Es una de las tres opciones propuestas al dueño; hasta que confirme, es provisional.
+- **Backend:** el resumen de Swagger del registro y la descripción de la API usan un lenguaje neutral, y el README habla de «athlete account (role `runner`)».
+- **Pendientes que no entran en esta fase:**
+  - La foto `running-arequipa.webp` (acceso en web; `running-arequipa.jpg` en mobile) sigue igual. Hace falta que el dueño entregue una imagen multideporte, porque no se descargan imágenes de internet.
+  - La portada (`app/(landing)/page.tsx`) todavía menciona running, natación y ciclismo y Arequipa. Se rehace en la Fase 3.
+  - Los ejemplos de los formularios (por ejemplo «Ej. Arequipa») y los fixtures con nombres propios («Club Misti Runners») se mantienen: son datos de ejemplo, no textos globales.
+
 ## Definición de producto en el repo (2026-11-29, rama `multiplataforma-v2`)
 - **Documentos:** se agregaron a `docs/producto/` los dos documentos de producto del dueño, `01_Vision_del_producto_v0.1.pdf` y `02_Actores_y_roles_v0.1.pdf`. Son borradores para discusión, sin aprobar.
 - **Por qué:** dan el contexto de producto que faltaba en el repo:
