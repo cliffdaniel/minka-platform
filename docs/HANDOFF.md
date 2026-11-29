@@ -310,6 +310,20 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
   - revisar en emulador o dispositivo, en teléfono y en tableta;
   - actualizar la referencia de `minka-web` en la plataforma (la actualiza la sesión principal tras fusionar su rama).
 
+## Shell en un layout de Next y latencia de navegación (2026-11-29)
+- **Latencia:**
+  - Cada navegación del dashboard tardaba unos 830 ms, aunque el servidor responde en menos de 40 ms.
+  - La causa era `dashboard/loading.tsx`: reemplazaba toda la pantalla, incluido el shell, y React lo mantiene visible un tiempo mínimo.
+  - Se borró el archivo. Ahora cada navegación tarda entre 90 y 270 ms. No vuelvas a agregar un `loading.tsx` que oculte el shell.
+- **Shell en el layout:**
+  - `app/(dashboard)/dashboard/layout.tsx` monta `DashboardChrome` (cliente): barra lateral, barra superior y barra inferior. Al navegar no se desmontan.
+  - Cada página solo pone su `AppPageHeader` y su contenido.
+  - `dashboardRoute(pathname)` deduce de la URL el destino activo, el modo detalle (sin barra inferior), la ruta de volver y si se muestra «Nuevo evento».
+  - El usuario se carga una vez por petición con `getCurrentUser` (`cache` de React).
+  - `DashboardShell` queda solo para Storybook y pruebas.
+- **Hidratación:** `formatPeruTime` normaliza los espacios. Node escribe un espacio de no separación en «p. m.» y Chrome no, y React marcaba el error #418 en las pantallas con hora.
+- **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
