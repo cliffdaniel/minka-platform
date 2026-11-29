@@ -16,6 +16,8 @@ Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienv
 
 En progreso: rediseño de los controles de formulario (ver HANDOFF.md).
 
+Dashboard pulido (2026-11-29, rama `dashboard-pulido`): indicadores con variación por rol (`GET /api/dashboard/stats`), gráficos `BarChart` y `DonutChart` (Mobile con `react-native-svg`), tiempo relativo en la actividad y datos de demostración con `npm run seed:demo`. Sin revisión en pantalla.
+
 Textos inclusivos (2026-11-29): el rol `runner` se muestra como «Deportista» y el registro, el acceso y la frase de mobile ya no se limitan a un deporte ni a una ciudad. La portada se ajusta en la Fase 3.
 
 ## Deuda y riesgos conocidos

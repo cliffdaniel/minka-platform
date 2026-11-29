@@ -21,6 +21,13 @@
     --danger-bg: #fff4f4;
     --info: #235472;
     --info-bg: #eaf3f8;
+    /* Series de gráficos: solo para datos, no para texto ni para estados. */
+    --chart-green: #265846;
+    --chart-blue: #2f6fa3;
+    --chart-amber: #b0611c;
+    --chart-violet: #7a4ea3;
+    --chart-rose: #b23a5b;
+    --chart-teal: #2c8a8a;
 
     --font: Geist, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
     --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;

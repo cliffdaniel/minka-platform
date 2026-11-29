@@ -23,7 +23,8 @@ export interface DashboardEvent {
     status: string;
     city?: string;
     createdAt?: string;
-    organizer?: { name: string };
+    organizerId?: string;
+    organizer?: { id?: string; name: string };
     modalities?: { date?: string }[];
 }
 
@@ -156,3 +157,76 @@ export const accountActivity = <A extends DashboardAccount>(users: readonly A[],
             description: [roleLabel(user.role), user.organizationName].filter(Boolean).join(' · '),
             kind: 'account' as const,
         }));
+
+/** Ventana de un periodo en milisegundos: `[from, to)`. */
+interface Window { from: number; to: number }
+
+const limaYearWindow = (year: number): Window => ({
+    // Lima es UTC−5 todo el año (sin horario de verano).
+    from: Date.UTC(year, 0, 1, 5),
+    to: Date.UTC(year + 1, 0, 1, 5),
+});
+
+/**
+ * La ventana del periodo y la del periodo anterior del mismo largo. «30» = de ayer a dentro de
+ * 30 días (como `inPeriod`) contra los 31 días previos; «ano» = este año contra el pasado; «todo»
+ * no tiene periodo anterior.
+ */
+export const periodWindows = (period: DashboardPeriod, now: number): { current: Window | null; previous: Window | null } => {
+    if (period === '30') return { current: { from: now - day, to: now + 30 * day + 1 }, previous: { from: now - 32 * day, to: now - day } };
+    if (period === 'ano') {
+        const year = limaYear(now);
+        return { current: limaYearWindow(year), previous: limaYearWindow(year - 1) };
+    }
+    return { current: null, previous: null };
+};
+
+const within = (window: Window | null) => (event: Pick<DashboardEvent, 'date'>) => {
+    if (!window) return true;
+    const start = Date.parse(event.date);
+    return start >= window.from && start < window.to;
+};
+
+/** Un indicador con su valor en el periodo anterior; `previous` es `null` cuando no hay con qué comparar. */
+export interface StatValue {
+    current: number;
+    previous: number | null;
+}
+
+export interface DashboardStats {
+    events: StatValue;
+    organizers: StatValue;
+    cities: StatValue;
+}
+
+const organizerKey = (event: Pick<DashboardEvent, 'organizerId' | 'organizer'>) => event.organizer?.id ?? event.organizerId ?? event.organizer?.name;
+const distinct = (values: (string | undefined)[]) => new Set(values.map((value) => value?.trim().toLocaleLowerCase('es')).filter(Boolean)).size;
+
+/** Eventos, organizadores con eventos y ciudades con eventos en el periodo y en el anterior. */
+export const dashboardStats = (events: readonly DashboardEvent[], period: DashboardPeriod, now: number): DashboardStats => {
+    const windows = periodWindows(period, now);
+    const measure = (window: Window | null) => {
+        const scoped = events.filter(within(window));
+        return { events: scoped.length, organizers: distinct(scoped.map(organizerKey)), cities: distinct(scoped.map((event) => event.city)) };
+    };
+    const current = measure(windows.current);
+    const previous = windows.previous ? measure(windows.previous) : null;
+    const value = (key: keyof typeof current): StatValue => ({ current: current[key], previous: previous ? previous[key] : null });
+    return { events: value('events'), organizers: value('organizers'), cities: value('cities') };
+};
+
+export interface Trend {
+    direction: 'up' | 'down' | 'flat';
+    /** Texto corto: «+25 %», «−3 %», «0 %» o «+4» cuando antes no había nada. */
+    label: string;
+}
+
+/** Variación contra el periodo anterior; `null` si no hay periodo anterior. */
+export const trend = ({ current, previous }: StatValue): Trend | null => {
+    if (previous === null) return null;
+    if (current === previous) return { direction: 'flat', label: '0 %' };
+    const direction = current > previous ? 'up' : 'down';
+    if (previous === 0) return { direction, label: `+${current}` };
+    const percent = Math.round((Math.abs(current - previous) / previous) * 100);
+    return { direction, label: `${direction === 'up' ? '+' : '−'}${percent} %` };
+};

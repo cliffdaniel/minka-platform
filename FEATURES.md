@@ -2,6 +2,10 @@
 
 Actualiza este registro cuando agregues o cambies una funcionalidad. Describe quién la usa, en qué superficies está disponible y qué endpoints la respaldan. El contrato de la API vive en Swagger UI (`/api/docs`) y OpenAPI JSON (`/api/docs-json`).
 
+## Datos de demostración (desarrollo)
+
+`npm run seed:demo` en `minka-backend` carga cuentas, perfiles y eventos de ejemplo de varias regiones y deportes. Se puede repetir, no borra nada y no corre con `NODE_ENV=production`. Las cuentas y cómo usarlo están en [docs/DEV_USERS.md](docs/DEV_USERS.md).
+
 ## Acceso por rol y panel de bienvenida
 
 Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña. El backend valida su sesión y carga el panel correspondiente a su rol.
@@ -19,13 +23,17 @@ Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado
 ### Inicio (Web y Mobile)
 
 El inicio del dashboard muestra, para el periodo elegido arriba a la derecha («Próximos 30 días», «Este año» o «Todo»; en Web va en `?periodo=` y en Mobile es estado de la pantalla):
-- **Indicadores:** eventos del periodo, próximos, disciplinas y el próximo evento.
-- **Próximos eventos y desglose por disciplina.**
-- **Desgloses por ciudad y por estado**, más una tarjeta según el rol:
+- **Indicadores por rol,** con la variación contra el periodo anterior (flecha, % y color; «Próximos 30 días» se compara con los 30 días anteriores, «Este año» con el año pasado y «Todo» no tiene variación):
+  - super administrador: eventos del periodo, organizadores activos, ciudades con eventos y perfiles de organizador incompletos;
+  - organizador: eventos del periodo, próximos, ciudades con eventos y próximo evento («En 12 días» con el título y la fecha);
+  - deportista: eventos del periodo, organizadores con eventos, ciudades con eventos y próximo evento.
+  Las cifras salen de `GET /api/dashboard/stats`; si no responde, el panel cuenta con sus propios eventos y no muestra variación.
+- **Eventos por mes** (barras, próximos seis meses) y **por disciplina** (dona). Los dos gráficos tienen «Ver como tabla».
+- **Próximos eventos** (con el ícono de su disciplina), **por ciudad** y una tarjeta según el rol:
   - organizador: qué tan completo está el perfil;
   - super administrador: cuentas por rol;
-  - deportista: eventos por mes.
-- **Tabla de eventos del periodo y actividad reciente:**
+  - deportista: organizadores con más eventos en el periodo.
+- **Eventos del periodo** (hasta seis, con «Ver todos los eventos») y **actividad reciente** en tiempo relativo («hace 3 días»; la fecha completa al pasar el cursor y para lectores de pantalla):
   - organizador: eventos publicados y cambios del perfil;
   - super administrador: eventos y cuentas nuevas;
   - deportista: eventos publicados.
@@ -114,7 +122,7 @@ Los formularios de Web (acceso, registro, evento, organizador y perfil) muestran
 
 ## Catálogos de interfaz
 
-Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres, definidos en el [inventario](docs/design-system/inventario.md): 8 fundamentos (colores, tipografía, espaciado, radios, elevación, layout, movimiento e iconografía), 56 átomos, 22 moléculas, 16 organismos genéricos y 3 plantillas, con variantes y estados. No hay nivel de páginas. Los componentes con vocabulario de Minka se documentan aparte, en `Product`. Las historias usan datos de demostración para enviar formularios y revisar validación, carga, errores, reintento y confirmaciones de forma aislada. Web incluye documentación de componentes, tamaños de vista, pruebas de interacción y el panel de accesibilidad. Los colores, el espaciado, los radios y los tiempos salen de los tokens de `docs/design-system/tokens.json`. Consulta la [guía de Storybook](docs/design-system/equipo.html#storybook).
+Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres, definidos en el [inventario](docs/design-system/inventario.md): 8 fundamentos (colores, tipografía, espaciado, radios, elevación, layout, movimiento e iconografía), 56 átomos, 24 moléculas (con los gráficos `BarChart` y `DonutChart`; Mobile los dibuja con `react-native-svg`), 16 organismos genéricos y 3 plantillas, con variantes y estados. No hay nivel de páginas. Los componentes con vocabulario de Minka se documentan aparte, en `Product`. Las historias usan datos de demostración para enviar formularios y revisar validación, carga, errores, reintento y confirmaciones de forma aislada. Web incluye documentación de componentes, tamaños de vista, pruebas de interacción y el panel de accesibilidad. Los colores, el espaciado, los radios y los tiempos salen de los tokens de `docs/design-system/tokens.json`. Consulta la [guía de Storybook](docs/design-system/equipo.html#storybook).
 
 ## Endpoints
 
@@ -124,6 +132,7 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 | `POST /api/auth/login` | Público. Valida credenciales y devuelve una sesión con el rol. |
 | `GET /api/auth/me` | Sesión activa. Devuelve la cuenta autenticada. |
 | `POST /api/auth/logout` | Token Bearer. Revoca la sesión. |
+| `GET /api/dashboard/stats?period=30\|ano\|todo` | Sesión activa. Eventos, organizadores con eventos y ciudades con eventos del periodo y del anterior (`{ current, previous }`; `previous` es `null` en `todo`). Super administrador: todos los eventos y `incompleteProfiles`; organizador: sus eventos; deportista: eventos publicados. Un periodo desconocido se toma como `30`. |
 | `GET /api/dashboard` | Sesión activa. Devuelve la cuenta y los datos asignados al rol. Conserva la clave `races` para clientes existentes e incluye eventos de todas las disciplinas. |
 | `GET /api/users` y `GET /api/users/{id}` | Super administrador. Devuelven cuentas. |
 | `POST /api/users/organizers` | Super administrador. Crea la cuenta de un organizador. |

@@ -85,11 +85,11 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 | 55 | `EventStatusBadge` | draft, published, completed, cancelled |
 | 56 | `RoleBadge` | super_admin, organizer, runner |
 
-## Moléculas (Molecules), 22
+## Moléculas (Molecules), 24
 
 Piezas genéricas que componen átomos. Ninguna conoce el dominio de Minka.
 
-`FormField`, `PasswordInput`, `SearchField`, `SearchSelect`, `DatePicker`, `TimePicker`, `ScheduleField`, `FileUpload` (genérico: `label`, `help`, `accept`, `preview`, `error`; se apila sola en columnas de menos de 420 px), `FormFooter` (pie de formulario: `note` a la izquierda y `actions` a la derecha, Descartar y la acción principal; se apila en móvil), `Alert`, `Toast`, `Breadcrumbs`, `Pagination` (con `pageSize`, `pageSizeOptions`, `onPageSizeChange` y `total` se vuelve una barra: «Filas por página» y «1–10 de 24» a la izquierda, páginas a la derecha; se apila en móvil), `Tabs`, `SegmentedControl`, `ButtonGroup`, `Stepper`, `EmptyState`, `StatCard`, `Panel`, `Card` (`media`, `title`, `meta`, `actions`), `BreakdownList` (desglose en tarjeta: `items` con `label`, `value`, `percent`, `detail`, `leading`; barra con % debajo), `DropdownMenu` (disparador + `MenuItem`, `header`, opciones con `href`) y `AvatarGroup`. `Panel` vive en el catálogo con una anatomía fija: cabecera con `title` (y `description`) a la izquierda y `action` (botón, enlace o selector) a la derecha, separada por una línea; `metrics` (números clave); el contenido; y `footer` (`{ label, href }`, por ejemplo «Ver todo», con `linkAs`). `StatCard` acepta `detail` bajo el valor.
+`FormField`, `PasswordInput`, `SearchField`, `SearchSelect`, `DatePicker`, `TimePicker`, `ScheduleField`, `FileUpload` (genérico: `label`, `help`, `accept`, `preview`, `error`; se apila sola en columnas de menos de 420 px), `FormFooter` (pie de formulario: `note` a la izquierda y `actions` a la derecha, Descartar y la acción principal; se apila en móvil), `Alert`, `Toast`, `Breadcrumbs`, `Pagination` (con `pageSize`, `pageSizeOptions`, `onPageSizeChange` y `total` se vuelve una barra: «Filas por página» y «1–10 de 24» a la izquierda, páginas a la derecha; se apila en móvil), `Tabs`, `SegmentedControl`, `ButtonGroup`, `Stepper`, `EmptyState`, `StatCard` (`label`, `value`, `icon` en un recuadro destacado, `detail` y `trend`: flecha, texto como «+25 %» y color `success`, `danger` o neutro; `trendContext` dice con qué se compara para lectores de pantalla), `Panel`, `Card` (`media`, `title`, `meta`, `actions`), `BreakdownList` (desglose en tarjeta: `items` con `label`, `value`, `percent`, `detail`, `leading`; el % del total va junto al valor y la barra se escala contra el mayor), `BarChart` (barras verticales: `label`, `items` con `id`, `label` y `value`, `formatValue`; escaladas contra el mayor), `DonutChart` (dona con leyenda de color, valor y %: `label`, `items`, `centerValue`, `centerLabel`; tonos `chart-*` en orden y «otros» en `border-strong`). Los dos gráficos traen «Ver como tabla», un nombre accesible con todos los datos y los estados `status` (`loading`, `error` con `onRetry`) y vacío (`emptyTitle`); Mobile los dibuja con `react-native-svg`, usa `accessibilityLabel` en lugar de `label` y acepta `shortLabel` en las barras para el eje («Mar») sin perder el nombre completo en el resumen hablado, `DropdownMenu` (disparador + `MenuItem`, `header`, opciones con `href`) y `AvatarGroup`. `Panel` vive en el catálogo con una anatomía fija: cabecera con `title` (y `description`) a la izquierda y `action` (botón, enlace o selector) a la derecha, separada por una línea; `metrics` (números clave); el contenido; y `footer` (`{ label, href }`, por ejemplo «Ver todo», con `linkAs`). `StatCard` acepta `detail` bajo el valor (`helper` en Mobile). Dentro de una fila de `Grid`, `Panel` ocupa todo el alto de la fila y deja el `footer` abajo.
 
 ## Organismos (Organisms), 16
 
@@ -114,7 +114,7 @@ Secciones completas que componen moléculas y átomos. **Son genéricos: reciben
 | `StatsGrid` | Cuadrícula de métricas | `title`, `stats` (`label`, `value`, `delta`, `tone`, `icon`) |
 | `Accordion` | Secciones plegables | `items` (`id`, `title`, `content`), `multiple` |
 | `Wizard` | Flujo por pasos | `steps` (`id`, `label`, `content`, `valid`), `onFinish`, `value` |
-| `Timeline` | Línea de actividad | `items` (`id`, `title`, `description`, `time`, `icon`, `tone`) |
+| `Timeline` | Línea de actividad | `items` (`id`, `title`, `description`, `time`, `dateTime`, `fullTime`, `icon`, `tone`); con `dateTime`, `time` va en un `<time>` y `fullTime` se ve al pasar el cursor y lo leen los lectores de pantalla; en Mobile, la fecha completa va en `accessibilityLabel` |
 
 ## Producto (Product)
 
@@ -130,7 +130,7 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka |
 | `EventsTable` (`/dashboard/eventos`) y `UsersTable` (`/dashboard/usuarios`) | Patrón de lista: `Panel` con `FilterBar` (buscador, filtros, «Exportar CSV», «Nuevo …»), `DataTable` con acciones por fila, `Pagination` con filas por página; «Ver programa» abre un `Drawer`, «Nuevo organizador» un `Dialog` |
 | `EventsListView` y `UsersListView` (Mobile) | El mismo patrón con `CollectionView` de tarjetas en lugar de tabla y sin «Exportar CSV»; «Ver programa» abre un `Dialog` |
-| `DashboardView` (`/dashboard`) / `DashboardHome` (Mobile) | `Grid` (`quarters`, `main-aside`, `thirds`) con `StatCard`, `Panel`, `BreakdownList`, `DataTable` y `Timeline`; `PeriodSelect` (un `Select`) en las acciones del `PageHeader` |
+| `DashboardView` (`/dashboard`) / `DashboardHome` (Mobile) | `Grid` (`quarters`, `main-aside`, `thirds`) con `StatCard`, `Panel`, `BarChart`, `DonutChart`, `BreakdownList`, `DataTable` y `Timeline`; `PeriodSelect` (un `Select`) en las acciones del `PageHeader` |
 | `OrganizerPublicProfile` | `Surface`, `Avatar`, `Heading`, `Link`, `Panel` y `EventList` |
 | `DashboardShell` (Web) / `AppDashboardLayout` (Mobile) | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
 | `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |

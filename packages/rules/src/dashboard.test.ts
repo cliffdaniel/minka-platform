@@ -4,12 +4,14 @@ import {
     accountActivity,
     breakdown,
     eventActivity,
+    dashboardStats,
     eventsByMonth,
     inPeriod,
     nextScheduledStart,
     parsePeriod,
     profileCompleteness,
     recentActivity,
+    trend,
     upcomingEvents,
 } from './dashboard';
 import type { DashboardEvent } from './dashboard';
@@ -92,5 +94,29 @@ describe('dashboard metrics', () => {
         assert.equal(activity[0].title, 'Nueva cuenta: Ana');
         assert.equal(activity[0].description, 'Organizador · Club');
         assert.equal(activity[1].title, 'Publicaste «Evento e4»');
+    });
+
+    it('compares the period with the previous one of the same length', () => {
+        const events = [
+            event('a', '2027-03-05T12:00:00Z', { city: 'Cusco', organizer: { id: 'o1', name: 'Club A' } }),
+            event('b', '2027-03-20T12:00:00Z', { city: 'cusco ', organizer: { id: 'o2', name: 'Club B' } }),
+            event('c', '2027-02-10T12:00:00Z', { city: 'Piura', organizer: { id: 'o1', name: 'Club A' } }),
+            event('d', '2026-06-10T12:00:00Z', { city: 'Lima', organizer: { id: 'o3', name: 'Club C' } }),
+        ];
+        assert.deepEqual(dashboardStats(events, '30', now), {
+            events: { current: 2, previous: 1 },
+            organizers: { current: 2, previous: 1 },
+            cities: { current: 1, previous: 1 },
+        });
+        assert.deepEqual(dashboardStats(events, 'ano', now).events, { current: 3, previous: 1 });
+        assert.deepEqual(dashboardStats(events, 'todo', now).events, { current: 4, previous: null });
+    });
+
+    it('turns two values into a trend label', () => {
+        assert.deepEqual(trend({ current: 5, previous: 4 }), { direction: 'up', label: '+25 %' });
+        assert.deepEqual(trend({ current: 3, previous: 4 }), { direction: 'down', label: '−25 %' });
+        assert.deepEqual(trend({ current: 2, previous: 2 }), { direction: 'flat', label: '0 %' });
+        assert.deepEqual(trend({ current: 4, previous: 0 }), { direction: 'up', label: '+4' });
+        assert.equal(trend({ current: 4, previous: null }), null);
     });
 });

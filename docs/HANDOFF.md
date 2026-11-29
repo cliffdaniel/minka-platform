@@ -324,6 +324,24 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Hidratación:** `formatPeruTime` normaliza los espacios. Node escribe un espacio de no separación en «p. m.» y Chrome no, y React marcaba el error #418 en las pantallas con hora.
 - **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
 
+## Pulido del dashboard, Fase 2 de PROMPT_v2 (2026-11-29, ramas `dashboard-pulido`)
+- **Contrato nuevo de API:** `GET /api/dashboard/stats?period=` (ver FEATURES.md). Web lo pide en `app/(dashboard)/dashboard/page.tsx` y Mobile en `useDashboardStats`. Si falla, los dos usan los conteos locales de `dashboardStats` (`@minka/rules`) sin variación.
+- **Reglas nuevas en `@minka/rules`:** `dashboardStats`, `periodWindows`, `trend`, `timeAgo` y `daysUntil`. Los textos de tiempo relativo son propios porque Hermes no garantiza `Intl.RelativeTimeFormat`.
+- **Design System:**
+  - Seis tokens de serie `chart-green`, `chart-blue`, `chart-amber`, `chart-violet`, `chart-rose` y `chart-teal`, aprobados por el dueño. Todos tienen contraste de 3:1 o más sobre `surface` y `surface-subtle`.
+  - Moléculas nuevas `BarChart` y `DonutChart`.
+  - `StatCard` agrega `trend` y su ícono va en un recuadro; en Web reemplaza a `delta` y `tone`.
+  - `BreakdownList` escala la barra contra el mayor.
+  - `Timeline` agrega `dateTime` y `fullTime` en Web y `accessibilityLabel` en Mobile.
+- **Mobile:**
+  - Se agregó `react-native-svg@15.16.1`, aprobada por el dueño. **En iOS hay que correr `cd ios && bundle exec pod install`** después de bajar los cambios (no se puede hacer desde Linux).
+  - No se revisó en el emulador, por pedido del dueño.
+- **Composición del inicio:** se quitó el panel «Por estado», los números repetidos en las cabeceras de los paneles y la insignia de disciplina de «Próximos eventos». El indicador «Disciplinas» se reemplazó por los indicadores por rol.
+- **Datos de prueba:** `npm run seed:demo` (backend) y [DEV_USERS.md](DEV_USERS.md).
+  - Docker Compose define `NODE_ENV=production`, así que dentro del contenedor el script se corre con `-e NODE_ENV=development`, y antes hay que reconstruir la imagen.
+  - No se corrió contra una base real; está cubierto con dobles en memoria.
+- **Sin verificar en pantalla:** el dueño pidió no levantar servidores, emulador ni navegador. Lo visual está cubierto por las historias de Web (pruebas de interacción y axe) y por el render de todas las historias en Mobile.
+
 ## Textos inclusivos, Fase 1 de PROMPT_v2 (2026-11-29, ramas `textos-inclusivos`)
 - **Rol `runner`:** la interfaz lo muestra como «Deportista» en web y mobile, en el `RoleBadge` y en `dashboardRoles`. El identificador `runner`, el contrato de la API y la base de datos no cambian; el renombre técnico es la Fase 4, que por ahora es solo un plan.
 - **Registro:** dice «Crear cuenta». El enlace para cambiar de modo dice «Crear una cuenta» en web y «Regístrate» en mobile. Ya no aparecen «Crear cuenta de runner» ni «Registrarme como runner».
