@@ -16,6 +16,8 @@ Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienv
 
 En progreso: rediseño de los controles de formulario (ver HANDOFF.md).
 
+Las cuatro fases de PROMPT_v2 están integradas en `main` y `master` desde el 2026-11-29.
+
 Rol `athlete` (2026-11-29, rama `rol-athlete`): el identificador `runner` pasó a `athlete` en la base, la API y las apps, con una migración idempotente y compatibilidad temporal en los clientes.
 
 Portada de una página (2026-11-29, rama `portada`): textos para todo deporte y alcance nacional, SEO y Open Graph. Faltan los términos y la política de privacidad.
