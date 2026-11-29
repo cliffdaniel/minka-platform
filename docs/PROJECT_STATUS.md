@@ -5,9 +5,9 @@ Verificado el 2026-11-29 ejecutando los comandos de CONTRIBUTING.md.
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
 | minka-backend | OK | `npm run build` OK | `npm test` OK (40 pruebas; 8 de reglas pasaron a `@minka/rules`) y e2e 3/3 con base desechable; imagen Docker construida | — |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 76/76, Playwright e2e 5/5 y 522 historias OK | Verificado en navegador a 1440 y 390 px (capturas de los siete patrones de distribución). |
-| packages/rules | OK | `tsc` OK | `node --test` 14/14 (55 aserciones) | Compartido por backend, web y mobile |
-| minka-mobile | OK (tras corregir) | `npm run typecheck` OK | `npm test` OK (486/486, todas las historias) | Android compila e instala; sin revisión visual en Android ni iOS. |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 69/69 (la prueba de métricas pasó a `@minka/rules`), Playwright e2e 5/5 y 522 historias OK | Verificado en navegador a 1440 y 390 px (capturas de los siete patrones de distribución). |
+| packages/rules | OK | `tsc` OK | `node --test` 24/24 | Compartido por backend, web y mobile |
+| minka-mobile | OK (tras corregir) | `npm run typecheck` OK | `npm test` OK (509/509, todas las historias) | Patrones de distribución aplicados (2026-11-29). Android compila e instala; sin revisión visual en Android ni iOS. |
 | plataforma | — | `docker compose config` OK | — | Servicios no levantados. |
 
 ## Funcionalidades (según FEATURES.md y los commits)

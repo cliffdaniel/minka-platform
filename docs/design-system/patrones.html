@@ -100,6 +100,10 @@
                         </ul>
                     </article>
                 </div>
+                <aside class="note">
+                    <strong>Mobile</strong>
+                    <p>Teléfono: <code>TopBar</code> con logo, «Nuevo evento» solo ícono (<code>Button compact="mobile"</code>) y menú de cuenta; destinos en <code>TabBar</code>. Tableta (768 px o más): <code>AppSidebar</code> con las secciones «General», «Organización» y «Administración» y la cuenta fija al pie (<code>Sidebar account</code>); la marca sale de la barra superior (<code>Navbar brandOn="compact"</code>). En pantallas secundarias, <code>Navbar leading</code> lleva el botón Volver.</p>
+                </aside>
             </section>
             <section class="doc-section" id="dist-cabecera">
                 <h2>2. Cabecera de página</h2>
@@ -146,6 +150,10 @@
                         </ul>
                     </article>
                 </div>
+                <aside class="note">
+                    <strong>Mobile</strong>
+                    <p><code>DashboardLayout header</code> recibe el <code>PageHeader</code> de cada pantalla: ruta, título, subtítulo y, en Inicio, <code>PeriodSelect</code> como acción. El periodo es estado de la pantalla (no hay URL).</p>
+                </aside>
             </section>
             <section class="doc-section" id="dist-dashboard">
                 <h2>3. Grilla del dashboard</h2>
@@ -195,6 +203,10 @@
                         </ul>
                     </article>
                 </div>
+                <aside class="note">
+                    <strong>Mobile</strong>
+                    <p><code>DashboardHome</code> tiene las mismas cuatro filas que web, con las cifras de <code>@minka/rules</code> (<code>dashboard.ts</code>). <code>Grid layout</code> sigue los cortes de web por ancho de ventana: <code>quarters</code> 4 → 2 (menos de 1024) → 1 (menos de 640); <code>thirds</code> y <code>main-aside</code> se apilan bajo 1024. En teléfono todo queda en una columna.</p>
+                </aside>
             </section>
             <section class="doc-section" id="dist-tarjeta">
                 <h2>4. Anatomía de tarjeta</h2>
@@ -241,6 +253,10 @@
                         </ul>
                     </article>
                 </div>
+                <aside class="note">
+                    <strong>Mobile</strong>
+                    <p><code>Panel</code> con <code>title</code>, <code>action</code>, <code>metrics</code> y <code>footer</code> (enlace «Ver todo ›»).</p>
+                </aside>
             </section>
             <section class="doc-section" id="dist-lista">
                 <h2>5. Páginas de lista</h2>
@@ -290,6 +306,10 @@
                         </ul>
                     </article>
                 </div>
+                <aside class="note">
+                    <strong>Mobile</strong>
+                    <p>La barra de <code>FilterBar</code> se apila (buscador, filtros y <code>actions</code>). Cada fila es una tarjeta (<code>CollectionView</code>) con sus acciones: «Ver programa» abre un <code>Dialog</code> y «Editar perfil» abre el perfil del organizador. «Nuevo organizador» abre el formulario en un <code>Dialog</code>. <code>Pagination</code> con <code>pageSize</code>, <code>total</code> y <code>onPageSizeChange</code> muestra «Filas por página» y «1–10 de N». Sin exportar CSV: en el teléfono no hay dónde abrir el archivo de forma útil y el panel web ya lo ofrece.</p>
+                </aside>
             </section>
             <section class="doc-section" id="dist-formulario">
                 <h2>6. Páginas de formulario</h2>
@@ -341,6 +361,10 @@
                         </ul>
                     </article>
                 </div>
+                <aside class="note">
+                    <strong>Mobile</strong>
+                    <p>Nuevo evento y Perfil del organizador: secciones en <code>Panel</code> con su línea de ayuda, campos en <code>Grid layout="fields"</code> (una columna en teléfono, dos desde 768 px), asterisco con <code>required</code> en <code>Input</code>, <code>SearchSelect</code> y <code>ScheduleField</code>, y <code>FormFooter</code> con «Descartar» y la acción principal (apilado en teléfono). Al publicar se vuelve a la lista con «Evento publicado.».</p>
+                </aside>
             </section>
             <section class="doc-section" id="dist-lista-en-tarjeta">
                 <h2>7. Listas dentro de tarjetas</h2>
@@ -387,6 +411,10 @@
                         </ul>
                     </article>
                 </div>
+                <aside class="note">
+                    <strong>Mobile</strong>
+                    <p>Igual que web: <code>BreakdownList</code> (etiqueta, valor, barra y porcentaje) dentro de <code>Panel</code> para «Por disciplina», «Por ciudad» y «Por estado».</p>
+                </aside>
             </section>
 
             <section class="doc-section" id="acceso">

@@ -28,7 +28,7 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 
 | # | Nombre | Variantes y props principales |
 | --- | --- | --- |
-| 1 | `Button` | `variant`: primary, secondary, outline, ghost, danger. `size`: sm, md, lg. `loading`, `disabled`, `leadingIcon`, `fullWidth`. Con `href` es un enlace con el mismo aspecto; `linkAs`, y `target`/`rel` solo en modo enlace |
+| 1 | `Button` | `variant`: primary, secondary, outline, ghost, danger. `size`: sm, md, lg. `loading`, `disabled`, `leadingIcon`, `fullWidth`, `compact="mobile"` (solo ícono en teléfonos). Con `href` es un enlace con el mismo aspecto; `linkAs`, y `target`/`rel` solo en modo enlace |
 | 2 | `IconButton` | `icon`, `label` (accesible), `variant`, `size`. Con `href` (+ `linkAs`) es un enlace |
 | 3 | `Link` | `href`, `tone`: brand, muted. `external`, `linkAs` |
 | 4 | `Input` | `type`, `size`, `invalid`, `disabled`, `leading`, `trailing` |
@@ -99,8 +99,8 @@ Secciones completas que componen moléculas y átomos. **Son genéricos: reciben
 
 | Nombre | Para qué sirve | Props principales |
 | --- | --- | --- |
-| `Navbar` | Barra superior | `brand`, `leading` (por ejemplo volver), `items` (`label`, `href`, `current`), `actions`, `onMenu` en pantallas pequeñas |
-| `Sidebar` | Navegación lateral | `sections` (`title`, `items` con `id`, `label`, `icon`, `href`, `current`, `badge`), `collapsed` (`true` o `'auto'`: riel en tablet), `header`, `footer` |
+| `Navbar` | Barra superior | `brand`, `brandOn` (`'compact'`: solo sin barra lateral), `leading` (por ejemplo volver), `items` (`label`, `href`, `current`), `actions`, `onMenu` en pantallas pequeñas |
+| `Sidebar` | Navegación lateral | `sections` (`title`, `items` con `id`, `label`, `icon`, `href`, `current`, `badge`), `collapsed` (`true` o `'auto'`: riel en tablet), `header`, `footer`, `account` (`name`, `detail`, `avatarUrl`: fija al pie) |
 | `TabBar` | Destinos principales en móvil | `items` (`id`, `label`, `icon`, `badge`, `href`), `value`, `onChange` |
 | `Footer` | Pie de página | `brand`, `columns` (`title`, `links`), `legal` |
 | `Hero` | Bloque de bienvenida | `title`, `description`, `actions`, `media`, `align` |
@@ -125,17 +125,18 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `DashboardShell` | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
 | `AppSidebar` | `Sidebar` con `collapsed="auto"`, `Logo` y los destinos del rol |
 | `AppTabBar` | `TabBar` con los destinos del rol |
-| `AppTopBar` | `Navbar` con `IconButton` para volver, el título, `Button` «Nuevo evento» y el menú de la cuenta |
+| `AppTopBar` | `Navbar` con `leading` (volver), `brandOn="compact"`, `Button` «Nuevo evento» (`compact="mobile"`) y el menú de la cuenta; sin título (va en el `PageHeader`) |
 | `AccountMenu` | `DropdownMenu` con `Avatar`, nombre y rol en `header`, perfil y cierre de sesión |
 | `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka |
 | `EventsTable` (`/dashboard/eventos`) y `UsersTable` (`/dashboard/usuarios`) | Patrón de lista: `Panel` con `FilterBar` (buscador, filtros, «Exportar CSV», «Nuevo …»), `DataTable` con acciones por fila, `Pagination` con filas por página; «Ver programa» abre un `Drawer`, «Nuevo organizador» un `Dialog` |
-| `DashboardView` (`/dashboard`) | `Grid` (`quarters`, `main-aside`, `thirds`) con `StatCard`, `Panel`, `BreakdownList`, `DataTable` y `Timeline`; `PeriodSelect` (un `Select`) en las acciones del `PageHeader` |
+| `EventsListView` y `UsersListView` (Mobile) | El mismo patrón con `CollectionView` de tarjetas en lugar de tabla y sin «Exportar CSV»; «Ver programa» abre un `Dialog` |
+| `DashboardView` (`/dashboard`) / `DashboardHome` (Mobile) | `Grid` (`quarters`, `main-aside`, `thirds`) con `StatCard`, `Panel`, `BreakdownList`, `DataTable` y `Timeline`; `PeriodSelect` (un `Select`) en las acciones del `PageHeader` |
 | `OrganizerPublicProfile` | `Surface`, `Avatar`, `Heading`, `Link`, `Panel` y `EventList` |
 | `DashboardShell` (Web) / `AppDashboardLayout` (Mobile) | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
 | `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |
 | `ProfileHistory` | `Panel` con `Timeline`, `EmptyState`, `Alert` y «Ver cambios anteriores» |
 | `ProfileCompletionNotice` | `Alert` de aviso con `Button` «Completar perfil» |
-| `EventCard`, `EventList`, `UsersPanel` | `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |
+| `EventCard`, `EventList` | `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |
 | `EventForm`, `OrganizerForm`, `OrganizerProfileForm`, `AuthForm` | `FormField`, `Input`, `Textarea`, `Stack`, `Inline`, `Alert` |
 | `EventProgramDetails`, `DisciplineSelect` | `Accordion`, `Surface`, `Time`, `Link`, `SearchSelect` |
 
@@ -147,7 +148,7 @@ Genéricas, con zonas por props:
 - `AuthLayout`: `brand`, `title`, `description`, `media` y el formulario como hijo.
 - `FormLayout`: `title`, `description`, `aside`.
 
-Mobile implementa `DashboardLayout` (`topbar`, `sidebar`, `tabbar`, `wideFrom`) y `AuthLayout` (`brand`, `tagline`, `footnote`) con los mismos nombres.
+Mobile implementa `DashboardLayout` (`topbar`, `header`, `sidebar`, `tabbar`, `wideFrom`) y `AuthLayout` (`brand`, `tagline`, `footnote`) con los mismos nombres.
 
 ## Utilidades
 
@@ -158,4 +159,6 @@ Mobile implementa `DashboardLayout` (`topbar`, `sidebar`, `tabbar`, `wideFrom`) 
 
 Cómo se arman las pantallas del panel con estos componentes: [patrones.html](patrones.html#dist-shell) (shell, cabecera de página, grilla del dashboard, anatomía de tarjeta, páginas de lista, páginas de formulario y listas dentro de tarjetas).
 
-Campo obligatorio: la etiqueta de `Input`, `SearchSelect` y `Label` muestra el asterisco con CSS (`content: "*" / ""`), así no cambia el nombre accesible del campo.
+Campo obligatorio: la etiqueta de `Input`, `SearchSelect` y `Label` muestra el asterisco con CSS (`content: "*" / ""`), así no cambia el nombre accesible del campo. En Mobile, `required` en `Input`, `SearchSelect` y `ScheduleField` agrega « *» con la etiqueta accesible «, obligatorio».
+
+Mobile: `Grid layout` decide por el ancho de la ventana (`useWindowDimensions`), con los mismos cortes que las media queries de web; `pageRange`/`pageSlice` (`molecules/Pagination`) paginan en el cliente.

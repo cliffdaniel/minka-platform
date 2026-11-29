@@ -14,11 +14,11 @@ Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña
 
 El alta pública crea únicamente runners. El super administrador inicial se habilita con `MINKA_ADMIN_PASSWORD`. Web guarda la sesión en una cookie `HttpOnly` y Mobile usa el almacén seguro del dispositivo. El cierre de sesión revoca el token en el backend.
 
-Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado para super administradores. Web ofrece sidebar, rail o pestañas según el tamaño. Mobile usa una barra superior y pestañas con áreas seguras. El menú de cuenta contiene el cierre de sesión y da acceso al perfil del organizador.
+Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado para super administradores. Web ofrece sidebar, rail o pestañas según el tamaño. Mobile usa en teléfonos una barra superior y pestañas con áreas seguras, y en tabletas (768 px o más) la barra lateral con las secciones «General», «Organización» y «Administración» y la cuenta al pie. El menú de cuenta contiene el cierre de sesión y da acceso al perfil del organizador.
 
-### Inicio (web)
+### Inicio (Web y Mobile)
 
-El inicio del dashboard muestra, para el periodo elegido arriba a la derecha («Próximos 30 días», «Este año» o «Todo», en `?periodo=`):
+El inicio del dashboard muestra, para el periodo elegido arriba a la derecha («Próximos 30 días», «Este año» o «Todo»; en Web va en `?periodo=` y en Mobile es estado de la pantalla):
 - **Indicadores:** eventos del periodo, próximos, disciplinas y el próximo evento.
 - **Próximos eventos y desglose por disciplina.**
 - **Desgloses por ciudad y por estado**, más una tarjeta según el rol:
@@ -30,11 +30,11 @@ El inicio del dashboard muestra, para el periodo elegido arriba a la derecha («
   - super administrador: eventos y cuentas nuevas;
   - runner: eventos publicados.
 
-Los eventos y las cuentas del panel del super administrador traen `createdAt`.
+Los eventos y las cuentas del panel del super administrador traen `createdAt`. Las cifras salen de `@minka/rules` (`dashboard.ts`), compartido por Web y Mobile. En Mobile la tabla de eventos del periodo es una lista de tarjetas y todo va en una columna en teléfonos.
 
 ## Publicación de eventos deportivos
 
-«Nuevo evento» abre el formulario en una pantalla propia en Web y Mobile. En Web el formulario va en secciones (Datos generales, Horarios y Modalidades) con el pie «Descartar» y «Publicar evento»; al publicar vuelve a la lista de eventos con el aviso «Evento publicado.». El perfil del organizador sigue el mismo patrón, con el logo en una tarjeta lateral y «Descartar» para volver a lo último guardado. Se registran el nombre, la disciplina, la ciudad, el lugar de inicio y la fecha y hora de inicio. La llegada y la fecha y hora de fin son opcionales. Un evento puede durar horas o abarcar varios días. El autor se toma de la sesión.
+«Nuevo evento» abre el formulario en una pantalla propia en Web y Mobile. En Web el formulario va en secciones (Datos generales, Horarios y Modalidades) con el pie «Descartar» y «Publicar evento»; al publicar vuelve a la lista de eventos con el aviso «Evento publicado.». Mobile usa las mismas secciones y el mismo pie, con los campos en una columna en teléfonos y en dos en tabletas. El perfil del organizador sigue el mismo patrón, con el logo en una tarjeta lateral y «Descartar» para volver a lo último guardado. Se registran el nombre, la disciplina, la ciudad, el lugar de inicio y la fecha y hora de inicio. La llegada y la fecha y hora de fin son opcionales. Un evento puede durar horas o abarcar varios días. El autor se toma de la sesión.
 
 Cada modalidad puede indicar su nombre, categorías, salida, llegada, fechas y horas propias y un enlace a un trayecto público de Garmin Connect. Sin horario de inicio o lugar propio se usan los datos generales correspondientes. Si se indica fin para el evento, la programación de sus modalidades debe quedar dentro de ese intervalo. Web y Mobile muestran los detalles y enlaces en el listado del rol. El horario se captura con el calendario y el selector de hora de Minka y se muestra en hora de Perú. Se puede escribir la fecha u hora directamente. La disciplina usa un selector autocompletable con búsqueda local.
 
@@ -92,7 +92,7 @@ La página muestra:
 
 Al compartir la página (WhatsApp, redes, Slack) se ve una vista previa con título, descripción e imagen de 1200 × 630: logo o iniciales, nombre, ciudad y cantidad de próximos eventos. Los enlaces son absolutos con `MINKA_SITE_URL`. Los datos del perfil del organizador son públicos; el correo de acceso nunca se muestra. Si un organizador no guardó perfil, se usan el nombre y la ciudad de su cuenta. El logo se sirve como imagen con URL versionada, para que se guarde en caché y se actualice al cambiarlo.
 
-## Listas de eventos y de usuarios (web)
+## Listas de eventos y de usuarios (Web y Mobile)
 
 `/dashboard/eventos` y `/dashboard/usuarios` siguen el patrón de lista:
 - Una barra de herramientas: buscador a la izquierda; filtros y acciones a la derecha.
@@ -106,7 +106,7 @@ En móvil la barra se apila y cada fila se muestra como tarjeta, con sus accione
 | Eventos | Título, ciudad u organizador | Disciplina, Estado | Evento, Disciplina, Fecha (hora de Perú), Ciudad, Organizador (enlace a su página pública), Estado | «Ver programa» abre un panel lateral con el horario, las modalidades y las rutas. «Nuevo evento» (organizador y super admin) lleva a su página. |
 | Usuarios (super admin) | Nombre, correo u organización | Rol | Nombre (con la organización debajo), Correo, Rol | «Editar perfil» en cada organizador. «Nuevo organizador» abre un diálogo con el alta; al crearla se cierra y la lista se actualiza. |
 
-Las dos listas tienen «Exportar CSV», que descarga las filas filtradas (UTF-8, compatible con Excel). Si los filtros no dejan resultados, se muestra un estado vacío con «Limpiar filtros». El formulario «Crear evento» ya no está junto al listado: vive en `/dashboard/eventos/nuevo`.
+En Web las dos listas tienen «Exportar CSV», que descarga las filas filtradas (UTF-8, compatible con Excel). Mobile no exporta: en el teléfono no hay dónde abrir el archivo de forma útil y el panel web ya lo ofrece. En Mobile «Ver programa» abre un diálogo en lugar del panel lateral. Si los filtros no dejan resultados, se muestra un estado vacío con «Limpiar filtros». El formulario «Crear evento» ya no está junto al listado: vive en `/dashboard/eventos/nuevo`.
 
 ## Validación de formularios
 

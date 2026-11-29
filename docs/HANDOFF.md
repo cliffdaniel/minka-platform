@@ -291,9 +291,24 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
   - Sin desborde horizontal a 1440 ni a 390 px en ninguna pantalla.
   - Capturas referencia | Minka de los siete patrones en el scratchpad de la sesión (`layout/final/`).
 - **Pendiente:**
-  - Mobile nativo no adoptó estos patrones: la tarea era web.
+  - Mobile nativo adoptó los patrones después (sección siguiente).
   - Selección por casillas solo cuando exista una acción masiva.
   - Notificaciones solo cuando exista la función.
+
+## Distribución en Mobile (2026-11-29)
+- **Lógica compartida:** el cálculo del dashboard (periodos, próximos eventos, desgloses, eventos por mes, perfil completo y actividad reciente) y la búsqueda sin tildes (`matchesQuery`) pasaron a `@minka/rules` (`dashboard.ts`, `search.ts`, con pruebas `node:test`). Web los reexporta desde `dashboard-metrics.ts` y `event-program.ts`; su prueba de Vitest se movió al paquete. Sin cambios en el lockfile.
+- **Componentes genéricos de Mobile (cambio de Design System):** `Grid layout` (`quarters`, `thirds`, `main-aside`, `fields`, por ancho de ventana) y `GridItem span="full"`; `Panel` con `metrics` y `footer`; moléculas nuevas `BreakdownList` y `FormFooter`; `Pagination` con `pageSize`, `total` y `onPageSizeChange` (más `pageRange` y `pageSlice`); `FilterBar actions`; `Sidebar account`; `Navbar leading` y `brandOn`; `Button compact="mobile"`; `DashboardLayout header`; `required` en `Input`, `SearchSelect` y `ScheduleField`.
+- **Producto:**
+  - shell: `TopBar` sin título; `AppSidebar` con secciones «General», «Organización» y «Administración» y la cuenta al pie (tableta).
+  - `PageHeader` en Inicio (con `PeriodSelect`), Eventos, Usuarios, Nuevo evento y los perfiles.
+  - `DashboardHome`: las cuatro filas de web.
+  - listas `EventsListView` y `UsersListView`: tarjetas, «Ver programa» en `Dialog`, «Nuevo organizador» en `Dialog`, «Limpiar filtros», filas por página y sin CSV.
+  - formularios en secciones con `FormFooter`.
+- **Componentes eliminados:** `DashboardHero`, `DashboardOverview`, `EventPanel` y `UsersPanel` (y sus historias). Sus pruebas pasaron a `UsersListView`.
+- **Verificación:** `npm run verify` 14/14 (rules 24, web 69, backend 40, mobile 509) antes de la instrucción del usuario de no hacer más pruebas en mobile. Después, solo `lint` y `typecheck`. Android compiló e instaló (`BUILD SUCCESSFUL`), pero **no hubo revisión visual**: sin capturas en Android ni en iOS.
+- **Pendiente:**
+  - revisar en emulador o dispositivo, en teléfono y en tableta;
+  - actualizar la referencia de `minka-web` en la plataforma (la actualiza la sesión principal tras fusionar su rama).
 
 ## Pruebas ejecutadas
 
