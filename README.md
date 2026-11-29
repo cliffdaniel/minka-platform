@@ -22,6 +22,7 @@ La [biblioteca de diagramas](docs/diagramas/index.html) reúne la arquitectura y
 - [Docker Compose](https://docs.docker.com/compose/) >= 2
 - [Git](https://git-scm.com/) >= 2.20
 - [Make](https://www.gnu.org/software/make/)
+- [Node.js](https://nodejs.org/) 22.20 (la versión de `.nvmrc`; mobile exige 22.13 o posterior) y npm 10.9
 
 ## Setup inicial
 
@@ -68,7 +69,22 @@ git push -u origin main
 git clone --recurse-submodules https://github.com/YOUR_GITHUB_USERNAME/minka-platform.git
 cd minka-platform
 make init
+nvm use        # Node de .nvmrc
+npm ci         # instala las tres apps desde el único package-lock.json de la raíz
 ```
+
+## Monorepo con Turborepo
+
+La plataforma es un workspace de npm con [Turborepo](https://turborepo.dev/): `minka-backend`, `minka-web` y `minka-mobile` (paquete `MinkaApp`) se instalan juntos desde la raíz con un solo `package-lock.json`. Las apps ya no tienen lockfile propio.
+
+```bash
+npm run verify                              # lint, typecheck, test y build de las tres apps
+npx turbo run test --filter=minka-web       # una sola app
+npx turbo run lint test --filter=MinkaApp   # mobile
+npm run dev -w minka-web                    # un script de una app
+```
+
+Turborepo guarda en caché el resultado de cada tarea (`.turbo/`): si una app no cambió, sus tareas no se vuelven a ejecutar. Las imágenes Docker se construyen desde la raíz y cada Dockerfile recorta el workspace con `turbo prune`.
 
 ## Comandos
 
@@ -139,6 +155,10 @@ El Metro Bundler corre dentro de Docker en el puerto `8081`. Para conectar tu di
 ```
 minka-platform/
 ├── .gitmodules            ← URLs de los tres submodules
+├── package.json           ← Workspace de npm y scripts de Turborepo
+├── package-lock.json      ← Único lockfile de las tres apps
+├── turbo.json             ← Tareas de Turborepo (lint, typecheck, test, build)
+├── .nvmrc / .npmrc        ← Versión de Node y legacy-peer-deps
 ├── docker-compose.yml     ← Orquestación producción
 ├── docker-compose.dev.yml ← Overrides desarrollo (hot reload)
 ├── .env.example           ← Template de variables de entorno

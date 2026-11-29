@@ -11,7 +11,7 @@ Verificado el 2026-11-27 ejecutando los comandos de CONTRIBUTING.md.
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
-Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienvenida, publicación de eventos con múltiples modalidades, perfil del organizador con logo y catálogos Storybook. Desde el 2026-11-28 todas las pantallas (navegación incluida) se arman con los componentes del catálogo.
+Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienvenida, publicación de eventos con múltiples modalidades, perfil del organizador con logo y catálogos Storybook. Desde el 2026-11-28 la plataforma es un workspace de npm con Turborepo (un solo lockfile en la raíz; `npm run verify` verifica las tres apps con caché) y todas las pantallas (navegación incluida) se arman con los componentes del catálogo.
 
 En progreso: rediseño de los controles de formulario (ver HANDOFF.md).
 

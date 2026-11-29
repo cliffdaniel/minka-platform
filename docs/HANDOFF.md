@@ -125,6 +125,58 @@ Decisiones abiertas:
   - **Base del servidor:** pendiente correr el comando dentro del contenedor, primero sin `--apply`.
 
 
+## El super administrador ve y edita perfiles de organizadores (2026-11-28)
+- **Backend:** `GET`/`PUT /api/users/{id}/organizer-profile`, solo para el super administrador.
+  - Usa los casos de uso `GetOrganizerProfile` (con `isOrganizer`) y `SaveOrganizerProfile`.
+  - Responde 404 si la cuenta no es de organizador.
+  - La ruta está separada de `/me/profile` para que `me` no choque con el UUID.
+- **Web:** en Usuarios, «Editar perfil» abre `/dashboard/usuarios/{id}/perfil-organizador`, que reusa el formulario con la acción `submitOrganizerProfileAsAdmin`.
+- **Mobile:** pantalla `ManagedOrganizerProfile`.
+
+## Auditoría de cambios del perfil (2026-11-28)
+- **Tabla `organizer_profile_changes`** (migración `CreateOrganizerProfileChanges1795566000000`):
+  - guarda quién editó (`editorId`, y `editorName` y `editorRole` tal como eran);
+  - guarda qué campos cambiaron, en `changes` (jsonb), y `changedAt`.
+- **Al guardar:**
+  - el perfil y el registro van en la misma transacción;
+  - bloquea la cuenta del organizador, para que los guardados simultáneos se encadenen;
+  - el primer guardado se compara contra los valores iniciales de la cuenta.
+- **Quién ve el historial:** el organizador ve el de su perfil, sin el ID interno de otras cuentas; el super administrador ve el de cualquier organizador.
+
+## Paginación del historial del perfil (2026-11-28)
+- **Endpoints:** los dos endpoints de historial aceptan `?cursor=&limit=` (20 por defecto, máximo 50) y responden `{ items, nextCursor }`.
+- **Cursor:** la columna `sequence` (identity). La migración `AddOrganizerProfileChangeSequence1795567000000` numera por fecha los registros existentes.
+- **Web y Mobile:** botón «Ver cambios anteriores», con reintento si falla.
+
+## Turborepo: workspace de npm con un solo lockfile (2026-11-28)
+Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron los de cada app, se instala siempre desde la plataforma y Docker construye desde la raíz con `turbo prune`.
+
+- **Raíz:**
+  - `package.json`: workspaces `minka-backend`, `minka-web` y `minka-mobile` (paquete `MinkaApp`); `turbo` 2.11.13; `packageManager` npm@10.9.3; scripts `lint`, `typecheck`, `test`, `build` y `verify`.
+  - `turbo.json`: `lint`, `typecheck`, `test` y `build`; salidas `dist/**` y `.next/**` sin `.next/cache/**`; `NEXT_PUBLIC_API_URL` en `build`.
+  - `.npmrc` con `legacy-peer-deps`, `.nvmrc` 22.20.0 (el Node 22.12 del sistema no sirve para mobile), `.dockerignore`; `.gitignore` agrega `.turbo`.
+  - `make install` y `make verify`.
+- **Lockfile sembrado con las versiones de antes:**
+  - Un `npm install` normal en la raíz habría cambiado 592 versiones transitivas. Por ejemplo, axe-core 4.11.1 → 4.14.1 rompía 29 historias de web por una regla nueva.
+  - El lockfile raíz se armó fusionando los tres lockfiles originales: mobile entero en la raíz, y web y backend comparten solo los paquetes idénticos; lo demás queda en `minka-web/node_modules` y `minka-backend/node_modules`. Después `npm install --package-lock-only` completó lo que faltaba.
+  - Resultado: 0 cambios en dependencias directas y 2 transitivas de desarrollo en web (`@adobe/css-tools` 4.4.4 → 4.5.0 y `react-docgen` 8.0.4 → 8.0.3 de Storybook). Hay una sola copia de React 19.2.3 y de React Native 0.84.1.
+- **Backend:** dejó de versionar `node_modules` (36.611 archivos rastreados desde el commit inicial). Se quitó `baseUrl` de `tsconfig.json`, que TypeScript 6 depreca.
+- **Web:**
+  - script `typecheck`;
+  - `.storybook/main.ts` resuelve el framework y los addons con ruta absoluta (`getAbsolutePath`), porque el paquete `storybook` quedó compartido en la raíz y desde ahí no veía `@storybook/nextjs`;
+  - Dockerfile con `turbo prune`; el servidor standalone queda en `minka-web/server.js`.
+- **Mobile:**
+  - `android/settings.gradle` y `android/app/build.gradle` resuelven `@react-native/gradle-plugin`, `react-native`, `@react-native/codegen` y `cli.js` con `node --print require.resolve(...)`, así funcionan en el workspace y con la app clonada sola;
+  - `metro.config.js` vigila la raíz (`watchFolders`);
+  - el `Podfile` ya resolvía con `require.resolve`, pero `pod install` no se probó (requiere macOS).
+- **Docker:** los tres Dockerfiles construyen desde la raíz (`docker build -f minka-*/Dockerfile .`) con `turbo prune <paquete> --docker`. En `docker-compose.yml` y `docker-compose.dev.yml` el contexto pasa a ser `.`, y los montajes de desarrollo van a `/app/minka-*`. No cambiaron puertos, volúmenes ni variables.
+- **Comandos:**
+  - `npm ci` y `npm run verify` en la raíz;
+  - `npx turbo run test --filter=minka-web`;
+  - dependencias nuevas con `npm install <paquete> -w <paquete>`.
+
+## Pruebas ejecutadas
+
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
 
 ## Pendiente, por orden

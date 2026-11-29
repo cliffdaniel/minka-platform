@@ -1,0 +1,22 @@
+# Contexto de build = raíz de la plataforma. Solo entra el código fuente.
+**/node_modules
+**/.git
+.git
+**/.turbo
+**/.next
+**/dist
+**/storybook-static
+**/test-results
+**/playwright-report
+**/coverage
+minka-backend/storage
+minka-mobile/android/build
+minka-mobile/android/app/build
+minka-mobile/android/.gradle
+minka-mobile/android/app/.cxx
+minka-mobile/ios/Pods
+minka-mobile/ios/build
+**/.env
+**/.env.*
+!**/.env.example
+docs

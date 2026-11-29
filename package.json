@@ -1,0 +1,23 @@
+{
+  "name": "minka-platform",
+  "private": true,
+  "packageManager": "npm@10.9.3",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "minka-backend",
+    "minka-web",
+    "minka-mobile"
+  ],
+  "scripts": {
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "build": "turbo run build",
+    "verify": "turbo run lint typecheck test build"
+  },
+  "devDependencies": {
+    "turbo": "2.11.13"
+  }
+}

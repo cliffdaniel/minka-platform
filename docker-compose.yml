@@ -21,8 +21,9 @@ services:
 
   minka-backend:
     build:
-      context: ./minka-backend
-      dockerfile: Dockerfile
+      # Contexto = raíz del workspace de Turborepo; el Dockerfile recorta con turbo prune.
+      context: .
+      dockerfile: minka-backend/Dockerfile
     container_name: minka-backend
     restart: unless-stopped
     environment:
@@ -46,8 +47,9 @@ services:
 
   minka-web:
     build:
-      context: ./minka-web
-      dockerfile: Dockerfile
+      # Contexto = raíz del workspace de Turborepo; el Dockerfile recorta con turbo prune.
+      context: .
+      dockerfile: minka-web/Dockerfile
     container_name: minka-web
     restart: unless-stopped
     environment:
@@ -65,8 +67,9 @@ services:
 
   minka-mobile-metro:
     build:
-      context: ./minka-mobile
-      dockerfile: Dockerfile
+      # Contexto = raíz del workspace de Turborepo; el Dockerfile recorta con turbo prune.
+      context: .
+      dockerfile: minka-mobile/Dockerfile
     container_name: minka-mobile-metro
     restart: unless-stopped
     environment:
@@ -75,8 +78,8 @@ services:
       - "${METRO_PORT:-8081}:8081"
     volumes:
       # Hot reload: mount source for development
-      - ./minka-mobile:/app
-      - /app/node_modules
+      - ./minka-mobile:/app/minka-mobile
+      - /app/minka-mobile/node_modules
     depends_on:
       - minka-backend
     networks:

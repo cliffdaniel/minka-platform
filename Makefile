@@ -1,4 +1,4 @@
-.PHONY: help init up up-dev down build logs ps shell-backend shell-web clean
+.PHONY: help init install verify up up-dev down build logs ps shell-backend shell-web clean
 
 # Default target
 help:
@@ -6,6 +6,8 @@ help:
 	@echo "  Minka Platform — Comandos disponibles"
 	@echo "  ─────────────────────────────────────"
 	@echo "  make init          Inicializa/actualiza git submodules y copia .env"
+	@echo "  make install       Instala las tres apps desde el lockfile de la raíz (npm ci)"
+	@echo "  make verify        lint, typecheck, test y build de las tres apps con Turborepo"
 	@echo "  make up            Levanta todos los servicios en producción"
 	@echo "  make up-dev        Levanta todos los servicios en modo desarrollo (hot reload)"
 	@echo "  make down          Detiene y elimina los contenedores"
@@ -33,6 +35,14 @@ init:
 	else \
 		echo "  .env ya existe, omitiendo."; \
 	fi
+
+# Instala las tres apps desde el único lockfile de la raíz
+install:
+	npm ci
+
+# Verifica las tres apps con Turborepo (usa la caché de lo que no cambió)
+verify:
+	npm run verify
 
 # Levanta todos los servicios (producción)
 up:

@@ -4,28 +4,30 @@
 services:
   minka-backend:
     build:
-      context: ./minka-backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: minka-backend/Dockerfile
       target: deps
+    working_dir: /app/minka-backend
     command: npm run start:dev
     environment:
       NODE_ENV: development
     volumes:
-      - ./minka-backend:/app
-      - /app/node_modules
+      - ./minka-backend:/app/minka-backend
+      - /app/minka-backend/node_modules
 
   minka-web:
     build:
-      context: ./minka-web
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: minka-web/Dockerfile
       target: deps
+    working_dir: /app/minka-web
     command: npm run dev
     environment:
       NODE_ENV: development
     volumes:
-      - ./minka-web:/app
-      - /app/node_modules
-      - /app/.next
+      - ./minka-web:/app/minka-web
+      - /app/minka-web/node_modules
+      - /app/minka-web/.next
 
   minka-mobile-metro:
     environment:
