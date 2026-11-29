@@ -95,11 +95,12 @@ export const breakdown = <T>(
 
 /** Eventos por mes en los próximos `months` meses (incluido el actual), con todos los meses aunque estén vacíos. */
 export const eventsByMonth = (events: readonly Pick<DashboardEvent, 'date'>[], now: number, months = 3): Breakdown[] => {
+    // Los meses salen del mes de Lima de `now`, no del mes UTC: de 19:00 a 24:00 en Lima ya es el día siguiente en UTC.
+    const [year, month] = limaMonth(now).split('-').map(Number);
     const keys = Array.from({ length: months }, (_, index) => {
-        const date = new Date(now);
-        date.setUTCDate(1);
-        date.setUTCMonth(date.getUTCMonth() + index);
-        return limaMonth(date.getTime());
+        const offset = month - 1 + index;
+        const keyYear = year + Math.floor(offset / 12);
+        return `${keyYear}-${String((offset % 12) + 1).padStart(2, '0')}`;
     });
     const counts = keys.map((key) => events.filter((event) => limaMonth(Date.parse(event.date)) === key).length);
     const total = counts.reduce((sum, count) => sum + count, 0);

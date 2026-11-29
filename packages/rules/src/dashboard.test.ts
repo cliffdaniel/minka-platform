@@ -70,6 +70,14 @@ describe('dashboard metrics', () => {
         assert.deepEqual(months.map(({ label, count }) => [label, count]), [['Marzo de 2027', 1], ['Abril de 2027', 0], ['Mayo de 2027', 2]]);
     });
 
+    it('starts the months from the Lima month, also in the Lima evening', () => {
+        // 15 de diciembre, 21:00 en Lima = 16 de diciembre, 02:00 UTC.
+        const evening = Date.parse('2027-12-16T02:00:00Z');
+        assert.deepEqual(eventsByMonth([], evening).map(({ id }) => id), ['2027-12', '2028-01', '2028-02']);
+        // 31 de enero, 22:00 en Lima: el siguiente mes es febrero aunque en UTC ya sea 1 de febrero.
+        assert.deepEqual(eventsByMonth([], Date.parse('2028-02-01T03:00:00Z'), 2).map(({ id }) => id), ['2028-01', '2028-02']);
+    });
+
     it('turns what is missing into a completeness percentage', () => {
         assert.equal(profileCompleteness([]), 100);
         assert.equal(profileCompleteness(['logo']), 75);
