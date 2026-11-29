@@ -20,12 +20,12 @@
     <main class="page">
         <div class="page-heading">
             <h1>Arquitectura de Minka</h1>
-            <p>Servicios y conexiones definidos en Docker Compose con los puertos de desarrollo habituales.</p>
+            <p>Servicios y conexiones definidos en Docker Compose, en la red <code>minka-network</code> y con los puertos de desarrollo habituales, y cómo se organiza el código en el workspace.</p>
         </div>
 
         <figure class="diagram-panel">
             <div class="diagram-stage diagram-stage-flow" tabindex="0" role="region" aria-label="Diagrama de servicios">
-                <img src="recursos/arquitectura.svg" alt="El navegador se conecta a Next.js, que consulta NestJS. Mobile consulta NestJS y recibe el bundle de Metro en desarrollo. NestJS accede a PostgreSQL mediante TypeORM y la base persiste sus datos en postgres_data.">
+                <img src="recursos/arquitectura.svg" alt="El navegador se conecta a Next.js, que consulta NestJS, y descarga los logos de organizadores desde NestJS. Mobile consulta NestJS y recibe el bundle de Metro en desarrollo. NestJS accede a PostgreSQL mediante TypeORM, guarda los logos en el volumen backend_storage y la base persiste sus datos en postgres_data.">
             </div>
             <figcaption class="diagram-links">
                 <a href="recursos/arquitectura.svg">Abrir a tamaño completo</a>
@@ -33,18 +33,50 @@
             </figcaption>
         </figure>
 
+        <section class="notes" aria-labelledby="workspace">
+            <h2 id="workspace">Workspace y build</h2>
+            <p>La plataforma es un workspace de npm con Turborepo: un solo <code>package-lock.json</code> en la raíz, Node de <code>.nvmrc</code> y las tareas definidas en <code>turbo.json</code>.</p>
+        </section>
+
+        <figure class="diagram-panel">
+            <div class="diagram-stage diagram-stage-flow" tabindex="0" role="region" aria-label="Diagrama del workspace">
+                <img src="recursos/workspace.svg" alt="El workspace minka-platform tiene un lockfile único, turbo.json y .nvmrc. El paquete @minka/rules en packages/rules se compila primero y lo usan minka-backend, minka-web y minka-mobile. Backend y web generan sus imágenes Docker con turbo prune.">
+            </div>
+            <figcaption class="diagram-links">
+                <a href="recursos/workspace.svg">Abrir a tamaño completo</a>
+                <a href="recursos/workspace.mmd" download>Descargar fuente Mermaid</a>
+            </figcaption>
+        </figure>
+
+        <section class="notes" aria-labelledby="comandos">
+            <h2 id="comandos">Instalar y verificar</h2>
+            <ul>
+                <li><strong>Instalar.</strong> <code>npm ci</code> en la raíz, nunca dentro de una app. El <code>postinstall</code> compila <code>@minka/rules</code>.</li>
+                <li><strong>Verificar.</strong> <code>npx turbo run lint typecheck test build</code>; una app sola con <code>--filter=minka-backend</code>, <code>--filter=minka-web</code> o <code>--filter=MinkaApp</code>.</li>
+                <li><strong>Reglas compartidas.</strong> RUC, WhatsApp, redes sociales y lo que falta del perfil viven solo en <code>packages/rules</code>; backend, web y mobile las importan desde <code>@minka/rules</code>.</li>
+                <li><strong>Docker.</strong> Las imágenes se construyen desde la raíz: cada Dockerfile usa <code>turbo prune --docker</code> y solo incluye lo que su app necesita.</li>
+            </ul>
+        </section>
+
         <section class="notes" aria-labelledby="sesion">
             <h2 id="sesion">Sesión y autorización</h2>
             <ul>
                 <li><strong>Web.</strong> Next.js envía las credenciales a NestJS y guarda el token en una cookie <code>HttpOnly</code>.</li>
                 <li><strong>Mobile.</strong> La app llama a NestJS, guarda el token en el almacén seguro y lo envía en <code>Authorization</code>. En desarrollo, Android usa <code>10.0.2.2:4000</code> y el simulador iOS usa <code>127.0.0.1:4000</code>.</li>
-                <li><strong>Backend.</strong> NestJS valida la sesión y el rol antes de cargar el panel, administrar cuentas o publicar eventos. El backend local expone <a href="http://localhost:4000/api/docs">Swagger UI</a> y el <a href="http://localhost:4000/api/docs-json">JSON de OpenAPI</a>.</li>
+                <li><strong>Backend.</strong> NestJS valida la sesión y el rol antes de cargar el panel, administrar cuentas, editar perfiles o publicar eventos. La página y el logo de un organizador (<code>/api/organizers/:id</code>) son públicos. El backend local expone <a href="http://localhost:4000/api/docs">Swagger UI</a> y el <a href="http://localhost:4000/api/docs-json">JSON de OpenAPI</a>.</li>
             </ul>
         </section>
 
         <section class="notes" aria-labelledby="codigo">
             <h2 id="codigo">Organización del código</h2>
             <p>En Backend, los módulos agrupan el código por funcionalidad. El dominio define reglas y contratos, la aplicación aloja casos de uso, la infraestructura conecta TypeORM con PostgreSQL y las interfaces HTTP exponen los endpoints. Web y Mobile tienen sus propias capas de presentación y adaptadores de API.</p>
+            <ul>
+                <li><strong>users.</strong> Cuentas, perfil del organizador (propio en <code>/api/users/organizers/me/profile</code> y del super administrador en <code>/api/users/:id/organizer-profile</code>), historial de cambios paginado por cursor (<code>…/history?cursor=&amp;limit=</code>) y el puerto <code>FileStorage</code> con su adaptador <code>LocalFileStorage</code>.</li>
+                <li><strong>organizers.</strong> Página pública del organizador con sus eventos y su logo: <code>/api/organizers/:id</code> y <code>/api/organizers/:id/logo</code>.</li>
+                <li><strong>events.</strong> <code>EventPresenter</code> agrega a cada evento el resumen de su organizador.</li>
+                <li><strong>Mantenimiento.</strong> <code>npm run logos:clear-legacy</code> vacía los logos antiguos en base64 solo cuando el archivo ya está, idéntico, en el almacenamiento; simula si no se pasa <code>--apply</code>.</li>
+                <li><strong>Web.</strong> Página pública <code>/organizadores/[id]</code> y edición del perfil por el super administrador en <code>/dashboard/usuarios/[id]/perfil-organizador</code>.</li>
+            </ul>
         </section>
     </main>
 </body>

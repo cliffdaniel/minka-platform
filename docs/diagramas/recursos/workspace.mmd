@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph root["minka-platform"]
+        config["package-lock.json único · turbo.json · .nvmrc Node 22.20"]
+        rules["packages/rules · @minka/rules · RUC, WhatsApp, redes y perfil"]
+        subgraph apps["Submódulos"]
+            backend["minka-backend · NestJS"]
+            web["minka-web · Next.js"]
+            mobile["minka-mobile · paquete MinkaApp"]
+        end
+    end
+
+    images["Imágenes Docker de backend y web"]
+
+    config -.->|"npm ci en la raíz"| rules
+    rules -->|"se compila primero · ^build"| backend
+    rules -->|"^build"| web
+    rules -->|"^build"| mobile
+    backend -->|"turbo prune --docker"| images
+    web -->|"turbo prune --docker"| images

@@ -28,8 +28,8 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 
 | # | Nombre | Variantes y props principales |
 | --- | --- | --- |
-| 1 | `Button` | `variant`: primary, secondary, outline, ghost, danger. `size`: sm, md, lg. `loading`, `disabled`, `leadingIcon`, `fullWidth`. Con `href` es un enlace con el mismo aspecto |
-| 2 | `IconButton` | `icon`, `label` (accesible), `variant`, `size`. Con `href` es un enlace |
+| 1 | `Button` | `variant`: primary, secondary, outline, ghost, danger. `size`: sm, md, lg. `loading`, `disabled`, `leadingIcon`, `fullWidth`. Con `href` es un enlace con el mismo aspecto; `linkAs`, y `target`/`rel` solo en modo enlace |
+| 2 | `IconButton` | `icon`, `label` (accesible), `variant`, `size`. Con `href` (+ `linkAs`) es un enlace |
 | 3 | `Link` | `href`, `tone`: brand, muted. `external`, `linkAs` |
 | 4 | `Input` | `type`, `size`, `invalid`, `disabled`, `leading`, `trailing` |
 | 5 | `Textarea` | `rows`, `invalid`, `disabled`, `maxLength` con contador |
@@ -73,7 +73,7 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 | 43 | `Time` | fecha y hora en horario de Perú |
 | 44 | `ToggleButton` | `pressed`, `variant` |
 | 45 | `Tab` | `selected`, `disabled` |
-| 46 | `MenuItem` | `icon`, `tone`, `disabled`, `href` |
+| 46 | `MenuItem` | `icon`, `tone`, `disabled`, `href`, `linkAs` |
 | 47 | `ListItem` | `leading`, `trailing`, `selected` |
 | 48 | `Breadcrumb` | un tramo del camino, `current` |
 | 49 | `PaginationButton` | `page`, `current`, `disabled` |
@@ -130,6 +130,10 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka |
 | `DashboardHero`, `DashboardOverview` | `Hero` y `StatsGrid` |
 | `OrganizerPublicProfile` | `Surface`, `Avatar`, `Heading`, `Link`, `Panel` y `EventList` |
+| `DashboardShell` (Web) / `AppDashboardLayout` (Mobile) | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
+| `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |
+| `ProfileHistory` | `Panel` con `Timeline`, `EmptyState`, `Alert` y «Ver cambios anteriores» |
+| `ProfileCompletionNotice` | `Alert` de aviso con `Button` «Completar perfil» |
 | `EventCard`, `EventList`, `UsersPanel` | `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |
 | `EventForm`, `OrganizerForm`, `OrganizerProfileForm`, `AuthForm` | `FormField`, `Input`, `Textarea`, `Stack`, `Inline`, `Alert` |
 | `EventProgramDetails`, `DisciplineSelect` | `Accordion`, `Surface`, `Time`, `Link`, `SearchSelect` |

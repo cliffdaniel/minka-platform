@@ -84,14 +84,17 @@
                     <article class="spec">
                         <h3>Web</h3>
                         <p>
-                            En <code>minka-web</code>, ejecuta <code>npm run storybook</code>. Prueba la
-                            navegación con teclado y los tamaños de 390, 768 y 1440 px. Usa <code>npm run build-storybook</code> para generar una copia estática.
+                            Instala una vez desde la raíz de <code>minka-platform</code> con <code>npm ci</code>
+                            (el workspace tiene un solo lockfile). Luego, en <code>minka-web</code>, ejecuta
+                            <code>npm run storybook</code>. Prueba la navegación con teclado y los tamaños de
+                            390, 768 y 1440 px. Usa <code>npm run build-storybook</code> para generar una copia estática.
                         </p>
                     </article>
                     <article class="spec">
                         <h3>Mobile</h3>
                         <p>
-                            En <code>minka-mobile</code>, ejecuta <code>npm run storybook</code> y abre la
+                            Con las dependencias instaladas desde la raíz, en <code>minka-mobile</code> detén el
+                            Metro normal, ejecuta <code>npm run storybook</code> y abre la
                             app de desarrollo con <code>npm run android</code> o <code>npm run ios</code>. Revisa interacción táctil, tamaños de texto, cambios de
                             orientación y teclado.
                         </p>
@@ -104,12 +107,12 @@
                             <tr><th scope="col">Nivel</th><th scope="col">Qué revisar</th></tr>
                         </thead>
                         <tbody>
-                            <tr><th scope="row">Fundamentos</th><td>Paleta semántica y escala tipográfica de cada plataforma.</td></tr>
-                            <tr><th scope="row">Átomos</th><td>Botones y campos de texto con variantes, ayuda, error, carga y controles deshabilitados.</td></tr>
-                            <tr><th scope="row">Moléculas</th><td>Contraseña, menú de cuenta, panel, calendario, selector de hora, programa y enlaces Garmin. Selector autocompletable con búsqueda local y remota paginada. Mobile también muestra el logo aislado.</td></tr>
-                            <tr><th scope="row">Organismos</th><td>Barras de navegación, bienvenida, resumen, panel y formulario de eventos, perfil del organizador. Web incluye barra lateral expandida y compacta.</td></tr>
-                            <tr><th scope="row">Plantillas</th><td>Dashboard con navegación por rol, título largo y vista de detalle.</td></tr>
-                            <tr><th scope="row">Páginas</th><td>Acceso y registro runner, inicio por rol, eventos, nuevo evento, usuarios y perfil.</td></tr>
+                            <tr><th scope="row">Fundamentos</th><td>Paleta semántica, escala tipográfica, espaciado, radios, elevación, layout, movimiento e íconos con los tokens reales.</td></tr>
+                            <tr><th scope="row">Átomos</th><td>Botones, enlaces y campos con variantes, ayuda, error, carga y controles deshabilitados. <code>Button</code>, <code>IconButton</code>, <code>MenuItem</code> y <code>Link</code> pueden ser enlaces (<code>href</code>).</td></tr>
+                            <tr><th scope="row">Moléculas</th><td>Campos compuestos, contraseña, calendario, selector de hora, selector autocompletable con búsqueda local y remota paginada, subida de archivos, <code>Panel</code>, <code>Card</code> y <code>DropdownMenu</code> con cabecera y opciones que enlazan.</td></tr>
+                            <tr><th scope="row">Organismos</th><td>Genéricos: navegación (<code>Navbar</code>, <code>Sidebar</code> con riel automático, <code>TabBar</code> con enlaces), formularios, tablas, diálogos, colecciones, métricas y línea de tiempo.</td></tr>
+                            <tr><th scope="row">Plantillas</th><td><code>DashboardLayout</code> (lateral, barra superior y tabs en móvil), <code>AuthLayout</code> y <code>FormLayout</code>, con datos neutros.</td></tr>
+                            <tr><th scope="row">Producto</th><td>Lo que nombra eventos, organizadores o roles: navegación del dashboard, formularios de evento y perfil, página pública del organizador, historial de cambios y aviso de perfil incompleto. Se arma con los componentes de arriba.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -135,10 +138,12 @@
                     Cada historia tiene una prueba automática. En Web, <code>npm run test:stories</code> compila
                     el catálogo y, en un navegador, comprueba que cada historia renderiza, que su
                     interacción termina sin fallos, que no hay errores de consola y que no hay problemas
-                    graves de accesibilidad. En Mobile, <code>npm test</code> renderiza todas las historias y
+                    graves de accesibilidad. En Mobile, <code>npx turbo run test --filter=MinkaApp</code>
+                    (desde la raíz) renderiza todas las historias y
                     falla ante cualquier error; no ejecuta las interacciones ni sustituye la revisión en
                     dispositivo. Al crear una historia nueva, ejecuta la prueba de su plataforma antes de
-                    entregar.
+                    entregar. Desde la raíz, <code>npx turbo run lint typecheck test build</code> verifica
+                    las tres apps y el paquete <code>@minka/rules</code>; con <code>--filter=minka-web</code> solo Web.
                 </p>
                 <p><a href="https://atomicdesign.bradfrost.com/chapter-2/">Metodología Atomic Design de Brad Frost</a></p>
             </section>
@@ -160,8 +165,8 @@
                             <tr><th scope="row">Atoms</th><td>56</td><td>Button, IconButton, Link, Input, Textarea, Select, Checkbox, Radio, Switch, Slider, Label, Badge, Chip, Avatar, Spinner, Skeleton, ProgressBar, Tooltip, Surface, Stack y los demás del <a href="inventario.md">inventario</a>, con variantes y estados. Incluye átomos de dominio: DisciplineIcon, DisciplineBadge, EventStatusBadge y RoleBadge.</td></tr>
                             <tr><th scope="row">Molecules</th><td>22</td><td>FormField, SearchField, PasswordInput, SearchSelect, DatePicker, TimePicker, ScheduleField, FileUpload, Alert, Toast, Breadcrumbs, Pagination, Tabs, SegmentedControl, ButtonGroup, Stepper, EmptyState, StatCard, Panel, Card, DropdownMenu y AvatarGroup.</td></tr>
                             <tr><th scope="row">Organisms</th><td>16</td><td>Genéricos y reutilizables: Navbar, Sidebar, TabBar, Footer, Hero, PageHeader, Form, FilterBar, DataTable, Dialog, Drawer, CollectionView, StatsGrid, Accordion, Wizard y Timeline. Reciben datos por props y no conocen el dominio de Minka.</td></tr>
-                            <tr><th scope="row">Product</th><td>15–16</td><td>Componentes con vocabulario de Minka (AuthForm, EventForm, EventCard, OrganizerProfileForm, la navegación del dashboard…). Se prueban en Storybook, pero no son parte del sistema de diseño.</td></tr>
-                            <tr><th scope="row">Templates</th><td>3</td><td>DashboardLayout, AuthLayout y FormLayout.</td></tr>
+                            <tr><th scope="row">Product</th><td>19 Web · 21 Mobile</td><td>Componentes con vocabulario de Minka (AuthForm, EventForm, EventCard, OrganizerProfileForm, la navegación del dashboard, la página pública del organizador, el historial de cambios y el aviso de perfil incompleto). Se prueban en Storybook, pero no son parte del sistema de diseño: componen los genéricos y no traen estilos propios de navegación, paneles ni formularios.</td></tr>
+                            <tr><th scope="row">Templates</th><td>3</td><td>DashboardLayout, AuthLayout y FormLayout, genéricas y con zonas por props.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -171,10 +176,20 @@
                 <h2>Versiones</h2>
                 <div class="spec-grid">
                     <article class="spec">
+                        <h3>v0.5 · Todo el producto compone el catálogo</h3>
+                        <p>
+                            La navegación del dashboard usa <code>Sidebar</code>, <code>Navbar</code>,
+                            <code>TabBar</code> y <code>DropdownMenu</code> dentro de la plantilla
+                            <code>DashboardLayout</code>. Los componentes de navegación aceptan <code>href</code>
+                            y, en Web, <code>linkAs</code> para usar el enlace del router. <code>Panel</code> pasa
+                            al catálogo y <code>Avatar</code> suma <code>decorative</code>.
+                        </p>
+                    </article>
+                    <article class="spec">
                         <h3>v0.4 · Sistema de diseño completo</h3>
                         <p>
                             Fundamentos con la paleta, la tipografía, el espaciado, los radios, la elevación, el
-                            layout, el movimiento y los íconos. 56 átomos, 22 moléculas, 14 organismos y 3
+                            layout, el movimiento y los íconos. 56 átomos, 22 moléculas, 16 organismos y 3
                             plantillas en Web y Mobile, con los mismos nombres. Se retira el nivel Páginas:
                             una pantalla es una composición de plantillas, no una pieza del catálogo.
                         </p>

@@ -1,6 +1,8 @@
 erDiagram
     users ||..o{ auth_sessions : "tiene sesiones"
     users ||--o| organizer_profiles : "posee un perfil"
+    users ||--o{ organizer_profile_changes : "historial de su perfil"
+    users |o--o{ organizer_profile_changes : "editó · SET NULL"
     users |o..o{ events : "organiza · referencia lógica"
     users |o..o{ gear : "posee · referencia lógica"
     users |o..o{ integrations : "vincula · referencia lógica"
@@ -32,7 +34,25 @@ erDiagram
         varchar contactEmail "opcional"
         varchar website "opcional"
         text description "opcional"
-        text logoDataUrl "opcional"
+        varchar ruc "opcional · 11 dígitos"
+        varchar whatsapp "opcional · +519XXXXXXXX"
+        varchar instagram "opcional · enlace"
+        varchar facebook "opcional · enlace"
+        varchar tiktok "opcional · enlace"
+        varchar strava "opcional · enlace"
+        varchar logoKey "opcional · ruta en backend_storage"
+        text logoDataUrl "respaldo antiguo en base64"
+    }
+
+    organizer_profile_changes {
+        uuid id PK
+        bigint sequence "identity · cursor del historial"
+        uuid organizerId FK
+        uuid editorId FK "opcional"
+        varchar editorName
+        varchar editorRole
+        jsonb changes "campo, antes y después"
+        timestamptz changedAt "clock_timestamp()"
     }
 
     events {
