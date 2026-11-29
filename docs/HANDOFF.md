@@ -324,6 +324,16 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Hidratación:** `formatPeruTime` normaliza los espacios. Node escribe un espacio de no separación en «p. m.» y Chrome no, y React marcaba el error #418 en las pantallas con hora.
 - **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
 
+## Definición de producto en el repo (2026-11-29, rama `multiplataforma-v2`)
+- **Documentos:** se agregaron a `docs/producto/` los dos documentos de producto del dueño, `01_Vision_del_producto_v0.1.pdf` y `02_Actores_y_roles_v0.1.pdf`. Son borradores para discusión, sin aprobar.
+- **Por qué:** dan el contexto de producto que faltaba en el repo:
+  - ecosistema deportivo nacional para todo deporte y deportista;
+  - un solo tipo de cuenta, la persona como deportista y roles que se suman por ámbito;
+  - catálogo de actores, roles y escenarios;
+  - decisiones pendientes `DEC-01` a `DEC-10`.
+- **AGENTS.md:** apunta a esa carpeta con dos reglas: no limitar textos globales a un deporte, tipo de deportista o ciudad, y no construir funciones no aprobadas (el MVP no está decidido).
+- **Intención del dueño, que no está en los PDFs:** una plataforma centralizada, justa y pareja, que promueva el deporte y la inclusión. Úsala como criterio de diseño y de redacción.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
