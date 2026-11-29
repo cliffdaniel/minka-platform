@@ -18,7 +18,7 @@ const roleDetails = {
         races: 'Mis eventos',
         welcome: 'Consulta tus próximos eventos y organiza lo que viene.',
     },
-    runner: {
+    athlete: {
         name: 'Runner Minka',
         label: 'Runner',
         initials: 'RM',
@@ -93,7 +93,7 @@ function showPage(page) {
     }
     preview.toggleAttribute('data-signed-out', signedOut);
     accountActions.hidden = signedOut;
-    raceAction.hidden = roleSelect.value === 'runner' || page === 'accounts';
+    raceAction.hidden = roleSelect.value === 'athlete' || page === 'accounts';
     select('screen-title').textContent = titles[page];
 }
 
@@ -107,8 +107,8 @@ function renderRole() {
     select('account-role').textContent = details.label;
     select('initials').textContent = details.initials;
     select('first-metric-label').textContent =
-        role === 'runner' ? 'Eventos disponibles' : 'Eventos publicados';
-    select('races-empty-hint').hidden = role === 'runner';
+        role === 'athlete' ? 'Eventos disponibles' : 'Eventos publicados';
+    select('races-empty-hint').hidden = role === 'athlete';
     select('preview-organizer-profile').hidden = role !== 'organizer';
 
     for (const label of preview.querySelectorAll('[data-races-label]')) {

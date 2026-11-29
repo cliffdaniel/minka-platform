@@ -324,8 +324,20 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Hidratación:** `formatPeruTime` normaliza los espacios. Node escribe un espacio de no separación en «p. m.» y Chrome no, y React marcaba el error #418 en las pantallas con hora.
 - **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
 
-## Plan del renombre técnico `runner` → `athlete`, Fase 4 de PROMPT_v2 (2026-11-29)
-- **Solo propuesta:** está en [PLAN_ROL_DEPORTISTA.md](PLAN_ROL_DEPORTISTA.md). No se cambió código. Se espera la aprobación expresa del dueño.
+## Renombre técnico `runner` → `athlete`, Fase 4 de PROMPT_v2 (2026-11-29, ramas `rol-athlete`)
+- **Plan aprobado e implementado:** ver [PLAN_ROL_DEPORTISTA.md](PLAN_ROL_DEPORTISTA.md).
+  - `UserRole.ATHLETE = 'athlete'` en backend; tipo `UserRole` en web y mobile.
+  - Migración `RenameRunnerRoleToAthlete1795569000000`, con `ALTER TYPE … RENAME VALUE` idempotente y su `down`.
+  - Antes de iniciar TypeORM, `appDatabaseConfig` corre el mismo SQL cuando `DB_SYNC=true`.
+- **Compatibilidad:** web y mobile pasan cada respuesta por `withCurrentRoles` (`@minka/rules`), que traduce `runner` a `athlete`. Se quita en el paso 3 del plan, cuando ningún backend responda `runner`.
+- **Orden de publicación:** primero web y mobile (aceptan los dos valores), después backend, y al final la referencia en la plataforma.
+- **Verificado con una base desechable:**
+  - el backend anterior creó una cuenta `runner` y su sesión;
+  - el backend nuevo arrancó con `DB_SYNC=true`, la cuenta pasó a `athlete`, la sesión siguió válida y `/dashboard/stats` respondió 200;
+  - un segundo arranque y un registro nuevo dieron `athlete`;
+  - `down` y `up` funcionan y se pueden repetir;
+  - los e2e del backend pasaron 3 de 3.
+- **e2e de web:** las variables pasan a `MINKA_ATHLETE_*`. `tests/field-validation.spec.ts` usaba los textos de registro anteriores a la Fase 1 y ya está corregido.
 - **Riesgo clave:** con `DB_SYNC=true` las migraciones no corren, y la sincronización de TypeORM no puede convertir las filas `runner`, así que el backend no arrancaría. Por eso el plan propone un paso idempotente previo a la sincronización (`ALTER TYPE … RENAME VALUE`).
 
 ## Portada de una página, Fase 3 de PROMPT_v2 (2026-11-29, rama `portada` en web y en la plataforma)

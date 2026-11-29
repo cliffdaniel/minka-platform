@@ -28,9 +28,9 @@ Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña
 | --- | --- |
 | Super administrador (`super_admin`) | Consulta todas las cuentas y eventos, da de alta organizadores y publica eventos. |
 | Organizador (`organizer`) | Publica eventos deportivos, consulta los que creó y edita el perfil de su organización. |
-| Deportista (`runner`) | Puede registrarse por su cuenta y consultar los próximos eventos publicados. Es la cuenta de toda persona, de cualquier deporte. |
+| Deportista (`athlete`) | Puede registrarse por su cuenta y consultar los próximos eventos publicados. Es la cuenta de toda persona, de cualquier deporte. |
 
-El alta pública crea únicamente cuentas de deportista (rol `runner`; el identificador se conserva y la interfaz muestra «Deportista»). Los textos de registro y acceso no se limitan a un deporte ni a una ciudad. El super administrador inicial se habilita con `MINKA_ADMIN_PASSWORD`. Web guarda la sesión en una cookie `HttpOnly` y Mobile usa el almacén seguro del dispositivo. El cierre de sesión revoca el token en el backend.
+El alta pública crea únicamente cuentas de deportista (rol `athlete`, que la interfaz muestra como «Deportista»). Hasta el 2026-11-29 el rol se llamaba `runner`: la migración `RenameRunnerRoleToAthlete` lo renombra en la base, y al arrancar con `DB_SYNC=true` el backend hace el mismo cambio antes de sincronizar. Web y Mobile todavía aceptan `runner` en las respuestas, por compatibilidad con un backend anterior. Los textos de registro y acceso no se limitan a un deporte ni a una ciudad. El super administrador inicial se habilita con `MINKA_ADMIN_PASSWORD`. Web guarda la sesión en una cookie `HttpOnly` y Mobile usa el almacén seguro del dispositivo. El cierre de sesión revoca el token en el backend.
 
 Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado para super administradores. Web ofrece sidebar, rail o pestañas según el tamaño. Mobile usa en teléfonos una barra superior y pestañas con áreas seguras, y en tabletas (768 px o más) la barra lateral con las secciones «General», «Organización» y «Administración» y la cuenta al pie. El menú de cuenta contiene el cierre de sesión y da acceso al perfil del organizador.
 
@@ -142,7 +142,7 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 
 | Endpoint | Acceso y comportamiento |
 | --- | --- |
-| `POST /api/auth/register` | Público. Crea una cuenta de deportista (rol `runner`) e inicia su sesión. |
+| `POST /api/auth/register` | Público. Crea una cuenta de deportista (rol `athlete`) e inicia su sesión. |
 | `POST /api/auth/login` | Público. Valida credenciales y devuelve una sesión con el rol. |
 | `GET /api/auth/me` | Sesión activa. Devuelve la cuenta autenticada. |
 | `POST /api/auth/logout` | Token Bearer. Revoca la sesión. |

@@ -42,7 +42,7 @@
                 <li><code>organizer_profile_changes</code> registra cada guardado que cambia el perfil, en la misma transacción: <code>organizerId</code> con <code>ON DELETE CASCADE</code>, <code>editorId</code> con <code>ON DELETE SET NULL</code> (el nombre y el rol del editor se conservan), los campos cambiados en <code>changes</code> y <code>sequence</code> como cursor de la paginación.</li>
                 <li>Los eventos guardan disciplina, inicio y fin y una lista de modalidades en <code>events.modalities</code>. Cada modalidad incluye sus categorías y puede tener su propio horario, lugares y enlace Garmin.</li>
                 <li><code>events.organizerId</code>, <code>gear.userId</code> e <code>integrations.userId</code> son referencias lógicas en columnas <code>varchar</code>. <code>users.sports</code> guarda una lista en texto independiente del catálogo <code>sports</code>.</li>
-                <li><code>users.role</code> admite <code>super_admin</code>, <code>organizer</code> y <code>runner</code>. <code>events.status</code> admite <code>draft</code>, <code>published</code>, <code>completed</code> y <code>cancelled</code>.</li>
+                <li><code>users.role</code> admite <code>super_admin</code>, <code>organizer</code> y <code>athlete</code> (antes <code>runner</code>). <code>events.status</code> admite <code>draft</code>, <code>published</code>, <code>completed</code> y <code>cancelled</code>.</li>
                 <li>Las tablas con <code>id</code> UUID también tienen <code>createdAt</code> y <code>updatedAt</code>. La tabla operativa <code>migrations</code> registra las migraciones que aplica TypeORM.</li>
             </ul>
         </section>

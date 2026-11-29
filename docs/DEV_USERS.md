@@ -12,7 +12,7 @@ Con una base nueva, **ninguna**, salvo que definas `MINKA_ADMIN_PASSWORD`:
 
 - El backend crea esa cuenta al arrancar (`minka-backend/src/seed/seed.service.ts`). Si la variable está vacía, que es lo predeterminado en `docker-compose.yml`, no crea nada.
 - Si la cuenta ya existe, el arranque no cambia su contraseña. Solo reemplaza la contraseña antigua por defecto, si todavía la tiene.
-- Las demás cuentas se crean desde las apps: `POST /api/auth/register` crea una cuenta de deportista (`runner`) y el super administrador crea organizadores con `POST /api/users/organizers`.
+- Las demás cuentas se crean desde las apps: `POST /api/auth/register` crea una cuenta de deportista (`athlete`) y el super administrador crea organizadores con `POST /api/users/organizers`.
 
 ```sh
 MINKA_ADMIN_PASSWORD='<contraseña nueva>' docker compose up -d
@@ -55,8 +55,8 @@ La contraseña de todas es el valor de `MINKA_SEED_PASSWORD` que usaste al corre
 | `mateo.organizador@minka.test` | `organizer` | Andes Trail Cusco | Cusco | Completo |
 | `rosa.organizadora@minka.test` | `organizer` | Piura Tri Team | Piura | Incompleto: sin descripción ni logo |
 | `diego.organizador@minka.test` | `organizer` | Misti Multideporte | Arequipa | Incompleto: sin contacto |
-| `ana.deportista@minka.test` | `runner` (Deportista) | — | Lima | — |
-| `jorge.deportista@minka.test` | `runner` (Deportista) | — | Cusco | — |
-| `valeria.deportista@minka.test` | `runner` (Deportista) | — | Chiclayo | — |
+| `ana.deportista@minka.test` | `athlete` (Deportista) | — | Lima | — |
+| `jorge.deportista@minka.test` | `athlete` (Deportista) | — | Cusco | — |
+| `valeria.deportista@minka.test` | `athlete` (Deportista) | — | Chiclayo | — |
 
 Los eventos son de running, atletismo, trail, ciclismo, triatlón, duatlón, natación y fitness, en Lima, Trujillo, Cusco, Huaraz, Puno, Máncora, Paita, Chiclayo, Arequipa e Ica. El script no crea super administradores: para ver el panel de super administrador, usa `admin@minka.pe`.

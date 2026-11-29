@@ -1,6 +1,11 @@
 # Plan: renombrar el rol `runner` a `athlete`
 
-Estado: **propuesta. No implementar hasta que el dueño lo apruebe de forma expresa** (Fase 4 de PROMPT_v2, 2026-11-29).
+Estado: **aprobado e implementado el 2026-11-29, en las ramas `rol-athlete`**. Se eligió:
+- el camino A, expandir y contraer;
+- el paso previo a la sincronización;
+- renombrar también las historias y las variables `MINKA_RUNNER_*`.
+
+**Pendiente: el paso 3**, quitar `withCurrentRoles` de web y mobile cuando ningún backend devuelva `runner`.
 
 Desde la Fase 1 la interfaz ya muestra «Deportista». Este plan cambia el **identificador técnico** en la base de datos, la API y el código, para que coincida con el producto: Minka es para todo deporte y una cuenta de `runner` no representa a una nadadora ni a un ciclista.
 

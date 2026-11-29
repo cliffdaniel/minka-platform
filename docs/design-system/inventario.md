@@ -83,7 +83,7 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 | 53 | `DisciplineIcon` | running, athletics, trail, triathlon, duathlon, cycling, swimming, fitness, other |
 | 54 | `DisciplineBadge` | disciplina con ícono y nombre |
 | 55 | `EventStatusBadge` | draft, published, completed, cancelled |
-| 56 | `RoleBadge` | super_admin, organizer, runner |
+| 56 | `RoleBadge` | super_admin, organizer, athlete |
 
 ## Moléculas (Molecules), 24
 

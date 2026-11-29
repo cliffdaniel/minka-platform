@@ -16,6 +16,8 @@ Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienv
 
 En progreso: rediseño de los controles de formulario (ver HANDOFF.md).
 
+Rol `athlete` (2026-11-29, rama `rol-athlete`): el identificador `runner` pasó a `athlete` en la base, la API y las apps, con una migración idempotente y compatibilidad temporal en los clientes.
+
 Portada de una página (2026-11-29, rama `portada`): textos para todo deporte y alcance nacional, SEO y Open Graph. Faltan los términos y la política de privacidad.
 
 Dashboard pulido (2026-11-29, rama `dashboard-pulido`): indicadores con variación por rol (`GET /api/dashboard/stats`), gráficos `BarChart` y `DonutChart` (Mobile con `react-native-svg`), tiempo relativo en la actividad y datos de demostración con `npm run seed:demo`. Sin revisión en pantalla.
