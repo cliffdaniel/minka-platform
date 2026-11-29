@@ -220,6 +220,16 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Web y Mobile:** `UsersPanel` lo muestra entre el nombre y el correo.
 - **Correcciones visuales del mismo día (web):** el ícono de `DisciplineBadge` era invisible (verde sobre verde) y ahora usa el color del texto; la acción de `Alert` va en `.ds-alert-action` y ya no se estira. Las dos tienen historia de Storybook que las vigila.
 
+## Open Graph del perfil del organizador (2026-11-29)
+- **Web:**
+  - `generateMetadata` de `/organizadores/[id]` usa `organizerMetadata` (`src/presentation/og/`): título, descripción de hasta 160 caracteres, canónica, Open Graph (`website`, `es_PE`) y Twitter `summary_large_image`.
+  - La imagen sale de `opengraph-image.tsx` con `next/og`. Next 16 la publica en una ruta con sufijo (`opengraph-image-<hash>`): tómala siempre del `og:image`.
+  - Fuentes Geist TTF en `public/fonts/og` (licencia OFL), leídas desde `process.cwd()`, que funciona en desarrollo y en la imagen standalone.
+  - El logo se pide por `API_URL` y, si no carga en 3 s, se usan las iniciales.
+  - Los colores de la imagen están en `og-theme.ts`, y una prueba los compara con `tokens.json`.
+- **Configuración:** nueva variable `MINKA_SITE_URL` (Compose por defecto `http://localhost:3000`). En producción debe ser el dominio público, o las vistas previas apuntan a localhost.
+- **Pendiente:** la URL usa el ID; una URL legible (slug) mejoraría lo que se comparte.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.

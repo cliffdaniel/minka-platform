@@ -74,7 +74,7 @@ La página muestra:
 - el correo de contacto y el sitio web, si los cargó;
 - sus eventos publicados que vienen.
 
-Los datos del perfil del organizador son públicos; el correo de acceso nunca se muestra. Si un organizador no guardó perfil, se usan el nombre y la ciudad de su cuenta. El logo se sirve como imagen con URL versionada, para que se guarde en caché y se actualice al cambiarlo.
+Al compartir la página (WhatsApp, redes, Slack) se ve una vista previa con título, descripción e imagen de 1200 × 630: logo o iniciales, nombre, ciudad y cantidad de próximos eventos. Los enlaces son absolutos con `MINKA_SITE_URL`. Los datos del perfil del organizador son públicos; el correo de acceso nunca se muestra. Si un organizador no guardó perfil, se usan el nombre y la ciudad de su cuenta. El logo se sirve como imagen con URL versionada, para que se guarde en caché y se actualice al cambiarlo.
 
 ## Validación de formularios
 
