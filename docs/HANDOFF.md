@@ -247,6 +247,22 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
   - El dashboard de mobile no cambió.
   - `Panel` sin `footer` estira su contenido cuando la fila tiene alturas distintas; las filas usan `stretch` a propósito, para igualar alturas como la referencia.
 
+## Patrón de lista: Eventos y Usuarios (2026-11-29)
+- **Componentes genéricos** (cada uno con historias):
+  - `FilterBar.actions`: buscador a la izquierda, filtros y acciones a la derecha; se apila por debajo de 768 px.
+  - `DataTable`: columnas con `kind: 'actions'` (en móvil van al pie de la tarjeta), y `emptyAction` y `emptyDescription`.
+  - `Pagination` con `pageSize` y `onPageSizeChange` (barra con «Filas por página» y el total).
+  - `ui/csv.ts`: `toCsv` y `downloadCsv`, con pruebas.
+  - `paginate` y `pageCountOf` en `logic.ts`.
+- **Producto:**
+  - `EventsTable` y `UsersTable`, con filtros probados en `Dashboard/list-filters.ts`.
+  - Se quitó el formulario lateral de `/dashboard/eventos`; «Nuevo evento» tiene su página.
+  - El alta de organizadores pasó a un `Dialog`; `OrganizerForm` acepta `onCreated`.
+  - Se borró `UsersPanel`, sin uso, y el CSS de producto que quedaba (`dashboard-columns`, `dashboard-inline-form`, `app-new-event-*`, `app-topbar-title`).
+- **Sin casillas de selección:** como se acordó, no hay acciones masivas.
+- **e2e actualizadas:** lista y barra de herramientas, programa en el panel lateral, organizador desde la columna de la tabla, alta de organizador en el diálogo.
+  - El paso «Volver a usuarios» tras recargar reintenta el clic hasta navegar, por una carrera de hidratación.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.

@@ -92,6 +92,22 @@ La página muestra:
 
 Al compartir la página (WhatsApp, redes, Slack) se ve una vista previa con título, descripción e imagen de 1200 × 630: logo o iniciales, nombre, ciudad y cantidad de próximos eventos. Los enlaces son absolutos con `MINKA_SITE_URL`. Los datos del perfil del organizador son públicos; el correo de acceso nunca se muestra. Si un organizador no guardó perfil, se usan el nombre y la ciudad de su cuenta. El logo se sirve como imagen con URL versionada, para que se guarde en caché y se actualice al cambiarlo.
 
+## Listas de eventos y de usuarios (web)
+
+`/dashboard/eventos` y `/dashboard/usuarios` siguen el patrón de lista:
+- Una barra de herramientas: buscador a la izquierda; filtros y acciones a la derecha.
+- Una tabla con acciones por fila.
+- Debajo, filas por página (10, 25 o 50) y paginación.
+
+En móvil la barra se apila y cada fila se muestra como tarjeta, con sus acciones al pie.
+
+| Lista | Búsqueda (sin tildes ni mayúsculas) | Filtros | Columnas | Acciones |
+| --- | --- | --- | --- | --- |
+| Eventos | Título, ciudad u organizador | Disciplina, Estado | Evento, Disciplina, Fecha (hora de Perú), Ciudad, Organizador (enlace a su página pública), Estado | «Ver programa» abre un panel lateral con el horario, las modalidades y las rutas. «Nuevo evento» (organizador y super admin) lleva a su página. |
+| Usuarios (super admin) | Nombre, correo u organización | Rol | Nombre (con la organización debajo), Correo, Rol | «Editar perfil» en cada organizador. «Nuevo organizador» abre un diálogo con el alta; al crearla se cierra y la lista se actualiza. |
+
+Las dos listas tienen «Exportar CSV», que descarga las filas filtradas (UTF-8, compatible con Excel). Si los filtros no dejan resultados, se muestra un estado vacío con «Limpiar filtros». El formulario «Crear evento» ya no está junto al listado: vive en `/dashboard/eventos/nuevo`.
+
 ## Validación de formularios
 
 Los formularios de Web (acceso, registro, evento, organizador y perfil) muestran los errores de campo con el estilo de Minka y en español, junto al campo y con `aria-invalid`. Al enviar con errores el foco pasa al primer campo inválido. El error desaparece al editar el campo. Mobile ya mostraba sus errores en línea.
