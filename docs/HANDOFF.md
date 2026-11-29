@@ -196,6 +196,25 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Mobile:** las mismas reglas en `domain/entities/organizer-contact.ts`, el formulario, la página pública con `wa.me` y `ProfileCompletionNotice` en Inicio, que se refresca al volver a la pantalla.
 - **Si cambia una regla,** hay que cambiarla en los tres lados. Como ahora es un workspace, un paquete compartido sería el paso natural.
 
+## Paquete compartido `@minka/rules` (2026-11-28)
+- **Ubicación:** `packages/rules` en la plataforma, no es un submódulo. Los `workspaces` de la raíz suman `packages/*`.
+- **Formato:** compila con `tsc` a CommonJS (`dist/`, ignorado en git), así lo leen sin configuración extra NestJS, Next, Vitest, Jest y Metro.
+- **Contenido:**
+  - RUC, WhatsApp (`normalize*`, `whatsappLink`, `formatWhatsapp`) y redes (`normalizeSocial`, sin la API `URL` para que funcione igual en React Native);
+  - `contactErrorMessages`, `contactFieldError` y `normalizeContactField`;
+  - perfil incompleto: `missingProfileParts`, `missingPartLabels` y `listMissing`.
+- **Mensajes unificados:** la API (DTO) y los formularios usan `contactErrorMessages`. Cambiaron los textos de la API y de mobile.
+- **Consumidores:**
+  - backend `users/domain/organizer-contact.ts`, que reexporta desde el paquete;
+  - web importa `@minka/rules` directo; se borró `contact-rules.ts`;
+  - mobile `domain/entities/organizer-contact.ts` reexporta y suma `checkOrganizerContact`.
+  - Las pruebas de reglas pasaron al paquete, sin duplicar: 14 pruebas con 55 aserciones.
+- **Herramientas del paquete:** pruebas con `node:test` y lint con el ESLint 8.57.1 y typescript-eslint 8.57.0 que ya estaban en la raíz. Con Vitest o ESLint 9 propios, npm volvía a resolver dependencias transitivas (postcss, eslintrc, source-map-js…) y cambiaba versiones que usa web. Así, el lockfile solo agrega el enlace del paquete, sin ningún cambio de versión.
+- **Turborepo:** `lint`, `typecheck`, `test` y `build` de las apps dependen de `^build`, así el paquete se compila primero.
+- **Compilación automática:** `postinstall` en la raíz (`scripts/build-shared-packages.mjs`) compila el paquete después de `npm ci`, y se omite si no está el código.
+- **Docker:** la etapa `deps` de cada Dockerfile copia y compila `packages/`, así los targets de desarrollo también lo tienen. La imagen del backend copia `packages/` porque `node_modules/@minka/rules` es un enlace. Next lo incluye solo en `standalone`.
+- **Para cambiar una regla:** se edita `packages/rules/src`, con su prueba, y se corre `npm run verify`.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.

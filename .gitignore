@@ -140,3 +140,7 @@ vite.config.ts.timestamp-*
 
 # Turborepo
 .turbo
+
+# Salida de build de los paquetes compartidos
+packages/*/dist
+packages/*/test-dist

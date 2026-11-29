@@ -1,0 +1,25 @@
+{
+  "name": "@minka/rules",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reglas compartidas de Minka (backend, web y mobile): RUC, WhatsApp, redes sociales y perfil incompleto.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "tsc -p tsconfig.test.json && node --test \"test-dist/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@eslint/js": "8.57.1",
+    "@types/node": "25.5.0",
+    "@typescript-eslint/eslint-plugin": "8.57.0",
+    "@typescript-eslint/parser": "8.57.0",
+    "eslint": "8.57.1",
+    "typescript": "5.9.3"
+  }
+}

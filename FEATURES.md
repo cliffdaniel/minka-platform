@@ -34,7 +34,7 @@ El super administrador lo hace desde Usuarios → «Editar perfil» en la fila d
 
 ### RUC, WhatsApp, redes sociales y aviso de perfil incompleto
 
-El perfil suma varios datos opcionales. El backend los normaliza y valida, y Web y Mobile aplican las mismas reglas para marcar el campo antes de enviar:
+El perfil suma varios datos opcionales. El backend los normaliza y valida, y Web y Mobile marcan el campo antes de enviar. Las tres usan el mismo paquete (`@minka/rules`), así que las reglas y los mensajes de error son idénticos en la API y en los formularios. Los mensajes son «El RUC no es válido: revisa los 11 dígitos.», «Ingresa un celular peruano de 9 dígitos, por ejemplo 987 654 321.» y «Ingresa tu usuario o un enlace de <red>.». Antes, la API y mobile usaban textos distintos.
 - **RUC:** 11 dígitos, prefijo de SUNAT 10, 15, 16, 17 o 20, y dígito verificador.
 - **WhatsApp:** celular peruano, guardado como `+519XXXXXXXX`.
 - **Instagram, Facebook, TikTok y Strava:** se escriben como usuario, `@usuario` o enlace de esa red, y se guardan como enlace. Facebook acepta `profile.php?id=` y Strava acepta clubes o atletas. Un enlace a otro sitio o solo el dominio se rechazan.

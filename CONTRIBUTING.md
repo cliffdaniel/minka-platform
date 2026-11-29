@@ -5,6 +5,7 @@
 | Repositorio | Responsabilidad | Puerto local habitual |
 | --- | --- | --- |
 | `minka-platform` | Docker Compose, revisiones de los submódulos y workspace de Turborepo (`package.json`, `package-lock.json`, `turbo.json`) | — |
+| [`packages/rules`](packages/rules/README.md) (`@minka/rules`) | Reglas compartidas por backend, web y mobile: RUC, WhatsApp, redes sociales, mensajes de error de esos campos y perfil incompleto. Vive en la plataforma, no es submódulo | — |
 | [`minka-mobile`](minka-mobile/README.md) | App React Native para Android e iOS | `8081` para Metro |
 | [`minka-backend`](minka-backend/README.md) | API NestJS y PostgreSQL | `4000` para la API, `5432` para la base |
 | [`minka-web`](minka-web/README.md) | App web en Next.js | `3000` |
@@ -37,6 +38,7 @@ Abre la raíz de `minka-platform` como carpeta de trabajo en Claude Code o Codex
 - Usa nombres que expliquen la intención y el vocabulario del dominio, como `useSession` o `GetUpcomingEventsUseCase`. Conserva las convenciones, nombres y ubicaciones de los archivos vecinos. Coloca el cambio en el módulo responsable y actualiza sus consumidores si necesitas mover un archivo o cambiar su contrato.
 - Mantén funciones y archivos enfocados en una responsabilidad. Separa una parte cuando tenga un propósito propio y la extracción facilite entenderla o probarla. Conserva juntas las partes que cambian juntas.
 - Busca primero componentes, estilos, casos de uso, validaciones y clientes de API existentes. Extrae lógica común cuando comparte el mismo comportamiento y significado. Elige la implementación más directa que cubra el caso y tenga un punto claro de extensión cuando haga falta.
+- Una regla de negocio que deben aplicar igual la API y los formularios va en `packages/rules` (`@minka/rules`), no copiada en cada app. Cámbiala ahí, agrega su prueba en `packages/rules/src/*.test.ts` y corre `npm run verify`: Turborepo compila el paquete antes que las apps. `npm ci` lo compila solo (`postinstall`); si lo editas y corres una app directo, ejecuta `npm run build -w @minka/rules`. Como el paquete no es un submódulo, su cambio se publica en la plataforma junto con la referencia de los submódulos que lo usan.
 - Ejecuta el lint de cada submódulo que cambies (`npx turbo run lint --filter=<paquete>` desde la raíz o `npm run lint` dentro de la app). Para aplicar las correcciones automáticas de ESLint, usa `npm run lint -- --fix` y revisa el diff resultante.
 
 ## Arquitectura
@@ -56,7 +58,7 @@ Ubica primero el comportamiento y el módulo que lo posee. Una operación sencil
 
 Ejecuta los comandos desde el repositorio correspondiente. Cubre el comportamiento que cambió y agrega una prueba de regresión si las pruebas existentes dejan ese caso sin cubrir.
 
-Desde la raíz, `npm run verify` ejecuta `lint`, `typecheck`, `test` y `build` de las tres apps con Turborepo y reutiliza la caché de lo que no cambió. Para una sola app, filtra por su nombre de paquete: `npx turbo run lint typecheck test --filter=minka-web`, `--filter=minka-backend` o `--filter=MinkaApp`. Los comandos de la tabla también funcionan dentro de cada app.
+Desde la raíz, `npm run verify` ejecuta `lint`, `typecheck`, `test` y `build` de las tres apps con Turborepo y reutiliza la caché de lo que no cambió. Para una sola app, filtra por su nombre de paquete: `npx turbo run lint typecheck test --filter=minka-web`, `--filter=minka-backend` o `--filter=MinkaApp` (`--filter=@minka/rules` para el paquete compartido). Los comandos de la tabla también funcionan dentro de cada app.
 
 | Cambios en | Verificación |
 | --- | --- |
