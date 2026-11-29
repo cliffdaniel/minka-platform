@@ -230,6 +230,23 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Configuración:** nueva variable `MINKA_SITE_URL` (Compose por defecto `http://localhost:3000`). En producción debe ser el dominio público, o las vistas previas apuntan a localhost.
 - **Pendiente:** la URL usa el ID; una URL legible (slug) mejoraría lo que se comparte.
 
+## Distribución: tarjetas, desgloses y dashboard (2026-11-29)
+- **Componentes genéricos:**
+  - `Panel` tiene anatomía fija: cabecera con título de 16 px y `action` a la derecha, separada por una línea; `metrics`; contenido; `footer` (`{ label, href }` + `linkAs`). Cambia el tamaño de título de todas las tarjetas, de 24 a 16 px.
+  - Nueva molécula `BreakdownList`.
+  - `Grid` gana `layout`: `quarters`, `thirds` y `main-aside`.
+  - `StatCard` acepta `detail` y un `value` de tipo `ReactNode`.
+  - `DataTable` gana `stackOn="mobile"` (filas como bloques por debajo de 640 px, solo CSS).
+- **Backend:** `createdAt` en `EventDto` y en `DashboardAccountDto` (Swagger + e2e).
+- **Web `/dashboard`:**
+  - `DashboardView` (cliente) arma las 4 filas con datos ya cargados.
+  - La lógica pura está en `Dashboard/dashboard-metrics.ts`, con pruebas.
+  - `PeriodSelect` en el `PageHeader` cambia `?periodo=`.
+  - Se quitaron `DashboardHero` y `DashboardOverview` de web; en mobile siguen.
+- **Pendiente:**
+  - El dashboard de mobile no cambió.
+  - `Panel` sin `footer` estira su contenido cuando la fila tiene alturas distintas; las filas usan `stretch` a propósito, para igualar alturas como la referencia.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.

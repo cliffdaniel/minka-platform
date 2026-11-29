@@ -63,7 +63,7 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 | 33 | `Surface` | `elevation`: flat, raised. `padding`, `radius` |
 | 34 | `Stack` | apila con `gap` y `align` |
 | 35 | `Inline` | fila con `gap`, `wrap`, `align` |
-| 36 | `Grid` | columnas con `gap` |
+| 36 | `Grid` | columnas con `gap`; `layout`: `quarters` (4 → 2 → 1), `thirds` (3 → 1), `main-aside` (2/3 + 1/3 → apilado) |
 | 37 | `Container` | ancho máximo centrado |
 | 38 | `Spacer` | espacio fijo con token |
 | 39 | `Image` | `src`, `alt`, `ratio`, `fit` |
@@ -89,7 +89,7 @@ Fuente única de qué componentes existen y cómo se llaman. Web y Mobile implem
 
 Piezas genéricas que componen átomos. Ninguna conoce el dominio de Minka.
 
-`FormField`, `PasswordInput`, `SearchField`, `SearchSelect`, `DatePicker`, `TimePicker`, `ScheduleField`, `FileUpload` (genérico: `label`, `help`, `accept`, `preview`, `error`), `Alert`, `Toast`, `Breadcrumbs`, `Pagination`, `Tabs`, `SegmentedControl`, `ButtonGroup`, `Stepper`, `EmptyState`, `StatCard`, `Panel`, `Card` (`media`, `title`, `meta`, `actions`), `DropdownMenu` (disparador + `MenuItem`, `header`, opciones con `href`) y `AvatarGroup`. `Panel` (`title`, `description`, `action`, `id`) vive en el catálogo, no en el producto.
+`FormField`, `PasswordInput`, `SearchField`, `SearchSelect`, `DatePicker`, `TimePicker`, `ScheduleField`, `FileUpload` (genérico: `label`, `help`, `accept`, `preview`, `error`), `Alert`, `Toast`, `Breadcrumbs`, `Pagination`, `Tabs`, `SegmentedControl`, `ButtonGroup`, `Stepper`, `EmptyState`, `StatCard`, `Panel`, `Card` (`media`, `title`, `meta`, `actions`), `BreakdownList` (desglose en tarjeta: `items` con `label`, `value`, `percent`, `detail`, `leading`; barra con % debajo), `DropdownMenu` (disparador + `MenuItem`, `header`, opciones con `href`) y `AvatarGroup`. `Panel` vive en el catálogo con una anatomía fija: cabecera con `title` (y `description`) a la izquierda y `action` (botón, enlace o selector) a la derecha, separada por una línea; `metrics` (números clave); el contenido; y `footer` (`{ label, href }`, por ejemplo «Ver todo», con `linkAs`). `StatCard` acepta `detail` bajo el valor.
 
 ## Organismos (Organisms), 16
 
@@ -107,7 +107,7 @@ Secciones completas que componen moléculas y átomos. **Son genéricos: reciben
 | `PageHeader` | Cabecera de pantalla | `title`, `description`, `breadcrumbs`, `status`, `actions` |
 | `Form` | Formulario por campos | `fields` (`type`: text, email, password, textarea, select, checkbox, switch; `name`, `label`, `required`, `helper`, `options`), `onSubmit(values)`, `submitLabel`, `pending`, `error` y validación con mensajes |
 | `FilterBar` | Búsqueda y filtros | `search`, `filters` (`id`, `label`, `options`), `value`, `onChange`, `onClear` |
-| `DataTable` | Tabla de datos | `columns`, `rows`, `rowKey`, `sort`, `onSortChange`, `loading`, `emptyTitle` |
+| `DataTable` | Tabla de datos | `columns`, `rows`, `rowKey`, `sort`, `onSortChange`, `loading`, `emptyTitle`, `stackOn: 'mobile'` (cada fila como bloque en pantallas pequeñas) |
 | `Dialog` | Diálogo modal centrado | `open`, `title`, `onClose`, `children`, `actions` |
 | `Drawer` | Panel lateral | `open`, `side`, `title`, `onClose`, `children`, `actions` |
 | `CollectionView` | Lista o cuadrícula con estados | `items`, `renderItem`, `layout`, `loading`, `error`, `onRetry`, `emptyTitle` |
@@ -128,7 +128,7 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `AppTopBar` | `Navbar` con `IconButton` para volver, el título, `Button` «Nuevo evento» y el menú de la cuenta |
 | `AccountMenu` | `DropdownMenu` con `Avatar`, nombre y rol en `header`, perfil y cierre de sesión |
 | `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka |
-| `DashboardHero`, `DashboardOverview` | `Hero` y `StatsGrid` |
+| `DashboardView` (`/dashboard`) | `Grid` (`quarters`, `main-aside`, `thirds`) con `StatCard`, `Panel`, `BreakdownList`, `DataTable` y `Timeline`; `PeriodSelect` (un `Select`) en las acciones del `PageHeader` |
 | `OrganizerPublicProfile` | `Surface`, `Avatar`, `Heading`, `Link`, `Panel` y `EventList` |
 | `DashboardShell` (Web) / `AppDashboardLayout` (Mobile) | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
 | `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |

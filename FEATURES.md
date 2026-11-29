@@ -16,6 +16,22 @@ El alta pública crea únicamente runners. El super administrador inicial se hab
 
 Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado para super administradores. Web ofrece sidebar, rail o pestañas según el tamaño. Mobile usa una barra superior y pestañas con áreas seguras. El menú de cuenta contiene el cierre de sesión y da acceso al perfil del organizador.
 
+### Inicio (web)
+
+El inicio del dashboard muestra, para el periodo elegido arriba a la derecha («Próximos 30 días», «Este año» o «Todo», en `?periodo=`):
+- **Indicadores:** eventos del periodo, próximos, disciplinas y el próximo evento.
+- **Próximos eventos y desglose por disciplina.**
+- **Desgloses por ciudad y por estado**, más una tarjeta según el rol:
+  - organizador: qué tan completo está el perfil;
+  - super administrador: cuentas por rol;
+  - runner: eventos por mes.
+- **Tabla de eventos del periodo y actividad reciente:**
+  - organizador: eventos publicados y cambios del perfil;
+  - super administrador: eventos y cuentas nuevas;
+  - runner: eventos publicados.
+
+Los eventos y las cuentas del panel del super administrador traen `createdAt`.
+
 ## Publicación de eventos deportivos
 
 «Nuevo evento» abre el formulario en una pantalla propia en Mobile y Web estrecha. En escritorio lleva al formulario junto al listado. Se registran el nombre, la disciplina, la ciudad, el lugar de inicio y la fecha y hora de inicio. La llegada y la fecha y hora de fin son opcionales. Un evento puede durar horas o abarcar varios días. El autor se toma de la sesión.
