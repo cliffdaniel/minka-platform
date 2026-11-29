@@ -32,6 +32,22 @@ Disponible desde el menú de cuenta en Web y Mobile. El organizador puede guarda
 
 El super administrador lo hace desde Usuarios → «Editar perfil» en la fila del organizador, en Web (`/dashboard/usuarios/{id}/perfil-organizador`) y en Mobile. Usa el mismo formulario y los cambios se ven en los eventos y en la página pública.
 
+### RUC, WhatsApp, redes sociales y aviso de perfil incompleto
+
+El perfil suma varios datos opcionales. El backend los normaliza y valida, y Web y Mobile aplican las mismas reglas para marcar el campo antes de enviar:
+- **RUC:** 11 dígitos, prefijo de SUNAT 10, 15, 16, 17 o 20, y dígito verificador.
+- **WhatsApp:** celular peruano, guardado como `+519XXXXXXXX`.
+- **Instagram, Facebook, TikTok y Strava:** se escriben como usuario, `@usuario` o enlace de esa red, y se guardan como enlace. Facebook acepta `profile.php?id=` y Strava acepta clubes o atletas. Un enlace a otro sitio o solo el dominio se rechazan.
+
+Un cliente que no envía estos campos no los borra.
+
+En la página pública se ven:
+- el RUC junto a la razón social;
+- el botón de WhatsApp (`wa.me`);
+- los enlaces a las redes.
+
+El perfil devuelve `missing`, con lo recomendado que falta: descripción, ciudad, logo y un contacto (correo o WhatsApp). Con eso el inicio del organizador muestra «Completa el perfil de tu organización» y un botón al perfil; el aviso desaparece cuando está completo.
+
 ### Historial de cambios del perfil
 
 Cada guardado que cambia algo queda registrado con:

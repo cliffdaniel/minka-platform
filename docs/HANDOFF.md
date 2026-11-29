@@ -175,6 +175,27 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
   - `npx turbo run test --filter=minka-web`;
   - dependencias nuevas con `npm install <paquete> -w <paquete>`.
 
+## RUC, WhatsApp, redes y aviso de perfil incompleto (2026-11-28)
+- **Contrato:**
+  - El perfil (propio y admin) agrega `ruc`, `whatsapp`, `instagram`, `facebook`, `tiktok` y `strava` (`string | null`).
+  - Solo en la respuesta va `missing: ('description' | 'city' | 'logo' | 'contact')[]`.
+  - La página pública `GET /api/organizers/{id}` agrega los seis campos.
+  - El historial puede traer esos seis campos.
+  - Si el `PUT` omite estos campos, se conservan; `null` o vacío los borra.
+- **Backend:**
+  - Reglas en `users/domain/organizer-contact.ts`; la normalización va en el `@Transform` del DTO.
+  - Los mensajes de 400 están en español, por campo.
+  - Migración `AddOrganizerContactFields1795568000000`, que solo agrega columnas.
+  - El enum de Swagger del historial sale de `profileFields`.
+- **Web:**
+  - `contact-rules.ts` replica las reglas y valida con `setCustomValidity`.
+  - El formulario tiene el grupo «Redes sociales».
+  - La página pública muestra el botón de WhatsApp y las redes.
+  - `ProfileCompletionNotice` aparece en el inicio del organizador.
+  - `Button` acepta `target` y `rel` cuando es enlace.
+- **Mobile:** las mismas reglas en `domain/entities/organizer-contact.ts`, el formulario, la página pública con `wa.me` y `ProfileCompletionNotice` en Inicio, que se refresca al volver a la pantalla.
+- **Si cambia una regla,** hay que cambiarla en los tres lados. Como ahora es un workspace, un paquete compartido sería el paso natural.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
