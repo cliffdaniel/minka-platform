@@ -324,6 +324,10 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Hidratación:** `formatPeruTime` normaliza los espacios. Node escribe un espacio de no separación en «p. m.» y Chrome no, y React marcaba el error #418 en las pantallas con hora.
 - **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
 
+## Plan del renombre técnico `runner` → `athlete`, Fase 4 de PROMPT_v2 (2026-11-29)
+- **Solo propuesta:** está en [PLAN_ROL_DEPORTISTA.md](PLAN_ROL_DEPORTISTA.md). No se cambió código. Se espera la aprobación expresa del dueño.
+- **Riesgo clave:** con `DB_SYNC=true` las migraciones no corren, y la sincronización de TypeORM no puede convertir las filas `runner`, así que el backend no arrancaría. Por eso el plan propone un paso idempotente previo a la sincronización (`ALTER TYPE … RENAME VALUE`).
+
 ## Portada de una página, Fase 3 de PROMPT_v2 (2026-11-29, rama `portada` en web y en la plataforma)
 - **Componentes:** `LandingView` y `DisciplineMosaic` en `src/presentation/components/Landing/`. Los textos están en `landing-content.ts` y describen solo funciones que existen. Una prueba (`landing-metadata.test.ts`) y la historia `Product/LandingView` fallan si aparecen Arequipa, Strava, Garmin, «Grupos activos» o «Próximamente».
 - **Decisiones del dueño:**
