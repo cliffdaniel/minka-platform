@@ -30,7 +30,7 @@ Disponible desde el menú de cuenta en Web y Mobile. El organizador puede guarda
 - su titular, con `/me/profile`;
 - el super administrador, para cualquier organizador.
 
-El super administrador lo hace desde Usuarios → «Editar perfil» en la fila del organizador, en Web (`/dashboard/usuarios/{id}/perfil-organizador`) y en Mobile. Usa el mismo formulario y los cambios se ven en los eventos y en la página pública.
+En Usuarios, cada organizador muestra bajo su nombre el de su organización (el nombre público del perfil). El super administrador lo hace desde Usuarios → «Editar perfil» en la fila del organizador, en Web (`/dashboard/usuarios/{id}/perfil-organizador`) y en Mobile. Usa el mismo formulario y los cambios se ven en los eventos y en la página pública.
 
 ### RUC, WhatsApp, redes sociales y aviso de perfil incompleto
 

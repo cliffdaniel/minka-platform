@@ -215,6 +215,11 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Docker:** la etapa `deps` de cada Dockerfile copia y compila `packages/`, así los targets de desarrollo también lo tienen. La imagen del backend copia `packages/` porque `node_modules/@minka/rules` es un enlace. Next lo incluye solo en `standalone`.
 - **Para cambiar una regla:** se edita `packages/rules/src`, con su prueba, y se corre `npm run verify`.
 
+## Nombre de la organización en Usuarios (2026-11-29)
+- **Contrato:** en `GET /api/dashboard` (super admin), `users[]` es `DashboardAccountDto`: la cuenta más `organizationName` opcional. Viene en cuentas de organizador cuando el nombre público del perfil difiere del de la cuenta. Sale de `OrganizerDirectory.summaries`, en una sola consulta.
+- **Web y Mobile:** `UsersPanel` lo muestra entre el nombre y el correo.
+- **Correcciones visuales del mismo día (web):** el ícono de `DisciplineBadge` era invisible (verde sobre verde) y ahora usa el color del texto; la acción de `Alert` va en `.ds-alert-action` y ya no se estira. Las dos tienen historia de Storybook que las vigila.
+
 ## Pruebas ejecutadas
 
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
