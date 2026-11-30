@@ -3,7 +3,7 @@
 Última actualización: 2026-11-30, Claude Code.
 
 ## Última tarea
-**Editar y cancelar eventos** (2026-11-30), aprobado por el dueño. Está en ramas `editar-eventos` en backend, web, mobile y plataforma, con commits locales, sin push ni merge (ver la sección de abajo).
+**Editar y cancelar eventos** (2026-11-30), aprobado por el dueño. Está integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado (ver la sección de abajo).
 
 Antes de eso, PROMPT_v2 quedó terminado e integrado: las fases 0 a 4 están en `main` (backend, mobile y plataforma) y en `master` (web). El 2026-11-30 también se quitó la compatibilidad con `runner` en los clientes y se corrigieron dos detalles de la plataforma (ver «Limpieza del 2026-11-30»).
 
@@ -446,7 +446,7 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
 
 ## Pendiente, por orden
-0. **Editar y cancelar eventos:** revisión, push y merge de las ramas `editar-eventos` con el OK del dueño. Agregar e2e del backend para `PUT /api/events/{id}` y `POST /api/events/{id}/cancel` con una base de pruebas, y revisar las dos pantallas.
+0. **Editar y cancelar eventos:** agregar e2e del backend para `PUT /api/events/{id}` y `POST /api/events/{id}/cancel` con una base de pruebas, y revisar las dos pantallas.
 1. **Del dueño:** textos de términos y política de privacidad (Ley 29733), una foto multideporte para la portada (hoy usa `running-arequipa.webp`) y el valor de `MINKA_CONTACT_EMAIL`.
 2. **Revisión en pantalla:** web y mobile no se revisaron en pantalla después de PROMPT_v2, porque el dueño pidió no levantar emulador ni servidores. Antes de publicar una versión móvil, revisar en Android e iOS. Android compila e instala (`BUILD SUCCESSFUL`), pero sin revisión visual.
 3. **iOS:** correr `cd ios && bundle exec pod install` en una Mac por `react-native-svg`.
