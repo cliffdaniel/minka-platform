@@ -62,6 +62,22 @@ Cada modalidad puede indicar su nombre, categorías, salida, llegada, fechas y h
 
 Las disciplinas incluyen running, atletismo, trail, triatlón, duatlón, ciclismo, natación, fitness competitivo y otra disciplina. La migración conserva el evento y convierte la modalidad anterior en un elemento de la lista. En la API, `modality` sigue disponible para clientes anteriores y corresponde a la primera modalidad.
 
+## Editar y cancelar eventos
+
+El organizador puede editar y cancelar sus eventos, y el super administrador los de cualquier organizador. En la lista de eventos de Web, cada fila tiene «Ver programa» y, si corresponde, un menú «Más acciones» con «Editar» y «Cancelar evento». En Mobile esas acciones van al pie de cada tarjeta.
+
+- **Editar** abre el formulario de «Nuevo evento» lleno, con las fechas en hora de Perú y el botón «Guardar cambios». Web lo abre en `/dashboard/eventos/{id}/editar`. Al guardar vuelve a la lista con el aviso «Cambios guardados.».
+  - Se puede editar hasta que el evento empieza, con las mismas validaciones que al crearlo: inicio futuro, fin posterior y modalidades dentro del horario.
+  - El organizador y el estado no cambian. La descripción, que los formularios no tienen, se conserva.
+- **Cancelar evento** pide confirmación y marca el evento como «Cancelado». No se puede deshacer.
+  - Se puede cancelar mientras el evento no haya terminado.
+  - Un evento cancelado no se borra y ya no se puede editar.
+  - Sigue en la lista del organizador y del super administrador con la etiqueta «Cancelado».
+  - Deja de aparecer para los deportistas, en la página pública del organizador y en `GET /api/events`.
+  - No cuenta en los indicadores, gráficos ni repartos del panel de inicio. Sí aparece en la tabla de eventos del periodo con su estado.
+
+La regla de quién puede y cuándo vive en `@minka/rules` (`events.ts`): la API la aplica y Web y Mobile la usan para mostrar u ocultar las acciones.
+
 ## Perfil del organizador
 
 Disponible desde el menú de cuenta en Web y Mobile. El organizador puede guardar su nombre público, razón social, ciudad, correo de contacto, sitio web, descripción y un logo PNG o JPG de hasta 512 KB. El nombre público es obligatorio y los demás campos son opcionales. El logo se puede reemplazar o quitar y se guarda como archivo en el almacenamiento del backend, no en la base de datos. Los logos antiguos en base64 se vacían con el comando `npm run logos:clear-legacy`, que solo borra los que ya están idénticos en el almacenamiento (ver el README del backend). El perfil se guarda por separado de la cuenta de acceso. Lo consultan y modifican:
@@ -160,3 +176,5 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 | `PUT /api/users/organizers/me/profile` | Organizador autenticado. Guarda su perfil. El logo nuevo se envía en `logoDataUrl` (PNG o JPEG en data URL); omitirlo lo conserva y `null` lo quita. La respuesta, como la del `GET`, trae `logoUrl` (ruta versionada del logo) y ya no `logoDataUrl`. |
 | `GET /api/events`, `GET /api/events/upcoming` y `GET /api/events/{id}` | Público. Consultan eventos publicados con horarios, lugares y modalidades. `upcoming` incluye eventos futuros y en curso. |
 | `POST /api/events` | Organizador o super administrador. Crea y publica un evento con programación y modalidades opcionales. Si un cliente anterior omite la disciplina, se usa running. |
+| `PUT /api/events/{id}` | Su organizador o un super administrador. Reemplaza los datos del evento con el mismo cuerpo y las mismas validaciones que `POST /api/events`, solo antes de que empiece. Sin `sport` o sin `description` conserva los actuales; una `description` vacía la borra. 400 datos inválidos, 403 evento de otro organizador, 404 no existe, 409 cancelado, ya empezó o ya terminó. |
+| `POST /api/events/{id}/cancel` | Su organizador o un super administrador. Marca el evento como `cancelled` sin borrarlo, mientras no haya terminado. Responde el evento. 403 evento de otro organizador, 404 no existe, 409 ya cancelado o ya terminado. |

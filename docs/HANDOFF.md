@@ -3,7 +3,9 @@
 Última actualización: 2026-11-30, Claude Code.
 
 ## Última tarea
-PROMPT_v2 está terminado e integrado: las fases 0 a 4 están en `main` (backend, mobile y plataforma) y en `master` (web), y no queda ninguna rama de trabajo abierta. El 2026-11-30 se quitó la compatibilidad con `runner` en los clientes y se corrigieron dos detalles de la plataforma (ver «Limpieza del 2026-11-30»). Todo está publicado y `npm run verify` pasa 14 de 14.
+**Editar y cancelar eventos** (2026-11-30), aprobado por el dueño. Está en ramas `editar-eventos` en backend, web, mobile y plataforma, con commits locales, sin push ni merge (ver la sección de abajo).
+
+Antes de eso, PROMPT_v2 quedó terminado e integrado: las fases 0 a 4 están en `main` (backend, mobile y plataforma) y en `master` (web). El 2026-11-30 también se quitó la compatibilidad con `runner` en los clientes y se corrigieron dos detalles de la plataforma (ver «Limpieza del 2026-11-30»).
 
 Antes, Codex corregía los controles de formulario y se detuvo el 2026-11-26 por límite de uso (vuelve el 1 de diciembre de 2026). Ese trabajo se terminó y publicó en las sesiones siguientes; las secciones de abajo lo cuentan en orden.
 
@@ -329,6 +331,41 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 ## Integración de PROMPT_v2 (2026-11-29)
 Las ramas de las cuatro fases se integraron en orden y por avance directo, sin commits de merge, a `main` (backend, mobile y plataforma) y a `master` (web). El orden fue `textos-inclusivos`, `dashboard-pulido`, `portada` (web y plataforma), `plan-rol-athlete` (plataforma) y `rol-athlete`. `npm run verify` y `docker compose config` pasaron sobre el estado integrado. Después se borraron esas ramas, en local y en el remoto. Cada repositorio queda solo con su rama por defecto (y `gh-pages` en la plataforma).
 
+## Editar y cancelar eventos (2026-11-30, ramas `editar-eventos`)
+- **Contrato de API nuevo:**
+  - `PUT /api/events/{id}` reemplaza los datos con el cuerpo de `POST /api/events`.
+  - `POST /api/events/{id}/cancel` pasa el estado a `cancelled`.
+  - Los dos responden el evento y aceptan al organizador dueño o al super admin.
+  - Errores: 403 si el evento es de otro organizador, 404 si no existe y 409 si está cancelado, ya empezó (solo al editar) o ya terminó.
+  - Detalle en FEATURES.md y en Swagger.
+- **Regla compartida:** `packages/rules/src/events.ts` tiene `refuseEventChange`, `eventEndsAt` e `isCancelledEvent`, más `eventFormValues`, que llena el formulario de edición en hora de Perú.
+  - El backend usa la regla en `EditEvent` y `CancelEvent` (`minka-backend/src/modules/events/application/`).
+  - Web y mobile la usan para mostrar u ocultar las acciones.
+- **Decisiones:**
+  - Cancelar no borra.
+  - El cancelado sigue en la lista del organizador y del super admin, que ya traían todos los estados desde `/dashboard`. Deja de aparecer para los deportistas y en las listas públicas, que ya filtraban `published`.
+  - `dashboardStats` y los gráficos y repartos del inicio ignoran los cancelados.
+  - Editar conserva la descripción si no viene en el cuerpo, porque los formularios no tienen ese campo.
+  - Al editar, las modalidades reciben IDs nuevos: nada guarda referencias a ellas.
+- **Web:**
+  - Menú «Más acciones» (`DropdownMenu`) en cada fila de `EventsTable`, con «Editar» y «Cancelar evento».
+  - Confirmación con `Dialog` y aviso en la lista.
+  - Página `app/(dashboard)/dashboard/eventos/[id]/editar`, que reusa `EventForm` con `eventId` y `values`. Si ya no se puede editar, muestra el motivo.
+  - Acciones de servidor `saveEventChanges` y `cancelEventAction`.
+  - `PublishedNotice` acepta `param` y `message`.
+- **Mobile:**
+  - Botones «Editar» y «Cancelar evento» al pie de `EventCard`, con confirmación en `Dialog`.
+  - Pantalla `EditEventScreen` (ruta `EditEvent` del stack).
+  - `EventForm` con `event` y `onSaved`, que antes era `onCreated`.
+  - El aviso de la lista sale del navegador: «Evento publicado.» o «Cambios guardados.».
+- **Verificado:**
+  - `npm run verify` 14 de 14.
+  - Pruebas nuevas: `@minka/rules` 35 (reglas de cambio, estadísticas sin cancelados y valores del formulario), backend 68 (casos de uso `EditEvent` y `CancelEvent`), web 78 (ida y vuelta evento → formulario → programa).
+  - Mobile: sin pruebas nuevas, por pedido del dueño.
+- **Sin verificar:**
+  - No hay e2e del backend para las rutas nuevas: requieren base de datos y no se levantó Docker.
+  - No hubo revisión en pantalla de web ni de mobile, ni `test:stories`.
+
 ## Limpieza del 2026-11-30
 - **Ramas:** se borraron las ramas integradas de PROMPT_v2 y `quitar-runner`, en local y en el remoto. Cada repositorio queda con su rama por defecto, y la plataforma con `gh-pages`.
 - **Sin compatibilidad con `runner`:** web y mobile ya no pasan las respuestas por `withCurrentRoles`, y la función salió de `@minka/rules`. Ninguna app guarda el rol: web guarda solo el token en una cookie, mobile el id y el token en el llavero, y las dos lo piden a `/auth/me`. El backend conserva la migración y el paso previo a la sincronización.
@@ -408,6 +445,7 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
 
 ## Pendiente, por orden
+0. **Editar y cancelar eventos:** revisión, push y merge de las ramas `editar-eventos` con el OK del dueño. Agregar e2e del backend para `PUT /api/events/{id}` y `POST /api/events/{id}/cancel` con una base de pruebas, y revisar las dos pantallas.
 1. **Del dueño:** textos de términos y política de privacidad (Ley 29733), una foto multideporte para la portada (hoy usa `running-arequipa.webp`) y el valor de `MINKA_CONTACT_EMAIL`.
 2. **Revisión en pantalla:** web y mobile no se revisaron en pantalla después de PROMPT_v2, porque el dueño pidió no levantar emulador ni servidores. Antes de publicar una versión móvil, revisar en Android e iOS. Android compila e instala (`BUILD SUCCESSFUL`), pero sin revisión visual.
 3. **iOS:** correr `cd ios && bundle exec pod install` en una Mac por `react-native-svg`.

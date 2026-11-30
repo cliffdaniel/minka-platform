@@ -202,11 +202,11 @@ export interface DashboardStats {
 const organizerKey = (event: Pick<DashboardEvent, 'organizerId' | 'organizer'>) => event.organizer?.id ?? event.organizerId ?? event.organizer?.name;
 const distinct = (values: (string | undefined)[]) => new Set(values.map((value) => value?.trim().toLocaleLowerCase('es')).filter(Boolean)).size;
 
-/** Eventos, organizadores con eventos y ciudades con eventos en el periodo y en el anterior. */
+/** Eventos, organizadores con eventos y ciudades con eventos en el periodo y en el anterior. Los cancelados no cuentan. */
 export const dashboardStats = (events: readonly DashboardEvent[], period: DashboardPeriod, now: number): DashboardStats => {
     const windows = periodWindows(period, now);
     const measure = (window: Window | null) => {
-        const scoped = events.filter(within(window));
+        const scoped = events.filter((event) => event.status !== 'cancelled').filter(within(window));
         return { events: scoped.length, organizers: distinct(scoped.map(organizerKey)), cities: distinct(scoped.map((event) => event.city)) };
     };
     const current = measure(windows.current);

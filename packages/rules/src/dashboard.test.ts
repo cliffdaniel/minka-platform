@@ -112,6 +112,18 @@ describe('dashboard metrics', () => {
         assert.deepEqual(dashboardStats(events, 'todo', now).events, { current: 4, previous: null });
     });
 
+    it('leaves cancelled events out of the figures', () => {
+        const events = [
+            event('a', '2027-03-05T12:00:00Z', { city: 'Cusco', organizer: { id: 'o1', name: 'Club A' } }),
+            event('b', '2027-03-06T12:00:00Z', { city: 'Tacna', organizer: { id: 'o2', name: 'Club B' }, status: 'cancelled' }),
+        ];
+        assert.deepEqual(dashboardStats(events, '30', now), {
+            events: { current: 1, previous: 0 },
+            organizers: { current: 1, previous: 0 },
+            cities: { current: 1, previous: 0 },
+        });
+    });
+
     it('turns two values into a trend label', () => {
         assert.deepEqual(trend({ current: 5, previous: 4 }), { direction: 'up', label: '+25 %' });
         assert.deepEqual(trend({ current: 3, previous: 4 }), { direction: 'down', label: '−25 %' });
