@@ -325,7 +325,7 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 - **Campos autocompletados:** conservan el fondo, el color y las esquinas redondeadas del marco.
 
 ## Integración de PROMPT_v2 (2026-11-29)
-Las ramas de las cuatro fases se integraron en orden y por avance directo, sin commits de merge, a `main` (backend, mobile y plataforma) y a `master` (web). El orden fue `textos-inclusivos`, `dashboard-pulido`, `portada` (web y plataforma), `plan-rol-athlete` (plataforma) y `rol-athlete`. `npm run verify` y `docker compose config` pasaron sobre el estado integrado. Las ramas siguen en el remoto como referencia.
+Las ramas de las cuatro fases se integraron en orden y por avance directo, sin commits de merge, a `main` (backend, mobile y plataforma) y a `master` (web). El orden fue `textos-inclusivos`, `dashboard-pulido`, `portada` (web y plataforma), `plan-rol-athlete` (plataforma) y `rol-athlete`. `npm run verify` y `docker compose config` pasaron sobre el estado integrado. Después se borraron esas ramas, en local y en el remoto. Cada repositorio queda solo con su rama por defecto (y `gh-pages` en la plataforma).
 
 ## Renombre técnico `runner` → `athlete`, Fase 4 de PROMPT_v2 (2026-11-29, ramas `rol-athlete`)
 - **Plan aprobado e implementado:** ver [PLAN_ROL_DEPORTISTA.md](PLAN_ROL_DEPORTISTA.md).
