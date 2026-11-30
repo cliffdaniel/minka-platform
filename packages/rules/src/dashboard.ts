@@ -3,6 +3,8 @@
  * mes, avance del perfil y actividad reciente. Funcionan sobre formas mínimas de evento y cuenta.
  */
 
+import { isCancelledEvent } from './events';
+
 /** Periodo del selector del panel. */
 export type DashboardPeriod = '30' | 'ano' | 'todo';
 
@@ -206,7 +208,7 @@ const distinct = (values: (string | undefined)[]) => new Set(values.map((value) 
 export const dashboardStats = (events: readonly DashboardEvent[], period: DashboardPeriod, now: number): DashboardStats => {
     const windows = periodWindows(period, now);
     const measure = (window: Window | null) => {
-        const scoped = events.filter((event) => event.status !== 'cancelled').filter(within(window));
+        const scoped = events.filter((event) => !isCancelledEvent(event)).filter(within(window));
         return { events: scoped.length, organizers: distinct(scoped.map(organizerKey)), cities: distinct(scoped.map((event) => event.city)) };
     };
     const current = measure(windows.current);

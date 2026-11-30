@@ -347,6 +347,7 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
   - `dashboardStats` y los gráficos y repartos del inicio ignoran los cancelados.
   - Editar conserva la descripción si no viene en el cuerpo, porque los formularios no tienen ese campo.
   - Al editar, las modalidades reciben IDs nuevos: nada guarda referencias a ellas.
+  - Editar y cancelar escriben con `updateWhileStatus` (`UPDATE … WHERE id AND status`), así una edición no pisa una cancelación simultánea ni al revés. Esa consulta no se probó contra PostgreSQL: lo cubre el e2e pendiente.
 - **Web:**
   - Menú «Más acciones» (`DropdownMenu`) en cada fila de `EventsTable`, con «Editar» y «Cancelar evento».
   - Confirmación con `Dialog` y aviso en la lista.
