@@ -1,12 +1,12 @@
 # Estado de Minka Platform
 
-Verificado el 2026-11-29 ejecutando los comandos de CONTRIBUTING.md.
+Verificado el 2026-11-30 con `npm run verify` (14 de 14) desde la raíz. Las e2e de Playwright, las historias de web y la revisión en navegador son del 2026-11-29, antes de PROMPT_v2; mobile no volvió a correr pruebas por pedido del dueño.
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
-| minka-backend | OK | `npm run build` OK | `npm test` OK (40 pruebas; 8 de reglas pasaron a `@minka/rules`) y e2e 3/3 con base desechable; imagen Docker construida | — |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 69/69 (la prueba de métricas pasó a `@minka/rules`), Playwright e2e 5/5 y 522 historias OK | Verificado en navegador a 1440 y 390 px (capturas de los siete patrones de distribución). |
-| packages/rules | OK | `tsc` OK | `node --test` 24/24 | Compartido por backend, web y mobile |
+| minka-backend | OK | `npm run build` OK | `npm test` OK (63 pruebas) y e2e 3/3 con base desechable; imagen Docker construida | — |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 76/76, Playwright e2e 5/5 y 522 historias OK | Verificado en navegador a 1440 y 390 px (capturas de los siete patrones de distribución). |
+| packages/rules | OK | `tsc` OK | `node --test` 29/29 | Compartido por backend, web y mobile |
 | minka-mobile | OK (tras corregir) | `npm run typecheck` OK | `npm test` OK (509/509, todas las historias) | Patrones de distribución aplicados (2026-11-29). Android compila e instala; sin revisión visual en Android ni iOS. |
 | plataforma | — | `docker compose config` OK | — | Servicios no levantados. |
 
@@ -14,9 +14,7 @@ Verificado el 2026-11-29 ejecutando los comandos de CONTRIBUTING.md.
 
 Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienvenida, publicación de eventos con múltiples modalidades, perfil del organizador con logo y catálogos Storybook. Desde el 2026-11-28 la plataforma es un workspace de npm con Turborepo (un solo lockfile en la raíz; `npm run verify` verifica las tres apps con caché) y todas las pantallas (navegación incluida) se arman con los componentes del catálogo.
 
-En progreso: rediseño de los controles de formulario (ver HANDOFF.md).
-
-Las cuatro fases de PROMPT_v2 están integradas en `main` y `master` desde el 2026-11-29.
+Las fases 0 a 4 de PROMPT_v2 están integradas en `main` y `master` desde el 2026-11-29, sin ramas de trabajo abiertas. Lo pendiente está al final de HANDOFF.md.
 
 Rol `athlete` (2026-11-29, rama `rol-athlete`): el identificador `runner` pasó a `athlete` en la base, la API y las apps, con una migración idempotente. La compatibilidad temporal con `runner` en los clientes se quitó el 2026-11-30 (rama `quitar-runner`).
 

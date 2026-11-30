@@ -1,11 +1,13 @@
 # Handoff entre agentes
 
-Última actualización: 2026-11-27, Claude Code (continúa a Codex).
+Última actualización: 2026-11-30, Claude Code.
 
 ## Última tarea
-Codex trabajaba en corregir los controles de formulario, a petición del usuario: select, selector de fecha y de hora, input de archivo (logo) demasiado «nativo» y doble borde en todos los inputs. El usuario descartó Figma («olvidemos figma, solo haz un perfecto trabajo con la UI»). No existe un Figma propio: el Design System de referencia es `docs/design-system/`. Codex se detuvo el 2026-11-26 por límite de uso (vuelve el 1 de diciembre de 2026), justo antes de validar los controles en navegador y en Android.
+PROMPT_v2 está terminado e integrado: las fases 0 a 4 están en `main` (backend, mobile y plataforma) y en `master` (web), y no queda ninguna rama de trabajo abierta. El 2026-11-30 se quitó la compatibilidad con `runner` en los clientes y se corrigieron dos detalles de la plataforma (ver «Limpieza del 2026-11-30»). Todo está publicado y `npm run verify` pasa 14 de 14.
 
-## Estado (commiteado el 2026-11-27, sin push)
+Antes, Codex corregía los controles de formulario y se detuvo el 2026-11-26 por límite de uso (vuelve el 1 de diciembre de 2026). Ese trabajo se terminó y publicó en las sesiones siguientes; las secciones de abajo lo cuentan en orden.
+
+## Estado del 2026-11-27 (ya publicado)
 - Plataforma: `README.md` y `docs/design-system/{controles,design-system,reference}.css|js` modificados. Archivos nuevos: AGENTS.md, CLAUDE.md, CONTRIBUTING.md, docs/HANDOFF.md, docs/PROJECT_STATUS.md.
 - minka-web: `Input`, `PasswordInput`, `SearchSelect`, `ScheduleField`, `ClockPicker`, `OrganizerProfileForm`, layout del dashboard y Storybook modificados; nuevos `Input/fields.css`, `Organizers/OrganizerLogoField.tsx` y `Organizers/upload.css`.
 - minka-mobile: componentes `Input`, `PasswordInput`, `OrganizerLogoField`, `PickerSheet`, `CalendarPicker`, `ClockPicker`, `ScheduleField` y `SearchSelect` modificados.
@@ -327,6 +329,13 @@ Decisión del usuario: un único `package-lock.json` en la raíz. Se borraron lo
 ## Integración de PROMPT_v2 (2026-11-29)
 Las ramas de las cuatro fases se integraron en orden y por avance directo, sin commits de merge, a `main` (backend, mobile y plataforma) y a `master` (web). El orden fue `textos-inclusivos`, `dashboard-pulido`, `portada` (web y plataforma), `plan-rol-athlete` (plataforma) y `rol-athlete`. `npm run verify` y `docker compose config` pasaron sobre el estado integrado. Después se borraron esas ramas, en local y en el remoto. Cada repositorio queda solo con su rama por defecto (y `gh-pages` en la plataforma).
 
+## Limpieza del 2026-11-30
+- **Ramas:** se borraron las ramas integradas de PROMPT_v2 y `quitar-runner`, en local y en el remoto. Cada repositorio queda con su rama por defecto, y la plataforma con `gh-pages`.
+- **Sin compatibilidad con `runner`:** web y mobile ya no pasan las respuestas por `withCurrentRoles`, y la función salió de `@minka/rules`. Ninguna app guarda el rol: web guarda solo el token en una cookie, mobile el id y el token en el llavero, y las dos lo piden a `/auth/me`. El backend conserva la migración y el paso previo a la sincronización.
+- **`@minka/rules` con `node16`:** `module` y `moduleResolution` pasaron de `CommonJS`/`node` a `node16`. TypeScript 6 (el de VS Code) marca `node` como obsoleto. La salida sigue siendo CommonJS porque el `package.json` no declara `"type"`.
+- **Carrera en `verify`:** `minka-web#typecheck` espera el `build` de web (detalle en la sección de Turborepo).
+- **Cuenta de push:** los clones de Minka de esta máquina suben con la cuenta `cliffdaniel`. Cada repositorio tiene un credential helper en su `.git/config` local que entrega el token de esa cuenta aunque `gh` tenga otra activa. Es configuración local: un clon nuevo no la trae.
+
 ## Renombre técnico `runner` → `athlete`, Fase 4 de PROMPT_v2 (2026-11-29, ramas `rol-athlete`)
 - **Plan aprobado e implementado:** ver [PLAN_ROL_DEPORTISTA.md](PLAN_ROL_DEPORTISTA.md).
   - `UserRole.ATHLETE = 'athlete'` en backend; tipo `UserRole` en web y mobile.
@@ -399,9 +408,9 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
 
 ## Pendiente, por orden
-1. Verificar los controles en el navegador (foco, error, deshabilitado, subida del logo, calendario y reloj) a anchos móvil, tablet y escritorio. Comprobar que ya no hay doble borde.
-2. Verificar lo mismo en Android (`docker compose up -d postgres minka-backend`, luego `npm start` y `npm run android` en `minka-mobile`).
-3. Ejecutar `npm run test:e2e` en minka-web con el backend arriba.
-4. Confirmar que el catálogo `docs/design-system/` coincide con los controles implementados.
-5. Push: submódulos primero y plataforma después, solo con aprobación del usuario.
-6. Android e iOS: el usuario decidió cerrar el desarrollo sin verificación en emulador. Sí se comprobó que Android compila e instala (`npm run android`, emulador `MinkaPhone`, `BUILD SUCCESSFUL`), pero los controles de Mobile no se revisaron visualmente en Android ni en iOS. Queda como verificación pendiente antes de publicar una versión móvil.
+1. **Del dueño:** textos de términos y política de privacidad (Ley 29733), una foto multideporte para la portada (hoy usa `running-arequipa.webp`) y el valor de `MINKA_CONTACT_EMAIL`.
+2. **Revisión en pantalla:** web y mobile no se revisaron en pantalla después de PROMPT_v2, porque el dueño pidió no levantar emulador ni servidores. Antes de publicar una versión móvil, revisar en Android e iOS. Android compila e instala (`BUILD SUCCESSFUL`), pero sin revisión visual.
+3. **iOS:** correr `cd ios && bundle exec pod install` en una Mac por `react-native-svg`.
+4. **e2e de web:** `npm run test:e2e` en minka-web con el backend arriba y las variables `MINKA_ATHLETE_*`.
+5. **Catálogo:** confirmar que `docs/design-system/` coincide con los controles implementados.
+6. **Carrera de `.next/types`:** la corrección es preventiva; si `verify` vuelve a fallar en el typecheck de web, guardar el error.
