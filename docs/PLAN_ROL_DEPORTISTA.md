@@ -5,7 +5,7 @@ Estado: **aprobado e implementado el 2026-11-29, en las ramas `rol-athlete`**. S
 - el paso previo a la sincronización;
 - renombrar también las historias y las variables `MINKA_RUNNER_*`.
 
-**Pendiente: el paso 3**, quitar `withCurrentRoles` de web y mobile cuando ningún backend devuelva `runner`.
+**Paso 3 hecho el 2026-11-30:** se quitó `withCurrentRoles` de web, de mobile y de `@minka/rules`. El backend ya responde `athlete`, y ninguna app guarda el rol: web guarda solo el token en una cookie, mobile el id y el token en el llavero, y las dos piden el rol a `/auth/me`. El backend conserva la migración y el paso previo a la sincronización, que convierten las bases que todavía tengan `runner`.
 
 Desde la Fase 1 la interfaz ya muestra «Deportista». Este plan cambia el **identificador técnico** en la base de datos, la API y el código, para que coincida con el producto: Minka es para todo deporte y una cuenta de `runner` no representa a una nadadora ni a un ciclista.
 

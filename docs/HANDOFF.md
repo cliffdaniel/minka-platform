@@ -332,7 +332,7 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
   - `UserRole.ATHLETE = 'athlete'` en backend; tipo `UserRole` en web y mobile.
   - Migración `RenameRunnerRoleToAthlete1795569000000`, con `ALTER TYPE … RENAME VALUE` idempotente y su `down`.
   - Antes de iniciar TypeORM, `appDatabaseConfig` corre el mismo SQL cuando `DB_SYNC=true`.
-- **Compatibilidad:** web y mobile pasan cada respuesta por `withCurrentRoles` (`@minka/rules`), que traduce `runner` a `athlete`. Se quita en el paso 3 del plan, cuando ningún backend responda `runner`.
+- **Compatibilidad (quitada el 2026-11-30):** web y mobile pasaban cada respuesta por `withCurrentRoles` (`@minka/rules`), que traducía `runner` a `athlete`. Se quitó en el paso 3 del plan, en la rama `quitar-runner`. Desde entonces un backend sin la migración del rol ya no es compatible con las apps.
 - **Orden de publicación:** primero web y mobile (aceptan los dos valores), después backend, y al final la referencia en la plataforma.
 - **Verificado con una base desechable:**
   - el backend anterior creó una cuenta `runner` y su sesión;
