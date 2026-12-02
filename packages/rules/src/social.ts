@@ -3,7 +3,7 @@
  * botones usan los mismos identificadores. Que un proveedor esté en la lista no lo habilita: la API
  * informa cuáles tienen credenciales configuradas.
  */
-export const socialProviders = ['google', 'facebook', 'apple', 'strava'] as const;
+export const socialProviders = ['google', 'facebook', 'apple', 'strava', 'garmin'] as const;
 
 export type SocialProvider = (typeof socialProviders)[number];
 
@@ -15,6 +15,7 @@ const names: Record<SocialProvider, string> = {
     facebook: 'Facebook',
     apple: 'Apple',
     strava: 'Strava',
+    garmin: 'Garmin Connect',
 };
 
 /** Nombre del proveedor tal como se muestra («Continuar con Google»). */

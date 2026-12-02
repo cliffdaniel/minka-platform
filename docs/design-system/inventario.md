@@ -129,8 +129,8 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | `AppTabBar` | `TabBar` con los destinos del rol |
 | `AppTopBar` | `Navbar` con `leading` (volver), `brandOn="compact"`, `Button` «Nuevo evento» (`compact="mobile"`) y el menú de la cuenta; sin título (va en el `PageHeader`) |
 | `AccountMenu` | `DropdownMenu` con `Avatar`, nombre y rol en `header`, perfil y cierre de sesión |
-| `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka; `title` opcional para pasos como «Completa tu registro» |
-| `SocialSignIn` (solo Web) | `Alert`, `Stack` y un enlace por proveedor con el aspecto de `Button` (`ds-btn`, `outline`, `lg`, a todo el ancho) y la marca del proveedor en SVG de un color (`currentColor`), más `Divider` «o con tu correo». Las marcas son de producto, no del catálogo de íconos |
+| `AuthPageLayout` | Pantalla de acceso de producto: formulario a la izquierda (`Logo`, título) y, desde 1000 px, panel `ink` con collage de `Image`, titular y beneficios con `Icon` |
+| `SocialSignIn` (solo Web) | `Alert`, `Stack`, grilla compacta de enlaces «Continuar con …» (nombre corto visible) con el logo de cada red en sus colores de marca (solo en el logo, no son colores de Minka) y `Divider` «o con tu correo» |
 | `SocialSignUpForm` (solo Web) | `Text`, `Input`, `Alert`, `Button` y `Link`, como `AuthForm` |
 | `EventsTable` (`/dashboard/eventos`) y `UsersTable` (`/dashboard/usuarios`) | Patrón de lista: `Panel` con `FilterBar` (buscador, filtros, «Exportar CSV», «Nuevo …»), `DataTable` con acciones por fila, `Pagination` con filas por página; «Ver programa» abre un `Drawer`, «Nuevo organizador» un `Dialog`; en Usuarios, el estado de cada cuenta es un `Badge` y «Desactivar cuenta» (en `DropdownMenu`) pide confirmación en un `Dialog` |
 | `EventsListView` y `UsersListView` (Mobile) | El mismo patrón con `CollectionView` de tarjetas en lugar de tabla y sin «Exportar CSV»; «Ver programa» abre un `Dialog`; en Usuarios, estado con `Badge` y «Desactivar» o «Reactivar» al pie de cada organizador |
