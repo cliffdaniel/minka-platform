@@ -16,6 +16,8 @@ minka-mobile/android/.gradle
 minka-mobile/android/app/.cxx
 minka-mobile/ios/Pods
 minka-mobile/ios/build
+# Fotos de prueba locales de la web: nunca entran en la imagen (ver minka-web/docs/producto/fotos.md).
+**/public/fotos-dev
 **/.env
 **/.env.*
 !**/.env.example

@@ -140,14 +140,15 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |
 | `PublicShell` (solo Web) | Marco del sitio público: `Navbar` fija de vidrio (Eventos, Disciplinas, Organizadores y la cuenta), `main` y `SiteFooter` |
 | `SiteFooter` (solo Web) | Pie oscuro: invitación con `Button`, columnas de enlaces, `Logo`, la marca a todo lo ancho (decorativa) y «Volver arriba» |
-| `LandingView` (`/`, solo Web) | Portada «Cartel deportivo»: banner con titular, `Countdown` del próximo evento y disciplinas; hoja blanca con `EventSearch` y cifras con `CountUp`; eventos como entradas; `PeruMap` oscuro; disciplinas como palabras; organizadores; cierre. Un solo `h1` |
+| `LandingView` (`/`, solo Web) | Home v4 (`minka-web/docs/design/home-v4.html`): barra flotante con `Logo`; héroe con `EventCover` (Andes al atardecer y ruta), buscador GET y tarjeta del próximo evento; chips de disciplina y filtros de ciudad y fecha en la dirección; «Lo más destacado» (`FeaturedEvents`, flechas con `aria-controls` y estado `aria-live`); «Descubre más eventos» (`HomeEventCard`); disciplinas y ciudades; bloques para organizadores y deportistas; pie. Un solo `h1`. Colores en `tokens.home-v4.json` (experimental) |
+| `EventCover` (solo Web) | Portada de paisaje en SVG (Andes, mar, dunas), decorativa (`aria-hidden`), una paleta por disciplina en `cover-palettes.ts`; variantes para el héroe y los bloques. Sin personas |
 | `EventsCatalogView` (`/eventos`, solo Web) | Cabecera en degradado, `Breadcrumbs` y `EventSearch`; filtro fijo por disciplina (enlaces); un título y un `Badge` por mes; `EventGrid`; `Alert` si falla la API y `EmptyState` sin resultados |
 | `EventDetailView` (`/eventos/[id]`, solo Web) | Banner con el color y el ícono de la disciplina, `Breadcrumbs`, `Countdown` y datos; distancias con categorías por nivel y por edad; `EventRegistrationPanel` (`Surface`, `Button`); organizador con `Avatar` y `Link`; `EventGrid` |
 | `EventPhotoCard`, `EventGrid` (solo Web) | Tarjeta con arte de color e ícono de la disciplina (`artwork.ts`), calendario, «En N días», `DisciplineIcon`, `Time`, distancias, `Avatar`; toda la tarjeta enlaza al evento. |
 | `PeruMap` (solo Web) | Mapa de mosaico de las 25 regiones del Perú en SVG (decorativo, `aria-hidden`), intensidad por cantidad de eventos, y la lista de regiones con eventos como enlaces a `/eventos?region=…` (navegable con teclado). Tonos `light` y `dark` |
 | `EventSearch` (solo Web) | Formulario GET con `Input`, `Select` y `Button` |
 | `Countdown`, `CountUp` (solo Web) | Cuenta regresiva (`role="timer"`) y cifra que sube al verse |
-| `PhotoCreditsView` (`/creditos`, solo Web) y `Foto` | Créditos desde `photo-registry.ts`; `Foto` exige autor, evento y año y muestra «Foto: autor · evento, año». Recuadro «foto pendiente» solo en Storybook |
+| `PhotoCreditsView` (`/creditos`, solo Web) y `Foto` | Créditos desde `photo-registry.ts` con «Foto: autor · evento, año». `Foto` muestra una foto con crédito visible solo si la ruta está permitida (`photo-source.ts`: `public/fotos/` siempre, la carpeta de desarrollo fuera de producción); si no, `EventCover` |
 | `ProfileHistory` | `Panel` con `Timeline`, `EmptyState`, `Alert` y «Ver cambios anteriores» |
 | `ProfileCompletionNotice` | `Alert` de aviso con `Button` «Completar perfil» |
 | `EventCard`, `EventList` | `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |

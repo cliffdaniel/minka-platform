@@ -2,7 +2,7 @@
 
 Regla: en una web que dice «Perú», solo se publican fotos de deportistas peruanos y de eventos hechos en el Perú, con autor, permiso escrito y licencia registrados. Sin fila completa, la foto no se publica. No se descargan fotos de internet ni se generan con IA. Las fotos nuevas llegan con la solicitud a organizadores, fotógrafos y marcas.
 
-En el código, el registro vive en `minka-web/src/presentation/components/PublicSite/photo-registry.ts`. El componente `Foto` solo muestra fotos de ese registro, con el crédito «Foto: autor · evento, año», y `/creditos` se arma desde ahí.
+Este archivo es la auditoría y la lista de fotos pedidas. **El registro que habilita publicar una foto en la web es [`minka-web/docs/producto/fotos.md`](../../minka-web/docs/producto/fotos.md)** (archivo, evento, autor, permiso sí/no y de quién, fecha y crédito): `npm run build` de la web corre `scripts/check-fotos.mjs` y falla si hay un archivo en `public/fotos/` sin su fila con permiso = sí, o si el código nombra `fotos-dev/`. Las fotos de prueba van en `minka-web/public/fotos-dev/`, que está fuera de Git y de la imagen de Docker. El componente `Foto` muestra el crédito visible; `/creditos` se arma desde `photo-registry.ts`.
 
 ## Fotos publicadas
 
