@@ -120,6 +120,8 @@ Secciones completas que componen moléculas y átomos. **Son genéricos: reciben
 
 Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `Product/` para probarlos, pero **no forman parte del sistema de diseño**: son envoltorios finos que **componen** los componentes genéricos de arriba y no traen estilos propios de navegación, paneles ni formularios.
 
+El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega decoración y animación de producto con tokens: fondos `ink` y `brand`, vidrio con `color-mix`, franjas y anillos en `chart-amber` (solo decorativo, nunca lleva texto), y los tokens `typeSize.display-hero` (88) y `motionMs.slow` (640) agregados para la portada.
+
 | Producto | Compone |
 | --- | --- |
 | `DashboardShell` | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
@@ -127,15 +129,24 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `AppTabBar` | `TabBar` con los destinos del rol |
 | `AppTopBar` | `Navbar` con `leading` (volver), `brandOn="compact"`, `Button` «Nuevo evento» (`compact="mobile"`) y el menú de la cuenta; sin título (va en el `PageHeader`) |
 | `AccountMenu` | `DropdownMenu` con `Avatar`, nombre y rol en `header`, perfil y cierre de sesión |
-| `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka |
+| `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka; `title` opcional para pasos como «Completa tu registro» |
+| `SocialSignIn` (solo Web) | `Alert`, `Stack` y un enlace por proveedor con el aspecto de `Button` (`ds-btn`, `outline`, `lg`, a todo el ancho) y la marca del proveedor en SVG de un color (`currentColor`), más `Divider` «o con tu correo». Las marcas son de producto, no del catálogo de íconos |
+| `SocialSignUpForm` (solo Web) | `Text`, `Input`, `Alert`, `Button` y `Link`, como `AuthForm` |
 | `EventsTable` (`/dashboard/eventos`) y `UsersTable` (`/dashboard/usuarios`) | Patrón de lista: `Panel` con `FilterBar` (buscador, filtros, «Exportar CSV», «Nuevo …»), `DataTable` con acciones por fila, `Pagination` con filas por página; «Ver programa» abre un `Drawer`, «Nuevo organizador» un `Dialog`; en Usuarios, el estado de cada cuenta es un `Badge` y «Desactivar cuenta» (en `DropdownMenu`) pide confirmación en un `Dialog` |
 | `EventsListView` y `UsersListView` (Mobile) | El mismo patrón con `CollectionView` de tarjetas en lugar de tabla y sin «Exportar CSV»; «Ver programa» abre un `Dialog`; en Usuarios, estado con `Badge` y «Desactivar» o «Reactivar» al pie de cada organizador |
 | `DashboardView` (`/dashboard`) / `DashboardHome` (Mobile) | `Grid` (`quarters`, `main-aside`, `thirds`) con `StatCard`, `Panel`, `BarChart`, `DonutChart`, `BreakdownList`, `DataTable` y `Timeline`; `PeriodSelect` (un `Select`) en las acciones del `PageHeader` |
 | `OrganizerPublicProfile` | `Surface`, `Avatar`, `Heading`, `Link`, `Panel` y `EventList` |
 | `DashboardShell` (Web) / `AppDashboardLayout` (Mobile) | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
 | `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |
-| `LandingView` (`/`, solo Web) | Portada de una página: `Navbar` con anclas, `Hero`, `Card`, `Surface`, `Icon`, `Button` y `Footer`; un solo `h1` |
-| `DisciplineMosaic` (solo Web) | Lista de mosaicos con `DisciplineIcon` y el nombre de cada disciplina |
+| `PublicShell` (solo Web) | Marco del sitio público: `Navbar` fija de vidrio (Eventos, Disciplinas, Organizadores y la cuenta), `main` y `SiteFooter` |
+| `SiteFooter` (solo Web) | Pie oscuro: invitación con `Button`, columnas de enlaces, `Logo`, la marca a todo lo ancho (decorativa) y «Volver arriba» |
+| `LandingView` (`/`, solo Web) | Banner con `EventSearch`, `Countdown` del próximo evento y collage de `Image`; `Marquee`; `EventCarousel`; mosaico de disciplinas; cifras con `CountUp`; pasos; organizadores; cierre con foto. Un solo `h1` |
+| `EventsCatalogView` (`/eventos`, solo Web) | Cabecera con foto, `Breadcrumbs` y `EventSearch`; filtro fijo por disciplina (enlaces); un título y un `Badge` por mes; `EventGrid`; `Alert` si falla la API y `EmptyState` sin resultados |
+| `EventDetailView` (`/eventos/[id]`, solo Web) | Banner con foto, `Breadcrumbs`, `Countdown` y datos; distancias con categorías por nivel y por edad; `EventRegistrationPanel` (`Surface`, `Button`); organizador con `Avatar` y `Link`; `EventGrid` |
+| `EventPhotoCard`, `EventGrid`, `EventCarousel` (solo Web) | Tarjeta con `Image` de la disciplina, calendario, «En N días», `DisciplineIcon`, `Time`, distancias, `Avatar`; toda la tarjeta enlaza al evento. Carrusel con `IconButton` |
+| `EventSearch` (solo Web) | Formulario GET con `Input`, `Select` y `Button` |
+| `Countdown`, `CountUp`, `Marquee` (solo Web) | Cuenta regresiva (`role="timer"`), cifra que sube al verse y franja de palabras que corre (decorativa) |
+| `PhotoCreditsView` (`/creditos`, solo Web) | Lista de fotos con `Image`, `Link` y licencia |
 | `ProfileHistory` | `Panel` con `Timeline`, `EmptyState`, `Alert` y «Ver cambios anteriores» |
 | `ProfileCompletionNotice` | `Alert` de aviso con `Button` «Completar perfil» |
 | `EventCard`, `EventList` | `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |
