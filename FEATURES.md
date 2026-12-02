@@ -6,23 +6,22 @@ Actualiza este registro cuando agregues o cambies una funcionalidad. Describe qu
 
 Sin cuenta, un deportista busca eventos, entra a cada uno y revisa sus distancias y categorías. Para inscribirse necesita una cuenta: crearla con correo o con una red social (ver «Acceso con redes sociales»). La inscripción en línea todavía no existe; la construye otra persona del equipo sobre esta base.
 
-**Diseño.** Fondo oscuro (`ink`) con el verde de marca, el ámbar del sistema (`chart-amber`) solo como decoración y Geist. Usa 21 fotos libres (CC0 o dominio público) en `minka-web/public/sitio`, con sus créditos en `/creditos`. Las animaciones son:
+**Diseño.** Fondo oscuro (`ink`) con el verde de marca, el ámbar del sistema (`chart-amber`) solo como decoración y Geist. No usa fotos de stock: solo se publican fotos de deportistas y eventos del Perú con autor, permiso y licencia registrados (ver [docs/producto/fotos.md](docs/producto/fotos.md)). Mientras llegan, el arte es color de la paleta del sistema e ícono de cada disciplina. Las animaciones son:
 - una aurora que se mueve detrás del banner;
-- el collage que se revela y se acerca lento;
+- el mosaico de disciplinas que se revela;
 - una palabra que rota en el banner;
 - una franja de disciplinas y ciudades que corre;
 - tarjetas que se elevan y hacen zoom en la foto;
 - secciones que aparecen al hacer scroll (`animation-timeline: view()`);
-- un paisaje en parallax;
 - cifras que suben y una cuenta regresiva en vivo.
 
-Al abrir un evento, el navegador anima la foto de la tarjeta hacia el banner del detalle (View Transitions entre documentos). Todo se apaga con `prefers-reduced-motion`. Las páginas comparten una barra fija de vidrio y un pie oscuro con invitación final, enlaces, la marca a todo lo ancho y «Volver arriba».
+Al abrir un evento, el navegador anima el arte de la tarjeta hacia el banner del detalle (View Transitions entre documentos). Todo se apaga con `prefers-reduced-motion`. Las páginas comparten una barra fija de vidrio y un pie oscuro con invitación final, enlaces, la marca a todo lo ancho y «Volver arriba».
 
 - **`/`, la portada:**
   - banner con buscador y accesos por disciplina;
   - el próximo evento, con cuenta regresiva;
   - carrusel con los próximos 10 eventos;
-  - mosaico de disciplinas con foto y cantidad;
+  - mosaico de disciplinas con color, ícono y cantidad;
   - «Del mar a los Andes y la selva»: eventos, ciudades, organizadores y disciplinas, más las ciudades con más eventos;
   - cómo funciona, organizadores y cierre.
 
@@ -31,15 +30,15 @@ Al abrir un evento, el navegador anima la foto de la tarjeta hacia el banner del
   - Muestra los eventos que vienen (`GET /api/events/upcoming`), agrupados por mes en hora de Lima.
   - Se buscan con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas, con la regla compartida `matchesQuery`.
   - Se filtran por disciplina con `?disciplina=`, con una barra de filtros fija.
-  - Cada tarjeta trae foto, fecha, «En N días», distancias y organizador.
+  - Cada tarjeta trae el arte de su disciplina, fecha, «En N días», distancias y organizador.
   - Si la API falla, avisa con un mensaje en vez de dar un error.
 - **`/eventos/[id]`:** el evento publicado (`GET /api/events/:id`).
-  - Banner con la foto, el título, «En N días» o «Finalizado», la cuenta regresiva, el inicio, el fin, la salida, la llegada y cuántas distancias y categorías tiene.
+  - Banner con el color y el ícono de la disciplina, el título, «En N días» o «Finalizado», la cuenta regresiva, el inicio, el fin, la salida, la llegada y cuántas distancias y categorías tiene.
   - Cada distancia muestra sus horarios, su lugar si difiere y sus categorías, separadas por nivel (Novel, Élite…) y por edad, más el recorrido de Garmin.
   - El panel «Inscripción» pide crear cuenta o iniciar sesión. Con sesión, explica que la inscripción en línea aún no está disponible y lleva al organizador. Si el evento terminó, lo dice; un evento se considera terminado con la misma regla que la API (`eventEndsAt`, cuenta las modalidades).
   - Muestra quién organiza y hasta tres eventos más de la misma disciplina.
   - Un ID inválido o un evento no publicado da 404.
-- **`/creditos`:** autor, licencia y enlace de cada foto.
+- **`/creditos`:** las fotos publicadas, desde el registro (`photo-registry.ts`), con su crédito «Foto: autor · evento, año». Hoy dice que todavía no hay fotos.
 
 La portada solo anuncia funciones que existen. No nombra una ciudad ni integraciones en su texto propio (los eventos y las ciudades con eventos sí). Tiene título, descripción, enlace canónico e imagen de Open Graph de 1200 × 630, todo con `MINKA_SITE_URL`.
 
