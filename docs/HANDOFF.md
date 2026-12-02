@@ -3,6 +3,13 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
+**Fotos reales en el home v4** (2026-12-02, pedido del dueño, rama `feat/home-v4`). 9 fotos de prueba en `minka-web/public/fotos-dev/`, fuera de Git: el héroe es de Peru Trail Series (Calango) y hay dos por organizador para portadas. Se descargaron solo de andesrace.pe, lima42k.com.pe, perutrailseries.pe y mediamaratondelima.com.pe, con el permiso de los organizadores que indicó el dueño. Están registradas en la tabla «Fotos de desarrollo» de `minka-web/docs/producto/fotos.md`, con URL de origen y autor si aparece.
+- **Cómo llegan al home:** `public/fotos-dev/fotos.json` (local) lista la foto del héroe y las de cada organizador. `src/infrastructure/photos/dev-photos.ts` lo lee solo fuera de producción, y `Landing/home-photos.ts` asigna a cada evento solo fotos de su propio organizador. Tipos `SitePhoto` y `SitePhotos` y `organizerKey` en `domain/entities/site-photo.ts`.
+- **Ningún evento de la base es de esos cuatro organizadores** (los 76 son de los organizadores de demo), así que hoy las portadas siguen con el paisaje y solo el héroe lleva foto. Si se cargan eventos de esos organizadores con el mismo nombre, sus portadas toman las fotos solas.
+- **Protección verificada:** `npm run build` falla con un archivo que nombra `fotos-dev/` y con una foto en `public/fotos/` sin fila en la primera tabla; la tabla de desarrollo no habilita publicar. `next start` en producción no menciona `fotos-dev` en el HTML.
+- **Para publicarlas:** copiarlas a `public/fotos/` y agregar su fila a la primera tabla, con un autor real o la decisión del dueño sobre «No figura».
+
+Antes, en la misma rama:
 **Home v4** (2026-12-02, `PROMPT_home_v4.md` del dueño). Rama `feat/home-v4` en minka-web (sale de `public-site`, porque `master` todavía no tiene `/eventos` ni el detalle a los que enlaza el home) y en la plataforma (sale de `public-site-social`). **Sin push ni PR: el dueño lo pidió así hasta revisar.** Alcance: solo el home (`app/(landing)/page.tsx` y `Landing/`); no se tocó mobile, backend, el acceso ni el dashboard.
 
 - **Especificación:** `minka-web/docs/design/home-v4.html` es el artboard «Home (v4)» del canvas del dueño («Minka — Propuesta visual clara: portada y registro»), sin el runtime del editor; `home-v4-1/2/3.png` son capturas de esa especificación a 1440 px (el dueño no adjuntó las suyas).
