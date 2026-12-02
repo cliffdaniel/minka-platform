@@ -24,20 +24,21 @@ Sin cuenta, un deportista busca eventos, entra a cada uno y revisa sus distancia
   - En el teléfono (390 px), los chips y los destacados se desplazan en horizontal.
 
   Si la API no responde, el home se muestra sin eventos ni cifras.
-- **Otras páginas públicas:** `/eventos`, `/eventos/[id]` y `/creditos` usan el header y el pie del Design System v1 (`PublicShell` con `PublicHeader` y `PublicFooter`); su contenido pasa al sistema en la fase 2, junto con `/organizadores/[id]`. Mantienen la transición del arte de la tarjeta al banner del detalle (View Transitions). El acceso (`/login`) sigue con el diseño «Cartel deportivo» hasta la fase 3.
+- **Otras páginas públicas:** `/eventos`, `/eventos/[id]`, `/organizadores/[id]` y `/creditos` usan el Design System v1 (fase 2): `PublicShell` con `PublicHeader` y `PublicFooter`, tarjetas `EventCard`, fotos del organizador o paisaje con `Foto`. Mantienen la transición suave entre páginas (View Transitions). El acceso (`/login`) sigue con el diseño «Cartel deportivo» hasta la fase 3.
 - **`/eventos`:**
-  - Muestra los eventos que vienen (`GET /api/events/upcoming`), agrupados por mes en hora de Lima.
-  - Se buscan con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas, con la regla compartida `matchesQuery`.
-  - Se filtran por disciplina con `?disciplina=`, con una barra de filtros fija.
-  - Se filtran por región con `?region=` (las 25 regiones del Perú; la región sale de la ciudad del evento con la tabla de `peru-regions.ts`). El mapa de mosaico del Perú (`PeruMap`) enlaza cada región con eventos a ese filtro.
-  - Cada tarjeta trae el arte de su disciplina, fecha, «En N días», distancias y organizador.
-  - Si la API falla, avisa con un mensaje en vez de dar un error.
+  - Muestra los eventos que vienen (`GET /api/events/upcoming`) en una cuadrícula de `EventCard`, ordenados por fecha, 12 por página (`?pagina=`, con enlaces que funcionan sin JavaScript).
+  - Buscador compacto (`SearchBar`) con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas (regla compartida `matchesQuery`).
+  - Chips de disciplina con su cifra (solo las que tienen eventos) y filtros de ciudad y fecha (próximos 7 días, 30 días o 3 meses), los mismos del home (`EventFilters`, `event-filters.ts`). Cambiar un filtro vuelve a la primera página y conserva el texto buscado.
+  - Sigue aceptando `?region=` (las 25 regiones del Perú, por la ciudad del evento), aunque hoy ninguna pantalla lo enlaza.
+  - Si la API falla, avisa con un mensaje en vez de dar un error. Sin sesión, cierra con la invitación a crear cuenta (`CoverBlock`).
 - **`/eventos/[id]`:** el evento publicado (`GET /api/events/:id`).
-  - Banner con el color y el ícono de la disciplina, el título, «En N días» o «Finalizado», la cuenta regresiva, el inicio, el fin, la salida, la llegada y cuántas distancias y categorías tiene.
-  - Cada distancia muestra sus horarios, su lugar si difiere y sus categorías, separadas por nivel (Novel, Élite…) y por edad, más el recorrido de Garmin.
-  - El panel «Inscripción» pide crear cuenta o iniciar sesión. Con sesión, explica que la inscripción en línea aún no está disponible y lleva al organizador. Si el evento terminó, lo dice; un evento se considera terminado con la misma regla que la API (`eventEndsAt`, cuenta las modalidades).
+  - Cabecera con la disciplina, la ciudad y las distancias, el título, la descripción y una tarjeta con la fecha corta, «En N días» o «Este evento ya terminó».
+  - Portada ancha: la foto registrada del organizador o el paisaje de la disciplina.
+  - «Modalidades» (una tarjeta por distancia con su salida y cuántas categorías tiene), «Programa» (solo los horarios de salida y cierre cargados en cada modalidad, en orden), «Categorías» (por modalidad, separadas por nivel y por edad) y «Recorrido y lugar» (salida, llegada, fin y el recorrido de Garmin de cada modalidad que lo tenga).
+  - El panel de inscripción pide crear cuenta o entrar. Con sesión, explica que la inscripción en línea aún no está disponible y lleva al organizador. Si el evento terminó, lo dice. En el teléfono va antes del programa.
   - Muestra quién organiza y hasta tres eventos más de la misma disciplina.
   - Un ID inválido o un evento no publicado da 404.
+- **`/organizadores/[id]`:** perfil del organizador en una banda suave (logo, nombre, ciudad, cuántos eventos próximos tiene, razón social y RUC, descripción, WhatsApp, correo, web y redes) y sus próximos eventos en `EventCard`.
 - **`/creditos`:** las fotos publicadas, desde el registro (`photo-registry.ts`), con su crédito «Foto: autor · evento, año». Hoy dice que todavía no hay fotos.
 
 La portada solo anuncia funciones que existen. No nombra una ciudad ni integraciones en su texto propio (los eventos y las ciudades con eventos sí). Tiene título, descripción, enlace canónico e imagen de Open Graph de 1200 × 630, todo con `MINKA_SITE_URL`.
