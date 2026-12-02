@@ -129,8 +129,8 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | `AppTabBar` | `TabBar` con los destinos del rol |
 | `AppTopBar` | `Navbar` con `leading` (volver), `brandOn="compact"`, `Button` «Nuevo evento» (`compact="mobile"`) y el menú de la cuenta; sin título (va en el `PageHeader`) |
 | `AccountMenu` | `DropdownMenu` con `Avatar`, nombre y rol en `header`, perfil y cierre de sesión |
-| `AuthPageLayout` | Pantalla de acceso de producto: formulario a la izquierda (`Logo`, título) y, desde 1000 px, panel `ink` con mosaico multideporte en color, titular y beneficios con `Icon` |
-| `SocialSignIn` (solo Web) | `Alert`, `Stack`, grilla compacta de enlaces «Continuar con …» (nombre corto visible) con el logo de cada red en sus colores de marca (solo en el logo, no son colores de Minka) y `Divider` «o con tu correo» |
+| `AuthPageLayout` | Acceso «Cartel deportivo»: fondo noche, el formulario primero en una hoja blanca (`Logo`, antetítulo, título, bajada, aviso opcional) y un cartel tipográfico multideporte con `DisciplineIcon` e `Icon`, sin fotos. Lo usan `/login` y `/login/completar` |
+| `SocialSignIn` (solo Web) | `Divider` «o continúa con…» y una fila compacta de enlaces «Continuar con …» (nombre corto visible) con el logo de cada red en sus colores de marca (solo en el logo). Va debajo del formulario |
 | `SocialSignUpForm` (solo Web) | `Text`, `Input`, `Alert`, `Button` y `Link`, como `AuthForm` |
 | `EventsTable` (`/dashboard/eventos`) y `UsersTable` (`/dashboard/usuarios`) | Patrón de lista: `Panel` con `FilterBar` (buscador, filtros, «Exportar CSV», «Nuevo …»), `DataTable` con acciones por fila, `Pagination` con filas por página; «Ver programa» abre un `Drawer`, «Nuevo organizador» un `Dialog`; en Usuarios, el estado de cada cuenta es un `Badge` y «Desactivar cuenta» (en `DropdownMenu`) pide confirmación en un `Dialog` |
 | `EventsListView` y `UsersListView` (Mobile) | El mismo patrón con `CollectionView` de tarjetas en lugar de tabla y sin «Exportar CSV»; «Ver programa» abre un `Dialog`; en Usuarios, estado con `Badge` y «Desactivar» o «Reactivar» al pie de cada organizador |
@@ -140,13 +140,13 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | `OrganizerPublicProfile` (Web) / `OrganizerPage` (Mobile) | `Surface`, `Avatar`, `Heading`, `Link`, `Button` (WhatsApp) y `Panel` con `EventList` |
 | `PublicShell` (solo Web) | Marco del sitio público: `Navbar` fija de vidrio (Eventos, Disciplinas, Organizadores y la cuenta), `main` y `SiteFooter` |
 | `SiteFooter` (solo Web) | Pie oscuro: invitación con `Button`, columnas de enlaces, `Logo`, la marca a todo lo ancho (decorativa) y «Volver arriba» |
-| `LandingView` (`/`, solo Web) | Banner con `EventSearch`, `Countdown` del próximo evento y mosaico de disciplinas en color; `Marquee`; `EventCarousel`; mosaico de disciplinas; cifras con `CountUp`; pasos; organizadores; cierre con foto. Un solo `h1` |
+| `LandingView` (`/`, solo Web) | Portada «Cartel deportivo»: banner con titular, `Countdown` del próximo evento y disciplinas; hoja blanca con `EventSearch` y cifras con `CountUp`; eventos como entradas; `PeruMap` oscuro; disciplinas como palabras; organizadores; cierre. Un solo `h1` |
 | `EventsCatalogView` (`/eventos`, solo Web) | Cabecera en degradado, `Breadcrumbs` y `EventSearch`; filtro fijo por disciplina (enlaces); un título y un `Badge` por mes; `EventGrid`; `Alert` si falla la API y `EmptyState` sin resultados |
 | `EventDetailView` (`/eventos/[id]`, solo Web) | Banner con el color y el ícono de la disciplina, `Breadcrumbs`, `Countdown` y datos; distancias con categorías por nivel y por edad; `EventRegistrationPanel` (`Surface`, `Button`); organizador con `Avatar` y `Link`; `EventGrid` |
-| `EventPhotoCard`, `EventGrid`, `EventCarousel` (solo Web) | Tarjeta con arte de color e ícono de la disciplina (`artwork.ts`), calendario, «En N días», `DisciplineIcon`, `Time`, distancias, `Avatar`; toda la tarjeta enlaza al evento. Carrusel con `IconButton` |
+| `EventPhotoCard`, `EventGrid` (solo Web) | Tarjeta con arte de color e ícono de la disciplina (`artwork.ts`), calendario, «En N días», `DisciplineIcon`, `Time`, distancias, `Avatar`; toda la tarjeta enlaza al evento. |
 | `PeruMap` (solo Web) | Mapa de mosaico de las 25 regiones del Perú en SVG (decorativo, `aria-hidden`), intensidad por cantidad de eventos, y la lista de regiones con eventos como enlaces a `/eventos?region=…` (navegable con teclado). Tonos `light` y `dark` |
 | `EventSearch` (solo Web) | Formulario GET con `Input`, `Select` y `Button` |
-| `Countdown`, `CountUp`, `Marquee` (solo Web) | Cuenta regresiva (`role="timer"`), cifra que sube al verse y franja de palabras que corre (decorativa) |
+| `Countdown`, `CountUp` (solo Web) | Cuenta regresiva (`role="timer"`) y cifra que sube al verse |
 | `PhotoCreditsView` (`/creditos`, solo Web) y `Foto` | Créditos desde `photo-registry.ts`; `Foto` exige autor, evento y año y muestra «Foto: autor · evento, año». Recuadro «foto pendiente» solo en Storybook |
 | `ProfileHistory` | `Panel` con `Timeline`, `EmptyState`, `Alert` y «Ver cambios anteriores» |
 | `ProfileCompletionNotice` | `Alert` de aviso con `Button` «Completar perfil» |

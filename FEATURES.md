@@ -6,24 +6,21 @@ Actualiza este registro cuando agregues o cambies una funcionalidad. Describe qu
 
 Sin cuenta, un deportista busca eventos, entra a cada uno y revisa sus distancias y categorías. Para inscribirse necesita una cuenta: crearla con correo o con una red social (ver «Acceso con redes sociales»). La inscripción en línea todavía no existe; la construye otra persona del equipo sobre esta base.
 
-**Diseño.** Fondo oscuro (`ink`) con el verde de marca, el ámbar del sistema (`chart-amber`) solo como decoración y Geist. No usa fotos de stock: solo se publican fotos de deportistas y eventos del Perú con autor, permiso y licencia registrados (ver [docs/producto/fotos.md](docs/producto/fotos.md)). Mientras llegan, el arte es color de la paleta del sistema e ícono de cada disciplina. Las animaciones son:
-- una aurora que se mueve detrás del banner;
-- el mosaico de disciplinas que se revela;
-- una palabra que rota en el banner;
-- una franja de disciplinas y ciudades que corre;
-- tarjetas que se elevan y hacen zoom en la foto;
-- secciones que aparecen al hacer scroll (`animation-timeline: view()`);
-- cifras que suben y una cuenta regresiva en vivo.
-
-Al abrir un evento, el navegador anima el arte de la tarjeta hacia el banner del detalle (View Transitions entre documentos). Todo se apaga con `prefers-reduced-motion`. Las páginas comparten una barra fija de vidrio y un pie oscuro con invitación final, enlaces, la marca a todo lo ancho y «Volver arriba».
+**Diseño «Cartel deportivo»** (concepto 1 del Prompt v4, elegido por el dueño el 2026-12-02).
+- **Colores:** fondo noche `#0D1512`, un solo acento lima `#C8F25A` y el verde de marca para las acciones, con titulares enormes en mayúsculas y Geist. Por ahora son tokens experimentales (`docs/design-system/tokens.landing-conceptos.json`, `concept-1-cartel`), definidos en el CSS de la portada y del acceso, y pasan al sistema si el dueño lo aprueba. Contraste WCAG AA, sin texto solo en contorno.
+- **Fotos:** no usa fotos de stock. Solo se publican fotos de deportistas y eventos del Perú con autor, permiso y licencia registrados (ver [docs/producto/fotos.md](docs/producto/fotos.md)); mientras tanto, tipografía, íconos y datos reales.
+- **Animaciones:** de entrada y la hoja que sube al hacer scroll, todas apagadas con `prefers-reduced-motion`.
+- **Transición a un evento:** el navegador anima el arte de la tarjeta hacia el banner del detalle (View Transitions entre documentos).
+- **Barra y pie:** compartidos por las páginas públicas.
 
 - **`/`, la portada:**
-  - banner con buscador y accesos por disciplina;
-  - el próximo evento, con cuenta regresiva;
-  - carrusel con los próximos 10 eventos;
-  - mosaico de disciplinas con color, ícono y cantidad;
-  - «Del mar a los Andes y la selva»: eventos, ciudades, organizadores y disciplinas, más las ciudades con más eventos;
-  - cómo funciona, organizadores y cierre.
+  - banner a pantalla completa con el titular, la cifra de eventos, el próximo evento con cuenta regresiva y las disciplinas;
+  - una hoja blanca que sube con el buscador y las cifras (eventos, ciudades, organizadores y disciplinas);
+  - «Lo que viene»: seis eventos como entradas, con la fecha grande y la fecha corta («Lun 14 dic · 6:00 a. m.»);
+  - el mapa del Perú (`PeruMap`) con las regiones con eventos;
+  - las disciplinas como palabras grandes que abren sus eventos;
+  - «Publica tus eventos», con el botón para escribir al equipo si hay `MINKA_CONTACT_EMAIL`;
+  - el cierre.
 
   Si la API no responde, la portada se muestra sin eventos.
 - **`/eventos`:**
