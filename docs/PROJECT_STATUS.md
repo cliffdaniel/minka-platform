@@ -4,7 +4,7 @@ Verificado el 2026-12-02 con `npm run verify` (14 de 14) desde la raíz. Ese dí
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
-| minka-backend | OK | `npm run build` OK | `npm test` OK (75 pruebas) y e2e 6/6 con base desechable; imagen Docker construida | e2e de editar y cancelar eventos, contraseña y desactivación |
+| minka-backend | OK | `npm run build` OK | `npm test` OK (79 pruebas, 2026-12-02 con el catálogo demo) y e2e 6/6 con base desechable; imagen Docker construida | e2e de editar y cancelar eventos, contraseña y desactivación |
 | minka-web | OK | `tsc` y `npm run build` OK | Vitest 79/79, Playwright e2e 6/6 y 549 historias OK | Pantallas revisadas a 1440 y 390 px el 2026-12-02 (Usuarios, Mi cuenta, eventos, editar y cancelar). |
 | packages/rules | OK | `tsc` OK | `node --test` 37/37 | Compartido por backend, web y mobile |
 | minka-mobile | OK | `npm run typecheck` OK | `npm test` OK (531/531, todas las historias) | Patrones de distribución aplicados (2026-11-29). Android compila e instala; sin revisión visual en Android ni iOS. |

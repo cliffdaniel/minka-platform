@@ -3,7 +3,9 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
-**Cambiar la contraseña y desactivar organizadores** (2026-12-02), aprobado por el dueño, más las pruebas que faltaban de editar y cancelar eventos y la revisión en pantalla de web. Está integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado (ver «Cuentas: contraseña y acceso de organizadores»).
+**Catálogo amplio de datos demo** (2026-12-02), pedido por el dueño: `npm run seed:demo` ahora suma 17 organizadores con 5 a 7 eventos cada uno (102 eventos de running, ciclismo, natación y triatlón), con varias distancias por evento y categorías por edad y nivel (Novel, Máster, Ultramáster, Élite, relevos). Datos en `minka-backend/src/seed/demo-catalog.ts`; cuentas en [DEV_USERS.md](DEV_USERS.md). Cargado en la base local de Docker Compose. En revisión, sin merge: [minka-backend#1](https://github.com/cliffdaniel/minka-backend/pull/1) y el PR de la plataforma (rama `seed-demo-catalog`), que apunta a esa rama del backend.
+
+Antes, **cambiar la contraseña y desactivar organizadores** (2026-12-02), aprobado por el dueño, más las pruebas que faltaban de editar y cancelar eventos y la revisión en pantalla de web. Está integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado (ver «Cuentas: contraseña y acceso de organizadores»).
 
 Antes, **editar y cancelar eventos** (2026-11-30) quedó integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado.
 
