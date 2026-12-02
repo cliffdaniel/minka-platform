@@ -10,7 +10,7 @@
 - `GetUpcomingEventsUseCase` recibe solo `findUpcoming`. Hay un caso de uso nuevo, `GetPublicEventUseCase`.
 - El ámbar (`chart-amber`) se usa como decoración en el sitio público, con aprobación del dueño. Está anotado en el inventario.
 - Tokens nuevos en el Design System: `typeSize.display-hero` (88) y `motionMs.slow` (640), sincronizados en web (`tokens.css`) y mobile (`tokens.ts`).
-- **Prompt v4** (portada y acceso, tres conceptos): plan aprobado por el dueño el 2026-12-02. Se arman como historias `Product/Landing/Concepto 1–3` y `Product/Auth/Concepto 1–3`, sin tocar la portada real hasta que elija.
+- **Prompt v4** (portada y acceso, tres conceptos): plan aprobado por el dueño el 2026-12-02. Están hechos como historias `Product/Landing/Concepto 1–3` y `Product/Auth/Concepto 1–3` (archivos en `Landing/concepts/` y `Account/concepts/`, colores en `docs/design-system/tokens.landing-conceptos.json`), con `PeruMap` y el filtro `?region=`. **Esperan la elección del dueño**: después se aplica el elegido a la portada y al acceso reales, se pasan sus tokens al sistema si lo aprueba y se borran los otros dos.
 
 En paralelo, **acceso con redes sociales** (2026-12-02), aprobado por el dueño: Google, Facebook, Apple y Strava en `/login` para deportistas (ver «Acceso con redes sociales» en FEATURES.md). En revisión, sin merge: [minka-backend#2](https://github.com/cliffdaniel/minka-backend/pull/2) y [minka-web#1](https://github.com/cliffdaniel/minka-web/pull/1), más `@minka/rules` (`social.ts`), compose y `.env.example` en el PR de la plataforma.
 

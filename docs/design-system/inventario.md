@@ -144,6 +144,7 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | `EventsCatalogView` (`/eventos`, solo Web) | Cabecera en degradado, `Breadcrumbs` y `EventSearch`; filtro fijo por disciplina (enlaces); un título y un `Badge` por mes; `EventGrid`; `Alert` si falla la API y `EmptyState` sin resultados |
 | `EventDetailView` (`/eventos/[id]`, solo Web) | Banner con el color y el ícono de la disciplina, `Breadcrumbs`, `Countdown` y datos; distancias con categorías por nivel y por edad; `EventRegistrationPanel` (`Surface`, `Button`); organizador con `Avatar` y `Link`; `EventGrid` |
 | `EventPhotoCard`, `EventGrid`, `EventCarousel` (solo Web) | Tarjeta con arte de color e ícono de la disciplina (`artwork.ts`), calendario, «En N días», `DisciplineIcon`, `Time`, distancias, `Avatar`; toda la tarjeta enlaza al evento. Carrusel con `IconButton` |
+| `PeruMap` (solo Web) | Mapa de mosaico de las 25 regiones del Perú en SVG (decorativo, `aria-hidden`), intensidad por cantidad de eventos, y la lista de regiones con eventos como enlaces a `/eventos?region=…` (navegable con teclado). Tonos `light` y `dark` |
 | `EventSearch` (solo Web) | Formulario GET con `Input`, `Select` y `Button` |
 | `Countdown`, `CountUp`, `Marquee` (solo Web) | Cuenta regresiva (`role="timer"`), cifra que sube al verse y franja de palabras que corre (decorativa) |
 | `PhotoCreditsView` (`/creditos`, solo Web) y `Foto` | Créditos desde `photo-registry.ts`; `Foto` exige autor, evento y año y muestra «Foto: autor · evento, año». Recuadro «foto pendiente» solo en Storybook |

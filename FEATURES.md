@@ -30,6 +30,7 @@ Al abrir un evento, el navegador anima el arte de la tarjeta hacia el banner del
   - Muestra los eventos que vienen (`GET /api/events/upcoming`), agrupados por mes en hora de Lima.
   - Se buscan con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas, con la regla compartida `matchesQuery`.
   - Se filtran por disciplina con `?disciplina=`, con una barra de filtros fija.
+  - Se filtran por región con `?region=` (las 25 regiones del Perú; la región sale de la ciudad del evento con la tabla de `peru-regions.ts`). El mapa de mosaico del Perú (`PeruMap`) enlaza cada región con eventos a ese filtro.
   - Cada tarjeta trae el arte de su disciplina, fecha, «En N días», distancias y organizador.
   - Si la API falla, avisa con un mensaje en vez de dar un error.
 - **`/eventos/[id]`:** el evento publicado (`GET /api/events/:id`).
