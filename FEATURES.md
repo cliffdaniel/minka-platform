@@ -51,7 +51,7 @@ El botón «Escríbenos para publicar tus eventos» aparece solo si se define `M
 
 ## Acceso por rol y panel de bienvenida
 
-Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña; en Web, también con una red social si está habilitada (ver «Acceso con redes sociales»). El backend valida su sesión y carga el panel correspondiente a su rol.
+Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña; en Web, también con una red social (ver «Acceso con redes sociales»). El backend valida su sesión y carga el panel correspondiente a su rol.
 
 | Rol | Acceso en Web y Mobile |
 | --- | --- |
@@ -65,7 +65,7 @@ Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado
 
 ## Acceso con redes sociales (Web y Backend)
 
-Aprobado por el dueño el 2026-12-02. En `/login`, los deportistas entran o crean su cuenta con «Continuar con Google», «Continuar con Facebook», «Continuar con Apple» o «Continuar con Strava». Debajo, «o con tu correo» separa los botones del formulario de siempre, que no cambia. Solo aparecen los proveedores con credenciales en la API (`GET /api/auth/oauth/providers`); sin ninguno, el login se ve como antes. Mobile todavía no lo tiene.
+Aprobado por el dueño el 2026-12-02. En `/login`, los deportistas entran o crean su cuenta con «Continuar con Google», «Continuar con Facebook», «Continuar con Apple» o «Continuar con Strava». Debajo, «o con tu correo» separa los botones del formulario de siempre, que no cambia. Los cuatro botones se ven siempre, por pedido del dueño. Si una red todavía no tiene credenciales en la API, su botón vuelve a `/login` con el aviso «El acceso con … no está disponible por ahora». `GET /api/auth/oauth/providers` informa qué redes están activas.
 
 **Flujo (código de autorización conducido por el servidor de la web).** Los secretos quedan en la API y ningún token viaja en una URL:
 
