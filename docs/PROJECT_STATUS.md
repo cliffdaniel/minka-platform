@@ -1,6 +1,6 @@
 # Estado de Minka Platform
 
-Verificado el 2026-12-02 en las ramas `cuentas`, con `npm run verify` (14 de 14) desde la raíz. Ese día también corrieron los e2e del backend contra PostgreSQL, los e2e de Playwright de web, sus historias y la revisión de las pantallas de web en el navegador. Mobile corrió lint, tipos y sus pruebas existentes, sin pruebas nuevas por pedido del dueño.
+Verificado el 2026-12-02 con `npm run verify` (14 de 14) desde la raíz. Ese día también corrieron los e2e del backend contra PostgreSQL, los e2e de Playwright de web, sus historias y la revisión de las pantallas de web en el navegador. Mobile corrió lint, tipos y sus pruebas existentes, sin pruebas nuevas por pedido del dueño.
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienv
 
 Editar y cancelar eventos (2026-11-30, integrado en `main` y `master`): el organizador y el super admin editan un evento hasta que empieza y lo cancelan hasta que termina, en Web y Mobile. El e2e del backend y la revisión en pantalla de web se hicieron el 2026-12-02; falta la de mobile.
 
-Cambiar la contraseña y desactivar organizadores (2026-12-02, ramas `cuentas`, sin publicar): cualquier cuenta cambia su contraseña en «Mi cuenta» y el super admin desactiva o reactiva organizadores desde Usuarios, en Web y Mobile.
+Cambiar la contraseña y desactivar organizadores (2026-12-02, integrado en `main` y `master`): cualquier cuenta cambia su contraseña en «Mi cuenta» y el super admin desactiva o reactiva organizadores desde Usuarios, en Web y Mobile.
 
 Las fases 0 a 4 de PROMPT_v2 están integradas en `main` y `master` desde el 2026-11-29, sin otras ramas de trabajo abiertas. Lo pendiente está al final de HANDOFF.md.
 

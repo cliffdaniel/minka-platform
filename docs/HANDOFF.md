@@ -3,7 +3,7 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
-**Cambiar la contraseña y desactivar organizadores** (2026-12-02), aprobado por el dueño, más las pruebas que faltaban de editar y cancelar eventos y la revisión en pantalla de web. Está en las ramas `cuentas` de backend, web y mobile y de la plataforma, sin publicar (ver «Cuentas: contraseña y acceso de organizadores»).
+**Cambiar la contraseña y desactivar organizadores** (2026-12-02), aprobado por el dueño, más las pruebas que faltaban de editar y cancelar eventos y la revisión en pantalla de web. Está integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado (ver «Cuentas: contraseña y acceso de organizadores»).
 
 Antes, **editar y cancelar eventos** (2026-11-30) quedó integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado.
 
@@ -482,7 +482,6 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
 
 ## Pendiente, por orden
-0. **Publicar las ramas `cuentas`** de backend, web, mobile y plataforma, cuando el dueño lo autorice.
 1. **Del dueño:** textos de términos y política de privacidad (Ley 29733), una foto multideporte para la portada (hoy usa `running-arequipa.webp`) y el valor de `MINKA_CONTACT_EMAIL`.
 2. **Revisión en pantalla de mobile:** web se revisó el 2026-12-02; mobile no, porque el dueño pidió no levantar el emulador todavía. Antes de publicar una versión móvil, revisar en Android e iOS (editar y cancelar eventos, Mi cuenta y Usuarios incluidos). Android compila e instala (`BUILD SUCCESSFUL`), pero sin revisión visual.
 3. **iOS:** correr `cd ios && bundle exec pod install` en una Mac por `react-native-svg`.
