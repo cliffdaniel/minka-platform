@@ -128,8 +128,8 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `AppTopBar` | `Navbar` con `leading` (volver), `brandOn="compact"`, `Button` «Nuevo evento» (`compact="mobile"`) y el menú de la cuenta; sin título (va en el `PageHeader`) |
 | `AccountMenu` | `DropdownMenu` con `Avatar`, nombre y rol en `header`, perfil y cierre de sesión |
 | `AuthPageLayout` | Plantilla `AuthLayout` con `Logo` y la foto de Minka |
-| `EventsTable` (`/dashboard/eventos`) y `UsersTable` (`/dashboard/usuarios`) | Patrón de lista: `Panel` con `FilterBar` (buscador, filtros, «Exportar CSV», «Nuevo …»), `DataTable` con acciones por fila, `Pagination` con filas por página; «Ver programa» abre un `Drawer`, «Nuevo organizador» un `Dialog` |
-| `EventsListView` y `UsersListView` (Mobile) | El mismo patrón con `CollectionView` de tarjetas en lugar de tabla y sin «Exportar CSV»; «Ver programa» abre un `Dialog` |
+| `EventsTable` (`/dashboard/eventos`) y `UsersTable` (`/dashboard/usuarios`) | Patrón de lista: `Panel` con `FilterBar` (buscador, filtros, «Exportar CSV», «Nuevo …»), `DataTable` con acciones por fila, `Pagination` con filas por página; «Ver programa» abre un `Drawer`, «Nuevo organizador» un `Dialog`; en Usuarios, el estado de cada cuenta es un `Badge` y «Desactivar cuenta» (en `DropdownMenu`) pide confirmación en un `Dialog` |
+| `EventsListView` y `UsersListView` (Mobile) | El mismo patrón con `CollectionView` de tarjetas en lugar de tabla y sin «Exportar CSV»; «Ver programa» abre un `Dialog`; en Usuarios, estado con `Badge` y «Desactivar» o «Reactivar» al pie de cada organizador |
 | `DashboardView` (`/dashboard`) / `DashboardHome` (Mobile) | `Grid` (`quarters`, `main-aside`, `thirds`) con `StatCard`, `Panel`, `BarChart`, `DonutChart`, `BreakdownList`, `DataTable` y `Timeline`; `PeriodSelect` (un `Select`) en las acciones del `PageHeader` |
 | `OrganizerPublicProfile` | `Surface`, `Avatar`, `Heading`, `Link`, `Panel` y `EventList` |
 | `DashboardShell` (Web) / `AppDashboardLayout` (Mobile) | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
@@ -139,7 +139,7 @@ Componentes que usan el vocabulario de Minka. Se documentan en Storybook bajo `P
 | `ProfileHistory` | `Panel` con `Timeline`, `EmptyState`, `Alert` y «Ver cambios anteriores» |
 | `ProfileCompletionNotice` | `Alert` de aviso con `Button` «Completar perfil» |
 | `EventCard`, `EventList` | `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |
-| `EventForm`, `OrganizerForm`, `OrganizerProfileForm`, `AuthForm` | `FormField`, `Input`, `Textarea`, `Stack`, `Inline`, `Alert` |
+| `EventForm`, `OrganizerForm`, `OrganizerProfileForm`, `AuthForm`, `PasswordForm` | `FormField`, `Input`, `Textarea`, `Stack`, `Inline`, `Alert` |
 | `EventProgramDetails`, `DisciplineSelect` | `Accordion`, `Surface`, `Time`, `Link`, `SearchSelect` |
 
 ## Plantillas (Templates), 3

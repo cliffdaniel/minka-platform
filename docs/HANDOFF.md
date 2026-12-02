@@ -1,9 +1,11 @@
 # Handoff entre agentes
 
-Última actualización: 2026-11-30, Claude Code.
+Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
-**Editar y cancelar eventos** (2026-11-30), aprobado por el dueño. Está integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado (ver la sección de abajo).
+**Cambiar la contraseña y desactivar organizadores** (2026-12-02), aprobado por el dueño, más las pruebas que faltaban de editar y cancelar eventos y la revisión en pantalla de web. Está en las ramas `cuentas` de backend, web y mobile y de la plataforma, sin publicar (ver «Cuentas: contraseña y acceso de organizadores»).
+
+Antes, **editar y cancelar eventos** (2026-11-30) quedó integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado.
 
 Antes de eso, PROMPT_v2 quedó terminado e integrado: las fases 0 a 4 están en `main` (backend, mobile y plataforma) y en `master` (web). El 2026-11-30 también se quitó la compatibilidad con `runner` en los clientes y se corrigieron dos detalles de la plataforma (ver «Limpieza del 2026-11-30»).
 
@@ -25,7 +27,7 @@ Storybook en Chrome (escritorio) y la app real con Playwright a 390 px. Un solo 
 
 Errores de campo: resueltos con `ValidatedForm` (`src/presentation/components/Form/ValidatedForm.tsx`), que intercepta el evento `invalid`, traduce el mensaje y lo pasa a `Input` y `SearchSelect` por contexto. Cubierto por `tests/field-validation.spec.ts`.
 
-Para correr el e2e: backend en :4000 con una base desechable, web compilada (`npm run build` + `next start`; el modo dev cuelga el evento `load` desde 127.0.0.1) y variables `MINKA_{ORGANIZER,RUNNER,ADMIN}_{EMAIL,PASSWORD}` y `MINKA_PROFILE_TEST_{EMAIL,PASSWORD}`. El backend limita los logins por minuto: usa `--workers=1` y espera entre corridas. La prueba de eventos no es idempotente con datos previos.
+Para correr el e2e: backend en :4000 con una base desechable, web compilada (`npm run build` + `next start`; el modo dev cuelga el evento `load` desde 127.0.0.1) y variables `MINKA_{ORGANIZER,ATHLETE,ADMIN}_{EMAIL,PASSWORD}` y `MINKA_PROFILE_TEST_{EMAIL,PASSWORD}`. `account-access.spec.ts` llama también a la API (`MINKA_API_URL`, por defecto `http://127.0.0.1:4000`) para crear su propio organizador. El backend limita los logins por minuto: usa `--workers=1` y espera entre corridas. La prueba de eventos no es idempotente con datos previos.
 
 La base local `minka-platform_postgres_data` (`minka_db`) se migró el 2026-11-27 con `DB_SYNC=false` y `DB_MIGRATIONS_RUN=true`: se aplicaron las 5 migraciones y su único usuario, `admin@minka.pe`, pasó de `admin` a `super_admin`. Ya arranca con `DB_SYNC=true`. No hay organizadores ni eventos en esa base. El respaldo previo no se versionó.
 
@@ -363,9 +365,43 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
   - `npm run verify` 14 de 14.
   - Pruebas nuevas: `@minka/rules` 35 (reglas de cambio, estadísticas sin cancelados y valores del formulario), backend 68 (casos de uso `EditEvent` y `CancelEvent`), web 78 (ida y vuelta evento → formulario → programa).
   - Mobile: sin pruebas nuevas, por pedido del dueño.
-- **Sin verificar:**
-  - No hay e2e del backend para las rutas nuevas: requieren base de datos y no se levantó Docker.
-  - No hubo revisión en pantalla de web ni de mobile, ni `test:stories`.
+- **Verificado el 2026-12-02:** `test/events.e2e-spec.ts` prueba las dos rutas contra PostgreSQL, incluida una edición y una cancelación enviadas a la vez (la cancelación siempre queda). `test:stories` de web pasa y las pantallas de web se revisaron a 1440 y 390 px. Mobile sigue sin revisión en pantalla.
+
+## Cuentas: contraseña y acceso de organizadores (2026-12-02, ramas `cuentas`)
+- **Contrato de API nuevo** (detalle en FEATURES.md y Swagger):
+  - `PUT /api/auth/password` con `{ currentPassword, newPassword }`: 204, y cierra las demás sesiones. La sesión que hace el cambio sigue.
+  - `POST /api/users/{id}/deactivate` y `/activate` (super admin, solo organizadores): responden la cuenta, con `deactivatedAt` si está desactivada.
+  - `POST /api/auth/login` responde 403 a una cuenta desactivada, solo si la contraseña es correcta.
+  - Las cuentas (`/auth/me`, `/users`, `/dashboard`) traen `deactivatedAt` solo cuando la cuenta está desactivada.
+- **Base:** columna `users."deactivatedAt"` (`timestamptz`, nula). La migración `AddUserDeactivatedAt1795570000000` solo la agrega; con `DB_SYNC=true` la crea la sincronización.
+- **Efectos de desactivar:**
+  - `currentUser` rechaza las sesiones de la cuenta aunque sigan en la tabla.
+  - `findPublished`, `findPublishedById` y `findUpcoming` excluyen los eventos de organizadores desactivados, y por eso las listas públicas, el panel del deportista y sus indicadores.
+  - `publicProfile` y `logo` devuelven nada, y la página y el logo responden 404.
+  - El super admin sigue viendo todos los eventos (`findAll`).
+- **Decisiones:**
+  - Desactivar y reactivar cierran las sesiones. Reactivar también, para que no reviva una sesión creada durante la desactivación.
+  - Repetir «desactivar» conserva la primera fecha.
+  - El cambio de contraseña bloquea la fila del usuario (`FOR UPDATE`) mientras compara y guarda: dos cambios simultáneos no parten de la misma contraseña actual.
+  - Un 400 de contraseña actual incorrecta no es 401, para que los clientes no cierren la sesión.
+- **Regla compartida:** `packages/rules/src/password.ts` (`passwordProblem`, `PASSWORD_MIN_LENGTH`, `PASSWORD_MAX_BYTES`). Mide en caracteres y en bytes UTF-8, como la API. El backend la usa en el cambio de contraseña y sus constantes en el registro; web y mobile, en el formulario.
+- **`ApiError.detail`** (web y mobile): el mensaje de la API cuando es texto. El formulario de contraseña lo muestra en los 400.
+- **Web:**
+  - Página `/dashboard/cuenta` («Mi cuenta», ruta `account` sin entrada en la barra lateral), enlazada desde «Cambiar contraseña» en `AccountMenu` para todos los roles.
+  - `PasswordForm` envía con `onSubmit` + `startTransition`, como `EventForm`, para que React no vacíe los campos cuando hay un error.
+  - `UsersTable`: columna Estado (`Badge`), «Desactivar cuenta» con confirmación y «Reactivar cuenta» en el `DropdownMenu` de cada organizador, y estado en el CSV.
+- **Mobile:**
+  - `ChangePasswordScreen` (ruta `ChangePassword`) con `PasswordForm`, abierta desde `AccountMenu`.
+  - `UsersListView`: estado y botones «Desactivar» o «Reactivar» al pie de cada organizador, con confirmación para desactivar.
+  - Historias nuevas: `Product/PasswordForm` y `UsersListView/WithDeactivatedOrganizer`. No hay pruebas nuevas, por pedido del dueño.
+- **Verificado:**
+  - Backend: 75 unitarias y 6 e2e contra PostgreSQL (`accounts`, `events` y `roles`).
+  - `@minka/rules`: 37 pruebas.
+  - Web: Vitest 79, `test:stories` 549 y e2e 6 de 6 con `account-access.spec.ts`.
+  - Mobile: lint, tipos y 531 pruebas.
+  - Pantallas de web revisadas a 1440 y 390 px: Usuarios, el diálogo de desactivar, Mi cuenta, Mis eventos, editar evento y el diálogo de cancelar.
+  - `/code-review` sin errores graves. Sus 9 observaciones menores se corrigieron, salvo una: el filtro de organizador activo ya usa un hash anti join en PostgreSQL (lo confirmó `EXPLAIN`).
+- **Sin verificar:** las pantallas de mobile en el emulador (el dueño pidió no levantarlo todavía).
 
 ## Limpieza del 2026-11-30
 - **Ramas:** se borraron las ramas integradas de PROMPT_v2 y `quitar-runner`, en local y en el remoto. Cada repositorio queda con su rama por defecto, y la plataforma con `gh-pages`.
@@ -446,10 +482,9 @@ Las ramas de las cuatro fases se integraron en orden y por avance directo, sin c
 Ver tabla en [PROJECT_STATUS.md](PROJECT_STATUS.md). Todo lo ejecutado pasa. Falta la verificación visual.
 
 ## Pendiente, por orden
-0. **Editar y cancelar eventos:** agregar e2e del backend para `PUT /api/events/{id}` y `POST /api/events/{id}/cancel` con una base de pruebas, y revisar las dos pantallas.
+0. **Publicar las ramas `cuentas`** de backend, web, mobile y plataforma, cuando el dueño lo autorice.
 1. **Del dueño:** textos de términos y política de privacidad (Ley 29733), una foto multideporte para la portada (hoy usa `running-arequipa.webp`) y el valor de `MINKA_CONTACT_EMAIL`.
-2. **Revisión en pantalla:** web y mobile no se revisaron en pantalla después de PROMPT_v2, porque el dueño pidió no levantar emulador ni servidores. Antes de publicar una versión móvil, revisar en Android e iOS. Android compila e instala (`BUILD SUCCESSFUL`), pero sin revisión visual.
+2. **Revisión en pantalla de mobile:** web se revisó el 2026-12-02; mobile no, porque el dueño pidió no levantar el emulador todavía. Antes de publicar una versión móvil, revisar en Android e iOS (editar y cancelar eventos, Mi cuenta y Usuarios incluidos). Android compila e instala (`BUILD SUCCESSFUL`), pero sin revisión visual.
 3. **iOS:** correr `cd ios && bundle exec pod install` en una Mac por `react-native-svg`.
-4. **e2e de web:** `npm run test:e2e` en minka-web con el backend arriba y las variables `MINKA_ATHLETE_*`.
-5. **Catálogo:** confirmar que `docs/design-system/` coincide con los controles implementados.
-6. **Carrera de `.next/types`:** la corrección es preventiva; si `verify` vuelve a fallar en el typecheck de web, guardar el error.
+4. **Catálogo:** confirmar que `docs/design-system/` coincide con los controles implementados.
+5. **Carrera de `.next/types`:** la corrección es preventiva; si `verify` vuelve a fallar en el typecheck de web, guardar el error.

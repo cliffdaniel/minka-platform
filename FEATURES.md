@@ -32,7 +32,25 @@ Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña
 
 El alta pública crea únicamente cuentas de deportista (rol `athlete`, que la interfaz muestra como «Deportista»). Hasta el 2026-11-29 el rol se llamaba `runner`: la migración `RenameRunnerRoleToAthlete` lo renombra en la base, y al arrancar con `DB_SYNC=true` el backend hace el mismo cambio antes de sincronizar. Web y Mobile esperan `athlete` desde el 2026-11-30 y ya no aceptan `runner` en las respuestas. Los textos de registro y acceso no se limitan a un deporte ni a una ciudad. El super administrador inicial se habilita con `MINKA_ADMIN_PASSWORD`. Web guarda la sesión en una cookie `HttpOnly` y Mobile usa el almacén seguro del dispositivo. El cierre de sesión revoca el token en el backend.
 
-Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado para super administradores. Web ofrece sidebar, rail o pestañas según el tamaño. Mobile usa en teléfonos una barra superior y pestañas con áreas seguras, y en tabletas (768 px o más) la barra lateral con las secciones «General», «Organización» y «Administración» y la cuenta al pie. El menú de cuenta contiene el cierre de sesión y da acceso al perfil del organizador.
+Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado para super administradores. Web ofrece sidebar, rail o pestañas según el tamaño. Mobile usa en teléfonos una barra superior y pestañas con áreas seguras, y en tabletas (768 px o más) la barra lateral con las secciones «General», «Organización» y «Administración» y la cuenta al pie. El menú de cuenta contiene el cierre de sesión, «Cambiar contraseña» y, para organizadores, el perfil del organizador.
+
+## Cambiar la contraseña (Web y Mobile)
+
+Cualquier cuenta cambia su contraseña desde «Mi cuenta» (`/dashboard/cuenta` en Web), a la que se llega con «Cambiar contraseña» en el menú de la cuenta.
+
+- Pide la contraseña actual y la nueva dos veces.
+- La nueva sigue la regla del registro: al menos 12 caracteres y como máximo 72 bytes UTF-8, y debe ser distinta de la actual. La regla vive en `@minka/rules` (`password.ts`) y la usan la API y los dos formularios.
+- Al cambiarla se cierran las demás sesiones de la cuenta; la sesión desde la que se cambió sigue abierta.
+- Si hay un error, los campos se conservan; al cambiarla, se vacían.
+
+## Desactivar y reactivar organizadores (super administrador)
+
+En Usuarios, cada cuenta muestra su estado («Activa» o «Desactivada»). En cada organizador, el menú «Más acciones» de Web (o el pie de la tarjeta en Mobile) ofrece «Desactivar cuenta» o «Reactivar cuenta».
+
+- **Desactivar** pide confirmación. La cuenta deja de entrar («Tu cuenta está desactivada…») y se cierran sus sesiones. Sus eventos, su página pública y su logo dejan de mostrarse al público y a los deportistas. No se borra nada.
+- El super administrador sigue viendo sus eventos en «Todos los eventos».
+- **Reactivar** devuelve todo como estaba. La cuenta vuelve a entrar con su contraseña; las sesiones anteriores no vuelven a servir.
+- Solo se desactivan cuentas de organizador.
 
 ### Inicio (Web y Mobile)
 
@@ -142,7 +160,7 @@ En móvil la barra se apila y cada fila se muestra como tarjeta, con sus accione
 | Lista | Búsqueda (sin tildes ni mayúsculas) | Filtros | Columnas | Acciones |
 | --- | --- | --- | --- | --- |
 | Eventos | Título, ciudad u organizador | Disciplina, Estado | Evento, Disciplina, Fecha (hora de Perú), Ciudad, Organizador (enlace a su página pública), Estado | «Ver programa» abre un panel lateral con el horario, las modalidades y las rutas. «Nuevo evento» (organizador y super admin) lleva a su página. |
-| Usuarios (super admin) | Nombre, correo u organización | Rol | Nombre (con la organización debajo), Correo, Rol | «Editar perfil» en cada organizador. «Nuevo organizador» abre un diálogo con el alta; al crearla se cierra y la lista se actualiza. |
+| Usuarios (super admin) | Nombre, correo u organización | Rol | Nombre (con la organización debajo), Correo, Rol, Estado | «Editar perfil» y «Desactivar cuenta» o «Reactivar cuenta» en cada organizador. «Nuevo organizador» abre un diálogo con el alta; al crearla se cierra y la lista se actualiza. |
 
 En Web las dos listas tienen «Exportar CSV», que descarga las filas filtradas (UTF-8, compatible con Excel). Mobile no exporta: en el teléfono no hay dónde abrir el archivo de forma útil y el panel web ya lo ofrece. En Mobile «Ver programa» abre un diálogo en lugar del panel lateral. Si los filtros no dejan resultados, se muestra un estado vacío con «Limpiar filtros». El formulario «Crear evento» ya no está junto al listado: vive en `/dashboard/eventos/nuevo`.
 
@@ -162,19 +180,21 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 | `POST /api/auth/login` | Público. Valida credenciales y devuelve una sesión con el rol. |
 | `GET /api/auth/me` | Sesión activa. Devuelve la cuenta autenticada. |
 | `POST /api/auth/logout` | Token Bearer. Revoca la sesión. |
+| `PUT /api/auth/password` | Sesión activa. Cambia la contraseña con `{ currentPassword, newPassword }` y cierra las demás sesiones de la cuenta. 204 si se cambió; 400 si la actual no es correcta, la nueva no cumple la regla o es igual a la actual; 429 si se supera el límite de intentos. |
 | `GET /api/dashboard/stats?period=30\|ano\|todo` | Sesión activa. Eventos, organizadores con eventos y ciudades con eventos del periodo y del anterior (`{ current, previous }`; `previous` es `null` en `todo`). Super administrador: todos los eventos y `incompleteProfiles`; organizador: sus eventos; deportista: eventos publicados. Un periodo desconocido se toma como `30`. |
 | `GET /api/dashboard` | Sesión activa. Devuelve la cuenta y los datos asignados al rol. Conserva la clave `races` para clientes existentes e incluye eventos de todas las disciplinas. |
 | `GET /api/users` y `GET /api/users/{id}` | Super administrador. Devuelven cuentas. |
 | `POST /api/users/organizers` | Super administrador. Crea la cuenta de un organizador. |
+| `POST /api/users/{id}/deactivate` y `POST /api/users/{id}/activate` | Super administrador. Desactivan o reactivan la cuenta de un organizador; las dos cierran sus sesiones. Responden la cuenta, con `deactivatedAt` si quedó desactivada. 404 si no existe, 409 si no es de organizador. Una cuenta desactivada recibe 403 al iniciar sesión. |
 | `GET /api/users/{id}/organizer-profile` | Super administrador. Perfil de un organizador, o los valores iniciales de su cuenta si nunca lo guardó. 404 si la cuenta no es de organizador. |
 | `PUT /api/users/{id}/organizer-profile` | Super administrador. Guarda el perfil de un organizador; mismo cuerpo que `/me/profile`. 404 si la cuenta no es de organizador. |
 | `GET /api/users/organizers/me/profile/history` | Organizador autenticado. Historial de cambios de su perfil, del más reciente al más antiguo, por páginas: `?cursor=&limit=` (20 por defecto, máximo 50). Responde `{ items, nextCursor }`; `nextCursor` es `null` en la última página. 400 si el cursor o el tamaño son inválidos. |
 | `GET /api/users/{id}/organizer-profile/history` | Super administrador. Historial del perfil de un organizador, con la misma paginación. 404 si la cuenta no es de organizador. |
-| `GET /api/organizers/{id}` | Público. Perfil público del organizador y sus eventos publicados que vienen. 404 si la cuenta no publica eventos. |
-| `GET /api/organizers/{id}/logo` | Público. Logo PNG o JPG, con caché larga (la URL lleva `?v=`). 404 si no tiene logo. |
+| `GET /api/organizers/{id}` | Público. Perfil público del organizador y sus eventos publicados que vienen. 404 si la cuenta no publica eventos o está desactivada. |
+| `GET /api/organizers/{id}/logo` | Público. Logo PNG o JPG, con caché larga (la URL lleva `?v=`). 404 si no tiene logo o la cuenta está desactivada. |
 | `GET /api/users/organizers/me/profile` | Organizador autenticado. Devuelve su perfil o los valores iniciales de su cuenta. |
 | `PUT /api/users/organizers/me/profile` | Organizador autenticado. Guarda su perfil. El logo nuevo se envía en `logoDataUrl` (PNG o JPEG en data URL); omitirlo lo conserva y `null` lo quita. La respuesta, como la del `GET`, trae `logoUrl` (ruta versionada del logo) y ya no `logoDataUrl`. |
-| `GET /api/events`, `GET /api/events/upcoming` y `GET /api/events/{id}` | Público. Consultan eventos publicados con horarios, lugares y modalidades. `upcoming` incluye eventos futuros y en curso. |
+| `GET /api/events`, `GET /api/events/upcoming` y `GET /api/events/{id}` | Público. Consultan eventos publicados con horarios, lugares y modalidades, sin los de organizadores desactivados. `upcoming` incluye eventos futuros y en curso. |
 | `POST /api/events` | Organizador o super administrador. Crea y publica un evento con programación y modalidades opcionales. Si un cliente anterior omite la disciplina, se usa running. |
 | `PUT /api/events/{id}` | Su organizador o un super administrador. Reemplaza los datos del evento con el mismo cuerpo y las mismas validaciones que `POST /api/events`, solo antes de que empiece. Sin `sport` o sin `description` conserva los actuales; una `description` vacía la borra. 400 datos inválidos, 403 evento de otro organizador, 404 no existe, 409 cancelado, ya empezó o ya terminó. |
 | `POST /api/events/{id}/cancel` | Su organizador o un super administrador. Marca el evento como `cancelled` sin borrarlo, mientras no haya terminado. Responde el evento. 403 evento de otro organizador, 404 no existe, 409 ya cancelado o ya terminado. |
