@@ -2,17 +2,43 @@
 
 Actualiza este registro cuando agregues o cambies una funcionalidad. Describe quién la usa, en qué superficies está disponible y qué endpoints la respaldan. El contrato de la API vive en Swagger UI (`/api/docs`) y OpenAPI JSON (`/api/docs-json`).
 
-## Portada (Web)
+## Sitio público para deportistas (Web)
 
-`/` es una portada de promoción en una sola página. Tiene un menú con anclas a cada sección:
-- presentación;
-- qué puedes hacer hoy: descubrir eventos, revisar el programa y conocer a quien organiza;
-- disciplinas, como lista abierta;
-- para organizadores;
-- por qué Minka: centralizado, parejo y abierto a todos;
-- cierre con «Crear cuenta gratis».
+Sin cuenta, un deportista busca eventos, entra a cada uno y revisa sus distancias y categorías. Para inscribirse necesita una cuenta: crearla con correo o con una red social (ver «Acceso con redes sociales»). La inscripción en línea todavía no existe; la construye otra persona del equipo sobre esta base.
 
-Solo anuncia funciones que existen. No nombra una ciudad ni integraciones que no hay. Tiene título, descripción, enlace canónico e imagen de Open Graph de 1200 × 630, todo con `MINKA_SITE_URL`.
+**Diseño «Cartel deportivo»** (concepto 1 del Prompt v4, elegido por el dueño el 2026-12-02).
+- **Colores:** fondo noche `#0D1512`, un solo acento lima `#C8F25A` y el verde de marca para las acciones, con titulares enormes en mayúsculas y Geist. Por ahora son tokens experimentales (`docs/design-system/tokens.landing-conceptos.json`, `concept-1-cartel`), definidos en el CSS de la portada y del acceso, y pasan al sistema si el dueño lo aprueba. Contraste WCAG AA, sin texto solo en contorno.
+- **Fotos:** no usa fotos de stock. Solo se publican fotos de deportistas y eventos del Perú con autor, permiso y licencia registrados (ver [docs/producto/fotos.md](docs/producto/fotos.md)); mientras tanto, tipografía, íconos y datos reales.
+- **Animaciones:** de entrada y la hoja que sube al hacer scroll, todas apagadas con `prefers-reduced-motion`.
+- **Transición a un evento:** el navegador anima el arte de la tarjeta hacia el banner del detalle (View Transitions entre documentos).
+- **Barra y pie:** compartidos por las páginas públicas.
+
+- **`/`, la portada:**
+  - banner a pantalla completa con el titular, la cifra de eventos, el próximo evento con cuenta regresiva y las disciplinas;
+  - una hoja blanca que sube con el buscador y las cifras (eventos, ciudades, organizadores y disciplinas);
+  - «Lo que viene»: seis eventos como entradas, con la fecha grande y la fecha corta («Lun 14 dic · 6:00 a. m.»);
+  - el mapa del Perú (`PeruMap`) con las regiones con eventos;
+  - las disciplinas como palabras grandes que abren sus eventos;
+  - «Publica tus eventos», con el botón para escribir al equipo si hay `MINKA_CONTACT_EMAIL`;
+  - el cierre.
+
+  Si la API no responde, la portada se muestra sin eventos.
+- **`/eventos`:**
+  - Muestra los eventos que vienen (`GET /api/events/upcoming`), agrupados por mes en hora de Lima.
+  - Se buscan con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas, con la regla compartida `matchesQuery`.
+  - Se filtran por disciplina con `?disciplina=`, con una barra de filtros fija.
+  - Se filtran por región con `?region=` (las 25 regiones del Perú; la región sale de la ciudad del evento con la tabla de `peru-regions.ts`). El mapa de mosaico del Perú (`PeruMap`) enlaza cada región con eventos a ese filtro.
+  - Cada tarjeta trae el arte de su disciplina, fecha, «En N días», distancias y organizador.
+  - Si la API falla, avisa con un mensaje en vez de dar un error.
+- **`/eventos/[id]`:** el evento publicado (`GET /api/events/:id`).
+  - Banner con el color y el ícono de la disciplina, el título, «En N días» o «Finalizado», la cuenta regresiva, el inicio, el fin, la salida, la llegada y cuántas distancias y categorías tiene.
+  - Cada distancia muestra sus horarios, su lugar si difiere y sus categorías, separadas por nivel (Novel, Élite…) y por edad, más el recorrido de Garmin.
+  - El panel «Inscripción» pide crear cuenta o iniciar sesión. Con sesión, explica que la inscripción en línea aún no está disponible y lleva al organizador. Si el evento terminó, lo dice; un evento se considera terminado con la misma regla que la API (`eventEndsAt`, cuenta las modalidades).
+  - Muestra quién organiza y hasta tres eventos más de la misma disciplina.
+  - Un ID inválido o un evento no publicado da 404.
+- **`/creditos`:** las fotos publicadas, desde el registro (`photo-registry.ts`), con su crédito «Foto: autor · evento, año». Hoy dice que todavía no hay fotos.
+
+La portada solo anuncia funciones que existen. No nombra una ciudad ni integraciones en su texto propio (los eventos y las ciudades con eventos sí). Tiene título, descripción, enlace canónico e imagen de Open Graph de 1200 × 630, todo con `MINKA_SITE_URL`.
 
 El botón «Escríbenos para publicar tus eventos» aparece solo si se define `MINKA_CONTACT_EMAIL`. Sin esa variable, la portada dice «Pide tu cuenta de organizador al equipo de Minka». Las variables se leen al arrancar el contenedor, por eso la página se arma en cada pedido.
 
@@ -22,7 +48,7 @@ El botón «Escríbenos para publicar tus eventos» aparece solo si se define `M
 
 ## Acceso por rol y panel de bienvenida
 
-Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña. El backend valida su sesión y carga el panel correspondiente a su rol.
+Disponible en Web, Mobile y Backend. El usuario ingresa con correo y contraseña; en Web, también con una red social (ver «Acceso con redes sociales»). El backend valida su sesión y carga el panel correspondiente a su rol.
 
 | Rol | Acceso en Web y Mobile |
 | --- | --- |
@@ -34,6 +60,58 @@ El alta pública crea únicamente cuentas de deportista (rol `athlete`, que la i
 
 Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado para super administradores. Web ofrece sidebar, rail o pestañas según el tamaño. Mobile usa en teléfonos una barra superior y pestañas con áreas seguras, y en tabletas (768 px o más) la barra lateral con las secciones «General», «Organización» y «Administración» y la cuenta al pie. El menú de cuenta contiene el cierre de sesión, «Cambiar contraseña» y, para organizadores, el perfil del organizador.
 
+## Acceso con redes sociales (Web y Backend)
+
+Aprobado por el dueño el 2026-12-02. En `/login`, los deportistas entran o crean su cuenta con «Continuar con Google», «Continuar con Facebook», «Continuar con Apple», «Continuar con Strava» o «Continuar con Garmin Connect» (Garmin se agregó el mismo día, a pedido del dueño). Debajo, «o con tu correo» separa los botones del formulario de siempre, que no cambia. Los cuatro botones se ven siempre, por pedido del dueño. Si una red todavía no tiene credenciales en la API, su botón vuelve a `/login` con el aviso «El acceso con … no está disponible por ahora». `GET /api/auth/oauth/providers` informa qué redes están activas.
+
+**Flujo (código de autorización conducido por el servidor de la web).** Los secretos quedan en la API y ningún token viaja en una URL:
+
+1. El botón lleva a `/auth/{proveedor}` (un enlace común, sin prefetch). La web genera `state` y un verificador PKCE, los guarda en una cookie HttpOnly de 10 minutos (`minka_oauth_{proveedor}`, `path=/auth`) y pide a la API la dirección del proveedor.
+2. El proveedor vuelve a `/auth/{proveedor}/callback` (GET; Apple, con un POST `form_post`). La web compara `state` en tiempo constante, borra la cookie y manda a la API el código con el verificador.
+3. La API canjea el código en el proveedor, aplica las reglas de cuentas y responde la misma sesión que el login con contraseña. La web la guarda en la cookie `minka_session` y lleva a `/dashboard`.
+4. Si algo falla, vuelve a `/login?error=…&proveedor=…` con un aviso en español: canceló, el intento venció o se abrió en otra ventana, proveedor no disponible o con fallas, cuenta desactivada, correo en uso o registro vencido.
+
+**Reglas de cuentas** (`decideSocialSignIn` en `minka-backend/src/modules/auth/domain`):
+
+- Una identidad ya vinculada entra a su cuenta, de cualquier rol. Una cuenta desactivada recibe 403, como con contraseña.
+- Identidad nueva y correo libre: se crea una cuenta de deportista (`athlete`) sin contraseña, con el nombre que dio el proveedor, y se vincula.
+- Identidad nueva y correo ya usado: se vincula **solo si las dos puntas están probadas**: el proveedor que llega comprobó el correo (`email_verified` de Google o Apple), y la cuenta es de deportista, no tiene contraseña y su correo ya lo comprobó un proveedor en otra identidad vinculada (por ejemplo, se creó con Google y ahora entra con Apple con el mismo correo). Cada vínculo guarda el correo que dio el proveedor y si lo comprobó (`social_identities.email` y `email_verified`). En cualquier otro caso responde 409: «Ya existe una cuenta con este correo. Entra como la creaste: con tu correo y contraseña, o con la red social que usaste.». Eso incluye las cuentas con contraseña (nunca se vinculan solas), las creadas con un correo escrito o con el de Facebook, Facebook y Strava al llegar, y las cuentas de organizador o de super administrador. Así nadie puede ocupar un correo ajeno y quedarse con la cuenta cuando la dueña real entre con Google. `admin@minka.pe` está reservado.
+- **Sin correo** (Strava y Garmin Connect nunca lo dan y Facebook a veces no): la API guarda la identidad en un registro pendiente de 15 minutos (`social_sign_up_tickets`, solo el hash del token) y responde 202. La web guarda el token en una cookie HttpOnly (`minka_signup`) y muestra «Completa tu registro» (`/login/completar`): nombre (sugerido por el proveedor) y correo, con las mismas reglas del registro. El correo escrito nunca vincula una cuenta existente: si ya está en uso, pide entrar como la creó o usar otro correo. La identidad del proveedor nunca viaja por el navegador.
+- **El correo escrito no se comprueba.** Minka no envía correos, así que no puede confirmar que el correo escrito en «Completa tu registro» sea de quien lo escribe. Es lo mismo que pasa hoy con el registro con contraseña, cuyo correo tampoco se comprueba. Por eso esas cuentas, como las creadas con el correo de Facebook, quedan con el correo sin probar y nunca son destino de un vínculo automático. Confirmar el correo por mensaje es una decisión pendiente del dueño.
+- **Cuentas sin contraseña:** no pueden iniciar sesión con contraseña ni cambiarla. `GET /api/auth/me` trae `hasPassword`; con `false`, «Mi cuenta» explica que entra con su red social en lugar de mostrar el formulario, y `PUT /api/auth/password` responde 400 con ese mismo motivo. Definir una contraseña para estas cuentas queda pendiente de decisión del dueño.
+
+**Por proveedor:**
+
+| Proveedor | Datos que se piden | PKCE | Correo | Notas |
+| --- | --- | --- | --- | --- |
+| Google | `openid email profile` | Sí | Con `email_verified` | ID token del endpoint de tokens; se comprueban emisor, audiencia y vencimiento. |
+| Facebook | `public_profile,email` (Graph API `v23.0`) | Sí | Puede faltar; nunca se toma como comprobado | El perfil se pide con `appsecret_proof`. |
+| Apple | `name email`, `response_mode=form_post` | No | Con `email_verified` (también el correo privado de Apple) | El `client_secret` es un JWT ES256 de 5 minutos firmado con la llave `.p8`. El nombre llega solo la primera vez, en el campo `user`; el correo y el identificador salen del ID token que la API pide a Apple. |
+| Strava | `read` | No | Nunca | Pide el correo en «Completa tu registro». No se guardan sus tokens. |
+| Garmin Connect | Los permisos de la app, que elige la persona al autorizar (Garmin no acepta `scope`) | Sí | Nunca, ni el nombre | Solo entrega `userId` (`GET https://apis.garmin.com/wellness-api/rest/user/id`, estable entre autorizaciones). Pide nombre y correo en «Completa tu registro», así que la cuenta nunca es destino de un vínculo. Direcciones de la especificación oficial «OAuth2.0 PKCE Specification» del Connect Developer Program: autorización `https://connect.garmin.com/oauth2Confirm` y token `https://connectapi.garmin.com/di-oauth2-service/oauth/token`. No se guardan sus tokens. |
+
+**Base de datos:** tablas nuevas `social_identities` (proveedor + identificador, únicos, la cuenta, y el correo que dio el proveedor con `email_verified`) y `social_sign_up_tickets`. Con `DB_SYNC=true` las crea la sincronización; con migraciones, `CreateSocialIdentities1795571000000`, que solo crea tablas.
+
+**Configuración** (todas opcionales; en `docker-compose.yml` y `.env.example`, vacías por defecto). Un proveedor se habilita solo si están todas sus variables; con algunas, queda deshabilitado y la API deja un aviso en el log.
+
+| Variable (backend) | Uso |
+| --- | --- |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google |
+| `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` | Facebook |
+| `APPLE_CLIENT_ID` (Services ID), `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (contenido de la llave `.p8`; acepta `\n` en una sola línea) | Apple |
+| `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | Strava |
+| `GARMIN_CLIENT_ID`, `GARMIN_CLIENT_SECRET` (consumer key y consumer secret) | Garmin Connect |
+| `MINKA_SITE_URL` | Origen del sitio. La API solo acepta como retorno `{origen}/auth/{proveedor}/callback`, exacto. La web arma la dirección de retorno con su propia `MINKA_SITE_URL`: deben coincidir. |
+| `MINKA_OAUTH_REDIRECT_ORIGINS` | Orígenes extra permitidos, separados por comas (por ejemplo, un túnel HTTPS para probar Apple). Fuera de producción también se aceptan `http://localhost:3000` y `http://127.0.0.1:3000`. |
+
+**Pasos en cada consola** (con la web en `http://localhost:3000`; en producción, el mismo camino con el dominio público en HTTPS). Entra siempre por la misma dirección que `MINKA_SITE_URL` (`localhost`, no `127.0.0.1`), porque las cookies del intento son de ese dominio.
+
+- **Google** (Google Cloud Console → APIs y servicios): configura la pantalla de consentimiento (tipo externo) y crea un «ID de cliente de OAuth» de tipo «Aplicación web». En «URI de redireccionamiento autorizados» agrega `http://localhost:3000/auth/google/callback`. Copia el ID y el secreto a `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`.
+- **Facebook** (Meta for Developers): crea una app de tipo consumidor con el producto «Inicio de sesión con Facebook» y el permiso `email`. En «URI de redireccionamiento de OAuth válidos» agrega `http://localhost:3000/auth/facebook/callback`. Copia el identificador y la clave secreta de la app a `FACEBOOK_APP_ID` y `FACEBOOK_APP_SECRET`. Mientras la app esté en modo desarrollo, solo entran las cuentas con rol en la app.
+- **Apple** (Apple Developer → Certificates, Identifiers & Profiles): habilita «Sign in with Apple» en el App ID, crea un **Services ID** con «Sign in with Apple» y registra el dominio y la dirección de retorno `https://<dominio>/auth/apple/callback`. Apple no acepta `localhost` ni HTTP: para probar en local usa un túnel HTTPS, pon su dirección en `MINKA_SITE_URL` de la web y en `MINKA_OAUTH_REDIRECT_ORIGINS` (o `MINKA_SITE_URL`) del backend. Crea una llave con «Sign in with Apple» y descarga el `.p8`. Variables: `APPLE_CLIENT_ID` = Services ID, `APPLE_TEAM_ID`, `APPLE_KEY_ID` y `APPLE_PRIVATE_KEY`.
+- **Strava** (strava.com/settings/api): crea la aplicación con «Authorization Callback Domain» = `localhost` (en producción, el dominio sin protocolo). La dirección de retorno es `http://localhost:3000/auth/strava/callback`. Copia el Client ID y el Client Secret a `STRAVA_CLIENT_ID` y `STRAVA_CLIENT_SECRET`.
+- **Garmin Connect** (Garmin Connect Developer Program): no es de autoservicio. Hay que **solicitar el ingreso al programa** en developer.garmin.com (formulario de negocio) y esperar la aprobación de Garmin. Con el acceso, en developerportal.garmin.com crea la app (consumer) con las APIs que corresponda (para entrar basta la identidad: Minka no lee actividades) y registra la dirección de retorno `http://localhost:3000/auth/garmin/callback` (en producción, `https://<dominio>/auth/garmin/callback`). Copia el consumer key y el consumer secret a `GARMIN_CLIENT_ID` y `GARMIN_CLIENT_SECRET`. La especificación de Garmin muestra direcciones de retorno HTTPS (`https://localhost.com/redirect`): si la consola no acepta `http://localhost`, usa un túnel HTTPS como con Apple. Si en algún momento Minka ofrece «Eliminar mi cuenta» o «Desconectar», Garmin exige llamar a `DELETE https://apis.garmin.com/wellness-api/rest/user/registration`; hoy no existe esa opción y no se guardan los tokens.
+
 ## Cambiar la contraseña (Web y Mobile)
 
 Cualquier cuenta cambia su contraseña desde «Mi cuenta» (`/dashboard/cuenta` en Web), a la que se llega con «Cambiar contraseña» en el menú de la cuenta.
@@ -42,6 +120,7 @@ Cualquier cuenta cambia su contraseña desde «Mi cuenta» (`/dashboard/cuenta` 
 - La nueva sigue la regla del registro: al menos 12 caracteres y como máximo 72 bytes UTF-8, y debe ser distinta de la actual. La regla vive en `@minka/rules` (`password.ts`) y la usan la API y los dos formularios.
 - Al cambiarla se cierran las demás sesiones de la cuenta; la sesión desde la que se cambió sigue abierta.
 - Si hay un error, los campos se conservan; al cambiarla, se vacían.
+- Una cuenta creada con una red social no tiene contraseña: «Mi cuenta» lo explica en lugar del formulario (ver «Acceso con redes sociales»).
 
 ## Desactivar y reactivar organizadores (super administrador)
 
@@ -178,9 +257,13 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 | --- | --- |
 | `POST /api/auth/register` | Público. Crea una cuenta de deportista (rol `athlete`) e inicia su sesión. |
 | `POST /api/auth/login` | Público. Valida credenciales y devuelve una sesión con el rol. |
-| `GET /api/auth/me` | Sesión activa. Devuelve la cuenta autenticada. |
+| `GET /api/auth/me` | Sesión activa. Devuelve la cuenta autenticada, con `hasPassword` (`false` si se creó con una red social). |
+| `GET /api/auth/oauth/providers` | Público. Proveedores habilitados: `[{ id, name }]`, con `id` en `google`, `facebook`, `apple`, `strava`. |
+| `GET /api/auth/oauth/{provider}/authorization-url?redirectUri=&state=&codeChallenge=` | Público (lo usa el servidor de la web). Responde `{ url }` del proveedor. `codeChallenge` (PKCE S256) es obligatorio para Google y Facebook. 400 datos inválidos, retorno no permitido o falta PKCE; 404 proveedor desconocido o sin credenciales. |
+| `POST /api/auth/oauth/{provider}` | Público (servidor de la web). Cuerpo `{ code, redirectUri, codeVerifier?, user? }` (`user`, solo Apple). 200 con la misma sesión que `/login`; 202 `{ signupToken, expiresAt, provider, name? }` si falta el correo; 400 datos, retorno o PKCE; 401 el proveedor rechazó el código; 403 cuenta desactivada; 404 proveedor; 409 correo en uso que no se puede vincular (la cuenta tiene contraseña, su correo no lo probó un proveedor, no es de deportista o el proveedor que llega no lo comprobó); 429 límite; 502 el proveedor no respondió. |
+| `POST /api/auth/oauth/sign-up` | Público (servidor de la web). Cuerpo `{ signupToken, email, name }`. 201 con la sesión de la cuenta nueva; 400 datos; 403 cuenta vinculada desactivada; 409 correo registrado o reservado; 410 registro vencido o ya usado; 429 límite. |
 | `POST /api/auth/logout` | Token Bearer. Revoca la sesión. |
-| `PUT /api/auth/password` | Sesión activa. Cambia la contraseña con `{ currentPassword, newPassword }` y cierra las demás sesiones de la cuenta. 204 si se cambió; 400 si la actual no es correcta, la nueva no cumple la regla o es igual a la actual; 429 si se supera el límite de intentos. |
+| `PUT /api/auth/password` | Sesión activa. Cambia la contraseña con `{ currentPassword, newPassword }` y cierra las demás sesiones de la cuenta. 204 si se cambió; 400 si la actual no es correcta, la nueva no cumple la regla, es igual a la actual o la cuenta no tiene contraseña (creada con una red social); 429 si se supera el límite de intentos. |
 | `GET /api/dashboard/stats?period=30\|ano\|todo` | Sesión activa. Eventos, organizadores con eventos y ciudades con eventos del periodo y del anterior (`{ current, previous }`; `previous` es `null` en `todo`). Super administrador: todos los eventos y `incompleteProfiles`; organizador: sus eventos; deportista: eventos publicados. Un periodo desconocido se toma como `30`. |
 | `GET /api/dashboard` | Sesión activa. Devuelve la cuenta y los datos asignados al rol. Conserva la clave `races` para clientes existentes e incluye eventos de todas las disciplinas. |
 | `GET /api/users` y `GET /api/users/{id}` | Super administrador. Devuelven cuentas. |

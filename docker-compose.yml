@@ -35,6 +35,22 @@ services:
       # Archivos subidos (logos de organizadores). Vive en un volumen para sobrevivir a reconstrucciones.
       MINKA_STORAGE_DIR: /app/storage
       DATABASE_URL: postgresql://${POSTGRES_USER:-minka}:${POSTGRES_PASSWORD:-minka_secret}@postgres:5432/${POSTGRES_DB:-minka_db}
+      # Acceso con redes sociales (opcional): cada proveedor se habilita solo con todas sus variables.
+      # La API solo entrega códigos a {MINKA_SITE_URL}/auth/{proveedor}/callback y a los orígenes extra.
+      MINKA_SITE_URL: ${MINKA_SITE_URL:-http://localhost:3000}
+      MINKA_OAUTH_REDIRECT_ORIGINS: ${MINKA_OAUTH_REDIRECT_ORIGINS:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
+      APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+      APPLE_KEY_ID: ${APPLE_KEY_ID:-}
+      APPLE_PRIVATE_KEY: ${APPLE_PRIVATE_KEY:-}
+      STRAVA_CLIENT_ID: ${STRAVA_CLIENT_ID:-}
+      STRAVA_CLIENT_SECRET: ${STRAVA_CLIENT_SECRET:-}
+      GARMIN_CLIENT_ID: ${GARMIN_CLIENT_ID:-}
+      GARMIN_CLIENT_SECRET: ${GARMIN_CLIENT_SECRET:-}
     ports:
       - "${BACKEND_PORT:-4000}:4000"
     volumes:

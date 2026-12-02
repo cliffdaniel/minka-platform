@@ -1,0 +1,24 @@
+{
+  "status": "experimental",
+  "note": "Colores de los tres conceptos de portada y acceso (Prompt v4). No forman parte del sistema: si el dueño elige un concepto y lo aprueba, pasan a tokens.json y se corre scripts/sync-tokens.mjs. Mobile no los usa. Contraste medido con WCAG 2.x; el texto normal necesita 4,5 y el grande 3.",
+  "concept-1-cartel": {
+    "night": { "value": "#0D1512", "pairs": { "surface sobre night": 18.53, "lime sobre night": 14.39, "night-muted sobre night": 8.98 } },
+    "night-muted": { "value": "#A9B8B0" },
+    "lime": { "value": "#C8F25A", "pairs": { "night sobre lime": 14.39 } },
+    "sheet": { "value": "#FFFFFF", "pairs": { "ink sobre sheet": 14.55 } }
+  },
+  "concept-2-bento": {
+    "warm": { "value": "#FBF6EC", "pairs": { "ink sobre warm": 13.51 } },
+    "sun": { "value": "#FFD166", "pairs": { "ink sobre sun": 10.09 } },
+    "coral": { "value": "#FF8A65", "pairs": { "ink sobre coral": 6.29 } },
+    "sky": { "value": "#9CCBFF", "pairs": { "ink sobre sky": 8.59 } },
+    "mint": { "value": "#8EDDBB", "pairs": { "ink sobre mint": 9.15 } }
+  },
+  "concept-3-revista": {
+    "cream": { "value": "#F4EEE3", "pairs": { "ink-deep sobre cream": 15.28, "brand sobre cream": 7.09, "caption sobre cream": 5.17 } },
+    "ink-deep": { "value": "#141A17" },
+    "caption": { "value": "#5B6660" },
+    "accent": { "value": "#D9480F", "pairs": { "accent sobre cream (solo texto grande)": 3.72 } }
+  },
+  "shared": { "brand": "#265846", "ink": "#192D25", "surface sobre brand": 8.18 }
+}

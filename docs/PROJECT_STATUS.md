@@ -4,9 +4,9 @@ Verificado el 2026-12-02 con `npm run verify` (14 de 14) desde la raíz. Ese dí
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
-| minka-backend | OK | `npm run build` OK | `npm test` OK (75 pruebas) y e2e 6/6 con base desechable; imagen Docker construida | e2e de editar y cancelar eventos, contraseña y desactivación |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 79/79, Playwright e2e 6/6 y 549 historias OK | Pantallas revisadas a 1440 y 390 px el 2026-12-02 (Usuarios, Mi cuenta, eventos, editar y cancelar). |
-| packages/rules | OK | `tsc` OK | `node --test` 37/37 | Compartido por backend, web y mobile |
+| minka-backend | OK | `npm run build` OK | `npm test` OK (132 pruebas en la rama `social-sign-in`) y e2e 8/8 con base desechable; imagen Docker construida | Acceso con redes sociales (2026-12-02); el catálogo demo suma 4 pruebas en su propio PR |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 109/109 y todas las historias OK (2026-12-02, sitio público y redes sociales); Playwright e2e 6/6 del 2026-12-02 anterior | Sitio público revisado en el navegador a 1440 px; el ancho de 390 px, con las historias en vista móvil |
+| packages/rules | OK | `tsc` OK | `node --test` 39/39 | Compartido por backend, web y mobile |
 | minka-mobile | OK | `npm run typecheck` OK | `npm test` OK (531/531, todas las historias) | Patrones de distribución aplicados (2026-11-29). Android compila e instala; sin revisión visual en Android ni iOS. |
 | plataforma | — | `docker compose config` OK | — | Para las pruebas se levantó solo `postgres`, con bases desechables. |
 
@@ -17,6 +17,8 @@ Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienv
 Editar y cancelar eventos (2026-11-30, integrado en `main` y `master`): el organizador y el super admin editan un evento hasta que empieza y lo cancelan hasta que termina, en Web y Mobile. El e2e del backend y la revisión en pantalla de web se hicieron el 2026-12-02; falta la de mobile.
 
 Cambiar la contraseña y desactivar organizadores (2026-12-02, integrado en `main` y `master`): cualquier cuenta cambia su contraseña en «Mi cuenta» y el super admin desactiva o reactiva organizadores desde Usuarios, en Web y Mobile.
+
+Acceso con redes sociales (2026-12-02, sin commit): deportistas entran o se registran con Google, Facebook, Apple o Strava en Web. Verificado (después de la corrección de seguridad del vínculo por correo): backend lint, build, 136 pruebas unitarias y e2e 8/8 (5 suites, incluida `oauth.e2e-spec.ts`) con base desechable; `@minka/rules` 39/39; web `tsc`, lint y Vitest 109/109. Sin probar con credenciales reales ni `test:stories` de las historias nuevas. Mobile pendiente.
 
 Las fases 0 a 4 de PROMPT_v2 están integradas en `main` y `master` desde el 2026-11-29, sin otras ramas de trabajo abiertas. Lo pendiente está al final de HANDOFF.md.
 
