@@ -10,7 +10,7 @@
 - **`/organizadores/[id]`:** ahora dentro de `PublicShell`; `OrganizerPublicProfile` cambió a banda `brand-soft` con contacto y `EventCard` (recibe `photos`).
 - **`/creditos`:** pasa a las clases de `public-pages.css`.
 - **Compartido:** `PublicSite/event-filters.ts` (texto, disciplina, ciudad, fecha, página; el home lo reutiliza desde `home-filters.ts`), `EventFilters`, `CoverBlock`, `event-photos.ts` (antes `Landing/home-photos.ts`). `Pagination` acepta `hrefTemplate` y `PaginationButton` acepta `href`.
-- **Borrados por duplicar el sistema:** `EventTile` (`EventPhotoCard`, `EventGrid`, `DateBadge`), `EventSearch`, `Decor` y `artwork.ts`; `public-site.css` queda con el marco, `Countdown` y `PeruMap`. **Pendiente del dueño:** `Countdown`, `CountUp` y `PeruMap` no se usan en ninguna página.
+- **Borrados por duplicar el sistema:** `EventTile` (`EventPhotoCard`, `EventGrid`, `DateBadge`), `EventSearch`, `Decor` y `artwork.ts`. Con el OK del dueño (2026-12-02) también `Countdown`, `CountUp` y `PeruMap`, que ya no se usaban; `peru-regions.ts` sigue porque `/eventos` acepta `?region=`. `public-site.css` queda solo con el marco.
 - **Siguiente:** fase 3 (crear cuenta, iniciar sesión, perfil de deportista) con el OK del dueño.
 
 Antes:
