@@ -5,7 +5,7 @@
 ## Última tarea
 **Ajustes del dueño sobre la fase 5** (2026-12-02, misma rama `feat/design-system-v1-fase-5` en minka-web y la plataforma).
 
-- **Acceso social:** `/login` vuelve a mostrar siempre las cinco redes (`socialProviders` de `@minka/rules`). `listSocialProviders` (`oauth.api.ts`) queda sin uso en la web.
+- **Acceso social:** `/login` vuelve a mostrar siempre las cinco redes (`socialProviders` de `@minka/rules`). `listSocialProviders` se quitó de `oauth.api.ts` porque quedó sin uso.
 - **Header:** `Navbar` en variante `plain` o `floating` es fijo arriba (`sticky` y `fixed`) y suma `data-scrolled` al bajar (fondo crema y sombra). El acceso (`AuthPageLayout`) usa `PublicHeader` y recibe `photo` (el héroe de `fotos-dev`); sin foto queda el paisaje.
 - **Autocompletado:** `SearchBar` acepta `suggestions` (combobox de ARIA, `rankSuggestions` sin tildes). `PublicSite/search-suggestions.ts` las arma con ciudades, deportes, organizadores y eventos para el home y `/eventos`.
 - **Select propio:** el átomo `Select` es un botón `combobox` con lista del DS y un `<select>` oculto para formularios y `onChange`; `onBlur` ahora es `() => void`. Los filtros de ciudad y fecha y «Filas por página» lo usan. Las historias que usaban `selectOptions` hacen clic en la opción.

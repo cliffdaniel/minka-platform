@@ -31,7 +31,7 @@ Sin cuenta, un deportista busca eventos, entra a cada uno y revisa sus distancia
 - **`/eventos`:**
   - Muestra los eventos que vienen (`GET /api/events/upcoming`) en una cuadrícula de `EventCard`, ordenados por fecha, 12 por página (`?pagina=`, con enlaces que funcionan sin JavaScript).
   - Buscador compacto (`SearchBar`) con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas (regla compartida `matchesQuery`).
-  - Autocompletado (aquí y en el home, pedido del dueño 2026-12-02): mientras se escribe sugiere ciudades, deportes, organizadores y eventos publicados, con lo escrito resaltado. Una ciudad busca `?q=`; un deporte, un organizador o un evento lleva a su página. Patrón combobox de ARIA, con ↑ ↓, Enter y Escape.
+  - Autocompletado (aquí y en el home, pedido del dueño 2026-12-02): mientras se escribe sugiere ciudades, deportes, organizadores y eventos publicados, con lo escrito resaltado. Una ciudad aplica el filtro de ciudad (`?ciudad=`); un deporte, un organizador o un evento lleva a su página. Patrón combobox de ARIA, con ↑ ↓, Enter y Escape.
   - Chips de disciplina con su cifra (solo las que tienen eventos) y filtros de ciudad y fecha (próximos 7 días, 30 días o 3 meses), los mismos del home (`EventFilters`, `event-filters.ts`). Cambiar un filtro vuelve a la primera página y conserva el texto buscado.
   - Sigue aceptando `?region=` (las 25 regiones del Perú, por la ciudad del evento), aunque hoy ninguna pantalla lo enlaza.
   - Si la API falla, avisa con un mensaje en vez de dar un error. Sin sesión, cierra con la invitación a crear cuenta (`CoverBlock`).

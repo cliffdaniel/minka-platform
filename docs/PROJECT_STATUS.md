@@ -5,7 +5,7 @@ Verificado el 2026-12-02 con `npm run verify` (14 de 14) desde la raíz. Ese dí
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
 | minka-backend | OK | `npm run build` OK | `npm test` OK (132 pruebas en la rama `social-sign-in`) y e2e 8/8 con base desechable; imagen Docker construida | Acceso con redes sociales (2026-12-02); el catálogo demo suma 4 pruebas en su propio PR |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 163/163 e historias 609/609 (2026-12-02, ajustes del dueño sobre la fase 5); Playwright e2e 6/6 del 2026-12-02 anterior | Sitio público revisado en el navegador a 1440 px; el ancho de 390 px, con las historias en vista móvil |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 163/163 e historias 611/611 (2026-12-02, ajustes del dueño sobre la fase 5); Playwright e2e 6/6 del 2026-12-02 anterior | Sitio público revisado en el navegador a 1440 px; el ancho de 390 px, con las historias en vista móvil |
 | packages/rules | OK | `tsc` OK | `node --test` 39/39 | Compartido por backend, web y mobile |
 | minka-mobile | OK | `npm run typecheck` OK | `npm test` OK (531/531, todas las historias) | Patrones de distribución aplicados (2026-11-29). Android compila e instala; sin revisión visual en Android ni iOS. |
 | plataforma | — | `docker compose config` OK | — | Para las pruebas se levantó solo `postgres`, con bases desechables. |
