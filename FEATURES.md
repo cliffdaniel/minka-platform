@@ -24,7 +24,7 @@ Sin cuenta, un deportista busca eventos, entra a cada uno y revisa sus distancia
   - En el teléfono (390 px), los chips y los destacados se desplazan en horizontal.
 
   Si la API no responde, el home se muestra sin eventos ni cifras.
-- **Otras páginas públicas:** `/eventos`, `/eventos/[id]`, `/organizadores/[id]` y `/creditos` usan el Design System v1 (fase 2): `PublicShell` con `PublicHeader` y `PublicFooter`, tarjetas `EventCard`, fotos del organizador o paisaje con `Foto`. Mantienen la transición suave entre páginas (View Transitions). El acceso (`/login`) sigue con el diseño «Cartel deportivo» hasta la fase 3.
+- **Otras páginas públicas:** `/eventos`, `/eventos/[id]`, `/organizadores/[id]` y `/creditos` usan el Design System v1 (fase 2): `PublicShell` con `PublicHeader` y `PublicFooter`, tarjetas `EventCard`, fotos del organizador o paisaje con `Foto`. Mantienen la transición suave entre páginas (View Transitions). El acceso (`/login`, `/login?registro=1` y `/login/completar`) usa el Design System v1 desde la fase 3: formulario en tarjeta blanca con el botón de marca y un panel claro con el paisaje y tres beneficios.
 - **`/eventos`:**
   - Muestra los eventos que vienen (`GET /api/events/upcoming`) en una cuadrícula de `EventCard`, ordenados por fecha, 12 por página (`?pagina=`, con enlaces que funcionan sin JavaScript).
   - Buscador compacto (`SearchBar`) con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas (regla compartida `matchesQuery`).
@@ -65,7 +65,7 @@ Inicio y Eventos están disponibles en los tres roles y Usuarios queda reservado
 
 ## Acceso con redes sociales (Web y Backend)
 
-Aprobado por el dueño el 2026-12-02. En `/login`, los deportistas entran o crean su cuenta con «Continuar con Google», «Continuar con Facebook», «Continuar con Apple», «Continuar con Strava» o «Continuar con Garmin Connect» (Garmin se agregó el mismo día, a pedido del dueño). Debajo, «o con tu correo» separa los botones del formulario de siempre, que no cambia. Los cuatro botones se ven siempre, por pedido del dueño. Si una red todavía no tiene credenciales en la API, su botón vuelve a `/login` con el aviso «El acceso con … no está disponible por ahora». `GET /api/auth/oauth/providers` informa qué redes están activas.
+Aprobado por el dueño el 2026-12-02. En `/login`, los deportistas entran o crean su cuenta con «Continuar con Google», «Continuar con Facebook», «Continuar con Apple», «Continuar con Strava» o «Continuar con Garmin Connect» (Garmin se agregó el mismo día, a pedido del dueño). Los botones van debajo del formulario de correo, después de «o continúa con…». **Solo se muestran las redes que funcionan** (Design System v1, fase 3, pedido del dueño): `/login` pregunta a `GET /api/auth/oauth/providers` cuáles tienen credenciales y dibuja solo esas, en el orden de `@minka/rules`. Sin ninguna (o si la API no responde), no aparece la sección. Si alguien entra directo a `/auth/{proveedor}` de una red sin credenciales, vuelve a `/login` con el aviso «El acceso con … no está disponible por ahora».
 
 **Flujo (código de autorización conducido por el servidor de la web).** Los secretos quedan en la API y ningún token viaja en una URL:
 
