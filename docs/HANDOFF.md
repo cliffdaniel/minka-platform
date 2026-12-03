@@ -3,6 +3,28 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
+**Ajustes del dueño sobre la fase 5** (2026-12-02, misma rama `feat/design-system-v1-fase-5` en minka-web y la plataforma).
+
+- **Acceso social:** `/login` vuelve a mostrar siempre las cinco redes (`socialProviders` de `@minka/rules`). `listSocialProviders` se quitó de `oauth.api.ts` porque quedó sin uso.
+- **Header:** `Navbar` en variante `plain` o `floating` es fijo arriba (`sticky` y `fixed`) y suma `data-scrolled` al bajar (fondo crema y sombra). El acceso (`AuthPageLayout`) usa `PublicHeader` y recibe `photo` (el héroe de `fotos-dev`); sin foto queda el paisaje.
+- **Autocompletado:** `SearchBar` acepta `suggestions` (combobox de ARIA, `rankSuggestions` sin tildes). `PublicSite/search-suggestions.ts` las arma con ciudades, deportes, organizadores y eventos para el home y `/eventos`.
+- **Select propio:** el átomo `Select` es un botón `combobox` con lista del DS y un `<select>` oculto para formularios y `onChange`; `onBlur` ahora es `() => void`. Los filtros de ciudad y fecha y «Filas por página» lo usan. Las historias que usaban `selectOptions` hacen clic en la opción.
+- **Lo destacado:** `splitHomeEvents` acepta `hasPhoto` y destaca primero los eventos con foto de su organizador.
+- **Más fotos (2026-12-02, segunda vuelta):** 7 fotos nuevas de Lima 42K, Media Maratón de Lima y Peru Trail Series en `fotos-dev` (registradas en `minka-web/docs/producto/fotos.md`). andesrace.pe rechaza descargas automáticas, así que Andes Race sigue con 2. `SitePhotos` suma `blocks` (bloques del home); `CoverBlock` acepta `photo`; las tarjetas de disciplinas toman la foto de un evento de esa disciplina.
+- **Eventos demo en borrador (base local):** los 103 eventos de las cuentas `…@minka.test` pasaron a borrador a pedido del dueño; solo se ven los 6 reales. Su estado anterior está en `.capturas-ds/eventos-demo-estado-previo.csv` y `.capturas-ds/restaurar-eventos-demo.sh` lo devuelve.
+- **Datos locales reales (fuera de Git):** `.capturas-ds/seed-organizadores.cjs` carga con el `DemoSeeder` a Andes Race, Lima 42K, Media Maratón de Lima y Peru Trail Series (cuentas `…@organizadores.minka.test` con contraseña aleatoria no guardada) y 6 eventos tomados de sus sitios (`.capturas-ds/sitios/eventos.json`). Correr con `TZ=UTC`. Fechas reales salvo dos supuestos de prueba: Lachay Trail el 18 de octubre de 2027 (el sitio no da año) y la Media Maratón de Lima el 22 de agosto de 2027 (la de 2026 fue el 23 de agosto).
+
+Antes:
+**Design System v1, fase 5: mobile** (2026-12-02). Rama `feat/design-system-v1-fase-5` en minka-mobile (sale de `feat/design-system-v1`), minka-web y la plataforma (salen de la fase 4). **Sin push ni PR hasta el OK del dueño.** Con esto quedan las cinco fases.
+
+- **Componentes con los mismos nombres que web:** `Button` (`primary` en tinta, `brand`, `secondary` con borde fino), `Chip` (`variant`, activo en tinta), `SearchBar`, `EventCover` (`react-native-svg`, paletas en `molecules/EventCover/cover-palettes.ts`, también `disciplineAccent`), `EventCard` (`components/Events/`, con `EventDate` y `event-dates.ts`) y `OrganizerEventCard` (antes `Dashboard/EventCard`).
+- **Pantallas:** `LoginScreen` con `AuthBenefits` debajo del formulario (`AuthLayout` suma `aside`); `DashboardHome` con `accent` en cada `StatCard` y colores por disciplina en la dona; `EventsListView` muestra `EventCard` a quien solo consulta y `OrganizerEventCard` a quien gestiona; `EventProgramDetails` acepta `withCover` (portada, fecha y modalidades con categorías) y lo usa el diálogo de la lista.
+- **Tokens:** `tokens.ts` suma `shadowFloat`; los radios `field`, `panel` y `hero` se quitaron de `tokens.json`, de `tokens.css` (web y docs) y de `tokens.ts`. `Surface` en web acepta `compact`, `sm`, `md` y `lg`. `theme/mix.ts` mezcla colores para los tonos suaves.
+- **Fotos:** `paisaje-andes.png` reemplaza a `running-arequipa.jpg` en la historia de `Image`.
+- **APK:** el APK de depuración que había no traía `react-native-svg`; se recompiló con `./gradlew installDebug`.
+- **Capturas:** emulador `MinkaPhone`, con una cuenta de deportista de prueba creada en la base local (`capturas.ds.…@minka.test`; la contraseña está solo en `.capturas-ds/cuenta-prueba.txt`, fuera de Git).
+
+Antes:
 **Design System v1, fase 4: panel** (2026-12-02). Rama `feat/design-system-v1-fase-4` en minka-web y en la plataforma (salen de `feat/design-system-v1-fase-3`). **Sin push ni PR hasta el OK del dueño.**
 
 - **Radios y sombra:** en `ui.css`, `account.css` y las historias, `radius.field` → `sm`, `panel` → `md`, `hero` → `lg` y `shadow.raised` → `shadow.card`. Los tokens viejos siguen en `tokens.json` porque mobile los usa; se limpian en la fase 5. `compact` se queda.
