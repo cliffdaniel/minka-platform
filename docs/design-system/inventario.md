@@ -10,6 +10,10 @@ El sistema visual de Minka ahora sale del **Minka Design System v1** ([fuente/](
 
 Paneles, indicadores y tarjetas llevan `shadow-card`; los radios viejos se cambiaron por los del sistema en `ui.css` (`field` → `sm`, `panel` → `md`, `hero` → `lg`, `shadow.raised` → `shadow.card`). `compact` (8 px) sigue para casillas, ítems de menú y botones chicos, porque el sistema no define un radio menor que 14 px. Los campos (`Input/fields.css`), el selector (`Select/select.css`) y el calendario (`Schedule/schedule.css`) usan tokens directos, sin colores de reserva. Los botones que envían un formulario van en `brand`. Colores de datos por disciplina: `disciplineAccent` en `PublicSite/cover-palettes.ts` (el tono más firme del paisaje, con 3:1 o más sobre `surface`).
 
+## Mobile con el Design System v1 (fase 5)
+
+Mismos tokens (`minka-mobile/src/theme/tokens.ts`, con `shadowFloat` como traducción de `shadow.float`) y mismos nombres que web: `Button` (`primary` en tinta, `brand`, `secondary` con borde fino), `Chip` (`variant` `pill` o `filter`, activo en tinta), `SearchBar` (molécula nueva), `EventCover` (molécula nueva, con `react-native-svg` y las mismas paletas: `molecules/EventCover/cover-palettes.ts`), `EventCard` (organismo nuevo en `components/Events/`) y `OrganizerEventCard` (la tarjeta de gestión, antes `EventCard`). `StatCard` acepta `accent` (en web se llama `tone`, porque en mobile `tone` ya colorea el texto de ayuda); los gráficos aceptan `color` por dato. `theme/mix.ts` mezcla colores como `color-mix`. Los radios `field`, `panel` y `hero` se quitaron de `tokens.json`: web y mobile usan `compact`, `sm`, `md`, `lg` y `pill`.
+
 ## Reglas
 
 - Niveles de Atomic Design en Storybook: `Foundations`, `Atoms`, `Molecules`, `Organisms`, `Templates`. No hay nivel `Pages`: una pantalla es una composición de plantillas y no pertenece al catálogo.
