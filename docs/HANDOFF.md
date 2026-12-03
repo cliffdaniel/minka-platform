@@ -3,6 +3,16 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
+**Ajustes del dueño sobre la fase 5** (2026-12-02, misma rama `feat/design-system-v1-fase-5` en minka-web y la plataforma).
+
+- **Acceso social:** `/login` vuelve a mostrar siempre las cinco redes (`socialProviders` de `@minka/rules`). `listSocialProviders` (`oauth.api.ts`) queda sin uso en la web.
+- **Header:** `Navbar` en variante `plain` o `floating` es fijo arriba (`sticky` y `fixed`) y suma `data-scrolled` al bajar (fondo crema y sombra). El acceso (`AuthPageLayout`) usa `PublicHeader` y recibe `photo` (el héroe de `fotos-dev`); sin foto queda el paisaje.
+- **Autocompletado:** `SearchBar` acepta `suggestions` (combobox de ARIA, `rankSuggestions` sin tildes). `PublicSite/search-suggestions.ts` las arma con ciudades, deportes, organizadores y eventos para el home y `/eventos`.
+- **Select propio:** el átomo `Select` es un botón `combobox` con lista del DS y un `<select>` oculto para formularios y `onChange`; `onBlur` ahora es `() => void`. Los filtros de ciudad y fecha y «Filas por página» lo usan. Las historias que usaban `selectOptions` hacen clic en la opción.
+- **Lo destacado:** `splitHomeEvents` acepta `hasPhoto` y destaca primero los eventos con foto de su organizador.
+- **Datos locales reales (fuera de Git):** `.capturas-ds/seed-organizadores.cjs` carga con el `DemoSeeder` a Andes Race, Lima 42K, Media Maratón de Lima y Peru Trail Series (cuentas `…@organizadores.minka.test` con contraseña aleatoria no guardada) y 6 eventos tomados de sus sitios (`.capturas-ds/sitios/eventos.json`). Correr con `TZ=UTC`. Fechas reales salvo dos supuestos de prueba: Lachay Trail el 18 de octubre de 2027 (el sitio no da año) y la Media Maratón de Lima el 22 de agosto de 2027 (la de 2026 fue el 23 de agosto).
+
+Antes:
 **Design System v1, fase 5: mobile** (2026-12-02). Rama `feat/design-system-v1-fase-5` en minka-mobile (sale de `feat/design-system-v1`), minka-web y la plataforma (salen de la fase 4). **Sin push ni PR hasta el OK del dueño.** Con esto quedan las cinco fases.
 
 - **Componentes con los mismos nombres que web:** `Button` (`primary` en tinta, `brand`, `secondary` con borde fino), `Chip` (`variant`, activo en tinta), `SearchBar`, `EventCover` (`react-native-svg`, paletas en `molecules/EventCover/cover-palettes.ts`, también `disciplineAccent`), `EventCard` (`components/Events/`, con `EventDate` y `event-dates.ts`) y `OrganizerEventCard` (antes `Dashboard/EventCard`).
