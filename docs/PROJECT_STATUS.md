@@ -5,7 +5,7 @@ Verificado el 2026-12-02 con `npm run verify` (14 de 14) desde la raíz. Ese dí
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
 | minka-backend | OK | `npm run build` OK | `npm test` OK (132 pruebas en la rama `social-sign-in`) y e2e 8/8 con base desechable; imagen Docker construida | Acceso con redes sociales (2026-12-02); el catálogo demo suma 4 pruebas en su propio PR |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 162/162 e historias 609/609 (2026-12-02, ajustes del dueño sobre la fase 5); Playwright e2e 6/6 del 2026-12-02 anterior | Sitio público revisado en el navegador a 1440 px; el ancho de 390 px, con las historias en vista móvil |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 163/163 e historias 609/609 (2026-12-02, ajustes del dueño sobre la fase 5); Playwright e2e 6/6 del 2026-12-02 anterior | Sitio público revisado en el navegador a 1440 px; el ancho de 390 px, con las historias en vista móvil |
 | packages/rules | OK | `tsc` OK | `node --test` 39/39 | Compartido por backend, web y mobile |
 | minka-mobile | OK | `npm run typecheck` OK | `npm test` OK (531/531, todas las historias) | Patrones de distribución aplicados (2026-11-29). Android compila e instala; sin revisión visual en Android ni iOS. |
 | plataforma | — | `docker compose config` OK | — | Para las pruebas se levantó solo `postgres`, con bases desechables. |
@@ -20,7 +20,7 @@ Cambiar la contraseña y desactivar organizadores (2026-12-02, integrado en `mai
 
 Acceso con redes sociales (2026-12-02, sin commit): deportistas entran o se registran con Google, Facebook, Apple o Strava en Web. Verificado (después de la corrección de seguridad del vínculo por correo): backend lint, build, 136 pruebas unitarias y e2e 8/8 (5 suites, incluida `oauth.e2e-spec.ts`) con base desechable; `@minka/rules` 39/39; web `tsc`, lint y Vitest 109/109. Sin probar con credenciales reales ni `test:stories` de las historias nuevas. Mobile pendiente.
 
-Ajustes del dueño sobre la fase 5 (2026-12-02, misma rama, sin push): las cinco redes siempre visibles en `/login`, header fijo en el sitio y en el acceso, autocompletado del buscador, `Select` con lista propia del sistema, foto autorizada en el acceso y lo destacado con prioridad para eventos con foto. Los eventos reales de los cuatro organizadores autorizados se cargan solo en la base local (fuera de Git).
+Ajustes del dueño sobre la fase 5 (2026-12-02, misma rama, sin push): las cinco redes siempre visibles en `/login`, header fijo en el sitio y en el acceso, autocompletado del buscador, `Select` con lista propia del sistema, foto autorizada en el acceso y lo destacado con prioridad para eventos con foto. Los eventos reales de los cuatro organizadores autorizados se cargan solo en la base local (fuera de Git), con los eventos demo en borrador; las tarjetas de disciplinas y los bloques del home también usan fotos autorizadas.
 
 Design System v1, fase 5 (2026-12-02, rama `feat/design-system-v1-fase-5` en mobile, web y plataforma, sin push): mobile con los mismos tokens y nombres que web; acceso, inicio, lista y detalle de eventos con el sistema. Las cinco fases están en ramas locales, sin push, a la espera del OK del dueño para los PR.
 
