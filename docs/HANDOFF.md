@@ -3,6 +3,14 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
+**Design System v1, fase 3: cuenta** (2026-12-02). Rama `feat/design-system-v1-fase-3` en minka-web y en la plataforma (salen de `feat/design-system-v1-fase-2`). **Sin push ni PR hasta el OK del dueño.**
+
+- **Acceso y registro** (`/login`, `/login?registro=1`, `/login/completar`): `AuthPageLayout` nuevo, con el formulario en tarjeta blanca y un panel claro (paisaje de los Andes y tres beneficios que el producto cumple). Botones de enviar en `brand` (`AuthForm`, `SocialSignUpForm`, `PasswordForm`).
+- **Redes: solo las que funcionan.** `/login` llama a `listSocialProviders()` (`GET /api/auth/oauth/providers`) y pasa a `SocialSignIn` solo esas. **En local no aparece ninguna**, porque la API responde `[]` sin credenciales. Esto reemplaza la decisión anterior de mostrar siempre las cinco.
+- **Perfil de deportista:** no existía como página. «Mi cuenta» (`/dashboard/cuenta`) suma `AccountProfile` («Tus datos»: nombre, tipo de cuenta, correo y forma de acceso, solo lectura) arriba de la contraseña. **Pendiente del dueño:** si quiere editar datos o un perfil con más información (deportes, ciudad), es una función nueva y necesita backend.
+- **Borrado:** `docs/design-system/tokens.landing-conceptos.json` (colores del cartel), que ya nadie usa.
+
+Antes:
 **Design System v1, fase 2: web pública** (2026-12-02). Rama `feat/design-system-v1-fase-2` en minka-web y en la plataforma (salen de `feat/design-system-v1`). **Sin push ni PR hasta el OK del dueño.**
 
 - **`/eventos`:** cabecera clara con `SearchBar` compacto, `EventFilters` (chips con cifra, ciudad y fecha), cuadrícula de `EventCard`, 12 por página con `Pagination` en modo enlaces (`?pagina=`) y `CoverBlock` para crear cuenta. Ya no agrupa por mes. La ruta lee los filtros con `parseEventFilters`.
