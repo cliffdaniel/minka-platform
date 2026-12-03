@@ -20,11 +20,13 @@ Cambiar la contraseña y desactivar organizadores (2026-12-02, integrado en `mai
 
 Acceso con redes sociales (2026-12-02, sin commit): deportistas entran o se registran con Google, Facebook, Apple o Strava en Web. Verificado (después de la corrección de seguridad del vínculo por correo): backend lint, build, 136 pruebas unitarias y e2e 8/8 (5 suites, incluida `oauth.e2e-spec.ts`) con base desechable; `@minka/rules` 39/39; web `tsc`, lint y Vitest 109/109. Sin probar con credenciales reales ni `test:stories` de las historias nuevas. Mobile pendiente.
 
+Design System v1, fase 4 (2026-12-02, rama `feat/design-system-v1-fase-4`, sin push): panel con barra lateral clara, KPIs con color suave, gráficos por disciplina con los tonos del sistema, tablas y formularios con los radios, sombras y botones del sistema.
+
 Design System v1, fase 3 (2026-12-02, rama `feat/design-system-v1-fase-3`, sin push): acceso y registro con el sistema, redes solo si tienen credenciales en la API y «Tus datos» en Mi cuenta.
 
 Design System v1, fase 2 (2026-12-02, rama `feat/design-system-v1-fase-2`, sin push): lista de eventos con filtros, cuadrícula y paginación; detalle con modalidades, programa, categorías, recorrido e inscripción; página pública del organizador y créditos, todo con el sistema.
 
-Design System v1, fase 1 (2026-12-02, rama `feat/design-system-v1`, sin push): fuente en `docs/design-system/fuente/`, tokens aprobados y fusionados en `tokens.json` (web y mobile), `Button`, `Chip`, `SearchBar`, `EventCover`, `EventCard`, `PublicHeader` y `PublicFooter` con sus historias; el home ya está armado con ellos. Siguen las fases 4 y 5.
+Design System v1, fase 1 (2026-12-02, rama `feat/design-system-v1`, sin push): fuente en `docs/design-system/fuente/`, tokens aprobados y fusionados en `tokens.json` (web y mobile), `Button`, `Chip`, `SearchBar`, `EventCover`, `EventCard`, `PublicHeader` y `PublicFooter` con sus historias; el home ya está armado con ellos. Sigue la fase 5 (mobile).
 
 Home v4 (2026-12-02, rama `feat/home-v4` en web y plataforma, sin push): el home de la web sigue el diseño aprobado `minka-web/docs/design/home-v4.html` (crema, paisajes en SVG con `EventCover`, filtros de disciplina, ciudad y fecha, datos reales). Fotos con protección: `scripts/check-fotos.mjs` hace fallar el build si hay una foto sin permiso registrado o si el código usa `fotos-dev/`. Tokens experimentales en `minka-web/docs/design/tokens.home-v4.json`, pendientes de aprobación. Las demás pantallas siguen igual hasta el OK del dueño.
 
