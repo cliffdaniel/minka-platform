@@ -3,6 +3,17 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
+**Design System v1, fase 2: web pública** (2026-12-02). Rama `feat/design-system-v1-fase-2` en minka-web y en la plataforma (salen de `feat/design-system-v1`). **Sin push ni PR hasta el OK del dueño.**
+
+- **`/eventos`:** cabecera clara con `SearchBar` compacto, `EventFilters` (chips con cifra, ciudad y fecha), cuadrícula de `EventCard`, 12 por página con `Pagination` en modo enlaces (`?pagina=`) y `CoverBlock` para crear cuenta. Ya no agrupa por mes. La ruta lee los filtros con `parseEventFilters`.
+- **`/eventos/[id]`:** tarjeta de fecha, portada con `Foto` (foto del organizador o paisaje), modalidades, programa (solo horarios de salida y cierre cargados), categorías, recorrido y lugar, `EventRegistrationPanel` (mismas props: el punto de entrada para Mario no cambió) y relacionados en `EventCard`.
+- **`/organizadores/[id]`:** ahora dentro de `PublicShell`; `OrganizerPublicProfile` cambió a banda `brand-soft` con contacto y `EventCard` (recibe `photos`).
+- **`/creditos`:** pasa a las clases de `public-pages.css`.
+- **Compartido:** `PublicSite/event-filters.ts` (texto, disciplina, ciudad, fecha, página; el home lo reutiliza desde `home-filters.ts`), `EventFilters`, `CoverBlock`, `event-photos.ts` (antes `Landing/home-photos.ts`). `Pagination` acepta `hrefTemplate` y `PaginationButton` acepta `href`.
+- **Borrados por duplicar el sistema:** `EventTile` (`EventPhotoCard`, `EventGrid`, `DateBadge`), `EventSearch`, `Decor` y `artwork.ts`. Con el OK del dueño (2026-12-02) también `Countdown`, `CountUp` y `PeruMap`, que ya no se usaban; `peru-regions.ts` sigue porque `/eventos` acepta `?region=`. `public-site.css` queda solo con el marco.
+- **Siguiente:** fase 3 (crear cuenta, iniciar sesión, perfil de deportista) con el OK del dueño.
+
+Antes:
 **Design System v1, fase 1: base compartida** (2026-12-02, `PROMPT_design_system_todas_las_paginas.md` del dueño). Rama `feat/design-system-v1` en minka-web (sale de `feat/home-v4`, porque `master` todavía no tiene el home v4 ni el sitio público) y en la plataforma (sale de `feat/home-v4`). **Sin push ni PR hasta el OK del dueño.** Un PR por fase.
 
 - **Fuente:** `docs/design-system/fuente/` es la copia del artifact «Minka Design System» (README, `tokens.json` del sistema, y guía y vista de cada componente). No se copió encima de `docs/design-system/` para no pisar `tokens.json`, que sigue siendo la única fuente.
