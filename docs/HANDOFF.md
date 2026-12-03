@@ -11,7 +11,7 @@
 - **Gráficos:** `ChartDatum.color` opcional; la dona por disciplina usa `disciplineAccent` (tonos del paisaje con 3:1 o más). La barra mensual sigue en verde de marca.
 - **Tablas y paneles:** encabezado de tabla en `chip-bg`; paneles, indicadores y tarjetas con `shadow-card`.
 - **Formularios:** `fields.css`, `select.css` y `schedule.css` pasan a tokens directos (sin colores de reserva ni radios sueltos, salvo la geometría de los íconos del calendario). Envío en `brand`: `EventForm`, `OrganizerForm`, `OrganizerProfileForm` y el organismo `Form`.
-- **Borrado:** la regla `.dashboard-photo` de `account.css`, sin uso. `public/dashboard/running-arequipa.webp` sigue solo en historias de ejemplo del catálogo; la auditoría de fotos pide reemplazarla.
+- **Borrado:** la regla `.dashboard-photo` de `account.css`, sin uso. Con el OK del dueño, también la foto sin registro `running-arequipa` (web, docs y mobile): las historias del catálogo y `docs/design-system/index.html` usan la ilustración propia `paisaje-andes.svg` (`paisaje-andes.png` en mobile).
 - **Capturas:** del Storybook (marco, inicio, tablas, formularios), porque el panel pide sesión.
 
 Antes:
