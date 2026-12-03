@@ -16,7 +16,7 @@ Todavía no hay ninguna.
 
 | Imagen | Origen | Autor | Licencia | ¿Del Perú? | Estado |
 | --- | --- | --- | --- | --- | --- |
-| `public/dashboard/running-arequipa.webp` | Desconocido (sin registro) | Desconocido | Sin licencia registrada | No se sabe | **No se publica.** Solo la usan historias de Storybook del catálogo (`Image`, `Card`, `Hero`, `AuthLayout`, `Avatar`, `Thumbnail`, `FileUpload`) y la clase `.dashboard-photo` de `app/(dashboard)/account.css`, que no se usa en ninguna pantalla. Hay que reemplazarla en las historias por un marcador neutro o por una foto registrada |
+| `public/dashboard/running-arequipa.webp` (y sus copias en `docs/design-system/` y `minka-mobile/src/presentation/assets/`) | Desconocido (sin registro) | Desconocido | Sin licencia registrada | No se sabe | **Eliminada el 2026-12-02** con el OK del dueño. Las historias del catálogo usan ahora la ilustración propia `public/ilustraciones/paisaje-andes.svg` (PNG en mobile), sin fotos ni personas. |
 | `public/sitio/running-maraton-piernas.webp` (retirada) | Openverse → rawpixel | sin autor | CC0 | **No**: deportistas y lugares fuera del Perú | Retirada de la portada, eventos y acceso el 2026-12-02 |
 | `public/sitio/running-ruta.webp` (retirada) | Openverse → rawpixel | U.S. Marine Corps | CC0 | **No**: deportistas y lugares fuera del Perú | Retirada de la portada, eventos y acceso el 2026-12-02 |
 | `public/sitio/running-trail-bosque.webp` (retirada) | Openverse → rawpixel | sin autor | CC0 | **No**: deportistas y lugares fuera del Perú | Retirada de la portada, eventos y acceso el 2026-12-02 |

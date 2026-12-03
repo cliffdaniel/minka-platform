@@ -3,6 +3,18 @@
 Última actualización: 2026-12-02, Claude Code.
 
 ## Última tarea
+**Design System v1, fase 4: panel** (2026-12-02). Rama `feat/design-system-v1-fase-4` en minka-web y en la plataforma (salen de `feat/design-system-v1-fase-3`). **Sin push ni PR hasta el OK del dueño.**
+
+- **Radios y sombra:** en `ui.css`, `account.css` y las historias, `radius.field` → `sm`, `panel` → `md`, `hero` → `lg` y `shadow.raised` → `shadow.card`. Los tokens viejos siguen en `tokens.json` porque mobile los usa; se limpian en la fase 5. `compact` se queda.
+- **Barra lateral clara:** destino actual en `brand-soft`, texto en tinta y negrita; hover en `chip-bg`.
+- **KPIs con color suave:** `StatCard` acepta `tone`; `DashboardView` asigna uno por tipo de indicador.
+- **Gráficos:** `ChartDatum.color` opcional; la dona por disciplina usa `disciplineAccent` (tonos del paisaje con 3:1 o más). La barra mensual sigue en verde de marca.
+- **Tablas y paneles:** encabezado de tabla en `chip-bg`; paneles, indicadores y tarjetas con `shadow-card`.
+- **Formularios:** `fields.css`, `select.css` y `schedule.css` pasan a tokens directos (sin colores de reserva ni radios sueltos, salvo la geometría de los íconos del calendario). Envío en `brand`: `EventForm`, `OrganizerForm`, `OrganizerProfileForm` y el organismo `Form`.
+- **Borrado:** la regla `.dashboard-photo` de `account.css`, sin uso. Con el OK del dueño, también la foto sin registro `running-arequipa` (web, docs y mobile): las historias del catálogo y `docs/design-system/index.html` usan la ilustración propia `paisaje-andes.svg` (`paisaje-andes.png` en mobile).
+- **Capturas:** del Storybook (marco, inicio, tablas, formularios), porque el panel pide sesión.
+
+Antes:
 **Design System v1, fase 3: cuenta** (2026-12-02). Rama `feat/design-system-v1-fase-3` en minka-web y en la plataforma (salen de `feat/design-system-v1-fase-2`). **Sin push ni PR hasta el OK del dueño.**
 
 - **Acceso y registro** (`/login`, `/login?registro=1`, `/login/completar`): `AuthPageLayout` nuevo, con el formulario en tarjeta blanca y un panel claro (paisaje de los Andes y tres beneficios que el producto cumple). Botones de enviar en `brand` (`AuthForm`, `SocialSignUpForm`, `PasswordForm`).
