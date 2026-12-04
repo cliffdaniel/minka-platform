@@ -51,6 +51,18 @@ services:
       STRAVA_CLIENT_SECRET: ${STRAVA_CLIENT_SECRET:-}
       GARMIN_CLIENT_ID: ${GARMIN_CLIENT_ID:-}
       GARMIN_CLIENT_SECRET: ${GARMIN_CLIENT_SECRET:-}
+      # Correo (invitaciones y «Olvidé mi contraseña»). «log» escribe los correos en el log (en
+      # producción, sin el cuerpo); «smtp» los envía con las variables SMTP_* y MINKA_MAIL_FROM.
+      MINKA_MAIL_PROVIDER: ${MINKA_MAIL_PROVIDER:-log}
+      MINKA_MAIL_FROM: ${MINKA_MAIL_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      # Clave compartida con la web para confiar en la IP del cliente que ella envía (límite de
+      # intentos por persona). Sin clave, se limita por la IP de la conexión.
+      MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
     ports:
       - "${BACKEND_PORT:-4000}:4000"
     volumes:
@@ -76,6 +88,8 @@ services:
       MINKA_SITE_URL: ${MINKA_SITE_URL:-http://localhost:3000}
       # Correo para que los organizadores pidan su cuenta; sin él, la portada no muestra el botón.
       MINKA_CONTACT_EMAIL: ${MINKA_CONTACT_EMAIL:-}
+      # Misma clave que el backend: la web le manda la IP de quien la usa, firmada con ella.
+      MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
       # Internal API URL used server-side (container-to-container)
       API_URL: http://minka-backend:4000
     ports:

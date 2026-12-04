@@ -1,16 +1,22 @@
 # Estado de Minka Platform
 
-Verificado el 2026-12-02 con `npm run verify` (14 de 14) desde la raíz. Ese día también corrieron los e2e del backend contra PostgreSQL, los e2e de Playwright de web, sus historias y la revisión de las pantallas de web en el navegador. Mobile corrió lint, tipos y sus pruebas existentes, sin pruebas nuevas por pedido del dueño.
+Verificado el 2026-12-04 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/beta-organizador-evento` (Bloque A de la beta). Los e2e del backend (6 suites, 12 pruebas) corrieron contra una base desechable y las historias de web (619/619) en el navegador. Antes, verificado el 2026-12-02. Ese día también corrieron los e2e del backend contra PostgreSQL, los e2e de Playwright de web, sus historias y la revisión de las pantallas de web en el navegador. Mobile corrió lint, tipos y sus pruebas existentes, sin pruebas nuevas por pedido del dueño.
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
-| minka-backend | OK | `npm run build` OK | `npm test` OK (132 pruebas en la rama `social-sign-in`) y e2e 8/8 con base desechable; imagen Docker construida | Acceso con redes sociales (2026-12-02); el catálogo demo suma 4 pruebas en su propio PR |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 163/163 e historias 611/611 (2026-12-02, ajustes del dueño sobre la fase 5); Playwright e2e 6/6 del 2026-12-02 anterior | Sitio público revisado en el navegador a 1440 px; el ancho de 390 px, con las historias en vista móvil |
-| packages/rules | OK | `tsc` OK | `node --test` 39/39 | Compartido por backend, web y mobile |
-| minka-mobile | OK | `npm run typecheck` OK | `npm test` OK (531/531, todas las historias) | Patrones de distribución aplicados (2026-11-29). Android compila e instala; sin revisión visual en Android ni iOS. |
+| minka-backend | OK | `npm run build` OK | `npm test` 182/182 y e2e 18/18 (8 suites, incluidas `beta-organizer`, `password-reset` y `registrations` con su prueba de concurrencia) con base desechable (2026-12-04) | Migraciones nuevas comprobadas sobre una copia de la base local: sin diferencias con la sincronización |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 32 archivos e historias 632/632 (2026-12-04, Bloque C); Playwright e2e 6/6 del 2026-12-02 (no se volvió a correr) | Pantallas nuevas del Bloque A capturadas a 390 y 1440 px con datos demo |
+| packages/rules | OK | `tsc` OK | `node --test` 57/57 | Compartido por backend, web y mobile |
+| minka-mobile | OK | `npm run typecheck` OK | `npm test` 562/562 (todas las historias) | Bloque A sin revisión en emulador, por pedido del dueño (solo web) |
 | plataforma | — | `docker compose config` OK | — | Para las pruebas se levantó solo `postgres`, con bases desechables. |
 
 ## Funcionalidades (según FEATURES.md y los commits)
+
+Beta, Bloque C: evento público e inscripción (2026-12-04, misma rama, sin commit ni push): precio, cupo y fecha límite por modalidad; inscripción en línea sin pago (gratis confirmada al instante, con precio pendiente hasta que el organizador confirma); cupos seguros ante inscripciones simultáneas; panel de inscritos con cuatro cifras, filtros, confirmar o cancelar y CSV; Open Graph del evento; mobile con detalle e inscripción.
+
+Beta, Bloque B: olvidé mi contraseña (2026-12-04, misma rama, sin commit ni push): enlace de un solo uso de 1 hora para todos los roles, sin revelar si el correo existe, que cierra todas las sesiones; límite por IP real del cliente (clave `MINKA_PROXY_KEY`) y por correo; correo por SMTP con cualquier proveedor, aún sin elegir. Mobile pide el enlace; el enlace abre la web (enlaces profundos pendientes).
+
+Beta, Bloque A: organizador (2026-12-04, rama `feat/beta-organizador-evento` en los tres submódulos y la plataforma, sin commit ni push): invitación de organizadores con enlace de un solo uso de 7 días (puerto `MailSender`, por ahora solo el adaptador de log), datos de cobro privados (Yape, titular, instrucciones) y «Mis eventos» con etapas, publicar, despublicar y duplicar; permisos cubiertos con e2e. Ver FEATURES.md. Bloques B (recuperar contraseña) y C (evento público e inscripción) pendientes del OK del dueño.
 
 Terminadas e integradas en backend, web y mobile: acceso por rol, panel de bienvenida, publicación de eventos con múltiples modalidades, perfil del organizador con logo y catálogos Storybook. Desde el 2026-11-28 la plataforma es un workspace de npm con Turborepo (un solo lockfile en la raíz; `npm run verify` verifica las tres apps con caché) y todas las pantallas (navegación incluida) se arman con los componentes del catálogo.
 

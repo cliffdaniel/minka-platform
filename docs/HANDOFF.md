@@ -1,8 +1,44 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-02, Claude Code.
+Última actualización: 2026-12-04, Claude Code.
 
 ## Última tarea
+**Beta, Bloque C: evento público e inscripción** (2026-12-04, misma rama `feat/beta-organizador-evento`, sin commit ni push). Con esto quedan los tres bloques del prompt; pagos, fotos y métricas vienen después.
+
+- **La inscripción la construyó Claude** con el OK del dueño («sigue con el bloque C»), aunque HANDOFF la reservaba para Mario. No se tocó el perfil deportista: solo `EventRegistrationPanel` (el punto de entrada que se le había dejado) y páginas nuevas. **Avisar a Mario** antes de que siga con la inscripción.
+- **Contrato de API:** modalidades con `price`, `capacity`, `registrationDeadline` (y `id` en la entrada, para conservarlas al editar); `GET /api/events/{id}` suma `spotsLeft`. Endpoints nuevos: `POST /api/events/{id}/registrations`, `GET /api/events/{id}/registrations/mine`, `GET /api/events/{id}/registrations`, `POST /api/registrations/{id}/confirm` y `/cancel`.
+- **Cambio de comportamiento al editar:** antes cada edición generaba IDs nuevos para las modalidades; ahora se conservan si el cliente envía el `id` (web y mobile lo hacen). Un cliente viejo que no lo envía recrea las modalidades, y la API rechaza la edición si eso quitaría una modalidad con inscritos.
+- **Base:** migración `CreateRegistrations1795574000000` (tabla `registrations`, índice único parcial por evento, modalidad y cuenta activa). Precio, cupo y fecha límite viven en el jsonb de `events.modalities`, sin cambio de columnas. Probada sobre `minka_migr_check` sin diferencias nuevas.
+- **Una persona por modalidad:** por cuenta **y** por documento (tipo y número), para que no se inscriba dos veces con otra cuenta.
+- **Cupos y concurrencia:** la inscripción bloquea la fila del evento en una transacción. La e2e manda 8 inscripciones simultáneas a un cupo de 3 y entran exactamente 3.
+- **Login con vuelta:** `/login?volver=` (solo rutas del sitio, `safeReturnPath`) para correo y contraseña, al crear la cuenta y con redes sociales (el destino viaja en la cookie del intento).
+- **Revisión de código antes del push** (`/code-review` en los tres submódulos): se corrigieron, entre otros, una redirección abierta con tabulador en `volver`, la inyección de fórmulas en los CSV, la carrera entre editar un evento e inscribirse, el correo «enviado» sin proveedor en producción y el enlace a localhost sin `MINKA_SITE_URL`. También se corrigió en `@minka/rules` que precios como S/ 19.99 se rechazaban por coma flotante y que despublicar un evento ya empezado permitía editarlo. **Pendientes de decisión del dueño:** despublicar un evento con inscritos que todavía no empezó (hoy se permite y sus inscritos dejan de ver la página) y que un tercero gaste el límite de 3 correos por hora de otra persona.
+- **Mobile:** detalle del evento con precios y «Inscribirme», pantalla `EventRegistration`. El panel de inscritos es solo de web. Sin revisión en emulador, por pedido del dueño.
+- **Capturas:** `.capturas-ds/beta-bloque-c/` (fuera de Git), 7 pantallas a 390 y 1440 px con datos «(demo)» en `minka_capturas_beta`.
+
+Antes:
+**Beta, Bloque B: olvidé mi contraseña** (2026-12-04, misma rama `feat/beta-organizador-evento`, sin commit ni push). Detenido al cerrar el bloque: C espera el OK del dueño.
+
+- **Contrato de API nuevo:** `POST /api/auth/password-reset` (siempre 202 con el mismo texto, sin esperar el envío), `/check` y `/confirm` (204; cierra todas las sesiones, no abre una). Tokens en `account_tokens` con `purpose = 'password_reset'`, 1 hora. Sin migración nueva.
+- **Cuentas sin contraseña** (redes sociales u organizador sin activar) reciben un correo que explica cómo entrar, sin enlace: este flujo no define contraseñas para ellas (sigue pendiente del dueño).
+- **Límite de intentos:** `ClientIpThrottlerGuard` reemplaza a `ThrottlerGuard` en todos los endpoints de acceso y limita por la IP del cliente que manda la web, firmada con `MINKA_PROXY_KEY` (encabezados `X-Minka-Client-Ip` y `X-Minka-Proxy-Key`; en la web, `authFetch` en `src/infrastructure/api/client-ip.ts`). Resuelve el «problema conocido» de la IP compartida. Sin la clave en los dos lados, todo sigue como antes. Además, 3 correos por hora por dirección (`MemoryRequestLimiter`, en memoria: con varias instancias hay que pasarlo a un almacén compartido).
+- **Correo:** `SmtpMailSender` (nodemailer 8.0.2, agregado al lockfile de la raíz sin cambiar otras versiones) y `mailSenderFromEnv` según `MINKA_MAIL_PROVIDER` (`log` o `smtp`) y `SMTP_*`/`MINKA_MAIL_FROM`; en compose y `.env.example`. **Proveedor sin elegir.**
+- **Mobile:** «¿Olvidaste tu contraseña?» en el login y la pantalla `ForgotPassword`; el enlace del correo abre la página web. **Pendiente:** enlaces profundos (App Links / Universal Links) para abrir la pantalla de contraseña nueva dentro de la app. Sin revisión en emulador, por pedido del dueño.
+- **Capturas:** `.capturas-ds/beta-bloque-b/` (fuera de Git), 6 pantallas a 390 y 1440 px, con el flujo real.
+
+Antes:
+**Beta, Bloque A: organizador** (2026-12-04, `PROMPT_organizador_evento.md` del dueño). Rama `feat/beta-organizador-evento` en backend (sale de `social-sign-in`), web y mobile (salen de `feat/design-system-v1-fase-5`) y la plataforma. **Sin commit, push ni PR hasta el OK del dueño.** Detenido al cerrar el bloque: B y C esperan su OK.
+
+- **Contrato de API nuevo o cambiado:** `POST /api/users/organizers` recibe solo `{ name, email }` (con `password` responde 400) y devuelve `invitation: { expiresAt, sent }`; `POST /api/users/{id}/invitation`; `POST /api/auth/invitations/check` y `/accept`; `POST /api/events/{id}/publish` y `/unpublish`; el perfil del organizador suma `yape`, `yapeHolder` y `paymentNote`; `GET /api/dashboard` suma `invitationExpiresAt` en `users`; `PUT /api/events/{id}` edita borradores en cualquier momento.
+- **Base:** migraciones `CreateAccountTokens1795572000000` (tabla `account_tokens`, solo hashes; la reutiliza la recuperación de contraseña del Bloque B con `purpose = 'password_reset'`) y `AddOrganizerPaymentFields1795573000000` (solo agrega columnas). Probadas sobre una copia de `minka_db` (`minka_migr_check`) sin diferencias con la sincronización.
+- **Hallazgo previo, no corregido:** en esa copia, la sincronización todavía agregaría `social_identities.email` y `email_verified` y el valor por defecto de `events.modalities`. `CreateSocialIdentities1795571000000` usa `CREATE TABLE IF NOT EXISTS`, así que no agrega las columnas a una tabla creada antes por la sincronización. Una base con `DB_SYNC=false` quedaría sin esas columnas.
+- **Correo:** puerto `MailSender` (`src/shared/domain/mail-sender.ts`) con `LogMailSender`; en producción no escribe el cuerpo. El proveedor real va en el Bloque B.
+- **`@minka/rules`:** `account-links.ts` (mensajes del enlace), `accounts.ts` (estado de la cuenta), `payment.ts` (Yape) y en `events.ts`: `publish`/`unpublish` en `refuseEventChange`, `eventStage`, `canDuplicateEvent` y `duplicateEventValues`.
+- **Duplicar** no guarda nada: abre «Nuevo evento» lleno, sin fechas (`?copiar=` en web, ruta `CreateEvent` con `copyOf` en mobile). Por eso `events.date` sigue siendo obligatorio.
+- **Bases desechables** en el Postgres local: `minka_e2e_beta` (e2e), `minka_migr_check` (copia para migraciones) y `minka_capturas_beta` (capturas, cuentas `…@minka.test` con contraseña solo en el scratchpad de la sesión). Se pueden borrar.
+- **Capturas:** `.capturas-ds/beta-bloque-a/` (fuera de Git), 9 pantallas a 390 y 1440 px.
+
+Antes:
 **Ajustes del dueño sobre la fase 5** (2026-12-02, misma rama `feat/design-system-v1-fase-5` en minka-web y la plataforma).
 
 - **Acceso social:** `/login` vuelve a mostrar siempre las cinco redes (`socialProviders` de `@minka/rules`). `listSocialProviders` se quitó de `oauth.api.ts` porque quedó sin uso.
