@@ -165,6 +165,10 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | `OrganizerEventCard`, `EventList` | Tarjeta de gestión del panel (antes `EventCard`, renombrada para dejar ese nombre al Design System v1): `Card`, `CollectionView`, `ListItem` con `Avatar` y `RoleBadge` |
 | `EventForm`, `OrganizerForm`, `OrganizerProfileForm`, `AuthForm`, `PasswordForm` | `FormField`, `Input`, `Textarea`, `Stack`, `Inline`, `Alert` |
 | `EventProgramDetails`, `DisciplineSelect` | `Accordion`, `Surface`, `Time`, `Link`, `SearchSelect` |
+| `ActivateAccountForm` (`/activar-cuenta`, solo Web), `ForgotPasswordForm`, `ResetPasswordForm` (`/restablecer-contrasena`, solo Web) | Dentro de `AuthPageLayout` (Web) o `AuthLayout` (Mobile): `Input`, `PasswordInput`, `Alert`, `Button` de marca. `ForgotPasswordForm` está en Web y Mobile |
+| `RegistrationForm`, `PaymentInstructionsCard` | Inscripción a un evento (Web y Mobile): `FormField`, `Select`, `Input`, `ScheduleField`, `Alert`; la tarjeta de pago es `pub-card` (Web) o `Surface` (Mobile) con el Yape, el titular y las instrucciones del organizador |
+| `RegistrationView`, `EventRegistrationPanel` (solo Web) | `/eventos/[id]/inscripcion` y el panel de `/eventos/[id]`: `Breadcrumbs`, precio y cupos por modalidad, `Button` «Inscribirme» |
+| `RegistrationsTable` (`/dashboard/eventos/[id]/inscritos`, solo Web) | Patrón de lista: `Panel` con las cuatro cifras en `metrics`, `FilterBar` (estado y modalidad, «Exportar CSV»), `DataTable` con `Badge` de estado, «Confirmar pago» y «Cancelar» (confirmación en `Dialog`), `Pagination` |
 
 ## Plantillas (Templates), 3
 

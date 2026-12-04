@@ -55,8 +55,8 @@ export const isDraftEvent = (event: Pick<ManagedEvent, 'status'>) => event.statu
  * Solo el organizador dueño o un super administrador lo cambian. Un evento cancelado no se toca.
  * - Editar: un borrador siempre (al guardarlo se piden fechas futuras); uno publicado, hasta que empieza.
  * - Publicar: solo un borrador que todavía no empezó (si su fecha pasó, primero se edita).
- * - Despublicar: solo uno publicado que no terminó; vuelve a borrador.
- * - Cancelar: hasta que termina.
+ * - Despublicar: solo uno publicado que todavía no empezó; vuelve a borrador.
+ * - Cancelar: uno publicado hasta que termina; un borrador, siempre.
  */
 export const refuseEventChange = (
     event: ManagedEvent | null | undefined,
@@ -70,10 +70,12 @@ export const refuseEventChange = (
     if (event.status === 'completed') return 'finished';
     if (change === 'publish' && !isDraftEvent(event)) return 'published';
     if (change === 'unpublish' && isDraftEvent(event)) return 'draft';
-    if (isDraftEvent(event) && change === 'edit') return null;
+    // Un borrador se edita siempre y se cancela aunque su fecha haya pasado: nunca se publicó.
+    if (isDraftEvent(event) && (change === 'edit' || change === 'cancel')) return null;
     if (change === 'publish') return toTime(event.date) <= now ? 'started' : null;
     if (eventEndsAt(event) <= now) return 'finished';
-    if (change === 'edit' && toTime(event.date) <= now) return 'started';
+    // Ni se edita ni se despublica una vez empezado: despublicar lo volvería borrador y editable.
+    if ((change === 'edit' || change === 'unpublish') && toTime(event.date) <= now) return 'started';
     return null;
 };
 

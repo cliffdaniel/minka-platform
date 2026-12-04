@@ -57,16 +57,17 @@ Sin pasarela ni cobro automático: con precio, se paga al organizador y él conf
 
 **Precio, cupo y fecha límite por modalidad.** En «Nuevo evento» y «Editar evento» (Web y Mobile) cada modalidad suma, todo opcional: **precio en soles** (hasta dos decimales; `0` es gratis), **cupo máximo** y **fecha y hora límite de inscripción** (hora de Perú, antes del inicio de la modalidad). Sin precio, la modalidad no recibe inscripciones y se muestra «Consultar con el organizador»: así quedan los eventos que ya existían hasta que se editen. Viven dentro de `events.modalities` (jsonb), sin cambio de columnas. Reglas y mensajes en `@minka/rules` (`registrations.ts`).
 
-- **Las modalidades conservan su ID al editar** (el formulario lo envía): sus inscripciones siguen apuntando a ellas. No se puede quitar una modalidad con inscritos ni bajar su cupo por debajo de ellos (400 con el motivo). Duplicar no copia IDs ni la fecha límite.
+- **Las modalidades conservan su ID al editar** (el formulario lo envía): sus inscripciones siguen apuntando a ellas. No se puede quitar una modalidad con inscritos ni bajar su cupo por debajo de ellos (400 con el motivo, que web y mobile muestran). La edición bloquea la fila del evento y cuenta los inscritos en la misma transacción, así que una inscripción simultánea no se cuela. Duplicar no copia IDs ni la fecha límite.
 
 **Inscribirse** (`/eventos/{id}` → «Inscribirme» → `/eventos/{id}/inscripcion?modalidad=…`):
-1. Sin sesión, lleva a `/login?volver=…`; al entrar o crear la cuenta con correo, vuelve al formulario (`volver` acepta solo rutas del sitio). Con una red social se llega al panel, no al formulario.
+1. Sin sesión, lleva a `/login?volver=…`; al entrar o crear la cuenta, con correo o con una red social (el destino viaja en la cookie HttpOnly del intento), vuelve al formulario. `volver` acepta solo rutas del sitio: sin caracteres de control ni espacios y sin salir del origen. Las cuentas que no son de deportista no ven «Inscribirme».
+   Si el servidor rechaza los datos, el formulario conserva lo escrito y marca cada campo.
 2. Formulario corto: modalidad (solo las abiertas, con su precio), nombre y apellidos (tomado de la cuenta), tipo y número de documento (DNI de 8 dígitos; carné de extranjería de 8 a 12; pasaporte de 6 a 12), celular (peruano o internacional con +), fecha de nacimiento y contacto de emergencia (nombre y celular). No usa ni cambia el perfil del deportista.
 3. Confirmación en la misma pantalla. **Gratis:** queda `confirmada`. **Con precio:** queda `pendiente` y muestra cuánto pagar y los datos de cobro del organizador (Yape, titular, instrucciones); sin datos de cobro, pide escribirle. La página de inscripción también muestra las inscripciones propias y cómo pagar las pendientes.
 
 Reglas (las aplica la API): solo cuentas de deportista; evento publicado de un organizador activo; la modalidad debe tener precio; cierra en la fecha límite o, sin ella, al inicio de la modalidad; una persona no se inscribe dos veces en la misma modalidad (salvo que la anterior se haya cancelado); no se pasa del cupo, **tampoco con inscripciones simultáneas**: la fila del evento se bloquea al inscribir y un índice único parcial frena el doble envío (la prueba e2e manda 8 inscripciones a la vez a un cupo de 3 y entran exactamente 3). El monto se guarda al inscribirse: si el organizador cambia el precio después, la inscripción conserva el suyo. Si un evento se despublica o se cancela, sus inscripciones no se tocan.
 
-**Panel del organizador** (`/dashboard/eventos/{id}/inscritos`, desde «Más acciones» → «Ver inscritos» en la lista de eventos, en cualquier etapa): arriba, **inscritos** (pendientes y confirmadas), **confirmados**, **pendientes** e **ingreso confirmado** (suma en soles de las confirmadas). Debajo, la lista con participante y documento, modalidad, celular, estado, monto y fecha; buscador por nombre o documento (sin tildes); filtros de estado y modalidad; **«Confirmar pago»** en las pendientes (un clic) y **«Cancelar»** en las activas (pide confirmación, libera el cupo y no se deshace); paginación y **«Exportar CSV»** con todos los datos (UTF-8 con BOM para que Excel lea las tildes). Solo su organizador y el super administrador, que ve las de cualquier evento; otro organizador recibe 404 en la página y 403 en la API. Las métricas completas vienen en otro bloque.
+**Panel del organizador** (`/dashboard/eventos/{id}/inscritos`, desde «Más acciones» → «Ver inscritos» en la lista de eventos, en cualquier etapa): arriba, **inscritos** (pendientes y confirmadas), **confirmados**, **pendientes** e **ingreso confirmado** (suma en soles de las confirmadas). Debajo, la lista con participante y documento, modalidad, celular, estado, monto y fecha; buscador por nombre o documento (sin tildes); filtros de estado y modalidad; **«Confirmar pago»** en las pendientes (un clic) y **«Cancelar»** en las activas (pide confirmación, libera el cupo y no se deshace); paginación y **«Exportar CSV»** con todos los datos (UTF-8 con BOM para que Excel lea las tildes). Como los participantes escriben sus datos, todo texto que Excel tomaría como fórmula (empieza con `=`, `+`, `-`, `@`, tabulador o retorno) se exporta con un apóstrofo delante; vale para todos los CSV de la web. Solo su organizador y el super administrador, que ve las de cualquier evento; otro organizador recibe 404 en la página y 403 en la API. Las métricas completas vienen en otro bloque.
 
 **Mobile:** el deportista abre un evento en «Próximos eventos», ve precio y cupo de cada modalidad y toca «Inscribirme»: la pantalla de inscripción tiene los mismos pasos, reglas y mensajes que web (incluida la confirmación con cómo pagar). El panel de inscritos del organizador es solo de Web. No se revisó en emulador.
 
@@ -162,7 +163,7 @@ El super administrador da de alta a un organizador solo con su nombre y su corre
 
 - La API crea la cuenta **sin contraseña** y envía al correo un enlace de activación de **un solo uso** que **vence en 7 días**: `{MINKA_SITE_URL}/activar-cuenta?token=…`. En la base solo queda el hash SHA-256 del enlace (tabla `account_tokens`), nunca el enlace.
 - Con el enlace, el organizador ve su nombre y su correo y elige su contraseña (regla del registro, `@minka/rules`). Al guardarla, el enlace queda usado, se cierra cualquier sesión anterior de la cuenta y entra directo a su panel.
-- Mientras no la active, la cuenta no puede iniciar sesión. En Usuarios su estado dice «Invitación pendiente» o, pasados los 7 días, «Invitación vencida», y el menú de la fila ofrece **«Reenviar invitación»**: manda un enlace nuevo de 7 días y anula el anterior.
+- Mientras no la active, la cuenta no puede iniciar sesión. En Usuarios su estado dice «Invitación pendiente» o, pasados los 7 días, «Invitación vencida», y el menú de la fila ofrece **«Reenviar invitación»**: manda un enlace nuevo de 7 días y anula el anterior. Todo organizador sin contraseña aparece así, aunque no le haya quedado ningún enlace guardado. A una cuenta desactivada no se le reenvía (409).
 - Si el correo no se pudo entregar al proveedor, la cuenta igual queda creada y el aviso pide usar «Reenviar invitación».
 - Mensajes del enlace (los mismos en API, web y mobile, `invitationMessages` en `@minka/rules`): no válido o reemplazado (404), vencido (410) y ya usado (409, «Tu cuenta ya está activada…»). Una cuenta desactivada no se puede activar (403).
 - La página `/activar-cuenta` no se indexa y no envía el enlace como referencia a otros sitios.
@@ -181,7 +182,7 @@ El super administrador da de alta a un organizador solo con su nombre y su corre
 
 ### Límite de intentos por IP del cliente
 
-Los endpoints de acceso (login, registro, cambio de contraseña, redes sociales, invitación y olvido de contraseña) limitan por la **IP de quien usa la web**, no por la del servidor de la web. Antes, como la web llama a la API desde su servidor, todas las personas compartían el mismo límite. Ahora la web manda la IP del cliente en `X-Minka-Client-Ip` junto con la clave compartida `MINKA_PROXY_KEY` (`X-Minka-Proxy-Key`); la API solo cree en esa IP si la clave coincide (comparación en tiempo constante) y, si no, usa la IP de la conexión. La web toma la última entrada de `X-Forwarded-For` (la que agrega el proxy más cercano): en producción, el proxy delante de la web debe **agregar** ese encabezado, no copiar el que mande el cliente. Mobile llama a la API directo, con su propia IP.
+Los endpoints de acceso (login, registro, cambio de contraseña, redes sociales, invitación y olvido de contraseña) limitan por la **IP de quien usa la web**, no por la del servidor de la web. Antes, como la web llama a la API desde su servidor, todas las personas compartían el mismo límite. Ahora la web manda la IP del cliente en `X-Minka-Client-Ip` junto con la clave compartida `MINKA_PROXY_KEY` (`X-Minka-Proxy-Key`); la API solo cree en esa IP si la clave coincide (comparación en tiempo constante) y, si no, usa la IP de la conexión. La web toma la última entrada de `X-Forwarded-For` (la que agrega el proxy más cercano) y no lee `X-Real-IP`: en producción, el proxy delante de la web debe **agregar** ese encabezado, no copiar el que mande el cliente. Mobile llama a la API directo, con su propia IP.
 
 ### Correo
 
@@ -189,10 +190,10 @@ Puerto `MailSender` en el backend con dos adaptadores, según `MINKA_MAIL_PROVID
 
 | Valor | Uso |
 | --- | --- |
-| `log` (por defecto) | Escribe los correos en el log. En producción no escribe el cuerpo, porque trae enlaces de un solo uso, y los correos no llegan a nadie. |
+| `log` (por defecto) | Escribe los correos en el log. En producción no escribe el cuerpo, porque trae enlaces de un solo uso, y **falla**: la invitación queda como «no enviada» (se puede reenviar) y el cambio de contraseña deja un aviso en el log. |
 | `smtp` | Los envía por SMTP con `SMTP_HOST`, `SMTP_PORT` (587 con STARTTLS o 465 con TLS), `SMTP_SECURE` (opcional), `SMTP_USER`, `SMTP_PASSWORD` y el remitente `MINKA_MAIL_FROM`. Exige TLS. Sirve con cualquier proveedor que dé SMTP (Resend, Amazon SES, Postmark, Brevo…): cambiar de proveedor es cambiar las variables. Si falta alguna, avisa en el log y queda en `log`. |
 
-El proveedor real todavía no está elegido ni configurado.
+El proveedor real todavía no está elegido ni configurado. En producción la API **no arranca sin `MINKA_SITE_URL`**, para que los enlaces de los correos nunca apunten a localhost.
 
 ## Desactivar y reactivar organizadores (super administrador)
 
@@ -253,9 +254,9 @@ En la lista de eventos del panel (Web y Mobile), cada evento muestra su **etapa*
 
 - **Editar:** un borrador, en cualquier momento (al guardarlo se piden fechas futuras y sigue en borrador); uno publicado, hasta que empieza.
 - **Publicar:** un borrador cuya fecha de inicio todavía no pasó. Si pasó, primero se edita.
-- **Despublicar:** pide confirmación y vuelve a borrador un evento publicado que no terminó. Deja de verse en `/eventos`, en su página y en la del organizador; no se borra nada y se puede volver a publicar.
+- **Despublicar:** pide confirmación y vuelve a borrador un evento publicado que todavía no empezó (empezado ya no: volvería a ser editable y sus inscritos perderían la página). Deja de verse en `/eventos`, en su página y en la del organizador; no se borra nada y se puede volver a publicar.
 - **Duplicar:** abre «Nuevo evento» (`/dashboard/eventos/nuevo?copiar={id}` en Web) lleno con los datos, modalidades, categorías, lugares y recorridos del evento, **sin ninguna fecha**. No guarda nada hasta que se publica la copia. Sirve también con eventos finalizados o cancelados.
-- **Cancelar evento:** igual que antes.
+- **Cancelar evento:** igual que antes; un borrador se puede cancelar aunque su fecha haya pasado.
 
 Un organizador solo ve y cambia sus eventos: los de otro no aparecen en su panel, no los puede abrir para editar ni duplicar, y la API responde 403 a editar, publicar, despublicar o cancelar un evento ajeno. El super administrador puede con todos. Un borrador nunca se ve en las páginas ni en los endpoints públicos (404). Lo cubre la prueba e2e `test/beta-organizer.e2e-spec.ts` del backend.
 
@@ -379,5 +380,5 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 | `GET /api/events/{id}/registrations` | Su organizador o un super administrador. `{ summary: { registered, confirmed, pending, confirmedIncome }, registrations }`. 403 de otro organizador; 404. |
 | `POST /api/registrations/{id}/confirm` y `/cancel` | Su organizador o un super administrador. Confirmar: pendiente → confirmada. Cancelar: pendiente o confirmada → cancelada (libera el cupo). 200 con la inscripción; 403; 404; 409 no está pendiente o ya estaba cancelada. |
 | `POST /api/events/{id}/publish` | Su organizador o un super administrador. Publica un borrador que todavía no empezó. 200 con el evento; 403 de otro organizador; 404; 409 ya publicado, cancelado, terminado o con la fecha de inicio pasada. |
-| `POST /api/events/{id}/unpublish` | Su organizador o un super administrador. Vuelve a borrador un evento publicado que no terminó. 200 con el evento; 403; 404; 409 ya en borrador, cancelado o terminado. |
+| `POST /api/events/{id}/unpublish` | Su organizador o un super administrador. Vuelve a borrador un evento publicado que todavía no empezó. 200 con el evento; 403; 404; 409 ya en borrador, cancelado, empezado o terminado. |
 | `POST /api/events/{id}/cancel` | Su organizador o un super administrador. Marca el evento como `cancelled` sin borrarlo, mientras no haya terminado. Responde el evento. 403 evento de otro organizador, 404 no existe, 409 ya cancelado o ya terminado. |

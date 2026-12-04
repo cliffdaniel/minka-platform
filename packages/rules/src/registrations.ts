@@ -40,7 +40,8 @@ export const modalitySalesProblem = (modality: ModalitySales, eventStart: string
         if (!Number.isFinite(price) || price < 0 || price > MAX_MODALITY_PRICE) {
             return `El precio de ${name} debe estar entre S/ 0 y S/ ${MAX_MODALITY_PRICE}.`;
         }
-        if (Math.round(price * 100) !== price * 100) return `El precio de ${name} admite hasta dos decimales.`;
+        // Con tolerancia: en coma flotante 19.99 * 100 da 1998.9999999999998.
+        if (Math.abs(Math.round(price * 100) - price * 100) > 1e-6) return `El precio de ${name} admite hasta dos decimales.`;
     }
     if (capacity !== null && capacity !== undefined && (!Number.isInteger(capacity) || capacity < 1 || capacity > MAX_MODALITY_CAPACITY)) {
         return `El cupo de ${name} debe ser un número entero entre 1 y ${MAX_MODALITY_CAPACITY}.`;
@@ -48,7 +49,7 @@ export const modalitySalesProblem = (modality: ModalitySales, eventStart: string
     if (registrationDeadline) {
         const start = modality.date ? toTime(modality.date) : eventStart instanceof Date ? eventStart.getTime() : toTime(eventStart);
         const deadline = toTime(registrationDeadline);
-        if (!Number.isFinite(deadline)) return `La fecha límite de inscripción de ${name} no es válida.`;
+        if (!Number.isFinite(deadline) || !Number.isFinite(start)) return `La fecha límite de inscripción de ${name} no es válida.`;
         if (deadline > start) return `La fecha límite de inscripción de ${name} debe ser antes de su inicio.`;
     }
     return null;

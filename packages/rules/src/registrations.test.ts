@@ -26,6 +26,9 @@ describe('modality sales', () => {
         assert.equal(modalitySalesProblem({ name: '10K', price: 80, capacity: 200, registrationDeadline: '2027-03-30T12:00:00Z' }, event.date), null);
         assert.match(modalitySalesProblem({ name: '10K', price: -1 }, event.date) ?? '', /entre S\/ 0/);
         assert.match(modalitySalesProblem({ name: '10K', price: 10.123 }, event.date) ?? '', /dos decimales/);
+        // Precios comunes que en coma flotante no dan exacto por 100.
+        [19.99, 4.35, 0.29, 0.07, 80.15, 1.13].forEach((price) => assert.equal(modalitySalesProblem({ name: '10K', price }, event.date), null));
+        assert.match(modalitySalesProblem({ name: '10K', registrationDeadline: '2027-03-30T12:00:00Z', date: 'no es fecha' }, 'tampoco') ?? '', /no es válida/);
         assert.match(modalitySalesProblem({ name: '10K', capacity: 0 }, event.date) ?? '', /cupo/);
         assert.match(modalitySalesProblem({ name: '10K', registrationDeadline: '2027-04-02T12:00:00Z' }, event.date) ?? '', /antes de su inicio/);
     });

@@ -63,12 +63,16 @@ describe('publishing and unpublishing', () => {
         assert.equal(refuseEventChange(event('2027-02-27T08:00:00Z', { status: 'draft' }), owner, 'publish', now), 'started');
     });
 
-    it('unpublishes a published event until it ends, and never a draft', () => {
+    it('unpublishes a published event before it starts, and never a draft', () => {
         const running = event('2027-03-01T08:00:00Z', { endDate: '2027-03-01T18:00:00Z' });
-        assert.equal(refuseEventChange(running, owner, 'unpublish', now), null);
+        assert.equal(refuseEventChange(event('2027-03-02T12:00:00Z'), owner, 'unpublish', now), null);
+        // Ya empezado no: volvería a borrador y se podría editar.
+        assert.equal(refuseEventChange(running, owner, 'unpublish', now), 'started');
         assert.equal(refuseEventChange(event('2027-02-27T08:00:00Z'), owner, 'unpublish', now), 'finished');
         assert.equal(refuseEventChange(event('2027-03-02T12:00:00Z', { status: 'draft' }), owner, 'unpublish', now), 'draft');
         assert.equal(refuseEventChange(running, otherOrganizer, 'unpublish', now), 'forbidden');
+        // Un borrador con fecha pasada se puede cancelar.
+        assert.equal(refuseEventChange(event('2027-02-01T08:00:00Z', { status: 'draft' }), owner, 'cancel', now), null);
     });
 
     it('edits a draft even if its date already passed, so it can get new dates', () => {
