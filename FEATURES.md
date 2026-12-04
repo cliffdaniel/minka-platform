@@ -6,23 +6,25 @@ Actualiza este registro cuando agregues o cambies una funcionalidad. Describe qu
 
 Sin cuenta, un deportista busca eventos, entra a cada uno y revisa sus distancias y categorías. Para inscribirse necesita una cuenta: crearla con correo o con una red social (ver «Acceso con redes sociales»). La inscripción en línea todavía no existe; la construye otra persona del equipo sobre esta base.
 
-**Diseño «Cartel deportivo»** (concepto 1 del Prompt v4, elegido por el dueño el 2026-12-02).
-- **Colores:** fondo noche `#0D1512`, un solo acento lima `#C8F25A` y el verde de marca para las acciones, con titulares enormes en mayúsculas y Geist. Por ahora son tokens experimentales (`docs/design-system/tokens.landing-conceptos.json`, `concept-1-cartel`), definidos en el CSS de la portada y del acceso, y pasan al sistema si el dueño lo aprueba. Contraste WCAG AA, sin texto solo en contorno.
-- **Fotos:** no usa fotos de stock. Solo se publican fotos de deportistas y eventos del Perú con autor, permiso y licencia registrados (ver [docs/producto/fotos.md](docs/producto/fotos.md)); mientras tanto, tipografía, íconos y datos reales.
-- **Animaciones:** de entrada y la hoja que sube al hacer scroll, todas apagadas con `prefers-reduced-motion`.
-- **Transición a un evento:** el navegador anima el arte de la tarjeta hacia el banner del detalle (View Transitions entre documentos).
-- **Barra y pie:** compartidos por las páginas públicas.
+**Home v4** (`/`, aprobado por el dueño el 2026-12-02; especificación en `minka-web/docs/design/home-v4.html` con sus capturas).
+- **Estilo:** fondo crema `#FFFBF2`, tinta `#14231C`, verde de marca solo en el logo, los botones y los enlaces, bordes finos `#E7E2D3`, sombras suaves, radios de 14 a 36 px y Geist 700 en los titulares. Sin modo oscuro. Los valores son tokens experimentales (`minka-web/docs/design/tokens.home-v4.json`); una prueba compara el CSS del home y las paletas de las portadas con ese archivo. Pasan al sistema si el dueño los aprueba.
+- **Portadas:** paisajes del Perú en SVG (Andes, mar y dunas) con el componente `EventCover`, una variante por disciplina. Sin personas ni fotos de stock.
+- **Fotos:** el componente `Foto` muestra una foto con su crédito visible, o el paisaje si no hay foto. El héroe usa la foto del héroe y cada evento solo fotos de su propio organizador (por nombre); sin fotos, el paisaje. En producción `Foto` solo acepta archivos de `public/fotos/` registrados con permiso en la primera tabla de `minka-web/docs/producto/fotos.md`. Las fotos de prueba van en `public/fotos-dev/` con su lista `fotos.json`: esa carpeta está fuera de Git y de la imagen de Docker, y el home la lee solo fuera de producción. `npm run build` corre `scripts/check-fotos.mjs` y falla si hay una foto sin registro o si el código nombra `fotos-dev/`. Hoy hay 9 fotos de prueba de Andes Race, Lima 42K, Peru Trail Series y Media Maratón de Lima (permiso de los organizadores, registradas en la tabla de desarrollo); ninguna está publicada.
+- **Datos:** todas las cifras salen de los eventos reales; lo que no existe en los datos no se muestra (no hay filtro «Solo gratis» porque los eventos no tienen precio).
 
-- **`/`, la portada:**
-  - banner a pantalla completa con el titular, la cifra de eventos, el próximo evento con cuenta regresiva y las disciplinas;
-  - una hoja blanca que sube con el buscador y las cifras (eventos, ciudades, organizadores y disciplinas);
-  - «Lo que viene»: seis eventos como entradas, con la fecha grande y la fecha corta («Lun 14 dic · 6:00 a. m.»);
-  - el mapa del Perú (`PeruMap`) con las regiones con eventos;
-  - las disciplinas como palabras grandes que abren sus eventos;
-  - «Publica tus eventos», con el botón para escribir al equipo si hay `MINKA_CONTACT_EMAIL`;
-  - el cierre.
+- **`/`, el home:**
+  - barra flotante con Eventos, Disciplinas, Organizadores, Entrar y Crear cuenta (con sesión, «Ir a mi panel»);
+  - héroe con el paisaje de los Andes al atardecer y una ruta punteada, la cifra de eventos y ciudades, el titular «Todo el deporte del Perú, en un solo lugar.», el buscador (GET a `/eventos?q=`) y la tarjeta del próximo evento («Próximo · En N días», ciudad, fecha y distancias);
+  - chips de disciplina y filtros de ciudad y fecha (próximos 7 días, 30 días o 3 meses). Viven en la dirección (`/?disciplina=…&ciudad=…&fecha=…`), funcionan sin JavaScript y filtran «Lo más destacado» y «Descubre más eventos»;
+  - «Lo más destacado»: el evento más próximo en grande y dos más; con 14 eventos o más, las flechas pasan a una segunda página;
+  - «Descubre más eventos»: hasta ocho tarjetas con portada, fecha, disciplina, distancias y organizador (cuatro en el teléfono), y el enlace a `/eventos`;
+  - «Elige tu disciplina», de la que tiene más eventos a la que tiene menos, con su cifra;
+  - las ciudades con eventos, que filtran el home;
+  - los bloques «Para organizadores» (botón para escribir al equipo si hay `MINKA_CONTACT_EMAIL`) y «Para deportistas» (crear cuenta), y el pie con los créditos de las fotos.
+  - En el teléfono (390 px), los chips y los destacados se desplazan en horizontal.
 
-  Si la API no responde, la portada se muestra sin eventos.
+  Si la API no responde, el home se muestra sin eventos ni cifras.
+- **Otras páginas públicas:** `/eventos`, `/eventos/[id]`, `/organizadores/[id]` y `/creditos` siguen con la barra y el pie compartidos (`PublicShell`) y la transición del arte de la tarjeta al banner del detalle (View Transitions). El acceso (`/login`) sigue con el diseño «Cartel deportivo» (concepto 1 del Prompt v4). Pasan al estilo del home v4 cuando el dueño lo apruebe.
 - **`/eventos`:**
   - Muestra los eventos que vienen (`GET /api/events/upcoming`), agrupados por mes en hora de Lima.
   - Se buscan con `?q=`, que mira el título, la ciudad, el lugar, el organizador y la disciplina sin distinguir tildes ni mayúsculas, con la regla compartida `matchesQuery`.
