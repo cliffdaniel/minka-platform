@@ -22,3 +22,5 @@ minka-mobile/ios/build
 **/.env.*
 !**/.env.example
 docs
+# Respaldos locales (datos personales)
+backups

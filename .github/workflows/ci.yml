@@ -1,0 +1,99 @@
+# Verificación de cada pull request: lint, tipos, pruebas y build de backend, web y mobile (sin
+# emulador), más los e2e del backend contra un PostgreSQL propio. No despliega nada.
+#
+# Los submódulos son privados: el checkout usa el secreto MINKA_SUBMODULES_TOKEN, un token de GitHub
+# de solo lectura sobre minka-backend, minka-web y minka-mobile (ver docs/despliegue.md).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    name: Lint, tipos, pruebas y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          token: ${{ secrets.MINKA_SUBMODULES_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Caché de Turborepo: lo que no cambió entre corridas no se vuelve a verificar.
+      - uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-
+
+      - name: Instalar (lockfile de la raíz)
+        run: npm ci
+
+      - name: Compose válido
+        run: docker compose config --quiet
+
+      - name: Lint, typecheck, test y build de las tres apps
+        run: npx turbo run lint typecheck test build
+
+  backend-e2e:
+    name: E2E del backend (PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: minka
+          POSTGRES_PASSWORD: minka_ci
+          POSTGRES_DB: minka_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U minka -d minka_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Base desechable del propio workflow: la crean las migraciones, como en un despliegue.
+      DATABASE_URL: postgresql://minka:minka_ci@localhost:5432/minka_ci
+      MINKA_SITE_URL: http://localhost:3000
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          token: ${{ secrets.MINKA_SUBMODULES_TOKEN }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar (lockfile de la raíz)
+        run: npm ci
+
+      - name: Migraciones sobre la base vacía y esquema igual a las entidades
+        run: npm run build -w minka-backend && npm run db:migrate -w minka-backend
+
+      - name: Pruebas e2e
+        run: npm run test:e2e -w minka-backend -- --runInBand

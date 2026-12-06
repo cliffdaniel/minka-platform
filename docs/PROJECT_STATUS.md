@@ -1,16 +1,22 @@
 # Estado de Minka Platform
 
-Verificado el 2026-12-04 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/beta-organizador-evento` (Bloque A de la beta). Los e2e del backend (6 suites, 12 pruebas) corrieron contra una base desechable y las historias de web (619/619) en el navegador. Antes, verificado el 2026-12-02. Ese día también corrieron los e2e del backend contra PostgreSQL, los e2e de Playwright de web, sus historias y la revisión de las pantallas de web en el navegador. Mobile corrió lint, tipos y sus pruebas existentes, sin pruebas nuevas por pedido del dueño.
+Verificado el 2026-12-06 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/beta-legal-despliegue-metricas` (Bloques D1, D2 y D3 de la beta: textos legales, despliegue seguro y métricas). Los e2e del backend (12 suites, 32 pruebas) corrieron contra PostgreSQL local (D3); en D2, contra una base vacía nueva, como en el CI. Las imágenes Docker de backend y web se construyeron y arrancaron (2026-12-06). Antes, verificado el 2026-12-04 (Bloques A, B y C).
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
-| minka-backend | OK | `npm run build` OK | `npm test` 182/182 y e2e 18/18 (8 suites, incluidas `beta-organizer`, `password-reset` y `registrations` con su prueba de concurrencia) con base desechable (2026-12-04) | Migraciones nuevas comprobadas sobre una copia de la base local: sin diferencias con la sincronización |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 32 archivos e historias 632/632 (2026-12-04, Bloque C); Playwright e2e 6/6 del 2026-12-02 (no se volvió a correr) | Pantallas nuevas del Bloque A capturadas a 390 y 1440 px con datos demo |
-| packages/rules | OK | `tsc` OK | `node --test` 57/57 | Compartido por backend, web y mobile |
-| minka-mobile | OK | `npm run typecheck` OK | `npm test` 562/562 (todas las historias) | Bloque A sin revisión en emulador, por pedido del dueño (solo web) |
-| plataforma | — | `docker compose config` OK | — | Para las pruebas se levantó solo `postgres`, con bases desechables. |
+| minka-backend | OK | `npm run build` OK | `npm test` 210/210 y e2e 32/32 (12 suites, incluidas `migrations`, `security` y `metrics`) (2026-12-06) | Migraciones probadas en base vacía, copia de la base local y base creada con `DB_SYNC`: esquema igual a las entidades y sin pérdida de datos. Imagen construida y sana sobre base vacía y sobre una copia restaurada |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 37 archivos (190); historias 660/660 (D3, 2026-12-06); Playwright e2e 6/6 del 2026-12-02 (no se volvió a correr) | Imagen construida con `NEXT_PUBLIC_API_URL`, sana, con cabeceras de seguridad; no arranca sin sus variables en producción |
+| packages/rules | OK | `tsc` OK | `node --test` 74/74 | Compartido por backend, web y mobile |
+| minka-mobile | OK | `npm run typecheck` OK | `npm test` 574/574 (todas las historias) | Sin revisión en emulador, por pedido del dueño (solo web) |
+| plataforma | — | `docker compose config` OK | Respaldo y restauración probados sobre una base desechable | CI nuevo (`.github/workflows/ci.yml`) aún sin correr en GitHub: falta el secreto `MINKA_SUBMODULES_TOKEN` |
 
 ## Funcionalidades (según FEATURES.md y los commits)
+
+Beta, Bloque D3: métricas y reportes (2026-12-06, misma rama, sin commit ni push): resumen de cada evento (seis cifras, cupo por modalidad, inscripciones por día y modalidades más elegidas), ingresos e inscripciones del organizador en el inicio, totales de la plataforma y ranking para el super administrador (sin datos personales), y reportes CSV de inscritos, ingresos por evento y por mes. Todo calculado en la API con consultas agregadas (módulo `metrics`, índices nuevos), sin seguimiento de visitas ni cookies. Mobile muestra las tarjetas en el programa del evento y en el inicio del organizador (sin revisión en emulador).
+
+Beta, Bloque D2: despliegue seguro (2026-12-06, misma rama, sin commit ni push): `DB_SYNC=false` por defecto con migraciones al arrancar (base vacía, copia local y base sincronizada probadas), CORS por `MINKA_ALLOWED_ORIGINS`, helmet, Swagger apagado en producción, límites de intentos verificados con e2e, arranque que falla con un mensaje claro si faltan variables (API y web), imágenes sin privilegios ni devDependencies con `HEALTHCHECK`, CI de pull requests, respaldo y restauración probados. Todo en [docs/despliegue.md](despliegue.md), con los pendientes de infraestructura del dueño.
+
+Beta, Bloque D1: textos legales (2026-12-06, rama `feat/beta-legal-despliegue-metricas`, sin commit ni push): `/terminos` y `/privacidad` como borradores con el aviso «Borrador sujeto a revisión legal» y «POR COMPLETAR» donde faltan datos; datos de la empresa desde variables de entorno; casilla obligatoria de consentimiento en el registro, la activación de organizadores y la inscripción (Web y Mobile), con la versión y la fecha guardadas; paso de aceptación antes del panel para cuentas sin la versión vigente; Libro de Reclamaciones virtual con constancia por correo y lista para el super administrador. Sin `/cookies`: solo hay cookies necesarias. Lista para el abogado en `docs/legal/`.
 
 Beta, Bloque C: evento público e inscripción (2026-12-04, misma rama, sin commit ni push): precio, cupo y fecha límite por modalidad; inscripción en línea sin pago (gratis confirmada al instante, con precio pendiente hasta que el organizador confirma); cupos seguros ante inscripciones simultáneas; panel de inscritos con cuatro cifras, filtros, confirmar o cancelar y CSV; Open Graph del evento; mobile con detalle e inscripción.
 
@@ -44,7 +50,7 @@ Las fases 0 a 4 de PROMPT_v2 están integradas en `main` y `master` desde el 202
 
 Rol `athlete` (2026-11-29, rama `rol-athlete`): el identificador `runner` pasó a `athlete` en la base, la API y las apps, con una migración idempotente. La compatibilidad temporal con `runner` en los clientes se quitó el 2026-11-30 (rama `quitar-runner`).
 
-Portada de una página (2026-11-29, rama `portada`): textos para todo deporte y alcance nacional, SEO y Open Graph. Faltan los términos y la política de privacidad.
+Portada de una página (2026-11-29, rama `portada`): textos para todo deporte y alcance nacional, SEO y Open Graph. Los términos y la política de privacidad llegaron como borrador en el Bloque D1 (2026-12-06).
 
 Dashboard pulido (2026-11-29, rama `dashboard-pulido`): indicadores con variación por rol (`GET /api/dashboard/stats`), gráficos `BarChart` y `DonutChart` (Mobile con `react-native-svg`), tiempo relativo en la actividad y datos de demostración con `npm run seed:demo`. Sin revisión en pantalla.
 
@@ -52,7 +58,11 @@ Textos inclusivos (2026-11-29): el rol `runner` se muestra como «Deportista» y
 
 ## Deuda y riesgos conocidos
 
-- `DB_SYNC=true` por defecto en `docker-compose.yml`: el esquema se sincroniza solo, sin migraciones versionadas por defecto.
+- Infraestructura sin elegir (dominio, hosting, base administrada, correo, destino de respaldos): ver «Pendientes que dependen del dueño» en [docs/despliegue.md](despliegue.md).
+- Los logos van al disco del backend: con varias instancias hace falta un almacenamiento compartido (adaptador nuevo, pendiente de aprobación).
+- La web no tiene política de contenido (CSP): necesita nonces en los scripts de Next.
+- El CI no corre las historias de Storybook (necesitan Playwright con navegador).
+- El historial de `minka-backend` arrastra unos 105 000 archivos de `node_modules` versionados antes de noviembre (sin secretos: solo ejemplos de README de librerías). Pesa al clonar; limpiarlo reescribe el historial y necesita aprobación.
 - Backend: las rutas y la persistencia se prueban con e2e, que requieren una base PostgreSQL (`DATABASE_URL`); `npm test` solo corre las unitarias de casos de uso y servicios.
 - Node local 22.12.0, pero Mobile pide 22.13 o superior. Las pruebas pasaron igual.
-- La base local ya está migrada (5 migraciones, `admin` → `super_admin`) y no contiene organizadores ni eventos.
+- La base local `minka_db` tiene 5 migraciones registradas; el resto del esquema lo creó la sincronización. Al arrancar con la imagen nueva corre las 13 restantes y queda igual a las entidades (probado sobre una copia).

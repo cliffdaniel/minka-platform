@@ -144,3 +144,6 @@ vite.config.ts.timestamp-*
 # Salida de build de los paquetes compartidos
 packages/*/dist
 packages/*/test-dist
+
+# Respaldos de la base y de los archivos (scripts/backup.sh): datos personales, nunca en Git
+backups/
