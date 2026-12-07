@@ -51,8 +51,13 @@ jobs:
       - name: Compose válido
         run: docker compose config --quiet
 
-      - name: Lint, typecheck, test y build de las tres apps
-        run: npx turbo run lint typecheck test build
+      - name: Lint, typecheck y build de las tres apps
+        run: npx turbo run lint typecheck build
+
+      # Las pruebas van aparte y de a una app: en paralelo con `next build`, el runner (4 núcleos) se
+      # satura y las pruebas de render de mobile pasan su límite de 5 s (en local tardan ~1,5 s en frío).
+      - name: Pruebas de las tres apps
+        run: npx turbo run test --concurrency=1
 
   backend-e2e:
     name: E2E del backend (PostgreSQL)
