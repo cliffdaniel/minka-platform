@@ -56,6 +56,11 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Credenciales de un usuario que solo puede leer, escribir y borrar en ese bucket | Con `s3` | `<id>`, `<secreto>` |
 | `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | Solo para un servicio compatible que no es AWS (Cloudflare R2, MinIO…): su dirección y `true` si pide rutas en lugar de subdominios | No | `https://<cuenta>.r2.cloudflarestorage.com` |
 | `MINKA_PHOTO_WORKER_INTERVAL_MS` | Cada cuánto busca la API fotos por procesar (marca de agua, miniatura). `0` lo apaga (las pruebas lo apagan solas) | No (3000) | `3000` |
+| `MINKA_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
+| `MINKA_PHOTO_COMMISSION_PERCENT` | Comisión de Minka por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. **Decisión pendiente del dueño** | No (10) | `10` |
+| `MINKA_BIB_READER` | Lectura automática de dorsales: `none` o `rekognition`. `filename` es un lector falso de desarrollo y la API no arranca con él en producción. Lo leído queda «sugerido» hasta que el fotógrafo lo confirma | No (`none`) | `rekognition` |
+| `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de un usuario que solo puede llamar `rekognition:DetectText` | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
+| `MINKA_PAYMENT_PROVIDER` | Cobro de los pedidos de fotos. Todavía no hay cobro real: sin valor, los pedidos quedan pendientes. `simulated` (solo desarrollo; la API no arranca con él en producción) deja marcarlos pagados desde «Pedidos de fotos» | No | — |
 | `MINKA_MAIL_PROVIDER` | `smtp` en producción. `log` solo sirve para desarrollo | Sí (`smtp`) | `smtp` |
 | `MINKA_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Minka <no-responder@tu-dominio>` |
 | `SMTP_HOST` | Servidor SMTP del proveedor ([Correo](#correo-smtp)) | Sí | `smtp.proveedor.example` |
@@ -240,3 +245,4 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 10. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
 11. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
 12. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://tu-dominio/auth/<proveedor>/callback`.
+13. **Venta de fotos (Bloque E2):** la comisión (`MINKA_PHOTO_COMMISSION_PERCENT`, hoy 10 % por defecto), el proveedor de cobro (hoy no hay: los pedidos quedan pendientes), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.

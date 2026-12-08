@@ -46,6 +46,15 @@ services:
       S3_ENDPOINT: ${S3_ENDPOINT:-}
       S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
       MINKA_PHOTO_WORKER_INTERVAL_MS: ${MINKA_PHOTO_WORKER_INTERVAL_MS:-3000}
+      # Venta de fotos (E2). «filename» y «simulated» (de .env.example) solo actúan con
+      # docker-compose.dev.yml; con NODE_ENV=production se ignoran y en un despliegue real lo impiden.
+      MINKA_DOWNLOAD_SECRET: ${MINKA_DOWNLOAD_SECRET:-}
+      MINKA_PHOTO_COMMISSION_PERCENT: ${MINKA_PHOTO_COMMISSION_PERCENT:-}
+      MINKA_BIB_READER: ${MINKA_BIB_READER:-}
+      REKOGNITION_REGION: ${REKOGNITION_REGION:-}
+      REKOGNITION_ACCESS_KEY_ID: ${REKOGNITION_ACCESS_KEY_ID:-}
+      REKOGNITION_SECRET_ACCESS_KEY: ${REKOGNITION_SECRET_ACCESS_KEY:-}
+      MINKA_PAYMENT_PROVIDER: ${MINKA_PAYMENT_PROVIDER:-}
       DATABASE_URL: postgresql://${POSTGRES_USER:-minka}:${POSTGRES_PASSWORD:-minka_secret}@postgres:5432/${POSTGRES_DB:-minka_db}
       # Acceso con redes sociales (opcional): cada proveedor se habilita solo con todas sus variables.
       # La API solo entrega códigos a {MINKA_SITE_URL}/auth/{proveedor}/callback y a los orígenes extra.

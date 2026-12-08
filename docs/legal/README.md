@@ -8,6 +8,9 @@ Estado al 2026-12-06. Los textos de `/terminos`, `/privacidad` y el Libro de Rec
 
 ## 1. Para que lo revise un abogado
 
+### Términos de compra de fotos (Bloque E2)
+- [ ] Borrador en [terminos-compra-fotos.md](terminos-compra-fotos.md) y en `/terminos-de-compra-de-fotos` (versión `PHOTO_PURCHASE_TERMS_VERSION`). Revisar el alcance de «uso personal», devoluciones de contenido digital, si Minka vende o intermedia y quién emite el comprobante. Medios de pago y devoluciones siguen «POR COMPLETAR».
+
 ### Términos y condiciones
 - [ ] Que el rol de Minka quede bien descrito: intermediario entre deportistas y organizadores, que no organiza eventos ni cobra. Revisar si esa descripción basta para limitar la responsabilidad de Minka frente a un evento que falla, cambia o se cancela.
 - [ ] Límites de responsabilidad y disponibilidad del servicio en beta (sección 8, hoy «POR COMPLETAR»).

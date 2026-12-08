@@ -1,9 +1,34 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-07, Claude Code.
+Última actualización: 2026-12-08, Claude Code.
 
 ## Última tarea
-**Beta, Bloque E1: fotógrafos, álbumes y subida de fotos** (2026-12-07). Rama `feat/beta-fotografos` en la plataforma, `minka-backend` y `minka-web`, creada desde `feat/beta-legal-despliegue-metricas`. **Sin commit, push ni PR**: el dueño revisa E1 antes de seguir con E2.
+**Beta, Bloque E2: galería pública, dorsales y pedidos de fotos** (2026-12-08). Misma rama `feat/beta-fotografos`. E1 tiene commits locales (plataforma `c42d3be`, backend `2a752501`, web `6b6f48a`); **E2 está sin commit, sin push y sin PR**: el dueño lo revisa antes de seguir con E3.
+
+- **Tablas nuevas** (`CreatePhotoOrders1795580000000`, sin cambios destructivos): `photo_bibs` (foto + dorsal, `source` `suggested` o `confirmed`), `photo_orders` (montos congelados, comisión, versión de los términos, hash de la clave del comprador, pago y vencimiento de descargas), `photo_order_items` y `photo_downloads` (cada intento con su resultado). `album_photos.bibsCheckedAt`. Las FK a álbum y foto son `RESTRICT`: una foto en un pedido no se borra (409).
+- **Puertos nuevos con adaptador falso y determinista:**
+  - `BibReader` (`MINKA_BIB_READER`): `none`, `filename` (lee `dorsal-123` del nombre; ignorado en producción) y `rekognition` (`@aws-sdk/client-rekognition`, nunca probado contra AWS real).
+  - `PaymentPort` (`MINKA_PAYMENT_PROVIDER`): sin cobro (producción) o `simulated` (solo desarrollo, desde «Pedidos de fotos» del super administrador).
+  - Enlaces de descarga firmados con HMAC (`MINKA_DOWNLOAD_SECRET`, obligatoria en un despliegue real; en el ensayo local `make up` se usa una de desarrollo). 7 días y 10 descargas por foto, con `FOR UPDATE` sobre el pedido para que dos descargas a la vez no pasen el límite.
+- **Contrato de API que cambia:**
+  - `GET /api/albums` y `/api/albums/{id}` traen `sales: { orders, total }`; cada foto, `bibs` y `bibsCheckedAt`. `GET /api/albums/{id}/photos` acepta `review=pending`.
+  - `DELETE` de una foto en un pedido responde 409.
+  - Endpoints nuevos: galería pública (`/api/events/{id}/photo-albums`, `/api/photo-albums/{id}[/photos]`), dorsales (`PUT …/photos/{photoId}/bibs`), vista previa del panel y `/api/photo-orders` (crear, ver con `X-Order-Token`, listar, pago simulado, descargar). Detalle en FEATURES.md.
+- **`@minka/rules`:** `photo-orders.ts` (dorsales, comisión y montos al céntimo, comprador, términos de compra `2026-12-08`, límites de descarga y mensajes).
+- **Web:**
+  - Públicas: `/eventos/[id]/fotos`, `/eventos/[id]/fotos/[albumId]`, `/pedidos/[id]`, `/pedidos/descarga` y `/terminos-de-compra-de-fotos`. «Ver fotos» en el detalle del evento solo con álbumes publicados.
+  - Panel: `/dashboard/fotos/[id]/dorsales` (fotógrafo) y `/dashboard/pedidos-fotos` (super administrador).
+  - Route handlers: `/pedidos/[id]/acceso` (cookie `httpOnly` por pedido), `/pedidos/[id]/fotos/[photoId]` (descarga en flujo) y `/dashboard/fotos/[id]/vista-previa/[photoId]`.
+  - Componentes de producto en `Photos/`: `EventPhotosView`, `AlbumGallery`, `PhotoCheckoutForm`, `PhotoOrderView`, `DownloadProblemView`, `BibTagger` y `PhotoOrdersTable`, con historias.
+- **Arreglo compartido:** `Input` importa su propio `fields.css`. Antes solo lo cargaba el layout del panel, así que en las páginas públicas (también el Libro de Reclamaciones del Bloque D1) los campos salían sin borde. Las fechas de los pedidos usan reloj de 24 horas: «a. m.» se escribe distinto en Node y en el navegador y rompía la hidratación.
+- **Docker y variables:** `.env.example` trae `MINKA_BIB_READER=filename` y `MINKA_PAYMENT_PROVIDER=simulated` para desarrollo; `docker-compose.yml` las pasa vacías por defecto (corre con `NODE_ENV=production`). Tabla en [despliegue.md](despliegue.md).
+- **No se tocó el perfil deportista** ni Mobile.
+- **Sin verificar:** Rekognition y un cobro real (no hay proveedor), un bucket S3 real y el envío de correo por SMTP.
+- **Decisiones pendientes del dueño:** comisión (10 % por defecto), proveedor de cobro y medios de pago, devoluciones, si se paga la lectura automática de dorsales, revisión legal de los términos de compra, retención de las originales y proveedor y región del bucket.
+- **Siguiente:** E3, solo con el OK del dueño.
+
+### Antes: Beta, Bloque E1: fotógrafos, álbumes y subida de fotos
+(2026-12-07). Rama `feat/beta-fotografos` en la plataforma, `minka-backend` y `minka-web`, creada desde `feat/beta-legal-despliegue-metricas`. Con commits locales, sin push ni PR.
 
 - **Rol nuevo `photographer`** (migración `AddPhotographerRole1795578000000`, `ALTER TYPE … ADD VALUE IF NOT EXISTS`). Se crea solo por invitación del super administrador (`POST /api/users/photographers`), con el mismo enlace de 7 días que los organizadores. `INVITED_ROLES` (backend) e `InvitedRole` (web) reúnen los dos roles invitados.
 - **Contrato de API que cambia para otros clientes:**
@@ -26,7 +51,6 @@
   - la comisión de Minka (10 % por defecto, para E2);
   - cuánto tiempo se guardan las originales, y la región y el proveedor del bucket;
   - el rostro y los menores de edad (E3).
-- **Siguiente:** E2 (galería pública por evento, dorsales, carrito y pedidos), solo con el OK del dueño.
 
 ### Antes: Beta, Bloque D: legal, despliegue y métricas, en revisión
 **En revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
