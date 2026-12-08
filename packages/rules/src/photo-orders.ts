@@ -169,11 +169,12 @@ export const PHOTO_DOWNLOAD_DAYS = 7;
 export const PHOTO_DOWNLOAD_LIMIT = 10;
 
 /** Resultado de cada intento de descarga; todos quedan registrados. */
-export type PhotoDownloadOutcome = 'ok' | 'invalid' | 'expired' | 'limit' | 'unpaid';
+export type PhotoDownloadOutcome = 'ok' | 'invalid' | 'expired' | 'limit' | 'unpaid' | 'removed';
 
 export const photoDownloadMessages: Record<Exclude<PhotoDownloadOutcome, 'ok'>, string> = {
     invalid: 'El enlace de descarga no es válido.',
     expired: `El enlace de descarga venció: duran ${PHOTO_DOWNLOAD_DAYS} días desde el pago.`,
     limit: `Ya descargaste esta foto ${PHOTO_DOWNLOAD_LIMIT} veces, el máximo permitido.`,
     unpaid: 'El pedido todavía no está pagado.',
+    removed: 'Esta foto se retiró a pedido de una persona y ya no se puede descargar.',
 };

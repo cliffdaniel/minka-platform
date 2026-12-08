@@ -11,6 +11,10 @@ Estado al 2026-12-06. Los textos de `/terminos`, `/privacidad` y el Libro de Rec
 ### Términos de compra de fotos (Bloque E2)
 - [ ] Borrador en [terminos-compra-fotos.md](terminos-compra-fotos.md) y en `/terminos-de-compra-de-fotos` (versión `PHOTO_PURCHASE_TERMS_VERSION`). Revisar el alcance de «uso personal», devoluciones de contenido digital, si Minka vende o intermedia y quién emite el comprobante. Medios de pago y devoluciones siguen «POR COMPLETAR».
 
+### Búsqueda por selfie y pedidos de retiro (Bloque E3)
+- [ ] Borrador en [busqueda-por-selfie.md](busqueda-por-selfie.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/despliegue.md](../despliegue.md#búsqueda-por-selfie-y-datos-faciales).
+- [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `MINKA_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
+
 ### Términos y condiciones
 - [ ] Que el rol de Minka quede bien descrito: intermediario entre deportistas y organizadores, que no organiza eventos ni cobra. Revisar si esa descripción basta para limitar la responsabilidad de Minka frente a un evento que falla, cambia o se cancela.
 - [ ] Límites de responsabilidad y disponibilidad del servicio en beta (sección 8, hoy «POR COMPLETAR»).
@@ -28,7 +32,7 @@ Estado al 2026-12-06. Los textos de `/terminos`, `/privacidad` y el Libro de Rec
 - [ ] Datos de participantes que el organizador descarga: quién responde por ellos después de la descarga.
 - [ ] Contacto de emergencia: Minka guarda datos de una tercera persona que no aceptó nada. Revisar cómo se informa y bajo qué base.
 - [ ] Consentimiento con una casilla: confirmar que la forma actual (casilla sin marcar, versión guardada con fecha y contexto) es la que pide la norma vigente, y si hace falta separar algún consentimiento (por ejemplo, para comunicaciones que no sean del servicio, que hoy no existen).
-- [ ] Fotos: hoy son fotos de eventos con permiso del autor. Antes de cualquier función de fotos de deportistas o de reconocimiento facial (fuera de este alcance), revisar el tratamiento de imagen y de datos biométricos.
+- [ ] Fotos: son fotos de eventos con permiso del autor. La búsqueda por selfie (Bloque E3) usa reconocimiento facial: ver la sección de arriba antes de encenderla.
 
 ### Libro de Reclamaciones
 - [ ] Que los campos de la hoja virtual y los datos del proveedor sean los que pide la norma vigente del Libro de Reclamaciones.

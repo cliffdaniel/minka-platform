@@ -133,6 +133,7 @@ export interface EditableEvent<S extends string = string> {
         location?: string;
         finishLocation?: string;
         garminUrl?: string;
+        includesMinors?: boolean;
         id?: string;
         price?: number | null;
         capacity?: number | null;
@@ -174,6 +175,7 @@ export const eventFormValues = <S extends string>(event: EditableEvent<S>) => ({
         location: modality.location ?? '',
         finishLocation: modality.finishLocation ?? '',
         garminUrl: modality.garminUrl ?? '',
+        includesMinors: modality.includesMinors === true,
         // Al editar, el ID conserva la modalidad y sus inscripciones.
         id: modality.id ?? '',
         price: modality.price === null || modality.price === undefined ? '' : String(modality.price),

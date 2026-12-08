@@ -3,7 +3,26 @@
 Última actualización: 2026-12-08, Claude Code.
 
 ## Última tarea
-**Beta, Bloque E2: galería pública, dorsales y pedidos de fotos** (2026-12-08). Misma rama `feat/beta-fotografos`. E1 tiene commits locales (plataforma `c42d3be`, backend `2a752501`, web `6b6f48a`); **E2 está sin commit, sin push y sin PR**: el dueño lo revisa antes de seguir con E3.
+**Beta, Bloque E3: búsqueda por selfie y pedidos de retiro de fotos** (2026-12-08). Misma rama `feat/beta-fotografos`. E2 tiene commits locales (plataforma `703a99a`, backend `06fcd82d`, web `409c507`); **E3 está sin commit, sin push y sin PR**: el dueño lo revisa antes de seguir.
+
+- **Tablas nuevas** (`CreateFaceSearch1795581000000`, sin cambios destructivos): `photo_faces` (foto + id del rostro del proveedor; nunca vectores), `face_searches` (álbum, huella HMAC de la IP, versión del aviso, resultado y cantidad), `face_data_deletions` (motivo, fotos y rostros borrados) y `photo_removal_requests`. `album_photos` suma `hiddenAt`, `hiddenById`, `facesIndexedAt`, `faceCount` y `faceIndexAttempts`; `photo_albums`, `faceCollectionAt`.
+- **Puerto nuevo `FaceSearch`** (`MINKA_FACE_SEARCH`): `none`, `filename` (falso determinista: lee `rostro-ana` del nombre; ignorado en producción) y `rekognition` (colección por álbum, `IndexFaces` y `SearchFacesByImage`; nunca probado contra AWS). Trabajo programado `FaceWorker` dentro de la API: indexa y borra (vencido, apagado o con menores) y registra cada borrado.
+- **La selfie no se guarda:** pasa en flujo de la web a la API, se procesa en memoria y se descarta. La búsqueda firma las fotos encontradas (`matchToken`, 2 horas) para comprar el paquete con `faceMatch`.
+- **Menores:** casilla «Incluye participantes menores de 18 años» por modalidad (`includesMinors` en `POST/PUT /api/events`; al editar, omitirlo conserva el valor) y detección por texto de la categoría o del nombre (`@minka/rules` `modalitiesIncludeMinors`). Con menores, la selfie queda apagada y bloqueada.
+- **Fotos retiradas:** el super administrador oculta una foto desde «Reclamos de fotos»; deja de verse, venderse, buscarse y descargarse, también en pedidos pagados (`removed` en cada foto del pedido; la descarga responde 410).
+- **Contrato de API que cambia:** el álbum del panel trae `faceSearch` y `photos.hidden`; cada foto, `hiddenAt` y `facesIndexed`; el álbum público, `selfie`; `POST /api/photo-orders` acepta `faceMatch` y responde 410 si venció. Endpoints nuevos: `POST /api/photo-albums/{id}/face-search`, `POST /api/photos/{id}/removal-requests` y `/api/photo-removal-requests` (listar, `hide`, `dismiss`). Detalle en FEATURES.md.
+- **`@minka/rules`:** `face-search.ts` (ajustes por entorno, estado, mensajes, aviso `2026-12-08`, detección de menores) y `photo-removals.ts`. `eventFormValues` lleva `includesMinors`.
+- **Web:** `/eventos/[id]/fotos/[albumId]/selfie` (aviso con casilla sin marcar y, recién al aceptar, la selfie) con su route handler `…/selfie/buscar`; «Buscar con selfie» en la galería; «Pedir que quiten esta foto» en la vista grande; `/busqueda-por-selfie` (aviso legal); `/dashboard/reclamos-fotos` («Reclamos de fotos», super administrador); estado de la selfie y bloqueo por menores en el álbum del panel; «Retirada» en la cuadrícula y en el pedido. Componentes nuevos `SelfieSearchView`, `PhotoRemovalForm` y `PhotoRemovalsTable`, con historias. `requestPhotoRemoval` vive en `photo-removals.api.ts` (solo servidor): `photos.api.ts` también lo usan componentes de cliente y no puede importar `next/headers`.
+- **Arreglo en la e2e:** `UPDATE … RETURNING` por `DataSource.query` devuelve `[filas, cantidad]` en PostgreSQL; la toma de fotos a indexar lo envuelve en un CTE con `SELECT`, como la cola de procesamiento.
+- **Docker y variables:** `.env.example` trae `MINKA_FACE_SEARCH=filename` para desarrollo; `docker-compose.yml` pasa las variables vacías (la API y la web) y el contenedor queda `healthy` sin selfie. Tabla, dónde viven los datos faciales y costo estimado en [despliegue.md](despliegue.md#búsqueda-por-selfie-y-datos-faciales).
+- **No se tocó el perfil deportista** ni Mobile. **La política de privacidad no cambió** (dice que no se usa reconocimiento facial: cierto mientras la selfie esté apagada en producción).
+- **Sin verificar:** Rekognition real (colecciones, región `sa-east-1`), SMTP real de los avisos de retiro y Mobile.
+- **Límites conocidos:** el falso guarda las colecciones en memoria (se pierden al reiniciar la API); el vector de una foto retirada sigue en la colección hasta que esta se borra; el registro de búsquedas y de borrados no se borra solo.
+- **Decisiones pendientes del dueño:** usar o no la selfie, proveedor y región (los datos salen del país), revisión legal del aviso y de la privacidad (subir `LEGAL_VERSION`), plazo de 90 días, umbral 90 %, 5 búsquedas por hora, 50 resultados, política de menores y conservación de los registros.
+- **Siguiente:** solo con el OK del dueño.
+
+### Antes: Beta, Bloque E2: galería pública, dorsales y pedidos de fotos
+**Beta, Bloque E2** (2026-12-08). Commits locales: plataforma `703a99a`, backend `06fcd82d`, web `409c507`.
 
 - **Tablas nuevas** (`CreatePhotoOrders1795580000000`, sin cambios destructivos): `photo_bibs` (foto + dorsal, `source` `suggested` o `confirmed`), `photo_orders` (montos congelados, comisión, versión de los términos, hash de la clave del comprador, pago y vencimiento de descargas), `photo_order_items` y `photo_downloads` (cada intento con su resultado). `album_photos.bibsCheckedAt`. Las FK a álbum y foto son `RESTRICT`: una foto en un pedido no se borra (409).
 - **Puertos nuevos con adaptador falso y determinista:**
@@ -25,7 +44,6 @@
 - **No se tocó el perfil deportista** ni Mobile.
 - **Sin verificar:** Rekognition y un cobro real (no hay proveedor), un bucket S3 real y el envío de correo por SMTP.
 - **Decisiones pendientes del dueño:** comisión (10 % por defecto), proveedor de cobro y medios de pago, devoluciones, si se paga la lectura automática de dorsales, revisión legal de los términos de compra, retención de las originales y proveedor y región del bucket.
-- **Siguiente:** E3, solo con el OK del dueño.
 
 ### Antes: Beta, Bloque E1: fotógrafos, álbumes y subida de fotos
 (2026-12-07). Rama `feat/beta-fotografos` en la plataforma, `minka-backend` y `minka-web`, creada desde `feat/beta-legal-despliegue-metricas`. Con commits locales, sin push ni PR.

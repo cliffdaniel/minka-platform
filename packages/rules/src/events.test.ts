@@ -113,6 +113,7 @@ describe('duplicateEventValues', () => {
         assert.equal(values.modalities[0].name, '120K');
         assert.equal(values.modalities[0].categories, 'Élite');
         assert.equal(values.modalities[0].garminUrl, 'https://connect.garmin.com/modern/course/1');
+        assert.equal(values.modalities[0].includesMinors, false);
         assert.equal(values.modalities[0].startDay, '');
         assert.equal(values.modalities[0].startTime, '');
         assert.equal(values.modalities[0].id, '');

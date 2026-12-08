@@ -59,7 +59,14 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
 | `MINKA_PHOTO_COMMISSION_PERCENT` | Comisión de Minka por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. **Decisión pendiente del dueño** | No (10) | `10` |
 | `MINKA_BIB_READER` | Lectura automática de dorsales: `none` o `rekognition`. `filename` es un lector falso de desarrollo y la API no arranca con él en producción. Lo leído queda «sugerido» hasta que el fotógrafo lo confirma | No (`none`) | `rekognition` |
-| `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de un usuario que solo puede llamar `rekognition:DetectText` | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
+| `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de Amazon Rekognition, compartidas por la lectura de dorsales y la búsqueda por selfie. El usuario solo debe poder llamar lo que se use: `rekognition:DetectText` (dorsales) y `CreateCollection`, `IndexFaces`, `SearchFacesByImage` y `DeleteCollection` sobre colecciones `minka-album-*` (selfie). La región decide dónde viven los datos faciales ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)) | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
+| `MINKA_FACE_SEARCH` | Búsqueda de fotos por selfie: `none` o `rekognition`. `filename` es un falso de desarrollo (lee «rostro-ana» del nombre del archivo) y la API no arranca con él en producción. Sin servicio, ningún álbum ofrece la selfie | No (`none`) | `rekognition` |
+| `MINKA_FACE_COLLECTION_PREFIX` | Prefijo de las colecciones de rostros (una por álbum: `<prefijo>-album-<id>`). Distinto por ambiente si comparten cuenta | No (`minka`) | `minka-prod` |
+| `MINKA_FACE_RETENTION_DAYS` | Días después del evento en que se borran los datos faciales de cada álbum. **Decisión pendiente del dueño** | No (90) | `90` |
+| `MINKA_FACE_SEARCH_HOURLY_LIMIT` | Búsquedas por selfie por hora desde una misma IP en un mismo álbum | No (5) | `5` |
+| `MINKA_FACE_MATCH_THRESHOLD` | Similitud mínima (80 a 100 %) para que una foto cuente como de la persona | No (90) | `90` |
+| `MINKA_FACE_SEARCH_MAX_RESULTS` | Fotos que devuelve, como máximo, una búsqueda | No (50) | `50` |
+| `MINKA_FACE_WORKER_INTERVAL_MS` | Cada cuánto se indexan rostros de fotos nuevas y se borran los datos vencidos; `0` lo apaga (no se borra nada) | No (60000) | `60000` |
 | `MINKA_PAYMENT_PROVIDER` | Cobro de los pedidos de fotos. Todavía no hay cobro real: sin valor, los pedidos quedan pendientes. `simulated` (solo desarrollo; la API no arranca con él en producción) deja marcarlos pagados desde «Pedidos de fotos» | No | — |
 | `MINKA_MAIL_PROVIDER` | `smtp` en producción. `log` solo sirve para desarrollo | Sí (`smtp`) | `smtp` |
 | `MINKA_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Minka <no-responder@tu-dominio>` |
@@ -88,6 +95,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_PROXY_KEY` | La misma clave de la API | Sí | `<la misma de la API>` |
 | `MINKA_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@tu-dominio` |
 | `MINKA_COMPANY_*`, `MINKA_PRIVACY_EMAIL` | Las mismas cuatro de la API, para `/terminos`, `/privacidad` y `/libro-de-reclamaciones`. Se leen en cada pedido | No (avisa) | — |
+| `MINKA_FACE_RETENTION_DAYS`, `MINKA_FACE_SEARCH_HOURLY_LIMIT` | Los mismos valores de la API, para que el aviso `/busqueda-por-selfie` diga los plazos vigentes | No (90 y 5) | `90` |
 | `PORT` | Puerto del servidor de la web | No (3000) | `3000` |
 
 ### Solo para `docker-compose.yml`
@@ -137,6 +145,33 @@ Estimación para planificar, no una cotización: los precios son los de lista de
 | `sa-east-1` (São Paulo) | unos US$ 0,59 | unos US$ 29 | unos US$ 0,15 |
 
 La transferencia depende de las visitas: 10 000 vistas previas son unos 2,5 GB. Lo que más pesa son las originales, así que el costo lo decide **cuánto tiempo se guardan**, que todavía no está decidido (ver [Pendientes](#pendientes-que-dependen-del-dueño)). Un servicio compatible sin costo de salida, como Cloudflare R2, cambia sobre todo el costo de transferencia; se usa con `S3_ENDPOINT`.
+
+## Búsqueda por selfie y datos faciales
+
+Un deportista puede encontrar sus fotos en **un** álbum con una selfie (Bloque E3), si el fotógrafo la encendió y el evento no tiene categorías de menores. Los datos faciales son datos sensibles: esto es lo que hace hoy el código.
+
+| Dato | Dónde vive | Cuánto tiempo |
+| --- | --- | --- |
+| La selfie | En ningún lado. La web la pasa en flujo a la API, que la procesa en memoria (reducida a 1600 px) y la envía a Rekognition `SearchFacesByImage`, que no la guarda. No se escribe en disco, en el almacenamiento ni en los registros | Lo que dura la búsqueda |
+| Vectores de los rostros de las fotos | En la **colección de Rekognition del álbum** (`<prefijo>-album-<id>`), en la región de `REKOGNITION_REGION`. Son vectores, no imágenes | Hasta el borrado: `MINKA_FACE_RETENTION_DAYS` días después del fin del evento, al apagar la selfie, si el evento pasa a tener menores o si se borra el álbum |
+| Qué rostro está en qué foto | Tabla `photo_faces` (id de la foto, id del rostro de Rekognition, álbum). Ningún vector en nuestra base | Igual que la colección |
+| Cada búsqueda | Tabla `face_searches`: álbum, versión del aviso aceptada, resultado, cuántas fotos encontró y una **huella HMAC de la IP** (no la IP), para el límite por hora | Sin borrado automático (decisión pendiente) |
+| Cada borrado | Tabla `face_data_deletions` (motivo, fotos y rostros) y una línea en el registro de la API (`Rostros`) | Sin borrado automático |
+
+**Los datos salen del país.** Rekognition no tiene región en el Perú. La más cercana es São Paulo (`sa-east-1`), pero no está confirmado que tenga las operaciones de colecciones de rostros: hay que verificarlo en la lista de regiones de Amazon antes de elegir; si no, `us-east-1`. En cualquier caso es una **transferencia internacional de datos biométricos y debe revisarla un abogado** antes de encender la selfie en producción (también el aviso `docs/legal/busqueda-por-selfie.md` y la política de privacidad, que hoy dice que no se usa reconocimiento facial).
+
+El trabajo programado (`MINKA_FACE_WORKER_INTERVAL_MS`) corre dentro de la API: indexa las fotos nuevas de los álbumes con la selfie activa (`IndexFaces`, hasta tres intentos por foto) y borra las colecciones vencidas, apagadas o de eventos con menores. Si no hay servicio configurado, no borra nada y espera a que vuelva. Una foto retirada por un pedido de retiro deja de salir en las búsquedas en el momento, pero su vector sigue en la colección hasta que esta se borre.
+
+### Costo estimado de la selfie
+
+Cálculo propio para planificar, no una cotización: precios de lista de Rekognition del primer tramo en `us-east-1` según fuentes de terceros de 2025 (US$ 0,001 por imagen en `IndexFaces` y en `SearchFacesByImage`; US$ 0,00001 por rostro guardado al mes). La página oficial de precios no se pudo consultar: confírmalos en la calculadora de Amazon y en la región que se elija.
+
+| Álbum de 5000 fotos con 3000 búsquedas | Costo |
+| --- | --- |
+| Indexar 5000 fotos | unos US$ 5,00 |
+| 3000 búsquedas | unos US$ 3,00 |
+| Guardar unos 15 000 rostros (3 por foto) | unos US$ 0,15 al mes; US$ 0,45 en 90 días |
+| **Total** | **unos US$ 8,45 por álbum** |
 
 ## Seguridad de la API
 
@@ -246,3 +281,4 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 11. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
 12. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://tu-dominio/auth/<proveedor>/callback`.
 13. **Venta de fotos (Bloque E2):** la comisión (`MINKA_PHOTO_COMMISSION_PERCENT`, hoy 10 % por defecto), el proveedor de cobro (hoy no hay: los pedidos quedan pendientes), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
+14. **Búsqueda por selfie (Bloque E3):** si se usa y con qué proveedor y región ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (hoy la selfie queda apagada y bloqueada) y cuánto se guardan los registros de búsquedas y de borrados.
