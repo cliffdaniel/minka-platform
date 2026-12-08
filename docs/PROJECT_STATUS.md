@@ -1,16 +1,18 @@
 # Estado de Minka Platform
 
-Verificado el 2026-12-06 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/beta-legal-despliegue-metricas` (Bloques D1, D2 y D3 de la beta: textos legales, despliegue seguro y métricas). Los e2e del backend (12 suites, 32 pruebas) corrieron contra PostgreSQL local (D3); en D2, contra una base vacía nueva, como en el CI. Las imágenes Docker de backend y web se construyeron y arrancaron (2026-12-06). Antes, verificado el 2026-12-04 (Bloques A, B y C).
+Verificado el 2026-12-07 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/beta-fotografos` (Bloque E1 de la beta: fotógrafos, álbumes y subida de fotos). Los e2e del backend (13 suites, 34 pruebas, incluida `migrations`) corrieron contra PostgreSQL local y `db:check` confirma que el esquema coincide con las entidades. La subida, el procesamiento y la página pública se revisaron en el navegador (Chromium de Playwright) a 390 y 1440 px.
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
-| minka-backend | OK | `npm run build` OK | `npm test` 210/210 y e2e 32/32 (12 suites, incluidas `migrations`, `security` y `metrics`) (2026-12-06) | Migraciones probadas en base vacía, copia de la base local y base creada con `DB_SYNC`: esquema igual a las entidades y sin pérdida de datos. Imagen construida y sana sobre base vacía y sobre una copia restaurada |
-| minka-web | OK | `tsc` y `npm run build` OK | Vitest 37 archivos (190); historias 660/660 (D3, 2026-12-06); Playwright e2e 6/6 del 2026-12-02 (no se volvió a correr) | Imagen construida con `NEXT_PUBLIC_API_URL`, sana, con cabeceras de seguridad; no arranca sin sus variables en producción |
-| packages/rules | OK | `tsc` OK | `node --test` 74/74 | Compartido por backend, web y mobile |
+| minka-backend | OK | `npm run build` OK | `npm test` 237/237 y e2e 34/34 (13 suites, incluidas `migrations` y `photos`) (2026-12-07) | Migraciones nuevas `AddPhotographerRole` y `CreatePhotoAlbums`, sin cambios destructivos; `db:check` sin diferencias. Imagen construida con `font-dejavu` para la marca de agua |
+| minka-web | OK | `tsc` y `npm run build` OK | Vitest 40 archivos (205); historias 685/685 (E1, 2026-12-07); Playwright e2e 6/6 del 2026-12-02 (no se volvió a correr) | Subida real por el proxy de la web revisada con Playwright: progreso, rechazo de un GIF, procesamiento y refresco de la cuadrícula |
+| packages/rules | OK | `tsc` OK | `node --test` 83/83 | Compartido por backend, web y mobile. Reglas nuevas de fotos (`photos.ts`) |
 | minka-mobile | OK | `npm run typecheck` OK | `npm test` 574/574 (todas las historias) | Sin revisión en emulador, por pedido del dueño (solo web) |
-| plataforma | — | `docker compose config` OK | Respaldo y restauración probados sobre una base desechable | CI nuevo (`.github/workflows/ci.yml`) aún sin correr en GitHub: falta el secreto `MINKA_SUBMODULES_TOKEN` |
+| plataforma | — | `docker compose config` OK | Respaldo y restauración probados sobre una base desechable | CI (`.github/workflows/ci.yml`) en verde desde el 2026-12-07 en minka-platform#10. Variables nuevas de almacenamiento en `.env.example` y `docker-compose.yml` |
 
 ## Funcionalidades (según FEATURES.md y los commits)
+
+Beta, Bloque E1: fotógrafos, álbumes y subida de fotos (2026-12-07, rama `feat/beta-fotografos`, sin commit ni push): rol `photographer` por invitación del super administrador; perfil con datos de cobro privados y página pública `/fotografos/{id}`; álbumes por evento publicado en borrador, con precio por foto y por paquete en soles; subida masiva (JPEG, PNG o WebP, 25 MB, hasta 2000 por tanda, tres a la vez, con reintento); procesamiento en segundo plano con una cola en PostgreSQL (`SKIP LOCKED`): orientación EXIF, sin GPS, hora de captura, miniatura y vista previa con marca de agua y original privada; publicar, despublicar y ocultar (organizador del evento o super administrador, nunca borrar); almacenamiento en disco o compatible con S3. Mobile queda fuera. Pendientes del dueño: comisión (10 % por defecto, para E2), cuánto tiempo se guardan las originales y la región del bucket.
 
 Beta, Bloque D3: métricas y reportes (2026-12-06, misma rama, sin commit ni push): resumen de cada evento (seis cifras, cupo por modalidad, inscripciones por día y modalidades más elegidas), ingresos e inscripciones del organizador en el inicio, totales de la plataforma y ranking para el super administrador (sin datos personales), y reportes CSV de inscritos, ingresos por evento y por mes. Todo calculado en la API con consultas agregadas (módulo `metrics`, índices nuevos), sin seguimiento de visitas ni cookies. Mobile muestra las tarjetas en el programa del evento y en el inicio del organizador (sin revisión en emulador).
 
@@ -57,6 +59,8 @@ Dashboard pulido (2026-11-29, rama `dashboard-pulido`): indicadores con variaci�
 Textos inclusivos (2026-11-29): el rol `runner` se muestra como «Deportista» y el registro, el acceso y la frase de mobile ya no se limitan a un deporte ni a una ciudad. La portada se ajusta en la Fase 3.
 
 ## Deuda y riesgos conocidos
+
+- **Fotos (E1):** el adaptador S3 se probó con un cliente falso, nunca contra un bucket real. Mobile no conoce el rol `photographer`: lo trata como deportista. La columna «Ventas» del panel dice «—» hasta E2. `next dev` avisa que `instrumentation.ts` usa `process.exit`, que no existe en Edge Runtime (viene del Bloque D2; no rompe el build).
 
 - Infraestructura sin elegir (dominio, hosting, base administrada, correo, destino de respaldos): ver «Pendientes que dependen del dueño» en [docs/despliegue.md](despliegue.md).
 - Los logos van al disco del backend: con varias instancias hace falta un almacenamiento compartido (adaptador nuevo, pendiente de aprobación).

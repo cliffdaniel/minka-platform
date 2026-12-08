@@ -3,7 +3,33 @@
 Última actualización: 2026-12-07, Claude Code.
 
 ## Última tarea
-**Beta, Bloque D: legal, despliegue y métricas, en revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
+**Beta, Bloque E1: fotógrafos, álbumes y subida de fotos** (2026-12-07). Rama `feat/beta-fotografos` en la plataforma, `minka-backend` y `minka-web`, creada desde `feat/beta-legal-despliegue-metricas`. **Sin commit, push ni PR**: el dueño revisa E1 antes de seguir con E2.
+
+- **Rol nuevo `photographer`** (migración `AddPhotographerRole1795578000000`, `ALTER TYPE … ADD VALUE IF NOT EXISTS`). Se crea solo por invitación del super administrador (`POST /api/users/photographers`), con el mismo enlace de 7 días que los organizadores. `INVITED_ROLES` (backend) e `InvitedRole` (web) reúnen los dos roles invitados.
+- **Contrato de API que cambia para otros clientes:**
+  - `POST /api/auth/invitations/check` responde también `role`. La web la usa para el texto de la activación.
+  - Reenviar, desactivar y reactivar aceptan fotógrafos. La negativa interna `not_organizer` pasó a `not_invited`; el HTTP sigue siendo 409.
+  - **Mobile no conoce el rol:** un fotógrafo que entra a la app lo ve como deportista, y la API le niega lo que no es suyo. Queda para cuando se decida llevar fotos a Mobile.
+- **Tablas nuevas** (`CreatePhotoAlbums1795579000000`, sin cambios destructivos): `photographer_profiles`, `photo_albums` y `album_photos`. La cola de procesamiento vive en `album_photos` (`status`, `attempts`, `claimedAt`) y se toma con `FOR UPDATE SKIP LOCKED`. El trabajador (`PhotoWorker`) corre dentro de la API cada `MINKA_PHOTO_WORKER_INTERVAL_MS`; en pruebas está apagado.
+- **Puertos con adaptador falso y determinista:**
+  - `FileStorage`: disco o S3 por `MINKA_STORAGE_PROVIDER`. El adaptador S3 se probó con un cliente falso, nunca con un bucket real.
+  - `PhotoProcessor`: `sharp` en la app, falsos en las pruebas unitarias.
+  - Ninguna prueba necesita credenciales.
+- **Web:**
+  - Pantallas: `/dashboard/fotos` (lista por rol), `/dashboard/fotos/nuevo`, `/dashboard/fotos/[id]` (subida, precios, publicar, cuadrícula), `/dashboard/perfil-fotografo` y la página pública `/fotografos/[id]`.
+  - Route handlers `…/subir` y `…/miniaturas/[photoId]`: reenvían la foto en flujo y piden la miniatura con el token de la cookie.
+  - Componentes de catálogo nuevos (solo Web): `Dropzone` y `UploadList`.
+  - «Nuevo evento» y las páginas de eventos del panel ahora son solo de organizador y super administrador (`publishesEvents`). Antes se abrían a todo lo que no fuera deportista.
+- **Docker:** la imagen de la API instala `fontconfig` y `font-dejavu` para el texto de la marca de agua. Construida el 2026-12-07.
+- **No se tocó el perfil deportista** (lo desarrolla Mario Zárate).
+- **Decisiones pendientes del dueño:**
+  - la comisión de Minka (10 % por defecto, para E2);
+  - cuánto tiempo se guardan las originales, y la región y el proveedor del bucket;
+  - el rostro y los menores de edad (E3).
+- **Siguiente:** E2 (galería pública por evento, dorsales, carrito y pedidos), solo con el OK del dueño.
+
+### Antes: Beta, Bloque D: legal, despliegue y métricas, en revisión
+**En revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
 
 | PR | Commit | Estado al 2026-12-07 |
 | --- | --- | --- |

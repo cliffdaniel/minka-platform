@@ -195,9 +195,9 @@ Cualquier cuenta cambia su contraseña desde «Mi cuenta» (`/dashboard/cuenta` 
 - Si hay un error, los campos se conservan; al cambiarla, se vacían.
 - Una cuenta creada con una red social no tiene contraseña: «Mi cuenta» lo explica en lugar del formulario (ver «Acceso con redes sociales»).
 
-## Invitación de organizadores (Web, Mobile y Backend)
+## Invitación de organizadores y fotógrafos (Web, Mobile y Backend)
 
-El super administrador da de alta a un organizador solo con su nombre y su correo, en Usuarios → «Nuevo organizador» («Crear e invitar»). Ya no elige una contraseña inicial.
+El super administrador da de alta a un organizador solo con su nombre y su correo, en Usuarios → «Nuevo organizador» («Crear e invitar»). Ya no elige una contraseña inicial. Desde el Bloque E1 los **fotógrafos** se invitan igual, con «Nuevo fotógrafo» (Web): no hay registro abierto de fotógrafos. El correo, la página de activación y el aviso dicen «cuenta de fotógrafo»; reenviar, vencer y desactivar funcionan igual que con los organizadores.
 
 - La API crea la cuenta **sin contraseña** y envía al correo un enlace de activación de **un solo uso** que **vence en 7 días**: `{MINKA_SITE_URL}/activar-cuenta?token=…`. En la base solo queda el hash SHA-256 del enlace (tabla `account_tokens`), nunca el enlace.
 - Con el enlace, el organizador ve su nombre y su correo y elige su contraseña (regla del registro, `@minka/rules`). Al guardarla, el enlace queda usado, se cierra cualquier sesión anterior de la cuenta y entra directo a su panel.
@@ -233,7 +233,7 @@ Puerto `MailSender` en el backend con dos adaptadores, según `MINKA_MAIL_PROVID
 
 El proveedor real todavía no está elegido ni configurado. En producción la API **no arranca sin `MINKA_SITE_URL`**, para que los enlaces de los correos nunca apunten a localhost.
 
-## Desactivar y reactivar organizadores (super administrador)
+## Desactivar y reactivar organizadores y fotógrafos (super administrador)
 
 En Usuarios, cada cuenta muestra su estado («Activa» o «Desactivada»). En cada organizador, el menú «Más acciones» de Web (o el pie de la tarjeta en Mobile) ofrece «Desactivar cuenta» o «Reactivar cuenta».
 
@@ -366,7 +366,7 @@ En móvil la barra se apila y cada fila se muestra como tarjeta, con sus accione
 | Lista | Búsqueda (sin tildes ni mayúsculas) | Filtros | Columnas | Acciones |
 | --- | --- | --- | --- | --- |
 | Eventos | Título, ciudad u organizador | Disciplina, Estado (etapa) | Evento, Disciplina, Fecha (hora de Perú), Ciudad, Organizador (enlace a su página pública), Estado (Borrador, Publicado, Finalizado o Cancelado) | «Ver programa» abre un panel lateral con el horario, las modalidades y las rutas. «Más acciones»: Editar, Publicar, Duplicar, Despublicar y Cancelar evento, según la etapa. «Nuevo evento» (organizador y super admin) lleva a su página. |
-| Usuarios (super admin) | Nombre, correo u organización | Rol | Nombre (con la organización debajo), Correo, Rol, Estado («Activa», «Desactivada», «Invitación pendiente» o «Invitación vencida») | «Editar perfil», «Reenviar invitación» (si no la activó) y «Desactivar cuenta» o «Reactivar cuenta» en cada organizador. «Nuevo organizador» abre un diálogo con el alta (nombre y correo); al crearla se cierra, avisa a qué correo se envió el enlace y la lista se actualiza. |
+| Usuarios (super admin) | Nombre, correo u organización | Rol | Nombre (con la organización debajo), Correo, Rol, Estado («Activa», «Desactivada», «Invitación pendiente» o «Invitación vencida») | «Editar perfil» (organizador) o «Ver página» (fotógrafo), «Reenviar invitación» (si no la activó) y «Desactivar cuenta» o «Reactivar cuenta» en cada organizador y fotógrafo. «Nuevo organizador» y «Nuevo fotógrafo» abren un diálogo con el alta (nombre y correo); al crearla se cierra, avisa a qué correo se envió el enlace y la lista se actualiza. |
 
 En Web las dos listas tienen «Exportar CSV», que descarga las filas filtradas (UTF-8, compatible con Excel). Mobile no exporta: en el teléfono no hay dónde abrir el archivo de forma útil y el panel web ya lo ofrece. En Mobile «Ver programa» abre un diálogo en lugar del panel lateral. Si los filtros no dejan resultados, se muestra un estado vacío con «Limpiar filtros». El formulario «Crear evento» ya no está junto al listado: vive en `/dashboard/eventos/nuevo`.
 
@@ -377,6 +377,20 @@ Los formularios de Web (acceso, registro, evento, organizador y perfil) muestran
 ## Catálogos de interfaz
 
 Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres, definidos en el [inventario](docs/design-system/inventario.md): 8 fundamentos (colores, tipografía, espaciado, radios, elevación, layout, movimiento e iconografía), 56 átomos, 24 moléculas (con los gráficos `BarChart` y `DonutChart`; Mobile los dibuja con `react-native-svg`), 16 organismos genéricos y 3 plantillas, con variantes y estados. No hay nivel de páginas. Los componentes con vocabulario de Minka se documentan aparte, en `Product`. Las historias usan datos de demostración para enviar formularios y revisar validación, carga, errores, reintento y confirmaciones de forma aislada. Web incluye documentación de componentes, tamaños de vista, pruebas de interacción y el panel de accesibilidad. Los colores, el espaciado, los radios y los tiempos salen de los tokens de `docs/design-system/tokens.json`. Consulta la [guía de Storybook](docs/design-system/equipo.html#storybook).
+
+## Fotógrafos y álbumes de fotos (Web y Backend, Bloque E1)
+
+Rol nuevo `photographer`, creado solo por invitación del super administrador (ver [Invitación](#invitación-de-organizadores-y-fotógrafos-web-mobile-y-backend)). Mobile queda fuera de este bloque: un fotógrafo que entra a la app ve el panel como un deportista y la API le niega lo que no es suyo.
+
+- **Perfil del fotógrafo** (`/dashboard/perfil-fotografo`): nombre público (también va en la marca de agua), foto o logo PNG/JPG de hasta 512 KB, ciudad, biografía corta (300 caracteres), Instagram, sitio web, correo de contacto y WhatsApp, con las reglas de `@minka/rules`. **Datos de cobro privados:** Yape, titular y una cuenta bancaria opcional (80 caracteres); solo los ven el fotógrafo y el super administrador, nunca la página pública.
+- **Página pública** `/fotografos/{id}`: perfil, contacto y álbumes publicados con portada, cantidad de fotos y precios. Sin datos de cobro. 404 si la cuenta no es de fotógrafo o está desactivada.
+- **Panel** `/dashboard/fotos`: el fotógrafo ve sus álbumes (evento, fecha, fotos listas, estado y ventas; las ventas llegan en E2 y por ahora dicen «—»); el organizador ve los álbumes de **sus** eventos y el super administrador todos. Organizador y super administrador pueden **ocultar** un álbum y volver a mostrarlo, **nunca borrarlo**; el fotógrafo lo sigue viendo con un aviso.
+- **Nuevo álbum** (`/dashboard/fotos/nuevo`, solo fotógrafo): busca un evento publicado (futuro o pasado; varios fotógrafos por evento), título opcional, precio por foto y precio opcional por «todas sus fotos», en soles con hasta dos decimales (mayor que 0 y hasta el tope de precios de la plataforma). «Permitir búsqueda por selfie» viene **apagado** y por ahora solo se guarda (se usa en E3). El álbum nace en **borrador**.
+- **Subida masiva** en el detalle del álbum: arrastrar y soltar o elegir, JPEG, PNG o WebP de hasta 25 MB cada una y hasta 2000 por tanda; **tres a la vez**, progreso por foto, «Reintentar» las que fallaron y un mensaje claro para otro formato, una foto vacía o muy pesada (esas no se reintentan). La API revisa el contenido (no la extensión). Avisa antes de cerrar la pestaña con fotos pendientes.
+- **Procesamiento en segundo plano** con una cola en PostgreSQL (`FOR UPDATE SKIP LOCKED`, sin Redis; hasta 3 intentos y 10 minutos de plazo por intento): gira la foto según su EXIF, **quita la ubicación GPS**, conserva la hora de captura (`takenAt`, en hora de Perú si la cámara no dice la zona), y genera una miniatura de 400 px y una vista previa de 1280 px (JPEG calidad 70) con una **marca de agua diagonal repetida** «minka.pe · {fotógrafo}». La **original es privada**. Cada foto muestra su estado en el panel: «Procesando», «Lista» o «Con error» con el motivo; la cuadrícula se actualiza sola mientras procesa.
+- **Gestión del álbum:** cuadrícula de fotos, borrar una foto (con confirmación; borra sus archivos), cambiar título, precios y búsqueda por selfie, **publicar** (exige al menos una foto lista y el evento publicado) y **despublicar** (vuelve a borrador).
+- **Almacenamiento:** disco en desarrollo o un bucket compatible con S3 (`MINKA_STORAGE_PROVIDER`), con las rutas `albums/{albumId}/{original|preview|thumb}/{photoId}.jpg`. Ninguna prueba ni el desarrollo local necesitan credenciales de AWS. Volumen y costo: [docs/despliegue.md](docs/despliegue.md#almacenamiento-de-fotos).
+- **Decisiones pendientes del dueño** (configurables, sin inventar valores): comisión de Minka (por defecto 10 %, se aplicará en E2), cuánto tiempo se guardan las originales, la región del bucket y si se procesa y guarda el rostro (E3).
 
 ## Endpoints
 
@@ -403,14 +417,30 @@ Storybook Web y Mobile son un sistema de diseño completo con los mismos nombres
 | `GET /api/dashboard` | Sesión activa. Devuelve la cuenta y los datos asignados al rol. Conserva la clave `races` para clientes existentes e incluye eventos de todas las disciplinas. El organizador recibe solo los suyos, en cualquier estado. En `users` (super admin), los organizadores que no eligieron su contraseña traen `invitationExpiresAt`. |
 | `GET /api/users` y `GET /api/users/{id}` | Super administrador. Devuelven cuentas. |
 | `POST /api/users/organizers` | Super administrador. Cuerpo `{ name, email }` (ya no acepta `password`: 400). Crea la cuenta sin contraseña y envía la invitación. 201 con la cuenta e `invitation: { expiresAt, sent }`; 409 correo registrado o reservado. |
-| `POST /api/users/{id}/invitation` | Super administrador. Reenvía la invitación: enlace nuevo de 7 días que anula los anteriores. 200 `{ expiresAt, sent }`; 404 no existe; 409 no es de organizador o ya está activada. |
-| `POST /api/auth/invitations/check` | Público, con límite de intentos. Cuerpo `{ token }`. 200 `{ name, email, expiresAt }` si el enlace sirve; 404 no válido o reemplazado; 409 ya usado; 410 vencido; 403 cuenta desactivada. No usa el enlace. |
+| `POST /api/users/photographers` | Super administrador. Cuerpo `{ name, email }`. Crea la cuenta de fotógrafo sin contraseña y envía la invitación. 201 con la cuenta e `invitation: { expiresAt, sent }`; 409 correo registrado o reservado. |
+| `POST /api/users/{id}/invitation` | Super administrador. Reenvía la invitación: enlace nuevo de 7 días que anula los anteriores. 200 `{ expiresAt, sent }`; 404 no existe; 409 no es de organizador ni de fotógrafo, o ya está activada. |
+| `POST /api/auth/invitations/check` | Público, con límite de intentos. Cuerpo `{ token }`. 200 `{ name, email, role, expiresAt }` (`role`: `organizer` o `photographer`) si el enlace sirve; 404 no válido o reemplazado; 409 ya usado; 410 vencido; 403 cuenta desactivada. No usa el enlace. |
 | `POST /api/auth/invitations/accept` | Público, con límite de intentos. Cuerpo `{ token, password, legalVersion }`. 200 con la misma sesión que `/login` y la aceptación guardada; 400 contraseña fuera de la regla o sin la versión vigente de los textos legales; 404, 409, 410 y 403 como `check`. Marca el enlace como usado y cierra las sesiones anteriores de la cuenta. |
-| `POST /api/users/{id}/deactivate` y `POST /api/users/{id}/activate` | Super administrador. Desactivan o reactivan la cuenta de un organizador; las dos cierran sus sesiones. Responden la cuenta, con `deactivatedAt` si quedó desactivada. 404 si no existe, 409 si no es de organizador. Una cuenta desactivada recibe 403 al iniciar sesión. |
+| `POST /api/users/{id}/deactivate` y `POST /api/users/{id}/activate` | Super administrador. Desactivan o reactivan la cuenta de un organizador o un fotógrafo; las dos cierran sus sesiones. Responden la cuenta, con `deactivatedAt` si quedó desactivada. 404 si no existe, 409 si no es de organizador. Una cuenta desactivada recibe 403 al iniciar sesión. |
 | `GET /api/users/{id}/organizer-profile` | Super administrador. Perfil de un organizador, o los valores iniciales de su cuenta si nunca lo guardó. 404 si la cuenta no es de organizador. |
 | `PUT /api/users/{id}/organizer-profile` | Super administrador. Guarda el perfil de un organizador; mismo cuerpo que `/me/profile`. 404 si la cuenta no es de organizador. |
 | `GET /api/users/organizers/me/profile/history` | Organizador autenticado. Historial de cambios de su perfil, del más reciente al más antiguo, por páginas: `?cursor=&limit=` (20 por defecto, máximo 50). Responde `{ items, nextCursor }`; `nextCursor` es `null` en la última página. 400 si el cursor o el tamaño son inválidos. |
 | `GET /api/users/{id}/organizer-profile/history` | Super administrador. Historial del perfil de un organizador, con la misma paginación. 404 si la cuenta no es de organizador. |
+| `GET /api/photographers/me/profile`, `PUT /api/photographers/me/profile` | Fotógrafo. Su perfil con los datos de cobro. El `PUT` recibe `displayName` (obligatorio), los opcionales (`null` borra, ausente conserva) y `logoDataUrl` (PNG o JPEG en data URL, `null` lo quita). 400 datos o imagen inválidos. |
+| `GET /api/photographers/{id}/profile` | Super administrador. El perfil de un fotógrafo con sus datos de cobro. 404 si no es fotógrafo. |
+| `GET /api/photographers/{id}` | Público. Página del fotógrafo sin datos de cobro, con sus álbumes publicados que tienen fotos listas. 404 si no existe, no es fotógrafo o está desactivado. |
+| `GET /api/photographers/{id}/logo` | Público. Foto o logo, con caché larga (la URL lleva `?v=`). 404 si no tiene o está desactivado. |
+| `GET /api/albums` | Fotógrafo (los suyos), organizador (los de sus eventos) o super administrador (todos). Cada álbum con su evento, fotógrafo, fotos por estado, `state` (`draft`, `published`, `hidden`) y `can: { edit, moderate }`. |
+| `POST /api/albums` | Fotógrafo. Cuerpo `{ eventId, title?, pricePerPhoto, packagePrice?, faceSearchEnabled? }`. 201 en borrador; 400 precios inválidos; 409 el evento no está publicado; 403 otro rol. |
+| `GET /api/albums/{id}`, `PATCH /api/albums/{id}` | Ver: su fotógrafo, el organizador del evento o el super administrador (otro: 404). Cambiar título, precios o búsqueda por selfie: solo su fotógrafo (403 a quien modera). |
+| `POST /api/albums/{id}/publish`, `POST /api/albums/{id}/unpublish` | Su fotógrafo. Publicar: 409 sin fotos listas o con el evento sin publicar. Despublicar lo devuelve a borrador. |
+| `POST /api/albums/{id}/hide`, `POST /api/albums/{id}/show` | Organizador del evento o super administrador. Ocultan o vuelven a mostrar el álbum (guarda quién y cuándo); nunca lo borran. 403 al fotógrafo. |
+| `GET /api/albums/{id}/photos?offset=&limit=&status=` | Quien ve el álbum. Fotos más recientes primero (60 por defecto, hasta 120): `{ items, total }` con estado y error. |
+| `POST /api/albums/{id}/photos` | Su fotógrafo. Multipart con `photo` (JPEG, PNG o WebP por su contenido, hasta 25 MB). 201 «Procesando»; 400 vacía u otro formato; 413 muy pesada; 404 álbum ajeno. |
+| `DELETE /api/albums/{id}/photos/{photoId}` | Su fotógrafo. 204; borra la fila y sus archivos. |
+| `GET /api/albums/{id}/photos/{photoId}/thumb` | Quien ve el álbum, también en borrador. Miniatura con marca de agua, caché privada. |
+| `GET /api/photos/{id}/thumb`, `GET /api/photos/{id}/preview` | Público, solo de álbumes publicados, sin ocultar, de un fotógrafo activo y en un evento visible (si no, 404). Miniatura y vista previa con marca de agua; la original nunca se sirve. |
+| `POST /dashboard/fotos/{id}/subir`, `GET /dashboard/fotos/{id}/miniaturas/{photoId}` (web) | Route handlers de la web: reenvían la foto en flujo y piden la miniatura del panel con el token de la sesión (cookie `httpOnly`). |
 | `GET /api/organizers/{id}` | Público. Perfil público del organizador y sus eventos publicados que vienen. 404 si la cuenta no publica eventos o está desactivada. |
 | `GET /api/organizers/{id}/logo` | Público. Logo PNG o JPG, con caché larga (la URL lleva `?v=`). 404 si no tiene logo o la cuenta está desactivada. |
 | `GET /api/users/organizers/me/profile` | Organizador autenticado. Devuelve su perfil o los valores iniciales de su cuenta. |

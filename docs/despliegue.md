@@ -50,7 +50,12 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_ALLOWED_ORIGINS` | Orígenes del navegador que pueden llamar a la API, separados por comas. Vacía: solo el de `MINKA_SITE_URL` | No | `https://tu-dominio,https://www.tu-dominio` |
 | `MINKA_ENABLE_DOCS` | `true` publica Swagger (`/api/docs`) en producción. Apagado por defecto | No | `true` |
 | `MINKA_PROXY_KEY` | Clave compartida con la web, de al menos 32 caracteres. La web firma con ella la IP de cada persona; sin ella, todos comparten la IP del servidor de la web y el límite de intentos sería uno solo para todos. Genera una con `openssl rand -hex 32` | Sí | `<64 caracteres hex>` |
-| `MINKA_STORAGE_DIR` | Carpeta de los archivos subidos (logos). Debe sobrevivir a los redespliegues (volumen) | No (`./storage`; en la imagen, `/app/storage`) | `/app/storage` |
+| `MINKA_STORAGE_PROVIDER` | Dónde se guardan los archivos subidos (logos y fotos): `disk` (la carpeta de `MINKA_STORAGE_DIR`) o `s3` (un bucket compatible con S3, con las variables `S3_*`). Ver [Almacenamiento de fotos](#almacenamiento-de-fotos) | No (`disk`) | `s3` |
+| `MINKA_STORAGE_DIR` | Carpeta de los archivos subidos con `disk`. Debe sobrevivir a los redespliegues (volumen) | No (`./storage`; en la imagen, `/app/storage`) | `/app/storage` |
+| `S3_BUCKET`, `S3_REGION` | Bucket y región. Con `MINKA_STORAGE_PROVIDER=s3` son obligatorias: sin ellas la API no arranca en producción | Con `s3` | `minka-fotos`, `sa-east-1` |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Credenciales de un usuario que solo puede leer, escribir y borrar en ese bucket | Con `s3` | `<id>`, `<secreto>` |
+| `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | Solo para un servicio compatible que no es AWS (Cloudflare R2, MinIO…): su dirección y `true` si pide rutas en lugar de subdominios | No | `https://<cuenta>.r2.cloudflarestorage.com` |
+| `MINKA_PHOTO_WORKER_INTERVAL_MS` | Cada cuánto busca la API fotos por procesar (marca de agua, miniatura). `0` lo apaga (las pruebas lo apagan solas) | No (3000) | `3000` |
 | `MINKA_MAIL_PROVIDER` | `smtp` en producción. `log` solo sirve para desarrollo | Sí (`smtp`) | `smtp` |
 | `MINKA_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Minka <no-responder@tu-dominio>` |
 | `SMTP_HOST` | Servidor SMTP del proveedor ([Correo](#correo-smtp)) | Sí | `smtp.proveedor.example` |
@@ -92,6 +97,41 @@ La app móvil no usa variables de entorno: su API y su sitio van en `minka-mobil
 ### Ensayo local de las imágenes
 
 `make up` levanta las imágenes de producción con `MINKA_SITE_URL=http://localhost:3000`. En ese caso (la web en localhost), la API y la web no se detienen por lo que les falte: lo muestran como aviso, con el título «Ensayo local», para que se pueda probar el stack completo sin un proveedor de correo. En esa configuración los correos no se envían. En cualquier otra dirección, la falta de una variable obligatoria impide arrancar.
+
+## Almacenamiento de fotos
+
+Los fotógrafos suben sus fotos a un álbum (Bloque E1). Cada foto queda en cuatro rutas del almacenamiento:
+
+| Ruta | Qué es | Quién la ve | Peso típico |
+| --- | --- | --- | --- |
+| `albums/{albumId}/incoming/{photoId}` | Lo que subió el fotógrafo, tal cual. Se borra al terminar de procesarla | Nadie | El de la cámara (hasta 25 MB) |
+| `albums/{albumId}/original/{photoId}.jpg` | La original, girada según su EXIF, sin ubicación GPS y con la hora de captura. Es la que se entregará al comprador (Bloque E2) | Nadie por ahora: es privada | 5 a 10 MB (24 MP) |
+| `albums/{albumId}/preview/{photoId}.jpg` | Vista previa de 1280 px, calidad 70, con marca de agua «minka.pe · fotógrafo» | Público, si el álbum está publicado | 150 a 250 KB |
+| `albums/{albumId}/thumb/{photoId}.jpg` | Miniatura de 400 px con la misma marca de agua | Público si está publicado; en borrador, solo el panel | 25 a 40 KB |
+
+El procesamiento corre dentro de la API, con una cola en PostgreSQL (`FOR UPDATE SKIP LOCKED`, sin Redis): varias instancias pueden trabajar a la vez sin tomar la misma foto. Usa `sharp`, y la marca de agua necesita una fuente instalada: la imagen de la API instala `fontconfig` y `font-dejavu`. Si se despliega sin Docker, instala una fuente DejaVu o la marca de agua sale sin texto.
+
+**Con `disk`** (el valor por defecto) todo va a `MINKA_STORAGE_DIR`: sirve con una sola instancia y un volumen persistente que entre en el respaldo. **Con varias instancias, o un hosting sin disco persistente, usa `s3`.** No hace falta migrar nada para empezar con `s3`, pero las fotos que ya estaban en disco no se copian solas.
+
+**La web reenvía las fotos.** El navegador sube cada foto a la web (`/dashboard/fotos/{id}/subir`), que la pasa en flujo a la API con el token de la sesión. Si hay un proxy delante (nginx, el balanceador del hosting), debe aceptar cuerpos de al menos 26 MB en la web y en la API (en nginx, `client_max_body_size 30m;`).
+
+### Volumen y costo estimado
+
+Estimación para planificar, no una cotización: los precios son los de lista de Amazon S3 Standard a diciembre de 2026 y cambian por región y en el tiempo. Revísalos en la calculadora del proveedor antes de decidir.
+
+| Supuesto | Valor |
+| --- | --- |
+| Fotos por evento grande | 2000 |
+| Original guardada | 7 MB |
+| Vista previa y miniatura | 0,25 MB |
+| Total por evento | unos 14,5 GB |
+
+| Región | Guardar 1 evento al mes | Guardar 50 eventos (725 GB) al mes | Transferencia a internet por GB |
+| --- | --- | --- | --- |
+| `us-east-1` (Virginia) | unos US$ 0,33 | unos US$ 17 | unos US$ 0,09 |
+| `sa-east-1` (São Paulo) | unos US$ 0,59 | unos US$ 29 | unos US$ 0,15 |
+
+La transferencia depende de las visitas: 10 000 vistas previas son unos 2,5 GB. Lo que más pesa son las originales, así que el costo lo decide **cuánto tiempo se guardan**, que todavía no está decidido (ver [Pendientes](#pendientes-que-dependen-del-dueño)). Un servicio compatible sin costo de salida, como Cloudflare R2, cambia sobre todo el costo de transferencia; se usa con `S3_ENDPOINT`.
 
 ## Seguridad de la API
 
@@ -191,7 +231,7 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 1. **Dominio:** comprarlo y definir las direcciones, por ejemplo `tu-dominio` para la web y `api.tu-dominio` para la API. Con eso se completan `MINKA_SITE_URL`, `NEXT_PUBLIC_API_URL` y `MINKA_MAIL_FROM`.
 2. **Hosting de contenedores con HTTPS:** dónde corren la API y la web, quién emite y renueva los certificados, y dónde se guardan los secretos.
 3. **Base de datos administrada (PostgreSQL 16)** o, si es en el mismo servidor, un volumen con respaldos fuera de él. Definir si tiene recuperación a un punto en el tiempo.
-4. **Almacenamiento de archivos:** hoy los logos van al disco del backend. Sirve con una sola instancia y un volumen persistente. Con varias instancias o un hosting sin disco persistente hace falta un almacenamiento compartido, por ejemplo uno compatible con S3. Eso es un adaptador nuevo y necesita tu aprobación.
+4. **Almacenamiento de archivos:** logos y fotos van al disco del backend (`disk`) o a un bucket compatible con S3 (`s3`, desde el Bloque E1). Elegir proveedor y región, crear el bucket privado y un usuario que solo acceda a él, y decidir **cuánto tiempo se guardan las originales** de las fotos: es lo que define el costo (ver [Volumen y costo estimado](#volumen-y-costo-estimado)).
 5. **Proveedor de correo:** elegirlo (la recomendación es Resend), verificar el dominio con SPF, DKIM y DMARC, y crear las credenciales SMTP.
 6. **Secretos de producción:** generar `MINKA_PROXY_KEY`, la contraseña de PostgreSQL y, si se usa, `MINKA_ADMIN_PASSWORD`, y guardarlos en el gestor del hosting.
 7. **Destino de los respaldos y quién los programa:** dónde se copian (fuera del servidor) y el cron diario (ver [Frecuencia recomendada](#frecuencia-recomendada)).

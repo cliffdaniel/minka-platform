@@ -35,8 +35,17 @@ services:
       DB_SYNC: ${DB_SYNC:-false}
       DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
       MINKA_ADMIN_PASSWORD: ${MINKA_ADMIN_PASSWORD:-}
-      # Archivos subidos (logos de organizadores). Vive en un volumen para sobrevivir a reconstrucciones.
+      # Archivos subidos (logos y fotos). Con «disk» viven en un volumen para sobrevivir a
+      # reconstrucciones; con «s3», en el bucket de las variables S3_*.
       MINKA_STORAGE_DIR: /app/storage
+      MINKA_STORAGE_PROVIDER: ${MINKA_STORAGE_PROVIDER:-disk}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_REGION: ${S3_REGION:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+      MINKA_PHOTO_WORKER_INTERVAL_MS: ${MINKA_PHOTO_WORKER_INTERVAL_MS:-3000}
       DATABASE_URL: postgresql://${POSTGRES_USER:-minka}:${POSTGRES_PASSWORD:-minka_secret}@postgres:5432/${POSTGRES_DB:-minka_db}
       # Acceso con redes sociales (opcional): cada proveedor se habilita solo con todas sus variables.
       # La API solo entrega códigos a {MINKA_SITE_URL}/auth/{proveedor}/callback y a los orígenes extra.
