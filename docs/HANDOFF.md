@@ -1,9 +1,25 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-08, Claude Code.
+Última actualización: 2026-12-09, Claude Code.
 
 ## Última tarea
-**Beta, Bloque E3: búsqueda por selfie y pedidos de retiro de fotos** (2026-12-08). Misma rama `feat/beta-fotografos`. E2 tiene commits locales (plataforma `703a99a`, backend `06fcd82d`, web `409c507`); **E3 está sin commit, sin push y sin PR**: el dueño lo revisa antes de seguir.
+**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. E3 y E4 tienen commits locales (E3: plataforma `44b0b5c`, backend `c9d53800`, web `3f6fc7b`; E4: backend `47aeb827`, web `659f7d3` y el commit de la plataforma que los referencia); **nada está publicado: sin push y sin PR**. Con E4 se cierra el bloque E; el push y el PR esperan el OK del dueño.
+
+- **Tablas nuevas** (`CreatePhotoEarnings1795582000000`, sin cambios destructivos): `photo_ledger_entries` (libro de ganancias: `sale` con venta bruta, comisión, porcentaje y neto copiados del pedido, un movimiento por pedido con índice único; `payout` con el neto en negativo, referencia y quién la registró) y `album_daily_stats` (vistas y búsquedas por dorsal por álbum y día; solo números). La migración copia una vez los pedidos que ya estaban pagados.
+- **Venta en el libro:** `PhotoOrdersTypeorm.markPaid` marca el pago y escribe la venta en una sola sentencia (CTE con `UPDATE … RETURNING` e `INSERT … ON CONFLICT DO NOTHING`): no queda pedido pagado sin movimiento.
+- **Liquidaciones a mano:** `POST /api/photo-payouts` (super administrador) revisa con `checkPayout` de `@minka/rules` y vuelve a revisar con el saldo bloqueado (`pg_advisory_xact_lock` por fotógrafo). La e2e manda dos a la vez por más del saldo y entra una sola. No hay edición ni anulación.
+- **Conteos:** `PublicGallery.photos` suma una vista (y, con dorsal, una búsqueda) al pedir la primera página de fotos; si el conteo falla, la galería sigue. Las búsquedas por selfie salen de `face_searches`.
+- **Contrato de API nuevo:** `GET /api/metrics/photographer`, `GET /api/photo-earnings` y `/entries` (`photographerId` para el super admin), `GET /api/events/{id}/photo-sales`, `GET /api/metrics/photos`, `GET` y `POST /api/photo-payouts`. Ninguno devuelve nombre ni correo de compradores. Detalle en FEATURES.md.
+- **`@minka/rules`:** `photo-earnings.ts` (saldo, `solesAmount`, `parseSolesAmount`, `checkPayout`, `payoutOccurredAt`, mensajes).
+- **Web:** «Ganancias» (`/dashboard/ganancias`, fotógrafo) con CSV (`/dashboard/reportes/ganancias-fotos`); «Liquidaciones» (`/dashboard/liquidaciones` y el libro de cada fotógrafo en `/dashboard/liquidaciones/[id]`, super admin); panel del fotógrafo y totales de fotos en Inicio; «Fotos del evento» en el resumen del evento. Componentes nuevos `PhotographerMetricsPanel`, `EarningsView`, `EventPhotoSalesPanel`, `PhotoPlatformPanel`, `PayoutsView` y `PayoutForm`, con historias. `recordPayoutAction` vive en `photo-actions.ts` (con su fixture para Storybook).
+- **Arreglo visto en la demo:** los paneles que pasan columnas (funciones) a `DataTable` o `linkAs` a `Button` deben ser `'use client'`, como `PlatformMetricsPanel`; si no, la página del servidor da 500. Las historias no lo detectan porque en Storybook todo es cliente.
+- **Pruebas e2e que cambian:** `photo-orders` y `face-search` borran primero los movimientos del libro (la clave foránea del libro a los pedidos es `RESTRICT`).
+- **No se tocó el perfil deportista** ni Mobile. Sin variables de entorno nuevas.
+- **Decisiones pendientes del dueño:** comisión (10 % por defecto), frecuencia y forma de liquidar, monto mínimo, cómo corregir una liquidación mal anotada y qué pasa con la venta de una foto retirada después de pagada.
+- **Siguiente:** solo con el OK del dueño.
+
+### Antes: Beta, Bloque E3: búsqueda por selfie y pedidos de retiro de fotos
+Commits locales: plataforma `44b0b5c`, backend `c9d53800`, web `3f6fc7b` (2026-12-08).
 
 - **Tablas nuevas** (`CreateFaceSearch1795581000000`, sin cambios destructivos): `photo_faces` (foto + id del rostro del proveedor; nunca vectores), `face_searches` (álbum, huella HMAC de la IP, versión del aviso, resultado y cantidad), `face_data_deletions` (motivo, fotos y rostros borrados) y `photo_removal_requests`. `album_photos` suma `hiddenAt`, `hiddenById`, `facesIndexedAt`, `faceCount` y `faceIndexAttempts`; `photo_albums`, `faceCollectionAt`.
 - **Puerto nuevo `FaceSearch`** (`MINKA_FACE_SEARCH`): `none`, `filename` (falso determinista: lee `rostro-ana` del nombre; ignorado en producción) y `rekognition` (colección por álbum, `IndexFaces` y `SearchFacesByImage`; nunca probado contra AWS). Trabajo programado `FaceWorker` dentro de la API: indexa y borra (vencido, apagado o con menores) y registra cada borrado.
@@ -19,7 +35,6 @@
 - **Sin verificar:** Rekognition real (colecciones, región `sa-east-1`), SMTP real de los avisos de retiro y Mobile.
 - **Límites conocidos:** el falso guarda las colecciones en memoria (se pierden al reiniciar la API); el vector de una foto retirada sigue en la colección hasta que esta se borra; el registro de búsquedas y de borrados no se borra solo.
 - **Decisiones pendientes del dueño:** usar o no la selfie, proveedor y región (los datos salen del país), revisión legal del aviso y de la privacidad (subir `LEGAL_VERSION`), plazo de 90 días, umbral 90 %, 5 búsquedas por hora, 50 resultados, política de menores y conservación de los registros.
-- **Siguiente:** solo con el OK del dueño.
 
 ### Antes: Beta, Bloque E2: galería pública, dorsales y pedidos de fotos
 **Beta, Bloque E2** (2026-12-08). Commits locales: plataforma `703a99a`, backend `06fcd82d`, web `409c507`.

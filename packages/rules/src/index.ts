@@ -16,3 +16,4 @@ export * from './photos';
 export * from './photo-orders';
 export * from './face-search';
 export * from './photo-removals';
+export * from './photo-earnings';
