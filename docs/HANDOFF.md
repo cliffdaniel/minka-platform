@@ -5,12 +5,12 @@
 ## Última tarea
 **Beta, Bloque D: legal, despliegue y métricas, en revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
 
-| PR | Commit | Estado al 2026-12-07 |
+| PR | Commit | Estado al 2026-12-09 |
 | --- | --- | --- |
 | [minka-backend#4](https://github.com/cliffdaniel/minka-backend/pull/4) | `34e366db` | Abierto, sin conflictos. El repo no tiene CI propio. |
 | [minka-web#9](https://github.com/cliffdaniel/minka-web/pull/9) | `4550b0a` | Abierto, sin conflictos. El repo no tiene CI propio. |
 | [minka-mobile#5](https://github.com/cliffdaniel/minka-mobile/pull/5) | `4543aca` | Abierto, sin conflictos. El repo no tiene CI propio. |
-| [minka-platform#10](https://github.com/cliffdaniel/minka-platform/pull/10) | `e41e67d` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): pasaron los dos jobs, «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». |
+| [minka-platform#10](https://github.com/cliffdaniel/minka-platform/pull/10) | `4f70fd7` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): pasaron los dos jobs, «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». `4f70fd7` trae las correcciones del 2026-12-09 (ver abajo); antes estaba en `e41e67d`. |
 
 - **Orden para integrar:**
   1. La cadena anterior: minka-platform#9, minka-backend#3, minka-web#8 y minka-mobile#4.
@@ -22,6 +22,7 @@
 - **Correcciones del 2026-12-09** (hallazgos de `/code-review` de la rama E sobre código de este bloque):
   - `isDocumentType` (`@minka/rules`) acepta solo las claves propias: un `documentType` como `constructor` daba 500 en el Libro de Reclamaciones (`CreateComplaintDto` solo valida que sea texto); ahora es un error del campo. La inscripción ya respondía 400 por el `@IsIn` de su DTO. Prueba en `legal.test.ts` y `registrations.test.ts`.
   - `scripts/restore.sh` revisa antes de crear la base la carpeta de archivos (carpeta vacía y con permiso de escritura), el `.tar.gz`, las sumas (falla si un archivo no tiene la suya), la URL (sin `dbname=` en las opciones) y que el `.dump` se pueda leer (`pg_restore --list`). Verifica solo los archivos que se pasan, toma las rutas relativas desde donde se llama y arma la URL de la base nueva aunque la original no traiga nombre de base. Probado con un `docker` falso (diez casos) y con una restauración real, con rutas relativas, en una base desechable: 35 cuentas y 124 eventos, igual que la base en uso.
+- **PR que salen de esta rama** (bloque E, fotógrafos y venta de fotos, abiertos el 2026-12-09 contra `feat/beta-legal-despliegue-metricas`): [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5), [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) y [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11), con el CI en verde. Su estado está en el HANDOFF de la rama `feat/beta-fotografos`. Si esta rama avanza, se integra en `feat/beta-fotografos` con un merge.
 - **Pendiente:** revisión del dueño y merge. `/steward` (seguimiento de los PR) lo inicia el dueño.
 
 ### Antes: Beta, Bloque D3: métricas y reportes
