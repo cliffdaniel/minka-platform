@@ -8,27 +8,26 @@
 #   «postgres» o de otra que permita CREATE DATABASE).
 # - Si se pasa el respaldo de archivos, lo extrae en <carpeta-nueva>, que debe no existir o estar
 #   vacía.
-# - Verifica las sumas SHA-256 si está el archivo .sha256 junto al respaldo.
+# - Verifica las sumas SHA-256 de los archivos que se pasan si está el .sha256 junto al respaldo de la
+#   base (no hace falta copiar el de archivos para restaurar solo la base).
+# - Antes de crear la base revisa la carpeta, el .tar.gz, las sumas, la URL y que el .dump se pueda
+#   leer (pg_restore --list). Un .dump que pasa esa revisión y falla a la mitad de la carga (por
+#   ejemplo, sin espacio) deja la base nueva a medias: bórrala antes de reintentar.
+# - Las rutas relativas se toman desde la carpeta donde se llama al script.
 #
 # Para pasar a usar lo restaurado: apunta DATABASE_URL a <base-nueva> y monta <carpeta-nueva> como
 # MINKA_STORAGE_DIR (ver docs/despliegue.md, «Restaurar»). La base anterior queda intacta.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
-dump="${1:?Uso: scripts/restore.sh <respaldo.dump> <base-nueva> [<archivos.tar.gz> <carpeta-nueva>]}"
+usage='Uso: scripts/restore.sh <respaldo.dump> <base-nueva> [<archivos.tar.gz> <carpeta-nueva>]'
+# Las rutas se toman desde la carpeta de quien llama, antes de pasar a la raíz del repositorio.
+dump="$(realpath -m -- "${1:?$usage}")"
 target="${2:?Falta el nombre de la base nueva}"
-storage="${3:-}"
-storage_dir="${4:-}"
+storage="${3:+$(realpath -m -- "$3")}"
+storage_dir="${4:+$(realpath -m -- "$4")}"
+cd "$(dirname "$0")/.."
 
-[[ "$target" =~ ^[a-z_][a-z0-9_]{0,62}$ ]] || { echo "✗ Nombre de base inválido: usa minúsculas, números y _." >&2; exit 1; }
-[ -s "$dump" ] || { echo "✗ No existe o está vacío: $dump" >&2; exit 1; }
-if [ -n "$storage" ] && [ -z "$storage_dir" ]; then echo "✗ Falta la carpeta donde extraer los archivos." >&2; exit 1; fi
-
-sums="$(dirname "$dump")/minka-$(basename "$dump" .dump | sed 's/^minka-db-//').sha256"
-if [ -f "$sums" ]; then
-    echo "→ Verificando sumas SHA-256"
-    (cd "$(dirname "$dump")" && sha256sum --check --quiet "$(basename "$sums")")
-fi
+fail() { echo "✗ $*" >&2; exit 1; }
 
 env_value() {
     local name="$1" fallback="$2"
@@ -41,12 +40,60 @@ env_value() {
     printf '%s' "$fallback"
 }
 
-echo "→ Creando la base $target y cargando $(basename "$dump")"
+# ─── Todo lo que puede fallar se revisa antes de crear la base ───────────────────────────────────
+[[ "$target" =~ ^[a-z_][a-z0-9_]{0,62}$ ]] || fail "Nombre de base inválido: usa minúsculas, números y _."
+[ -s "$dump" ] || fail "No existe o está vacío: $dump"
+if [ -n "$storage" ]; then
+    [ -n "$storage_dir" ] || fail "Falta la carpeta donde extraer los archivos."
+    [ -s "$storage" ] || fail "No existe o está vacío: $storage"
+    tar -tzf "$storage" > /dev/null || fail "No se puede leer el respaldo de archivos: $storage"
+    [ ! -e "$storage_dir" ] || [ -d "$storage_dir" ] || fail "$storage_dir existe y no es una carpeta."
+    mkdir -p "$storage_dir" 2> /dev/null || fail "No se puede crear la carpeta $storage_dir."
+    [ -r "$storage_dir" ] && [ -w "$storage_dir" ] && [ -x "$storage_dir" ] || fail "No se puede escribir en $storage_dir."
+    [ -z "$(ls -A "$storage_dir")" ] || fail "$storage_dir no está vacía: no se sobrescriben archivos."
+fi
+
+sums="$(dirname "$dump")/minka-$(basename "$dump" .dump | sed 's/^minka-db-//').sha256"
+check_sum() { # Verifica un archivo contra su línea del .sha256, esté en la carpeta que esté.
+    local file="$1" line
+    line="$(awk -v name="$(basename "$file")" '$2 == name { print; exit }' "$sums")"
+    # Sin su línea, el archivo no es de este respaldo (otro día, otro nombre).
+    [ -n "$line" ] || fail "$(basename "$sums") no tiene la suma de $(basename "$file"): ¿es de otro respaldo?"
+    (cd "$(dirname "$file")" && printf '%s\n' "$line" | sha256sum --check --quiet -) || fail "La suma de $(basename "$file") no coincide."
+}
+if [ -f "$sums" ]; then
+    echo "→ Verificando sumas SHA-256"
+    check_sum "$dump"
+    if [ -n "$storage" ]; then check_sum "$storage"; fi
+fi
+
+target_url=""
 if [ -n "${MINKA_RESTORE_DATABASE_URL:-}" ]; then
-    docker run --rm -i -e PGURL="$MINKA_RESTORE_DATABASE_URL" -e TARGET="$target" postgres:16-alpine sh -c '
+    # postgresql://usuario:clave@servidor:puerto[/base][?opciones] → la misma con /<base-nueva>.
+    [[ "$MINKA_RESTORE_DATABASE_URL" =~ ^(postgres(ql)?://[^/?]+)(/[^?]*)?(\?.*)?$ ]] ||
+        fail "MINKA_RESTORE_DATABASE_URL no es una URL postgresql:// válida."
+    server="${BASH_REMATCH[1]}"
+    options="${BASH_REMATCH[4]}"
+    # Un dbname en las opciones manda sobre la ruta: se restauraría en otra base.
+    [[ ! "$options" =~ [?\&]dbname= ]] || fail "Quita dbname= de las opciones de MINKA_RESTORE_DATABASE_URL."
+    target_url="$server/$target$options"
+fi
+
+echo "→ Revisando que el respaldo de la base se pueda leer"
+if [ -n "$target_url" ]; then
+    docker run --rm -i postgres:16-alpine pg_restore --list < "$dump" > /dev/null
+else
+    docker compose exec -T postgres pg_restore --list < "$dump" > /dev/null
+fi || fail "El respaldo de la base está dañado o no es de pg_dump: $dump"
+
+# ─── Restaurar ───────────────────────────────────────────────────────────────────────────────────
+echo "→ Creando la base $target y cargando $(basename "$dump")"
+if [ -n "$target_url" ]; then
+    docker run --rm -i -e PGURL="$MINKA_RESTORE_DATABASE_URL" -e TARGET="$target" -e TARGET_URL="$target_url" \
+        postgres:16-alpine sh -c '
         set -e
         psql "$PGURL" -v ON_ERROR_STOP=1 -qc "CREATE DATABASE \"$TARGET\""
-        pg_restore --no-owner --no-privileges --exit-on-error -d "$(echo "$PGURL" | sed -E "s#/[^/?]*([?].*)?\$#/$TARGET\1#")"
+        pg_restore --no-owner --no-privileges --exit-on-error -d "$TARGET_URL"
     ' < "$dump"
 else
     user="$(env_value POSTGRES_USER minka)"
@@ -55,11 +102,7 @@ else
 fi
 
 if [ -n "$storage" ]; then
-    if [ -d "$storage_dir" ] && [ -n "$(ls -A "$storage_dir")" ]; then
-        echo "✗ $storage_dir no está vacía: no se sobrescriben archivos." >&2; exit 1
-    fi
     echo "→ Extrayendo los archivos en $storage_dir"
-    mkdir -p "$storage_dir"
     tar -C "$storage_dir" -xzf "$storage"
 fi
 echo "✓ Restaurado en la base $target${storage:+ y la carpeta $storage_dir}. La base en uso no cambió."

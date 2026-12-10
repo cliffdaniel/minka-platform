@@ -67,6 +67,12 @@ describe('complaints book', () => {
         assert.equal(checkComplaint({ ...complaint, amount: '1.999' }).errors.amount, complaintErrorMessages.amount);
     });
 
+    it('refuses document types inherited from Object, like constructor', () => {
+        for (const documentType of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+            assert.equal(checkComplaint({ ...complaint, documentType }).errors.documentType, complaintErrorMessages.documentType, documentType);
+        }
+    });
+
     it('asks a minor for the name of a parent or guardian', () => {
         assert.equal(checkComplaint({ ...complaint, minor: '1' }).errors.guardianName, complaintErrorMessages.guardianName);
         const { errors, values } = checkComplaint({ ...complaint, minor: '1', guardianName: 'Luis Quispe' });
