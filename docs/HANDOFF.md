@@ -3,7 +3,16 @@
 Última actualización: 2026-12-09, Claude Code.
 
 ## Última tarea
-**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. Con E4 se cierra el bloque E. Revisado con `/code-review` y publicado en PR encadenados sobre `feat/beta-legal-despliegue-metricas`: minka-backend#5, minka-web#10 y el PR de la plataforma de la rama `feat/beta-fotografos`. Mobile no cambia en este bloque. Nadie los mergea sin el OK del dueño.
+**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. Con E4 se cierra el bloque E. Revisado con `/code-review` y publicado en PR encadenados sobre `feat/beta-legal-despliegue-metricas`. Mobile no cambia en este bloque. **Sin merge:** nadie los mergea sin el OK del dueño.
+
+| PR | Commit | Estado al 2026-12-09 |
+| --- | --- | --- |
+| [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5) | `258dee5d` | Abierto, sin conflictos. El repo no tiene CI propio; lo cubre el CI de minka-platform#11 con este commit. |
+| [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) | `48b3160` | Abierto, sin conflictos. El repo no tiene CI propio; lo cubre el CI de minka-platform#11 con este commit. |
+| [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11) | `dcf432b` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». `dcf432b` es el merge de `feat/beta-legal-despliegue-metricas` con las correcciones del bloque D. |
+
+- **Orden para integrar:** primero la cadena del bloque D (abajo); después minka-backend#5 y minka-web#10; al final minka-platform#11, con las referencias actualizadas a los commits que queden en la rama base de cada submódulo.
+- **Descripciones de los cuatro PR de la plataforma, backend y web actualizadas el 2026-12-09** con las correcciones, los commits y el CI.
 
 - **Tablas nuevas** (`CreatePhotoEarnings1795582000000`, sin cambios destructivos): `photo_ledger_entries` (libro de ganancias: `sale` con venta bruta, comisión, porcentaje y neto copiados del pedido, un movimiento por pedido con índice único; `payout` con el neto en negativo, referencia y quién la registró) y `album_daily_stats` (vistas y búsquedas por dorsal por álbum y día; solo números). La migración copia una vez los pedidos que ya estaban pagados.
 - **Venta en el libro:** `PhotoOrdersTypeorm.markPaid` marca el pago y escribe la venta en una sola sentencia (CTE con `UPDATE … RETURNING` e `INSERT … ON CONFLICT DO NOTHING`): no queda pedido pagado sin movimiento.
@@ -98,12 +107,12 @@ Commits locales: plataforma `44b0b5c`, backend `c9d53800`, web `3f6fc7b` (2026-1
 ### Antes: Beta, Bloque D: legal, despliegue y métricas, en revisión
 **En revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
 
-| PR | Commit | Estado al 2026-12-07 |
+| PR | Commit | Estado al 2026-12-09 |
 | --- | --- | --- |
 | [minka-backend#4](https://github.com/cliffdaniel/minka-backend/pull/4) | `34e366db` | Abierto, sin conflictos. El repo no tiene CI propio. |
 | [minka-web#9](https://github.com/cliffdaniel/minka-web/pull/9) | `4550b0a` | Abierto, sin conflictos. El repo no tiene CI propio. |
 | [minka-mobile#5](https://github.com/cliffdaniel/minka-mobile/pull/5) | `4543aca` | Abierto, sin conflictos. El repo no tiene CI propio. |
-| [minka-platform#10](https://github.com/cliffdaniel/minka-platform/pull/10) | `e41e67d` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): pasaron los dos jobs, «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». |
+| [minka-platform#10](https://github.com/cliffdaniel/minka-platform/pull/10) | `4f70fd7` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): pasaron los dos jobs, «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». `4f70fd7` trae las correcciones del 2026-12-09 (ver abajo); antes estaba en `e41e67d`. |
 
 - **Orden para integrar:**
   1. La cadena anterior: minka-platform#9, minka-backend#3, minka-web#8 y minka-mobile#4.
