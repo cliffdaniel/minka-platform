@@ -16,6 +16,16 @@
 - **Pruebas e2e que cambian:** `photo-orders` y `face-search` borran primero los movimientos del libro (la clave foránea del libro a los pedidos es `RESTRICT`).
 - **No se tocó el perfil deportista** ni Mobile. Sin variables de entorno nuevas.
 - **Decisiones pendientes del dueño:** comisión (10 % por defecto), frecuencia y forma de liquidar, monto mínimo, cómo corregir una liquidación mal anotada y qué pasa con la venta de una foto retirada después de pagada.
+- **Revisión antes del push (2026-12-09).** `/code-review` sobre la plataforma, el backend y la web desde `feat/beta-legal-despliegue-metricas`. Se corrigió en el bloque E:
+  - **Reglas:** «Sub-N», «U-N», «hasta N» y «menores de N» cuentan como categoría con menores hasta N = 23 (una Sub-20 tiene deportistas de 16 y 17 años); «hasta 21 km» ya no cuenta. El plazo de borrado de los datos faciales cuenta desde que termina el evento según `eventEndsAt` (con las fechas de las modalidades); una fecha vacía no lo rompe.
+  - **Procesamiento de fotos:** una foto que tumba el proceso queda «Con error» al vencer su último intento, en lugar de reintentarse cada 10 minutos para siempre. Un error después de `markReady` (borrar el archivo subido, sugerir dorsales) ya no marca la foto como fallida. Si la foto se borró mientras se procesaba, se borran los archivos generados.
+  - **Rostros:** al ocultar una foto por un pedido de retiro o al borrarla, sus rostros se borran del servicio (`FaceSearch.deleteFaces`, Rekognition `DeleteFaces`) y de `photo_faces` en el momento. Rekognition vuelve a crear la colección si otra instancia la borró.
+  - **Límite de selfies:** la búsqueda se reserva antes de llamar al servicio (`FaceStore.reserveSearch` con `pg_advisory_xact_lock` por álbum y conexión); varias a la vez ya no pasan el límite. Una imagen inválida no gasta búsquedas.
+  - **Borrar una foto pedida a la vez:** el borrado no pasa si hay un pedido (`DELETE … WHERE NOT EXISTS` y la llave foránea), con 409 en lugar de 500.
+  - **Ganancias:** las liquidaciones se consultan aparte (`ledger(…, 'payout')`): ya no se pierden las antiguas con más de 5000 movimientos. La lista de pedidos del super administrador ya no trae enlaces de descarga.
+  - **Web:** «Paquete de búsqueda por selfie» en lugar de «Paquete null»; los formularios de álbum y la casilla de términos del pedido conservan lo escrito tras un error; guardar un álbum con la selfie «No disponible» no la apaga; los 400 de una liquidación muestran el motivo por campo; `/pedidos/[id]/acceso` exige un UUID; las subidas con error permanente no se reintentan; un dorsal inválido en un álbum avisa; textos sin un deporte en particular.
+  - **Respaldo:** con `MINKA_STORAGE_PROVIDER=s3`, `scripts/backup.sh` respalda solo la base y avisa que el bucket va aparte; avisa también si el `.tar.gz` sale vacío.
+  - **Quedan para el PR del bloque D (#10), sin tocar aquí:** un `documentType` como `constructor` da 500 en el Libro de Reclamaciones (`isDocumentType` usa `in`); en `restore.sh`, revisar la carpeta de archivos antes de crear la base, verificar solo las sumas de los archivos que se pasan y no depender de que la URL tenga nombre de base.
 - **Siguiente:** solo con el OK del dueño.
 
 ### Antes: Beta, Bloque E3: búsqueda por selfie y pedidos de retiro de fotos

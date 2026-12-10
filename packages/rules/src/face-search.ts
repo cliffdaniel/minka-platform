@@ -4,6 +4,9 @@
  * se borran solos. Los valores que no decidió el dueño son configurables por variables de entorno.
  */
 
+import { eventEndsAt } from './events';
+import type { ManagedEvent } from './events';
+
 type Env = Record<string, string | undefined>;
 
 /** Versión del aviso que acepta quien busca con su selfie. Cambiarla exige aceptarlo de nuevo. */
@@ -65,9 +68,12 @@ export const faceSearchSettingProblems = (env: Env): string[] =>
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** Cuándo se borran los datos faciales: `days` días después del fin del evento (o de su inicio). */
-export const faceDataDeleteAt = (event: { date: Date | string; endDate?: Date | string | null }, days: number) =>
-    new Date(new Date(event.endDate ?? event.date).getTime() + days * DAY_MS);
+/**
+ * Cuándo se borran los datos faciales: `days` días después de que termina el evento (lo último entre
+ * su inicio, su fin y las fechas de sus modalidades; una fecha vacía o inválida no cuenta).
+ */
+export const faceDataDeleteAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities'>, days: number) =>
+    new Date(eventEndsAt(event) + days * DAY_MS);
 
 /**
  * Estado de la búsqueda por selfie de un álbum:
@@ -139,19 +145,24 @@ const plain = (text: string) =>
 /** Palabras que en una categoría deportiva suelen indicar menores de 18 años. Ante la duda, bloquean. */
 const MINOR_WORDS =
     /\b(juvenil(es)?|infantil(es)?|pre-?infantil(es)?|menor(es)?|nin[oa]s?|kids?|junior(s)?|cadete(s)?|escolar(es)?|colegial(es)?|adolescente(s)?|teens?|pre-?juvenil(es)?|benjamin(es)?|alevin(es)?)\b/;
-/** «Sub-16», «U18»: menores de esa edad. */
+/**
+ * Edad tope hasta la que «Sub-N», «U-N», «hasta N» o «menores de N» se tratan como categoría con menores:
+ * una Sub-20 o una U23 no fija edad mínima y puede tener deportistas de 16 o 17 años.
+ */
+const MINOR_CAP_AGE = 23;
+/** «Sub-16», «U18», «U23»: menores de esa edad. */
 const UNDER_AGE = /\b(?:sub|u)[\s-]?(\d{1,2})\b/g;
 /** «12-17», «14 a 17 años», «15 años»; no cuenta distancias como «5-10 km». */
 const AGE_RANGE = /\b(\d{1,2})\s*(?:-|–|a|al|hasta)\s*(\d{1,2})\b(?!\s*(?:k|km|m|mi|millas)\b)/g;
 const SINGLE_AGE = /\b(\d{1,2})\s*anos\b/g;
-const UNDER_LIMIT = /\b(?:menos de|hasta|menores de)\s*(\d{1,2})\b/g;
+const UNDER_LIMIT = /\b(?:menos de|hasta|menores de)\s*(\d{1,2})\b(?!\s*(?:k|km|m|mi|millas)\b)/g;
 
 /** ¿El texto de la categoría parece de menores de 18 años? */
 export const categoryLooksMinor = (category: string): boolean => {
     const text = plain(category);
     if (MINOR_WORDS.test(text)) return true;
-    if ([...text.matchAll(UNDER_AGE)].some((match) => Number(match[1]) <= 18)) return true;
-    if ([...text.matchAll(UNDER_LIMIT)].some((match) => Number(match[1]) <= 18)) return true;
+    if ([...text.matchAll(UNDER_AGE)].some((match) => Number(match[1]) <= MINOR_CAP_AGE)) return true;
+    if ([...text.matchAll(UNDER_LIMIT)].some((match) => Number(match[1]) <= MINOR_CAP_AGE)) return true;
     if ([...text.matchAll(AGE_RANGE)].some((match) => Number(match[1]) < 18)) return true;
     return [...text.matchAll(SINGLE_AGE)].some((match) => Number(match[1]) < 18);
 };

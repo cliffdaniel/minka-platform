@@ -41,7 +41,8 @@ export const eventEndsAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'moda
     Math.max(
         ...[event.date, event.endDate, ...(event.modalities ?? []).flatMap((item) => [item.date, item.endDate])]
             .filter((value): value is string | Date => Boolean(value))
-            .map(toTime),
+            .map(toTime)
+            .filter((time) => Number.isFinite(time)),
     );
 
 /** ¿El evento está cancelado? Un evento cancelado no cuenta en indicadores ni gráficos. */

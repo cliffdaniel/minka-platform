@@ -212,7 +212,8 @@ scripts/backup.sh               # escribe en ./backups (ignorada por Git)
 scripts/backup.sh /ruta/segura  # otra carpeta
 ```
 
-- Escribe `minka-db-<fecha>.dump` (pg_dump en formato custom), `minka-storage-<fecha>.tar.gz` (los logos) y un `.sha256` con sus sumas. Los archivos solo los puede leer el usuario que los creó.
+- Escribe `minka-db-<fecha>.dump` (pg_dump en formato custom), `minka-storage-<fecha>.tar.gz` (los logos y las fotos) y un `.sha256` con sus sumas. Los archivos solo los puede leer el usuario que los creó. Avisa si el `.tar.gz` sale sin ningún archivo.
+- **Con `MINKA_STORAGE_PROVIDER=s3` los archivos no entran en este respaldo:** el script respalda solo la base y lo avisa. El bucket se protege aparte, con versionado de objetos (para recuperar lo borrado) o réplica a otra cuenta o región. Sin eso, una base restaurada tiene álbumes y pedidos pagados cuyas fotos ya no existen.
 - Por defecto lee del compose (servicios `postgres` y `minka-backend`). Para una base administrada: `MINKA_BACKUP_DATABASE_URL=<url> scripts/backup.sh` (usa el `pg_dump` de la imagen `postgres:16-alpine`). Para una carpeta de archivos en el disco: `MINKA_BACKUP_STORAGE_DIR=<carpeta>`.
 - No borra respaldos anteriores: la rotación es una decisión del dueño (ver abajo).
 

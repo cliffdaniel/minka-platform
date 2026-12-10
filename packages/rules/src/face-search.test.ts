@@ -38,6 +38,9 @@ describe('face search status', () => {
     it('counts the retention from the end of the event', () => {
         assert.equal(deleteAt.toISOString(), '2027-05-30T18:00:00.000Z');
         assert.equal(faceDataDeleteAt({ date: '2027-03-01T12:00:00Z' }, 1).toISOString(), '2027-03-02T12:00:00.000Z');
+        const lastModality = { date: '2027-03-01T12:00:00Z', endDate: null, modalities: [{ date: '2027-03-05T07:00:00Z', endDate: null }] };
+        assert.equal(faceDataDeleteAt(lastModality, 1).toISOString(), '2027-03-06T07:00:00.000Z');
+        assert.equal(faceDataDeleteAt({ date: '2027-03-01T12:00:00Z', endDate: '' }, 1).toISOString(), '2027-03-02T12:00:00.000Z');
     });
 
     it('is on only when enabled, without minors, in time and with a provider', () => {
@@ -58,13 +61,13 @@ describe('face search status', () => {
 
 describe('minors', () => {
     it('spots categories for minors, blocking when in doubt', () => {
-        for (const category of ['Juvenil', 'Infantiles', 'Sub-16', 'U18', 'sub 18', 'Niños', 'Kids run', 'Junior', 'Menores de 15', '14 a 17 años', '12-17', '15 años', 'Escolar', 'Cadetes']) {
+        for (const category of ['Juvenil', 'Infantiles', 'Sub-16', 'U18', 'sub 18', 'Niños', 'Kids run', 'Junior', 'Menores de 15', '14 a 17 años', '12-17', '15 años', 'Escolar', 'Cadetes', 'Sub-20', 'U20', 'Sub 23', 'Hasta 20 años']) {
             assert.equal(categoryLooksMinor(category), true, category);
         }
     });
 
     it('leaves adult categories and distances alone', () => {
-        for (const category of ['General', 'Máster', 'Master 40-49', '18-29', '18 a 29 años', 'Sub-20', '10K', '5-10 km', 'Elite', 'Damas', 'Varones 30 años']) {
+        for (const category of ['General', 'Máster', 'Master 40-49', '18-29', '18 a 29 años', 'Sub-25', 'Hasta 21 km', '10K', '5-10 km', 'Elite', 'Damas', 'Varones 30 años']) {
             assert.equal(categoryLooksMinor(category), false, category);
         }
     });
