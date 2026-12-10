@@ -144,9 +144,11 @@ scripts/restore.sh backups/minka-db-<fecha>.dump minka_restaurada \
 ```
 
 - Restaura siempre en una base **nueva**: falla si ya existe y nunca toca la que está en uso. Los archivos se extraen en una carpeta vacía.
-- Verifica las sumas SHA-256 si encuentra el `.sha256`.
+- Antes de crear la base revisa la carpeta de archivos (que sea una carpeta vacía en la que se pueda escribir), que el `.tar.gz` se pueda leer, las sumas, la URL y que el `.dump` se pueda leer (`pg_restore --list`). Si algo de eso falla, no crea nada. Un `.dump` que pasa la revisión y falla a mitad de la carga (por ejemplo, sin espacio en disco) deja la base nueva a medias: bórrala antes de reintentar.
+- Verifica las sumas SHA-256 de los archivos que se le pasan si encuentra el `.sha256` junto al `.dump`, y falla si un archivo no tiene su suma ahí (es de otro respaldo). Para restaurar solo la base basta copiar el `.dump` y el `.sha256`; el `.tar.gz` puede estar en otra carpeta.
+- Las rutas relativas se toman desde la carpeta donde se llama al script.
 - Para pasar a usar lo restaurado: detén la API, apunta `DATABASE_URL` a la base nueva y `MINKA_STORAGE_DIR` (o el volumen) a la carpeta nueva, y arranca. Las migraciones dejan el esquema al día. La base anterior queda intacta hasta que el dueño decida qué hacer con ella.
-- Con una base administrada: `MINKA_RESTORE_DATABASE_URL=<url de una base que permita CREATE DATABASE>`.
+- Con una base administrada: `MINKA_RESTORE_DATABASE_URL=<url de una base que permita CREATE DATABASE>`. La URL puede traer o no el nombre de la base y opciones como `?sslmode=require`: la restauración usa la misma URL con el nombre de la base nueva. No se acepta `dbname=` en las opciones, porque mandaría sobre el nombre de la base.
 
 ### Frecuencia recomendada
 

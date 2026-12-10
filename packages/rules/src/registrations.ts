@@ -112,8 +112,9 @@ export const documentTypeLabels: Record<DocumentType, string> = {
     passport: 'Pasaporte',
 };
 
+/** Solo las claves propias: `in` también acepta las heredadas, como `constructor` o `toString`. */
 export const isDocumentType = (value: unknown): value is DocumentType =>
-    typeof value === 'string' && value in documentTypeLabels;
+    typeof value === 'string' && Object.hasOwn(documentTypeLabels, value);
 
 const documentPatterns: Record<DocumentType, RegExp> = {
     dni: /^\d{8}$/,

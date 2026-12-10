@@ -72,6 +72,7 @@ describe('participant', () => {
         assert.equal(ok.values.documentNumber, '12345678');
         assert.equal(ok.values.emergencyContactPhone, '+56912345678');
 
+        assert.ok(checkParticipant({ ...valid, documentType: 'constructor' }, now).errors.documentType);
         const wrong = checkParticipant({ ...valid, documentType: 'otro', phone: '1', birthDate: '2030-01-01', emergencyContactName: '' }, now);
         assert.deepEqual(Object.keys(wrong.errors).sort(), ['birthDate', 'documentType', 'emergencyContactName', 'phone']);
         assert.ok(checkParticipant({ ...valid, birthDate: '1990-02-30' }, now).errors.birthDate);

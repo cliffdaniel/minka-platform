@@ -6,9 +6,11 @@ Verificado el 2026-12-06 con `npm run verify` (14 de 14) desde la raíz, en la r
 | --- | --- | --- | --- | --- |
 | minka-backend | OK | `npm run build` OK | `npm test` 210/210 y e2e 32/32 (12 suites, incluidas `migrations`, `security` y `metrics`) (2026-12-06) | Migraciones probadas en base vacía, copia de la base local y base creada con `DB_SYNC`: esquema igual a las entidades y sin pérdida de datos. Imagen construida y sana sobre base vacía y sobre una copia restaurada |
 | minka-web | OK | `tsc` y `npm run build` OK | Vitest 37 archivos (190); historias 660/660 (D3, 2026-12-06); Playwright e2e 6/6 del 2026-12-02 (no se volvió a correr) | Imagen construida con `NEXT_PUBLIC_API_URL`, sana, con cabeceras de seguridad; no arranca sin sus variables en producción |
-| packages/rules | OK | `tsc` OK | `node --test` 74/74 | Compartido por backend, web y mobile |
+| packages/rules | OK | `tsc` OK | `node --test` 75/75 (2026-12-09) | Compartido por backend, web y mobile |
 | minka-mobile | OK | `npm run typecheck` OK | `npm test` 574/574 (todas las historias) | Sin revisión en emulador, por pedido del dueño (solo web) |
-| plataforma | — | `docker compose config` OK | Respaldo y restauración probados sobre una base desechable | CI nuevo (`.github/workflows/ci.yml`) aún sin correr en GitHub: falta el secreto `MINKA_SUBMODULES_TOKEN` |
+| plataforma | — | `docker compose config` OK | Respaldo y restauración probados sobre una base desechable; `restore.sh` vuelto a probar el 2026-12-09 tras revisar todo antes de crear la base | CI nuevo (`.github/workflows/ci.yml`) aún sin correr en GitHub: falta el secreto `MINKA_SUBMODULES_TOKEN` |
+
+Correcciones del 2026-12-09 en esta rama (revisión de código): `isDocumentType` ya no acepta claves heredadas como `constructor` (daba 500 en el Libro de Reclamaciones) y `scripts/restore.sh` revisa la carpeta, las sumas, la URL y el `.dump` antes de crear la base. Detalle en HANDOFF.md.
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
