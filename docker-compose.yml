@@ -35,8 +35,34 @@ services:
       DB_SYNC: ${DB_SYNC:-false}
       DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
       MINKA_ADMIN_PASSWORD: ${MINKA_ADMIN_PASSWORD:-}
-      # Archivos subidos (logos de organizadores). Vive en un volumen para sobrevivir a reconstrucciones.
+      # Archivos subidos (logos y fotos). Con «disk» viven en un volumen para sobrevivir a
+      # reconstrucciones; con «s3», en el bucket de las variables S3_*.
       MINKA_STORAGE_DIR: /app/storage
+      MINKA_STORAGE_PROVIDER: ${MINKA_STORAGE_PROVIDER:-disk}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_REGION: ${S3_REGION:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+      MINKA_PHOTO_WORKER_INTERVAL_MS: ${MINKA_PHOTO_WORKER_INTERVAL_MS:-3000}
+      # Venta de fotos (E2). «filename» y «simulated» (de .env.example) solo actúan con
+      # docker-compose.dev.yml; con NODE_ENV=production se ignoran y en un despliegue real lo impiden.
+      MINKA_DOWNLOAD_SECRET: ${MINKA_DOWNLOAD_SECRET:-}
+      MINKA_PHOTO_COMMISSION_PERCENT: ${MINKA_PHOTO_COMMISSION_PERCENT:-}
+      MINKA_BIB_READER: ${MINKA_BIB_READER:-}
+      REKOGNITION_REGION: ${REKOGNITION_REGION:-}
+      REKOGNITION_ACCESS_KEY_ID: ${REKOGNITION_ACCESS_KEY_ID:-}
+      REKOGNITION_SECRET_ACCESS_KEY: ${REKOGNITION_SECRET_ACCESS_KEY:-}
+      MINKA_PAYMENT_PROVIDER: ${MINKA_PAYMENT_PROVIDER:-}
+      # Búsqueda por selfie (E3). «filename» solo actúa con docker-compose.dev.yml.
+      MINKA_FACE_SEARCH: ${MINKA_FACE_SEARCH:-}
+      MINKA_FACE_COLLECTION_PREFIX: ${MINKA_FACE_COLLECTION_PREFIX:-}
+      MINKA_FACE_RETENTION_DAYS: ${MINKA_FACE_RETENTION_DAYS:-}
+      MINKA_FACE_SEARCH_HOURLY_LIMIT: ${MINKA_FACE_SEARCH_HOURLY_LIMIT:-}
+      MINKA_FACE_MATCH_THRESHOLD: ${MINKA_FACE_MATCH_THRESHOLD:-}
+      MINKA_FACE_SEARCH_MAX_RESULTS: ${MINKA_FACE_SEARCH_MAX_RESULTS:-}
+      MINKA_FACE_WORKER_INTERVAL_MS: ${MINKA_FACE_WORKER_INTERVAL_MS:-60000}
       DATABASE_URL: postgresql://${POSTGRES_USER:-minka}:${POSTGRES_PASSWORD:-minka_secret}@postgres:5432/${POSTGRES_DB:-minka_db}
       # Acceso con redes sociales (opcional): cada proveedor se habilita solo con todas sus variables.
       # La API solo entrega códigos a {MINKA_SITE_URL}/auth/{proveedor}/callback y a los orígenes extra.
@@ -104,6 +130,9 @@ services:
       MINKA_SITE_URL: ${MINKA_SITE_URL:-http://localhost:3000}
       # Correo para que los organizadores pidan su cuenta; sin él, la portada no muestra el botón.
       MINKA_CONTACT_EMAIL: ${MINKA_CONTACT_EMAIL:-}
+      # Plazos del aviso de la búsqueda por selfie: los mismos de la API.
+      MINKA_FACE_RETENTION_DAYS: ${MINKA_FACE_RETENTION_DAYS:-}
+      MINKA_FACE_SEARCH_HOURLY_LIMIT: ${MINKA_FACE_SEARCH_HOURLY_LIMIT:-}
       # Misma clave que el backend: la web le manda la IP de quien la usa, firmada con ella.
       MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
       # Datos de la empresa en /terminos, /privacidad y /libro-de-reclamaciones (se leen en cada pedido).

@@ -1,9 +1,111 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-07, Claude Code.
+Última actualización: 2026-12-09, Claude Code.
 
 ## Última tarea
-**Beta, Bloque D: legal, despliegue y métricas, en revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
+**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. Con E4 se cierra el bloque E. Revisado con `/code-review` y publicado en PR encadenados sobre `feat/beta-legal-despliegue-metricas`. Mobile no cambia en este bloque. **Sin merge:** nadie los mergea sin el OK del dueño.
+
+| PR | Commit | Estado al 2026-12-09 |
+| --- | --- | --- |
+| [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5) | `258dee5d` | Abierto, sin conflictos. El repo no tiene CI propio; lo cubre el CI de minka-platform#11 con este commit. |
+| [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) | `48b3160` | Abierto, sin conflictos. El repo no tiene CI propio; lo cubre el CI de minka-platform#11 con este commit. |
+| [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11) | `dcf432b` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». `dcf432b` es el merge de `feat/beta-legal-despliegue-metricas` con las correcciones del bloque D. |
+
+- **Orden para integrar:** primero la cadena del bloque D (abajo); después minka-backend#5 y minka-web#10; al final minka-platform#11, con las referencias actualizadas a los commits que queden en la rama base de cada submódulo.
+- **Descripciones de los cuatro PR de la plataforma, backend y web actualizadas el 2026-12-09** con las correcciones, los commits y el CI.
+
+- **Tablas nuevas** (`CreatePhotoEarnings1795582000000`, sin cambios destructivos): `photo_ledger_entries` (libro de ganancias: `sale` con venta bruta, comisión, porcentaje y neto copiados del pedido, un movimiento por pedido con índice único; `payout` con el neto en negativo, referencia y quién la registró) y `album_daily_stats` (vistas y búsquedas por dorsal por álbum y día; solo números). La migración copia una vez los pedidos que ya estaban pagados.
+- **Venta en el libro:** `PhotoOrdersTypeorm.markPaid` marca el pago y escribe la venta en una sola sentencia (CTE con `UPDATE … RETURNING` e `INSERT … ON CONFLICT DO NOTHING`): no queda pedido pagado sin movimiento.
+- **Liquidaciones a mano:** `POST /api/photo-payouts` (super administrador) revisa con `checkPayout` de `@minka/rules` y vuelve a revisar con el saldo bloqueado (`pg_advisory_xact_lock` por fotógrafo). La e2e manda dos a la vez por más del saldo y entra una sola. No hay edición ni anulación.
+- **Conteos:** `PublicGallery.photos` suma una vista (y, con dorsal, una búsqueda) al pedir la primera página de fotos; si el conteo falla, la galería sigue. Las búsquedas por selfie salen de `face_searches`.
+- **Contrato de API nuevo:** `GET /api/metrics/photographer`, `GET /api/photo-earnings` y `/entries` (`photographerId` para el super admin), `GET /api/events/{id}/photo-sales`, `GET /api/metrics/photos`, `GET` y `POST /api/photo-payouts`. Ninguno devuelve nombre ni correo de compradores. Detalle en FEATURES.md.
+- **`@minka/rules`:** `photo-earnings.ts` (saldo, `solesAmount`, `parseSolesAmount`, `checkPayout`, `payoutOccurredAt`, mensajes).
+- **Web:** «Ganancias» (`/dashboard/ganancias`, fotógrafo) con CSV (`/dashboard/reportes/ganancias-fotos`); «Liquidaciones» (`/dashboard/liquidaciones` y el libro de cada fotógrafo en `/dashboard/liquidaciones/[id]`, super admin); panel del fotógrafo y totales de fotos en Inicio; «Fotos del evento» en el resumen del evento. Componentes nuevos `PhotographerMetricsPanel`, `EarningsView`, `EventPhotoSalesPanel`, `PhotoPlatformPanel`, `PayoutsView` y `PayoutForm`, con historias. `recordPayoutAction` vive en `photo-actions.ts` (con su fixture para Storybook).
+- **Arreglo visto en la demo:** los paneles que pasan columnas (funciones) a `DataTable` o `linkAs` a `Button` deben ser `'use client'`, como `PlatformMetricsPanel`; si no, la página del servidor da 500. Las historias no lo detectan porque en Storybook todo es cliente.
+- **Pruebas e2e que cambian:** `photo-orders` y `face-search` borran primero los movimientos del libro (la clave foránea del libro a los pedidos es `RESTRICT`).
+- **No se tocó el perfil deportista** ni Mobile. Sin variables de entorno nuevas.
+- **Decisiones pendientes del dueño:** comisión (10 % por defecto), frecuencia y forma de liquidar, monto mínimo, cómo corregir una liquidación mal anotada y qué pasa con la venta de una foto retirada después de pagada.
+- **Revisión antes del push (2026-12-09).** `/code-review` sobre la plataforma, el backend y la web desde `feat/beta-legal-despliegue-metricas`. Se corrigió en el bloque E:
+  - **Reglas:** «Sub-N», «U-N», «hasta N» y «menores de N» cuentan como categoría con menores hasta N = 23 (una Sub-20 tiene deportistas de 16 y 17 años); «hasta 21 km» ya no cuenta. El plazo de borrado de los datos faciales cuenta desde que termina el evento según `eventEndsAt` (con las fechas de las modalidades); una fecha vacía no lo rompe.
+  - **Procesamiento de fotos:** una foto que tumba el proceso queda «Con error» al vencer su último intento, en lugar de reintentarse cada 10 minutos para siempre. Un error después de `markReady` (borrar el archivo subido, sugerir dorsales) ya no marca la foto como fallida. Si la foto se borró mientras se procesaba, se borran los archivos generados.
+  - **Rostros:** al ocultar una foto por un pedido de retiro o al borrarla, sus rostros se borran del servicio (`FaceSearch.deleteFaces`, Rekognition `DeleteFaces`) y de `photo_faces` en el momento. Rekognition vuelve a crear la colección si otra instancia la borró.
+  - **Límite de selfies:** la búsqueda se reserva antes de llamar al servicio (`FaceStore.reserveSearch` con `pg_advisory_xact_lock` por álbum y conexión); varias a la vez ya no pasan el límite. Una imagen inválida no gasta búsquedas.
+  - **Borrar una foto pedida a la vez:** el borrado no pasa si hay un pedido (`DELETE … WHERE NOT EXISTS` y la llave foránea), con 409 en lugar de 500.
+  - **Ganancias:** las liquidaciones se consultan aparte (`ledger(…, 'payout')`): ya no se pierden las antiguas con más de 5000 movimientos. La lista de pedidos del super administrador ya no trae enlaces de descarga.
+  - **Web:** «Paquete de búsqueda por selfie» en lugar de «Paquete null»; los formularios de álbum y la casilla de términos del pedido conservan lo escrito tras un error; guardar un álbum con la selfie «No disponible» no la apaga; los 400 de una liquidación muestran el motivo por campo; `/pedidos/[id]/acceso` exige un UUID; las subidas con error permanente no se reintentan; un dorsal inválido en un álbum avisa; textos sin un deporte en particular.
+  - **Respaldo:** con `MINKA_STORAGE_PROVIDER=s3`, `scripts/backup.sh` respalda solo la base y avisa que el bucket va aparte; avisa también si el `.tar.gz` sale vacío.
+  - **Los tres hallazgos del código del bloque D** (`isDocumentType` con `constructor` y dos de `restore.sh`) se corrigieron en la rama del bloque D (minka-platform#10, `4f70fd7`), que se integró aquí con un merge. Ver «Correcciones del 2026-12-09» en la sección del Bloque D.
+- **Siguiente:** revisión de los PR por el dueño; nada más sin su OK.
+
+### Antes: Beta, Bloque E3: búsqueda por selfie y pedidos de retiro de fotos
+Commits locales: plataforma `44b0b5c`, backend `c9d53800`, web `3f6fc7b` (2026-12-08).
+
+- **Tablas nuevas** (`CreateFaceSearch1795581000000`, sin cambios destructivos): `photo_faces` (foto + id del rostro del proveedor; nunca vectores), `face_searches` (álbum, huella HMAC de la IP, versión del aviso, resultado y cantidad), `face_data_deletions` (motivo, fotos y rostros borrados) y `photo_removal_requests`. `album_photos` suma `hiddenAt`, `hiddenById`, `facesIndexedAt`, `faceCount` y `faceIndexAttempts`; `photo_albums`, `faceCollectionAt`.
+- **Puerto nuevo `FaceSearch`** (`MINKA_FACE_SEARCH`): `none`, `filename` (falso determinista: lee `rostro-ana` del nombre; ignorado en producción) y `rekognition` (colección por álbum, `IndexFaces` y `SearchFacesByImage`; nunca probado contra AWS). Trabajo programado `FaceWorker` dentro de la API: indexa y borra (vencido, apagado o con menores) y registra cada borrado.
+- **La selfie no se guarda:** pasa en flujo de la web a la API, se procesa en memoria y se descarta. La búsqueda firma las fotos encontradas (`matchToken`, 2 horas) para comprar el paquete con `faceMatch`.
+- **Menores:** casilla «Incluye participantes menores de 18 años» por modalidad (`includesMinors` en `POST/PUT /api/events`; al editar, omitirlo conserva el valor) y detección por texto de la categoría o del nombre (`@minka/rules` `modalitiesIncludeMinors`). Con menores, la selfie queda apagada y bloqueada.
+- **Fotos retiradas:** el super administrador oculta una foto desde «Reclamos de fotos»; deja de verse, venderse, buscarse y descargarse, también en pedidos pagados (`removed` en cada foto del pedido; la descarga responde 410).
+- **Contrato de API que cambia:** el álbum del panel trae `faceSearch` y `photos.hidden`; cada foto, `hiddenAt` y `facesIndexed`; el álbum público, `selfie`; `POST /api/photo-orders` acepta `faceMatch` y responde 410 si venció. Endpoints nuevos: `POST /api/photo-albums/{id}/face-search`, `POST /api/photos/{id}/removal-requests` y `/api/photo-removal-requests` (listar, `hide`, `dismiss`). Detalle en FEATURES.md.
+- **`@minka/rules`:** `face-search.ts` (ajustes por entorno, estado, mensajes, aviso `2026-12-08`, detección de menores) y `photo-removals.ts`. `eventFormValues` lleva `includesMinors`.
+- **Web:** `/eventos/[id]/fotos/[albumId]/selfie` (aviso con casilla sin marcar y, recién al aceptar, la selfie) con su route handler `…/selfie/buscar`; «Buscar con selfie» en la galería; «Pedir que quiten esta foto» en la vista grande; `/busqueda-por-selfie` (aviso legal); `/dashboard/reclamos-fotos` («Reclamos de fotos», super administrador); estado de la selfie y bloqueo por menores en el álbum del panel; «Retirada» en la cuadrícula y en el pedido. Componentes nuevos `SelfieSearchView`, `PhotoRemovalForm` y `PhotoRemovalsTable`, con historias. `requestPhotoRemoval` vive en `photo-removals.api.ts` (solo servidor): `photos.api.ts` también lo usan componentes de cliente y no puede importar `next/headers`.
+- **Arreglo en la e2e:** `UPDATE … RETURNING` por `DataSource.query` devuelve `[filas, cantidad]` en PostgreSQL; la toma de fotos a indexar lo envuelve en un CTE con `SELECT`, como la cola de procesamiento.
+- **Docker y variables:** `.env.example` trae `MINKA_FACE_SEARCH=filename` para desarrollo; `docker-compose.yml` pasa las variables vacías (la API y la web) y el contenedor queda `healthy` sin selfie. Tabla, dónde viven los datos faciales y costo estimado en [despliegue.md](despliegue.md#búsqueda-por-selfie-y-datos-faciales).
+- **No se tocó el perfil deportista** ni Mobile. **La política de privacidad no cambió** (dice que no se usa reconocimiento facial: cierto mientras la selfie esté apagada en producción).
+- **Sin verificar:** Rekognition real (colecciones, región `sa-east-1`), SMTP real de los avisos de retiro y Mobile.
+- **Límites conocidos:** el falso guarda las colecciones en memoria (se pierden al reiniciar la API); el vector de una foto retirada sigue en la colección hasta que esta se borra; el registro de búsquedas y de borrados no se borra solo.
+- **Decisiones pendientes del dueño:** usar o no la selfie, proveedor y región (los datos salen del país), revisión legal del aviso y de la privacidad (subir `LEGAL_VERSION`), plazo de 90 días, umbral 90 %, 5 búsquedas por hora, 50 resultados, política de menores y conservación de los registros.
+
+### Antes: Beta, Bloque E2: galería pública, dorsales y pedidos de fotos
+**Beta, Bloque E2** (2026-12-08). Commits locales: plataforma `703a99a`, backend `06fcd82d`, web `409c507`.
+
+- **Tablas nuevas** (`CreatePhotoOrders1795580000000`, sin cambios destructivos): `photo_bibs` (foto + dorsal, `source` `suggested` o `confirmed`), `photo_orders` (montos congelados, comisión, versión de los términos, hash de la clave del comprador, pago y vencimiento de descargas), `photo_order_items` y `photo_downloads` (cada intento con su resultado). `album_photos.bibsCheckedAt`. Las FK a álbum y foto son `RESTRICT`: una foto en un pedido no se borra (409).
+- **Puertos nuevos con adaptador falso y determinista:**
+  - `BibReader` (`MINKA_BIB_READER`): `none`, `filename` (lee `dorsal-123` del nombre; ignorado en producción) y `rekognition` (`@aws-sdk/client-rekognition`, nunca probado contra AWS real).
+  - `PaymentPort` (`MINKA_PAYMENT_PROVIDER`): sin cobro (producción) o `simulated` (solo desarrollo, desde «Pedidos de fotos» del super administrador).
+  - Enlaces de descarga firmados con HMAC (`MINKA_DOWNLOAD_SECRET`, obligatoria en un despliegue real; en el ensayo local `make up` se usa una de desarrollo). 7 días y 10 descargas por foto, con `FOR UPDATE` sobre el pedido para que dos descargas a la vez no pasen el límite.
+- **Contrato de API que cambia:**
+  - `GET /api/albums` y `/api/albums/{id}` traen `sales: { orders, total }`; cada foto, `bibs` y `bibsCheckedAt`. `GET /api/albums/{id}/photos` acepta `review=pending`.
+  - `DELETE` de una foto en un pedido responde 409.
+  - Endpoints nuevos: galería pública (`/api/events/{id}/photo-albums`, `/api/photo-albums/{id}[/photos]`), dorsales (`PUT …/photos/{photoId}/bibs`), vista previa del panel y `/api/photo-orders` (crear, ver con `X-Order-Token`, listar, pago simulado, descargar). Detalle en FEATURES.md.
+- **`@minka/rules`:** `photo-orders.ts` (dorsales, comisión y montos al céntimo, comprador, términos de compra `2026-12-08`, límites de descarga y mensajes).
+- **Web:**
+  - Públicas: `/eventos/[id]/fotos`, `/eventos/[id]/fotos/[albumId]`, `/pedidos/[id]`, `/pedidos/descarga` y `/terminos-de-compra-de-fotos`. «Ver fotos» en el detalle del evento solo con álbumes publicados.
+  - Panel: `/dashboard/fotos/[id]/dorsales` (fotógrafo) y `/dashboard/pedidos-fotos` (super administrador).
+  - Route handlers: `/pedidos/[id]/acceso` (cookie `httpOnly` por pedido), `/pedidos/[id]/fotos/[photoId]` (descarga en flujo) y `/dashboard/fotos/[id]/vista-previa/[photoId]`.
+  - Componentes de producto en `Photos/`: `EventPhotosView`, `AlbumGallery`, `PhotoCheckoutForm`, `PhotoOrderView`, `DownloadProblemView`, `BibTagger` y `PhotoOrdersTable`, con historias.
+- **Arreglo compartido:** `Input` importa su propio `fields.css`. Antes solo lo cargaba el layout del panel, así que en las páginas públicas (también el Libro de Reclamaciones del Bloque D1) los campos salían sin borde. Las fechas de los pedidos usan reloj de 24 horas: «a. m.» se escribe distinto en Node y en el navegador y rompía la hidratación.
+- **Docker y variables:** `.env.example` trae `MINKA_BIB_READER=filename` y `MINKA_PAYMENT_PROVIDER=simulated` para desarrollo; `docker-compose.yml` las pasa vacías por defecto (corre con `NODE_ENV=production`). Tabla en [despliegue.md](despliegue.md).
+- **No se tocó el perfil deportista** ni Mobile.
+- **Sin verificar:** Rekognition y un cobro real (no hay proveedor), un bucket S3 real y el envío de correo por SMTP.
+- **Decisiones pendientes del dueño:** comisión (10 % por defecto), proveedor de cobro y medios de pago, devoluciones, si se paga la lectura automática de dorsales, revisión legal de los términos de compra, retención de las originales y proveedor y región del bucket.
+
+### Antes: Beta, Bloque E1: fotógrafos, álbumes y subida de fotos
+(2026-12-07). Rama `feat/beta-fotografos` en la plataforma, `minka-backend` y `minka-web`, creada desde `feat/beta-legal-despliegue-metricas`. Con commits locales, sin push ni PR.
+
+- **Rol nuevo `photographer`** (migración `AddPhotographerRole1795578000000`, `ALTER TYPE … ADD VALUE IF NOT EXISTS`). Se crea solo por invitación del super administrador (`POST /api/users/photographers`), con el mismo enlace de 7 días que los organizadores. `INVITED_ROLES` (backend) e `InvitedRole` (web) reúnen los dos roles invitados.
+- **Contrato de API que cambia para otros clientes:**
+  - `POST /api/auth/invitations/check` responde también `role`. La web la usa para el texto de la activación.
+  - Reenviar, desactivar y reactivar aceptan fotógrafos. La negativa interna `not_organizer` pasó a `not_invited`; el HTTP sigue siendo 409.
+  - **Mobile no conoce el rol:** un fotógrafo que entra a la app lo ve como deportista, y la API le niega lo que no es suyo. Queda para cuando se decida llevar fotos a Mobile.
+- **Tablas nuevas** (`CreatePhotoAlbums1795579000000`, sin cambios destructivos): `photographer_profiles`, `photo_albums` y `album_photos`. La cola de procesamiento vive en `album_photos` (`status`, `attempts`, `claimedAt`) y se toma con `FOR UPDATE SKIP LOCKED`. El trabajador (`PhotoWorker`) corre dentro de la API cada `MINKA_PHOTO_WORKER_INTERVAL_MS`; en pruebas está apagado.
+- **Puertos con adaptador falso y determinista:**
+  - `FileStorage`: disco o S3 por `MINKA_STORAGE_PROVIDER`. El adaptador S3 se probó con un cliente falso, nunca con un bucket real.
+  - `PhotoProcessor`: `sharp` en la app, falsos en las pruebas unitarias.
+  - Ninguna prueba necesita credenciales.
+- **Web:**
+  - Pantallas: `/dashboard/fotos` (lista por rol), `/dashboard/fotos/nuevo`, `/dashboard/fotos/[id]` (subida, precios, publicar, cuadrícula), `/dashboard/perfil-fotografo` y la página pública `/fotografos/[id]`.
+  - Route handlers `…/subir` y `…/miniaturas/[photoId]`: reenvían la foto en flujo y piden la miniatura con el token de la cookie.
+  - Componentes de catálogo nuevos (solo Web): `Dropzone` y `UploadList`.
+  - «Nuevo evento» y las páginas de eventos del panel ahora son solo de organizador y super administrador (`publishesEvents`). Antes se abrían a todo lo que no fuera deportista.
+- **Docker:** la imagen de la API instala `fontconfig` y `font-dejavu` para el texto de la marca de agua. Construida el 2026-12-07.
+- **No se tocó el perfil deportista** (lo desarrolla Mario Zárate).
+- **Decisiones pendientes del dueño:**
+  - la comisión de Minka (10 % por defecto, para E2);
+  - cuánto tiempo se guardan las originales, y la región y el proveedor del bucket;
+  - el rostro y los menores de edad (E3).
+
+### Antes: Beta, Bloque D: legal, despliegue y métricas, en revisión
+**En revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
 
 | PR | Commit | Estado al 2026-12-09 |
 | --- | --- | --- |
@@ -22,7 +124,7 @@
 - **Correcciones del 2026-12-09** (hallazgos de `/code-review` de la rama E sobre código de este bloque):
   - `isDocumentType` (`@minka/rules`) acepta solo las claves propias: un `documentType` como `constructor` daba 500 en el Libro de Reclamaciones (`CreateComplaintDto` solo valida que sea texto); ahora es un error del campo. La inscripción ya respondía 400 por el `@IsIn` de su DTO. Prueba en `legal.test.ts` y `registrations.test.ts`.
   - `scripts/restore.sh` revisa antes de crear la base la carpeta de archivos (carpeta vacía y con permiso de escritura), el `.tar.gz`, las sumas (falla si un archivo no tiene la suya), la URL (sin `dbname=` en las opciones) y que el `.dump` se pueda leer (`pg_restore --list`). Verifica solo los archivos que se pasan, toma las rutas relativas desde donde se llama y arma la URL de la base nueva aunque la original no traiga nombre de base. Probado con un `docker` falso (diez casos) y con una restauración real, con rutas relativas, en una base desechable: 35 cuentas y 124 eventos, igual que la base en uso.
-- **PR que salen de esta rama** (bloque E, fotógrafos y venta de fotos, abiertos el 2026-12-09 contra `feat/beta-legal-despliegue-metricas`): [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5), [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) y [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11), con el CI en verde. Su estado está en el HANDOFF de la rama `feat/beta-fotografos`. Si esta rama avanza, se integra en `feat/beta-fotografos` con un merge.
+- **PR que salen de esta rama** (bloque E, fotógrafos y venta de fotos, abiertos el 2026-12-09 contra `feat/beta-legal-despliegue-metricas`): [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5), [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) y [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11), con el CI en verde. Su estado está arriba, en «Última tarea». Si la rama del bloque D avanza, se integra en `feat/beta-fotografos` con un merge.
 - **Pendiente:** revisión del dueño y merge. `/steward` (seguimiento de los PR) lo inicia el dueño.
 
 ### Antes: Beta, Bloque D3: métricas y reportes

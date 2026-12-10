@@ -50,7 +50,24 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_ALLOWED_ORIGINS` | Orígenes del navegador que pueden llamar a la API, separados por comas. Vacía: solo el de `MINKA_SITE_URL` | No | `https://tu-dominio,https://www.tu-dominio` |
 | `MINKA_ENABLE_DOCS` | `true` publica Swagger (`/api/docs`) en producción. Apagado por defecto | No | `true` |
 | `MINKA_PROXY_KEY` | Clave compartida con la web, de al menos 32 caracteres. La web firma con ella la IP de cada persona; sin ella, todos comparten la IP del servidor de la web y el límite de intentos sería uno solo para todos. Genera una con `openssl rand -hex 32` | Sí | `<64 caracteres hex>` |
-| `MINKA_STORAGE_DIR` | Carpeta de los archivos subidos (logos). Debe sobrevivir a los redespliegues (volumen) | No (`./storage`; en la imagen, `/app/storage`) | `/app/storage` |
+| `MINKA_STORAGE_PROVIDER` | Dónde se guardan los archivos subidos (logos y fotos): `disk` (la carpeta de `MINKA_STORAGE_DIR`) o `s3` (un bucket compatible con S3, con las variables `S3_*`). Ver [Almacenamiento de fotos](#almacenamiento-de-fotos) | No (`disk`) | `s3` |
+| `MINKA_STORAGE_DIR` | Carpeta de los archivos subidos con `disk`. Debe sobrevivir a los redespliegues (volumen) | No (`./storage`; en la imagen, `/app/storage`) | `/app/storage` |
+| `S3_BUCKET`, `S3_REGION` | Bucket y región. Con `MINKA_STORAGE_PROVIDER=s3` son obligatorias: sin ellas la API no arranca en producción | Con `s3` | `minka-fotos`, `sa-east-1` |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Credenciales de un usuario que solo puede leer, escribir y borrar en ese bucket | Con `s3` | `<id>`, `<secreto>` |
+| `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | Solo para un servicio compatible que no es AWS (Cloudflare R2, MinIO…): su dirección y `true` si pide rutas en lugar de subdominios | No | `https://<cuenta>.r2.cloudflarestorage.com` |
+| `MINKA_PHOTO_WORKER_INTERVAL_MS` | Cada cuánto busca la API fotos por procesar (marca de agua, miniatura). `0` lo apaga (las pruebas lo apagan solas) | No (3000) | `3000` |
+| `MINKA_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
+| `MINKA_PHOTO_COMMISSION_PERCENT` | Comisión de Minka por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. **Decisión pendiente del dueño** | No (10) | `10` |
+| `MINKA_BIB_READER` | Lectura automática de dorsales: `none` o `rekognition`. `filename` es un lector falso de desarrollo y la API no arranca con él en producción. Lo leído queda «sugerido» hasta que el fotógrafo lo confirma | No (`none`) | `rekognition` |
+| `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de Amazon Rekognition, compartidas por la lectura de dorsales y la búsqueda por selfie. El usuario solo debe poder llamar lo que se use: `rekognition:DetectText` (dorsales) y `CreateCollection`, `IndexFaces`, `SearchFacesByImage` y `DeleteCollection` sobre colecciones `minka-album-*` (selfie). La región decide dónde viven los datos faciales ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)) | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
+| `MINKA_FACE_SEARCH` | Búsqueda de fotos por selfie: `none` o `rekognition`. `filename` es un falso de desarrollo (lee «rostro-ana» del nombre del archivo) y la API no arranca con él en producción. Sin servicio, ningún álbum ofrece la selfie | No (`none`) | `rekognition` |
+| `MINKA_FACE_COLLECTION_PREFIX` | Prefijo de las colecciones de rostros (una por álbum: `<prefijo>-album-<id>`). Distinto por ambiente si comparten cuenta | No (`minka`) | `minka-prod` |
+| `MINKA_FACE_RETENTION_DAYS` | Días después del evento en que se borran los datos faciales de cada álbum. **Decisión pendiente del dueño** | No (90) | `90` |
+| `MINKA_FACE_SEARCH_HOURLY_LIMIT` | Búsquedas por selfie por hora desde una misma IP en un mismo álbum | No (5) | `5` |
+| `MINKA_FACE_MATCH_THRESHOLD` | Similitud mínima (80 a 100 %) para que una foto cuente como de la persona | No (90) | `90` |
+| `MINKA_FACE_SEARCH_MAX_RESULTS` | Fotos que devuelve, como máximo, una búsqueda | No (50) | `50` |
+| `MINKA_FACE_WORKER_INTERVAL_MS` | Cada cuánto se indexan rostros de fotos nuevas y se borran los datos vencidos; `0` lo apaga (no se borra nada) | No (60000) | `60000` |
+| `MINKA_PAYMENT_PROVIDER` | Cobro de los pedidos de fotos. Todavía no hay cobro real: sin valor, los pedidos quedan pendientes. `simulated` (solo desarrollo; la API no arranca con él en producción) deja marcarlos pagados desde «Pedidos de fotos» | No | — |
 | `MINKA_MAIL_PROVIDER` | `smtp` en producción. `log` solo sirve para desarrollo | Sí (`smtp`) | `smtp` |
 | `MINKA_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Minka <no-responder@tu-dominio>` |
 | `SMTP_HOST` | Servidor SMTP del proveedor ([Correo](#correo-smtp)) | Sí | `smtp.proveedor.example` |
@@ -78,6 +95,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_PROXY_KEY` | La misma clave de la API | Sí | `<la misma de la API>` |
 | `MINKA_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@tu-dominio` |
 | `MINKA_COMPANY_*`, `MINKA_PRIVACY_EMAIL` | Las mismas cuatro de la API, para `/terminos`, `/privacidad` y `/libro-de-reclamaciones`. Se leen en cada pedido | No (avisa) | — |
+| `MINKA_FACE_RETENTION_DAYS`, `MINKA_FACE_SEARCH_HOURLY_LIMIT` | Los mismos valores de la API, para que el aviso `/busqueda-por-selfie` diga los plazos vigentes | No (90 y 5) | `90` |
 | `PORT` | Puerto del servidor de la web | No (3000) | `3000` |
 
 ### Solo para `docker-compose.yml`
@@ -92,6 +110,68 @@ La app móvil no usa variables de entorno: su API y su sitio van en `minka-mobil
 ### Ensayo local de las imágenes
 
 `make up` levanta las imágenes de producción con `MINKA_SITE_URL=http://localhost:3000`. En ese caso (la web en localhost), la API y la web no se detienen por lo que les falte: lo muestran como aviso, con el título «Ensayo local», para que se pueda probar el stack completo sin un proveedor de correo. En esa configuración los correos no se envían. En cualquier otra dirección, la falta de una variable obligatoria impide arrancar.
+
+## Almacenamiento de fotos
+
+Los fotógrafos suben sus fotos a un álbum (Bloque E1). Cada foto queda en cuatro rutas del almacenamiento:
+
+| Ruta | Qué es | Quién la ve | Peso típico |
+| --- | --- | --- | --- |
+| `albums/{albumId}/incoming/{photoId}` | Lo que subió el fotógrafo, tal cual. Se borra al terminar de procesarla | Nadie | El de la cámara (hasta 25 MB) |
+| `albums/{albumId}/original/{photoId}.jpg` | La original, girada según su EXIF, sin ubicación GPS y con la hora de captura. Es la que se entregará al comprador (Bloque E2) | Nadie por ahora: es privada | 5 a 10 MB (24 MP) |
+| `albums/{albumId}/preview/{photoId}.jpg` | Vista previa de 1280 px, calidad 70, con marca de agua «minka.pe · fotógrafo» | Público, si el álbum está publicado | 150 a 250 KB |
+| `albums/{albumId}/thumb/{photoId}.jpg` | Miniatura de 400 px con la misma marca de agua | Público si está publicado; en borrador, solo el panel | 25 a 40 KB |
+
+El procesamiento corre dentro de la API, con una cola en PostgreSQL (`FOR UPDATE SKIP LOCKED`, sin Redis): varias instancias pueden trabajar a la vez sin tomar la misma foto. Usa `sharp`, y la marca de agua necesita una fuente instalada: la imagen de la API instala `fontconfig` y `font-dejavu`. Si se despliega sin Docker, instala una fuente DejaVu o la marca de agua sale sin texto.
+
+**Con `disk`** (el valor por defecto) todo va a `MINKA_STORAGE_DIR`: sirve con una sola instancia y un volumen persistente que entre en el respaldo. **Con varias instancias, o un hosting sin disco persistente, usa `s3`.** No hace falta migrar nada para empezar con `s3`, pero las fotos que ya estaban en disco no se copian solas.
+
+**La web reenvía las fotos.** El navegador sube cada foto a la web (`/dashboard/fotos/{id}/subir`), que la pasa en flujo a la API con el token de la sesión. Si hay un proxy delante (nginx, el balanceador del hosting), debe aceptar cuerpos de al menos 26 MB en la web y en la API (en nginx, `client_max_body_size 30m;`).
+
+### Volumen y costo estimado
+
+Estimación para planificar, no una cotización: los precios son los de lista de Amazon S3 Standard a diciembre de 2026 y cambian por región y en el tiempo. Revísalos en la calculadora del proveedor antes de decidir.
+
+| Supuesto | Valor |
+| --- | --- |
+| Fotos por evento grande | 2000 |
+| Original guardada | 7 MB |
+| Vista previa y miniatura | 0,25 MB |
+| Total por evento | unos 14,5 GB |
+
+| Región | Guardar 1 evento al mes | Guardar 50 eventos (725 GB) al mes | Transferencia a internet por GB |
+| --- | --- | --- | --- |
+| `us-east-1` (Virginia) | unos US$ 0,33 | unos US$ 17 | unos US$ 0,09 |
+| `sa-east-1` (São Paulo) | unos US$ 0,59 | unos US$ 29 | unos US$ 0,15 |
+
+La transferencia depende de las visitas: 10 000 vistas previas son unos 2,5 GB. Lo que más pesa son las originales, así que el costo lo decide **cuánto tiempo se guardan**, que todavía no está decidido (ver [Pendientes](#pendientes-que-dependen-del-dueño)). Un servicio compatible sin costo de salida, como Cloudflare R2, cambia sobre todo el costo de transferencia; se usa con `S3_ENDPOINT`.
+
+## Búsqueda por selfie y datos faciales
+
+Un deportista puede encontrar sus fotos en **un** álbum con una selfie (Bloque E3), si el fotógrafo la encendió y el evento no tiene categorías de menores. Los datos faciales son datos sensibles: esto es lo que hace hoy el código.
+
+| Dato | Dónde vive | Cuánto tiempo |
+| --- | --- | --- |
+| La selfie | En ningún lado. La web la pasa en flujo a la API, que la procesa en memoria (reducida a 1600 px) y la envía a Rekognition `SearchFacesByImage`, que no la guarda. No se escribe en disco, en el almacenamiento ni en los registros | Lo que dura la búsqueda |
+| Vectores de los rostros de las fotos | En la **colección de Rekognition del álbum** (`<prefijo>-album-<id>`), en la región de `REKOGNITION_REGION`. Son vectores, no imágenes | Hasta el borrado: `MINKA_FACE_RETENTION_DAYS` días después del fin del evento, al apagar la selfie, si el evento pasa a tener menores o si se borra el álbum |
+| Qué rostro está en qué foto | Tabla `photo_faces` (id de la foto, id del rostro de Rekognition, álbum). Ningún vector en nuestra base | Igual que la colección |
+| Cada búsqueda | Tabla `face_searches`: álbum, versión del aviso aceptada, resultado, cuántas fotos encontró y una **huella HMAC de la IP** (no la IP), para el límite por hora | Sin borrado automático (decisión pendiente) |
+| Cada borrado | Tabla `face_data_deletions` (motivo, fotos y rostros) y una línea en el registro de la API (`Rostros`) | Sin borrado automático |
+
+**Los datos salen del país.** Rekognition no tiene región en el Perú. La más cercana es São Paulo (`sa-east-1`), pero no está confirmado que tenga las operaciones de colecciones de rostros: hay que verificarlo en la lista de regiones de Amazon antes de elegir; si no, `us-east-1`. En cualquier caso es una **transferencia internacional de datos biométricos y debe revisarla un abogado** antes de encender la selfie en producción (también el aviso `docs/legal/busqueda-por-selfie.md` y la política de privacidad, que hoy dice que no se usa reconocimiento facial).
+
+El trabajo programado (`MINKA_FACE_WORKER_INTERVAL_MS`) corre dentro de la API: indexa las fotos nuevas de los álbumes con la selfie activa (`IndexFaces`, hasta tres intentos por foto) y borra las colecciones vencidas, apagadas o de eventos con menores. Si no hay servicio configurado, no borra nada y espera a que vuelva. Una foto retirada por un pedido de retiro deja de salir en las búsquedas en el momento, pero su vector sigue en la colección hasta que esta se borre.
+
+### Costo estimado de la selfie
+
+Cálculo propio para planificar, no una cotización: precios de lista de Rekognition del primer tramo en `us-east-1` según fuentes de terceros de 2025 (US$ 0,001 por imagen en `IndexFaces` y en `SearchFacesByImage`; US$ 0,00001 por rostro guardado al mes). La página oficial de precios no se pudo consultar: confírmalos en la calculadora de Amazon y en la región que se elija.
+
+| Álbum de 5000 fotos con 3000 búsquedas | Costo |
+| --- | --- |
+| Indexar 5000 fotos | unos US$ 5,00 |
+| 3000 búsquedas | unos US$ 3,00 |
+| Guardar unos 15 000 rostros (3 por foto) | unos US$ 0,15 al mes; US$ 0,45 en 90 días |
+| **Total** | **unos US$ 8,45 por álbum** |
 
 ## Seguridad de la API
 
@@ -132,7 +212,8 @@ scripts/backup.sh               # escribe en ./backups (ignorada por Git)
 scripts/backup.sh /ruta/segura  # otra carpeta
 ```
 
-- Escribe `minka-db-<fecha>.dump` (pg_dump en formato custom), `minka-storage-<fecha>.tar.gz` (los logos) y un `.sha256` con sus sumas. Los archivos solo los puede leer el usuario que los creó.
+- Escribe `minka-db-<fecha>.dump` (pg_dump en formato custom), `minka-storage-<fecha>.tar.gz` (los logos y las fotos) y un `.sha256` con sus sumas. Los archivos solo los puede leer el usuario que los creó. Avisa si el `.tar.gz` sale sin ningún archivo.
+- **Con `MINKA_STORAGE_PROVIDER=s3` los archivos no entran en este respaldo:** el script respalda solo la base y lo avisa. El bucket se protege aparte, con versionado de objetos (para recuperar lo borrado) o réplica a otra cuenta o región. Sin eso, una base restaurada tiene álbumes y pedidos pagados cuyas fotos ya no existen.
 - Por defecto lee del compose (servicios `postgres` y `minka-backend`). Para una base administrada: `MINKA_BACKUP_DATABASE_URL=<url> scripts/backup.sh` (usa el `pg_dump` de la imagen `postgres:16-alpine`). Para una carpeta de archivos en el disco: `MINKA_BACKUP_STORAGE_DIR=<carpeta>`.
 - No borra respaldos anteriores: la rotación es una decisión del dueño (ver abajo).
 
@@ -193,7 +274,7 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 1. **Dominio:** comprarlo y definir las direcciones, por ejemplo `tu-dominio` para la web y `api.tu-dominio` para la API. Con eso se completan `MINKA_SITE_URL`, `NEXT_PUBLIC_API_URL` y `MINKA_MAIL_FROM`.
 2. **Hosting de contenedores con HTTPS:** dónde corren la API y la web, quién emite y renueva los certificados, y dónde se guardan los secretos.
 3. **Base de datos administrada (PostgreSQL 16)** o, si es en el mismo servidor, un volumen con respaldos fuera de él. Definir si tiene recuperación a un punto en el tiempo.
-4. **Almacenamiento de archivos:** hoy los logos van al disco del backend. Sirve con una sola instancia y un volumen persistente. Con varias instancias o un hosting sin disco persistente hace falta un almacenamiento compartido, por ejemplo uno compatible con S3. Eso es un adaptador nuevo y necesita tu aprobación.
+4. **Almacenamiento de archivos:** logos y fotos van al disco del backend (`disk`) o a un bucket compatible con S3 (`s3`, desde el Bloque E1). Elegir proveedor y región, crear el bucket privado y un usuario que solo acceda a él, y decidir **cuánto tiempo se guardan las originales** de las fotos: es lo que define el costo (ver [Volumen y costo estimado](#volumen-y-costo-estimado)).
 5. **Proveedor de correo:** elegirlo (la recomendación es Resend), verificar el dominio con SPF, DKIM y DMARC, y crear las credenciales SMTP.
 6. **Secretos de producción:** generar `MINKA_PROXY_KEY`, la contraseña de PostgreSQL y, si se usa, `MINKA_ADMIN_PASSWORD`, y guardarlos en el gestor del hosting.
 7. **Destino de los respaldos y quién los programa:** dónde se copian (fuera del servidor) y el cron diario (ver [Frecuencia recomendada](#frecuencia-recomendada)).
@@ -202,3 +283,5 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 10. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
 11. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
 12. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://tu-dominio/auth/<proveedor>/callback`.
+13. **Venta de fotos (Bloque E2):** la comisión (`MINKA_PHOTO_COMMISSION_PERCENT`, hoy 10 % por defecto), el proveedor de cobro (hoy no hay: los pedidos quedan pendientes), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
+14. **Búsqueda por selfie (Bloque E3):** si se usa y con qué proveedor y región ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (hoy la selfie queda apagada y bloqueada) y cuánto se guardan los registros de búsquedas y de borrados.

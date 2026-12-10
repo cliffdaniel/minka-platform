@@ -12,3 +12,8 @@ export * from './social';
 export * from './time';
 export * from './legal';
 export * from './metrics';
+export * from './photos';
+export * from './photo-orders';
+export * from './face-search';
+export * from './photo-removals';
+export * from './photo-earnings';
