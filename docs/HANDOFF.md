@@ -3,7 +3,7 @@
 Última actualización: 2026-12-09, Claude Code.
 
 ## Última tarea
-**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. E3 y E4 tienen commits locales (E3: plataforma `44b0b5c`, backend `c9d53800`, web `3f6fc7b`; E4: backend `47aeb827`, web `659f7d3` y el commit de la plataforma que los referencia); **nada está publicado: sin push y sin PR**. Con E4 se cierra el bloque E; el push y el PR esperan el OK del dueño.
+**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. Con E4 se cierra el bloque E. Revisado con `/code-review` y publicado en PR encadenados sobre `feat/beta-legal-despliegue-metricas`: minka-backend#5, minka-web#10 y el PR de la plataforma de la rama `feat/beta-fotografos`. Mobile no cambia en este bloque. Nadie los mergea sin el OK del dueño.
 
 - **Tablas nuevas** (`CreatePhotoEarnings1795582000000`, sin cambios destructivos): `photo_ledger_entries` (libro de ganancias: `sale` con venta bruta, comisión, porcentaje y neto copiados del pedido, un movimiento por pedido con índice único; `payout` con el neto en negativo, referencia y quién la registró) y `album_daily_stats` (vistas y búsquedas por dorsal por álbum y día; solo números). La migración copia una vez los pedidos que ya estaban pagados.
 - **Venta en el libro:** `PhotoOrdersTypeorm.markPaid` marca el pago y escribe la venta en una sola sentencia (CTE con `UPDATE … RETURNING` e `INSERT … ON CONFLICT DO NOTHING`): no queda pedido pagado sin movimiento.
@@ -26,7 +26,7 @@
   - **Web:** «Paquete de búsqueda por selfie» en lugar de «Paquete null»; los formularios de álbum y la casilla de términos del pedido conservan lo escrito tras un error; guardar un álbum con la selfie «No disponible» no la apaga; los 400 de una liquidación muestran el motivo por campo; `/pedidos/[id]/acceso` exige un UUID; las subidas con error permanente no se reintentan; un dorsal inválido en un álbum avisa; textos sin un deporte en particular.
   - **Respaldo:** con `MINKA_STORAGE_PROVIDER=s3`, `scripts/backup.sh` respalda solo la base y avisa que el bucket va aparte; avisa también si el `.tar.gz` sale vacío.
   - **Quedan para el PR del bloque D (#10), sin tocar aquí:** un `documentType` como `constructor` da 500 en el Libro de Reclamaciones (`isDocumentType` usa `in`); en `restore.sh`, revisar la carpeta de archivos antes de crear la base, verificar solo las sumas de los archivos que se pasan y no depender de que la URL tenga nombre de base.
-- **Siguiente:** solo con el OK del dueño.
+- **Siguiente:** revisión de los PR por el dueño; nada más sin su OK.
 
 ### Antes: Beta, Bloque E3: búsqueda por selfie y pedidos de retiro de fotos
 Commits locales: plataforma `44b0b5c`, backend `c9d53800`, web `3f6fc7b` (2026-12-08).
