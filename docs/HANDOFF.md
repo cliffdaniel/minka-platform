@@ -1,8 +1,75 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-04, Claude Code.
+Última actualización: 2026-12-07, Claude Code.
 
 ## Última tarea
+**Beta, Bloque D: legal, despliegue y métricas, en revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
+
+| PR | Commit | Estado al 2026-12-09 |
+| --- | --- | --- |
+| [minka-backend#4](https://github.com/cliffdaniel/minka-backend/pull/4) | `34e366db` | Abierto, sin conflictos. El repo no tiene CI propio. |
+| [minka-web#9](https://github.com/cliffdaniel/minka-web/pull/9) | `4550b0a` | Abierto, sin conflictos. El repo no tiene CI propio. |
+| [minka-mobile#5](https://github.com/cliffdaniel/minka-mobile/pull/5) | `4543aca` | Abierto, sin conflictos. El repo no tiene CI propio. |
+| [minka-platform#10](https://github.com/cliffdaniel/minka-platform/pull/10) | `4f70fd7` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): pasaron los dos jobs, «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». `4f70fd7` trae las correcciones del 2026-12-09 (ver abajo); antes estaba en `e41e67d`. |
+
+- **Orden para integrar:**
+  1. La cadena anterior: minka-platform#9, minka-backend#3, minka-web#8 y minka-mobile#4.
+  2. Los tres PR de submódulo de este bloque.
+  3. El de la plataforma, con las referencias actualizadas a los commits que queden en la rama base de cada submódulo.
+- **CI de la plataforma:** el dueño creó el secreto `MINKA_SUBMODULES_TOKEN` el 2026-12-07, con un token *fine-grained* de solo lectura de contenido sobre los tres submódulos. Cuando venza, el checkout vuelve a fallar con `Input required and not supplied: token` y hay que crear otro.
+- **Cambio en el CI (`e41e67d`):** la primera corrida falló porque dos pruebas de render de mobile (`App.test.tsx` y `profile-history.test.tsx`) pasaron su límite de 5 s. Corrían en paralelo con `next build` en un runner de 4 núcleos; en local tardan ~1,5 s sin caché. Ahora el CI hace lint, typecheck y build primero, y después las pruebas con `turbo run test --concurrency=1`. No se tocó ninguna prueba ni su límite.
+- **Cambio de contrato que rompe builds viejos de la app:** el registro, el alta con redes sociales, la activación de una invitación y la inscripción responden 400 sin `legalVersion`. Ver D1.
+- **Correcciones del 2026-12-09** (hallazgos de `/code-review` de la rama E sobre código de este bloque):
+  - `isDocumentType` (`@minka/rules`) acepta solo las claves propias: un `documentType` como `constructor` daba 500 en el Libro de Reclamaciones (`CreateComplaintDto` solo valida que sea texto); ahora es un error del campo. La inscripción ya respondía 400 por el `@IsIn` de su DTO. Prueba en `legal.test.ts` y `registrations.test.ts`.
+  - `scripts/restore.sh` revisa antes de crear la base la carpeta de archivos (carpeta vacía y con permiso de escritura), el `.tar.gz`, las sumas (falla si un archivo no tiene la suya), la URL (sin `dbname=` en las opciones) y que el `.dump` se pueda leer (`pg_restore --list`). Verifica solo los archivos que se pasan, toma las rutas relativas desde donde se llama y arma la URL de la base nueva aunque la original no traiga nombre de base. Probado con un `docker` falso (diez casos) y con una restauración real, con rutas relativas, en una base desechable: 35 cuentas y 124 eventos, igual que la base en uso.
+- **PR que salen de esta rama** (bloque E, fotógrafos y venta de fotos, abiertos el 2026-12-09 contra `feat/beta-legal-despliegue-metricas`): [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5), [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) y [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11), con el CI en verde. Su estado está en el HANDOFF de la rama `feat/beta-fotografos`. Si esta rama avanza, se integra en `feat/beta-fotografos` con un merge.
+- **Pendiente:** revisión del dueño y merge. `/steward` (seguimiento de los PR) lo inicia el dueño.
+
+### Antes: Beta, Bloque D3: métricas y reportes
+(2026-12-06, misma rama `feat/beta-legal-despliegue-metricas`, después del OK del dueño a D2). Con esto se cerró el Bloque D.
+
+- **Contrato de API (nuevo, no rompe nada):** `GET /api/events/{id}/metrics` (organizador del evento o super admin), `GET /api/metrics/organizer` (organizador), `GET /api/metrics/platform` (super admin) y `GET /api/metrics/income?by=event|month` (organizador lo suyo, super admin todo). Detalle en FEATURES.md y Swagger (tag `metrics`).
+- **Backend:** módulo `minka-backend/src/modules/metrics` (puerto `MetricsStore`, adaptador `MetricsTypeorm` con SQL agregado, caso de uso `OrganizerMetrics`, DTOs uno por archivo). El día de una inscripción sale de `createdAt` (timestamp sin zona escrito por `now()`) leído en la zona de la sesión de PostgreSQL y pasado a hora de Perú; el mes de un ingreso, de `statusChangedAt` (o `createdAt` si fue gratis).
+- **Base:** migración `AddMetricsIndexes1795577000000` (índices `registrations_event_status_idx` y `events_organizer_idx`, con sus `@Index` en las entidades). `db:check` sin diferencias.
+- **Reglas:** `packages/rules/src/metrics.ts` (estados activos, seis cifras desde un `GROUP BY status`, suma en céntimos, uso del cupo, cupo total, serie diaria con ceros, días y meses de Perú).
+- **Web:** página `/dashboard/eventos/[id]` (resumen; antes no existía: `dashboardRoute` ahora trata todo `/dashboard/eventos/…` como detalle), «Ver resumen» en el menú de la lista y en Inscritos, paneles en `/dashboard` para organizador y super admin, rutas CSV (`/dashboard/reportes/[reporte]` y `/dashboard/eventos/[id]/inscritos/csv`, armadas en el servidor con `csvResponse` y `reportResponse`). Molécula nueva `TrendChart` en el catálogo (con historia e inventario).
+- **Mobile:** tarjetas en «Ver programa» de eventos propios (`loadMetrics` en `EventsListView`) y en el inicio del organizador (`useOrganizerMetrics`). El cliente rechaza respuestas sin las cifras (`isRegistrationMetrics`). `App.test` suma `/metrics/organizer` a sus respuestas laterales. **Sin revisión en emulador.**
+- **Sin cambios** al perfil deportista ni a la identidad visual. Sin seguimiento de visitas ni cookies.
+- **Capturas:** `.capturas-ds/beta-bloque-d3/` (fuera de Git), con datos de demostración en `minka_capturas_beta`.
+
+### Antes: Beta, Bloque D2: despliegue seguro
+(2026-12-06, misma rama `feat/beta-legal-despliegue-metricas`, después del OK del dueño a D1). Todo lo de despliegue está en [docs/despliegue.md](despliegue.md).
+
+- **Esquema (cambio para quien trabaja en local):** `DB_SYNC` es `false` por defecto (database.config y compose) y la API corre las migraciones pendientes al arrancar, en una transacción y con `pg_advisory_lock` (`runMigrationsLocked`, `schema-migrations.ts`). La lista de migraciones vive ahora en `minka-backend/src/shared/infrastructure/migrations.ts`. Nuevas:
+  - `CreateBaseSchema1795559000000`: el esquema anterior a la primera migración, para que una base vacía se pueda desplegar; todo con `IF NOT EXISTS`.
+  - `AlignSchemaWithEntities1795576000000`: agrega `social_identities.email` y `email_verified` si faltan y renombra dos llaves foráneas al nombre de TypeORM. Solo agrega o renombra.
+  - Guardas al inicio de `DefineUserRoles`, `ExpandEvents`, `CreateOrganizerProfiles` y `AddEventSchedule`: no hacen nada si una base creada con `DB_SYNC` ya tiene su cambio. En bases donde ya corrieron, nada cambia.
+  - `events.modalities` usa `default: () => "'[]'"` en la entidad: con `::jsonb`, TypeORM veía siempre una diferencia que no existía.
+  - Probado en base vacía, copia de `minka_db` y base creada solo por sincronización (`minka_capturas_beta`): sin diferencias con las entidades y con las mismas cuentas y roles. `test/migrations.e2e-spec.ts` cubre la vacía y la sincronizada (crea y borra bases: el usuario de la base de pruebas debe poder hacer `CREATE DATABASE`).
+  - `npm run db:migrate` y `npm run db:check` (script `src/scripts/migrate.ts`).
+- **Arranque en producción:** `productionEnvProblems` (backend) y `instrumentation.ts` (web) detienen el arranque si faltan variables obligatorias. Con `MINKA_SITE_URL` en localhost (`make up`) solo avisan («Ensayo local»): el stack local sigue arrancando sin correo real.
+- **HTTP:** `configureApp` (helmet, CORS, cuerpo, prefijo y Swagger) lo comparten `main.ts` y `test/security.e2e-spec.ts`. CORS en producción: `MINKA_ALLOWED_ORIGINS` o el origen de `MINKA_SITE_URL`. Swagger: apagado en producción salvo `MINKA_ENABLE_DOCS=true`. La e2e verifica el 429 en login, registro, recuperación, invitación y reclamos.
+- **Salud:** `/api/health` suma el almacenamiento (`StorageHealthIndicator`: guarda y borra un archivo de prueba). La web tiene `GET /health`.
+- **Docker:** backend con etapa `prod-deps` (`npm ci --omit=dev`), código de root en solo lectura, `HEALTHCHECK` con Node y `enableShutdownHooks`. La web recibe `NEXT_PUBLIC_API_URL` como argumento de build (antes la imagen quedaba con `127.0.0.1:4000` para el navegador) y su única carpeta escribible es `.next/cache`. El compose espera a que el backend esté sano para levantar la web.
+- **CI:** `.github/workflows/ci.yml` (verify y backend-e2e con PostgreSQL). Necesita el secreto `MINKA_SUBMODULES_TOKEN`: los submódulos son privados. En verde desde el 2026-12-07 (ver «Última tarea»).
+- **Respaldos:** `scripts/backup.sh` y `scripts/restore.sh`, probados con `minka_db`: las mismas filas por tabla y los mismos 19 archivos tras restaurar. `backups/` está en `.gitignore` y `.dockerignore`.
+- **Historial revisado:** sin secretos ni `.env` versionados en los cuatro repos. Solo ejemplos de README de `dotenv` dentro del `node_modules` que el backend versionó hasta noviembre.
+- **Pendientes del dueño:** la lista está en docs/despliegue.md (dominio, hosting con HTTPS, base administrada, almacenamiento compartido si hay varias instancias, correo con recomendación Resend, secretos, destino de los respaldos, token del CI, datos de la empresa).
+
+### Antes: Beta, Bloque D1: textos legales
+(2026-12-06, `PROMPT_bloque_D_legal_despliegue_metricas.md` del dueño). Rama nueva `feat/beta-legal-despliegue-metricas` en los tres submódulos y la plataforma, creada desde `feat/beta-organizador-evento`.
+
+- **Contrato de API (cambio que rompe clientes viejos):** `POST /api/auth/register`, `/auth/oauth/sign-up`, `/auth/invitations/accept` y `/events/{id}/registrations` piden `legalVersion` (la vigente, `LEGAL_VERSION` de `@minka/rules`); sin ella responden 400. Web y mobile de esta rama ya la envían; un build viejo de la app no puede registrarse ni inscribirse. `GET /api/auth/me` suma `legalVersion`. Nuevos: `POST /api/legal/acceptance`, `POST /api/complaints` (público, 10 por hora por IP) y `GET /api/complaints` (super admin).
+- **Base:** migración `CreateLegalTables1795575000000` (columnas `users.legalVersion` y `legalAcceptedAt`, tablas `legal_acceptances` y `complaints`; solo agrega). Probada sobre `minka_migr_d1` (copia de `minka_db`): sin diferencias nuevas. Siguen las tres de antes (`social_identities.email`, `email_verified`, valor por defecto de `events.modalities`): las arregló el Bloque D2.
+- **Cuentas creadas sin formulario** (Google o Apple con correo, cuentas anteriores a hoy): la web las manda a `/aceptar-terminos` antes del panel (`needsLegalAcceptance`; el super admin no). Mobile no tiene ese paso.
+- **Sin `/cookies`:** solo hay cookies necesarias; se explica en la política de privacidad.
+- **Datos de la empresa:** variables `MINKA_COMPANY_*` y `MINKA_PRIVACY_EMAIL` en backend y web (compose y `.env.example`); vacías, se ve «POR COMPLETAR». **No se inventó ningún dato.**
+- **Átomo `Checkbox` (web):** `label` acepta `ReactNode` (para los enlaces). `validationMessage` tiene un mensaje propio para una casilla obligatoria.
+- **Texto corregido:** el formulario de inscripción (web y mobile) decía «Tus datos solo los ve el organizador del evento»; también los ve el super administrador.
+- **Mario:** no se tocó el perfil deportista. Sí se agregó la casilla al `RegistrationForm` de inscripción.
+- **Capturas:** `.capturas-ds/beta-bloque-d1/` (fuera de Git).
+
+Antes:
 **Beta, Bloque C: evento público e inscripción** (2026-12-04, misma rama `feat/beta-organizador-evento`, sin commit ni push). Con esto quedan los tres bloques del prompt; pagos, fotos y métricas vienen después.
 
 - **La inscripción la construyó Claude** con el OK del dueño («sigue con el bloque C»), aunque HANDOFF la reservaba para Mario. No se tocó el perfil deportista: solo `EventRegistrationPanel` (el punto de entrada que se le había dejado) y páginas nuevas. **Avisar a Mario** antes de que siga con la inscripción.

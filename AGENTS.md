@@ -21,7 +21,7 @@ Fuente compartida. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): estructura, e
 - Revisa `git status` antes de editar y conserva cambios ajenos (de Codex, de Claude o del usuario). Sin `reset --hard`, `clean`, `push --force`, push ni merge sin autorización.
 - Un cambio que cruza submódulos se publica primero en el submódulo y luego se actualiza la referencia en la plataforma.
 - `minka-backend/dist` es salida de build y no se versiona. Nunca lo agregues con `git add -f`.
-- Sin migraciones destructivas, sin `docker compose down -v`, sin cambiar puertos. `DB_SYNC` es `true` por defecto en el compose: no lo uses como estrategia de migración.
+- Sin migraciones destructivas, sin `docker compose down -v`, sin cambiar puertos. `DB_SYNC` es `false` por defecto: cada cambio de esquema lleva su migración versionada, registrada en `minka-backend/src/shared/infrastructure/migrations.ts`, y `test/migrations.e2e-spec.ts` debe seguir pasando (el esquema que dejan las migraciones es igual a las entidades). Despliegue y variables: [docs/despliegue.md](docs/despliegue.md).
 - Secretos solo por variables de entorno. `.env*` no se versiona.
 - No elimines pruebas ni desactives reglas de lint o TypeScript para que algo pase.
 - Cada funcionalidad nueva o cambiada se registra en FEATURES.md y cada endpoint en Swagger.

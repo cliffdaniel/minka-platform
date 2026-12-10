@@ -1,0 +1,61 @@
+# Textos legales de Minka: qué falta
+
+Estado al 2026-12-06. Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Minka ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
+
+- Contenido de las páginas: `minka-web/src/presentation/components/Legal/legal-content.tsx`.
+- Versión aceptada por cada cuenta: `LEGAL_VERSION` en `packages/rules/src/legal.ts`. **Cada cambio de texto que se publique debe subir esa versión (con la fecha)**: así las cuentas aceptan la nueva antes de seguir.
+- Datos de la empresa: variables `MINKA_COMPANY_LEGAL_NAME`, `MINKA_COMPANY_RUC`, `MINKA_COMPANY_ADDRESS` y `MINKA_PRIVACY_EMAIL` (backend y web). Sin ellas, las páginas dicen «POR COMPLETAR».
+
+## 1. Para que lo revise un abogado
+
+### Términos y condiciones
+- [ ] Que el rol de Minka quede bien descrito: intermediario entre deportistas y organizadores, que no organiza eventos ni cobra. Revisar si esa descripción basta para limitar la responsabilidad de Minka frente a un evento que falla, cambia o se cancela.
+- [ ] Límites de responsabilidad y disponibilidad del servicio en beta (sección 8, hoy «POR COMPLETAR»).
+- [ ] Inscripciones hechas por otra persona y **personas menores de edad**: hoy cualquier cuenta adulta puede inscribir a un participante de cualquier edad, y el texto pide declarar que se tiene la autorización. Definir si basta o si hace falta otra cosa, sobre todo para menores de 14 años.
+- [ ] Obligaciones del organizador sobre los datos de sus inscritos (los ve y los descarga en CSV). Evaluar si hace falta un contrato o una cláusula de encargo de tratamiento entre Minka y cada organizador.
+- [ ] Devoluciones: el texto dice que se piden al organizador porque Minka no recibe el dinero. Confirmar que eso es suficiente frente al Código de Protección y Defensa del Consumidor.
+- [ ] Ley aplicable y jurisdicción (sección 11, hoy «POR COMPLETAR»).
+- [ ] Cómo se avisan los cambios de los términos (hoy: nueva versión con fecha y aceptación obligatoria antes de usar el panel web o al inscribirse).
+
+### Política de privacidad
+- [ ] Base legal de cada uso (consentimiento, ejecución del servicio, obligación legal) y si el texto la debe nombrar.
+- [ ] **Plazos de conservación** de cuentas, inscripciones de eventos pasados, reclamos e historial del perfil del organizador (hoy no hay borrado automático; el texto lo dice).
+- [ ] Procedimiento y plazos para los derechos de acceso, rectificación, cancelación y oposición (hoy por correo, atendidos a mano; la plataforma no tiene botón para borrar la cuenta).
+- [ ] Encargados de tratamiento: hosting y base de datos, proveedor de correo y las redes sociales de acceso (Google, Facebook, Apple, Strava, Garmin). Cuando se elijan los proveedores, indicar país y si hay **transferencia internacional** de datos.
+- [ ] Datos de participantes que el organizador descarga: quién responde por ellos después de la descarga.
+- [ ] Contacto de emergencia: Minka guarda datos de una tercera persona que no aceptó nada. Revisar cómo se informa y bajo qué base.
+- [ ] Consentimiento con una casilla: confirmar que la forma actual (casilla sin marcar, versión guardada con fecha y contexto) es la que pide la norma vigente, y si hace falta separar algún consentimiento (por ejemplo, para comunicaciones que no sean del servicio, que hoy no existen).
+- [ ] Fotos: hoy son fotos de eventos con permiso del autor. Antes de cualquier función de fotos de deportistas o de reconocimiento facial (fuera de este alcance), revisar el tratamiento de imagen y de datos biométricos.
+
+### Libro de Reclamaciones
+- [ ] Que los campos de la hoja virtual y los datos del proveedor sean los que pide la norma vigente del Libro de Reclamaciones.
+- [ ] Plazo de respuesta que debe cumplir Minka y cómo se registra la respuesta (hoy la respuesta se envía por correo fuera de la plataforma; el panel solo lista las hojas).
+- [ ] Cuánto tiempo se conservan las hojas y si hay que reportarlas a alguna autoridad.
+- [ ] Si el aviso del Libro de Reclamaciones debe estar visible en un lugar específico del sitio o de la app móvil (hoy: pie del sitio y desde los términos; la app móvil no lo enlaza).
+- [ ] Reclamos que son de un evento y no de Minka: cómo derivarlos al organizador.
+
+## 2. Lo que Minka debe tramitar o decidir por su cuenta
+
+Ninguno está hecho. Cada uno es un pendiente del dueño.
+
+- [ ] Definir la empresa que opera Minka y llenar las cuatro variables de entorno (razón social, RUC, domicilio, correo de privacidad).
+- [ ] Inscribir el **banco de datos personales** de usuarios (y, si corresponde, el de reclamos) ante la Autoridad Nacional de Protección de Datos Personales, y poner el número en la política de privacidad.
+- [ ] Crear y atender el buzón del correo de privacidad, con alguien responsable de responder los pedidos de datos y los reclamos dentro de plazo.
+- [ ] Elegir hosting y proveedor de correo, y revisar sus contratos de tratamiento de datos (ver [docs/despliegue.md](../despliegue.md), «Correo» y «Pendientes»).
+- [ ] Decidir la política de conservación y, si hace falta, construir el borrado o la anonimización (es una función nueva: necesita aprobación).
+- [ ] Decidir si la app móvil necesita su propio enlace a los textos legales y al Libro de Reclamaciones en los ajustes (las tiendas de apps suelen pedir el enlace a la política de privacidad).
+- [ ] Revisar las condiciones de uso de cada red social de acceso (Google, Facebook, Apple, Strava, Garmin), que piden publicar una política de privacidad.
+
+## 3. Qué hace hoy el producto (para quien revise)
+
+| Tema | Comportamiento actual |
+| --- | --- |
+| Contraseñas | Guardadas con bcrypt (no reversibles). |
+| Enlaces de activación y de cambio de contraseña | Guardados solo como huella (sha256); vencen a los 7 días y a la hora. |
+| Sesiones | Cookie HttpOnly `minka_session`, 7 días. |
+| Cifrado de la base en reposo | No lo hace la aplicación. Depende del hosting que se elija. |
+| Conexión cifrada (HTTPS) | Depende del despliegue; la app móvil exige HTTPS fuera de desarrollo. |
+| Quién ve una inscripción | La persona inscrita, el organizador de ese evento y el super administrador. |
+| Analítica y publicidad | No hay. Solo cookies necesarias. |
+| Borrado de cuenta | No existe en la plataforma; se atiende a mano. |
+| Registro de la aceptación | Tabla `legal_acceptances`: cuenta, versión, contexto, inscripción y fecha. |

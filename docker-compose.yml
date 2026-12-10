@@ -29,8 +29,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: ${BACKEND_PORT:-4000}
-      DB_SYNC: ${DB_SYNC:-true}
-      DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-false}
+      # El esquema sale de las migraciones, que corren al arrancar (con un candado si hay varias
+      # instancias). DB_SYNC=true es solo para desarrollo; DB_MIGRATIONS_RUN=false las deja para
+      # «node dist/scripts/migrate.js» como paso aparte del despliegue.
+      DB_SYNC: ${DB_SYNC:-false}
+      DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
       MINKA_ADMIN_PASSWORD: ${MINKA_ADMIN_PASSWORD:-}
       # Archivos subidos (logos de organizadores). Vive en un volumen para sobrevivir a reconstrucciones.
       MINKA_STORAGE_DIR: /app/storage
@@ -63,6 +66,16 @@ services:
       # Clave compartida con la web para confiar en la IP del cliente que ella envía (límite de
       # intentos por persona). Sin clave, se limita por la IP de la conexión.
       MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
+      # Orígenes del navegador que pueden llamar a la API en producción (separados por comas). Vacío:
+      # solo el de MINKA_SITE_URL. Fuera de producción, cualquiera.
+      MINKA_ALLOWED_ORIGINS: ${MINKA_ALLOWED_ORIGINS:-}
+      # Swagger (/api/docs) en producción: apagado salvo «true».
+      MINKA_ENABLE_DOCS: ${MINKA_ENABLE_DOCS:-}
+      # Datos de la empresa para la constancia del Libro de Reclamaciones (sin ellos dice «POR COMPLETAR»).
+      MINKA_COMPANY_LEGAL_NAME: ${MINKA_COMPANY_LEGAL_NAME:-}
+      MINKA_COMPANY_RUC: ${MINKA_COMPANY_RUC:-}
+      MINKA_COMPANY_ADDRESS: ${MINKA_COMPANY_ADDRESS:-}
+      MINKA_PRIVACY_EMAIL: ${MINKA_PRIVACY_EMAIL:-}
     ports:
       - "${BACKEND_PORT:-4000}:4000"
     volumes:
@@ -78,6 +91,9 @@ services:
       # Contexto = raíz del workspace de Turborepo; el Dockerfile recorta con turbo prune.
       context: .
       dockerfile: minka-web/Dockerfile
+      args:
+        # Queda fija en la imagen (Next la compila): reconstruye la web si cambia.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
     container_name: minka-web
     restart: unless-stopped
     environment:
@@ -90,12 +106,18 @@ services:
       MINKA_CONTACT_EMAIL: ${MINKA_CONTACT_EMAIL:-}
       # Misma clave que el backend: la web le manda la IP de quien la usa, firmada con ella.
       MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
+      # Datos de la empresa en /terminos, /privacidad y /libro-de-reclamaciones (se leen en cada pedido).
+      MINKA_COMPANY_LEGAL_NAME: ${MINKA_COMPANY_LEGAL_NAME:-}
+      MINKA_COMPANY_RUC: ${MINKA_COMPANY_RUC:-}
+      MINKA_COMPANY_ADDRESS: ${MINKA_COMPANY_ADDRESS:-}
+      MINKA_PRIVACY_EMAIL: ${MINKA_PRIVACY_EMAIL:-}
       # Internal API URL used server-side (container-to-container)
       API_URL: http://minka-backend:4000
     ports:
       - "${WEB_PORT:-3000}:3000"
     depends_on:
-      - minka-backend
+      minka-backend:
+        condition: service_healthy
     networks:
       - minka-network
 
