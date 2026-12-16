@@ -28,4 +28,6 @@ Respuestas del dueño (Daniel) del 15 de diciembre de 2026. Valen para la demo d
 
 El agente anota aquí cada decisión que tomó por su cuenta: fecha, decisión, motivo y cómo revertirla.
 
-- _(vacío)_
+- **2026-12-15. Integrar `seed-demo-catalog`.** Estaba fuera de la pila (backend#1 y plataforma#1) y suma los eventos de 17 organizadores que la demo usa para «Descubrir». Se integró en la rama superior antes del merge. Revertir: revertir el merge `f6e2ace6` del backend.
+- **2026-12-15. Integrar las pilas reapuntando los PR a `main`/`master`.** Mergear el PR superior con todos los de abajo apuntando a la rama principal deja cada PR como «Merged» con un solo merge commit por repo. Revertir: `git revert -m 1 <merge>` o volver a la etiqueta `pre-demo-deportista`.
+- **2026-12-15. Los e2e de Playwright entran cada uno desde su propia IP de pruebas** (`X-Forwarded-For` de 198.18.0.0/15, que la web reenvía firmada con `MINKA_PROXY_KEY`). Motivo: el límite de 10 accesos por minuto por IP cortaba las pruebas. No cambia el límite real. Para correrlos, la web y la API deben compartir `MINKA_PROXY_KEY` y `MINKA_MAIL_LOG` debe apuntar al log de la API (allí está el enlace de los correos).

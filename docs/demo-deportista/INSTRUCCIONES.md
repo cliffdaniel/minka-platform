@@ -167,4 +167,12 @@ Decisión del dueño: en la demo se paga por Yape directo al organizador, sin pa
 
 Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, verificación, pendientes y supuestos.
 
-- _(vacío)_
+### Fase 0: integrar lo que ya estaba hecho (2026-12-15, cerrada)
+
+- **Integrado** en `main`/`master` con merge commit (sin squash). GitHub marcó todos los PR de las pilas como integrados: [minka-backend#1–#5](https://github.com/cliffdaniel/minka-backend/pull/5) (merge `a2c69de8`), [minka-web#1–#10](https://github.com/cliffdaniel/minka-web/pull/10) (merge `d87dc1c`), [minka-mobile#1–#5](https://github.com/cliffdaniel/minka-mobile/pull/5) (merge `f0980c7`) y la plataforma (minka-platform#1–#11 más el PR de esta rama).
+- **Etiqueta `pre-demo-deportista`** en los cuatro repos sobre el `main`/`master` anterior: plataforma `fbc6fb0`, backend `bb66501c`, web `88622e8`, mobile `1b5a8b7`. Para volver atrás: `git checkout pre-demo-deportista` en cada repo.
+- **Ramas fuera de la pila:** `seed-demo-catalog` (backend#1 y plataforma#1, el catálogo de 17 organizadores) no estaba en la rama superior; se integró con un merge sin conflictos en el backend y, en la plataforma, conservando el estado y el handoff de la beta. Ningún PR quedó obsoleto.
+- **Cómo:** cada PR de la pila se reapuntó a `main`/`master` y se mergeó el superior; así los de abajo quedan integrados con sus commits.
+- **Verificación sobre las ramas superiores:** `npm run verify` 14/14; e2e del backend 46/46 (16 suites) contra una base desechable; `npm run test:stories` 735/735; Playwright de la web 5/5 (1 opcional saltado) contra una base nueva con el seed demo.
+- **Arreglo necesario:** los e2e de Playwright no se corrían desde el 2026-12-02 y fallaban por la pantalla de términos (D1), el alta de organizadores por invitación y el límite de 10 accesos por minuto. Se pusieron al día con un ayudante común (`minka-web/tests/support.ts`), sin borrar ni saltar pruebas.
+- **Pendiente:** nada de la fase.
