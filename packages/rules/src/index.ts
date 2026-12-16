@@ -22,3 +22,4 @@ export * from './registration-orders';
 export * from './kits';
 export * from './cancellations';
 export * from './results';
+export * from './passport';
