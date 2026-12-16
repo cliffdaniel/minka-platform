@@ -3,10 +3,25 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista: error de hidratación de la portada al recargar** (2026-12-16, [minka-web#24](https://github.com/cliffdaniel/minka-web/pull/24), merge `0f9be35`).
+**Next 16.5.2 y Storybook 10.6/10.7** (2026-12-16; [minka-web#25](https://github.com/cliffdaniel/minka-web/pull/25), [minka-backend#15](https://github.com/cliffdaniel/minka-backend/pull/15), [minka-mobile#6](https://github.com/cliffdaniel/minka-mobile/pull/6) y el PR de la plataforma con el lockfile).
+
+- **Web:** `next` y `eslint-config-next` 16.5.2; Storybook 10.6.10 (la 10.2 no funciona con Next 16.5: 309 historias fallaban en `useRouter`). `react` y `react-dom` quedan fijos en 19.2.3, igual que mobile: el workspace comparte un solo React y npm intentaba subir `react-dom` a 19.3 sin `react`.
+- **Se quitó `HydrateWhenParsed`:** Next 16.5.2 trae React 19.3 canary, que regresa el cursor de hidratación al retomar un elemento suspendido. Sin el componente, 0/122 recargas con error (con 16.1.6 eran 9/20); `/`, `/eventos` y `/creditos` 0/20 cada una; `next start` 0/48.
+- **Config de Next:** `turbopack.root` apunta a la plataforma (`next` vive ahora en el `node_modules` de la raíz; sin esto Turbopack no lo encuentra). `agentRules: false` y `experimental.agentUpgrade: false`: `next dev` 16.5 escribía su propio `minka-web/AGENTS.md`. El «⨯ agentUpgrade» del arranque solo dice que está apagado.
+- **`instrumentation.ts`** importa la verificación de variables de producción (`src/infrastructure/config/check-production-env.ts`) solo en el runtime de Node; así el bundle de Edge no avisa por `process.exit`. Sigue saliendo con 1 sin las variables.
+- **Lint nuevo (react-hooks 7.1, `set-state-in-effect`):** `BibTagger` y `Select` ajustan su estado durante el render en vez de en un efecto.
+- **Guion de la demo:** capturas con `caret: 'initial'`. Con el valor por defecto Playwright escribe `caret-color` en los inputs y, si la página aún no hidrató (`next dev` en frío), React reporta un error de hidratación que ningún usuario ve.
+- **Backend:** typescript-eslint 8.76 (lo trae `eslint-config-next` y se comparte en la raíz) marca 22 aserciones innecesarias; se quitaron, y `photo-order.controller.ts` tipa las negativas por tipo sin cast. `sharp-photo-processor.spec.ts` tiene 30 s de timeout (con la máquina cargada pasaba de 5 s).
+- **Mobile:** Storybook 10.6.10 (núcleo compartido con web) y `@storybook/react-native` 10.7.3; `.storybook/main.js` usa `deviceAddons`. `storybook.requires.ts` se regenera (ignorado en Git y en ESLint junto al `.js`). **Sin probar en emulador ni dispositivo**: solo el bundle de Android con Metro (13 MB) y las pruebas.
+- **Raíz:** `ajv-keywords ^3.5.2` como devDependency de la plataforma para que la raíz quede con ajv 6 y `ajv-keywords` 3 (backend) y la versión 5 se anide con ajv 8 bajo `schema-utils`. Sin esto, el build de web fallaba con «Cannot find module 'ajv/dist/compile/codegen'».
+- **Aviso conocido:** `npm ls` marca el peer `eslint >=9` de `eslint-config-next` contra el ESLint 8 de la raíz (backend y mobile). Web usa su ESLint 9 anidado; no afecta.
+- **Fuera:** majors de Storybook 11, ESLint 10, TypeScript 7 y Vitest 5.
+- **Verificación:** web lint, `tsc`, Vitest 250, historias 811/811, guion 11/11 en frío (dos corridas), `next build` y la imagen Docker `healthy`; backend lint, build y 336 pruebas; mobile lint, typecheck y 574 pruebas.
+
+### Antes: Demo del deportista: error de hidratación de la portada al recargar** (2026-12-16, [minka-web#24](https://github.com/cliffdaniel/minka-web/pull/24), merge `0f9be35`).
 
 - **Causa (solo `next dev`):** con los scripts en caché, Next empieza a hidratar antes de que el navegador ejecute los `self.__next_f.push(...)` del final del HTML. En desarrollo, la salida de cada componente de servidor va en su propia fila RSC; la de `PublicHeader` todavía no está y React se suspende dentro de `div.home` (o `div.site`). Al retomarlo, React 19.2.3 lo vuelve a reclamar sin regresar el cursor de hidratación y reporta «+ div.home / - a.site-skip». Pasaba en cualquier recarga con caché (≈1 de 4 en `/`, a veces en `/eventos`), no solo con `location.href`. En producción no pasa (0/90): las filas no se separan.
-- **Arreglo (web):** `Navigation/HydrateWhenParsed.tsx` en `app/layout.tsx`. Fuera de producción, si el documento se está leyendo, se suspende hasta `DOMContentLoaded` (tope de 1 s); suspenderse en un componente y no en un elemento HTML evita el error de React. **Regla:** no quitarlo mientras Next traiga React 19.2.3; al subir Next, probar recargas con caché en `/` antes de retirarlo.
+- **Arreglo (web):** `Navigation/HydrateWhenParsed.tsx` en `app/layout.tsx`. Fuera de producción, si el documento se está leyendo, se suspende hasta `DOMContentLoaded` (tope de 1 s); suspenderse en un componente y no en un elemento HTML evita el error de React. **Regla:** no quitarlo mientras Next traiga React 19.2.3; al subir Next, probar recargas con caché en `/` antes de retirarlo. Retirado en minka-web#25 con Next 16.5.2.
 - **Verificación:** sin el cambio 9/20 recargas con error; con él 0/20, y 0/120 en todas las variantes (incluido `location.href = '/'` desde varias páginas). Build de producción 0/60. Vitest 254, historias 811/811, guion 11/11.
 
 ### Antes: Demo del deportista: migas de pan sin recargar la página (2026-12-16, [minka-web#23](https://github.com/cliffdaniel/minka-web/pull/23), merge `f973312`).
