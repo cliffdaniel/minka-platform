@@ -147,3 +147,6 @@ packages/*/test-dist
 
 # Respaldos de la base y de los archivos (scripts/backup.sh): datos personales, nunca en Git
 backups/
+
+# Capturas de la demo del deportista (pueden contener fotos de fotos-dev)
+docs/demo-deportista/capturas/
