@@ -1,6 +1,6 @@
 # Textos legales de Minka: qué falta
 
-Estado al 2026-12-16. Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Minka ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
+Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de la demo del deportista). Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Minka ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
 
 - Contenido de las páginas: `minka-web/src/presentation/components/Legal/legal-content.tsx`.
 - Versión aceptada por cada cuenta: `LEGAL_VERSION` en `packages/rules/src/legal.ts`. **Cada cambio de texto que se publique debe subir esa versión (con la fecha)**: así las cuentas aceptan la nueva antes de seguir.
@@ -23,7 +23,9 @@ Estado al 2026-12-16. Los textos de `/terminos`, `/privacidad` y el Libro de Rec
 - [ ] **Contacto de emergencia de una persona menor y sus datos de salud** los entrega el apoderado: revisar cómo se informa al contacto.
 - [ ] **Captura del pago por Yape:** imagen privada (JPEG, PNG o WebP, hasta 5 MB) que ven el deportista y el organizador. Revisar cuánto tiempo se conserva y si contiene datos de terceros (nombre del titular del Yape del pagador).
 - [ ] **Al cumplir 18 años** el perfil sigue a cargo del apoderado con un aviso (el traspaso a una cuenta propia aún no existe). Definir el traspaso y qué pasa con el historial.
-- [ ] **Pasaporte público del adulto:** privado por defecto; el adulto lo activa. Los menores nunca son públicos y en listados públicos aparecen con iniciales.
+- [ ] **Pasaporte deportivo y pasaporte público del adulto** (`/deportistas/{slug}`): privado por defecto; solo un adulto lo activa y lo apaga desde su perfil. Muestra nombre, deportes, club, historial con tiempos y puestos generales, mejores tiempos, marcas declaradas y logros; nunca documento, edad, contacto, salud, ubicación, dorsal, fotos, enlaces de actividades ni personas a cargo, y lleva `noindex`. Revisar si basta el interruptor como consentimiento para publicar (o hace falta una casilla con versión), si el nombre completo debe poder ocultarse y qué pasa con lo ya indexado o copiado cuando la persona lo apaga. Los menores nunca tienen pasaporte público.
+- [ ] **Publicación de resultados** (`/eventos/{id}/resultados`, pública): nombre completo solo de un adulto vinculado a su inscripción; menores y filas sin vincular con iniciales (las filas sin vincular son personas que pueden no estar en Minka y no aceptaron nuestros términos: el organizador sube su CSV). Tiempos autodeclarados marcados «No oficial», que el organizador puede ocultar. Revisar la base legal para publicar resultados con nombre, si el organizador debe informarlo en su reglamento, si una persona puede pedir que su nombre salga con iniciales y quién responde por los datos del CSV que sube el organizador.
+- [ ] **Fotos compradas en el pasaporte:** se muestran en el pasaporte de la persona cuyo dorsal aparece, solo a la cuenta que las compró (también las de un menor, a su apoderado comprador). Revisar si hace falta avisar a la persona fotografiada.
 
 ### Términos y condiciones
 - [ ] Que el rol de Minka quede bien descrito: intermediario entre deportistas y organizadores, que no organiza eventos ni cobra. Revisar si esa descripción basta para limitar la responsabilidad de Minka frente a un evento que falla, cambia o se cancela.
@@ -42,7 +44,7 @@ Estado al 2026-12-16. Los textos de `/terminos`, `/privacidad` y el Libro de Rec
 - [ ] Datos de participantes que el organizador descarga: quién responde por ellos después de la descarga.
 - [ ] Contacto de emergencia: Minka guarda datos de una tercera persona que no aceptó nada. Revisar cómo se informa y bajo qué base.
 - [ ] Consentimiento con una casilla: confirmar que la forma actual (casilla sin marcar, versión guardada con fecha y contexto) es la que pide la norma vigente, y si hace falta separar algún consentimiento (por ejemplo, para comunicaciones que no sean del servicio, que hoy no existen).
-- [ ] Fotos: son fotos de eventos con permiso del autor. La búsqueda por selfie (Bloque E3) usa reconocimiento facial: ver la sección de arriba antes de encenderla.
+- [ ] Fotos: son fotos de eventos con permiso del autor; las de los fotógrafos registrados se venden con sus propios términos. La búsqueda por selfie (Bloque E3) usa reconocimiento facial: ver la sección de arriba antes de encenderla.
 
 ### Libro de Reclamaciones
 - [ ] Que los campos de la hoja virtual y los datos del proveedor sean los que pide la norma vigente del Libro de Reclamaciones.
