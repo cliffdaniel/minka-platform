@@ -3,12 +3,20 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista: aviso de View Transition en la consola** (2026-12-16, [minka-web#22](https://github.com/cliffdaniel/minka-web/pull/22), merge `97d16fc`).
+**Demo del deportista: migas de pan sin recargar la página** (2026-12-16, [minka-web#23](https://github.com/cliffdaniel/minka-web/pull/23), merge `f973312`).
+
+- **Causa:** las 14 vistas públicas usaban `Breadcrumbs` sin `linkAs`. Cada miga era un `<a>` y «Inicio» recargaba la portada entera. En `next dev`, esa recarga daba a veces un error de hidratación en `LandingView` (1 de cada 6 en las pruebas), que mostraba el globo «1 Issue». Es el error de la portada que antes quedó «sin arreglar».
+- **Arreglo (web):** `Navigation/SiteBreadcrumbs.tsx`, un adaptador de cliente que le pasa `NextLink` a `Breadcrumbs`, como `AppPageHeader`. Es de cliente porque una vista del servidor no puede pasarle `NextLink` como prop a un módulo de cliente: da «Functions cannot be passed directly to Client Components», el mismo error que se veía en el registro. **Regla:** las vistas de producto usan `SiteBreadcrumbs` (lo vigila `breadcrumbs-links.test.ts`).
+- **Verificación:** Vitest 250, historias 811/811, guion 11/11 tras `--reset`. Clic en «Inicio» 8 veces: sin recarga y sin errores de hidratación.
+- **Sigue abierto, solo en desarrollo:** forzar una recarga completa de la portada desde otra página (`location.href = '/'` en la consola) todavía da a veces el error de hidratación. El HTML del servidor es idéntico en los casos buenos y malos, ningún código nuestro toca el DOM antes de React y no pasa en otras páginas ni al escribir la dirección o recargar. Ningún flujo de la app navega así.
+- **Corrección:** el «404 en `/dashboard/reportes`» anotado antes no era un error. Esa dirección no existe (solo `/dashboard/reportes/[reporte]`, que descarga cada CSV) y nada la enlaza.
+
+### Antes: Demo del deportista: aviso de View Transition en la consola (2026-12-16, [minka-web#22](https://github.com/cliffdaniel/minka-web/pull/22), merge `97d16fc`).
 
 - **Causa:** `public-site.css` activaba `@view-transition` (transición entre documentos) solo en las páginas con `PublicShell`. En una carga completa hacia una página sin él, como `/eventos` → `/login`, Chrome la abortaba y dejaba «InvalidStateError: Transition was aborted… opt-in disabled» en la consola.
 - **Arreglo:** se quitó. Moverla a `app/globals.css` no bastó: Chrome la seguía abortando a menudo aunque las dos páginas la activaran (4 de 5 veces, con la regla ya cargada). Next cambia de página sin recargar, así que el efecto solo se veía en recargas completas.
 - **Verificación:** recorrido de cuatro navegaciones completas con Playwright, dos veces: sin el aviso. `turbo run lint typecheck test build --filter=minka-web` 5/5.
-- **Visto de paso, sin arreglar (ya pasaba antes):** en desarrollo, la secuencia `/eventos` → `/login` → carga completa de `/` (con `location.href`) da un error de hidratación en `LandingView`. El servidor y el navegador tienen el mismo DOM antes de hidratar. Con clics no se llega: esos cambios de página son sin recarga. Para reproducirlo, abre `/eventos`, después `/login`, y en la consola escribe `location.href = '/'`.
+- **Visto de paso:** un error de hidratación en la portada al recargarla entera. Se llegaba con las migas de pan; se arregló en minka-web#23 (arriba).
 
 ### Antes: Demo del deportista: el «1 Issue» de `next dev` (2026-12-16, rama `fix/demo-dev-issues` en web y plataforma; [minka-web#21](https://github.com/cliffdaniel/minka-web/pull/21), merge `24b90d4`).
 
@@ -19,7 +27,7 @@
 - **Arreglo (web):** `formatPeruDateAtTime` («31 de diciembre de 2026 a las 8:00 a. m.», con «a la 1:00») y `formatPeruShortDateTime` («4 dic., 05:27 a. m.») en `ui/Typography.tsx`, con espacios normales y probados. Lo usan `TransferSlot`, `RegistrationTransferView`, la acción de ceder el cupo, `RegistrationsTable` y `KitDesk`. **Regla:** una fecha con hora que se dibuja en un componente de cliente usa los `formatPeru*` de `ui`; no se arma con `Intl` en el componente.
 - **Guion:** `capture()` falla si se ve el globo de Next (`expectNoDevIssues`).
 - **Verificación:** `tsc`, lint, Vitest 249, historias 811/811 y guion de la demo 11/11 tras `npm run demo -- --reset`. Recorrido con Playwright de 27 páginas públicas y con sesión (deportistas y organizador) a 390 y 1440: sin globo.
-- **Visto de paso, sin arreglar:** para el organizador, `/dashboard/reportes` pide un recurso que responde 404. (El aviso de View Transition se arregló después, en minka-web#22.)
+- **Visto de paso:** el aviso de View Transition se arregló después, en minka-web#22.
 
 ### Antes: Demo del deportista, P2: ceder el cupo
 Rama `feat/demo-deportista-transfer` en backend, web y plataforma. PR y merge: ver la bitácora.
