@@ -3,7 +3,16 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, fase 3b (P1): otra persona adulta, y traspaso al cumplir 18** (2026-12-16, rama `feat/demo-deportista-companions` en backend, web y plataforma). PR y merge: ver la bitácora.
+**Demo del deportista, fase 5 (P1): dorsales por CSV** (2026-12-16, rama `feat/demo-deportista-bibs-csv` en backend, web y plataforma). PR y merge: ver la bitácora.
+
+- **Backend:** `POST /api/events/{id}/bibs/import` (multipart, campo `file`, 1 MB; UTF-8 o Windows-1252) en `kit.controller`. `EventKits.importBibs` lee el CSV con `parseBibsCsv` y `KitStoreTypeorm.importBibs` aplica el plan en una transacción con el evento bloqueado: busca a cada persona por documento (y modalidad si viene), aplica lo que puede y devuelve `{ assigned, problems[] }` con la línea y el motivo de lo que no aplicó. Si dos personas intercambian dorsales en el mismo archivo, se libera primero el de las dos. `csv-upload.ts` comparte la subida con la carga de resultados. Sin cambios de esquema.
+- **Contrato de API (para Mobile):** endpoint nuevo arriba; `RegistrationDto.bib` (nuevo campo) en `GET /api/events/{id}/registrations`, y el CSV de inscritos suma la columna «Dorsal» (vacía en las canceladas). Mobile no cambió.
+- **`@minka/rules`:** `csv.ts` (`csvHeaderKey`, `csvSeparator`, `splitCsvLine`, antes dentro de `results.ts`) y en `kits.ts` `parseBibsCsv`, `planBibImport`, `csvDocumentNumber` y los mensajes `kitMessages.csv*`.
+- **Web:** en «Entrega de kits», `ImportBibsForm` dentro de `KitDesk`: «Descargar inscritos (CSV)», llenar la columna «Dorsal» y «Cargar dorsales»; muestra lo cargado y la lista de problemas por línea. El guion lo usa en el paso 8 (Valeria, 314).
+- **Pendiente:** P2 (ceder cupo).
+
+### Antes: Demo del deportista, fase 3b (P1): otra persona adulta, y traspaso al cumplir 18
+Rama `feat/demo-deportista-companions` en backend, web y plataforma. PR y merge: ver la bitácora.
 
 - **Backend:** tabla `profile_claims` (migración `CreateProfileClaims1795587000000`, nueva y no destructiva) con el hash del enlace, el correo, el tipo (`registration` o `coming_of_age`) y quién lo usó. `ProfileClaims` (`athletes/application/profile-claims.ts`) agrega y corrige a otra persona adulta, envía el enlace al inscribirla (cada envío anula el anterior), invita a quien cumplió 18 (reemplaza la invitación pendiente) y acepta el reclamo; `ProfileClaimStoreTypeorm.claim` lo hace en una transacción: reemplaza un perfil propio vacío o fusiona en uno con datos, pasa las inscripciones a la cuenta (`registrations.userId`), revoca apoderados y borra la salud del apoderado. Las órdenes marcan `claimed` (para quien pagó) y `paidByOther` (para la persona).
 - **Contrato de API (para Mobile):** endpoints nuevos `GET/POST /api/athlete/companions`, `PATCH /api/athlete/companions/{id}`, `POST /api/athlete/companions/{id}/claim-link`, `POST /api/athlete/dependents/{id}/account-invitation`, `GET /api/profile-claims/{token}` y `POST /api/profile-claims/{token}/accept`. Cambian: `OrderRegistrationDto.claimed` y `MyOrderDto.paidByOther` (nuevos campos), `GET /registration-orders/mine` incluye órdenes pagadas por otra cuenta, y `data` de cada participante acepta región, distrito, parentesco, talla de zapatilla y club. Mobile no cambió.

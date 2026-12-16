@@ -3,6 +3,7 @@
  * dorsal o documento, y autodeclarados por el deportista con evidencia (siempre «no oficial»).
  * En listas públicas, los menores aparecen con iniciales.
  */
+import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
 import { normalizeBib } from './photo-orders';
 
 export type ResultSource = 'official' | 'self_reported';
@@ -86,36 +87,6 @@ const HEADERS: Record<string, keyof Omit<ResultsCsvRow, 'line' | 'timeMs'> | 'ti
     category: 'category',
 };
 
-const headerKey = (cell: string) =>
-    cell
-        .normalize('NFD')
-        .replace(/\p{M}/gu, '')
-        .toLowerCase()
-        .replace(/[^a-z]/g, '');
-
-/** Una línea de CSV con comillas dobles; separador `,` o `;` (el de Excel en español). */
-const splitCsvLine = (line: string, separator: string) => {
-    const cells: string[] = [];
-    let current = '';
-    let quoted = false;
-    for (let index = 0; index < line.length; index += 1) {
-        const char = line[index];
-        if (quoted && char === '"' && line[index + 1] === '"') {
-            current += '"';
-            index += 1;
-        } else if (char === '"') {
-            quoted = !quoted;
-        } else if (char === separator && !quoted) {
-            cells.push(current.trim());
-            current = '';
-        } else {
-            current += char;
-        }
-    }
-    cells.push(current.trim());
-    return cells;
-};
-
 const position = (value: string | undefined) => {
     const text = (value ?? '').trim();
     if (!text) return null;
@@ -144,8 +115,8 @@ export const parseResultsCsv = (text: string): { rows: ResultsCsvRow[]; problems
     const headerIndex = lines.findIndex((line) => line.trim());
     if (headerIndex === -1) return { error: resultsMessages.empty };
     const header = lines[headerIndex];
-    const separator = (header.match(/;/g)?.length ?? 0) > (header.match(/,/g)?.length ?? 0) ? ';' : ',';
-    const columns = splitCsvLine(header, separator).map((cell) => HEADERS[headerKey(cell)]);
+    const separator = csvSeparator(header);
+    const columns = splitCsvLine(header, separator).map((cell) => HEADERS[csvHeaderKey(cell)]);
     if (!columns.includes('time') || !(columns.includes('bib') || columns.includes('documentNumber'))) return { error: resultsMessages.header };
 
     const body = lines.slice(headerIndex + 1).map((line, offset) => ({ line: headerIndex + offset + 2, text: line })).filter(({ text: row }) => row.trim());
