@@ -92,6 +92,12 @@ Alcance aprobado en [docs/demo-deportista/](docs/demo-deportista/INSTRUCCIONES.m
 
 **Mis inscripciones** (`/dashboard/inscripciones`): órdenes próximas y pasadas con su estado, participantes, modalidad y monto, cómo pagar y la subida de la captura, el motivo de un rechazo, el **QR para recoger el kit** de cada inscripción confirmada (lleva un código opaco, sin datos personales) y **«Agregar al calendario»** (`.ics` sin datos personales).
 
+**Cancelar la inscripción** (reglas en `@minka/rules`, `cancellations.ts`):
+
+- **El organizador decide** en el formulario del evento (crear, editar o duplicar), sección «Cancelación y devoluciones»: si el deportista puede cancelar desde «Mis inscripciones», el plazo (fecha y hora en hora de Perú, opcional; sin plazo, hasta que empieza el evento; debe ser antes del inicio), la política de devoluciones (hasta 1500 caracteres) y su propia autorización del apoderado (hasta 3000; vacía usa la de Minka). Al editar sin esos campos (Mobile) se conservan, salvo un plazo que quede después de la fecha nueva, que se quita. Duplicar copia la política pero no el plazo.
+- **El deportista cancela** desde «Mis inscripciones» («Cancelar inscripción», con confirmación que muestra la política de devoluciones o, sin ella, que coordine con el organizador). La tarjeta del evento dice hasta cuándo puede cancelar. Solo quien inscribió, mientras el evento lo permite y no venció el plazo (cuenta el inicio del evento), antes de recoger el kit y sin un pago en revisión. La inscripción queda «Cancelada», libera el cupo y su dorsal. Las devoluciones se hacen fuera de Minka.
+- **Órdenes:** si la inscripción es de una orden pendiente o rechazada, el total baja a lo que queda activo y, sin nadie activo, la orden se cancela. Una orden en revisión o confirmada conserva su total. Vale también cuando cancela el organizador.
+
 **Entrega de kits y dorsales** (`/dashboard/eventos/{id}/kits`, enlace «Kits y dorsales» en Inscritos; solo el organizador del evento o un super administrador; reglas en `@minka/rules`, `kits.ts`):
 
 - **Buscar el kit:** la cámara del celular abre el QR de «Mis inscripciones», que lleva a esta página con `?codigo=` (sin sesión, pasa por el login y vuelve). También se escribe o pega el código, que «Mis inscripciones» muestra bajo el QR por si la cámara falla. La tarjeta muestra solo nombre, modalidad, categoría, talla, dorsal y estado; si es menor, avisa que se entrega a su apoderado.
@@ -567,6 +573,7 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 | `DELETE /api/athlete/dependents/{id}/guardians/{userId}` | Apoderado principal. Quita a otro apoderado (204); 403 si no es el principal. |
 | `GET /api/athlete/guardian-invitations/{token}` | Público. `{ firstName, inviterName, email, expiresAt }` (sin apellidos); 404 o 410 vencida o usada. |
 | `POST /api/athlete/guardian-invitations/{token}/accept` | Sesión de deportista con el correo invitado. Cuerpo `{ relationship, declarationVersion }`. 200 con la ficha; 403 otra cuenta; 410. |
+| `POST /api/registrations/{id}/cancel` (quien inscribió) | Sesión de quien inscribió, si el evento permite cancelar (`allowsCancellation`), no venció `cancellationDeadline` (o el inicio) y no recogió el kit. 200 con la inscripción; 403 de otra cuenta; 409 si ya estaba cancelada, el evento no lo permite, venció el plazo, ya recogió el kit o su pago está en revisión. Baja el total de su orden sin pagar. El organizador y el super administrador cancelan siempre. |
 | `POST /api/events/{id}/orders` | Sesión de deportista. Cuerpo `{ participants: [{ profileId, modalityId, category?, overrides?, saveToProfile? }], legalVersion, guardianAuthorizationVersion? }`. Una orden con el total: 201 `{ order, payment }` (gratis: confirmada). 400 con `problems` por participante (edad, sexo, datos, autorización, cupo); 409 si alguien ya está inscrito en esa modalidad. |
 | `GET /api/registration-orders/mine` | Sesión activa. Mis órdenes con el evento, las inscripciones, los datos de cobro y `kitToken` de las confirmadas. |
 | `GET /api/registration-orders/{id}` | Quien la hizo, el organizador del evento o un super administrador. |
