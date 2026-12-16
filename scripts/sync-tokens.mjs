@@ -1,23 +1,40 @@
 // Genera minka-web/src/presentation/theme/tokens.css desde docs/design-system/tokens.json.
+// Si existe docs/design-system/tokens.experimental.json (valores en revisión), genera también
+// tokens.experimental.css con las mismas variables, para cargarlo después de tokens.css.
 // Uso: node scripts/sync-tokens.mjs
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const tokens = JSON.parse(readFileSync(join(root, 'docs/design-system/tokens.json'), 'utf8'));
+const theme = join(root, 'minka-web/src/presentation/theme');
 
 const unit = { space: 'px', radius: 'px', typeSize: 'px', layout: 'px', motionMs: 'ms', breakpoint: 'px', focus: 'px' };
-const prefix = { color: 'color', space: 'space', radius: 'radius', typeSize: 'type', layout: 'layout', motionMs: 'motion', layers: 'layer', lineHeight: 'line', fontWeight: 'weight', breakpoint: 'breakpoint', shadow: 'shadow', focus: 'focus', font: 'font' };
+const prefix = { color: 'color', space: 'space', radius: 'radius', typeSize: 'type', layout: 'layout', motionMs: 'motion', layers: 'layer', lineHeight: 'line', letterSpacing: 'tracking', fontWeight: 'weight', breakpoint: 'breakpoint', shadow: 'shadow', focus: 'focus', font: 'font' };
 
-const lines = [];
-for (const [group, values] of Object.entries(tokens)) {
-    if (!prefix[group]) continue;
-    lines.push(`    /* ${group} */`);
-    for (const [name, value] of Object.entries(values)) {
-        lines.push(`    --minka-${prefix[group]}-${name}: ${value}${typeof value === 'number' ? (unit[group] ?? '') : ''};`);
+const declarations = (tokens) => {
+    const lines = [];
+    for (const [group, values] of Object.entries(tokens)) {
+        if (!prefix[group]) continue;
+        lines.push(`    /* ${group} */`);
+        for (const [name, value] of Object.entries(values)) {
+            lines.push(`    --minka-${prefix[group]}-${name}: ${value}${typeof value === 'number' ? (unit[group] ?? '') : ''};`);
+        }
     }
+    return lines;
+};
+
+const write = (source, target, header) => {
+    const lines = declarations(JSON.parse(readFileSync(join(root, source), 'utf8')));
+    writeFileSync(join(theme, target), `${header}\n:root {\n${lines.join('\n')}\n}\n`);
+    console.log(`${target}: ${lines.filter((line) => line.includes('--minka-')).length} tokens`);
+};
+
+write('docs/design-system/tokens.json', 'tokens.css', '/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.json. No editar a mano. */');
+
+const experimental = 'docs/design-system/tokens.experimental.json';
+if (existsSync(join(root, experimental))) {
+    write(experimental, 'tokens.experimental.css', '/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.experimental.json (en revisión). No editar a mano. Se borra al fusionarlo en tokens.json. */');
+} else {
+    rmSync(join(theme, 'tokens.experimental.css'), { force: true });
 }
-const css = `/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.json. No editar a mano. */\n:root {\n${lines.join('\n')}\n}\n`;
-writeFileSync(join(root, 'minka-web/src/presentation/theme/tokens.css'), css);
-console.log(`tokens.css: ${lines.filter((line) => line.includes('--minka-')).length} tokens`);

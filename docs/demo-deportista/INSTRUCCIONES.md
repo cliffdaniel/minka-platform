@@ -1,0 +1,178 @@
+# Demo del deportista: instrucciones para ejecutar de forma autónoma
+
+**Autor:** el dueño del producto (Daniel), 15 de diciembre de 2026.
+**Para:** el agente de Claude Code en VS Code, abierto en la raíz de `minka-platform`.
+**Objetivo:** una demo funcional del **deportista y su relación con los eventos**, incluidos **niños y apoderados**, lista para mostrarse el **sábado 19 de diciembre de 2026** en la web, desde un celular y desde una PC.
+
+Este documento **es la aprobación del dueño** para todo lo que lista. La regla de `AGENTS.md` que pide aprobación antes de implementar funciones nuevas queda cumplida para el alcance de este documento, y solo para él. Las decisiones del dueño están en [DECISIONES.md](DECISIONES.md) y el recorrido de la demo en [GUION_DEMO.md](GUION_DEMO.md). Léelos antes de empezar.
+
+---
+
+## 0. Cómo trabajar (autonomía)
+
+1. **Trabaja de corrido, sin detenerte a pedir OK entre fases.** El dueño autorizó commit, push, pull requests **y merge** a `main` (backend, mobile, plataforma) y `master` (web) para esta demo.
+2. **No preguntes salvo que sea irreversible y dudoso.** Si una decisión no está aquí ni en DECISIONES.md, toma la opción más simple y segura, anótala en la sección «Supuestos del agente» de DECISIONES.md y sigue.
+3. **Prioridades.** Haz las fases en orden. Todo lo **P0** debe quedar integrado en `main`/`master` antes del **jueves 17 de diciembre por la noche (hora de Lima)**. Lo **P1** después. Lo **P2** solo si sobra tiempo. Nunca dejes `main`/`master` rota: si una fase no queda verde, no la integres y sigue con la siguiente desde la rama.
+4. **Siguen vigentes** todas las reglas de `AGENTS.md` y `CONTRIBUTING.md`, con estas precisiones:
+   - Push y merge **sí** están autorizados para este trabajo. **Nunca** `push --force`, `reset --hard`, `clean`, ni reescribir historia publicada.
+   - Migraciones versionadas y no destructivas, registradas en `migrations.ts`; `test/migrations.e2e-spec.ts` y `npm run db:check` deben pasar.
+   - Reglas compartidas (edades, tallas, estados, dinero) en `@minka/rules` con pruebas.
+   - Diseño del home v4 y del Design System: componentes del catálogo, tokens, nada oscuro, sin mayúsculas gigantes. Componentes nuevos con su historia de Storybook.
+   - Textos en español e inclusivos: ningún texto global se limita a un deporte ni a una ciudad.
+   - Sin secretos en Git. Sin datos personales reales en el seed.
+5. **Verifica antes de cada merge:** `npm run verify` desde la raíz, e2e del backend contra una base desechable, `npm run test:stories` en web, y el e2e de Playwright del flujo de la demo (fase 8). Revisa en el navegador a **390 px y 1440 px** cada pantalla nueva.
+6. **Al cerrar cada fase:** actualiza `FEATURES.md`, `docs/HANDOFF.md`, `docs/PROJECT_STATUS.md` y la bitácora al final de este documento (sección 12) con: qué hiciste, qué verificaste, qué quedó pendiente, enlaces a los PR.
+7. **Mobile (React Native) no entra en esta demo.** No lo modifiques salvo lo imprescindible para que siga compilando y pasando sus pruebas si cambia un contrato de la API.
+
+## 1. Fase 0 (P0): integrar lo que ya está hecho
+
+Hoy nada de la beta está en `main`/`master`: hay pull requests abiertos y apilados. La demo debe partir de una base integrada.
+
+1. En cada repo, haz `git fetch` de todas las ramas. Ramas superiores de cada pila:
+   - `minka-backend`: `feat/beta-fotografos`
+   - `minka-web`: `feat/beta-fotografos`
+   - `minka-mobile`: `feat/beta-legal-despliegue-metricas`
+   - `minka-platform`: `feat/demo-deportista` (esta rama; parte de `feat/beta-fotografos` y suma estas instrucciones)
+2. Comprueba con `git merge-base --is-ancestor` que cada rama de PR abierto (Design System, home v4, redes sociales, catálogo demo, organizador, legal, fotógrafos) está contenida en la rama superior. Si alguna no lo está, intégrala primero en la superior y resuelve conflictos. Si un PR abierto quedó obsoleto o contradice lo integrado, no lo fuerces: anótalo en la bitácora.
+3. Antes del primer merge, crea en cada repo la etiqueta `pre-demo-deportista` sobre el `main`/`master` actual y súbela (permite volver atrás).
+4. Corre la verificación completa sobre la rama superior. Si pasa, intégrala en `main`/`master` con **merge commit** (sin squash) para que GitHub cierre los PR como integrados. Orden: backend, web, mobile y al final la plataforma con las referencias de los submódulos actualizadas.
+5. Crea `feat/demo-deportista` en cada submódulo desde el `main`/`master` ya integrado. Todo lo que sigue va ahí.
+
+## 2. Fase 1 (P0): perfil del deportista (ROL-01)
+
+Hoy el deportista solo tiene «Mi cuenta» con nombre, correo y contraseña. Construye su perfil completo.
+
+1. **Entidad `AthleteProfile`** (uno por persona deportista, sea titular de cuenta o menor a cargo; ver fase 2), con secciones:
+   - **Básicos y documento:** nombres, apellidos, tipo y número de documento (DNI, CE, pasaporte; reglas en `@minka/rules`), fecha de nacimiento, sexo (femenino, masculino, prefiero no decir; para categorías), celular, región, provincia y distrito del Perú (lista fija en `@minka/rules`), país si no reside en Perú.
+   - **Deportivos:** disciplinas que practica (catálogo de la visión: running y atletismo, trail, ciclismo, natación, multideporte, fitness competitivo, recreación; lista abierta), nivel por disciplina (empezando, intermedio, avanzado, élite), club o equipo (texto libre por ahora: clubes como entidad no entran en la demo), marcas personales (disciplina, distancia, tiempo, fecha, evento opcional, enlace opcional).
+   - **Kit:** talla de polo (XS a XXL, más tallas de niño 4, 6, 8, 10, 12, 14), talla de zapatilla opcional.
+   - **Emergencia:** nombre, parentesco y celular del contacto de emergencia (obligatorio para inscribirse).
+   - **Salud (opcional y sensible):** grupo sanguíneo, alergias, condiciones médicas relevantes, medicamentos, seguro médico. Ver reglas de privacidad en la sección 10.
+   - **Privacidad:** pasaporte público sí o no (solo adultos; ver fase 7).
+2. **Bienvenida al registrarse:** después de crear la cuenta como deportista, un asistente corto de 3 pasos (tú, tus deportes, tu contacto de emergencia), con «completar después». Al final ofrece «¿Inscribes a tus hijos? Agrega a quienes tienes a cargo».
+3. **Pantalla «Mi perfil»** (`/dashboard/perfil`) con las secciones editables, un indicador de perfil completo y avisos de lo que falta para inscribirse.
+4. **El perfil prellena la inscripción** (fase 3). Lo que la persona cambia al inscribirse se puede guardar en su perfil con una casilla.
+5. API documentada en Swagger, casos de uso con pruebas, migración.
+6. Cuentas que ya existen y entraron con redes sociales: el perfil empieza vacío y se completa en el asistente.
+
+## 3. Fase 2 (P0): apoderados y deportistas a cargo (ACT-03, ROL-02, ESC-08, DEC-06)
+
+Decisión del dueño: **un menor de 18 años no tiene cuenta propia.** Lo gestiona un adulto apoderado dentro de su cuenta.
+
+1. En «Mi perfil», sección **«Personas a mi cargo»**: agregar, editar y quitar menores. Cada menor tiene su `AthleteProfile` (mismos campos que un adulto, sin correo ni contraseña).
+2. **Relación apoderado–menor** con: tipo (madre, padre, tutor legal, otro apoderado autorizado), fecha y versión del consentimiento. Al agregar un menor, el adulto marca una declaración obligatoria: que es su padre, madre o tutor legal, o que tiene autorización de ellos, y que acepta el tratamiento de los datos del menor según la política de privacidad (texto versionado, como el consentimiento del Bloque D1).
+3. **Reglas** (en `@minka/rules`, con pruebas):
+   - Solo se agrega como menor a quien tiene menos de 18 años según su fecha de nacimiento.
+   - Un menor puede tener más de un apoderado: el apoderado principal invita a otro adulto por correo (reutiliza el patrón de invitación). Cada apoderado ve y gestiona al menor; solo el principal puede quitar a otro apoderado.
+   - Un mismo documento no puede registrarse dos veces como menor: si ya existe, se pide al apoderado actual que invite.
+   - Cuando el menor cumple 18, el apoderado ve un aviso «ya puede tener su cuenta» y un botón para enviarle una invitación que le transfiere su perfil e historial. El apoderado deja de ver sus datos privados al aceptarse. (P1)
+4. **Lo que nunca ocurre con un menor:** perfil o pasaporte público, aparecer con nombre completo en listados públicos (resultados o inscritos), búsqueda de fotos por selfie (ya está bloqueada en eventos con menores; mantenla), recibir correos directos.
+5. Prueba e2e: apoderado con dos hijos (9 y 15 años) los agrega, los inscribe y ve sus inscripciones; otro adulto no ve nada de esos menores.
+
+## 4. Fase 3 (P0): inscribirse e inscribir a otros
+
+Hoy la inscripción es de una persona, con datos escritos a mano y `userId` igual a la cuenta.
+
+1. **Quién participa vs. quién paga.** Cambia el modelo para separar:
+   - `participantProfileId`: el `AthleteProfile` de quien corre, nada o pedalea;
+   - `registeredByUserId`: la cuenta que hizo la inscripción y paga.
+   Migración no destructiva: las inscripciones existentes se convierten creando el perfil de su titular a partir de los datos guardados. Mantén el índice de «una inscripción activa por persona y modalidad», ahora por participante.
+2. **Flujo nuevo** desde `/eventos/{id}` → «Inscribirme»:
+   1. Elegir participantes, con casillas: «Yo», cada menor a cargo, y «Otra persona» (adulto; ver fase 3b).
+   2. Por participante, elegir modalidad. Mostrar solo las modalidades y categorías que admiten su edad y sexo **al día del evento**.
+   3. Revisar los datos prellenados desde el perfil (editables) y completar lo que falte.
+   4. Aceptar las condiciones del evento y, por cada menor, la **autorización del apoderado** para que participe (texto del organizador o uno por defecto, versionado).
+   5. Resumen con total en soles y pago (fase 4).
+3. **Restricciones por edad en el evento:** agrega a cada modalidad (y a cada categoría si el evento las tiene) edad mínima y máxima opcionales, calculadas al día del evento, y la marca «admite menores». El organizador las edita en su formulario. Valida en backend y en web con la misma regla de `@minka/rules`.
+4. Todo en una sola **orden de inscripción** (`RegistrationOrder`) con varias inscripciones y un total. Los cupos se descuentan con la misma protección contra concurrencia que ya existe; si un cupo se acaba a mitad del flujo, se informa y se puede quitar a ese participante.
+5. Gratis: confirmada al instante. Con precio: pendiente hasta confirmar el pago.
+
+### Fase 3b (P1): inscribir a otra persona adulta (ESC-08)
+
+1. En «Otra persona», se escriben nombre, documento, fecha de nacimiento, correo y celular. Debe tener 18 años o más (si no, se ofrece agregarla como menor a cargo).
+2. Se crea su `AthleteProfile` sin cuenta y se le envía un enlace de un solo uso para **reclamar** su inscripción: crea su cuenta (o entra con la suya, si el correo ya existe) y el perfil e inscripción pasan a ser suyos, con su historial.
+3. Antes de reclamar, quien pagó ve sus datos para corregirlos; después, solo nombre, modalidad y estado del pago.
+4. Hasta que la fase 3b esté lista, la opción «Otra persona» no se muestra.
+
+## 5. Fase 4 (P0): pago con Yape directo y captura
+
+Decisión del dueño: en la demo se paga por Yape directo al organizador, sin pasarela.
+
+1. Tras crear la orden, mostrar el Yape del organizador (número, titular, instrucciones que ya existen en su perfil), el monto exacto y un botón para copiar el número.
+2. El deportista **sube la captura** del pago (JPEG, PNG o WebP, máximo 5 MB, vía `FileStorage`, privada) y escribe el número de operación opcional. La orden pasa a «pago en revisión».
+3. El organizador ve las capturas en su panel de inscritos, agrupadas por orden, y **confirma o rechaza** con motivo. Al confirmar, todas las inscripciones de la orden quedan confirmadas; al rechazar, el deportista puede subir otra captura.
+4. Avisos por correo (puerto `MailSender`; en desarrollo se escriben en el log) al crear la orden, al confirmar y al rechazar.
+5. La captura solo la ven el organizador del evento, el super administrador y quien pagó. Nunca es pública.
+
+## 6. Fase 5 (P0 lo marcado; P1 el resto): mis inscripciones, kit y descubrir
+
+1. **Mis inscripciones** (`/dashboard/inscripciones`), por participante (yo y cada menor), con: evento, modalidad, fecha, estado del pago, dorsal si ya está asignado, y acciones. (P0)
+2. **Código QR para el kit** por inscripción confirmada: contiene solo un token opaco y aleatorio, nunca datos personales. Pantalla grande lista para mostrar en el celular. (P0)
+3. **Entrega de kits (ROL-12):** página del organizador `/dashboard/eventos/{id}/kits` donde escribe el código o abre la URL del QR, ve nombre, modalidad, talla y dorsal, y marca «kit entregado» (con quién y cuándo). Muestra solo esos datos mínimos. (P1)
+4. **Dorsal:** el organizador asigna dorsales en bloque (numeración automática por modalidad o importando CSV) o uno por uno. El dorsal se ve en Mis inscripciones y conecta con la búsqueda de fotos por dorsal ya existente. (P1)
+5. **Agregar al calendario:** archivo `.ics` por inscripción. (P0)
+6. **Cancelar:** el organizador define si permite cancelar y hasta qué fecha. El deportista cancela desde Mis inscripciones; el cupo se libera. Las devoluciones de dinero se hacen fuera de la plataforma: se muestra el texto del organizador sobre devoluciones. (P1)
+7. **Transferir el cupo** a otra persona, si el organizador lo permite y hasta su fecha límite. (P2)
+8. **Descubrir eventos** en `/eventos` (ya existe): agrega «cerca de mí» por región del perfil (no uses GPS), «para mis hijos» (eventos que admiten menores) y orden por fecha. (P0)
+9. **Guardar eventos** con un corazón y lista «Guardados» en el panel. (P0)
+10. **Recordatorios:** correo 7 días y 1 día antes del evento a quien pagó, con los datos de cada participante, y avisos dentro de la plataforma (campana con lista). Trabajo programado como los existentes. (P1)
+
+## 7. Fase 6 (P1): resultados
+
+1. **Oficiales:** el organizador sube un CSV de resultados por modalidad (dorsal o documento, tiempo, posición general, posición por categoría). Se vinculan a la inscripción por dorsal o documento; lo que no se vincula queda en una lista para resolver a mano. Fuente «oficial».
+2. **Autodeclarados (V-04, ESC-06):** si el evento no tiene resultados oficiales, el deportista (o el apoderado por su menor) registra su tiempo con evidencia: enlace a Strava o Garmin o archivo GPX/FIT. Fuente «autodeclarado», siempre marcado **no oficial**. El organizador puede ocultar un autodeclarado evidentemente falso.
+3. **Resultados tardíos (ESC-07):** si luego llegan oficiales, se vinculan sin borrar el autodeclarado; se muestran ambos con su fuente y prima el oficial.
+4. **Página pública de resultados** del evento: oficiales y, aparte, la clasificación comunitaria (V-05) con la advertencia de que es entre quienes aportaron tiempo y no es una posición oficial. **Menores con iniciales** y sin enlace a perfil.
+5. No integres APIs de Strava o Garmin para leer actividades: basta con el enlace o el archivo. El inicio de sesión con esos proveedores ya existe y no se toca.
+
+## 8. Fase 7 (P1): pasaporte deportivo y fotos
+
+1. **Pasaporte** (`/dashboard/pasaporte` y uno por cada menor dentro de la cuenta del apoderado): eventos en los que participó, resultados con su fuente, marcas personales, disciplinas, fotos compradas y **logros** sencillos calculados (primer evento, 3 disciplinas distintas, 5 eventos, primera media maratón, mejora de marca personal, etc.; definidos en `@minka/rules`).
+2. **Pasaporte público opcional, solo adultos** (`/deportistas/{slug}`): nombre, disciplinas, club, historial y logros. Nunca documento, edad exacta, celular, salud, menores a cargo ni ubicación precisa. Apagado por defecto.
+3. **Mis fotos:** desde cada inscripción con dorsal, botón «Buscar mis fotos» que abre la galería del evento filtrada por ese dorsal. Las fotos compradas aparecen en el pasaporte. Las fotos de un menor solo las ve su apoderado.
+
+## 9. Fase 8 (P0): datos de demostración, guion y prueba del flujo
+
+1. **Seed de demo** (extiende el existente; todo marcado como demostración, sin datos reales de personas):
+   - **Lucía Quispe**, 29 años, Arequipa, running y natación, perfil completo con salud, pasaporte público.
+   - **Carlos Mendoza**, apoderado, Lima, ciclismo, con **dos hijos a cargo**: Mateo (9 años) y Valeria (15 años).
+   - **Rosa Huamán**, 52 años, Cusco, caminatas y trail, perfil a medio completar (para mostrar el asistente).
+   - Eventos de los organizadores demo: uno próximo con modalidades para adultos y una **carrera infantil** con categorías por edad, uno gratis, uno con cupo casi lleno, y uno **pasado** con resultados oficiales cargados y otro pasado **sin** cronometraje (con resultados autodeclarados).
+   - Inscripciones en todos los estados (pendiente con captura en revisión, confirmada, cancelada), dorsales asignados y un kit entregado.
+   - Si existe un álbum demo con fotos permitidas en `public/fotos-dev/` (solo local), vincúlalo al evento pasado. Respeta la regla de fotos del repo: nada de fotos sin registrar fuera de localhost.
+2. **Comando único `npm run demo`** desde la raíz: levanta PostgreSQL, backend y web, corre migraciones y el seed de demo, y muestra las cuentas y contraseñas de demo en consola. Documenta en GUION_DEMO.md cómo abrirlo **desde un celular en la misma red Wi-Fi** (web escuchando en `0.0.0.0`, URL con la IP del computador). No contrates hosting ni túneles; si recomiendas uno para mostrarlo fuera de la red local, explícalo en la bitácora sin configurarlo.
+3. **E2E de Playwright `demo-deportista.spec.ts`** que recorra el guion completo en viewport de celular (390 × 844): registro con asistente, agregar dos hijos, inscribir a los tres en un evento, subir captura, el organizador confirma, ver QR y `.ics`, guardar un evento, ver resultados y pasaporte. Debe pasar antes del merge final.
+4. **Capturas** de cada paso a 390 y 1440 px en `docs/demo-deportista/capturas/` (carpeta ignorada por Git si contienen fotos de `fotos-dev`).
+5. Actualiza [GUION_DEMO.md](GUION_DEMO.md) con las cuentas reales del seed y cualquier cambio del recorrido.
+
+## 10. Privacidad, menores y salud (obligatorio en todas las fases)
+
+- **Datos de salud = datos sensibles** (Ley 29733). Son opcionales, con **consentimiento separado y explícito**, versionado, que la persona puede retirar (y el dato se borra). El organizador ve los datos de salud **solo** de los inscritos a sus eventos, **solo** desde una vista de emergencia del evento, y cada consulta queda registrada (quién, cuándo, qué participante). Staff de kits nunca ve salud. Los reportes CSV no incluyen salud.
+- **Menores:** consentimiento del apoderado versionado; datos visibles solo para sus apoderados, el organizador de eventos donde estén inscritos (lo mínimo) y el super administrador. Sin perfil público, sin nombre completo en público, sin selfie.
+- **Tercero adulto inscrito por otro (ROL-02):** quien paga ve solo nombre, modalidad y estado de pago; no ve documento, salud ni contacto de esa persona una vez que ella reclama su inscripción.
+- **QR, enlaces y correos** sin datos personales en la URL.
+- Mínimo privilegio y auditoría en cada acceso a datos de otro. Revoca al quitar un apoderado (ESC-09).
+- Actualiza los borradores legales (`/privacidad`, `/terminos`, `docs/legal/`) con: perfil deportivo, menores y apoderados, salud, resultados públicos y pasaporte público. Mantén el aviso «Borrador sujeto a revisión legal» y agrega a `docs/legal/README.md` lo que un abogado debe revisar (menores, salud, publicación de resultados).
+
+## 11. Fuera de alcance
+
+- Pasarelas de pago, cobro automático o devoluciones dentro de la plataforma.
+- App móvil React Native (solo que siga compilando).
+- Clubes y membresías como entidad, circuitos y temporadas, entrenadores, patrocinadores.
+- Leer actividades de las APIs de Strava o Garmin.
+- Hosting, dominio o proveedor de correo.
+- Red social (publicaciones, comentarios, seguidores).
+
+## 12. Bitácora del agente
+
+Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, verificación, pendientes y supuestos.
+
+### Fase 0: integrar lo que ya estaba hecho (2026-12-15, cerrada)
+
+- **Integrado** en `main`/`master` con merge commit (sin squash). GitHub marcó todos los PR de las pilas como integrados: [minka-backend#1–#5](https://github.com/cliffdaniel/minka-backend/pull/5) (merge `a2c69de8`), [minka-web#1–#10](https://github.com/cliffdaniel/minka-web/pull/10) (merge `d87dc1c`), [minka-mobile#1–#5](https://github.com/cliffdaniel/minka-mobile/pull/5) (merge `f0980c7`) y la plataforma (minka-platform#1–#11 más el PR de esta rama).
+- **Etiqueta `pre-demo-deportista`** en los cuatro repos sobre el `main`/`master` anterior: plataforma `fbc6fb0`, backend `bb66501c`, web `88622e8`, mobile `1b5a8b7`. Para volver atrás: `git checkout pre-demo-deportista` en cada repo.
+- **Ramas fuera de la pila:** `seed-demo-catalog` (backend#1 y plataforma#1, el catálogo de 17 organizadores) no estaba en la rama superior; se integró con un merge sin conflictos en el backend y, en la plataforma, conservando el estado y el handoff de la beta. Ningún PR quedó obsoleto.
+- **Cómo:** cada PR de la pila se reapuntó a `main`/`master` y se mergeó el superior; así los de abajo quedan integrados con sus commits.
+- **Verificación sobre las ramas superiores:** `npm run verify` 14/14; e2e del backend 46/46 (16 suites) contra una base desechable; `npm run test:stories` 735/735; Playwright de la web 5/5 (1 opcional saltado) contra una base nueva con el seed demo.
+- **Arreglo necesario:** los e2e de Playwright no se corrían desde el 2026-12-02 y fallaban por la pantalla de términos (D1), el alta de organizadores por invitación y el límite de 10 accesos por minuto. Se pusieron al día con un ayudante común (`minka-web/tests/support.ts`), sin borrar ni saltar pruebas.
+- **Pendiente:** nada de la fase.

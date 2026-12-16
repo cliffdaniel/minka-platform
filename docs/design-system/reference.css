@@ -52,7 +52,7 @@
     gap: 6px;
     padding: clamp(14px, 3vw, 24px);
     border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
+    border-radius: var(--radius-md);
     background: var(--surface);
     color: var(--ink);
     text-decoration: none;
@@ -518,7 +518,7 @@
 }
 
 /* Esquemas de distribución (patrones.html). */
-.layout-schema { margin: 0 0 var(--space-5, 20px); padding: var(--space-4, 16px); border: 1px solid var(--border); border-radius: var(--radius-panel, 20px); background: var(--surface, #fff); }
+.layout-schema { margin: 0 0 var(--space-5, 20px); padding: var(--space-4, 16px); border: 1px solid var(--border); border-radius: var(--radius-md, 22px); background: var(--surface, #fff); }
 .layout-schema svg { display: block; width: 100%; height: auto; max-width: 760px; font: 500 10px/1 var(--font, system-ui); }
 .layout-schema text { fill: var(--muted); }
 .layout-schema .schema-title { fill: var(--ink); font-size: 13px; font-weight: 700; }

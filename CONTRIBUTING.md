@@ -63,9 +63,9 @@ Desde la raíz, `npm run verify` ejecuta `lint`, `typecheck`, `test` y `build` d
 | Cambios en | Verificación |
 | --- | --- |
 | Mobile | `npm run lint`, `npm run typecheck` y `npm test -- --runInBand` (incluye el render de todas las historias). Si cambia una pantalla o un flujo, pruébalo en el emulador o dispositivo correspondiente. Para un componente del catálogo, usa `npm run storybook` en lugar del Metro normal y recarga la app. |
-| Backend | `npm run lint`, `npm run build` y `npm test -- --runInBand`. Para API o persistencia, ejecuta `npm run test:e2e -- --runInBand` con `DATABASE_URL` configurada para una base local de pruebas. |
+| Backend | `npm run lint`, `npm run build` y `npm test -- --runInBand`. Para API o persistencia, ejecuta `npm run test:e2e -- --runInBand` con `DATABASE_URL` configurada para una base local de pruebas (su usuario debe poder crear bases: la prueba de migraciones usa bases desechables). Si cambia una entidad, agrega su migración y comprueba con `npm run db:check` que el esquema queda igual. |
 | Web | `npm run lint`, `npm test` (Vitest) y `npm exec -- tsc --noEmit --incremental false`. Si tocas un componente o una historia, ejecuta también `npm run test:stories`. Para cambios de UI, abre la página afectada en el navegador. Para cambios de empaquetado, ejecuta `npm run build`. |
-| Plataforma | `npm run verify` y `docker compose config --quiet`. Si cambia un Dockerfile o cómo arranca un servicio, construye la imagen (`docker compose build <servicio>`), levántala y comprueba que responda. |
+| Plataforma | `npm run verify` y `docker compose config --quiet`. Si cambia un Dockerfile o cómo arranca un servicio, construye la imagen (`docker compose build <servicio>`), levántala y comprueba que su `HEALTHCHECK` quede `healthy`. Variables, despliegue y respaldos: [docs/despliegue.md](docs/despliegue.md). |
 
 Para probar autenticación en móvil, inicia PostgreSQL y el backend desde la raíz con `docker compose up -d postgres minka-backend`. Desde `minka-mobile`, ejecuta `npm start` en una terminal y `npm run android` en otra. La compilación nativa de iOS se verifica desde macOS con Xcode siguiendo el README de Mobile.
 

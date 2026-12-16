@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="1200" height="600" role="img" aria-label="Paisaje de los Andes al atardecer">
+  <!-- Ilustración de Minka (sin fotos ni personas). Colores del Design System v1: sunset-top, sunset-bottom, surface y mountain-1…4. -->
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7B8"/>
+      <stop offset="1" stop-color="#FFA982"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="200" fill="url(#cielo)"/>
+  <circle cx="312" cy="68" r="46" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M0 124 L72 90 L120 112 L184 68 L248 116 L320 84 L400 120 L400 200 L0 200 Z" fill="#A8C9A8"/>
+  <path d="M0 144 L56 120 L108 140 L220 104 L296 140 L360 120 L400 140 L400 200 L0 200 Z" fill="#6FAA84"/>
+  <path d="M0 164 C80 140 140 172 220 156 S340 140 400 160 L400 200 L0 200 Z" fill="#3F7F62"/>
+  <path d="M0 184 C100 168 200 196 300 180 S380 180 400 184 L400 200 L0 200 Z" fill="#265846"/>
+</svg>

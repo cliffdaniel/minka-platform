@@ -11,6 +11,7 @@ Fuente compartida. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): estructura, e
   - Minka es para **todo deporte y todo deportista**, con alcance nacional. Ningún texto global (registro, acceso, portada, menús, avisos) se limita a un deporte, a un tipo de deportista o a una ciudad.
   - El MVP no está decidido. No implementes funciones que no estén en el código ni en FEATURES.md sin aprobación del dueño (fotógrafos, clubes, circuitos, pagos, resultados, etc.).
 - El Design System vive en [docs/design-system/](docs/design-system/index.html) (tokens en `tokens.json` y `tokens.css`). Web y Mobile lo implementan con Storybook. No se crean colores, tipografías ni componentes fuera de él. No hay archivo Figma propio: no uses Figma como referencia.
+- **Trabajo autorizado en curso: demo del deportista** (dic. 2026). El dueño aprobó el alcance, las decisiones y la autonomía descritos en [docs/demo-deportista/](docs/demo-deportista/INSTRUCCIONES.md), incluidos push y merge para ese trabajo. Se lanza con el comando `/demo-deportista`.
 - Diagramas de arquitectura y de base de datos: [docs/diagramas/](docs/diagramas/index.html).
 - Componentes: [docs/design-system/inventario.md](docs/design-system/inventario.md) es el contrato de nombres y alcance (Foundations, Atoms, Molecules, Organisms, Templates; sin Pages). Web y Mobile usan los mismos nombres. Los títulos de Storybook y los nombres de componentes van en inglés y los textos visibles en español. Moléculas y organismos son genéricos: si un componente nombra eventos, organizadores o roles, es de producto y va en `Product/` (una prueba lo vigila en web).
 - Tokens: `docs/design-system/tokens.json` es la fuente. Web los lee de `minka-web/src/presentation/theme/tokens.css`, que se genera con `node scripts/sync-tokens.mjs` y no se edita a mano. Mobile los define en `minka-mobile/src/theme/tokens.ts`. Una prueba en cada app falla si se desincronizan.
@@ -21,7 +22,7 @@ Fuente compartida. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): estructura, e
 - Revisa `git status` antes de editar y conserva cambios ajenos (de Codex, de Claude o del usuario). Sin `reset --hard`, `clean`, `push --force`, push ni merge sin autorización.
 - Un cambio que cruza submódulos se publica primero en el submódulo y luego se actualiza la referencia en la plataforma.
 - `minka-backend/dist` es salida de build y no se versiona. Nunca lo agregues con `git add -f`.
-- Sin migraciones destructivas, sin `docker compose down -v`, sin cambiar puertos. `DB_SYNC` es `true` por defecto en el compose: no lo uses como estrategia de migración.
+- Sin migraciones destructivas, sin `docker compose down -v`, sin cambiar puertos. `DB_SYNC` es `false` por defecto: cada cambio de esquema lleva su migración versionada, registrada en `minka-backend/src/shared/infrastructure/migrations.ts`, y `test/migrations.e2e-spec.ts` debe seguir pasando (el esquema que dejan las migraciones es igual a las entidades). Despliegue y variables: [docs/despliegue.md](docs/despliegue.md).
 - Secretos solo por variables de entorno. `.env*` no se versiona.
 - No elimines pruebas ni desactives reglas de lint o TypeScript para que algo pase.
 - Cada funcionalidad nueva o cambiada se registra en FEATURES.md y cada endpoint en Swagger.

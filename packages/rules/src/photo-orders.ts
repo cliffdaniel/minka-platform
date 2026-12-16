@@ -1,0 +1,180 @@
+/**
+ * Venta de fotos de eventos: dorsales etiquetados en cada foto, el carrito, el pedido con su comisión
+ * y las descargas de la original. Las aplican la API (que decide y guarda) y la web (que muestra el
+ * total antes de pedir y avisa los errores).
+ */
+
+// ── Dorsales ───────────────────────────────────────────────────────────────────────────────────
+
+/** Largo máximo de un dorsal: números y, a veces, letras (por ejemplo «A123»). */
+export const BIB_MAX_LENGTH = 8;
+
+/** Cuántos dorsales puede tener una foto. */
+export const BIBS_PER_PHOTO_MAX = 20;
+
+/** `suggested`: lo leyó la plataforma y espera revisión; `confirmed`: lo puso o confirmó el fotógrafo. */
+export type BibSource = 'suggested' | 'confirmed';
+
+export const bibSourceLabels: Record<BibSource, string> = {
+    suggested: 'Sugerido',
+    confirmed: 'Confirmado',
+};
+
+/** El dorsal en mayúsculas, sin espacios, «#» ni ceros a la izquierda; `null` si no es un dorsal. */
+export const normalizeBib = (value: string): string | null => {
+    const bib = value.trim().toUpperCase().replace(/^#/, '').replace(/\s+/g, '');
+    if (!/^[0-9A-Z]+$/.test(bib) || !/\d/.test(bib)) return null;
+    const trimmed = /^\d+$/.test(bib) ? bib.replace(/^0+(?=\d)/, '') : bib;
+    return trimmed.length <= BIB_MAX_LENGTH ? trimmed : null;
+};
+
+export const bibMessages = {
+    invalid: `Escribe dorsales de hasta ${BIB_MAX_LENGTH} números o letras, separados por comas o espacios.`,
+    tooMany: `Una foto puede tener hasta ${BIBS_PER_PHOTO_MAX} dorsales.`,
+    search: 'Escribe un número de dorsal, por ejemplo 1234.',
+};
+
+/**
+ * Lee la lista de dorsales que escribe el fotógrafo («123, 456 789»): sin repetidos y en el orden en
+ * que se escribieron. `error` si alguno no es un dorsal o son demasiados.
+ */
+export const parseBibs = (text: string): { bibs: string[] } | { error: string } => {
+    const parts = text.split(/[\s,;]+/).filter(Boolean);
+    const bibs: string[] = [];
+    for (const part of parts) {
+        const bib = normalizeBib(part);
+        if (!bib) return { error: bibMessages.invalid };
+        if (!bibs.includes(bib)) bibs.push(bib);
+    }
+    return bibs.length > BIBS_PER_PHOTO_MAX ? { error: bibMessages.tooMany } : { bibs };
+};
+
+// ── Comisión y montos ──────────────────────────────────────────────────────────────────────────
+
+/** Comisión de Minka por defecto, en porcentaje. Decisión pendiente del dueño. */
+export const DEFAULT_PHOTO_COMMISSION_PERCENT = 10;
+
+/** Variable de entorno que cambia la comisión (de 0 a 100, hasta dos decimales). */
+export const PHOTO_COMMISSION_ENV = 'MINKA_PHOTO_COMMISSION_PERCENT';
+
+/** La comisión del entorno, o la de por defecto si falta o no es un porcentaje válido. */
+export const photoCommissionPercent = (env: Record<string, string | undefined>) => {
+    const text = env[PHOTO_COMMISSION_ENV]?.trim();
+    if (!text || !/^\d{1,3}(\.\d{1,2})?$/.test(text)) return DEFAULT_PHOTO_COMMISSION_PERCENT;
+    const percent = Number(text);
+    return percent <= 100 ? percent : DEFAULT_PHOTO_COMMISSION_PERCENT;
+};
+
+/** ¿El valor del entorno es una comisión válida? Para avisar al arrancar en producción. */
+export const photoCommissionProblem = (value: string | undefined) => {
+    const text = value?.trim();
+    if (!text) return null;
+    return /^\d{1,3}(\.\d{1,2})?$/.test(text) && Number(text) <= 100
+        ? null
+        : `${PHOTO_COMMISSION_ENV}: debe ser un porcentaje de 0 a 100 con hasta dos decimales.`;
+};
+
+const toCents = (soles: number) => Math.round(soles * 100);
+const toSoles = (cents: number) => cents / 100;
+
+/**
+ * Lo que paga el comprador, lo que retiene Minka y lo que queda para el fotógrafo. La comisión se
+ * redondea al céntimo (medio céntimo hacia arriba) y el fotógrafo recibe el resto: las dos partes
+ * siempre suman el total.
+ */
+export const photoOrderAmounts = (total: number, commissionPercent: number) => {
+    const totalCents = toCents(total);
+    const commissionCents = Math.round((totalCents * Math.round(commissionPercent * 100)) / 10_000);
+    return {
+        total: toSoles(totalCents),
+        commission: toSoles(commissionCents),
+        photographer: toSoles(totalCents - commissionCents),
+    };
+};
+
+/** `photos`: fotos sueltas elegidas; `package`: «todas mis fotos» de un dorsal en el álbum. */
+export type PhotoOrderKind = 'photos' | 'package';
+
+/** Total del carrito en soles: la suma de las fotos sueltas o el precio del paquete. */
+export const cartTotal = (
+    cart: { kind: 'photos'; count: number; pricePerPhoto: number } | { kind: 'package'; packagePrice: number },
+) => (cart.kind === 'package' ? toSoles(toCents(cart.packagePrice)) : toSoles(cart.count * toCents(cart.pricePerPhoto)));
+
+/** ¿Conviene el paquete? Cuando cuesta menos que comprar esas fotos sueltas. */
+export const packageSaves = (album: { pricePerPhoto: number; packagePrice: number | null }, photos: number) =>
+    album.packagePrice !== null && photos > 0 && toCents(album.packagePrice) < photos * toCents(album.pricePerPhoto);
+
+/** Cuántas fotos sueltas caben en un pedido. */
+export const PHOTO_ORDER_MAX_PHOTOS = 200;
+
+// ── Pedido ─────────────────────────────────────────────────────────────────────────────────────
+
+export type PhotoOrderStatus = 'pending' | 'paid' | 'cancelled';
+
+export const photoOrderStatusLabels: Record<PhotoOrderStatus, string> = {
+    pending: 'Pendiente',
+    paid: 'Pagado',
+    cancelled: 'Cancelado',
+};
+
+/** Código corto para mostrar y buscar un pedido: las primeras letras de su id. */
+export const photoOrderCode = (orderId: string) => `F-${orderId.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+
+export interface PhotoBuyerInput {
+    name: string;
+    email: string;
+}
+
+export const photoBuyerMessages = {
+    name: 'Escribe tu nombre (de 2 a 120 caracteres).',
+    email: 'Escribe un correo válido: ahí te enviamos las fotos.',
+};
+
+/** Nombre y correo del comprador normalizados, o los errores por campo. */
+export const checkPhotoBuyer = (input: PhotoBuyerInput) => {
+    const name = input.name.trim().replace(/\s+/g, ' ');
+    const email = input.email.trim().toLowerCase();
+    const errors: Partial<Record<keyof PhotoBuyerInput, string>> = {};
+    if (name.length < 2 || name.length > 120) errors.name = photoBuyerMessages.name;
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = photoBuyerMessages.email;
+    return { errors, values: { name, email } };
+};
+
+// ── Términos de compra ─────────────────────────────────────────────────────────────────────────
+
+/** Versión de los términos de compra de fotos. Cambia con la fecha cada vez que cambia el texto. */
+export const PHOTO_PURCHASE_TERMS_VERSION = '2026-12-08';
+
+export const photoPurchaseTermsPath = '/terminos-de-compra-de-fotos';
+
+export const photoPurchaseConsentLabel =
+    'Acepto los términos de compra de fotos: las descargas son para mi uso personal.';
+
+export const photoPurchaseConsentMessages = {
+    missing: 'Para comprar, acepta los términos de compra de fotos.',
+    outdated: 'Los términos de compra cambiaron. Vuelve a cargar la página y acéptalos de nuevo.',
+} as const;
+
+export const photoPurchaseConsentProblem = (version: unknown): keyof typeof photoPurchaseConsentMessages | null => {
+    if (version === undefined || version === null || version === '') return 'missing';
+    return version === PHOTO_PURCHASE_TERMS_VERSION ? null : 'outdated';
+};
+
+// ── Descargas ──────────────────────────────────────────────────────────────────────────────────
+
+/** Días que vencen los enlaces de descarga, contados desde el pago. */
+export const PHOTO_DOWNLOAD_DAYS = 7;
+
+/** Descargas permitidas de cada foto de un pedido. */
+export const PHOTO_DOWNLOAD_LIMIT = 10;
+
+/** Resultado de cada intento de descarga; todos quedan registrados. */
+export type PhotoDownloadOutcome = 'ok' | 'invalid' | 'expired' | 'limit' | 'unpaid' | 'removed';
+
+export const photoDownloadMessages: Record<Exclude<PhotoDownloadOutcome, 'ok'>, string> = {
+    invalid: 'El enlace de descarga no es válido.',
+    expired: `El enlace de descarga venció: duran ${PHOTO_DOWNLOAD_DAYS} días desde el pago.`,
+    limit: `Ya descargaste esta foto ${PHOTO_DOWNLOAD_LIMIT} veces, el máximo permitido.`,
+    unpaid: 'El pedido todavía no está pagado.',
+    removed: 'Esta foto se retiró a pedido de una persona y ya no se puede descargar.',
+};

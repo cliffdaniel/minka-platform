@@ -1,6 +1,6 @@
 .lab {
     border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
+    border-radius: var(--radius-md);
     background: var(--surface);
     overflow: clip;
     box-shadow: var(--shadow);

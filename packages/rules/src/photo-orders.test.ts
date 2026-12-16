@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+    BIBS_PER_PHOTO_MAX,
+    cartTotal,
+    checkPhotoBuyer,
+    DEFAULT_PHOTO_COMMISSION_PERCENT,
+    normalizeBib,
+    packageSaves,
+    parseBibs,
+    photoCommissionPercent,
+    photoCommissionProblem,
+    photoOrderAmounts,
+    photoOrderCode,
+    photoPurchaseConsentProblem,
+    PHOTO_PURCHASE_TERMS_VERSION,
+} from './photo-orders';
+
+describe('bibs', () => {
+    it('normalizes case, spaces, hash signs and leading zeros', () => {
+        assert.equal(normalizeBib(' #0123 '), '123');
+        assert.equal(normalizeBib('a 12'), 'A12');
+        assert.equal(normalizeBib('0'), '0');
+    });
+
+    it('rejects text without digits, symbols and long values', () => {
+        assert.equal(normalizeBib('ABC'), null);
+        assert.equal(normalizeBib('12-3'), null);
+        assert.equal(normalizeBib('123456789'), null);
+        assert.equal(normalizeBib(''), null);
+    });
+
+    it('reads a typed list without repeats', () => {
+        assert.deepEqual(parseBibs('123, 456 789;123'), { bibs: ['123', '456', '789'] });
+        assert.deepEqual(parseBibs('  '), { bibs: [] });
+        assert.ok('error' in parseBibs('123, hola'));
+    });
+
+    it('limits how many bibs a photo can have', () => {
+        const many = Array.from({ length: BIBS_PER_PHOTO_MAX + 1 }, (_, index) => String(index + 1)).join(' ');
+        assert.ok('error' in parseBibs(many));
+    });
+});
+
+describe('commission and amounts', () => {
+    it('uses 10% unless the environment sets a valid percentage', () => {
+        assert.equal(photoCommissionPercent({}), DEFAULT_PHOTO_COMMISSION_PERCENT);
+        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '12.5' }), 12.5);
+        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '150' }), 10);
+        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: 'diez' }), 10);
+        assert.equal(photoCommissionProblem('diez')?.includes('MINKA_PHOTO_COMMISSION_PERCENT'), true);
+        assert.equal(photoCommissionProblem(undefined), null);
+    });
+
+    it('splits the total to the cent and both parts add up', () => {
+        assert.deepEqual(photoOrderAmounts(45, 10), { total: 45, commission: 4.5, photographer: 40.5 });
+        assert.deepEqual(photoOrderAmounts(15.55, 10), { total: 15.55, commission: 1.56, photographer: 13.99 });
+        assert.deepEqual(photoOrderAmounts(33.33, 12.5), { total: 33.33, commission: 4.17, photographer: 29.16 });
+        assert.deepEqual(photoOrderAmounts(20, 0), { total: 20, commission: 0, photographer: 20 });
+    });
+
+    it('adds single photos or takes the package price', () => {
+        assert.equal(cartTotal({ kind: 'photos', count: 3, pricePerPhoto: 15.1 }), 45.3);
+        assert.equal(cartTotal({ kind: 'package', packagePrice: 60 }), 60);
+    });
+
+    it('offers the package only when it is cheaper', () => {
+        assert.equal(packageSaves({ pricePerPhoto: 15, packagePrice: 60 }, 5), true);
+        assert.equal(packageSaves({ pricePerPhoto: 15, packagePrice: 60 }, 4), false);
+        assert.equal(packageSaves({ pricePerPhoto: 15, packagePrice: null }, 10), false);
+    });
+});
+
+describe('orders and buyers', () => {
+    it('shows a short order code', () => {
+        assert.equal(photoOrderCode('3f2a9c1e-0000-4000-8000-000000000000'), 'F-3F2A9C1E');
+    });
+
+    it('checks the buyer name and email', () => {
+        assert.deepEqual(checkPhotoBuyer({ name: '  Ana  Pérez ', email: ' Ana@Example.com ' }), {
+            errors: {},
+            values: { name: 'Ana Pérez', email: 'ana@example.com' },
+        });
+        assert.deepEqual(Object.keys(checkPhotoBuyer({ name: 'A', email: 'ana@' }).errors), ['name', 'email']);
+    });
+
+    it('requires the current purchase terms', () => {
+        assert.equal(photoPurchaseConsentProblem(undefined), 'missing');
+        assert.equal(photoPurchaseConsentProblem('2020-01-01'), 'outdated');
+        assert.equal(photoPurchaseConsentProblem(PHOTO_PURCHASE_TERMS_VERSION), null);
+    });
+});

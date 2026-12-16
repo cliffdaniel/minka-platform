@@ -1,9 +1,319 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-02, Claude Code.
+Última actualización: 2026-12-09, Claude Code.
 
 ## Última tarea
-**Cambiar la contraseña y desactivar organizadores** (2026-12-02), aprobado por el dueño, más las pruebas que faltaban de editar y cancelar eventos y la revisión en pantalla de web. Está integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado (ver «Cuentas: contraseña y acceso de organizadores»).
+**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. Con E4 se cierra el bloque E. Revisado con `/code-review` y publicado en PR encadenados sobre `feat/beta-legal-despliegue-metricas`. Mobile no cambia en este bloque. **Sin merge:** nadie los mergea sin el OK del dueño.
+
+| PR | Commit | Estado al 2026-12-09 |
+| --- | --- | --- |
+| [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5) | `258dee5d` | Abierto, sin conflictos. El repo no tiene CI propio; lo cubre el CI de minka-platform#11 con este commit. |
+| [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) | `48b3160` | Abierto, sin conflictos. El repo no tiene CI propio; lo cubre el CI de minka-platform#11 con este commit. |
+| [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11) | `dcf432b` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». `dcf432b` es el merge de `feat/beta-legal-despliegue-metricas` con las correcciones del bloque D. |
+
+- **Orden para integrar:** primero la cadena del bloque D (abajo); después minka-backend#5 y minka-web#10; al final minka-platform#11, con las referencias actualizadas a los commits que queden en la rama base de cada submódulo.
+- **Descripciones de los cuatro PR de la plataforma, backend y web actualizadas el 2026-12-09** con las correcciones, los commits y el CI.
+
+- **Tablas nuevas** (`CreatePhotoEarnings1795582000000`, sin cambios destructivos): `photo_ledger_entries` (libro de ganancias: `sale` con venta bruta, comisión, porcentaje y neto copiados del pedido, un movimiento por pedido con índice único; `payout` con el neto en negativo, referencia y quién la registró) y `album_daily_stats` (vistas y búsquedas por dorsal por álbum y día; solo números). La migración copia una vez los pedidos que ya estaban pagados.
+- **Venta en el libro:** `PhotoOrdersTypeorm.markPaid` marca el pago y escribe la venta en una sola sentencia (CTE con `UPDATE … RETURNING` e `INSERT … ON CONFLICT DO NOTHING`): no queda pedido pagado sin movimiento.
+- **Liquidaciones a mano:** `POST /api/photo-payouts` (super administrador) revisa con `checkPayout` de `@minka/rules` y vuelve a revisar con el saldo bloqueado (`pg_advisory_xact_lock` por fotógrafo). La e2e manda dos a la vez por más del saldo y entra una sola. No hay edición ni anulación.
+- **Conteos:** `PublicGallery.photos` suma una vista (y, con dorsal, una búsqueda) al pedir la primera página de fotos; si el conteo falla, la galería sigue. Las búsquedas por selfie salen de `face_searches`.
+- **Contrato de API nuevo:** `GET /api/metrics/photographer`, `GET /api/photo-earnings` y `/entries` (`photographerId` para el super admin), `GET /api/events/{id}/photo-sales`, `GET /api/metrics/photos`, `GET` y `POST /api/photo-payouts`. Ninguno devuelve nombre ni correo de compradores. Detalle en FEATURES.md.
+- **`@minka/rules`:** `photo-earnings.ts` (saldo, `solesAmount`, `parseSolesAmount`, `checkPayout`, `payoutOccurredAt`, mensajes).
+- **Web:** «Ganancias» (`/dashboard/ganancias`, fotógrafo) con CSV (`/dashboard/reportes/ganancias-fotos`); «Liquidaciones» (`/dashboard/liquidaciones` y el libro de cada fotógrafo en `/dashboard/liquidaciones/[id]`, super admin); panel del fotógrafo y totales de fotos en Inicio; «Fotos del evento» en el resumen del evento. Componentes nuevos `PhotographerMetricsPanel`, `EarningsView`, `EventPhotoSalesPanel`, `PhotoPlatformPanel`, `PayoutsView` y `PayoutForm`, con historias. `recordPayoutAction` vive en `photo-actions.ts` (con su fixture para Storybook).
+- **Arreglo visto en la demo:** los paneles que pasan columnas (funciones) a `DataTable` o `linkAs` a `Button` deben ser `'use client'`, como `PlatformMetricsPanel`; si no, la página del servidor da 500. Las historias no lo detectan porque en Storybook todo es cliente.
+- **Pruebas e2e que cambian:** `photo-orders` y `face-search` borran primero los movimientos del libro (la clave foránea del libro a los pedidos es `RESTRICT`).
+- **No se tocó el perfil deportista** ni Mobile. Sin variables de entorno nuevas.
+- **Decisiones pendientes del dueño:** comisión (10 % por defecto), frecuencia y forma de liquidar, monto mínimo, cómo corregir una liquidación mal anotada y qué pasa con la venta de una foto retirada después de pagada.
+- **Revisión antes del push (2026-12-09).** `/code-review` sobre la plataforma, el backend y la web desde `feat/beta-legal-despliegue-metricas`. Se corrigió en el bloque E:
+  - **Reglas:** «Sub-N», «U-N», «hasta N» y «menores de N» cuentan como categoría con menores hasta N = 23 (una Sub-20 tiene deportistas de 16 y 17 años); «hasta 21 km» ya no cuenta. El plazo de borrado de los datos faciales cuenta desde que termina el evento según `eventEndsAt` (con las fechas de las modalidades); una fecha vacía no lo rompe.
+  - **Procesamiento de fotos:** una foto que tumba el proceso queda «Con error» al vencer su último intento, en lugar de reintentarse cada 10 minutos para siempre. Un error después de `markReady` (borrar el archivo subido, sugerir dorsales) ya no marca la foto como fallida. Si la foto se borró mientras se procesaba, se borran los archivos generados.
+  - **Rostros:** al ocultar una foto por un pedido de retiro o al borrarla, sus rostros se borran del servicio (`FaceSearch.deleteFaces`, Rekognition `DeleteFaces`) y de `photo_faces` en el momento. Rekognition vuelve a crear la colección si otra instancia la borró.
+  - **Límite de selfies:** la búsqueda se reserva antes de llamar al servicio (`FaceStore.reserveSearch` con `pg_advisory_xact_lock` por álbum y conexión); varias a la vez ya no pasan el límite. Una imagen inválida no gasta búsquedas.
+  - **Borrar una foto pedida a la vez:** el borrado no pasa si hay un pedido (`DELETE … WHERE NOT EXISTS` y la llave foránea), con 409 en lugar de 500.
+  - **Ganancias:** las liquidaciones se consultan aparte (`ledger(…, 'payout')`): ya no se pierden las antiguas con más de 5000 movimientos. La lista de pedidos del super administrador ya no trae enlaces de descarga.
+  - **Web:** «Paquete de búsqueda por selfie» en lugar de «Paquete null»; los formularios de álbum y la casilla de términos del pedido conservan lo escrito tras un error; guardar un álbum con la selfie «No disponible» no la apaga; los 400 de una liquidación muestran el motivo por campo; `/pedidos/[id]/acceso` exige un UUID; las subidas con error permanente no se reintentan; un dorsal inválido en un álbum avisa; textos sin un deporte en particular.
+  - **Respaldo:** con `MINKA_STORAGE_PROVIDER=s3`, `scripts/backup.sh` respalda solo la base y avisa que el bucket va aparte; avisa también si el `.tar.gz` sale vacío.
+  - **Los tres hallazgos del código del bloque D** (`isDocumentType` con `constructor` y dos de `restore.sh`) se corrigieron en la rama del bloque D (minka-platform#10, `4f70fd7`), que se integró aquí con un merge. Ver «Correcciones del 2026-12-09» en la sección del Bloque D.
+- **Siguiente:** revisión de los PR por el dueño; nada más sin su OK.
+
+### Antes: Beta, Bloque E3: búsqueda por selfie y pedidos de retiro de fotos
+Commits locales: plataforma `44b0b5c`, backend `c9d53800`, web `3f6fc7b` (2026-12-08).
+
+- **Tablas nuevas** (`CreateFaceSearch1795581000000`, sin cambios destructivos): `photo_faces` (foto + id del rostro del proveedor; nunca vectores), `face_searches` (álbum, huella HMAC de la IP, versión del aviso, resultado y cantidad), `face_data_deletions` (motivo, fotos y rostros borrados) y `photo_removal_requests`. `album_photos` suma `hiddenAt`, `hiddenById`, `facesIndexedAt`, `faceCount` y `faceIndexAttempts`; `photo_albums`, `faceCollectionAt`.
+- **Puerto nuevo `FaceSearch`** (`MINKA_FACE_SEARCH`): `none`, `filename` (falso determinista: lee `rostro-ana` del nombre; ignorado en producción) y `rekognition` (colección por álbum, `IndexFaces` y `SearchFacesByImage`; nunca probado contra AWS). Trabajo programado `FaceWorker` dentro de la API: indexa y borra (vencido, apagado o con menores) y registra cada borrado.
+- **La selfie no se guarda:** pasa en flujo de la web a la API, se procesa en memoria y se descarta. La búsqueda firma las fotos encontradas (`matchToken`, 2 horas) para comprar el paquete con `faceMatch`.
+- **Menores:** casilla «Incluye participantes menores de 18 años» por modalidad (`includesMinors` en `POST/PUT /api/events`; al editar, omitirlo conserva el valor) y detección por texto de la categoría o del nombre (`@minka/rules` `modalitiesIncludeMinors`). Con menores, la selfie queda apagada y bloqueada.
+- **Fotos retiradas:** el super administrador oculta una foto desde «Reclamos de fotos»; deja de verse, venderse, buscarse y descargarse, también en pedidos pagados (`removed` en cada foto del pedido; la descarga responde 410).
+- **Contrato de API que cambia:** el álbum del panel trae `faceSearch` y `photos.hidden`; cada foto, `hiddenAt` y `facesIndexed`; el álbum público, `selfie`; `POST /api/photo-orders` acepta `faceMatch` y responde 410 si venció. Endpoints nuevos: `POST /api/photo-albums/{id}/face-search`, `POST /api/photos/{id}/removal-requests` y `/api/photo-removal-requests` (listar, `hide`, `dismiss`). Detalle en FEATURES.md.
+- **`@minka/rules`:** `face-search.ts` (ajustes por entorno, estado, mensajes, aviso `2026-12-08`, detección de menores) y `photo-removals.ts`. `eventFormValues` lleva `includesMinors`.
+- **Web:** `/eventos/[id]/fotos/[albumId]/selfie` (aviso con casilla sin marcar y, recién al aceptar, la selfie) con su route handler `…/selfie/buscar`; «Buscar con selfie» en la galería; «Pedir que quiten esta foto» en la vista grande; `/busqueda-por-selfie` (aviso legal); `/dashboard/reclamos-fotos` («Reclamos de fotos», super administrador); estado de la selfie y bloqueo por menores en el álbum del panel; «Retirada» en la cuadrícula y en el pedido. Componentes nuevos `SelfieSearchView`, `PhotoRemovalForm` y `PhotoRemovalsTable`, con historias. `requestPhotoRemoval` vive en `photo-removals.api.ts` (solo servidor): `photos.api.ts` también lo usan componentes de cliente y no puede importar `next/headers`.
+- **Arreglo en la e2e:** `UPDATE … RETURNING` por `DataSource.query` devuelve `[filas, cantidad]` en PostgreSQL; la toma de fotos a indexar lo envuelve en un CTE con `SELECT`, como la cola de procesamiento.
+- **Docker y variables:** `.env.example` trae `MINKA_FACE_SEARCH=filename` para desarrollo; `docker-compose.yml` pasa las variables vacías (la API y la web) y el contenedor queda `healthy` sin selfie. Tabla, dónde viven los datos faciales y costo estimado en [despliegue.md](despliegue.md#búsqueda-por-selfie-y-datos-faciales).
+- **No se tocó el perfil deportista** ni Mobile. **La política de privacidad no cambió** (dice que no se usa reconocimiento facial: cierto mientras la selfie esté apagada en producción).
+- **Sin verificar:** Rekognition real (colecciones, región `sa-east-1`), SMTP real de los avisos de retiro y Mobile.
+- **Límites conocidos:** el falso guarda las colecciones en memoria (se pierden al reiniciar la API); el vector de una foto retirada sigue en la colección hasta que esta se borra; el registro de búsquedas y de borrados no se borra solo.
+- **Decisiones pendientes del dueño:** usar o no la selfie, proveedor y región (los datos salen del país), revisión legal del aviso y de la privacidad (subir `LEGAL_VERSION`), plazo de 90 días, umbral 90 %, 5 búsquedas por hora, 50 resultados, política de menores y conservación de los registros.
+
+### Antes: Beta, Bloque E2: galería pública, dorsales y pedidos de fotos
+**Beta, Bloque E2** (2026-12-08). Commits locales: plataforma `703a99a`, backend `06fcd82d`, web `409c507`.
+
+- **Tablas nuevas** (`CreatePhotoOrders1795580000000`, sin cambios destructivos): `photo_bibs` (foto + dorsal, `source` `suggested` o `confirmed`), `photo_orders` (montos congelados, comisión, versión de los términos, hash de la clave del comprador, pago y vencimiento de descargas), `photo_order_items` y `photo_downloads` (cada intento con su resultado). `album_photos.bibsCheckedAt`. Las FK a álbum y foto son `RESTRICT`: una foto en un pedido no se borra (409).
+- **Puertos nuevos con adaptador falso y determinista:**
+  - `BibReader` (`MINKA_BIB_READER`): `none`, `filename` (lee `dorsal-123` del nombre; ignorado en producción) y `rekognition` (`@aws-sdk/client-rekognition`, nunca probado contra AWS real).
+  - `PaymentPort` (`MINKA_PAYMENT_PROVIDER`): sin cobro (producción) o `simulated` (solo desarrollo, desde «Pedidos de fotos» del super administrador).
+  - Enlaces de descarga firmados con HMAC (`MINKA_DOWNLOAD_SECRET`, obligatoria en un despliegue real; en el ensayo local `make up` se usa una de desarrollo). 7 días y 10 descargas por foto, con `FOR UPDATE` sobre el pedido para que dos descargas a la vez no pasen el límite.
+- **Contrato de API que cambia:**
+  - `GET /api/albums` y `/api/albums/{id}` traen `sales: { orders, total }`; cada foto, `bibs` y `bibsCheckedAt`. `GET /api/albums/{id}/photos` acepta `review=pending`.
+  - `DELETE` de una foto en un pedido responde 409.
+  - Endpoints nuevos: galería pública (`/api/events/{id}/photo-albums`, `/api/photo-albums/{id}[/photos]`), dorsales (`PUT …/photos/{photoId}/bibs`), vista previa del panel y `/api/photo-orders` (crear, ver con `X-Order-Token`, listar, pago simulado, descargar). Detalle en FEATURES.md.
+- **`@minka/rules`:** `photo-orders.ts` (dorsales, comisión y montos al céntimo, comprador, términos de compra `2026-12-08`, límites de descarga y mensajes).
+- **Web:**
+  - Públicas: `/eventos/[id]/fotos`, `/eventos/[id]/fotos/[albumId]`, `/pedidos/[id]`, `/pedidos/descarga` y `/terminos-de-compra-de-fotos`. «Ver fotos» en el detalle del evento solo con álbumes publicados.
+  - Panel: `/dashboard/fotos/[id]/dorsales` (fotógrafo) y `/dashboard/pedidos-fotos` (super administrador).
+  - Route handlers: `/pedidos/[id]/acceso` (cookie `httpOnly` por pedido), `/pedidos/[id]/fotos/[photoId]` (descarga en flujo) y `/dashboard/fotos/[id]/vista-previa/[photoId]`.
+  - Componentes de producto en `Photos/`: `EventPhotosView`, `AlbumGallery`, `PhotoCheckoutForm`, `PhotoOrderView`, `DownloadProblemView`, `BibTagger` y `PhotoOrdersTable`, con historias.
+- **Arreglo compartido:** `Input` importa su propio `fields.css`. Antes solo lo cargaba el layout del panel, así que en las páginas públicas (también el Libro de Reclamaciones del Bloque D1) los campos salían sin borde. Las fechas de los pedidos usan reloj de 24 horas: «a. m.» se escribe distinto en Node y en el navegador y rompía la hidratación.
+- **Docker y variables:** `.env.example` trae `MINKA_BIB_READER=filename` y `MINKA_PAYMENT_PROVIDER=simulated` para desarrollo; `docker-compose.yml` las pasa vacías por defecto (corre con `NODE_ENV=production`). Tabla en [despliegue.md](despliegue.md).
+- **No se tocó el perfil deportista** ni Mobile.
+- **Sin verificar:** Rekognition y un cobro real (no hay proveedor), un bucket S3 real y el envío de correo por SMTP.
+- **Decisiones pendientes del dueño:** comisión (10 % por defecto), proveedor de cobro y medios de pago, devoluciones, si se paga la lectura automática de dorsales, revisión legal de los términos de compra, retención de las originales y proveedor y región del bucket.
+
+### Antes: Beta, Bloque E1: fotógrafos, álbumes y subida de fotos
+(2026-12-07). Rama `feat/beta-fotografos` en la plataforma, `minka-backend` y `minka-web`, creada desde `feat/beta-legal-despliegue-metricas`. Con commits locales, sin push ni PR.
+
+- **Rol nuevo `photographer`** (migración `AddPhotographerRole1795578000000`, `ALTER TYPE … ADD VALUE IF NOT EXISTS`). Se crea solo por invitación del super administrador (`POST /api/users/photographers`), con el mismo enlace de 7 días que los organizadores. `INVITED_ROLES` (backend) e `InvitedRole` (web) reúnen los dos roles invitados.
+- **Contrato de API que cambia para otros clientes:**
+  - `POST /api/auth/invitations/check` responde también `role`. La web la usa para el texto de la activación.
+  - Reenviar, desactivar y reactivar aceptan fotógrafos. La negativa interna `not_organizer` pasó a `not_invited`; el HTTP sigue siendo 409.
+  - **Mobile no conoce el rol:** un fotógrafo que entra a la app lo ve como deportista, y la API le niega lo que no es suyo. Queda para cuando se decida llevar fotos a Mobile.
+- **Tablas nuevas** (`CreatePhotoAlbums1795579000000`, sin cambios destructivos): `photographer_profiles`, `photo_albums` y `album_photos`. La cola de procesamiento vive en `album_photos` (`status`, `attempts`, `claimedAt`) y se toma con `FOR UPDATE SKIP LOCKED`. El trabajador (`PhotoWorker`) corre dentro de la API cada `MINKA_PHOTO_WORKER_INTERVAL_MS`; en pruebas está apagado.
+- **Puertos con adaptador falso y determinista:**
+  - `FileStorage`: disco o S3 por `MINKA_STORAGE_PROVIDER`. El adaptador S3 se probó con un cliente falso, nunca con un bucket real.
+  - `PhotoProcessor`: `sharp` en la app, falsos en las pruebas unitarias.
+  - Ninguna prueba necesita credenciales.
+- **Web:**
+  - Pantallas: `/dashboard/fotos` (lista por rol), `/dashboard/fotos/nuevo`, `/dashboard/fotos/[id]` (subida, precios, publicar, cuadrícula), `/dashboard/perfil-fotografo` y la página pública `/fotografos/[id]`.
+  - Route handlers `…/subir` y `…/miniaturas/[photoId]`: reenvían la foto en flujo y piden la miniatura con el token de la cookie.
+  - Componentes de catálogo nuevos (solo Web): `Dropzone` y `UploadList`.
+  - «Nuevo evento» y las páginas de eventos del panel ahora son solo de organizador y super administrador (`publishesEvents`). Antes se abrían a todo lo que no fuera deportista.
+- **Docker:** la imagen de la API instala `fontconfig` y `font-dejavu` para el texto de la marca de agua. Construida el 2026-12-07.
+- **No se tocó el perfil deportista** (lo desarrolla Mario Zárate).
+- **Decisiones pendientes del dueño:**
+  - la comisión de Minka (10 % por defecto, para E2);
+  - cuánto tiempo se guardan las originales, y la región y el proveedor del bucket;
+  - el rostro y los menores de edad (E3).
+
+### Antes: Beta, Bloque D: legal, despliegue y métricas, en revisión
+**En revisión** (2026-12-07). Publicado con el OK del dueño, en PR encadenados contra `feat/beta-organizador-evento`. **Sin merge.**
+
+| PR | Commit | Estado al 2026-12-09 |
+| --- | --- | --- |
+| [minka-backend#4](https://github.com/cliffdaniel/minka-backend/pull/4) | `34e366db` | Abierto, sin conflictos. El repo no tiene CI propio. |
+| [minka-web#9](https://github.com/cliffdaniel/minka-web/pull/9) | `4550b0a` | Abierto, sin conflictos. El repo no tiene CI propio. |
+| [minka-mobile#5](https://github.com/cliffdaniel/minka-mobile/pull/5) | `4543aca` | Abierto, sin conflictos. El repo no tiene CI propio. |
+| [minka-platform#10](https://github.com/cliffdaniel/minka-platform/pull/10) | `4f70fd7` | Abierto, sin conflictos y con el CI en verde (`MERGEABLE`, `CLEAN`): pasaron los dos jobs, «Lint, tipos, pruebas y build» y «E2E del backend (PostgreSQL)». `4f70fd7` trae las correcciones del 2026-12-09 (ver abajo); antes estaba en `e41e67d`. |
+
+- **Orden para integrar:**
+  1. La cadena anterior: minka-platform#9, minka-backend#3, minka-web#8 y minka-mobile#4.
+  2. Los tres PR de submódulo de este bloque.
+  3. El de la plataforma, con las referencias actualizadas a los commits que queden en la rama base de cada submódulo.
+- **CI de la plataforma:** el dueño creó el secreto `MINKA_SUBMODULES_TOKEN` el 2026-12-07, con un token *fine-grained* de solo lectura de contenido sobre los tres submódulos. Cuando venza, el checkout vuelve a fallar con `Input required and not supplied: token` y hay que crear otro.
+- **Cambio en el CI (`e41e67d`):** la primera corrida falló porque dos pruebas de render de mobile (`App.test.tsx` y `profile-history.test.tsx`) pasaron su límite de 5 s. Corrían en paralelo con `next build` en un runner de 4 núcleos; en local tardan ~1,5 s sin caché. Ahora el CI hace lint, typecheck y build primero, y después las pruebas con `turbo run test --concurrency=1`. No se tocó ninguna prueba ni su límite.
+- **Cambio de contrato que rompe builds viejos de la app:** el registro, el alta con redes sociales, la activación de una invitación y la inscripción responden 400 sin `legalVersion`. Ver D1.
+- **Correcciones del 2026-12-09** (hallazgos de `/code-review` de la rama E sobre código de este bloque):
+  - `isDocumentType` (`@minka/rules`) acepta solo las claves propias: un `documentType` como `constructor` daba 500 en el Libro de Reclamaciones (`CreateComplaintDto` solo valida que sea texto); ahora es un error del campo. La inscripción ya respondía 400 por el `@IsIn` de su DTO. Prueba en `legal.test.ts` y `registrations.test.ts`.
+  - `scripts/restore.sh` revisa antes de crear la base la carpeta de archivos (carpeta vacía y con permiso de escritura), el `.tar.gz`, las sumas (falla si un archivo no tiene la suya), la URL (sin `dbname=` en las opciones) y que el `.dump` se pueda leer (`pg_restore --list`). Verifica solo los archivos que se pasan, toma las rutas relativas desde donde se llama y arma la URL de la base nueva aunque la original no traiga nombre de base. Probado con un `docker` falso (diez casos) y con una restauración real, con rutas relativas, en una base desechable: 35 cuentas y 124 eventos, igual que la base en uso.
+- **PR que salen de esta rama** (bloque E, fotógrafos y venta de fotos, abiertos el 2026-12-09 contra `feat/beta-legal-despliegue-metricas`): [minka-backend#5](https://github.com/cliffdaniel/minka-backend/pull/5), [minka-web#10](https://github.com/cliffdaniel/minka-web/pull/10) y [minka-platform#11](https://github.com/cliffdaniel/minka-platform/pull/11), con el CI en verde. Su estado está arriba, en «Última tarea». Si la rama del bloque D avanza, se integra en `feat/beta-fotografos` con un merge.
+- **Pendiente:** revisión del dueño y merge. `/steward` (seguimiento de los PR) lo inicia el dueño.
+
+### Antes: Beta, Bloque D3: métricas y reportes
+(2026-12-06, misma rama `feat/beta-legal-despliegue-metricas`, después del OK del dueño a D2). Con esto se cerró el Bloque D.
+
+- **Contrato de API (nuevo, no rompe nada):** `GET /api/events/{id}/metrics` (organizador del evento o super admin), `GET /api/metrics/organizer` (organizador), `GET /api/metrics/platform` (super admin) y `GET /api/metrics/income?by=event|month` (organizador lo suyo, super admin todo). Detalle en FEATURES.md y Swagger (tag `metrics`).
+- **Backend:** módulo `minka-backend/src/modules/metrics` (puerto `MetricsStore`, adaptador `MetricsTypeorm` con SQL agregado, caso de uso `OrganizerMetrics`, DTOs uno por archivo). El día de una inscripción sale de `createdAt` (timestamp sin zona escrito por `now()`) leído en la zona de la sesión de PostgreSQL y pasado a hora de Perú; el mes de un ingreso, de `statusChangedAt` (o `createdAt` si fue gratis).
+- **Base:** migración `AddMetricsIndexes1795577000000` (índices `registrations_event_status_idx` y `events_organizer_idx`, con sus `@Index` en las entidades). `db:check` sin diferencias.
+- **Reglas:** `packages/rules/src/metrics.ts` (estados activos, seis cifras desde un `GROUP BY status`, suma en céntimos, uso del cupo, cupo total, serie diaria con ceros, días y meses de Perú).
+- **Web:** página `/dashboard/eventos/[id]` (resumen; antes no existía: `dashboardRoute` ahora trata todo `/dashboard/eventos/…` como detalle), «Ver resumen» en el menú de la lista y en Inscritos, paneles en `/dashboard` para organizador y super admin, rutas CSV (`/dashboard/reportes/[reporte]` y `/dashboard/eventos/[id]/inscritos/csv`, armadas en el servidor con `csvResponse` y `reportResponse`). Molécula nueva `TrendChart` en el catálogo (con historia e inventario).
+- **Mobile:** tarjetas en «Ver programa» de eventos propios (`loadMetrics` en `EventsListView`) y en el inicio del organizador (`useOrganizerMetrics`). El cliente rechaza respuestas sin las cifras (`isRegistrationMetrics`). `App.test` suma `/metrics/organizer` a sus respuestas laterales. **Sin revisión en emulador.**
+- **Sin cambios** al perfil deportista ni a la identidad visual. Sin seguimiento de visitas ni cookies.
+- **Capturas:** `.capturas-ds/beta-bloque-d3/` (fuera de Git), con datos de demostración en `minka_capturas_beta`.
+
+### Antes: Beta, Bloque D2: despliegue seguro
+(2026-12-06, misma rama `feat/beta-legal-despliegue-metricas`, después del OK del dueño a D1). Todo lo de despliegue está en [docs/despliegue.md](despliegue.md).
+
+- **Esquema (cambio para quien trabaja en local):** `DB_SYNC` es `false` por defecto (database.config y compose) y la API corre las migraciones pendientes al arrancar, en una transacción y con `pg_advisory_lock` (`runMigrationsLocked`, `schema-migrations.ts`). La lista de migraciones vive ahora en `minka-backend/src/shared/infrastructure/migrations.ts`. Nuevas:
+  - `CreateBaseSchema1795559000000`: el esquema anterior a la primera migración, para que una base vacía se pueda desplegar; todo con `IF NOT EXISTS`.
+  - `AlignSchemaWithEntities1795576000000`: agrega `social_identities.email` y `email_verified` si faltan y renombra dos llaves foráneas al nombre de TypeORM. Solo agrega o renombra.
+  - Guardas al inicio de `DefineUserRoles`, `ExpandEvents`, `CreateOrganizerProfiles` y `AddEventSchedule`: no hacen nada si una base creada con `DB_SYNC` ya tiene su cambio. En bases donde ya corrieron, nada cambia.
+  - `events.modalities` usa `default: () => "'[]'"` en la entidad: con `::jsonb`, TypeORM veía siempre una diferencia que no existía.
+  - Probado en base vacía, copia de `minka_db` y base creada solo por sincronización (`minka_capturas_beta`): sin diferencias con las entidades y con las mismas cuentas y roles. `test/migrations.e2e-spec.ts` cubre la vacía y la sincronizada (crea y borra bases: el usuario de la base de pruebas debe poder hacer `CREATE DATABASE`).
+  - `npm run db:migrate` y `npm run db:check` (script `src/scripts/migrate.ts`).
+- **Arranque en producción:** `productionEnvProblems` (backend) y `instrumentation.ts` (web) detienen el arranque si faltan variables obligatorias. Con `MINKA_SITE_URL` en localhost (`make up`) solo avisan («Ensayo local»): el stack local sigue arrancando sin correo real.
+- **HTTP:** `configureApp` (helmet, CORS, cuerpo, prefijo y Swagger) lo comparten `main.ts` y `test/security.e2e-spec.ts`. CORS en producción: `MINKA_ALLOWED_ORIGINS` o el origen de `MINKA_SITE_URL`. Swagger: apagado en producción salvo `MINKA_ENABLE_DOCS=true`. La e2e verifica el 429 en login, registro, recuperación, invitación y reclamos.
+- **Salud:** `/api/health` suma el almacenamiento (`StorageHealthIndicator`: guarda y borra un archivo de prueba). La web tiene `GET /health`.
+- **Docker:** backend con etapa `prod-deps` (`npm ci --omit=dev`), código de root en solo lectura, `HEALTHCHECK` con Node y `enableShutdownHooks`. La web recibe `NEXT_PUBLIC_API_URL` como argumento de build (antes la imagen quedaba con `127.0.0.1:4000` para el navegador) y su única carpeta escribible es `.next/cache`. El compose espera a que el backend esté sano para levantar la web.
+- **CI:** `.github/workflows/ci.yml` (verify y backend-e2e con PostgreSQL). Necesita el secreto `MINKA_SUBMODULES_TOKEN`: los submódulos son privados. En verde desde el 2026-12-07 (ver «Última tarea»).
+- **Respaldos:** `scripts/backup.sh` y `scripts/restore.sh`, probados con `minka_db`: las mismas filas por tabla y los mismos 19 archivos tras restaurar. `backups/` está en `.gitignore` y `.dockerignore`.
+- **Historial revisado:** sin secretos ni `.env` versionados en los cuatro repos. Solo ejemplos de README de `dotenv` dentro del `node_modules` que el backend versionó hasta noviembre.
+- **Pendientes del dueño:** la lista está en docs/despliegue.md (dominio, hosting con HTTPS, base administrada, almacenamiento compartido si hay varias instancias, correo con recomendación Resend, secretos, destino de los respaldos, token del CI, datos de la empresa).
+
+### Antes: Beta, Bloque D1: textos legales
+(2026-12-06, `PROMPT_bloque_D_legal_despliegue_metricas.md` del dueño). Rama nueva `feat/beta-legal-despliegue-metricas` en los tres submódulos y la plataforma, creada desde `feat/beta-organizador-evento`.
+
+- **Contrato de API (cambio que rompe clientes viejos):** `POST /api/auth/register`, `/auth/oauth/sign-up`, `/auth/invitations/accept` y `/events/{id}/registrations` piden `legalVersion` (la vigente, `LEGAL_VERSION` de `@minka/rules`); sin ella responden 400. Web y mobile de esta rama ya la envían; un build viejo de la app no puede registrarse ni inscribirse. `GET /api/auth/me` suma `legalVersion`. Nuevos: `POST /api/legal/acceptance`, `POST /api/complaints` (público, 10 por hora por IP) y `GET /api/complaints` (super admin).
+- **Base:** migración `CreateLegalTables1795575000000` (columnas `users.legalVersion` y `legalAcceptedAt`, tablas `legal_acceptances` y `complaints`; solo agrega). Probada sobre `minka_migr_d1` (copia de `minka_db`): sin diferencias nuevas. Siguen las tres de antes (`social_identities.email`, `email_verified`, valor por defecto de `events.modalities`): las arregló el Bloque D2.
+- **Cuentas creadas sin formulario** (Google o Apple con correo, cuentas anteriores a hoy): la web las manda a `/aceptar-terminos` antes del panel (`needsLegalAcceptance`; el super admin no). Mobile no tiene ese paso.
+- **Sin `/cookies`:** solo hay cookies necesarias; se explica en la política de privacidad.
+- **Datos de la empresa:** variables `MINKA_COMPANY_*` y `MINKA_PRIVACY_EMAIL` en backend y web (compose y `.env.example`); vacías, se ve «POR COMPLETAR». **No se inventó ningún dato.**
+- **Átomo `Checkbox` (web):** `label` acepta `ReactNode` (para los enlaces). `validationMessage` tiene un mensaje propio para una casilla obligatoria.
+- **Texto corregido:** el formulario de inscripción (web y mobile) decía «Tus datos solo los ve el organizador del evento»; también los ve el super administrador.
+- **Mario:** no se tocó el perfil deportista. Sí se agregó la casilla al `RegistrationForm` de inscripción.
+- **Capturas:** `.capturas-ds/beta-bloque-d1/` (fuera de Git).
+
+Antes:
+**Beta, Bloque C: evento público e inscripción** (2026-12-04, misma rama `feat/beta-organizador-evento`, sin commit ni push). Con esto quedan los tres bloques del prompt; pagos, fotos y métricas vienen después.
+
+- **La inscripción la construyó Claude** con el OK del dueño («sigue con el bloque C»), aunque HANDOFF la reservaba para Mario. No se tocó el perfil deportista: solo `EventRegistrationPanel` (el punto de entrada que se le había dejado) y páginas nuevas. **Avisar a Mario** antes de que siga con la inscripción.
+- **Contrato de API:** modalidades con `price`, `capacity`, `registrationDeadline` (y `id` en la entrada, para conservarlas al editar); `GET /api/events/{id}` suma `spotsLeft`. Endpoints nuevos: `POST /api/events/{id}/registrations`, `GET /api/events/{id}/registrations/mine`, `GET /api/events/{id}/registrations`, `POST /api/registrations/{id}/confirm` y `/cancel`.
+- **Cambio de comportamiento al editar:** antes cada edición generaba IDs nuevos para las modalidades; ahora se conservan si el cliente envía el `id` (web y mobile lo hacen). Un cliente viejo que no lo envía recrea las modalidades, y la API rechaza la edición si eso quitaría una modalidad con inscritos.
+- **Base:** migración `CreateRegistrations1795574000000` (tabla `registrations`, índice único parcial por evento, modalidad y cuenta activa). Precio, cupo y fecha límite viven en el jsonb de `events.modalities`, sin cambio de columnas. Probada sobre `minka_migr_check` sin diferencias nuevas.
+- **Una persona por modalidad:** por cuenta **y** por documento (tipo y número), para que no se inscriba dos veces con otra cuenta.
+- **Cupos y concurrencia:** la inscripción bloquea la fila del evento en una transacción. La e2e manda 8 inscripciones simultáneas a un cupo de 3 y entran exactamente 3.
+- **Login con vuelta:** `/login?volver=` (solo rutas del sitio, `safeReturnPath`) para correo y contraseña, al crear la cuenta y con redes sociales (el destino viaja en la cookie del intento).
+- **Revisión de código antes del push** (`/code-review` en los tres submódulos): se corrigieron, entre otros, una redirección abierta con tabulador en `volver`, la inyección de fórmulas en los CSV, la carrera entre editar un evento e inscribirse, el correo «enviado» sin proveedor en producción y el enlace a localhost sin `MINKA_SITE_URL`. También se corrigió en `@minka/rules` que precios como S/ 19.99 se rechazaban por coma flotante y que despublicar un evento ya empezado permitía editarlo. **Pendientes de decisión del dueño:** despublicar un evento con inscritos que todavía no empezó (hoy se permite y sus inscritos dejan de ver la página) y que un tercero gaste el límite de 3 correos por hora de otra persona.
+- **Mobile:** detalle del evento con precios y «Inscribirme», pantalla `EventRegistration`. El panel de inscritos es solo de web. Sin revisión en emulador, por pedido del dueño.
+- **Capturas:** `.capturas-ds/beta-bloque-c/` (fuera de Git), 7 pantallas a 390 y 1440 px con datos «(demo)» en `minka_capturas_beta`.
+
+Antes:
+**Beta, Bloque B: olvidé mi contraseña** (2026-12-04, misma rama `feat/beta-organizador-evento`, sin commit ni push). Detenido al cerrar el bloque: C espera el OK del dueño.
+
+- **Contrato de API nuevo:** `POST /api/auth/password-reset` (siempre 202 con el mismo texto, sin esperar el envío), `/check` y `/confirm` (204; cierra todas las sesiones, no abre una). Tokens en `account_tokens` con `purpose = 'password_reset'`, 1 hora. Sin migración nueva.
+- **Cuentas sin contraseña** (redes sociales u organizador sin activar) reciben un correo que explica cómo entrar, sin enlace: este flujo no define contraseñas para ellas (sigue pendiente del dueño).
+- **Límite de intentos:** `ClientIpThrottlerGuard` reemplaza a `ThrottlerGuard` en todos los endpoints de acceso y limita por la IP del cliente que manda la web, firmada con `MINKA_PROXY_KEY` (encabezados `X-Minka-Client-Ip` y `X-Minka-Proxy-Key`; en la web, `authFetch` en `src/infrastructure/api/client-ip.ts`). Resuelve el «problema conocido» de la IP compartida. Sin la clave en los dos lados, todo sigue como antes. Además, 3 correos por hora por dirección (`MemoryRequestLimiter`, en memoria: con varias instancias hay que pasarlo a un almacén compartido).
+- **Correo:** `SmtpMailSender` (nodemailer 8.0.2, agregado al lockfile de la raíz sin cambiar otras versiones) y `mailSenderFromEnv` según `MINKA_MAIL_PROVIDER` (`log` o `smtp`) y `SMTP_*`/`MINKA_MAIL_FROM`; en compose y `.env.example`. **Proveedor sin elegir.**
+- **Mobile:** «¿Olvidaste tu contraseña?» en el login y la pantalla `ForgotPassword`; el enlace del correo abre la página web. **Pendiente:** enlaces profundos (App Links / Universal Links) para abrir la pantalla de contraseña nueva dentro de la app. Sin revisión en emulador, por pedido del dueño.
+- **Capturas:** `.capturas-ds/beta-bloque-b/` (fuera de Git), 6 pantallas a 390 y 1440 px, con el flujo real.
+
+Antes:
+**Beta, Bloque A: organizador** (2026-12-04, `PROMPT_organizador_evento.md` del dueño). Rama `feat/beta-organizador-evento` en backend (sale de `social-sign-in`), web y mobile (salen de `feat/design-system-v1-fase-5`) y la plataforma. **Sin commit, push ni PR hasta el OK del dueño.** Detenido al cerrar el bloque: B y C esperan su OK.
+
+- **Contrato de API nuevo o cambiado:** `POST /api/users/organizers` recibe solo `{ name, email }` (con `password` responde 400) y devuelve `invitation: { expiresAt, sent }`; `POST /api/users/{id}/invitation`; `POST /api/auth/invitations/check` y `/accept`; `POST /api/events/{id}/publish` y `/unpublish`; el perfil del organizador suma `yape`, `yapeHolder` y `paymentNote`; `GET /api/dashboard` suma `invitationExpiresAt` en `users`; `PUT /api/events/{id}` edita borradores en cualquier momento.
+- **Base:** migraciones `CreateAccountTokens1795572000000` (tabla `account_tokens`, solo hashes; la reutiliza la recuperación de contraseña del Bloque B con `purpose = 'password_reset'`) y `AddOrganizerPaymentFields1795573000000` (solo agrega columnas). Probadas sobre una copia de `minka_db` (`minka_migr_check`) sin diferencias con la sincronización.
+- **Hallazgo previo, no corregido:** en esa copia, la sincronización todavía agregaría `social_identities.email` y `email_verified` y el valor por defecto de `events.modalities`. `CreateSocialIdentities1795571000000` usa `CREATE TABLE IF NOT EXISTS`, así que no agrega las columnas a una tabla creada antes por la sincronización. Una base con `DB_SYNC=false` quedaría sin esas columnas.
+- **Correo:** puerto `MailSender` (`src/shared/domain/mail-sender.ts`) con `LogMailSender`; en producción no escribe el cuerpo. El proveedor real va en el Bloque B.
+- **`@minka/rules`:** `account-links.ts` (mensajes del enlace), `accounts.ts` (estado de la cuenta), `payment.ts` (Yape) y en `events.ts`: `publish`/`unpublish` en `refuseEventChange`, `eventStage`, `canDuplicateEvent` y `duplicateEventValues`.
+- **Duplicar** no guarda nada: abre «Nuevo evento» lleno, sin fechas (`?copiar=` en web, ruta `CreateEvent` con `copyOf` en mobile). Por eso `events.date` sigue siendo obligatorio.
+- **Bases desechables** en el Postgres local: `minka_e2e_beta` (e2e), `minka_migr_check` (copia para migraciones) y `minka_capturas_beta` (capturas, cuentas `…@minka.test` con contraseña solo en el scratchpad de la sesión). Se pueden borrar.
+- **Capturas:** `.capturas-ds/beta-bloque-a/` (fuera de Git), 9 pantallas a 390 y 1440 px.
+
+Antes:
+**Ajustes del dueño sobre la fase 5** (2026-12-02, misma rama `feat/design-system-v1-fase-5` en minka-web y la plataforma).
+
+- **Acceso social:** `/login` vuelve a mostrar siempre las cinco redes (`socialProviders` de `@minka/rules`). `listSocialProviders` se quitó de `oauth.api.ts` porque quedó sin uso.
+- **Header:** `Navbar` en variante `plain` o `floating` es fijo arriba (`sticky` y `fixed`) y suma `data-scrolled` al bajar (fondo crema y sombra). El acceso (`AuthPageLayout`) usa `PublicHeader` y recibe `photo` (el héroe de `fotos-dev`); sin foto queda el paisaje.
+- **Autocompletado:** `SearchBar` acepta `suggestions` (combobox de ARIA, `rankSuggestions` sin tildes). `PublicSite/search-suggestions.ts` las arma con ciudades, deportes, organizadores y eventos para el home y `/eventos`.
+- **Select propio:** el átomo `Select` es un botón `combobox` con lista del DS y un `<select>` oculto para formularios y `onChange`; `onBlur` ahora es `() => void`. Los filtros de ciudad y fecha y «Filas por página» lo usan. Las historias que usaban `selectOptions` hacen clic en la opción.
+- **Lo destacado:** `splitHomeEvents` acepta `hasPhoto` y destaca primero los eventos con foto de su organizador.
+- **Más fotos (2026-12-02, segunda vuelta):** 7 fotos nuevas de Lima 42K, Media Maratón de Lima y Peru Trail Series en `fotos-dev` (registradas en `minka-web/docs/producto/fotos.md`). andesrace.pe rechaza descargas automáticas, así que Andes Race sigue con 2. `SitePhotos` suma `blocks` (bloques del home); `CoverBlock` acepta `photo`; las tarjetas de disciplinas toman la foto de un evento de esa disciplina.
+- **Eventos demo en borrador (base local):** los 103 eventos de las cuentas `…@minka.test` pasaron a borrador a pedido del dueño; solo se ven los 6 reales. Su estado anterior está en `.capturas-ds/eventos-demo-estado-previo.csv` y `.capturas-ds/restaurar-eventos-demo.sh` lo devuelve.
+- **Datos locales reales (fuera de Git):** `.capturas-ds/seed-organizadores.cjs` carga con el `DemoSeeder` a Andes Race, Lima 42K, Media Maratón de Lima y Peru Trail Series (cuentas `…@organizadores.minka.test` con contraseña aleatoria no guardada) y 6 eventos tomados de sus sitios (`.capturas-ds/sitios/eventos.json`). Correr con `TZ=UTC`. Fechas reales salvo dos supuestos de prueba: Lachay Trail el 18 de octubre de 2027 (el sitio no da año) y la Media Maratón de Lima el 22 de agosto de 2027 (la de 2026 fue el 23 de agosto).
+
+Antes:
+**Design System v1, fase 5: mobile** (2026-12-02). Rama `feat/design-system-v1-fase-5` en minka-mobile (sale de `feat/design-system-v1`), minka-web y la plataforma (salen de la fase 4). **Sin push ni PR hasta el OK del dueño.** Con esto quedan las cinco fases.
+
+- **Componentes con los mismos nombres que web:** `Button` (`primary` en tinta, `brand`, `secondary` con borde fino), `Chip` (`variant`, activo en tinta), `SearchBar`, `EventCover` (`react-native-svg`, paletas en `molecules/EventCover/cover-palettes.ts`, también `disciplineAccent`), `EventCard` (`components/Events/`, con `EventDate` y `event-dates.ts`) y `OrganizerEventCard` (antes `Dashboard/EventCard`).
+- **Pantallas:** `LoginScreen` con `AuthBenefits` debajo del formulario (`AuthLayout` suma `aside`); `DashboardHome` con `accent` en cada `StatCard` y colores por disciplina en la dona; `EventsListView` muestra `EventCard` a quien solo consulta y `OrganizerEventCard` a quien gestiona; `EventProgramDetails` acepta `withCover` (portada, fecha y modalidades con categorías) y lo usa el diálogo de la lista.
+- **Tokens:** `tokens.ts` suma `shadowFloat`; los radios `field`, `panel` y `hero` se quitaron de `tokens.json`, de `tokens.css` (web y docs) y de `tokens.ts`. `Surface` en web acepta `compact`, `sm`, `md` y `lg`. `theme/mix.ts` mezcla colores para los tonos suaves.
+- **Fotos:** `paisaje-andes.png` reemplaza a `running-arequipa.jpg` en la historia de `Image`.
+- **APK:** el APK de depuración que había no traía `react-native-svg`; se recompiló con `./gradlew installDebug`.
+- **Capturas:** emulador `MinkaPhone`, con una cuenta de deportista de prueba creada en la base local (`capturas.ds.…@minka.test`; la contraseña está solo en `.capturas-ds/cuenta-prueba.txt`, fuera de Git).
+
+Antes:
+**Design System v1, fase 4: panel** (2026-12-02). Rama `feat/design-system-v1-fase-4` en minka-web y en la plataforma (salen de `feat/design-system-v1-fase-3`). **Sin push ni PR hasta el OK del dueño.**
+
+- **Radios y sombra:** en `ui.css`, `account.css` y las historias, `radius.field` → `sm`, `panel` → `md`, `hero` → `lg` y `shadow.raised` → `shadow.card`. Los tokens viejos siguen en `tokens.json` porque mobile los usa; se limpian en la fase 5. `compact` se queda.
+- **Barra lateral clara:** destino actual en `brand-soft`, texto en tinta y negrita; hover en `chip-bg`.
+- **KPIs con color suave:** `StatCard` acepta `tone`; `DashboardView` asigna uno por tipo de indicador.
+- **Gráficos:** `ChartDatum.color` opcional; la dona por disciplina usa `disciplineAccent` (tonos del paisaje con 3:1 o más). La barra mensual sigue en verde de marca.
+- **Tablas y paneles:** encabezado de tabla en `chip-bg`; paneles, indicadores y tarjetas con `shadow-card`.
+- **Formularios:** `fields.css`, `select.css` y `schedule.css` pasan a tokens directos (sin colores de reserva ni radios sueltos, salvo la geometría de los íconos del calendario). Envío en `brand`: `EventForm`, `OrganizerForm`, `OrganizerProfileForm` y el organismo `Form`.
+- **Borrado:** la regla `.dashboard-photo` de `account.css`, sin uso. Con el OK del dueño, también la foto sin registro `running-arequipa` (web, docs y mobile): las historias del catálogo y `docs/design-system/index.html` usan la ilustración propia `paisaje-andes.svg` (`paisaje-andes.png` en mobile).
+- **Capturas:** del Storybook (marco, inicio, tablas, formularios), porque el panel pide sesión.
+
+Antes:
+**Design System v1, fase 3: cuenta** (2026-12-02). Rama `feat/design-system-v1-fase-3` en minka-web y en la plataforma (salen de `feat/design-system-v1-fase-2`). **Sin push ni PR hasta el OK del dueño.**
+
+- **Acceso y registro** (`/login`, `/login?registro=1`, `/login/completar`): `AuthPageLayout` nuevo, con el formulario en tarjeta blanca y un panel claro (paisaje de los Andes y tres beneficios que el producto cumple). Botones de enviar en `brand` (`AuthForm`, `SocialSignUpForm`, `PasswordForm`).
+- **Redes: solo las que funcionan.** `/login` llama a `listSocialProviders()` (`GET /api/auth/oauth/providers`) y pasa a `SocialSignIn` solo esas. **En local no aparece ninguna**, porque la API responde `[]` sin credenciales. Esto reemplaza la decisión anterior de mostrar siempre las cinco.
+- **Perfil de deportista:** no existía como página. «Mi cuenta» (`/dashboard/cuenta`) suma `AccountProfile` («Tus datos»: nombre, tipo de cuenta, correo y forma de acceso, solo lectura) arriba de la contraseña. **Pendiente del dueño:** si quiere editar datos o un perfil con más información (deportes, ciudad), es una función nueva y necesita backend.
+- **Borrado:** `docs/design-system/tokens.landing-conceptos.json` (colores del cartel), que ya nadie usa.
+
+Antes:
+**Design System v1, fase 2: web pública** (2026-12-02). Rama `feat/design-system-v1-fase-2` en minka-web y en la plataforma (salen de `feat/design-system-v1`). **Sin push ni PR hasta el OK del dueño.**
+
+- **`/eventos`:** cabecera clara con `SearchBar` compacto, `EventFilters` (chips con cifra, ciudad y fecha), cuadrícula de `EventCard`, 12 por página con `Pagination` en modo enlaces (`?pagina=`) y `CoverBlock` para crear cuenta. Ya no agrupa por mes. La ruta lee los filtros con `parseEventFilters`.
+- **`/eventos/[id]`:** tarjeta de fecha, portada con `Foto` (foto del organizador o paisaje), modalidades, programa (solo horarios de salida y cierre cargados), categorías, recorrido y lugar, `EventRegistrationPanel` (mismas props: el punto de entrada para Mario no cambió) y relacionados en `EventCard`.
+- **`/organizadores/[id]`:** ahora dentro de `PublicShell`; `OrganizerPublicProfile` cambió a banda `brand-soft` con contacto y `EventCard` (recibe `photos`).
+- **`/creditos`:** pasa a las clases de `public-pages.css`.
+- **Compartido:** `PublicSite/event-filters.ts` (texto, disciplina, ciudad, fecha, página; el home lo reutiliza desde `home-filters.ts`), `EventFilters`, `CoverBlock`, `event-photos.ts` (antes `Landing/home-photos.ts`). `Pagination` acepta `hrefTemplate` y `PaginationButton` acepta `href`.
+- **Borrados por duplicar el sistema:** `EventTile` (`EventPhotoCard`, `EventGrid`, `DateBadge`), `EventSearch`, `Decor` y `artwork.ts`. Con el OK del dueño (2026-12-02) también `Countdown`, `CountUp` y `PeruMap`, que ya no se usaban; `peru-regions.ts` sigue porque `/eventos` acepta `?region=`. `public-site.css` queda solo con el marco.
+- **Siguiente:** fase 3 (crear cuenta, iniciar sesión, perfil de deportista) con el OK del dueño.
+
+Antes:
+**Design System v1, fase 1: base compartida** (2026-12-02, `PROMPT_design_system_todas_las_paginas.md` del dueño). Rama `feat/design-system-v1` en minka-web (sale de `feat/home-v4`, porque `master` todavía no tiene el home v4 ni el sitio público) y en la plataforma (sale de `feat/home-v4`). **Sin push ni PR hasta el OK del dueño.** Un PR por fase.
+
+- **Fuente:** `docs/design-system/fuente/` es la copia del artifact «Minka Design System» (README, `tokens.json` del sistema, y guía y vista de cada componente). No se copió encima de `docs/design-system/` para no pisar `tokens.json`, que sigue siendo la única fuente.
+- **Tokens en revisión:** `docs/design-system/tokens.experimental.json` (formato de `tokens.json`; solo lo que cambia o se agrega, con `mapping` de nombres y `outsideTheSystem` para las variantes de portada que el sistema nombra pero no define). `scripts/sync-tokens.mjs` genera además `minka-web/src/presentation/theme/tokens.experimental.css`, que `app/globals.css` carga después de `tokens.css`. Aprobado y fusionado (ver abajo).
+- **Componentes:** `Button` (variante nueva `brand`; `primary` pasa a tinta y `secondary` a superficie con borde), `Chip` (`variant` `filter`, modo enlace con `aria-current`, activo en tinta), `SearchBar` (molécula nueva), `Navbar` (`variant` `plain` y `floating`; la barra del panel sigue `solid`), `Footer` (sobre el fondo), `EventCover` (solo tokens; escenas según su guía), `EventCard` (organismo nuevo en `PublicSite/`), `PublicHeader` y `PublicFooter` (producto; `PublicShell` los usa y `SiteFooter` se borró). La tarjeta del panel `Dashboard/EventCard` se renombró a `OrganizerEventCard`.
+- **Home:** recompuesto con esos componentes; `landing.css` solo usa tokens. Se borraron `docs/design/tokens.home-v4.json` y su prueba; ahora `theme/design-system-v1.test.ts` rechaza colores, radios o sombras sueltos en los archivos del sistema y comprueba que cada token usado exista.
+- **Efecto global:** los tokens nuevos de `canvas`, `ink`, `muted` y `border` y el `Button` primario en tinta cambian también el panel y el acceso. Los formularios aún usan `primary` (tinta); el sistema pide `brand` en formularios: se ajusta en las fases 3 y 4.
+- **Tokens aprobados (2026-12-02):** el dueño aprobó el diff, la correspondencia de nombres y las variantes de portada. Se fusionaron en `tokens.json` (versión 1.0), se borró el experimental, se regeneró `tokens.css` y se actualizaron `docs/design-system/tokens.css`, `og-theme.ts` y `minka-mobile/src/theme/tokens.ts` (rama `feat/design-system-v1` en mobile, desde `tokens-display-hero`; su prueba de sincronización ahora pasa `mountain-1` a `mountain1`). Mobile cambia de colores y de cuerpo de texto (17), pero sus pantallas pasan al sistema en la fase 5.
+- **Siguiente:** fase 2 en la rama `feat/design-system-v1-fase-2` (sale de `feat/design-system-v1`).
+
+Antes:
+**Fotos reales en el home v4** (2026-12-02, pedido del dueño, rama `feat/home-v4`). 9 fotos de prueba en `minka-web/public/fotos-dev/`, fuera de Git: el héroe es de Peru Trail Series (Calango) y hay dos por organizador para portadas. Se descargaron solo de andesrace.pe, lima42k.com.pe, perutrailseries.pe y mediamaratondelima.com.pe, con el permiso de los organizadores que indicó el dueño. Están registradas en la tabla «Fotos de desarrollo» de `minka-web/docs/producto/fotos.md`, con URL de origen y autor si aparece.
+- **Cómo llegan al home:** `public/fotos-dev/fotos.json` (local) lista la foto del héroe y las de cada organizador. `src/infrastructure/photos/dev-photos.ts` lo lee solo fuera de producción, y `Landing/home-photos.ts` asigna a cada evento solo fotos de su propio organizador. Tipos `SitePhoto` y `SitePhotos` y `organizerKey` en `domain/entities/site-photo.ts`.
+- **Ningún evento de la base es de esos cuatro organizadores** (los 76 son de los organizadores de demo), así que hoy las portadas siguen con el paisaje y solo el héroe lleva foto. Si se cargan eventos de esos organizadores con el mismo nombre, sus portadas toman las fotos solas.
+- **Protección verificada:** `npm run build` falla con un archivo que nombra `fotos-dev/` y con una foto en `public/fotos/` sin fila en la primera tabla; la tabla de desarrollo no habilita publicar. `next start` en producción no menciona `fotos-dev` en el HTML.
+- **Para publicarlas:** copiarlas a `public/fotos/` y agregar su fila a la primera tabla, con un autor real o la decisión del dueño sobre «No figura».
+
+Antes, en la misma rama:
+**Home v4** (2026-12-02, `PROMPT_home_v4.md` del dueño). Rama `feat/home-v4` en minka-web (sale de `public-site`, porque `master` todavía no tiene `/eventos` ni el detalle a los que enlaza el home) y en la plataforma (sale de `public-site-social`). **Sin push ni PR: el dueño lo pidió así hasta revisar.** Alcance: solo el home (`app/(landing)/page.tsx` y `Landing/`); no se tocó mobile, backend, el acceso ni el dashboard.
+
+- **Especificación:** `minka-web/docs/design/home-v4.html` es el artboard «Home (v4)» del canvas del dueño («Minka — Propuesta visual clara: portada y registro»), sin el runtime del editor; `home-v4-1/2/3.png` son capturas de esa especificación a 1440 px (el dueño no adjuntó las suyas).
+- **Reemplaza** la portada «Cartel deportivo» (fondo noche y lima). El acceso (`AuthPageLayout`, `auth.css`) sigue con el cartel porque el prompt pide no tocar el registro; los tokens `concept-1-cartel` siguen en uso ahí.
+- **Componentes nuevos:** `PublicSite/EventCover.tsx` (paisajes SVG por disciplina, paletas en `cover-palettes.ts`), `Landing/FeaturedEvents.tsx` (cliente, flechas), `Landing/HomeCards.tsx`, `Landing/home-filters.ts` (filtros en la dirección). `Foto` cambió de contrato: `src?`, `alt`, `credit?` y la disciplina del paisaje de reemplazo; ya no recibe un registro. `PhotoCreditsView` arma su propia figura.
+- **Fotos:** registro que habilita publicar en `minka-web/docs/producto/fotos.md` (vacío). `scripts/check-fotos.mjs` corre en `npm run build` (y por eso en `npm run verify`); falla si un archivo de `public/fotos/` no tiene fila con permiso = sí o si el código nombra `fotos-dev/` fuera de `photo-source.ts`. `public/fotos-dev/` está en el `.gitignore` de web y en el `.dockerignore` de la plataforma. **No hay CI en GitHub** (no existe `.github/workflows`): el chequeo corre en el build local y en el de Docker.
+- **Datos:** sin precios en `Event`, así que no hay filtro «Solo gratis». Las cifras, ciudades y disciplinas salen de `GET /api/events/upcoming`.
+- **Tokens experimentales:** `minka-web/docs/design/tokens.home-v4.json` (colores, radios, sombras y paletas de portada). `Landing/home-tokens.test.ts` falla si `landing.css` o `cover-palettes.ts` se desincronizan. **Pendiente del dueño:** aprobar que pasen a `docs/design-system/tokens.json`.
+- **Pendiente del dueño:** revisar las capturas a 1440 y 390 px, dar el OK antes de llevar el estilo a otras pantallas y entregar las fotos con permiso.
+
+Antes, **sitio público para deportistas, segunda versión** (2026-12-02). En revisión, sin merge: [minka-web#1](https://github.com/cliffdaniel/minka-web/pull/1), [minka-mobile#1](https://github.com/cliffdaniel/minka-mobile/pull/1) (tokens) y el PR de la plataforma (rama `public-site-social`). El dueño pidió más impacto: banner oscuro animado, fotos, buscador, cuenta regresiva, carrusel, mosaico de disciplinas, transiciones entre páginas y un pie nuevo. Lo acompaña el acceso con redes sociales (Google, Facebook, Apple y Strava). Ver «Sitio público para deportistas» y «Acceso con redes sociales» en FEATURES.md. Por la regla del Prompt v4 («en una web que dice Perú, solo fotos de peruanos y de eventos hechos en el Perú»), se retiraron el mismo día las 21 fotos CC0 de deportistas extranjeros. El sitio usa arte de color por disciplina hasta que lleguen fotos autorizadas (registro y auditoría en [docs/producto/fotos.md](producto/fotos.md); componente `Foto` y `photo-registry.ts`). Las fotos retiradas siguen en el historial de la rama `public-site` de minka-web: conviene «Squash and merge».
+
+- **Para Mario (inscripción):** la base está lista y la inscripción no existe. El punto de entrada es `minka-web/src/presentation/components/PublicSite/EventRegistrationPanel.tsx`. Sin sesión invita a crear cuenta; con sesión hoy lleva al organizador, y ahí va la acción de inscribirse. La API ya devuelve `organizer` y `modalities` (con sus `categories`) en `GET /api/events/:id`.
+- `eventsApi.findById` ahora devuelve `null` ante un 404 o un 400.
+- `GetUpcomingEventsUseCase` recibe solo `findUpcoming`. Hay un caso de uso nuevo, `GetPublicEventUseCase`.
+- El ámbar (`chart-amber`) se usa como decoración en el sitio público, con aprobación del dueño. Está anotado en el inventario.
+- Tokens nuevos en el Design System: `typeSize.display-hero` (88) y `motionMs.slow` (640), sincronizados en web (`tokens.css`) y mobile (`tokens.ts`).
+- **Prompt v4** (portada y acceso, tres conceptos): el dueño eligió el **concepto 1 «Cartel deportivo»** y quedó aplicado a la portada (`LandingView`) y al acceso (`AuthPageLayout`, `SocialSignIn` debajo del formulario) el 2026-12-02. Los conceptos 2 y 3 se borraron, y también la portada anterior y sus piezas (`DisciplineMosaic`, `Marquee`, el carrusel). **Pendiente del dueño:** aprobar que los colores del concepto (`concept-1-cartel` en `tokens.landing-conceptos.json`) pasen a `tokens.json` y a mobile; hoy viven como variables en `Landing/landing.css` y `Account/auth.css`.
+
+En paralelo, **acceso con redes sociales** (2026-12-02), aprobado por el dueño: Google, Facebook, Apple y Strava en `/login` para deportistas (ver «Acceso con redes sociales» en FEATURES.md). En revisión, sin merge: [minka-backend#2](https://github.com/cliffdaniel/minka-backend/pull/2) y [minka-web#1](https://github.com/cliffdaniel/minka-web/pull/1), más `@minka/rules` (`social.ts`), compose y `.env.example` en el PR de la plataforma.
+
+- **Contrato de API nuevo:** `GET /api/auth/oauth/providers`, `GET /api/auth/oauth/{provider}/authorization-url`, `POST /api/auth/oauth/{provider}` (200 sesión o 202 registro pendiente) y `POST /api/auth/oauth/sign-up`. `GET /api/auth/me` suma `hasPassword`; `PUT /api/auth/password` responde 400 a una cuenta sin contraseña.
+- **Base:** tablas `social_identities` y `social_sign_up_tickets` (migración `CreateSocialIdentities1795571000000`, solo crea tablas; comprobada contra la sincronización sin diferencias).
+- **Web:** rutas `app/auth/[provider]` y `app/auth/[provider]/callback` (GET y POST para Apple), página `/login/completar`, componentes `Account/SocialSignIn.tsx` y `Account/SocialSignUpForm.tsx`, historias `Product/SocialSignIn` y `Product/SocialSignUpForm` (**falta correr `npm run test:stories`**: no se corrió para no chocar con la sesión del sitio público). Los botones usan las clases de `Button` (`ds-btn`) con la marca del proveedor, porque `Button` solo acepta íconos del catálogo.
+- **Para el contenedor:** hay que reconstruir `minka-backend` para que tenga los endpoints; sin credenciales no aparece ningún botón.
+- **Corrección de seguridad (revisión de código, mismo día):** el vínculo automático por correo permitía tomar una cuenta ajena. Alguien ocupaba el correo de otra persona (registro con contraseña, el correo escrito tras Strava o el de Facebook) y, cuando la dueña real entraba con Google, su identidad quedaba en esa cuenta. Ahora `social_identities` guarda `email` y `email_verified`, y un Google o Apple verificado solo se vincula a una cuenta de deportista **sin contraseña** cuyo correo ya probó un proveedor en otra identidad vinculada. En cualquier otro caso responde 409 («Entra como la creaste…»). Las cuentas con contraseña nunca se vinculan solas.
+- **El correo escrito en «Completa tu registro» no se comprueba**, igual que el del registro con contraseña: Minka no envía correos. Esas cuentas quedan con el correo sin probar y no pueden ser destino de un vínculo. **Decisión pendiente del dueño:** confirmar el correo por mensaje.
+- **`GET /api/auth/me`** carga el hash de la contraseña en la misma consulta de la sesión (antes hacía una segunda consulta para `hasPassword`).
+- **Garmin Connect** (agregado el mismo día, a pedido del dueño): quinto proveedor, `garmin` en `@minka/rules` («Garmin Connect»), `GarminProvider` en el backend con PKCE y variables `GARMIN_CLIENT_ID` y `GARMIN_CLIENT_SECRET` (compose y `.env.example`). Solo da `userId`, sin correo ni nombre: usa «Completa tu registro» y nunca es destino de un vínculo. Las direcciones salen de la especificación oficial de Garmin (`OAuth2PKCE.pdf` del portal de desarrolladores). El token es `https://connectapi.garmin.com/di-oauth2-service/oauth/token`, no `diauth.garmin.com`, que aparece solo en guías de terceros. Requiere solicitar el ingreso al Connect Developer Program; no se probó con credenciales reales. **Web:** el botón y la marca los pone la sesión que rediseña el login (`Account/SocialSignIn.tsx`). Las rutas `app/auth/[provider]` ya sirven para Garmin sin cambios.
+- **Problema conocido (previo):** `ThrottlerGuard` limita por `req.ip`, y todos los pedidos de la web a la API (login, registro y redes sociales) salen del servidor de la web con la misma IP. Los 10 pedidos por minuto se comparten entre todas las personas. Hace falta limitar por la IP del cliente (por ejemplo, con un encabezado de confianza que ponga la web) o con otra clave.
+- **Pendiente:** Mobile (botones y flujo nativo con los SDK de cada proveedor o `AuthSession`); probar cada proveedor con credenciales reales (Apple necesita un túnel HTTPS); decidir si las cuentas sin contraseña pueden definir una.
+
+Antes, el **catálogo amplio de datos demo** (2026-12-02), pedido por el dueño: `npm run seed:demo` ahora suma 17 organizadores con 5 a 7 eventos cada uno (102 eventos de running, ciclismo, natación y triatlón), con varias distancias por evento y categorías por edad y nivel (Novel, Máster, Ultramáster, Élite, relevos). Datos en `minka-backend/src/seed/demo-catalog.ts`; cuentas en [DEV_USERS.md](DEV_USERS.md). Cargado en la base local de Docker Compose. En revisión, sin merge: [minka-backend#1](https://github.com/cliffdaniel/minka-backend/pull/1) y el PR de la plataforma (rama `seed-demo-catalog`), que apunta a esa rama del backend.
+
+Antes, **cambiar la contraseña y desactivar organizadores** (2026-12-02), aprobado por el dueño, más las pruebas que faltaban de editar y cancelar eventos y la revisión en pantalla de web. Está integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado (ver «Cuentas: contraseña y acceso de organizadores»).
 
 Antes, **editar y cancelar eventos** (2026-11-30) quedó integrado en `main` (backend, mobile y plataforma) y `master` (web) y publicado.
 

@@ -113,7 +113,7 @@ main:focus-visible {
     padding: 11px 14px;
     color: var(--muted);
     text-decoration: none;
-    border-radius: var(--radius-field);
+    border-radius: var(--radius-sm);
     font-weight: 650;
 }
 .doc-nav a:hover,
@@ -124,7 +124,7 @@ main:focus-visible {
 .intro {
     background: radial-gradient(ellipse at 95% 4%, #d8e7d7, transparent 56%), var(--surface-subtle);
     border: 1px solid var(--border);
-    border-radius: var(--radius-hero);
+    border-radius: var(--radius-lg);
     padding: clamp(24px, 6vw, 72px);
     display: grid;
     justify-items: start;
@@ -218,7 +218,7 @@ main:focus-visible {
 .sample,
 .note {
     background: var(--surface);
-    border-radius: var(--radius-panel);
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
     padding: clamp(16px, 3vw, 24px);
 }
@@ -330,7 +330,7 @@ select,
     --control-stroke: var(--border-strong);
     border: 1px solid var(--control-stroke);
     min-height: var(--target-size);
-    border-radius: var(--radius-field);
+    border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--ink);
     padding: 8px 12px;
@@ -352,7 +352,7 @@ textarea::placeholder {
 .password-field {
     display: flex;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius-field);
+    border-radius: var(--radius-sm);
     background: var(--surface);
 }
 .password-field:has(:focus-visible) {
@@ -371,7 +371,7 @@ textarea::placeholder {
     background: none;
     color: var(--brand);
     padding: 0 12px;
-    border-radius: var(--radius-field);
+    border-radius: var(--radius-sm);
     font-weight: 700;
 }
 .status.success {
@@ -390,7 +390,7 @@ textarea::placeholder {
     overflow-x: auto;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
+    border-radius: var(--radius-md);
     margin-bottom: 16px;
 }
 table {
@@ -457,7 +457,7 @@ tbody tr + tr {
     min-height: 125px;
     background: var(--canvas);
     border: 1px solid var(--border);
-    border-radius: var(--radius-field);
+    border-radius: var(--radius-sm);
     padding: 12px;
 }
 .panel-error {
