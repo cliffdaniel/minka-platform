@@ -3,13 +3,22 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, fase 6 (P1): resultados** (2026-12-16, rama `feat/demo-deportista-results` en backend, web y plataforma). PR y merge: ver la bitácora.
+**Demo del deportista, fase 7 (P1): pasaporte deportivo** (2026-12-16, rama `feat/demo-deportista-passport` en backend, web y plataforma). PR y merge: ver la bitácora.
+
+- **Backend:** `AthletePassports` (`athletes/application/athlete-passports.ts`) con `PassportSourceTypeorm` (consultas de solo lectura a inscripciones, resultados y fotos) y `PassportController`. El pasaporte público se arma campo por campo (`PublicPassport`): sin dorsal, categoría, inscripción ni enlaces de evidencia, solo eventos de organizadores activos y nunca el de un menor (sin cuenta o con menos de 18 según `isMinorOn`). `slugFor` ya no deja guiones dobles ni al inicio. Sin migración: `publicPassport` y `publicSlug` ya estaban en `athlete_profiles`. El seed suma la Travesía a Nado Mollendo (natación, con oficiales) y un álbum de demostración con imágenes generadas y una compra pagada de Lucía (`fotografo.demo@minka.test`).
+- **Contrato de API (para Mobile):** endpoints nuevos `GET /api/athlete/passport`, `GET /api/athlete/dependents/{id}/passport` y `GET /api/athletes/{slug}/passport` (FEATURES.md y Swagger; el público tiene DTOs propios, `PublicPassportEventDto` y `PublicPersonalBestDto`). Nada existente cambia. Mobile no cambió.
+- **`@minka/rules`:** `passport.ts` (distancia de una modalidad, disciplina de un deporte, tiempo que vale, mejores tiempos, logros y slug público). «21K» y «Media maratón» cuentan como la misma distancia.
+- **Web:** `/dashboard/pasaporte` (y `/[id]` para cada menor) y `/deportistas/[slug]` con `PassportView` (Product); «Pasaporte» en el menú del deportista. El texto del pasaporte público en «Mi perfil» dice qué se muestra. El guion de Playwright cubre el paso 10.
+- **Pendiente:** borradores legales (resultados y pasaporte públicos), otro adulto (3b), traspaso al cumplir 18, dorsales por CSV y P2.
+
+### Antes: Demo del deportista, fase 6 (P1): resultados
+(2026-12-16, rama `feat/demo-deportista-results` en backend, web y plataforma, integrada). PR y merge: ver la bitácora.
 
 - **Backend:** `EventResults` (`events/application/event-results.ts`) con `ResultStoreTypeorm` y `ResultController`: CSV oficial por modalidad (reemplaza los oficiales de esa modalidad; vincula por dorsal y luego por documento), vinculación a mano, ocultar autodeclarados, tiempo autodeclarado de quien inscribió y página pública con iniciales para menores y no vinculados. Migración `CreateEventResults1795586000000` (tabla `event_results`). El seed carga oficiales de la Media Maratón del Sur y el tiempo de Valeria en la Rodada (Carlos registra el suyo en vivo).
 - **Contrato de API (para Mobile):** endpoints nuevos `GET /api/events/{id}/results`, `GET …/results/manage`, `POST …/results` (multipart), `PUT …/results/{resultId}/registration`, `PUT …/results/{resultId}/hidden`, `PUT /api/registrations/{id}/result` y `GET /api/event-results/mine` (`{ results, officialModalityIds }`) (tabla en FEATURES.md y Swagger). Nada existente cambia. Mobile no cambió.
 - **`@minka/rules`:** `results.ts` (lectura del CSV, tiempos, iniciales, enlace de Strava o Garmin, clasificación comunitaria, etiquetas «Oficial» / «No oficial» y mensajes).
 - **Web:** `/eventos/{id}/resultados` (`EventResultsView`, enlace en la página del evento) y `/dashboard/eventos/{id}/resultados` (`ResultsDesk`, botón «Resultados» en Inscritos); «Mis inscripciones» muestra el resultado con su fuente y `SelfReportButton`; acciones en `result-actions.ts` con su fixture de Storybook. `apiFetch` ya no pone `Content-Type: application/json` cuando el cuerpo es `FormData`. `next.config.ts` sube el límite de las acciones del servidor a 2 MB (el CSV llega a 1 MB). El guion de Playwright cubre el paso 9.
-- **Pendiente:** archivo GPX/FIT como evidencia, fase 7 (pasaporte), otro adulto (3b), traspaso al cumplir 18, dorsales por CSV y P2.
+- **Pendiente:** archivo GPX/FIT como evidencia.
 
 ### Antes: Demo del deportista, P1: recordatorios y campana de avisos
 (2026-12-16, rama `feat/demo-deportista-reminders` en backend, web y plataforma, integrada). PR y merge: ver la bitácora.

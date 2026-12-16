@@ -41,7 +41,8 @@ Todas usan la **misma contraseña**, que el comando imprime al final (se genera 
 | Deportista | `lucia.quispe@minka.test` | Lucía Quispe, 29, Arequipa, running y natación. Perfil completo con salud (consentimiento vigente) y pasaporte público. Inscrita y confirmada en el Trail Misti Vertical (dorsal 08), con pago pendiente en el 5K de Corre en Familia, y en la Media Maratón del Sur (pasada, dorsal 215, kit entregado). Tiene dos eventos guardados. |
 | Apoderado | `carlos.mendoza@minka.test` | Carlos Mendoza, 42, Lima, ciclismo. A cargo de **Mateo (9)** y **Valeria (15, alergia a la penicilina con consentimiento)**. Historial: Media Maratón del Sur (10K, kit entregado) y Rodada Familiar Costa Verde con Valeria. **No** está inscrito en Corre en Familia: la familia se inscribe en vivo (paso 4). |
 | Perfil a medias | `rosa.huaman@minka.test` | Rosa Huamán, 52, Cusco, caminatas y trail. Sin documento, celular ni contacto de emergencia y sin pasar el asistente. |
-| Organizador | `organizador.demo@minka.test` | Martín Rojas, «Corre Perú Eventos», con Yape. Organiza los cinco eventos de la demo. |
+| Organizador | `organizador.demo@minka.test` | Martín Rojas, «Corre Perú Eventos», con Yape. Organiza los seis eventos de la demo. |
+| Fotógrafo | `fotografo.demo@minka.test` | «Estudio Sur Fotografía», con un álbum publicado de la Media Maratón del Sur (imágenes de demostración, sin personas) y una compra pagada de Lucía. |
 | Super administrador | `admin@minka.pe` | Contraseña de `MINKA_ADMIN_PASSWORD` (de `.env.minka-demo` si existe; si no, generada en `.demo/secrets.json`). El comando la imprime. |
 
 Eventos del organizador demo (fechas relativas al día en que se siembra):
@@ -49,8 +50,9 @@ Eventos del organizador demo (fechas relativas al día en que se siembra):
 - **Corre en Familia Lima** (4 días después de la demo): 10K (desde 18 años), 5K (desde 14) y **Carrera infantil** (6 a 12 años, categorías «6 a 9 años» y «10 a 12 años»), con precio. Inscripciones de otros: confirmada con dorsal, captura en revisión, pago rechazado con motivo y pago pendiente.
 - **Caminata Ecológica Sacsayhuamán** (gratis, Cusco): una confirmada y una cancelada.
 - **Trail Misti Vertical** (Arequipa): cupo de 4 con **un solo cupo libre**.
-- **Media Maratón del Sur** (pasada, con cronometraje; los resultados oficiales llegan con la fase 6).
-- **Rodada Familiar Costa Verde** (pasada, sin cronometraje).
+- **Media Maratón del Sur** (pasada, con resultados oficiales de 21K y 10K y un álbum de fotos).
+- **Travesía a Nado Mollendo** (pasada, natación 1500 m con resultados oficiales): la primera participación de Lucía.
+- **Rodada Familiar Costa Verde** (pasada, sin cronometraje; Valeria ya registró su tiempo, Carlos lo registra en vivo).
 
 ## Recorrido
 
@@ -63,7 +65,7 @@ Eventos del organizador demo (fechas relativas al día en que se siembra):
 7. **Mis inscripciones.** Volver como Carlos → ver las tres confirmadas, el QR para el kit (y su código debajo) y «Agregar al calendario». «Cancelar inscripción» abre la confirmación con la política de devoluciones del evento; en el ensayo, «Volver» (cancelar libera el cupo y no se deshace). La campana de la barra superior muestra «Pago confirmado» y, a los pocos segundos, «Corre en Familia Lima es en N días» (el mismo recordatorio sale por correo a Carlos: se ve en `.demo/backend.log`); «Marcar todo como leído».
 8. **Entrega de kit y dorsales.** Como organizador: evento → Inscritos → «Kits y dorsales». Escanear con la cámara el QR que Carlos ve en «Mis inscripciones» (o escribir el código que aparece debajo) → tarjeta con nombre, modalidad, talla y dorsal → «Entregado a» (vacío si lo recoge la misma persona) → «Marcar kit entregado». Luego «Numerar dorsales» de la carrera infantil desde 500; Carlos ve el dorsal de Mateo en «Mis inscripciones». En Lucía, un evento pasado con dorsal muestra «Buscar mis fotos».
 9. **Después del evento.** Como Lucía, en «Mis inscripciones», la Media Maratón del Sur muestra «Tiempo oficial 1:45:10 · puesto 3» con la marca «Oficial» → «Ver resultados»: la página pública por modalidad, con quienes no están en Minka con iniciales. Como Carlos, la Rodada Familiar Costa Verde (sin cronometraje) → «Registrar mi tiempo» junto a su Ruta 40K → tiempo (por ejemplo `2:05:40`) y enlace de Strava → queda «No oficial». «Ver resultados» muestra la clasificación comunitaria aparte, con la advertencia de que no es una posición oficial, y a Valeria (15) con iniciales. El organizador carga y corrige los oficiales en Inscritos → «Resultados» (CSV por modalidad, «Por vincular» y ocultar un tiempo falso).
-10. **Pasaporte** *(fase 7, pendiente)*. Lucía → pasaporte con historial, marcas, logros y fotos; mostrar que es público por elección. Carlos → pasaporte de Mateo, visible solo para él.
+10. **Pasaporte.** Como Lucía, «Pasaporte»: logros («Primera media maratón» y «Mejor marca personal» logrados; «Tres disciplinas» con su avance), mejores tiempos con su fuente, historial (Travesía a Nado Mollendo y Media Maratón del Sur) y las dos fotos que compró, donde sale su dorsal (imágenes de demostración). El aviso verde muestra que es público por su elección: abrir el enlace `/deportistas/…` en otra pestaña, sin sesión, y ver que no hay dorsal, fotos ni datos de contacto. Como Carlos, «Pasaporte» → «Pasaporte de Valeria»: la rodada con su tiempo «No oficial» y el aviso de que solo lo ven sus apoderados.
 11. **Privacidad.** Como organizador, en Inscritos, «Emergencia» junto a Valeria: los datos de salud solo aparecen ahí (cada consulta queda registrada); no están en la lista ni en el CSV.
 
 ## Prueba automática del guion
