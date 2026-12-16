@@ -61,14 +61,14 @@ Eventos del organizador demo (fechas relativas al día en que se siembra):
 5. **Pagar con Yape.** En «Mis inscripciones», ver el Yape del organizador y el total, subir la captura (y el número de operación, opcional): la orden queda «Pago en revisión».
 6. **El organizador confirma.** Entrar como organizador → evento → Inscritos → «Órdenes y pagos por Yape» → «Ver captura» → «Confirmar pago» (o «Rechazar» con un motivo).
 7. **Mis inscripciones.** Volver como Carlos → ver las tres confirmadas, el QR para el kit y «Agregar al calendario».
-8. **Entrega de kit** *(P1, pendiente)*. Como organizador, abrir el QR o escribir el código y marcar «kit entregado».
+8. **Entrega de kit y dorsales.** Como organizador: evento → Inscritos → «Kits y dorsales». Escanear con la cámara el QR que Carlos ve en «Mis inscripciones» (o escribir el código que aparece debajo) → tarjeta con nombre, modalidad, talla y dorsal → «Entregado a» (vacío si lo recoge la misma persona) → «Marcar kit entregado». Luego «Numerar dorsales» de la carrera infantil desde 500; Carlos ve el dorsal de Mateo en «Mis inscripciones». En Lucía, un evento pasado con dorsal muestra «Buscar mis fotos».
 9. **Después del evento** *(fase 6, pendiente)*. Evento pasado → resultados oficiales (menores con iniciales) → evento sin cronometraje → registrar un tiempo con enlace de Strava, marcado como no oficial.
 10. **Pasaporte** *(fase 7, pendiente)*. Lucía → pasaporte con historial, marcas, logros y fotos; mostrar que es público por elección. Carlos → pasaporte de Mateo, visible solo para él.
 11. **Privacidad.** Como organizador, en Inscritos, «Emergencia» junto a Valeria: los datos de salud solo aparecen ahí (cada consulta queda registrada); no están en la lista ni en el CSV.
 
 ## Prueba automática del guion
 
-`minka-web/tests/demo-deportista.spec.ts` recorre los pasos 1 a 7 y 11 en un celular de 390×844 y guarda las capturas a 390 y 1440 px en `docs/demo-deportista/capturas/`. Con la demo recién levantada (`npm run demo -- --reset`, porque inscribe a la familia de Carlos), desde `minka-web`:
+`minka-web/tests/demo-deportista.spec.ts` recorre los pasos 1 a 8 y 11 en un celular de 390×844 y guarda las capturas a 390 y 1440 px en `docs/demo-deportista/capturas/`. Con la demo recién levantada (`npm run demo -- --reset`, porque inscribe a la familia de Carlos), desde `minka-web`:
 
 ```sh
 MINKA_DEMO=1 MINKA_WEB_URL=http://127.0.0.1:3000 npx playwright test demo-deportista

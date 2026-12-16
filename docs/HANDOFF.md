@@ -3,7 +3,15 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, P0 de las fases 1 a 5 y fase 8** (2026-12-15/16, rama `feat/demo-deportista` en los tres repos). Alcance y autonomía aprobados en [docs/demo-deportista/](demo-deportista/INSTRUCCIONES.md); supuestos en DECISIONES.md y avance en la bitácora (sección 12 de INSTRUCCIONES.md). PR y merge: ver la bitácora.
+**Demo del deportista, P1: entrega de kits y dorsales** (2026-12-16, rama `feat/demo-deportista-p1` en los tres repos). PR y merge: ver la bitácora (sección 12 de INSTRUCCIONES.md).
+
+- **Backend:** `EventKits` (`events/application/event-kits.ts`) con `KitStoreTypeorm` y `KitController`: buscar por el código del QR, marcar la entrega (una vez, solo confirmadas, con quién, a quién y cuándo), dorsal uno por uno y numeración en bloque por modalidad (con el evento bloqueado). Migración `AddRegistrationBibUnique1795584000000`: índice único `(eventId, bib)` entre inscripciones activas y dorsales antiguos normalizados.
+- **Contrato de API:** endpoints nuevos `GET /api/events/{id}/kits`, `GET …/kits/{code}`, `POST …/kits/{code}/delivery`, `PUT /api/events/{id}/registrations/{registrationId}/bib` y `POST /api/events/{id}/bibs` (tabla en FEATURES.md y Swagger). Los dorsales se guardan normalizados como en la búsqueda de fotos. Mobile no cambia.
+- **`@minka/rules`:** `kits.ts` (dorsal, número inicial, siguientes dorsales libres, código del kit desde el QR o su URL, «entregado a» y mensajes).
+- **Web:** `/dashboard/eventos/{id}/kits` (`KitDesk`, enlace «Kits y dorsales» en Inscritos), acciones en `kit-actions.ts` con su fixture de Storybook; «Mis inscripciones» muestra el código bajo el QR, el dorsal y «Buscar mis fotos» en eventos pasados. El guion de Playwright cubre el paso 8.
+- **Pendiente:** carga de dorsales por CSV, entrega por nombre sin código, rol de «equipo de kits», y el resto del P1 (cancelar, recordatorios, otro adulto, edición de cancelación/devoluciones/autorización, traspaso al cumplir 18), fases 6 y 7 y el P2.
+
+### Antes: Demo del deportista, P0 de las fases 1 a 5 y fase 8 (2026-12-15/16, rama `feat/demo-deportista` en los tres repos). Alcance y autonomía aprobados en [docs/demo-deportista/](demo-deportista/INSTRUCCIONES.md); supuestos en DECISIONES.md y avance en la bitácora (sección 12 de INSTRUCCIONES.md). PR y merge: ver la bitácora.
 
 - **Backend:** módulo `athletes` (perfil, personas a cargo, apoderados con invitación por correo, salud con consentimiento versionado, registro de consultas de emergencia) y en `events` las órdenes de inscripción (`registration_orders`) con captura de Yape en almacenamiento privado, revisión del organizador con correos, calendario `.ics`, vista de emergencia y eventos guardados. Migración `CreateAthleteProfiles1795583000000` sin cambios destructivos (crea el perfil de cada inscrito existente). Seed de la demo en `src/seed/athlete-demo-*.ts` (lo carga `seed:demo` después del catálogo).
 - **Contrato de API que cambia:**

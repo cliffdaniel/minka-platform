@@ -92,11 +92,19 @@ Alcance aprobado en [docs/demo-deportista/](docs/demo-deportista/INSTRUCCIONES.m
 
 **Mis inscripciones** (`/dashboard/inscripciones`): órdenes próximas y pasadas con su estado, participantes, modalidad y monto, cómo pagar y la subida de la captura, el motivo de un rechazo, el **QR para recoger el kit** de cada inscripción confirmada (lleva un código opaco, sin datos personales) y **«Agregar al calendario»** (`.ics` sin datos personales).
 
+**Entrega de kits y dorsales** (`/dashboard/eventos/{id}/kits`, enlace «Kits y dorsales» en Inscritos; solo el organizador del evento o un super administrador; reglas en `@minka/rules`, `kits.ts`):
+
+- **Buscar el kit:** la cámara del celular abre el QR de «Mis inscripciones», que lleva a esta página con `?codigo=` (sin sesión, pasa por el login y vuelve). También se escribe o pega el código, que «Mis inscripciones» muestra bajo el QR por si la cámara falla. La tarjeta muestra solo nombre, modalidad, categoría, talla, dorsal y estado; si es menor, avisa que se entrega a su apoderado.
+- **Marcar «kit entregado»:** solo inscripciones confirmadas y una vez (409 la segunda). Guarda quién lo entregó (la cuenta), a quién («Entregado a», vacío = la persona inscrita) y cuándo. «Mis inscripciones» muestra «Kit entregado» y deja de mostrar el QR.
+- **Dorsales:** en bloque, «Numerar dorsales» da números seguidos desde «Desde el número» (1 por defecto) a las inscripciones activas sin dorsal de una modalidad, por orden de inscripción y saltando los números ya usados en el evento; o uno por uno con «Poner/Cambiar dorsal» (vacío lo quita). Un dorsal no se repite entre las inscripciones activas del evento (índice único `registrations_event_bib_unique`, 409); una inscripción cancelada lo libera. El dorsal se ve en «Mis inscripciones» y, en un evento ya pasado, **«Buscar mis fotos»** abre la galería del evento filtrada por ese dorsal.
+- La lista muestra «Kits entregados X de Y» (confirmadas), cuántas tienen dorsal y se filtra por nombre o dorsal. Sin documento, celular, correo ni salud.
+
 **Vista de emergencia** (`/dashboard/eventos/{id}/inscritos/{registrationId}/emergencia`): solo el organizador del evento o un super administrador; contacto de emergencia y, si hay consentimiento, la salud. Cada consulta queda registrada (`health_access_logs`).
 
 **Descubrir y guardar:** en `/eventos`, un deportista con sesión ve «Para ti»: «Cerca de mí · {región de su perfil}» (sin GPS) y, si tiene menores a cargo, «Para mis hijos» (eventos con alguna modalidad que admite menores). Los eventos se ordenan por fecha. La estrella de cada tarjeta guarda el evento; «Guardados» (`/dashboard/guardados`) los lista.
 
 **Base:** migración `CreateAthleteProfiles1795583000000` (tablas `athlete_profiles`, `athlete_guardians`, `guardian_invitations`, `health_access_logs`, `registration_orders` y `saved_events`; columnas nuevas en `registrations` (`participantProfileId`, `orderId`, `category`, `minor`, `sex`, `shirtSize`, autorización del apoderado, dorsal y kit) y en `events` (cancelación, devoluciones y texto de autorización del organizador)). Sin cambios destructivos: la columna `userId` de las inscripciones sigue siendo quién inscribió (`registeredByUserId` en la API) y la migración crea el perfil de cada inscrito existente.
+Migración `AddRegistrationBibUnique1795584000000`: índice único parcial `(eventId, bib)` entre las inscripciones activas (una cancelada libera su dorsal); pasa los dorsales guardados antes a la forma normalizada (`08` → `8`) y, si quedaran repetidos en un evento, se detiene sin cambiar nada.
 
 **Demo:** `npm run demo` levanta todo con datos ficticios y `tests/demo-deportista.spec.ts` recorre el guion a 390×844 (ver [GUION_DEMO.md](docs/demo-deportista/GUION_DEMO.md)).
 
@@ -568,4 +576,9 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 | `GET /api/events/{id}/orders` | Organizador del evento o super administrador. Órdenes con quién inscribió e inscripciones, sin salud. |
 | `GET /api/registrations/{id}/calendar` | Quien inscribió o su participante. `text/calendar` sin datos personales; 404 de otra cuenta. |
 | `GET /api/events/{id}/registrations/{registrationId}/emergency` | Organizador del evento o super administrador. Contacto de emergencia y salud (si hay consentimiento); registra la consulta. 403; 404. |
+| `GET /api/events/{id}/kits` | Organizador del evento o super administrador. Inscripciones activas con lo mínimo para el kit (nombre, modalidad, categoría, talla, dorsal, estado, entrega) y `{ delivered, confirmed }`. 403; 404. |
+| `GET /api/events/{id}/kits/{code}` | Ídem. Busca por el código del QR (o la URL que abre el QR). 400 código mal formado; 404 si no es de una inscripción activa del evento. |
+| `POST /api/events/{id}/kits/{code}/delivery` | Ídem. Cuerpo `{ deliveredTo? }` (hasta 120 caracteres). 200 con la inscripción; 409 si no está confirmada o ya se entregó. |
+| `PUT /api/events/{id}/registrations/{registrationId}/bib` | Ídem. Cuerpo `{ bib }` (`null` o vacío lo quita). 200 `{ bib }`; 400 dorsal no válido; 409 si otra inscripción del evento lo tiene. |
+| `POST /api/events/{id}/bibs` | Ídem. Cuerpo `{ modalityId, start? }`. Numera las inscripciones activas sin dorsal de la modalidad. 200 `{ assigned }`; 400 modalidad o número inicial no válidos. |
 | `GET /api/saved-events`, `GET /api/saved-events/ids`, `POST` y `DELETE /api/events/{id}/saved` | Sesión activa. Eventos guardados (publicados) o sus IDs; guardar y quitar son idempotentes (204). |
