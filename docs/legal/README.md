@@ -1,6 +1,6 @@
 # Textos legales de Minka: qué falta
 
-Estado al 2026-12-06. Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Minka ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
+Estado al 2026-12-16. Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Minka ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
 
 - Contenido de las páginas: `minka-web/src/presentation/components/Legal/legal-content.tsx`.
 - Versión aceptada por cada cuenta: `LEGAL_VERSION` en `packages/rules/src/legal.ts`. **Cada cambio de texto que se publique debe subir esa versión (con la fecha)**: así las cuentas aceptan la nueva antes de seguir.
@@ -15,10 +15,20 @@ Estado al 2026-12-06. Los textos de `/terminos`, `/privacidad` y el Libro de Rec
 - [ ] Borrador en [busqueda-por-selfie.md](busqueda-por-selfie.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/despliegue.md](../despliegue.md#búsqueda-por-selfie-y-datos-faciales).
 - [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `MINKA_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
 
+### Demo del deportista: perfil, menores a cargo, salud y pagos por Yape (2026-12-16, versión `2026-12-16`)
+- [ ] **Menores sin cuenta propia (menos de 18 años):** el apoderado los agrega con una declaración versionada (`GUARDIAN_CONSENT_VERSION`, texto en `guardianDeclarationText` de `packages/rules/src/athletes.ts`). Revisar si una declaración con casilla basta como acreditación de patria potestad o tutela, sobre todo para menores de 14 años, y qué hacer si dos apoderados no están de acuerdo.
+- [ ] **Varios apoderados:** el principal invita a otro por correo y puede quitarlo. Revisar si el segundo apoderado debe dar su propia declaración (hoy sí la da al aceptar) y si el principal puede quitar a otro padre o madre sin más.
+- [ ] **Autorización de participación por evento** (`PARTICIPATION_AUTHORIZATION_VERSION`, `participationAuthorizationText`): texto genérico de Minka o el del organizador (`guardianAuthorizationText` del evento). Revisar el contenido mínimo (riesgos, aptitud física, uso de imagen) y quién responde por él.
+- [ ] **Datos de salud (dato sensible, Ley 29733):** opcionales, con consentimiento aparte y versionado (`HEALTH_CONSENT_VERSION`, `healthConsentText`), retirables desde el perfil (al retirarlo se borran). Solo los ve el organizador del evento (o un super administrador) en la vista de emergencia, con registro de cada consulta; no van en el CSV ni los ve el personal de kits. Revisar la base legal, si el consentimiento escrito con casilla es suficiente para datos sensibles, el plazo de conservación del registro de consultas y si el organizador debe firmar un encargo de tratamiento.
+- [ ] **Contacto de emergencia de una persona menor y sus datos de salud** los entrega el apoderado: revisar cómo se informa al contacto.
+- [ ] **Captura del pago por Yape:** imagen privada (JPEG, PNG o WebP, hasta 5 MB) que ven el deportista y el organizador. Revisar cuánto tiempo se conserva y si contiene datos de terceros (nombre del titular del Yape del pagador).
+- [ ] **Al cumplir 18 años** el perfil sigue a cargo del apoderado con un aviso (el traspaso a una cuenta propia aún no existe). Definir el traspaso y qué pasa con el historial.
+- [ ] **Pasaporte público del adulto:** privado por defecto; el adulto lo activa. Los menores nunca son públicos y en listados públicos aparecen con iniciales.
+
 ### Términos y condiciones
 - [ ] Que el rol de Minka quede bien descrito: intermediario entre deportistas y organizadores, que no organiza eventos ni cobra. Revisar si esa descripción basta para limitar la responsabilidad de Minka frente a un evento que falla, cambia o se cancela.
 - [ ] Límites de responsabilidad y disponibilidad del servicio en beta (sección 8, hoy «POR COMPLETAR»).
-- [ ] Inscripciones hechas por otra persona y **personas menores de edad**: hoy cualquier cuenta adulta puede inscribir a un participante de cualquier edad, y el texto pide declarar que se tiene la autorización. Definir si basta o si hace falta otra cosa, sobre todo para menores de 14 años.
+- [ ] Inscripciones hechas por otra persona y **personas menores de edad**: desde la versión `2026-12-16` los menores se inscriben desde «Personas a mi cargo» (ver la sección de la demo del deportista). El formulario antiguo, en el que una cuenta adulta escribía los datos de cualquier participante, dejó de usarse en la web.
 - [ ] Obligaciones del organizador sobre los datos de sus inscritos (los ve y los descarga en CSV). Evaluar si hace falta un contrato o una cláusula de encargo de tratamiento entre Minka y cada organizador.
 - [ ] Devoluciones: el texto dice que se piden al organizador porque Minka no recibe el dinero. Confirmar que eso es suficiente frente al Código de Protección y Defensa del Consumidor.
 - [ ] Ley aplicable y jurisdicción (sección 11, hoy «POR COMPLETAR»).

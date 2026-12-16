@@ -143,7 +143,9 @@ const pg = {
 };
 const database = process.env.MINKA_DEMO_DB || 'minka_demo';
 if (!/^minka_demo[a-z0-9_]*$/.test(database)) {
-    fail('MINKA_DEMO_DB debe empezar con «minka_demo»: la demo nunca toca otra base.');
+    // Todavía no hay procesos que detener: se sale directo.
+    console.error('\n✖ MINKA_DEMO_DB debe empezar con «minka_demo»: la demo nunca toca otra base.');
+    process.exit(1);
 }
 const psql = (sql) =>
     capture('docker', [
@@ -285,6 +287,9 @@ const main = async () => {
         // Con la web compilada, localhost es un «ensayo local»: solo avisa por las variables de producción.
         MINKA_SITE_URL: prod ? `http://localhost:${webPort}` : site,
         NEXT_TELEMETRY_DISABLED: '1',
+        // `next dev` bloquea sus recursos (y la página no responde a los toques) si se abre desde otra
+        // dirección que no sea localhost: se permiten la IP de la red y 127.0.0.1.
+        MINKA_DEV_ORIGINS: [host, '127.0.0.1', 'localhost'].join(','),
     };
     if (prod) {
         say('▸ Compilo la web con la dirección de la API de esta red (next build)');

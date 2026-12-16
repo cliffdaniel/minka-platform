@@ -54,17 +54,27 @@ Eventos del organizador demo (fechas relativas al día en que se siembra):
 
 ## Recorrido
 
-1. **Descubrir.** Portada → «Eventos» → filtrar «cerca de mí» y «para mis hijos». Guardar un evento con el corazón.
+1. **Descubrir.** Portada → «Eventos» → filtrar «cerca de mí» y «para mis hijos». Guardar un evento con la estrella de su tarjeta y verlo en «Guardados».
 2. **Registrarse.** Crear una cuenta nueva y pasar el asistente de 3 pasos (tú, tus deportes, contacto de emergencia).
 3. **Agregar a los hijos.** «Personas a mi cargo» → agregar a un menor con la declaración del apoderado.
 4. **Inscribir a la familia.** Entrar como Carlos → evento con carrera infantil → «Inscribirme» → marcar «Yo», Mateo y Valeria → cada uno ve solo las modalidades de su edad → datos prellenados → autorización del apoderado → total.
-5. **Pagar con Yape.** Ver el Yape del organizador, copiar el número, subir la captura.
-6. **El organizador confirma.** Entrar como organizador → Inscritos → ver la captura → confirmar.
+5. **Pagar con Yape.** En «Mis inscripciones», ver el Yape del organizador y el total, subir la captura (y el número de operación, opcional): la orden queda «Pago en revisión».
+6. **El organizador confirma.** Entrar como organizador → evento → Inscritos → «Órdenes y pagos por Yape» → «Ver captura» → «Confirmar pago» (o «Rechazar» con un motivo).
 7. **Mis inscripciones.** Volver como Carlos → ver las tres confirmadas, el QR para el kit y «Agregar al calendario».
-8. **Entrega de kit.** Como organizador, abrir el QR o escribir el código y marcar «kit entregado».
-9. **Después del evento.** Evento pasado → resultados oficiales (menores con iniciales) → evento sin cronometraje → registrar un tiempo con enlace de Strava, marcado como no oficial.
-10. **Pasaporte.** Lucía → pasaporte con historial, marcas, logros y fotos; mostrar que es público por elección. Carlos → pasaporte de Mateo, visible solo para él.
-11. **Privacidad.** Mostrar que los datos de salud solo aparecen en la vista de emergencia del organizador y que el staff no los ve.
+8. **Entrega de kit** *(P1, pendiente)*. Como organizador, abrir el QR o escribir el código y marcar «kit entregado».
+9. **Después del evento** *(fase 6, pendiente)*. Evento pasado → resultados oficiales (menores con iniciales) → evento sin cronometraje → registrar un tiempo con enlace de Strava, marcado como no oficial.
+10. **Pasaporte** *(fase 7, pendiente)*. Lucía → pasaporte con historial, marcas, logros y fotos; mostrar que es público por elección. Carlos → pasaporte de Mateo, visible solo para él.
+11. **Privacidad.** Como organizador, en Inscritos, «Emergencia» junto a Valeria: los datos de salud solo aparecen ahí (cada consulta queda registrada); no están en la lista ni en el CSV.
+
+## Prueba automática del guion
+
+`minka-web/tests/demo-deportista.spec.ts` recorre los pasos 1 a 7 y 11 en un celular de 390×844 y guarda las capturas a 390 y 1440 px en `docs/demo-deportista/capturas/`. Con la demo recién levantada (`npm run demo -- --reset`, porque inscribe a la familia de Carlos), desde `minka-web`:
+
+```sh
+MINKA_DEMO=1 MINKA_WEB_URL=http://127.0.0.1:3000 npx playwright test demo-deportista
+```
+
+Después, `npm run demo -- --reset` otra vez para dejar la base lista para presentar.
 
 ## Si algo falla en vivo
 

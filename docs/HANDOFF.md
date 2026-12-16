@@ -1,9 +1,25 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-09, Claude Code.
+Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Beta, Bloque E4: ventas, ganancias y paneles de fotos** (2026-12-09). Misma rama `feat/beta-fotografos`. Con E4 se cierra el bloque E. Revisado con `/code-review` y publicado en PR encadenados sobre `feat/beta-legal-despliegue-metricas`. Mobile no cambia en este bloque. **Sin merge:** nadie los mergea sin el OK del dueño.
+**Demo del deportista, P0 de las fases 1 a 5 y fase 8** (2026-12-15/16, rama `feat/demo-deportista` en los tres repos). Alcance y autonomía aprobados en [docs/demo-deportista/](demo-deportista/INSTRUCCIONES.md); supuestos en DECISIONES.md y avance en la bitácora (sección 12 de INSTRUCCIONES.md). PR y merge: ver la bitácora.
+
+- **Backend:** módulo `athletes` (perfil, personas a cargo, apoderados con invitación por correo, salud con consentimiento versionado, registro de consultas de emergencia) y en `events` las órdenes de inscripción (`registration_orders`) con captura de Yape en almacenamiento privado, revisión del organizador con correos, calendario `.ics`, vista de emergencia y eventos guardados. Migración `CreateAthleteProfiles1795583000000` sin cambios destructivos (crea el perfil de cada inscrito existente). Seed de la demo en `src/seed/athlete-demo-*.ts` (lo carga `seed:demo` después del catálogo).
+- **Contrato de API que cambia:**
+  - Las inscripciones tienen `participantProfileId` (quién participa); la columna `userId` sigue siendo quién inscribió y la API la llama `registeredByUserId`. `RegistrationDto` suma `orderId`.
+  - `POST /api/registrations/{id}/confirm` responde **409** si la inscripción es de una orden: se confirma la orden (`POST /api/registration-orders/{id}/confirm`).
+  - Las modalidades aceptan `minAge` y `maxAge` (número o `null` para quitarlas). `EventDto` suma `allowsCancellation`, `cancellationDeadline`, `refundPolicy` y `guardianAuthorizationText` (la edición de esos campos por el organizador es P1).
+  - Endpoints nuevos (`/api/athlete/*`, `/api/events/{id}/orders`, `/api/registration-orders/*`, `/api/saved-events`, emergencia y calendario): tabla en FEATURES.md y Swagger.
+  - **Mobile no cambió:** sigue con el formulario corto (`POST /api/events/{id}/registrations`), que crea el perfil del participante por dentro. Compila igual.
+- **`@minka/rules`:** `athletes.ts` (edades, regiones, perfil, salud, apoderados, elegibilidad por modalidad y categoría, textos y versiones de consentimientos) y `registration-orders.ts` (estados, captura, total). `LEGAL_VERSION` sube a `2026-12-16`: todas las cuentas aceptan los textos nuevos al entrar.
+- **Web:** `/dashboard/perfil` (+ `menores/nuevo` y `menores/{id}`), `/dashboard/bienvenida`, `/dashboard/inscripciones` (+ subida y vista de la captura y `.ics` por rutas de la web que reenvían a la API con la sesión), `/dashboard/guardados`, `/apoderados/invitacion`, la vista de emergencia y el asistente de inscripción familiar en `/eventos/{id}/inscripcion` (el formulario anterior `RegistrationView` quedó sin usar en la web). «Para ti» en `/eventos` y la estrella de guardar en las tarjetas. Componentes nuevos en `src/presentation/components/Athletes/` con historias en `Product/` y el fixture `src/stories/fixtures/athlete-actions.ts`.
+- **Design System:** el `Stepper` muestra en el celular (menos de 600 px) solo la etiqueta del paso actual. Mobile no tiene ese cambio (no usa el asistente).
+- **Demo:** `npm run demo` (y `-- --reset`) en `scripts/demo.mjs`; la web corre con `next dev`, con `allowedDevOrigins` para la IP de la red (variable `MINKA_DEV_ORIGINS`) y sin el indicador de desarrollo. Prueba del guion: `minka-web/tests/demo-deportista.spec.ts` (390×844, capturas a 390 y 1440 en `docs/demo-deportista/capturas/`); necesita la base recién sembrada (`--reset`) porque inscribe a la familia de Carlos.
+- **Pendiente (P1/P2, ver INSTRUCCIONES):** página de kits `/dashboard/eventos/{id}/kits` y dorsales, cancelar, recordatorios, inscribir a otro adulto, edición por el organizador de cancelación/devoluciones/autorización, traspaso al cumplir 18, resultados (fase 6), pasaporte y fotos (fase 7), ceder cupo (P2). La región de la web (`peru-regions.ts`) y la de `@minka/rules` (`regionForCity`) están duplicadas: unificarlas.
+
+### Antes: Beta, Bloque E4: ventas, ganancias y paneles de fotos
+(2026-12-09). Misma rama `feat/beta-fotografos`. Con E4 se cierra el bloque E. Revisado con `/code-review` y publicado en PR encadenados sobre `feat/beta-legal-despliegue-metricas`. Mobile no cambia en este bloque. **Sin merge:** nadie los mergea sin el OK del dueño.
 
 | PR | Commit | Estado al 2026-12-09 |
 | --- | --- | --- |
