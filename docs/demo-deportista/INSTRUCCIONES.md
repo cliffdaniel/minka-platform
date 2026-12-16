@@ -277,5 +277,12 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
   - El mensaje para un menor era engañoso.
   - Un ofrecimiento anulado se informaba como «ya aceptado».
   - Ofrecer y aceptar a la vez podían cruzarse.
-- **Pendientes de esta fase:** quien acepta no recibe aviso en la campana (solo correos). En desarrollo, Next muestra «1 Issue» en las páginas con sesión: no lo causa esta fase y queda anotado en HANDOFF.
+- **Pendientes de esta fase:** quien acepta no recibe aviso en la campana (solo correos). En desarrollo, Next mostraba «1 Issue» en las páginas con sesión. Aquí se dijo que no lo causaba esta fase, y no era así: era el plazo de `TransferSlot` (ver «Arreglo antes de la demo: el «1 Issue»»).
 - **Supuestos:** en DECISIONES.md (2026-12-16, ceder el cupo).
+
+### Arreglo antes de la demo: el «1 Issue» de `next dev` (2026-12-16, cerrado)
+
+- **Integrado** con merge commit: [minka-web#21](https://github.com/cliffdaniel/minka-web/pull/21) (merge `24b90d4`) y el PR de la plataforma con la referencia y la documentación.
+- **Hecho:** el globo rojo «1 Issue» eran dos errores de hidratación por fechas con hora que Node y Chrome escriben distinto. Uno era el plazo para ceder el cupo (`long` + `short`: «, 8:00» en Node y «a las 8:00» en Chrome). El otro, el espacio de «a. m.» en la tabla de inscritos y en Kits. `formatPeruDateAtTime` y `formatPeruShortDateTime` (`ui/Typography.tsx`) los escriben igual en los dos lados. El guion falla si se ve el globo.
+- **Verificación:** Vitest 249, historias 811/811, guion 11/11 tras `--reset`. Recorrido de 27 páginas a 390 y 1440, sin globo.
+- **Pendientes:** el aviso de View Transition en la consola y el 404 de `/dashboard/reportes` (ver HANDOFF); ninguno muestra el globo.

@@ -3,13 +3,25 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, P2: ceder el cupo** (2026-12-16, rama `feat/demo-deportista-transfer` en backend, web y plataforma). PR y merge: ver la bitácora.
+**Demo del deportista: el «1 Issue» de `next dev`** (2026-12-16, rama `fix/demo-dev-issues` en web y plataforma; [minka-web#21](https://github.com/cliffdaniel/minka-web/pull/21), merge `24b90d4`).
+
+- **Causa:** dos errores de hidratación por fechas con hora. React los informa como «Recoverable Error» y Next los muestra en el globo rojo «1 Issue», aunque `devIndicators` esté apagado.
+  - El plazo para ceder en `TransferSlot` y `/ceder-cupo` usaba `dateStyle: 'long'` + `timeStyle: 'short'`. Node escribe «31 de diciembre de 2026, 8:00 a. m.» y Chrome 159 «… de 2026 a las 8:00 a. m.».
+  - La columna «Inscrito» de la tabla de inscritos y «Entregado el…» en Kits: Node pone un espacio de no separación en «a. m.» y el navegador uno normal.
+  - El «Functions cannot be passed directly to Client Components» del registro de la web era de una corrida vieja (el registro de `.demo/web.log` se acumula entre arranques) y no se reproduce.
+- **Arreglo (web):** `formatPeruDateAtTime` («31 de diciembre de 2026 a las 8:00 a. m.», con «a la 1:00») y `formatPeruShortDateTime` («4 dic., 05:27 a. m.») en `ui/Typography.tsx`, con espacios normales y probados. Lo usan `TransferSlot`, `RegistrationTransferView`, la acción de ceder el cupo, `RegistrationsTable` y `KitDesk`. **Regla:** una fecha con hora que se dibuja en un componente de cliente usa los `formatPeru*` de `ui`; no se arma con `Intl` en el componente.
+- **Guion:** `capture()` falla si se ve el globo de Next (`expectNoDevIssues`).
+- **Verificación:** `tsc`, lint, Vitest 249, historias 811/811 y guion de la demo 11/11 tras `npm run demo -- --reset`. Recorrido con Playwright de 27 páginas públicas y con sesión (deportistas y organizador) a 390 y 1440: sin globo.
+- **Visto de paso, sin arreglar:** una navegación de documento completo desde una página pública (con `PublicShell`, que activa `@view-transition`) a una que no lo carga deja en la consola «InvalidStateError: Transition was aborted… opt-in disabled». No muestra el globo. Para quitarlo, mover el `@view-transition` de `public-site.css` a `app/globals.css`. Para el organizador, `/dashboard/reportes` pide un recurso que responde 404.
+
+### Antes: Demo del deportista, P2: ceder el cupo
+Rama `feat/demo-deportista-transfer` en backend, web y plataforma. PR y merge: ver la bitácora.
 
 - **Backend:** migración `AddRegistrationTransfers1795588000000` (nueva y no destructiva): `events.allowsTransfer` y `transferDeadline`, `registrations.transferredAt` y la tabla `registration_transfers` (hash del enlace, correo, vence, aceptado o anulado). `RegistrationTransfers` (`events/application/registration-transfers.ts`) ofrece (envía el correo y solo entonces guarda; anula el anterior), anula, muestra y acepta; `RegistrationTransferStoreTypeorm.accept` bloquea la inscripción, revisa duplicados, cambia los datos al perfil de quien acepta con un código del kit nuevo y guarda su aceptación legal. Los recordatorios (`ReminderSourceTypeorm`) ahora van a cada cuenta dueña de sus inscripciones de la orden: quien pagó ya no recibe los datos de quien reclamó (fase 3b) o aceptó un cupo, y esas personas reciben el suyo.
 - **Contrato de API (para Mobile):** endpoints nuevos `POST/DELETE /api/registrations/{id}/transfer`, `GET /api/registration-transfers/{token}` y `POST /api/registration-transfers/{token}/accept` (pide `legalVersion`). Cambian: el evento acepta y devuelve `allowsTransfer` y `transferDeadline` (sin los campos se conservan); `OrderRegistrationDto` suma `transferred` y `transferOffer`; `OrderEventDto` suma `allowsTransfer` y `transferDeadline`. Mobile no cambió.
 - **`@minka/rules`:** `transfers.ts` (plazo, vencimiento del enlace, correo y mensajes).
 - **Web:** «El deportista puede ceder su cupo» y su plazo en el formulario del evento; `TransferSlot` («Ceder mi cupo», ofrecimiento pendiente y «Anular») en «Mis inscripciones»; `/ceder-cupo` (`RegistrationTransferView`, con la casilla de términos); «Te cedieron este cupo» y «Cupo cedido». Borrador de privacidad con ceder el cupo. El guion suma el paso 13 (Jorge cede su caminata a Lucía); el seed permite ceder en la Caminata.
-- **Pendiente:** en modo desarrollo, el indicador de Next muestra «1 Issue» en las páginas con sesión (no hay error en la consola del navegador y el guion pasa; el registro de la web muestra un «Functions cannot be passed directly to Client Components» con columnas «Puesto», «Nombre», «Dorsal» y «Tiempo»): revisar antes de la demo. `tsc -p tsconfig.json` (con las pruebas) marca dos dobles viejos de las pruebas de fotos (`face-search.spec.ts`, `photo-albums.spec.ts`); el build y Jest no los ven.
+- **Pendiente:** `tsc -p tsconfig.json` (con las pruebas) marca dos dobles viejos de las pruebas de fotos (`face-search.spec.ts`, `photo-albums.spec.ts`); el build y Jest no los ven.
 
 ### Antes: Demo del deportista, fase 5 (P1): dorsales por CSV
 Rama `feat/demo-deportista-bibs-csv` en backend, web y plataforma. PR y merge: ver la bitácora.
