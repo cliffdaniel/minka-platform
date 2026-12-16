@@ -210,3 +210,12 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Revisión:** `/code-review` encontró y se corrigió: el total de una orden en revisión cambiaba al cancelar; el QR seguía visible en canceladas; carrera entre cancelar y entregar el kit (ahora en la misma transacción); el plazo se comparaba con la fecha de la modalidad y no con la del evento; saltos de línea `\r\n` en la política; el contrato para Mobile en HANDOFF.
 - **Pendientes de este P1:** cancelación por el apoderado de un menor que inscribió otra cuenta, reembolsos dentro de Minka (fuera de alcance) y aviso por correo al organizador.
 - **Supuestos:** en DECISIONES.md (2026-12-16, cancelación).
+
+### Fase 5 (P1): recordatorios y campana de avisos (2026-12-16, cerrada)
+
+- **Integrado** con merge commit: [minka-backend#9](https://github.com/cliffdaniel/minka-backend/pull/9) (merge `59fd29ad`), [minka-web#14](https://github.com/cliffdaniel/minka-web/pull/14) (merge `2fcc814`) y [minka-platform#16](https://github.com/cliffdaniel/minka-platform/pull/16) (documentación, `MINKA_REMINDER_WORKER_INTERVAL_MS` y referencias). Mobile sin cambios.
+- **Hecho:** trabajo programado `ReminderWorker` (como la cola de fotos, cada 10 minutos y al arrancar; 10 s en la demo) que envía 7 días y 1 día antes del evento, a quien pagó cada orden confirmada, un correo con los datos de cada participante y el mismo aviso en la campana. Campana `NotificationBell` en la barra superior del panel con los 20 avisos más recientes, contador sin leer y «Marcar todo como leído»; también avisa la revisión de pagos. Tabla `notifications` (migración `CreateNotifications1795585000000`), `GET /api/notifications/mine` y `POST /api/notifications/mine/read`.
+- **Verificación:** `npm run verify` 14/14; backend 320/320 y e2e 53/53 (18 suites) en base desechable; historias 770/770; guion de la demo 7/7 con la campana en el paso 7 (capturas a 390 y 1440); CI de minka-platform#16 en verde.
+- **Revisión:** `/code-review` encontró y se corrigió: órdenes sin inscripciones confirmadas que volvían en cada vuelta y podían desplazar a otras; un correo fallido se perdía para siempre (ahora se quita el aviso y se reintenta); una orden con error detenía a las demás; la campana no mostraba el detalle (el motivo de un rechazo) ni avisaba si fallaba marcar como leído.
+- **Pendientes de este P1:** avisos para el organizador, campana en tiempo real y campana en Mobile.
+- **Supuestos:** en DECISIONES.md (2026-12-16, recordatorios).
