@@ -254,3 +254,11 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Pendientes de esta fase:** la persona que reclama no recibe aviso en la campana; un enlace viejo no se puede reenviar tal cual (se manda uno nuevo).
 - **Supuestos:** en DECISIONES.md (2026-12-16, otra persona adulta y 18 años).
 
+
+### Fase 5 (P1): dorsales por CSV (2026-12-16, cerrada)
+
+- **Integrado** con merge commit: [minka-backend#13](https://github.com/cliffdaniel/minka-backend/pull/13) (merge `fd5ae784`), [minka-web#19](https://github.com/cliffdaniel/minka-web/pull/19) (merge `3af5b19`) y [minka-platform#21](https://github.com/cliffdaniel/minka-platform/pull/21) (reglas `csv.ts` y `kits.ts`, documentación y referencias). Mobile sin cambios.
+- **Hecho:** el CSV de inscritos suma la columna «Dorsal»; el organizador la llena y la sube desde «Entrega de kits» («Cargar dorsales»). Cada línea se busca por documento (y modalidad si viene); se aplica lo que se puede en una transacción y se listan los problemas por línea. Con esto queda completo el punto 4 del P1 de la fase 5 (en bloque por modalidad, por CSV o uno por uno). El guion lo usa en el paso 8 (Valeria, 314).
+- **Verificación:** `npm run verify` 14/14; reglas 169/169; backend 328/328 y e2e 57/57 (20 suites, con la de migraciones) en base desechable; Vitest 245; historias 802/802; guion de la demo 10/10 tras `npm run demo -- --reset`.
+- **Revisión:** `/code-review` encontró y se corrigió: documentos con puntos, guiones o ceros a la izquierda no coincidían; las inscripciones canceladas se exportaban con dorsal; las filas sin cambios contaban como asignadas; un dorsal repetido se detectaba antes de saber a quién correspondía. Sin corregir (previo, también en resultados): el límite de 1 MB del texto se mide en caracteres, no en bytes.
+- **Supuestos:** en DECISIONES.md (2026-12-16, dorsales por CSV).
