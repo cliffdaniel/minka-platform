@@ -21,6 +21,7 @@
     "demo": "node scripts/demo.mjs"
   },
   "devDependencies": {
+    "ajv-keywords": "^3.5.2",
     "turbo": "2.11.13"
   }
 }

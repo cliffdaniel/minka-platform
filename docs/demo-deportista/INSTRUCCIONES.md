@@ -306,3 +306,10 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Integrado** con merge commit: [minka-web#24](https://github.com/cliffdaniel/minka-web/pull/24) (merge `0f9be35`) y el PR de la plataforma con la referencia y la documentación.
 - **Hecho:** en `next dev`, con los scripts en caché, React hidrataba antes de recibir todos los datos de la página, se suspendía dentro de `div.home` y un error de React 19.2.3 lo reportaba como desajuste. `HydrateWhenParsed` (layout raíz, solo fuera de producción) espera a que el HTML termine de leerse, con tope de 1 s. Pasaba en cualquier recarga con caché, no solo con `location.href`.
 - **Verificación:** sin el cambio 9/20 recargas con error, con él 0/20; 0/120 en todas las variantes; build de producción 0/60. Vitest 254, historias 811/811, guion 11/11.
+
+### Antes de la demo: Next 16.5.2 y Storybook 10.6 (2026-12-16, cerrado)
+
+- **Integrado** con merge commit: [minka-web#25](https://github.com/cliffdaniel/minka-web/pull/25) (merge `9fea2e0`), [minka-backend#15](https://github.com/cliffdaniel/minka-backend/pull/15) (merge `200fa254`), [minka-mobile#6](https://github.com/cliffdaniel/minka-mobile/pull/6) (merge `c1a77d7`) y el PR de la plataforma con el lockfile, las referencias y la documentación.
+- **Hecho:** Next 16.5.2 y Storybook 10.6.10 en web; Storybook 10.6/10.7 en mobile; typescript-eslint 8.76 en backend. React de Next 16.5.2 corrige el error de hidratación de la portada, así que se quitó `HydrateWhenParsed`. Detalle en HANDOFF.md.
+- **Verificación:** Vitest 250, historias 811/811, guion 11/11 en frío; backend 336; mobile 574. Recargas con caché en `/`, `/eventos` y `/creditos` sin errores.
+- **Pendiente:** probar el Storybook de mobile en un emulador o dispositivo.
