@@ -3,7 +3,15 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, P1: entrega de kits y dorsales** (2026-12-16, rama `feat/demo-deportista-p1` en los tres repos). PR y merge: ver la bitácora (sección 12 de INSTRUCCIONES.md).
+**Demo del deportista, P1: cancelar la inscripción** (2026-12-16, rama `feat/demo-deportista-cancel` en los tres repos). PR y merge: ver la bitácora.
+
+- **Contrato de API (para Mobile):** `POST/PUT /api/events` aceptan `allowsCancellation`, `cancellationDeadline` (antes del inicio), `refundPolicy` (≤1500) y `guardianAuthorizationText` (≤3000); al editar sin ellos se conservan (salvo un plazo que quede después de la fecha nueva, que se quita). `POST /api/registrations/{id}/cancel` ya no es solo del organizador: quien inscribió cancela si el evento lo permite, no venció el plazo, no recogió el kit y su pago no está en revisión (409 con el motivo). Cancelar dentro de una orden pendiente o rechazada baja su total. **Mobile no cambió:** no muestra ni envía estos campos y su formulario de evento los conserva.
+- **`@minka/rules`:** `cancellations.ts` (permiso y plazo, validación del plazo, límites de texto y mensajes).
+- **Web:** sección «Cancelación y devoluciones» en el formulario del evento (`EventCancellationFields`, `readCancellation`); «Cancelar inscripción» en Mis inscripciones (`CancelRegistrationButton`, `cancelMyRegistrationAction`), con la política de devoluciones; el QR se oculta en inscripciones canceladas.
+- **Pendiente:** recordatorios, otro adulto (3b), traspaso al cumplir 18, carga de dorsales por CSV, fases 6 y 7, P2 (ceder cupo). Mobile podría sumar la sección de cancelación a su formulario de evento.
+
+### Antes: Demo del deportista, P1: entrega de kits y dorsales
+(2026-12-16, rama `feat/demo-deportista-p1` en los tres repos, integrada). PR y merge: ver la bitácora (sección 12 de INSTRUCCIONES.md).
 
 - **Backend:** `EventKits` (`events/application/event-kits.ts`) con `KitStoreTypeorm` y `KitController`: buscar por el código del QR, marcar la entrega (una vez, solo confirmadas, con quién, a quién y cuándo), dorsal uno por uno y numeración en bloque por modalidad (con el evento bloqueado). Migración `AddRegistrationBibUnique1795584000000`: índice único `(eventId, bib)` entre inscripciones activas y dorsales antiguos normalizados.
 - **Contrato de API:** endpoints nuevos `GET /api/events/{id}/kits`, `GET …/kits/{code}`, `POST …/kits/{code}/delivery`, `PUT /api/events/{id}/registrations/{registrationId}/bib` y `POST /api/events/{id}/bibs` (tabla en FEATURES.md y Swagger). Los dorsales se guardan normalizados como en la búsqueda de fotos. Mobile no cambia.

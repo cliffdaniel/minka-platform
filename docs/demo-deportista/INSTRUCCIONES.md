@@ -201,3 +201,12 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Revisión:** `/code-review` encontró y se corrigió: el dorsal de una inscripción cancelada quedaba ocupado para siempre; los dorsales antiguos sin normalizar podían repetirse (`08` y `8`); un dorsal manual durante la numeración en bloque terminaba en 500; la búsqueda por dorsal de la lista no normalizaba; faltaban errores en Swagger.
 - **Pendientes de este P1:** carga de dorsales por CSV, entrega por nombre sin código y un rol de «equipo de kits».
 - **Supuestos:** en DECISIONES.md (2026-12-16, kits y dorsales).
+
+### Fase 5 (P1): cancelar la inscripción (2026-12-16, cerrada)
+
+- **Integrado** con merge commit: [minka-backend#8](https://github.com/cliffdaniel/minka-backend/pull/8) (merge `1ee2fda0`), [minka-web#13](https://github.com/cliffdaniel/minka-web/pull/13) (merge `b6b517b`) y [minka-platform#15](https://github.com/cliffdaniel/minka-platform/pull/15) (`cancellations.ts` en `@minka/rules`, documentación y referencias). Mobile sin cambios.
+- **Hecho:** el organizador decide en el formulario del evento si se permite cancelar, hasta qué fecha y hora (no después del inicio) y la política de devoluciones (texto libre; Minka no devuelve dinero). Quien inscribió cancela desde «Mis inscripciones» con un diálogo que muestra la política; no se puede con el kit entregado, con el pago en revisión, fuera de plazo ni si el evento no lo permite. Al cancelar baja el total de la orden pendiente o rechazada y, si no queda nadie, la orden queda cancelada; el QR solo se muestra en inscripciones confirmadas.
+- **Verificación:** `npm run verify` 14/14; backend 312/312 y e2e 52/52 (18 suites) en base desechable; Vitest 241; historias 765/765; guion de la demo 7/7 (el paso 7 abre el diálogo de cancelación) con capturas a 390 y 1440; CI de minka-platform#15 en verde.
+- **Revisión:** `/code-review` encontró y se corrigió: el total de una orden en revisión cambiaba al cancelar; el QR seguía visible en canceladas; carrera entre cancelar y entregar el kit (ahora en la misma transacción); el plazo se comparaba con la fecha de la modalidad y no con la del evento; saltos de línea `\r\n` en la política; el contrato para Mobile en HANDOFF.
+- **Pendientes de este P1:** cancelación por el apoderado de un menor que inscribió otra cuenta, reembolsos dentro de Minka (fuera de alcance) y aviso por correo al organizador.
+- **Supuestos:** en DECISIONES.md (2026-12-16, cancelación).
