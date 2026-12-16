@@ -21,3 +21,4 @@ export * from './athletes';
 export * from './registration-orders';
 export * from './kits';
 export * from './cancellations';
+export * from './results';
