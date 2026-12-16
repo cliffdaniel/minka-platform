@@ -150,3 +150,6 @@ backups/
 
 # Capturas de la demo del deportista (pueden contener fotos de fotos-dev)
 docs/demo-deportista/capturas/
+
+# Estado local de `npm run demo`: contraseñas generadas, archivos subidos y logs (nunca en Git)
+.demo/

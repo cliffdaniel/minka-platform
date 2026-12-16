@@ -1,33 +1,82 @@
 # Guion de la demo del deportista (sábado 19 de diciembre de 2026)
 
-Duración objetivo: 10 minutos. Se muestra en un celular (y se repite rápido en la PC). El agente actualiza las cuentas y contraseñas reales al terminar el seed (fase 8 de [INSTRUCCIONES.md](INSTRUCCIONES.md)).
+Duración objetivo: 10 minutos. Se muestra en un celular (y se repite rápido en la PC). Las cuentas y el arranque están abajo; la contraseña no se escribe aquí: la imprime `npm run demo`.
 
 ## Antes de empezar
 
-- En el computador: `npm run demo` desde la raíz de `minka-platform`.
-- En el celular, en la misma red Wi-Fi: abrir `http://<IP-del-computador>:3000`. _(El agente completa aquí cómo obtener la IP en Windows, macOS y Linux.)_
-- Cuentas de demo: _(el agente las completa)_
-  - Deportista: Lucía Quispe
-  - Apoderado: Carlos Mendoza, con Mateo (9) y Valeria (15)
-  - Deportista con perfil a medias: Rosa Huamán
-  - Organizador demo
-  - Super administrador
+### Levantar la demo
+
+Desde la raíz de `minka-platform`, con Docker y el Node de `.nvmrc` (`npm ci` ya hecho):
+
+```sh
+npm run demo            # usa la base minka_demo (la crea si falta) y siembra los datos
+npm run demo -- --reset # recrea la base y los archivos de la demo: empezar de cero antes de presentar
+```
+
+El comando levanta PostgreSQL (`docker compose up -d postgres`), compila el backend, corre las migraciones y el seed, arranca el backend (puerto 4000) y la web (puerto 3000) escuchando en `0.0.0.0`, y al final imprime las direcciones, las cuentas y la contraseña. `Ctrl+C` detiene backend y web; PostgreSQL sigue corriendo y su volumen no se toca. Los logs (y los correos de la demo, que no se envían) quedan en `.demo/backend.log` y `.demo/web.log`.
+
+Sin `--reset`, volver a correrlo actualiza perfiles y eventos pero conserva lo que se hizo en el ensayo (por ejemplo, la inscripción de la familia de Carlos). Antes de presentar, usa `--reset`.
+
+La web corre con `next dev` porque la versión compilada marca la cookie de sesión como `Secure` y un celular que entra por `http://<IP>` no la guarda. La primera visita a cada página tarda unos segundos en compilar: el comando precalienta las del guion, pero conviene recorrerlas una vez antes de presentar.
+
+### Abrirla desde el celular
+
+1. El celular y el computador en la **misma red Wi-Fi** (sin «aislamiento de clientes», que suelen tener las redes de invitados).
+2. El comando imprime la dirección para el celular, por ejemplo `http://192.168.1.20:3000`. Si hay que buscar la IP a mano:
+   - **Linux:** `hostname -I` (la primera de la forma `192.168…` o `10…`).
+   - **macOS:** `ipconfig getifaddr en0` (Wi-Fi).
+   - **Windows:** `ipconfig` → «Adaptador de LAN inalámbrica Wi-Fi» → «Dirección IPv4».
+   - Si la detectada no es la correcta (VPN, varias redes): `MINKA_DEMO_HOST=192.168.1.20 npm run demo`.
+3. El firewall debe dejar entrar a los puertos 3000 (web) y 4000 (API): Windows y macOS preguntan la primera vez si permiten a Node aceptar conexiones (responder «Permitir» en redes privadas); en Linux con `ufw`: `sudo ufw allow 3000,4000/tcp`.
+4. Si el celular no carga, probar primero `http://<IP>:4000/api/health` en su navegador: si no responde, es la red o el firewall.
+
+Sin hosting ni túneles: para mostrarla fuera de la red local haría falta un túnel (ver la bitácora), que no está configurado.
+
+### Cuentas de demo
+
+Todas usan la **misma contraseña**, que el comando imprime al final (se genera una vez y queda en `.demo/secrets.json`, fuera de Git; o se fija con `MINKA_SEED_PASSWORD`). Los datos son ficticios.
+
+| Cuenta | Correo | Qué tiene |
+| --- | --- | --- |
+| Deportista | `lucia.quispe@minka.test` | Lucía Quispe, 29, Arequipa, running y natación. Perfil completo con salud (consentimiento vigente) y pasaporte público. Inscrita y confirmada en el Trail Misti Vertical (dorsal 08), con pago pendiente en el 5K de Corre en Familia, y en la Media Maratón del Sur (pasada, dorsal 215, kit entregado). Tiene dos eventos guardados. |
+| Apoderado | `carlos.mendoza@minka.test` | Carlos Mendoza, 42, Lima, ciclismo. A cargo de **Mateo (9)** y **Valeria (15, alergia a la penicilina con consentimiento)**. Historial: Media Maratón del Sur (10K, kit entregado) y Rodada Familiar Costa Verde con Valeria. **No** está inscrito en Corre en Familia: la familia se inscribe en vivo (paso 4). |
+| Perfil a medias | `rosa.huaman@minka.test` | Rosa Huamán, 52, Cusco, caminatas y trail. Sin documento, celular ni contacto de emergencia y sin pasar el asistente. |
+| Organizador | `organizador.demo@minka.test` | Martín Rojas, «Corre Perú Eventos», con Yape. Organiza los cinco eventos de la demo. |
+| Super administrador | `admin@minka.pe` | Contraseña de `MINKA_ADMIN_PASSWORD` (de `.env.minka-demo` si existe; si no, generada en `.demo/secrets.json`). El comando la imprime. |
+
+Eventos del organizador demo (fechas relativas al día en que se siembra):
+
+- **Corre en Familia Lima** (4 días después de la demo): 10K (desde 18 años), 5K (desde 14) y **Carrera infantil** (6 a 12 años, categorías «6 a 9 años» y «10 a 12 años»), con precio. Inscripciones de otros: confirmada con dorsal, captura en revisión, pago rechazado con motivo y pago pendiente.
+- **Caminata Ecológica Sacsayhuamán** (gratis, Cusco): una confirmada y una cancelada.
+- **Trail Misti Vertical** (Arequipa): cupo de 4 con **un solo cupo libre**.
+- **Media Maratón del Sur** (pasada, con cronometraje; los resultados oficiales llegan con la fase 6).
+- **Rodada Familiar Costa Verde** (pasada, sin cronometraje).
 
 ## Recorrido
 
-1. **Descubrir.** Portada → «Eventos» → filtrar «cerca de mí» y «para mis hijos». Guardar un evento con el corazón.
+1. **Descubrir.** Portada → «Eventos» → filtrar «cerca de mí» y «para mis hijos». Guardar un evento con la estrella de su tarjeta y verlo en «Guardados».
 2. **Registrarse.** Crear una cuenta nueva y pasar el asistente de 3 pasos (tú, tus deportes, contacto de emergencia).
 3. **Agregar a los hijos.** «Personas a mi cargo» → agregar a un menor con la declaración del apoderado.
 4. **Inscribir a la familia.** Entrar como Carlos → evento con carrera infantil → «Inscribirme» → marcar «Yo», Mateo y Valeria → cada uno ve solo las modalidades de su edad → datos prellenados → autorización del apoderado → total.
-5. **Pagar con Yape.** Ver el Yape del organizador, copiar el número, subir la captura.
-6. **El organizador confirma.** Entrar como organizador → Inscritos → ver la captura → confirmar.
+5. **Pagar con Yape.** En «Mis inscripciones», ver el Yape del organizador y el total, subir la captura (y el número de operación, opcional): la orden queda «Pago en revisión».
+6. **El organizador confirma.** Entrar como organizador → evento → Inscritos → «Órdenes y pagos por Yape» → «Ver captura» → «Confirmar pago» (o «Rechazar» con un motivo).
 7. **Mis inscripciones.** Volver como Carlos → ver las tres confirmadas, el QR para el kit y «Agregar al calendario».
-8. **Entrega de kit.** Como organizador, abrir el QR o escribir el código y marcar «kit entregado».
-9. **Después del evento.** Evento pasado → resultados oficiales (menores con iniciales) → evento sin cronometraje → registrar un tiempo con enlace de Strava, marcado como no oficial.
-10. **Pasaporte.** Lucía → pasaporte con historial, marcas, logros y fotos; mostrar que es público por elección. Carlos → pasaporte de Mateo, visible solo para él.
-11. **Privacidad.** Mostrar que los datos de salud solo aparecen en la vista de emergencia del organizador y que el staff no los ve.
+8. **Entrega de kit** *(P1, pendiente)*. Como organizador, abrir el QR o escribir el código y marcar «kit entregado».
+9. **Después del evento** *(fase 6, pendiente)*. Evento pasado → resultados oficiales (menores con iniciales) → evento sin cronometraje → registrar un tiempo con enlace de Strava, marcado como no oficial.
+10. **Pasaporte** *(fase 7, pendiente)*. Lucía → pasaporte con historial, marcas, logros y fotos; mostrar que es público por elección. Carlos → pasaporte de Mateo, visible solo para él.
+11. **Privacidad.** Como organizador, en Inscritos, «Emergencia» junto a Valeria: los datos de salud solo aparecen ahí (cada consulta queda registrada); no están en la lista ni en el CSV.
+
+## Prueba automática del guion
+
+`minka-web/tests/demo-deportista.spec.ts` recorre los pasos 1 a 7 y 11 en un celular de 390×844 y guarda las capturas a 390 y 1440 px en `docs/demo-deportista/capturas/`. Con la demo recién levantada (`npm run demo -- --reset`, porque inscribe a la familia de Carlos), desde `minka-web`:
+
+```sh
+MINKA_DEMO=1 MINKA_WEB_URL=http://127.0.0.1:3000 npx playwright test demo-deportista
+```
+
+Después, `npm run demo -- --reset` otra vez para dejar la base lista para presentar.
 
 ## Si algo falla en vivo
 
-- Reiniciar con `npm run demo` (vuelve a sembrar los datos de demo).
+- Reiniciar con `npm run demo` (vuelve a sembrar los datos; `npm run demo -- --reset` deja la base como recién sembrada).
 - Tener las capturas de `docs/demo-deportista/capturas/` como respaldo.
