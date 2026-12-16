@@ -65,6 +65,7 @@ Ninguno está hecho. Cada uno es un pendiente del dueño.
 - [ ] Decidir la política de conservación y, si hace falta, construir el borrado o la anonimización (es una función nueva: necesita aprobación).
 - [ ] Decidir si la app móvil necesita su propio enlace a los textos legales y al Libro de Reclamaciones en los ajustes (las tiendas de apps suelen pedir el enlace a la política de privacidad).
 - [ ] Revisar las condiciones de uso de cada red social de acceso (Google, Facebook, Apple, Strava, Garmin), que piden publicar una política de privacidad.
+- [ ] Revisar ceder el cupo: la inscripción pasa a otra persona con sus datos y su aceptación de los textos, el pago sigue con quien pagó y el dinero entre ellas se arregla fuera de Minka (¿hace falta decirlo en los términos?, ¿el organizador puede negarse?).
 
 ## 3. Qué hace hoy el producto (para quien revise)
 

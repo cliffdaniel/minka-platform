@@ -40,6 +40,7 @@ Todas usan la **misma contraseña**, que el comando imprime al final (se genera 
 | --- | --- | --- |
 | Deportista | `lucia.quispe@minka.test` | Lucía Quispe, 29, Arequipa, running y natación. Perfil completo con salud (consentimiento vigente) y pasaporte público. Inscrita y confirmada en el Trail Misti Vertical (dorsal 08), con pago pendiente en el 5K de Corre en Familia, y en la Media Maratón del Sur (pasada, dorsal 215, kit entregado). Tiene dos eventos guardados. |
 | Apoderado | `carlos.mendoza@minka.test` | Carlos Mendoza, 42, Lima, ciclismo. A cargo de **Mateo (9)**, **Valeria (15, alergia a la penicilina con consentimiento)** y **Diego, que ya cumplió 18** (sin cuenta propia todavía). Historial: Media Maratón del Sur (10K, kit entregado) y Rodada Familiar Costa Verde con Valeria. **No** está inscrito en Corre en Familia: la familia se inscribe en vivo (paso 4). |
+| Cede su cupo | `jorge.deportista@minka.test` | Jorge Huamán, Cusco. Inscrito y confirmado en la Caminata Ecológica Sacsayhuamán (gratis), que permite ceder el cupo (paso 13). |
 | Perfil a medias | `rosa.huaman@minka.test` | Rosa Huamán, 52, Cusco, caminatas y trail. Sin documento, celular ni contacto de emergencia y sin pasar el asistente. |
 | Organizador | `organizador.demo@minka.test` | Martín Rojas, «Corre Perú Eventos», con Yape. Organiza los seis eventos de la demo. |
 | Fotógrafo | `fotografo.demo@minka.test` | «Estudio Sur Fotografía», con un álbum publicado de la Media Maratón del Sur (imágenes de demostración, sin personas) y una compra pagada de Lucía. |
@@ -48,7 +49,7 @@ Todas usan la **misma contraseña**, que el comando imprime al final (se genera 
 Eventos del organizador demo (fechas relativas al día en que se siembra):
 
 - **Corre en Familia Lima** (4 días después de la demo): 10K (desde 18 años), 5K (desde 14) y **Carrera infantil** (6 a 12 años, categorías «6 a 9 años» y «10 a 12 años»), con precio. Inscripciones de otros: confirmada con dorsal, captura en revisión, pago rechazado con motivo y pago pendiente.
-- **Caminata Ecológica Sacsayhuamán** (gratis, Cusco): una confirmada y una cancelada.
+- **Caminata Ecológica Sacsayhuamán** (gratis, Cusco): una confirmada (Jorge) y una cancelada. Permite ceder el cupo hasta el inicio.
 - **Trail Misti Vertical** (Arequipa): cupo de 4 con **un solo cupo libre**.
 - **Media Maratón del Sur** (pasada, con resultados oficiales de 21K y 10K y un álbum de fotos).
 - **Travesía a Nado Mollendo** (pasada, natación 1500 m con resultados oficiales): la primera participación de Lucía.
@@ -68,6 +69,8 @@ Eventos del organizador demo (fechas relativas al día en que se siembra):
 10. **Pasaporte.** Como Lucía, «Pasaporte»: logros («Primera media maratón» y «Mejor marca personal» logrados; «Tres disciplinas» con su avance), mejores tiempos con su fuente, historial (Travesía a Nado Mollendo y Media Maratón del Sur) y las dos fotos que compró, donde sale su dorsal (imágenes de demostración). El aviso verde muestra que es público por su elección: abrir el enlace `/deportistas/…` en otra pestaña, sin sesión, y ver que no hay dorsal, fotos ni datos de contacto. Como Carlos, «Pasaporte» → «Pasaporte de Valeria»: la rodada con su tiempo «No oficial» y el aviso de que solo lo ven sus apoderados.
 11. **Privacidad.** Como organizador, en Inscritos, «Emergencia» junto a Valeria: los datos de salud solo aparecen ahí (cada consulta queda registrada); no están en la lista ni en el CSV.
 12. **Otra persona adulta y los 18 años.** Como Carlos, en «Corre en Familia Lima» → «Inscribirme» → «Otra persona (adulta)»: nombre, documento, fecha de nacimiento, celular y correo de una amiga (si la fecha da menos de 18, ofrece agregarla como menor a cargo). Completar su sexo y contacto de emergencia en «Datos», elegir 10K y confirmar: el aviso dice que le enviamos un enlace. El correo con el enlace `/reclamar?token=…` está en `.demo/backend.log` (buscar «te inscribió en Minka»). Abrirlo en otra ventana privada → «Crear mi cuenta» con ese correo → «Tener mi perfil en mi cuenta»: en sus «Mis inscripciones» ve la inscripción («Te inscribió Carlos Mendoza») sin el pago. Carlos ahora ve solo su nombre, la modalidad y el estado, con «Tiene su cuenta». En «Mi perfil», Diego aparece con «Ya cumplió 18» → «Ver ficha» → «Su propia cuenta» → su correo → «Enviar invitación».
+
+13. **Ceder el cupo.** Como Jorge, «Inscripciones» → Caminata Ecológica Sacsayhuamán → «Ceder mi cupo»: el diálogo explica que la otra persona lo acepta desde su cuenta, con su perfil completo, y que el pago no cambia. Escribir `lucia.quispe@minka.test` → «Enviar el enlace»: la tarjeta dice a quién se ofreció y hasta cuándo, con «Anular el ofrecimiento». El enlace `/ceder-cupo?token=…` está en `.demo/backend.log` (buscar «te cede su cupo»). Como Lucía, abrirlo → aceptar los términos → «Aceptar el cupo»: en sus «Mis inscripciones» aparece la caminata («Te cedieron este cupo») con su propio QR. Jorge ahora la ve como «Cupo cedido», sin el código del kit.
 
 ## Prueba automática del guion
 

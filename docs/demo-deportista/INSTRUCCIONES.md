@@ -262,3 +262,20 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Verificación:** `npm run verify` 14/14; reglas 169/169; backend 328/328 y e2e 57/57 (20 suites, con la de migraciones) en base desechable; Vitest 245; historias 802/802; guion de la demo 10/10 tras `npm run demo -- --reset`.
 - **Revisión:** `/code-review` encontró y se corrigió: documentos con puntos, guiones o ceros a la izquierda no coincidían; las inscripciones canceladas se exportaban con dorsal; las filas sin cambios contaban como asignadas; un dorsal repetido se detectaba antes de saber a quién correspondía. Sin corregir (previo, también en resultados): el límite de 1 MB del texto se mide en caracteres, no en bytes.
 - **Supuestos:** en DECISIONES.md (2026-12-16, dorsales por CSV).
+
+### Fase 5 (P2): ceder el cupo (2026-12-16, cerrada)
+
+- **Integrado** con merge commit: [minka-backend#14](https://github.com/cliffdaniel/minka-backend/pull/14) (merge `867ef7b8`), [minka-web#20](https://github.com/cliffdaniel/minka-web/pull/20) (merge `3c2cb1e`) y [minka-platform#22](https://github.com/cliffdaniel/minka-platform/pull/22) (reglas `transfers.ts`, documentación y referencias). Mobile sin cambios.
+- **Hecho:** el organizador permite ceder el cupo y fija el plazo en el formulario del evento. Quien tiene una inscripción confirmada, sin el kit entregado, la ofrece desde «Mis inscripciones» escribiendo un correo. A la otra persona le llega un enlace a `/ceder-cupo`. La acepta con su cuenta y los términos vigentes, si tiene el perfil completo, es adulta y cumple la modalidad. La inscripción pasa a su perfil con un QR nuevo; el pago sigue con quien pagó. Hasta que la acepta, el cupo es de quien lo ofreció, que puede anular el ofrecimiento. Con esto queda completo el punto 7 (P2) de la fase 5. Seed: la Caminata permite ceder. Guion: paso 13 (Jorge le cede su caminata a Lucía).
+- **Arreglo de paso:** los recordatorios de 7 días y 1 día van a cada cuenta dueña de sus inscripciones. Antes, quien pagó recibía los datos de quien ya había reclamado su perfil (fase 3b).
+- **Verificación:** `npm run verify` 14/14; reglas 175/175; backend 336/336 y e2e 58/58 (21 suites, con la de migraciones) en una base desechable; Vitest 246; historias 811/811; guion de la demo 11/11 (pasos 1 a 13, capturas 13-* a 390 y 1440) tras `npm run demo -- --reset`.
+- **Revisión:** `/code-review` encontró estos problemas, todos corregidos:
+  - Un correo que no salía dejaba sin enlace vivo y la web decía que se había enviado.
+  - Quien aceptaba no recibía recordatorios.
+  - El envío de ofrecimientos no tenía límite.
+  - Faltaba la aceptación legal de quien acepta.
+  - El mensaje para un menor era engañoso.
+  - Un ofrecimiento anulado se informaba como «ya aceptado».
+  - Ofrecer y aceptar a la vez podían cruzarse.
+- **Pendientes de esta fase:** quien acepta no recibe aviso en la campana (solo correos). En desarrollo, Next muestra «1 Issue» en las páginas con sesión: no lo causa esta fase y queda anotado en HANDOFF.
+- **Supuestos:** en DECISIONES.md (2026-12-16, ceder el cupo).
