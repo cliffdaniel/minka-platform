@@ -3,12 +3,16 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista: migas de pan sin recargar la página** (2026-12-16, [minka-web#23](https://github.com/cliffdaniel/minka-web/pull/23), merge `f973312`).
+**Demo del deportista: error de hidratación de la portada al recargar** (2026-12-16, [minka-web#24](https://github.com/cliffdaniel/minka-web/pull/24), merge `0f9be35`).
 
-- **Causa:** las 14 vistas públicas usaban `Breadcrumbs` sin `linkAs`. Cada miga era un `<a>` y «Inicio» recargaba la portada entera. En `next dev`, esa recarga daba a veces un error de hidratación en `LandingView` (1 de cada 6 en las pruebas), que mostraba el globo «1 Issue». Es el error de la portada que antes quedó «sin arreglar».
-- **Arreglo (web):** `Navigation/SiteBreadcrumbs.tsx`, un adaptador de cliente que le pasa `NextLink` a `Breadcrumbs`, como `AppPageHeader`. Es de cliente porque una vista del servidor no puede pasarle `NextLink` como prop a un módulo de cliente: da «Functions cannot be passed directly to Client Components», el mismo error que se veía en el registro. **Regla:** las vistas de producto usan `SiteBreadcrumbs` (lo vigila `breadcrumbs-links.test.ts`).
-- **Verificación:** Vitest 250, historias 811/811, guion 11/11 tras `--reset`. Clic en «Inicio» 8 veces: sin recarga y sin errores de hidratación.
-- **Sigue abierto, solo en desarrollo:** forzar una recarga completa de la portada desde otra página (`location.href = '/'` en la consola) todavía da a veces el error de hidratación. El HTML del servidor es idéntico en los casos buenos y malos, ningún código nuestro toca el DOM antes de React y no pasa en otras páginas ni al escribir la dirección o recargar. Ningún flujo de la app navega así.
+- **Causa (solo `next dev`):** con los scripts en caché, Next empieza a hidratar antes de que el navegador ejecute los `self.__next_f.push(...)` del final del HTML. En desarrollo, la salida de cada componente de servidor va en su propia fila RSC; la de `PublicHeader` todavía no está y React se suspende dentro de `div.home` (o `div.site`). Al retomarlo, React 19.2.3 lo vuelve a reclamar sin regresar el cursor de hidratación y reporta «+ div.home / - a.site-skip». Pasaba en cualquier recarga con caché (≈1 de 4 en `/`, a veces en `/eventos`), no solo con `location.href`. En producción no pasa (0/90): las filas no se separan.
+- **Arreglo (web):** `Navigation/HydrateWhenParsed.tsx` en `app/layout.tsx`. Fuera de producción, si el documento se está leyendo, se suspende hasta `DOMContentLoaded` (tope de 1 s); suspenderse en un componente y no en un elemento HTML evita el error de React. **Regla:** no quitarlo mientras Next traiga React 19.2.3; al subir Next, probar recargas con caché en `/` antes de retirarlo.
+- **Verificación:** sin el cambio 9/20 recargas con error; con él 0/20, y 0/120 en todas las variantes (incluido `location.href = '/'` desde varias páginas). Build de producción 0/60. Vitest 254, historias 811/811, guion 11/11.
+
+### Antes: Demo del deportista: migas de pan sin recargar la página (2026-12-16, [minka-web#23](https://github.com/cliffdaniel/minka-web/pull/23), merge `f973312`).
+
+- **Causa:** las 14 vistas públicas usaban `Breadcrumbs` sin `linkAs`; «Inicio» recargaba la portada entera y, en `next dev`, esa recarga mostraba a veces el error de hidratación de arriba.
+- **Arreglo (web):** `Navigation/SiteBreadcrumbs.tsx`, un adaptador de cliente que le pasa `NextLink` a `Breadcrumbs`, como `AppPageHeader`. Es de cliente porque una vista del servidor no puede pasarle `NextLink` como prop a un módulo de cliente («Functions cannot be passed directly to Client Components»). **Regla:** las vistas de producto usan `SiteBreadcrumbs` (lo vigila `breadcrumbs-links.test.ts`).
 - **Corrección:** el «404 en `/dashboard/reportes`» anotado antes no era un error. Esa dirección no existe (solo `/dashboard/reportes/[reporte]`, que descarga cada CSV) y nada la enlaza.
 
 ### Antes: Demo del deportista: aviso de View Transition en la consola (2026-12-16, [minka-web#22](https://github.com/cliffdaniel/minka-web/pull/22), merge `97d16fc`).

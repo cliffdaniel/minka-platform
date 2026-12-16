@@ -299,4 +299,10 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Integrado** con merge commit: [minka-web#23](https://github.com/cliffdaniel/minka-web/pull/23) (merge `f973312`) y el PR de la plataforma con la referencia y la documentación.
 - **Hecho:** las migas de pan de las vistas públicas recargaban la página entera. Al volver a «Inicio», `next dev` daba a veces un error de hidratación en la portada (el globo «1 Issue»). `SiteBreadcrumbs` navega sin recargar en las 14 vistas, y una prueba lo vigila.
 - **Verificación:** Vitest 250, historias 811/811, guion 11/11 tras `--reset`. Ocho clics en «Inicio», sin recarga ni errores.
-- **Pendiente (solo desarrollo, sin camino en la app):** forzar `location.href = '/'` todavía da a veces el error en la portada (ver HANDOFF).
+- **Pendiente:** el error al forzar una recarga completa de la portada; se arregló abajo.
+
+### Arreglo antes de la demo: error de hidratación de la portada al recargar (2026-12-16, cerrado)
+
+- **Integrado** con merge commit: [minka-web#24](https://github.com/cliffdaniel/minka-web/pull/24) (merge `0f9be35`) y el PR de la plataforma con la referencia y la documentación.
+- **Hecho:** en `next dev`, con los scripts en caché, React hidrataba antes de recibir todos los datos de la página, se suspendía dentro de `div.home` y un error de React 19.2.3 lo reportaba como desajuste. `HydrateWhenParsed` (layout raíz, solo fuera de producción) espera a que el HTML termine de leerse, con tope de 1 s. Pasaba en cualquier recarga con caché, no solo con `location.href`.
+- **Verificación:** sin el cambio 9/20 recargas con error, con él 0/20; 0/120 en todas las variantes; build de producción 0/60. Vitest 254, historias 811/811, guion 11/11.
