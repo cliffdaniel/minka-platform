@@ -106,7 +106,7 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 - **B3. Web:** el paso «Entra con tu celular» en `/login?celular=1`, el registro por celular en `/login/completar` y «Celular para entrar» en «Mi cuenta».
 - **B4. Mobile:** `User.email` acepta `null` y `phone` es opcional (cambio de contrato de `/auth/me`); el pie de la barra lateral muestra solo el nombre si no hay correo.
 
-**PR y merge:** [minka-backend#16](https://github.com/cliffdaniel/minka-backend/pull/16), [minka-web#26](https://github.com/cliffdaniel/minka-web/pull/26), [minka-mobile#7](https://github.com/cliffdaniel/minka-mobile/pull/7) y el PR de la plataforma (submódulos, `@minka/rules`, variables y documentos). Ninguno mergeado: el merge lo aprueba el dueño. Orden para integrar: backend, web y mobile primero, y la plataforma al final.
+**PR y merge:** [minka-backend#16](https://github.com/cliffdaniel/minka-backend/pull/16), [minka-web#26](https://github.com/cliffdaniel/minka-web/pull/26), [minka-mobile#7](https://github.com/cliffdaniel/minka-mobile/pull/7) y el PR de la plataforma (submódulos, `@minka/rules`, variables y documentos). **Ninguno mergeado.** El punto 0.3 que autoriza el merge llegó como commit a la rama (`98ae619`, 16:32) mientras corría esta ejecución, que había empezado con la versión anterior («no hagas merge»), y no por el chat. Por eso el merge y la etiqueta `pre-rediseno-acceso` quedan para que el dueño los confirme. Orden para integrar: backend, web y mobile primero, y la plataforma al final, con merge commit.
 
 **Verificación** (Node 22.20 de `.nvmrc`):
 - `npm run verify`: 14/14, con rules 184, backend 360, web Vitest 257 y mobile 574.
