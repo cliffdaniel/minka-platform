@@ -4,6 +4,7 @@ export * from './contact';
 export * from './dashboard';
 export * from './events';
 export * from './password';
+export * from './phone-sign-in';
 export * from './payment';
 export * from './profile';
 export * from './registrations';

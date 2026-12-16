@@ -37,8 +37,8 @@ export const legalConsentProblem = (version: unknown): keyof typeof legalConsent
     return version === LEGAL_VERSION ? null : 'outdated';
 };
 
-/** Dónde se aceptó: registro con contraseña o con red social, activación de organizador, renovación o inscripción. */
-export type LegalAcceptanceContext = 'sign_up' | 'social_sign_up' | 'invitation' | 'renewal' | 'registration';
+/** Dónde se aceptó: registro con contraseña, con red social o con el celular, activación de organizador, renovación o inscripción. */
+export type LegalAcceptanceContext = 'sign_up' | 'social_sign_up' | 'phone_sign_up' | 'invitation' | 'renewal' | 'registration';
 
 /** ¿La cuenta tiene que aceptar la versión vigente antes de usar el panel? El super administrador no. */
 export const needsLegalAcceptance = (account: { role: string; legalVersion?: string | null }) =>

@@ -84,6 +84,10 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Acceso con Apple. La llave `.p8` va en una línea con `\n` | No | `<id>` |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | Acceso con Strava | No | `<id>` |
 | `GARMIN_CLIENT_ID`, `GARMIN_CLIENT_SECRET` | Acceso con Garmin (requiere aprobación de Garmin) | No | `<id>` |
+| `MINKA_PHONE_CODE_SENDER` | Entrar con celular: `log` o `webhook` ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)). Con `log` en producción no hay canales y el botón «Celular» dice «Pronto podrás entrar con tu celular» | No (`log`) | `webhook` |
+| `MINKA_PHONE_CODE_WEBHOOK_URL` | Dirección HTTPS que recibe cada código para enviarlo por SMS o WhatsApp | Con `webhook` | `https://mensajes.tu-dominio/otp` |
+| `MINKA_PHONE_CODE_WEBHOOK_TOKEN` | Secreto que la API manda como `Authorization: Bearer` | Con `webhook` | `<secreto>` |
+| `MINKA_PHONE_CODE_CHANNELS` | Canales que ofrece el proveedor, separados por comas: `whatsapp`, `sms` | No (los dos) | `whatsapp,sms` |
 | `MINKA_SEED_PASSWORD` | Solo para `npm run seed:demo`, que no corre en producción | No | — |
 
 ### Web
@@ -257,6 +261,19 @@ El adaptador SMTP sirve con cualquier proveedor: cambiar de proveedor es cambiar
 
 **Recomendación para la beta: Resend.** El volumen de la beta es bajo (invitaciones, cambios de contraseña y constancias de reclamos) y Resend es el que menos pasos pide para que los correos lleguen. Además, su panel deja ver si un correo se entregó, lo que ayuda a soporte. Si después el volumen crece o el hosting queda en AWS, pasar a Amazon SES es cambiar cinco variables.
 
+## Entrar con celular (SMS y WhatsApp)
+
+La API envía los códigos de un solo uso (6 dígitos, 10 minutos, 5 intentos) por el puerto `OneTimeCodeSender`, con dos adaptadores según `MINKA_PHONE_CODE_SENDER`:
+
+| Valor | Uso |
+| --- | --- |
+| `log` (por defecto) | Fuera de producción escribe el código en el log, con el número enmascarado (`+51 9•• ••• 123`), para probar sin proveedor. En producción no escribe ni envía nada: `GET /api/auth/phone` responde `available: false` y la web muestra «Pronto podrás entrar con tu celular». |
+| `webhook` | Por cada código hace `POST` a `MINKA_PHONE_CODE_WEBHOOK_URL` con `Authorization: Bearer <MINKA_PHONE_CODE_WEBHOOK_TOKEN>` y el cuerpo JSON `{ "to": "+51987654321", "channel": "whatsapp" \| "sms", "message": "Tu código de Minka es 123456. Vence en 10 minutos. No lo compartas con nadie." }`. Cualquier respuesta 2xx es un envío correcto; otra, o 10 s sin respuesta, es una falla (la persona ve «No pudimos enviar el código…» y el código queda anulado). En producción la dirección debe ser `https://`. Si falta una variable, la API avisa en el log y queda en `log`. |
+
+El proveedor de SMS o WhatsApp **no está elegido ni contratado** (decisión del dueño). El adaptador `webhook` no depende de ninguno: se conecta con un puente pequeño (o una función del proveedor) que traduzca ese JSON a su API, así que cambiar de proveedor es cambiar las variables. WhatsApp exige una plantilla de mensaje de autenticación aprobada por Meta en la cuenta del proveedor.
+
+Nunca van al log un código (salvo con `log` fuera de producción), su hash ni un número completo. Los códigos se guardan con bcrypt en `phone_sign_in_challenges`; los límites (5 códigos por número cada hora, uno cada 30 segundos y 10 pedidos por minuto por IP del cliente) se cuentan en la base, así que valen con varias instancias de la API, salvo el de IP.
+
 ## CI
 
 `.github/workflows/ci.yml` corre en cada pull request y en cada push a `main`:
@@ -277,12 +294,13 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 3. **Base de datos administrada (PostgreSQL 16)** o, si es en el mismo servidor, un volumen con respaldos fuera de él. Definir si tiene recuperación a un punto en el tiempo.
 4. **Almacenamiento de archivos:** logos y fotos van al disco del backend (`disk`) o a un bucket compatible con S3 (`s3`, desde el Bloque E1). Elegir proveedor y región, crear el bucket privado y un usuario que solo acceda a él, y decidir **cuánto tiempo se guardan las originales** de las fotos: es lo que define el costo (ver [Volumen y costo estimado](#volumen-y-costo-estimado)).
 5. **Proveedor de correo:** elegirlo (la recomendación es Resend), verificar el dominio con SPF, DKIM y DMARC, y crear las credenciales SMTP.
-6. **Secretos de producción:** generar `MINKA_PROXY_KEY`, la contraseña de PostgreSQL y, si se usa, `MINKA_ADMIN_PASSWORD`, y guardarlos en el gestor del hosting.
-7. **Destino de los respaldos y quién los programa:** dónde se copian (fuera del servidor) y el cron diario (ver [Frecuencia recomendada](#frecuencia-recomendada)).
-8. **GitHub:** crear el secreto `MINKA_SUBMODULES_TOKEN` para que corra el CI, y decidir si `main` exige que el CI pase antes de mergear. Hoy `minka-platform` es público y los submódulos privados: confirmar que así lo quieres.
-9. **Datos de la empresa** (del Bloque D1): razón social, RUC, domicilio y correo de privacidad.
-10. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
-11. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
-12. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://tu-dominio/auth/<proveedor>/callback`.
-13. **Venta de fotos (Bloque E2):** la comisión (`MINKA_PHOTO_COMMISSION_PERCENT`, hoy 10 % por defecto), el proveedor de cobro (hoy no hay: los pedidos quedan pendientes), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
-14. **Búsqueda por selfie (Bloque E3):** si se usa y con qué proveedor y región ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (hoy la selfie queda apagada y bloqueada) y cuánto se guardan los registros de búsquedas y de borrados.
+6. **Opcional: proveedor de SMS o WhatsApp** para entrar con celular. Sin él, el botón «Celular» dice «Pronto podrás entrar con tu celular» y lo demás funciona igual ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)).
+7. **Secretos de producción:** generar `MINKA_PROXY_KEY`, la contraseña de PostgreSQL y, si se usa, `MINKA_ADMIN_PASSWORD`, y guardarlos en el gestor del hosting.
+8. **Destino de los respaldos y quién los programa:** dónde se copian (fuera del servidor) y el cron diario (ver [Frecuencia recomendada](#frecuencia-recomendada)).
+9. **GitHub:** crear el secreto `MINKA_SUBMODULES_TOKEN` para que corra el CI, y decidir si `main` exige que el CI pase antes de mergear. Hoy `minka-platform` es público y los submódulos privados: confirmar que así lo quieres.
+10. **Datos de la empresa** (del Bloque D1): razón social, RUC, domicilio y correo de privacidad.
+11. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
+12. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
+13. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://tu-dominio/auth/<proveedor>/callback`.
+14. **Venta de fotos (Bloque E2):** la comisión (`MINKA_PHOTO_COMMISSION_PERCENT`, hoy 10 % por defecto), el proveedor de cobro (hoy no hay: los pedidos quedan pendientes), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
+15. **Búsqueda por selfie (Bloque E3):** si se usa y con qué proveedor y región ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (hoy la selfie queda apagada y bloqueada) y cuánto se guardan los registros de búsquedas y de borrados.

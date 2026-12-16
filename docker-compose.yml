@@ -90,6 +90,13 @@ services:
       SMTP_SECURE: ${SMTP_SECURE:-}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      # Entrar con celular. «log» escribe el código en el log fuera de producción (en producción no
+      # hay canales: «Pronto podrás entrar con tu celular»); «webhook» lo envía con las variables
+      # MINKA_PHONE_CODE_*. Ver docs/despliegue.md, «Entrar con celular».
+      MINKA_PHONE_CODE_SENDER: ${MINKA_PHONE_CODE_SENDER:-log}
+      MINKA_PHONE_CODE_WEBHOOK_URL: ${MINKA_PHONE_CODE_WEBHOOK_URL:-}
+      MINKA_PHONE_CODE_WEBHOOK_TOKEN: ${MINKA_PHONE_CODE_WEBHOOK_TOKEN:-}
+      MINKA_PHONE_CODE_CHANNELS: ${MINKA_PHONE_CODE_CHANNELS:-}
       # Clave compartida con la web para confiar en la IP del cliente que ella envía (límite de
       # intentos por persona). Sin clave, se limita por la IP de la conexión.
       MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
