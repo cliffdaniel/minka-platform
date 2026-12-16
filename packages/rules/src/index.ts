@@ -23,3 +23,4 @@ export * from './kits';
 export * from './cancellations';
 export * from './results';
 export * from './passport';
+export * from './claims';

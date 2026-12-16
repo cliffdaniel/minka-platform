@@ -3,14 +3,23 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, fase 7 (P1): pasaporte deportivo** (2026-12-16, rama `feat/demo-deportista-passport` en backend, web y plataforma). PR y merge: ver la bitácora.
+**Demo del deportista, fase 3b (P1): otra persona adulta, y traspaso al cumplir 18** (2026-12-16, rama `feat/demo-deportista-companions` en backend, web y plataforma). PR y merge: ver la bitácora.
+
+- **Backend:** tabla `profile_claims` (migración `CreateProfileClaims1795587000000`, nueva y no destructiva) con el hash del enlace, el correo, el tipo (`registration` o `coming_of_age`) y quién lo usó. `ProfileClaims` (`athletes/application/profile-claims.ts`) agrega y corrige a otra persona adulta, envía el enlace al inscribirla (cada envío anula el anterior), invita a quien cumplió 18 (reemplaza la invitación pendiente) y acepta el reclamo; `ProfileClaimStoreTypeorm.claim` lo hace en una transacción: reemplaza un perfil propio vacío o fusiona en uno con datos, pasa las inscripciones a la cuenta (`registrations.userId`), revoca apoderados y borra la salud del apoderado. Las órdenes marcan `claimed` (para quien pagó) y `paidByOther` (para la persona).
+- **Contrato de API (para Mobile):** endpoints nuevos `GET/POST /api/athlete/companions`, `PATCH /api/athlete/companions/{id}`, `POST /api/athlete/companions/{id}/claim-link`, `POST /api/athlete/dependents/{id}/account-invitation`, `GET /api/profile-claims/{token}` y `POST /api/profile-claims/{token}/accept`. Cambian: `OrderRegistrationDto.claimed` y `MyOrderDto.paidByOther` (nuevos campos), `GET /registration-orders/mine` incluye órdenes pagadas por otra cuenta, y `data` de cada participante acepta región, distrito, parentesco, talla de zapatilla y club. Mobile no cambió.
+- **`@minka/rules`:** `claims.ts` (validación de la otra persona, mensajes del reclamo y de los 18, `PROFILE_CLAIM_TTL_DAYS`, `PROFILE_CLAIM_PATH`).
+- **Web:** «Otra persona (adulta)» en el asistente (`CompanionForm`), `/reclamar` (`ProfileClaimView`; el registro desde ese enlace no pasa por la bienvenida), `CompanionsPanel` en «Mi perfil», `OwnAccountInvite` en la ficha del menor que cumplió 18, «Tiene su cuenta» y «Te inscribió …» en «Mis inscripciones». Borrador de privacidad con los datos de otra persona adulta. El guion cubre el paso 12; el seed suma a Diego (18, a cargo de Carlos).
+- **Pendiente:** dorsales por CSV y P2 (ceder cupo).
+
+### Antes: Demo del deportista, fase 7 (P1): pasaporte deportivo
+(2026-12-16, rama `feat/demo-deportista-passport` en backend, web y plataforma). PR y merge: ver la bitácora.
 
 - **Backend:** `AthletePassports` (`athletes/application/athlete-passports.ts`) con `PassportSourceTypeorm` (consultas de solo lectura a inscripciones, resultados y fotos) y `PassportController`. El pasaporte público se arma campo por campo (`PublicPassport`): sin dorsal, categoría, inscripción ni enlaces de evidencia, solo eventos de organizadores activos y nunca el de un menor (sin cuenta o con menos de 18 según `isMinorOn`). `slugFor` ya no deja guiones dobles ni al inicio. Sin migración: `publicPassport` y `publicSlug` ya estaban en `athlete_profiles`. El seed suma la Travesía a Nado Mollendo (natación, con oficiales) y un álbum de demostración con imágenes generadas y una compra pagada de Lucía (`fotografo.demo@minka.test`).
 - **Contrato de API (para Mobile):** endpoints nuevos `GET /api/athlete/passport`, `GET /api/athlete/dependents/{id}/passport` y `GET /api/athletes/{slug}/passport` (FEATURES.md y Swagger; el público tiene DTOs propios, `PublicPassportEventDto` y `PublicPersonalBestDto`). Nada existente cambia. Mobile no cambió.
 - **`@minka/rules`:** `passport.ts` (distancia de una modalidad, disciplina de un deporte, tiempo que vale, mejores tiempos, logros y slug público). «21K» y «Media maratón» cuentan como la misma distancia.
 - **Web:** `/dashboard/pasaporte` (y `/[id]` para cada menor) y `/deportistas/[slug]` con `PassportView` (Product); «Pasaporte» en el menú del deportista. El texto del pasaporte público en «Mi perfil» dice qué se muestra. El guion de Playwright cubre el paso 10.
 - **Después (2026-12-16, minka-web#17):** borradores legales de `/privacidad` y `/terminos` con resultados públicos, pasaporte y fotos; lo que debe revisar un abogado en `docs/legal/README.md`. `LEGAL_VERSION` sigue en `2026-12-16`.
-- **Pendiente:** otro adulto (3b), traspaso al cumplir 18, dorsales por CSV y P2.
+- **Pendiente entonces:** otro adulto (3b), traspaso al cumplir 18, dorsales por CSV y P2.
 
 ### Antes: Demo del deportista, fase 6 (P1): resultados
 (2026-12-16, rama `feat/demo-deportista-results` en backend, web y plataforma, integrada). PR y merge: ver la bitácora.
