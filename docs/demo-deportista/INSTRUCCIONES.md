@@ -237,3 +237,10 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Revisión:** `/code-review` encontró y se corrigió: la API pública enviaba el dorsal (con él se llega a las fotos), la categoría y la inscripción de cada evento y el enlace de evidencia de las marcas declaradas (ahora se copia campo por campo, con prueba unitaria y e2e); slugs que podían quedar con guiones dobles; «21K» y «Media maratón» contaban como distancias distintas; eventos de organizadores desactivados en el público; fotos con dorsal solo sugerido o sin procesar; «menor» se calculaba solo por no tener cuenta (ahora también por la fecha de nacimiento).
 - **Pendientes de esta fase:** «Mis fotos» como sección propia y búsqueda por selfie para adultos (ya existe en la galería), y logros por evento en Mobile.
 - **Supuestos:** en DECISIONES.md (2026-12-16, pasaporte).
+
+### Sección 10: borradores legales con resultados y pasaporte (2026-12-16, cerrada)
+
+- **Integrado** con merge commit: [minka-web#17](https://github.com/cliffdaniel/minka-web/pull/17) (merge `6cf9b7b`) y [minka-platform#19](https://github.com/cliffdaniel/minka-platform/pull/19) (`docs/legal/README.md`, decisiones y referencia).
+- **Hecho:** `/privacidad` dice qué datos de resultados y pasaporte se guardan, qué muestran y qué nunca muestran la página pública de resultados y el pasaporte público, que las fotos compradas solo las ve quien las compró y que un menor nunca tiene pasaporte público; `/terminos` describe los tiempos autodeclarados y remite la venta de fotos a sus términos. Perfil deportivo, menores, apoderados y salud ya estaban desde el P0. `docs/legal/README.md` suma lo que un abogado debe revisar del pasaporte público, la publicación de resultados y las fotos en el pasaporte. Sigue el aviso «Borrador sujeto a revisión legal».
+- **Verificación:** Vitest 242 (prueba nueva de los textos), lint, tsc e historias de `LegalDocumentView`.
+- **Supuestos:** `LEGAL_VERSION` sigue en `2026-12-16` porque esa versión no se publicó en ningún entorno (DECISIONES.md).

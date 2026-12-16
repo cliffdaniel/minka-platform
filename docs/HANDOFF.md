@@ -9,7 +9,8 @@
 - **Contrato de API (para Mobile):** endpoints nuevos `GET /api/athlete/passport`, `GET /api/athlete/dependents/{id}/passport` y `GET /api/athletes/{slug}/passport` (FEATURES.md y Swagger; el público tiene DTOs propios, `PublicPassportEventDto` y `PublicPersonalBestDto`). Nada existente cambia. Mobile no cambió.
 - **`@minka/rules`:** `passport.ts` (distancia de una modalidad, disciplina de un deporte, tiempo que vale, mejores tiempos, logros y slug público). «21K» y «Media maratón» cuentan como la misma distancia.
 - **Web:** `/dashboard/pasaporte` (y `/[id]` para cada menor) y `/deportistas/[slug]` con `PassportView` (Product); «Pasaporte» en el menú del deportista. El texto del pasaporte público en «Mi perfil» dice qué se muestra. El guion de Playwright cubre el paso 10.
-- **Pendiente:** borradores legales (resultados y pasaporte públicos), otro adulto (3b), traspaso al cumplir 18, dorsales por CSV y P2.
+- **Después (2026-12-16, minka-web#17):** borradores legales de `/privacidad` y `/terminos` con resultados públicos, pasaporte y fotos; lo que debe revisar un abogado en `docs/legal/README.md`. `LEGAL_VERSION` sigue en `2026-12-16`.
+- **Pendiente:** otro adulto (3b), traspaso al cumplir 18, dorsales por CSV y P2.
 
 ### Antes: Demo del deportista, fase 6 (P1): resultados
 (2026-12-16, rama `feat/demo-deportista-results` en backend, web y plataforma, integrada). PR y merge: ver la bitácora.
