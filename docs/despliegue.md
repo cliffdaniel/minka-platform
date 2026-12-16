@@ -56,6 +56,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Credenciales de un usuario que solo puede leer, escribir y borrar en ese bucket | Con `s3` | `<id>`, `<secreto>` |
 | `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | Solo para un servicio compatible que no es AWS (Cloudflare R2, MinIO…): su dirección y `true` si pide rutas en lugar de subdominios | No | `https://<cuenta>.r2.cloudflarestorage.com` |
 | `MINKA_PHOTO_WORKER_INTERVAL_MS` | Cada cuánto busca la API fotos por procesar (marca de agua, miniatura). `0` lo apaga (las pruebas lo apagan solas) | No (3000) | `3000` |
+| `MINKA_REMINDER_WORKER_INTERVAL_MS` | Cada cuánto busca la API recordatorios de evento por enviar (correo y campana, 7 días y 1 día antes, a quien pagó). `0` lo apaga (las pruebas lo apagan solas). Con varias instancias no se duplican | No (600000) | `600000` |
 | `MINKA_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
 | `MINKA_PHOTO_COMMISSION_PERCENT` | Comisión de Minka por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. **Decisión pendiente del dueño** | No (10) | `10` |
 | `MINKA_BIB_READER` | Lectura automática de dorsales: `none` o `rekognition`. `filename` es un lector falso de desarrollo y la API no arranca con él en producción. Lo leído queda «sugerido» hasta que el fotógrafo lo confirma | No (`none`) | `rekognition` |

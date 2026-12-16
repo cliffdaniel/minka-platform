@@ -3,12 +3,20 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, P1: cancelar la inscripción** (2026-12-16, rama `feat/demo-deportista-cancel` en los tres repos). PR y merge: ver la bitácora.
+**Demo del deportista, P1: recordatorios y campana de avisos** (2026-12-16, rama `feat/demo-deportista-reminders` en backend, web y plataforma). PR y merge: ver la bitácora.
+
+- **Backend:** módulo `notifications` (tabla `notifications`, migración `CreateNotifications1795585000000`, `NOTIFICATION_STORE` exportado para otros módulos) y en `events` los recordatorios: `EventReminders` con `ReminderSourceTypeorm` y el trabajo programado `ReminderWorker` (como `PhotoWorker`; `MINKA_REMINDER_WORKER_INTERVAL_MS`, 10 minutos, 10 s en la demo, `0` lo apaga). 7 días y 1 día antes, a quien pagó cada orden confirmada: correo con cada participante y aviso en la campana, una sola vez por orden. `RegistrationOrders.review` también deja un aviso (pago confirmado o rechazado).
+- **Contrato de API (para Mobile):** endpoints nuevos `GET /api/notifications/mine` y `POST /api/notifications/mine/read` (tabla en FEATURES.md y Swagger). Nada existente cambia. **Mobile no cambió:** podría sumar la campana con esos dos endpoints.
+- **Web:** `NotificationBell` (Product, `DropdownMenu` con `Badge`) en `AppTopBar` antes del menú de la cuenta; el layout del panel la carga con los avisos (sin campana si la API falla); `markNotificationsReadAction` con su fixture de Storybook. El guion de Playwright revisa la campana en el paso 7.
+- **Pendiente:** otro adulto (3b), traspaso al cumplir 18, carga de dorsales por CSV, fases 6 y 7, P2 (ceder cupo). Avisos para el organizador y campana en tiempo real.
+
+### Antes: Demo del deportista, P1: cancelar la inscripción
+(2026-12-16, rama `feat/demo-deportista-cancel` en los tres repos, integrada). PR y merge: ver la bitácora.
 
 - **Contrato de API (para Mobile):** `POST/PUT /api/events` aceptan `allowsCancellation`, `cancellationDeadline` (antes del inicio), `refundPolicy` (≤1500) y `guardianAuthorizationText` (≤3000); al editar sin ellos se conservan (salvo un plazo que quede después de la fecha nueva, que se quita). `POST /api/registrations/{id}/cancel` ya no es solo del organizador: quien inscribió cancela si el evento lo permite, no venció el plazo, no recogió el kit y su pago no está en revisión (409 con el motivo). Cancelar dentro de una orden pendiente o rechazada baja su total. **Mobile no cambió:** no muestra ni envía estos campos y su formulario de evento los conserva.
 - **`@minka/rules`:** `cancellations.ts` (permiso y plazo, validación del plazo, límites de texto y mensajes).
 - **Web:** sección «Cancelación y devoluciones» en el formulario del evento (`EventCancellationFields`, `readCancellation`); «Cancelar inscripción» en Mis inscripciones (`CancelRegistrationButton`, `cancelMyRegistrationAction`), con la política de devoluciones; el QR se oculta en inscripciones canceladas.
-- **Pendiente:** recordatorios, otro adulto (3b), traspaso al cumplir 18, carga de dorsales por CSV, fases 6 y 7, P2 (ceder cupo). Mobile podría sumar la sección de cancelación a su formulario de evento.
+- **Pendiente:** Mobile podría sumar la sección de cancelación a su formulario de evento.
 
 ### Antes: Demo del deportista, P1: entrega de kits y dorsales
 (2026-12-16, rama `feat/demo-deportista-p1` en los tres repos, integrada). PR y merge: ver la bitácora (sección 12 de INSTRUCCIONES.md).
