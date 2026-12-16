@@ -46,6 +46,7 @@ services:
       S3_ENDPOINT: ${S3_ENDPOINT:-}
       S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
       MINKA_PHOTO_WORKER_INTERVAL_MS: ${MINKA_PHOTO_WORKER_INTERVAL_MS:-3000}
+      MINKA_REMINDER_WORKER_INTERVAL_MS: ${MINKA_REMINDER_WORKER_INTERVAL_MS:-600000}
       # Venta de fotos (E2). «filename» y «simulated» (de .env.example) solo actúan con
       # docker-compose.dev.yml; con NODE_ENV=production se ignoran y en un despliegue real lo impiden.
       MINKA_DOWNLOAD_SECRET: ${MINKA_DOWNLOAD_SECRET:-}

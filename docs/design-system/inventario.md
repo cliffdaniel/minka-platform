@@ -141,6 +141,7 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | `AppTabBar` | `TabBar` con los destinos del rol |
 | `AppTopBar` | `Navbar` con `leading` (volver), `brandOn="compact"`, `Button` «Nuevo evento» (`compact="mobile"`) y el menú de la cuenta; sin título (va en el `PageHeader`) |
 | `AccountMenu` | `DropdownMenu` con `Avatar`, nombre y rol en `header`, perfil y cierre de sesión |
+| `NotificationBell` (solo Web) | `DropdownMenu` con `Icon` `bell` y `Badge` con los avisos sin leer; `header` «Avisos» con cuántos faltan leer; cada aviso es un `MenuItem` con enlace (`bell` sin leer, `check` leído) y «Marcar todo como leído». Va en `AppTopBar` antes de `AccountMenu` |
 | `AuthPageLayout` | Acceso (Design System v1): fondo `canvas`, el formulario en una tarjeta `surface` (`Logo`, antetítulo, título, bajada, aviso opcional) con «Ver eventos sin cuenta», y un panel claro con `EventCover` (Andes) y tres beneficios (`Icon`). En el teléfono, el panel va debajo |
 | `SocialSignIn` (solo Web) | `Divider` «o continúa con…» y una fila compacta de enlaces en píldora «Continuar con …» (nombre corto visible) con el logo de cada red en sus colores de marca (marcas de terceros, no colores de Minka). Recibe solo las redes que funcionan; sin ninguna, no dibuja nada |
 | `AccountProfile` (solo Web) | «Tus datos» en Mi cuenta: `Avatar`, nombre, tipo de cuenta, correo y forma de acceso (contraseña o red social). Solo lectura |

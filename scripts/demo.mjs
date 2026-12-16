@@ -262,6 +262,8 @@ const main = async () => {
         MINKA_PAYMENT_PROVIDER: 'simulated',
         MINKA_BIB_READER: 'filename',
         MINKA_FACE_SEARCH: 'filename',
+        // Los recordatorios de evento salen al confirmar un pago en vivo, sin esperar 10 minutos.
+        MINKA_REMINDER_WORKER_INTERVAL_MS: process.env.MINKA_REMINDER_WORKER_INTERVAL_MS ?? '10000',
     };
     say('▸ Migraciones');
     run('node', ['dist/scripts/migrate.js'], { cwd: backendDir, env: backendEnv });
