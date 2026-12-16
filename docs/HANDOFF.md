@@ -1,9 +1,28 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-16, Claude Code.
+Última actualización: 2026-12-16, Claude Code (rediseño del acceso).
 
 ## Última tarea
-**Next 16.5.2 y Storybook 10.6/10.7** (2026-12-16; [minka-web#25](https://github.com/cliffdaniel/minka-web/pull/25), [minka-backend#15](https://github.com/cliffdaniel/minka-backend/pull/15), [minka-mobile#6](https://github.com/cliffdaniel/minka-mobile/pull/6) y el PR de la plataforma con el lockfile).
+**Rediseño del acceso y entrada con celular** (2026-12-16; rama `feat/rediseno-acceso` en plataforma, backend, web y mobile; PR: [minka-backend#16](https://github.com/cliffdaniel/minka-backend/pull/16), [minka-web#26](https://github.com/cliffdaniel/minka-web/pull/26), [minka-mobile#7](https://github.com/cliffdaniel/minka-mobile/pull/7) y el de la plataforma; **sin merge**, lo aprueba el dueño). Instrucciones, supuestos, proveedores y pendientes en la bitácora de [docs/rediseno-acceso/INSTRUCCIONES.md](rediseno-acceso/INSTRUCCIONES.md).
+
+- **Web, acceso:** `/login` y `/login?registro=1` según las cuatro referencias (`AuthPageLayout`, `AuthForm`, `SignInOptions`, `auth.css`). Formas de entrar arriba (3 × 2 con «Celular»), correo debajo; panel con curvas de nivel, disciplinas, foto y la tarjeta del próximo evento (login) o beneficios (registro). En celular, cabecera de 250 px. Sin casilla «Mantener sesión» (la sesión dura 7 días fijos).
+- **Web, celular:** `/login?celular=1` (`PhoneCodeForm`: número con +51 y canal; código en 6 casillas, reenvío con cuenta regresiva, cambiar número), `/login/completar` con `PhoneSignUpForm` cuando el intento viene del celular (cookie `minka_signup` con `provider: 'phone'` y el número enmascarado) y «Celular para entrar» en «Mi cuenta» (`AccountPhonePanel`). Acciones en `src/presentation/actions/phone-actions.ts` (solo muestran mensajes conocidos de la API) y cliente en `src/infrastructure/api/phone.api.ts`.
+- **Design System:** átomos `SignInButton` y `ContourPattern`, moléculas `CodeInput` y `PasswordStrength`; `Input` (`fieldSize="lg"`, `leading`, `labelAside`, `ref`), `PasswordInput` (ojo en `lg`), `Button` (`trailingIcon`), `Chip` (`as="span"`), íconos `arrow-right` y `smartphone`. Todos solo Web por ahora, con historia e inventario.
+- **Reglas:** `packages/rules/src/phone-sign-in.ts` (6 dígitos, 10 min, 5 intentos, reenvío a 30 s, 5 por hora, canales, mensajes) y `passwordStrength`. **Regla:** los mensajes del celular viven ahí; API y web los importan.
+- **Backend:** `OneTimeCodeSender` con adaptadores `log` (solo fuera de producción) y `webhook` (`MINKA_PHONE_CODE_*`, en `docs/despliegue.md`), migración `AddPhoneSignIn1795589000000` (no destructiva: `users.email` opcional, `users.phone` único, `phoneVerifiedAt`, tabla `phone_sign_in_challenges`), siete endpoints con Swagger y e2e `test/phone-sign-in.e2e-spec.ts`. Seed: Lucía Quispe con `+51900000101`.
+- **Cambio de contrato para Mobile (anotado aquí por la regla de varias sesiones):** `email` de la cuenta puede ser `null` y `/auth/me` suma `phone`. Mobile ya acepta los tipos; no tiene la entrada con celular.
+- **Probar en local:** en `/login?celular=1` escribe `900000101` (Lucía) o cualquier `9XXXXXXXX`; el código sale en el log del backend (`[solo desarrollo] Código para +51 9•• ••• 101 por WhatsApp: 123456`).
+- **Verificación:**
+  - `npm run verify` 14/14: rules 184, backend 360, web Vitest 257 y mobile 574.
+  - Historias 854/854.
+  - e2e del backend 68/68 (22 suites) contra una base desechable.
+  - `docker compose config` sin errores.
+  - Capturas a 390 y 1440 px (web compilada + API de la rama en puertos aparte) en `docs/rediseno-acceso/capturas/`, fuera de Git.
+  - `/code-review` de web y backend: se arreglaron cinco hallazgos y tres riesgos de seguridad quedaron para el dueño (en la bitácora).
+- **Node:** usa el de `.nvmrc` (22.20). Con 22.12, `test:stories` falla al cargar `@tailwindcss/postcss` («require() of ES Module»).
+- **Pendientes:** proveedor real y su plantilla de WhatsApp (dueño); agregar correo o contraseña a una cuenta creada con el celular; Mobile sin entrada con celular.
+
+### Antes: Next 16.5.2 y Storybook 10.6/10.7 (2026-12-16; [minka-web#25](https://github.com/cliffdaniel/minka-web/pull/25), [minka-backend#15](https://github.com/cliffdaniel/minka-backend/pull/15), [minka-mobile#6](https://github.com/cliffdaniel/minka-mobile/pull/6) y el PR de la plataforma con el lockfile).
 
 - **Web:** `next` y `eslint-config-next` 16.5.2; Storybook 10.6.10 (la 10.2 no funciona con Next 16.5: 309 historias fallaban en `useRouter`). `react` y `react-dom` quedan fijos en 19.2.3, igual que mobile: el workspace comparte un solo React y npm intentaba subir `react-dom` a 19.3 sin `react`.
 - **Se quitó `HydrateWhenParsed`:** Next 16.5.2 trae React 19.3 canary, que regresa el cursor de hidratación al retomar un elemento suspendido. Sin el componente, 0/122 recargas con error (con 16.1.6 eran 9/20); `/`, `/eventos` y `/creditos` 0/20 cada una; `next start` 0/48.

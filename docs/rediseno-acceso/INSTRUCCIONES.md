@@ -97,4 +97,67 @@ No es parte de la demo. Solo asegúrate de que sigue compilando y pasando sus pr
 
 Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verificación, capturas, pendientes y supuestos.
 
-- _(vacío)_
+### 2026-12-16, Claude Code: bloques A, B y B4 completos
+
+**Qué se integró** (rama `feat/rediseno-acceso` en plataforma, backend, web y mobile; PR abiertos, **sin merge**, ver «PR y merge» abajo):
+- **A. Rediseño del acceso (web):** `AuthPageLayout`, `AuthForm`, `SignInOptions` (antes `SocialSignIn`) y `auth.css` rehechos según las cuatro referencias. Componentes genéricos nuevos en el catálogo: `SignInButton` y `ContourPattern` (átomos), `CodeInput` y `PasswordStrength` (moléculas), y props nuevas de `Input` (`fieldSize="lg"`, `leading`, `labelAside`, `ref`), `PasswordInput` (ojo en el tamaño grande), `Button` (`trailingIcon`), `Chip` (`as="span"`) e `Icon` (`arrow-right`, `smartphone`). De producto: `AuthUpcomingEvent`, `PhoneCodeForm`, `PhoneSignUpForm` y `AccountPhonePanel`. Todo con historia y en `docs/design-system/inventario.md`.
+- **B1. Reglas:** `packages/rules/src/phone-sign-in.ts` (constantes, canales, mensajes, máscara y formato del número, estado del código y límites de reenvío) y `passwordStrength` en `password.ts`, con pruebas.
+- **B2. Backend:** módulo `auth` con el puerto `OneTimeCodeSender` (adaptadores `log` y `webhook`), migración `AddPhoneSignIn1795589000000`, siete endpoints con Swagger, pruebas unitarias y e2e (`test/phone-sign-in.e2e-spec.ts`), variables en `docs/despliegue.md`, `docker-compose.yml` y `.env.example`, y el celular `900000101` para Lucía Quispe en el seed de la demo.
+- **B3. Web:** el paso «Entra con tu celular» en `/login?celular=1`, el registro por celular en `/login/completar` y «Celular para entrar» en «Mi cuenta».
+- **B4. Mobile:** `User.email` acepta `null` y `phone` es opcional (cambio de contrato de `/auth/me`); el pie de la barra lateral muestra solo el nombre si no hay correo.
+
+**PR y merge:** [minka-backend#16](https://github.com/cliffdaniel/minka-backend/pull/16), [minka-web#26](https://github.com/cliffdaniel/minka-web/pull/26), [minka-mobile#7](https://github.com/cliffdaniel/minka-mobile/pull/7) y el PR de la plataforma (submódulos, `@minka/rules`, variables y documentos). Ninguno mergeado: el merge lo aprueba el dueño. Orden para integrar: backend, web y mobile primero, y la plataforma al final.
+
+**Verificación** (Node 22.20 de `.nvmrc`):
+- `npm run verify`: 14/14, con rules 184, backend 360, web Vitest 257 y mobile 574.
+- `npm run test:stories`: 854/854.
+- e2e del backend: 22 suites y 68 pruebas contra una base desechable (creada y borrada).
+- `docker compose config --quiet` sin errores.
+- `field-validation.spec.ts` contra la web de la rama.
+- `/code-review` de web y backend, con los arreglos de abajo.
+
+**Capturas** (`docs/rediseno-acceso/capturas/`, fuera de Git). Se tomaron con Playwright a 1440 × 900 y 390 × 844, con la web compilada y la API de la rama en puertos aparte y una base desechable, sin errores de consola:
+- `01` entrar y `02` crear cuenta.
+- `03` número, `04` código y `05` código equivocado.
+- `06` `/login/completar` por celular.
+- `07` Mi cuenta con el celular.
+- `01-…-con-foto` y `02-…-con-foto`: las mismas pantallas en `next dev`, con la foto de `fotos-dev`. La web compilada muestra el paisaje porque esas fotos no salen en producción.
+
+Comparadas con las referencias: misma estructura, textos y jerarquía. La tarjeta del evento muestra la ciudad y la hora en lugar de los inscritos, y no hay casilla «Mantener sesión» (ver supuestos).
+
+**Proveedores de SMS y WhatsApp recomendados** (no se contrató ninguno; precios consultados el 2026-12-16, en dólares, sin IGV y sujetos a cambio: confírmalos en la cuenta antes de presupuestar):
+
+| Proveedor | Canal | Costo aproximado por mensaje a un celular de Perú | Fuente |
+| --- | --- | --- | --- |
+| **Meta, WhatsApp Cloud API** (directo, o con un BSP que cobre poco encima) | WhatsApp, plantilla de autenticación | **≈ US$ 0,03** por mensaje entregado (tarifa vigente desde el 1 de octubre de 2026; antes, US$ 0,02). Meta cobra por mensaje entregado, no por intento | Tarifa de Meta por país recopilada por [Voltade](https://voltade.com/resources/whatsapp/whatsapp-business-api-pricing) y [Yapper](https://yapper.chat/whatsapp-pricing/peru); la oficial es la tabla de precios de WhatsApp Business Platform en developers.facebook.com |
+| **Twilio Programmable Messaging** | SMS (y WhatsApp, con la tarifa de Meta más la comisión de Twilio) | **≈ US$ 0,25** por segmento de SMS saliente (un código de Minka cabe en un segmento), más los cargos de operador que apliquen | [Precios de SMS de Twilio para Perú](https://www.twilio.com/en-us/sms/pricing/pe) |
+
+Recomendación: WhatsApp como canal por defecto (ya lo es en la web) por costar cerca de la octava parte que un SMS, y SMS como respaldo para quien no usa WhatsApp. Con el adaptador `webhook`, cambiar de proveedor es cambiar las variables; WhatsApp necesita una plantilla de autenticación aprobada por Meta.
+
+**Supuestos y decisiones tomadas sin consultar** (todas reversibles):
+- **Sin casilla «Mantener mi sesión iniciada»:** la API crea sesiones de 7 días fijos y no tiene sesiones largas, así que la casilla no cambiaría nada (A2 pedía ponerla solo si el backend ya lo soportaba).
+- **`normalizeSignInPhone` en vez de `normalizePhone`:** `@minka/rules` ya tiene `normalizePhone` (en `registrations.ts`, con otro significado: números internacionales de las inscripciones). El alias nuevo reutiliza `normalizeWhatsapp` sin duplicar la lógica.
+- **Radio 14 (`radius-sm`) en los campos, no 16:** el Design System no tiene un radio de 16 y no se crean tokens sueltos.
+- **Tarjeta del evento sin número de inscritos ni círculos de avatares:** la API pública solo expone los cupos libres (`spotsLeft`), no los inscritos confirmados. En su lugar va la ciudad con la hora.
+- **«Pide tu acceso de organizador»** lleva al correo `MINKA_CONTACT_EMAIL` (el mismo de la portada) y, si no está configurado, a la sección de organizadores de la portada (`/#organizadores`): no existe `/contacto`.
+- **Orden de las formas de entrar:** el de las referencias (Google, Apple, Facebook, Strava, Garmin, Celular), no el de `@minka/rules`.
+- **Asteriscos de campo obligatorio:** se mantienen (convención del Design System), aunque las referencias no los muestran.
+- **Beneficios del panel de crear cuenta:** los tres propuestos ya están en `FEATURES.md` de `main` (Yape, personas a cargo, pasaporte con logros y fotos); no hubo que cambiar ninguno.
+- **Adaptador real neutro (`webhook`):** como no se elige proveedor, la API manda `{ to, channel, message }` a una dirección HTTPS con un token; un puente pequeño lo traduce a la API del proveedor.
+- **Tres mensajes nuevos en `@minka/rules`:** `send_failed` (502, el proveedor falló), `sign_up_expired` (410) y `email_in_use` (409 del registro por celular), para que la API y la web digan lo mismo.
+- **Cuenta sin correo:** no recibe correos (órdenes, pagos, recordatorios, cesiones), sí los avisos dentro de la app, y su correo nunca coincide con una invitación, un reclamo de perfil ni una cesión.
+- **`PASSWORDLESS_ACCOUNT_MESSAGE`** (API) y el aviso de «Mi cuenta» (web) ahora nombran también el celular.
+
+**Pendientes del dueño:**
+- Elegir y contratar el proveedor (con la plantilla de WhatsApp aprobada por Meta) y configurar `MINKA_PHONE_CODE_*` en producción. Mientras tanto, en producción el botón Celular dice «Pronto podrás entrar con tu celular».
+- Decidir si una cuenta creada con el celular puede agregar después un correo o una contraseña (hoy no hay pantalla para eso).
+- Revisar si los textos legales deben mencionar el celular como dato para entrar (contexto de aceptación nuevo `phone_sign_up`).
+- Mobile no tiene la entrada con celular (fuera de alcance, B4).
+
+**Riesgos de seguridad para decidir** (salieron en la revisión del código; no se cambiaron porque son decisiones de producto):
+- **Correo sin comprobar.** El correo que se escribe al crear la cuenta por celular no se verifica, igual que en el registro con contraseña y en «Completa tu registro» de Strava o Garmin (ya era así). Otras funciones confían en ese correo: invitaciones de apoderado, reclamos de perfil, cesiones de cupo y fotos compradas. Alguien podría registrar el correo de otra persona antes que ella. Recomendación: verificar el correo (un enlace) antes de usarlo para esas funciones, en todos los registros.
+- **Bloqueo de un número ajeno y costo de mensajes.** El límite de 5 códigos por número por hora lo puede gastar cualquiera que escriba ese número (con el límite por IP, desde varias IP), y cada código cuesta un mensaje. Recomendación al contratar el proveedor: su protección contra fraude de SMS (por ejemplo, la de Twilio Verify) o un CAPTCHA en «Enviarme el código».
+- **Roles con más permisos entran solo con el código.** Como piden las instrucciones, organizadores, fotógrafos y super administradores pueden vincular un celular y entrar con él, sin contraseña; quien se quede con ese número (duplicado de SIM o número reciclado) entraría a la cuenta. Recomendación: no permitirlo para el super administrador, o pedir también la contraseña en esos roles.
+- **Cuenta sin correo:** no puede aceptar lo que llega por correo (invitación de apoderado, reclamo de perfil, cesión de cupo) y no hay forma de agregar un correo después.
+
+**Arreglado tras la revisión:** si el proveedor falla al reenviar, el código anterior sigue sirviendo y el intento no gasta el límite; los desafíos de más de un día se borran para todos los números; si otra pestaña vincula el número mientras se completa el registro, se entra a esa cuenta; en «Mi cuenta», una sesión vencida lleva a `/login` en vez de un error genérico; y se acepta un número pegado con `+51`.

@@ -28,3 +28,22 @@ export const passwordProblem = (password: string): string | null => {
     }
     return null;
 };
+
+/** Tramos de la barra de seguridad de la contraseña en el registro (0 = vacía, 3 = cumple la regla). */
+export type PasswordStrength = 0 | 1 | 2 | 3;
+
+/**
+ * Cuánto le falta a una contraseña nueva para cumplir `passwordProblem`, para la barra de 3 tramos
+ * y la ayuda debajo del campo. Solo mide la regla real (largo en caracteres y en bytes): no exige
+ * símbolos ni mayúsculas que la API no pide.
+ */
+export const passwordStrength = (password: string): { level: PasswordStrength; hint: string } => {
+    const length = [...password].length;
+    const rule = `usa al menos ${PASSWORD_MIN_LENGTH} caracteres.`;
+    if (!length) return { level: 0, hint: `Usa al menos ${PASSWORD_MIN_LENGTH} caracteres.` };
+    const problem = passwordProblem(password);
+    if (!problem) return { level: 3, hint: `Lista: tiene ${PASSWORD_MIN_LENGTH} caracteres o más.` };
+    if (length >= PASSWORD_MIN_LENGTH) return { level: 1, hint: problem };
+    if (length >= Math.ceil(PASSWORD_MIN_LENGTH / 2)) return { level: 2, hint: `Casi lista: ${rule}` };
+    return { level: 1, hint: `Muy corta: ${rule}` };
+};
