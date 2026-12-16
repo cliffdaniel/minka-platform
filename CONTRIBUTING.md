@@ -30,7 +30,7 @@ Abre la raíz de `minka-platform` como carpeta de trabajo en Claude Code o Codex
 - Si cambias un token en `docs/design-system/tokens.json`, ejecuta `node scripts/sync-tokens.mjs` para regenerar el CSS de Web y actualiza `minka-mobile/src/theme/tokens.ts`. Un componente nuevo se agrega al [inventario](docs/design-system/inventario.md) y a las dos plataformas con su historia.
 - Registra cada funcionalidad nueva o modificada en [FEATURES.md](FEATURES.md). Documenta en Swagger la entrada, respuesta, permisos y errores esperados de cada endpoint que agregues o cambies.
 - Mantén credenciales, tokens y datos personales fuera de Git y de los logs. Usa variables de entorno para secretos y valores de ejemplo en la documentación.
-- Usa `npm ci` en la raíz al preparar las dependencias (`.npmrc` ya activa `legacy-peer-deps`). Usa el Node de `.nvmrc`; mobile requiere 22.13 o posterior. Incluye los cambios del `package-lock.json` de la raíz cuando cambien dependencias y deja fuera del commit los artefactos generados por las verificaciones (`.turbo/`, `dist/`, `.next/`).
+- Usa `npm ci` en la raíz al preparar las dependencias (`.npmrc` ya activa `legacy-peer-deps`). Usa el Node de `.nvmrc`; mobile requiere 22.13 o posterior. Con `legacy-peer-deps` npm no instala los peers, así que la raíz fija `ajv-keywords` 3 (lo usa el backend con ajv 6) y web y mobile fijan `react` y `react-dom` en la misma versión: sin eso npm sube a la raíz versiones que no combinan. Incluye los cambios del `package-lock.json` de la raíz cuando cambien dependencias y deja fuera del commit los artefactos generados por las verificaciones (`.turbo/`, `dist/`, `.next/`).
 
 ## Estándar de código
 
