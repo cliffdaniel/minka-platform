@@ -19,3 +19,4 @@ export * from './photo-removals';
 export * from './photo-earnings';
 export * from './athletes';
 export * from './registration-orders';
+export * from './kits';
