@@ -3,7 +3,14 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista: el «1 Issue» de `next dev`** (2026-12-16, rama `fix/demo-dev-issues` en web y plataforma; [minka-web#21](https://github.com/cliffdaniel/minka-web/pull/21), merge `24b90d4`).
+**Demo del deportista: aviso de View Transition en la consola** (2026-12-16, [minka-web#22](https://github.com/cliffdaniel/minka-web/pull/22), merge `97d16fc`).
+
+- **Causa:** `public-site.css` activaba `@view-transition` (transición entre documentos) solo en las páginas con `PublicShell`. En una carga completa hacia una página sin él, como `/eventos` → `/login`, Chrome la abortaba y dejaba «InvalidStateError: Transition was aborted… opt-in disabled» en la consola.
+- **Arreglo:** se quitó. Moverla a `app/globals.css` no bastó: Chrome la seguía abortando a menudo aunque las dos páginas la activaran (4 de 5 veces, con la regla ya cargada). Next cambia de página sin recargar, así que el efecto solo se veía en recargas completas.
+- **Verificación:** recorrido de cuatro navegaciones completas con Playwright, dos veces: sin el aviso. `turbo run lint typecheck test build --filter=minka-web` 5/5.
+- **Visto de paso, sin arreglar (ya pasaba antes):** en desarrollo, la secuencia `/eventos` → `/login` → carga completa de `/` (con `location.href`) da un error de hidratación en `LandingView`. El servidor y el navegador tienen el mismo DOM antes de hidratar. Con clics no se llega: esos cambios de página son sin recarga. Para reproducirlo, abre `/eventos`, después `/login`, y en la consola escribe `location.href = '/'`.
+
+### Antes: Demo del deportista: el «1 Issue» de `next dev` (2026-12-16, rama `fix/demo-dev-issues` en web y plataforma; [minka-web#21](https://github.com/cliffdaniel/minka-web/pull/21), merge `24b90d4`).
 
 - **Causa:** dos errores de hidratación por fechas con hora. React los informa como «Recoverable Error» y Next los muestra en el globo rojo «1 Issue», aunque `devIndicators` esté apagado.
   - El plazo para ceder en `TransferSlot` y `/ceder-cupo` usaba `dateStyle: 'long'` + `timeStyle: 'short'`. Node escribe «31 de diciembre de 2026, 8:00 a. m.» y Chrome 159 «… de 2026 a las 8:00 a. m.».
@@ -12,7 +19,7 @@
 - **Arreglo (web):** `formatPeruDateAtTime` («31 de diciembre de 2026 a las 8:00 a. m.», con «a la 1:00») y `formatPeruShortDateTime` («4 dic., 05:27 a. m.») en `ui/Typography.tsx`, con espacios normales y probados. Lo usan `TransferSlot`, `RegistrationTransferView`, la acción de ceder el cupo, `RegistrationsTable` y `KitDesk`. **Regla:** una fecha con hora que se dibuja en un componente de cliente usa los `formatPeru*` de `ui`; no se arma con `Intl` en el componente.
 - **Guion:** `capture()` falla si se ve el globo de Next (`expectNoDevIssues`).
 - **Verificación:** `tsc`, lint, Vitest 249, historias 811/811 y guion de la demo 11/11 tras `npm run demo -- --reset`. Recorrido con Playwright de 27 páginas públicas y con sesión (deportistas y organizador) a 390 y 1440: sin globo.
-- **Visto de paso, sin arreglar:** una navegación de documento completo desde una página pública (con `PublicShell`, que activa `@view-transition`) a una que no lo carga deja en la consola «InvalidStateError: Transition was aborted… opt-in disabled». No muestra el globo. Para quitarlo, mover el `@view-transition` de `public-site.css` a `app/globals.css`. Para el organizador, `/dashboard/reportes` pide un recurso que responde 404.
+- **Visto de paso, sin arreglar:** para el organizador, `/dashboard/reportes` pide un recurso que responde 404. (El aviso de View Transition se arregló después, en minka-web#22.)
 
 ### Antes: Demo del deportista, P2: ceder el cupo
 Rama `feat/demo-deportista-transfer` en backend, web y plataforma. PR y merge: ver la bitácora.

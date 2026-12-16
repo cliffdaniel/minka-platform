@@ -285,4 +285,11 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Integrado** con merge commit: [minka-web#21](https://github.com/cliffdaniel/minka-web/pull/21) (merge `24b90d4`) y el PR de la plataforma con la referencia y la documentación.
 - **Hecho:** el globo rojo «1 Issue» eran dos errores de hidratación por fechas con hora que Node y Chrome escriben distinto. Uno era el plazo para ceder el cupo (`long` + `short`: «, 8:00» en Node y «a las 8:00» en Chrome). El otro, el espacio de «a. m.» en la tabla de inscritos y en Kits. `formatPeruDateAtTime` y `formatPeruShortDateTime` (`ui/Typography.tsx`) los escriben igual en los dos lados. El guion falla si se ve el globo.
 - **Verificación:** Vitest 249, historias 811/811, guion 11/11 tras `--reset`. Recorrido de 27 páginas a 390 y 1440, sin globo.
-- **Pendientes:** el aviso de View Transition en la consola y el 404 de `/dashboard/reportes` (ver HANDOFF); ninguno muestra el globo.
+- **Pendientes:** el 404 de `/dashboard/reportes` (ver HANDOFF). El aviso de View Transition se arregló aparte (abajo).
+
+### Arreglo antes de la demo: aviso de View Transition en la consola (2026-12-16, cerrado)
+
+- **Integrado** con merge commit: [minka-web#22](https://github.com/cliffdaniel/minka-web/pull/22) (merge `97d16fc`) y el PR de la plataforma con la referencia y la documentación.
+- **Hecho:** se quitó `@view-transition` del sitio público. Chrome la abortaba en las cargas completas hacia páginas sin `PublicShell` («InvalidStateError… opt-in disabled» en la consola), y a menudo también cuando las dos páginas la activaban.
+- **Verificación:** cuatro navegaciones completas con Playwright, dos veces, sin el aviso; Turborepo de la web 5/5.
+- **Pendiente:** un error de hidratación en la portada con la secuencia `/eventos` → `/login` → `location.href = '/'`. Ya pasaba antes y con clics no se llega (ver HANDOFF).
