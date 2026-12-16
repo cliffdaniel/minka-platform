@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { communityRanking, formatRaceTime, normalizeEvidenceUrl, parseRaceTime, parseResultsCsv, publicInitials, resultsMessages } from './results';
+
+describe('results', () => {
+    it('reads and writes race times', () => {
+        assert.equal(parseRaceTime('1:02:03'), 3_723_000);
+        assert.equal(parseRaceTime('42:10'), 2_530_000);
+        assert.equal(parseRaceTime('1:02:03,5'), 3_723_500);
+        assert.equal(parseRaceTime('61:00'), null);
+        assert.equal(parseRaceTime('0:00'), null);
+        assert.equal(parseRaceTime('rápido'), null);
+        // La base guarda milisegundos en un entero: hasta 99 horas.
+        assert.equal(parseRaceTime('99:59:59'), 359_999_000);
+        assert.equal(parseRaceTime('700:00:00'), null);
+        assert.equal(formatRaceTime(3_723_000), '1:02:03');
+        assert.equal(formatRaceTime(2_530_000), '42:10');
+        assert.equal(formatRaceTime(3_723_500), '1:02:03.5');
+    });
+
+    it('shows minors with initials', () => {
+        assert.equal(publicInitials(' mateo  Mendoza salas '), 'M. M. S.');
+    });
+
+    it('parses the organizer CSV with commas or semicolons and reports bad lines', () => {
+        const parsed = parseResultsCsv('\uFEFFDorsal;Documento;Nombre;Tiempo;Posición;Posición categoría;Categoría\n#0215;;Lucía Quispe;1:45:10;3;1;General\n;40000001;"Ana, la rápida";1:50:00;;;\n99;;Sin tiempo;;;;\n12;;X;1:00:00;tercero;;\n');
+        assert.ok(!('error' in parsed));
+        assert.deepEqual(parsed.rows.map((row) => [row.line, row.bib, row.documentNumber, row.fullName, row.timeMs, row.overallPosition]), [
+            [2, '215', null, 'Lucía Quispe', 6_310_000, 3],
+            [3, null, '40000001', 'Ana, la rápida', 6_600_000, null],
+        ]);
+        assert.deepEqual(parsed.problems.map((problem) => problem.line), [4, 5]);
+        assert.deepEqual((parseResultsCsv('documento,tiempo\n12345678pasaporteextranjero,1:00:00') as { problems: { message: string }[] }).problems.map((problem) => problem.message), [resultsMessages.document]);
+        assert.ok('error' in parseResultsCsv('nombre,tiempo\nAna,1:00:00'));
+        assert.ok('error' in parseResultsCsv('dorsal,tiempo\n'));
+    });
+
+    it('accepts only Strava or Garmin activity links', () => {
+        assert.equal(normalizeEvidenceUrl(' https://www.strava.com/activities/123 '), 'https://www.strava.com/activities/123');
+        assert.equal(normalizeEvidenceUrl('https://connect.garmin.com/modern/activity/9'), 'https://connect.garmin.com/modern/activity/9');
+        assert.equal(normalizeEvidenceUrl('http://www.strava.com/activities/123'), null);
+        assert.equal(normalizeEvidenceUrl('https://strava.com.evil.example/x'), null);
+        assert.equal(normalizeEvidenceUrl('no es un enlace'), null);
+    });
+
+    it('ranks the community by time', () => {
+        assert.deepEqual(communityRanking([{ id: 'b', timeMs: 20 }, { id: 'a', timeMs: 10 }]).map((item) => [item.id, item.position]), [['a', 1], ['b', 2]]);
+    });
+});

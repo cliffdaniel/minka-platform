@@ -3,12 +3,21 @@
 Última actualización: 2026-12-16, Claude Code.
 
 ## Última tarea
-**Demo del deportista, P1: recordatorios y campana de avisos** (2026-12-16, rama `feat/demo-deportista-reminders` en backend, web y plataforma). PR y merge: ver la bitácora.
+**Demo del deportista, fase 6 (P1): resultados** (2026-12-16, rama `feat/demo-deportista-results` en backend, web y plataforma). PR y merge: ver la bitácora.
+
+- **Backend:** `EventResults` (`events/application/event-results.ts`) con `ResultStoreTypeorm` y `ResultController`: CSV oficial por modalidad (reemplaza los oficiales de esa modalidad; vincula por dorsal y luego por documento), vinculación a mano, ocultar autodeclarados, tiempo autodeclarado de quien inscribió y página pública con iniciales para menores y no vinculados. Migración `CreateEventResults1795586000000` (tabla `event_results`). El seed carga oficiales de la Media Maratón del Sur y el tiempo de Valeria en la Rodada (Carlos registra el suyo en vivo).
+- **Contrato de API (para Mobile):** endpoints nuevos `GET /api/events/{id}/results`, `GET …/results/manage`, `POST …/results` (multipart), `PUT …/results/{resultId}/registration`, `PUT …/results/{resultId}/hidden`, `PUT /api/registrations/{id}/result` y `GET /api/event-results/mine` (`{ results, officialModalityIds }`) (tabla en FEATURES.md y Swagger). Nada existente cambia. Mobile no cambió.
+- **`@minka/rules`:** `results.ts` (lectura del CSV, tiempos, iniciales, enlace de Strava o Garmin, clasificación comunitaria, etiquetas «Oficial» / «No oficial» y mensajes).
+- **Web:** `/eventos/{id}/resultados` (`EventResultsView`, enlace en la página del evento) y `/dashboard/eventos/{id}/resultados` (`ResultsDesk`, botón «Resultados» en Inscritos); «Mis inscripciones» muestra el resultado con su fuente y `SelfReportButton`; acciones en `result-actions.ts` con su fixture de Storybook. `apiFetch` ya no pone `Content-Type: application/json` cuando el cuerpo es `FormData`. `next.config.ts` sube el límite de las acciones del servidor a 2 MB (el CSV llega a 1 MB). El guion de Playwright cubre el paso 9.
+- **Pendiente:** archivo GPX/FIT como evidencia, fase 7 (pasaporte), otro adulto (3b), traspaso al cumplir 18, dorsales por CSV y P2.
+
+### Antes: Demo del deportista, P1: recordatorios y campana de avisos
+(2026-12-16, rama `feat/demo-deportista-reminders` en backend, web y plataforma, integrada). PR y merge: ver la bitácora.
 
 - **Backend:** módulo `notifications` (tabla `notifications`, migración `CreateNotifications1795585000000`, `NOTIFICATION_STORE` exportado para otros módulos) y en `events` los recordatorios: `EventReminders` con `ReminderSourceTypeorm` y el trabajo programado `ReminderWorker` (como `PhotoWorker`; `MINKA_REMINDER_WORKER_INTERVAL_MS`, 10 minutos, 10 s en la demo, `0` lo apaga). 7 días y 1 día antes, a quien pagó cada orden confirmada: correo con cada participante y aviso en la campana, una sola vez por orden. `RegistrationOrders.review` también deja un aviso (pago confirmado o rechazado).
 - **Contrato de API (para Mobile):** endpoints nuevos `GET /api/notifications/mine` y `POST /api/notifications/mine/read` (tabla en FEATURES.md y Swagger). Nada existente cambia. **Mobile no cambió:** podría sumar la campana con esos dos endpoints.
 - **Web:** `NotificationBell` (Product, `DropdownMenu` con `Badge`) en `AppTopBar` antes del menú de la cuenta; el layout del panel la carga con los avisos (sin campana si la API falla); `markNotificationsReadAction` con su fixture de Storybook. El guion de Playwright revisa la campana en el paso 7.
-- **Pendiente:** otro adulto (3b), traspaso al cumplir 18, carga de dorsales por CSV, fases 6 y 7, P2 (ceder cupo). Avisos para el organizador y campana en tiempo real.
+- **Pendiente:** avisos para el organizador y campana en tiempo real.
 
 ### Antes: Demo del deportista, P1: cancelar la inscripción
 (2026-12-16, rama `feat/demo-deportista-cancel` en los tres repos, integrada). PR y merge: ver la bitácora.
