@@ -11,7 +11,7 @@ import type { DocumentType } from './registrations';
  * Cambia (con la fecha del cambio) cada vez que cambia cualquiera de los dos textos: quien aceptó
  * una versión anterior debe aceptar la nueva.
  */
-export const LEGAL_VERSION = '2026-12-06';
+export const LEGAL_VERSION = '2026-12-16';
 
 /** Páginas públicas de los textos legales. */
 export const legalPaths = {
