@@ -403,6 +403,10 @@ Written in English (owner's language rule of December 17). The private beta runs
 - **Manual promotion:** `scripts/beta/deploy-web.sh` builds and uploads a production deployment without the beta domain and prints its URL; `node scripts/beta/smoke.mjs <that url> <api url>` runs the automatic checks; `scripts/beta/promote.sh` backs up the database, calls Render's deploy hook, waits for `/api/health` and runs `vercel promote`. `scripts/beta/promotion-window.mjs` refuses from Friday, December 18 at 18:00 to Sunday the 20th (Lima) unless `MINKA_PROMOTE_OWNER_OK=1`, which only the owner's request in chat justifies.
 - **Production safety:** `NODE_ENV=production`, SMTP, Meta and R2 as in the blueprint, no `simulated` payments (the API refuses to start with it). `seed:demo` refuses to run with `MINKA_BETA_MODE=true`; the beta has its own idempotent seed (`seed:beta`, block F).
 
+### Loading Perú Trail Series
+
+After the first API deploy has run the migrations, from the owner's computer: `scripts/beta/import-peru-trail-series.sh` (dry run) and then `--apply`. It uses `BETA_DATABASE_URL`, `BETA_PTS_ORGANIZER_EMAIL`, `BETA_DEMO_PASSWORD` and the `S3_*` values from `.env.beta` (`MINKA_STORAGE_PROVIDER=s3` so a logo lands in R2), never starts the API's workers and can be run again. Details in [`imports/peru-trail-series/README.md`](../imports/peru-trail-series/README.md).
+
 ## Pendientes que dependen del dueño
 
 Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real, salvo los marcados como opcionales.

@@ -581,6 +581,15 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 - **Deploy:** `render.yaml` (API, auto deploy off), `minka-web/vercel.json` (Git deploys off) and `scripts/beta/` (deploy, smoke test, promotion with the demo freeze). See [docs/despliegue.md](docs/despliegue.md#private-beta-beta-launch-december-2026).
 - **Safety:** `seed:demo` refuses to run with `MINKA_BETA_MODE=true`.
 
+## Perú Trail Series import (Backend and Web, beta-launch block C)
+
+- **Script:** `scripts/beta/import-peru-trail-series.sh [--apply] [--offline]` (platform) or `npm run beta:import-pts` (backend). Dry run by default. Reads only the public pages of perutrailseries.pe (cached, 2 s between requests, never a form or sign-in) and keeps the extracted facts in `imports/peru-trail-series/events.json` (outside Git).
+- **Organizer «Perú Trail Series»:** account from `BETA_PTS_ORGANIZER_EMAIL`; public profile with description, Lima, website, WhatsApp, Instagram, Facebook and TikTok (YouTube in the description); logo only from the owner's `imports/peru-trail-series/logo.png`; no payment data.
+- **Events:** Calango Infernal, Asia Trail, Paracas Trail (Gran Final) and Pachacamac Trail 2026, published and in the past («Evento realizado el …»), with distances, start times and kit pickup when the page lists them, age limits and the minors flag from the regulation, regulation and waiver summaries and links to the original pages. No prices (the site shows none), participants or results.
+- **Re-runs:** `events.sourceKey` (unique, nullable) identifies an imported event; running again changes nothing, or updates only the imported fields and keeps prices, categories, extra distances and the status set in the app.
+- **Event page (web):** a description with several paragraphs shows the first under the title and the rest in «Sobre el evento», with clickable `https://` links.
+- **Safety:** `seed:demo` refuses a database with imported events.
+
 ## Endpoints
 
 | Endpoint | Acceso y comportamiento |
