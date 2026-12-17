@@ -9,6 +9,7 @@ About 15 minutes, on a phone (390 px wide) and repeated quickly on a laptop. Hea
 - **First sign-in of each account:** the app asks to accept the terms and privacy policy. Accept them on screen: the seed never accepts them for anyone.
 - **Do the registrations once.** A person cannot register twice in the same distance. Rehearse on the local demo (`npm run demo`), or rehearse on the beta with the 5K and present with the 10K.
 - **Phones and email:** the demo accounts use your Gmail aliases and your verified WhatsApp numbers, so codes and notices arrive on your own devices.
+- **WhatsApp notices:** they are off by default. Before the demo, sign in as each athlete and turn on «Recibir avisos por WhatsApp» in «Mi perfil» → «Tus datos», next to the phone. They arrive only after Meta approves the templates in [whatsapp-templates.md](whatsapp-templates.md), only to the verified test numbers, and within a minute of the action.
 
 | Profile | Account (from `.env.beta`) | What it has |
 | --- | --- | --- |

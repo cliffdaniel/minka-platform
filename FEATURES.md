@@ -602,16 +602,39 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 
 - **Script:** `scripts/beta/seed-beta-demo.sh [--apply]` (platform) or `npm run beta:seed-demo` (backend). It is a dry run unless `--apply` is passed.
 - **What it creates, only when missing:**
-  - the super administrator (`BETA_ADMIN_EMAIL`);
   - «Organizador de demostración» with the owner's test Yape and an optional QR (`imports/peru-trail-series/demo-yape-qr.png`);
   - «Evento de demostración», on the first Sunday at least four weeks ahead at 07:00 Lima, with 2K Kids (5–13), 5K (from 14) and 10K (18+), plus the demo waiver «Deslinde de responsabilidad (demostración)» signed by participants and guardians;
   - the adult athlete;
   - the athlete-parent with two minors;
   - the parent who does not run, with a minimal profile and two minors.
-- **What it never does:** change an existing account, profile, event or minor, accept terms for anyone, or create the Perú Trail Series organizer and photographer (blocks C and D make those; it only checks them).
+- **What it never does:** change an existing account, profile, event or minor, accept terms for anyone, or create the super administrator (the API creates `BETA_ADMIN_EMAIL` on its first start) or the Perú Trail Series organizer and photographer (blocks C and D make those; it only checks them).
 - **People:** all fictional. Their documents are passports «DEMO…», never a real DNI. Emails and phones are the owner's, from `.env.beta`.
 - **Registration wizard:** «Yo» is preselected only when the account has nobody in its care, so a parent who does not run can register only the minors.
 - **Demo path:** [docs/beta-launch/DEMO_SCRIPT.md](docs/beta-launch/DEMO_SCRIPT.md).
+
+## WhatsApp notices (Backend and Web, beta-launch block G)
+
+- **Opt-in:** «Recibir avisos por WhatsApp» in «Mi perfil», next to the phone. It is off by default and needs a phone (400 «Para recibir avisos por WhatsApp, escribe tu celular.» in `errors.whatsappNotices`). It stores the consent version (`WHATSAPP_NOTICE_CONSENT_VERSION` in `@minka/rules`) and date (`athlete_profiles.whatsappNoticeConsentVersion` and `whatsappNoticeConsentAt`), and shows «Activado el {fecha}». Removing the phone turns it off. Email and the bell work without it.
+- **The six notices** (Meta utility templates in [docs/beta-launch/whatsapp-templates.md](docs/beta-launch/whatsapp-templates.md)):
+
+  | Notice | When it is sent | Who receives it |
+  | --- | --- | --- |
+  | Registration received, how to pay | An order with a price is created and the organizer has a Yape | The payer |
+  | Payment confirmed | The organizer confirms the payment | The payer |
+  | Payment rejected, with the reason | The organizer rejects the payment | The payer |
+  | Documents pending | 3 days before the event, for paid or in-review orders with missing signatures | Whoever has to sign |
+  | Reminder with kit pickup | The day before the event (the reminder worker) | The payer and accounts that claimed or received a spot |
+  | Photos ready | An album of the event is published | Adults with their own confirmed registration |
+
+- **Never to minors:** a minor (by birth date) receives nothing, and the photos notice is never about a minor's registration.
+- **Queue:** table `whatsapp_notices` (migration `CreateWhatsAppNotices1795597000000`), drained by a worker (`MINKA_WHATSAPP_NOTICE_WORKER_INTERVAL_MS`).
+  - One notice per account and occasion (unique key).
+  - Up to two retries, after 5 and 30 minutes, then «failed».
+  - It never blocks the action that caused it.
+  - It stores only Meta's error code, and the phone is read at send time.
+- **Cap and cost:** `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` (200 per Lima day, separate from the code cap). When it is reached, the rest wait for the next day and the super admin gets one alert per day. The estimate uses `MINKA_WHATSAPP_NOTICE_COST_PEN` (S/ 0.10).
+- **Super admin:** «Avisos por WhatsApp (hoy)» and «Costo estimado de los avisos» in «Servicios que paga Minka».
+- **Sender:** `MINKA_WHATSAPP_NOTICE_SENDER` = `log` (default) or `meta` (the same token and number as the code). With `log` in production nothing is sent and the notices are marked «skipped».
 
 ## Endpoints
 
@@ -716,13 +739,14 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 | `GET /api/events/{id}/metrics` | Su organizador o un super administrador. Solo cifras: `{ event, totals, modalities, daily }`. `totals` y cada modalidad traen `registered`, `confirmed`, `pending`, `cancelled`, `confirmedIncome` y `pendingIncome` (soles); cada modalidad, `capacity`, `left`, `percent` (cupo usado, `null` sin cupo), `share` (parte de los inscritos) y `removed`; `daily`, `[{ day, count }]` en hora de Perú con los días sin inscripciones en 0. 403 otro organizador o deportista; 404. |
 | `GET /api/metrics/organizer` | Organizador. Sus cifras: `{ month, totals, confirmedIncomeMonth, upcoming (hasta 5), pendingEvents (hasta 10), paymentProofs }`. `paymentProofs` (`{ matching, toReview, repeated }`) cuenta las capturas en revisión que coinciden, las que hay que revisar y las que repiten operación o imagen. 403 otro rol. |
 | `GET /api/metrics/phone-codes` | Super administrador. `{ month, sent, today, dailyLimit, costPerCode, estimatedCost }`: códigos por celular del mes y de hoy (hora de Lima), el tope diario y el costo estimado en soles (estimación, no la factura de Meta). 403 otro rol. |
+| `GET /api/metrics/whatsapp-notices` | Super administrador. `{ day, sent, limit, pending, failed, skipped, costPerNoticePen, estimatedCostPen, byKind }`: avisos por WhatsApp de hoy (hora de Lima), el tope diario y el costo estimado en soles (estimación, no la factura de Meta). 401 sin sesión, 403 con otro rol. |
 | `GET /api/metrics/face-images` | Super administrador. `{ month, images, monthlyLimit, costPerImage, estimatedCost }`: imágenes de la búsqueda por selfie del mes (fotos analizadas más búsquedas, hora de Lima), el tope mensual y el costo estimado en dólares (estimación, no la factura de AWS). 403 otro rol. |
 | `GET /api/metrics/platform` | Super administrador. `{ activeOrganizers, publishedEvents, totals, ranking }` (los 10 eventos con más inscritos: título, fecha, ciudad, estado, inscritos, confirmados y cupo). Sin datos personales. 403 otro rol. |
 | `GET /api/metrics/income?by=event\|month` | Organizador (solo sus eventos) o super administrador (todos). `by=event`: `{ by, events }` con las seis cifras de cada evento; `by=month`: `{ by, months: [{ month, confirmed, confirmedIncome }] }` por mes de confirmación. Por defecto `event`. 403 deportista. |
 | `POST /api/events/{id}/publish` | Su organizador o un super administrador. Publica un borrador que todavía no empezó. 200 con el evento; 403 de otro organizador; 404; 409 ya publicado, cancelado, terminado o con la fecha de inicio pasada. |
 | `POST /api/events/{id}/unpublish` | Su organizador o un super administrador. Vuelve a borrador un evento publicado que todavía no empezó. 200 con el evento; 403; 404; 409 ya en borrador, cancelado, empezado o terminado. |
 | `POST /api/events/{id}/cancel` | Su organizador o un super administrador. Marca el evento como `cancelled` sin borrarlo, mientras no haya terminado. Responde el evento. 403 evento de otro organizador, 404 no existe, 409 ya cancelado o ya terminado. |
-| `GET /api/athlete/profile` y `PATCH /api/athlete/profile` | Sesión de deportista. Mi perfil (se crea al primer uso) con `completion` y `missingForRegistration`; el `PATCH` guarda solo los campos enviados. 400 con `errors` por campo (incluida la edad: la cuenta propia es de 18 años o más). |
+| `GET /api/athlete/profile` y `PATCH /api/athlete/profile` | Sesión de deportista. Mi perfil (se crea al primer uso) con `completion` y `missingForRegistration`; el `PATCH` guarda solo los campos enviados. 400 con `errors` por campo (incluida la edad: la cuenta propia es de 18 años o más). Incluye `whatsappNotices` (booleano; el `PATCH` lo acepta y pide un celular) y `whatsappNoticesAt`. |
 | `POST /api/athlete/profile/onboarding` | Sesión de deportista. Marca la bienvenida como vista. 204. |
 | `PUT /api/athlete/profiles/{id}/health` y `DELETE` | Mi perfil o el de una persona a mi cargo. Cuerpo `{ consentVersion, bloodType?, allergies?, conditions?, medications?, insurance? }`; 400 sin la versión vigente del consentimiento. `DELETE` retira el consentimiento y borra los datos (204). |
 | `GET /api/athlete/dependents` y `POST` | Personas a mi cargo. `POST` con los datos del menor, `relationship` y `declarationVersion`: 201; 400 si es mayor de edad, faltan datos o la declaración no es la vigente; 409 si el documento ya está a cargo de otra persona. |

@@ -324,6 +324,47 @@ When closing each block, record:
   - on the local beta, the seed applied once and the parent who does not run opens the wizard with nobody selected (screenshots `f-parent-registration` and `f-demo-event` at 390 and 1440 px);
   - `/code-review`: five findings fixed (the scripts created the default admin, the super admin got the demo password, a dry run wrote profiles, an interrupted run could publish a second event, files could fall back to the local disk).
 
+### Block G, WhatsApp notices (2026-12-17)
+
+- **Merged:** [minka-backend#30](https://github.com/cliffdaniel/minka-backend/pull/30) (`cf3cc7dd`), [minka-web#39](https://github.com/cliffdaniel/minka-web/pull/39) (`81f9321`) and the platform PR of this block. Nothing deployed.
+- **What:**
+  - **Six utility notices** through the Meta adapter of the sign-in code:
+    - registration received, only when the organizer has a Yape;
+    - payment confirmed;
+    - payment rejected, with the reason;
+    - documents pending, 3 days before the event, to whoever has to sign on paid or in-review orders;
+    - the reminder, only on the day before, to the payer and accounts that claimed or received a spot;
+    - photos ready, to adults with their own confirmed registration, in one statement when an album is published.
+  - **Texts for the owner to submit:** [whatsapp-templates.md](whatsapp-templates.md).
+  - **Opt-in** «Recibir avisos por WhatsApp» in «Mi perfil». It is off by default, needs a phone, and stores the consent version and date. Minors never receive anything. Email and the bell are unchanged.
+  - **Queue `whatsapp_notices`** (migration `CreateWhatsAppNotices1795597000000`):
+    - one notice per account and occasion;
+    - two retries, after 5 and 30 minutes;
+    - only Meta's error code is stored, and the phone is read at send time;
+    - logs carry the masked phone only;
+    - it never blocks the action that caused it.
+  - **Cap:** `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` (200), separate from the code cap. The rest wait for the next day, with one alert a day to the super admin.
+  - **Cost:** `MINKA_WHATSAPP_NOTICE_COST_PEN` (0.10). The super admin sees today's usage and the estimate in «Servicios que paga Minka».
+- **Verification:**
+  - `npm run verify` 14/14 (rules 248, backend 529, web 287, mobile 574);
+  - backend e2e 94/94, with `test/whatsapp-notices.e2e-spec.ts`: opt-in on and off, the cap, idempotency, retries, no token or phone in logs, minors excluded, and the six triggers;
+  - `db:check` OK; stories 903/903;
+  - on the local beta, the migration ran and the profile shows the checkbox (screenshot `g-profile-whatsapp`);
+  - `/code-review`: seven findings fixed:
+    - a notice could go out twice;
+    - publishing waited on every notice;
+    - an email failure dropped the WhatsApp reminder;
+    - unpaid registrations got notices;
+    - documents pending went to someone who could not sign;
+    - «mañana» was said on the same day;
+    - «paga con Yape» was sent with no Yape.
+  - Spanish comments in the new web code were also translated.
+- **Not sent yet:** this needs the Meta values (OWNER_TODO item 8) and the approved templates.
+
+### Block H, coverage audit (2026-12-17)
+
+- [COVERAGE.md](COVERAGE.md): every profile and feature from section 1, with works / partial / missing, the evidence and the gap, plus the known gaps (staff ROL-12, circuits ESC-05, clubs ACT-08, timers ACT-07, mobile behind). Merged with the platform PR of block G.
+
 ## L. Decisions waiting for the owner
 
 The agent uses the default until the owner answers in chat:

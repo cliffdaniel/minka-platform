@@ -98,6 +98,10 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_META_GRAPH_VERSION` | Versión de la Graph API de Meta | No (`v27.0`) | `v27.0` |
 | `MINKA_PHONE_CODE_DAILY_LIMIT` | Códigos por día para todo Minka (cada uno lo paga Minka). Al llegar, «Por hoy no podemos enviar más códigos…» y un aviso al super administrador | No (300) | `300` |
 | `MINKA_PHONE_CODE_COST_PEN` | Tarifa estimada por código en soles, para las métricas del super administrador | No (0.10) | `0.10` |
+| `MINKA_WHATSAPP_NOTICE_SENDER` | Avisos por WhatsApp (inscripción, pago, documentos, recordatorio, fotos): `log` o `meta`, con el mismo token y número de `MINKA_META_WA_*` y las seis plantillas de [whatsapp-templates.md](beta-launch/whatsapp-templates.md). Con `log` en producción los avisos quedan como omitidos | No (`log`) | `meta` |
+| `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` | Avisos por día para todo Minka, aparte del tope de códigos. Al llegar, los que faltan pasan al día siguiente y el super administrador recibe un aviso una vez por día | No (200) | `200` |
+| `MINKA_WHATSAPP_NOTICE_COST_PEN` | Tarifa estimada por aviso (plantilla de utilidad) en soles, para las métricas del super administrador | No (0.10) | `0.10` |
+| `MINKA_WHATSAPP_NOTICE_WORKER_INTERVAL_MS` | Cada cuánto envía la API los avisos pendientes. `0` lo apaga | No (60000) | `60000` |
 | `MINKA_PAYMENT_PROOF_READER` | Lector de las capturas de Yape ([Capturas de Yape](#capturas-de-yape-y-qr)): `tesseract` (lee dentro de la API, sin servicios externos) o `none` (todas quedan «Revisar a mano»). Con otro valor la API usa `none` y avisa al arrancar; en producción no arranca | No (`tesseract`) | `tesseract` |
 | `MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS` | Cada cuántos milisegundos busca capturas sin leer (desde 1000; otro valor usa 5000). No apaga la lectura: para eso está `MINKA_PAYMENT_PROOF_READER=none` | No (5000) | `5000` |
 | `MINKA_SEED_PASSWORD` | Solo para `npm run seed:demo`, que no corre en producción | No | — |
@@ -368,6 +372,31 @@ Nada de esto lo hace el agente: son cuentas y pagos de Minka.
 6. **Variables.** `MINKA_PHONE_CODE_SENDER=meta` y las de arriba. Opcionales: `MINKA_PHONE_CODE_DAILY_LIMIT` (300), `MINKA_PHONE_CODE_COST_PEN` (0.10) y `MINKA_META_GRAPH_VERSION`. Al arrancar, la API avisa en el log si falta alguna (sin mostrar valores) y, mientras falte, el botón «Celular» dice «Pronto podrás entrar con tu celular». Probar entrando con un celular propio.
 
 **Subir la versión de la Graph API.** El código usa `v27.0` (la vigente el 2026-12-17; Meta mantiene cada versión unos dos años, ver https://developers.facebook.com/docs/graph-api/changelog). Para cambiarla basta `MINKA_META_GRAPH_VERSION=v28.0` y reiniciar la API; si Meta cambia el formato del mensaje, se ajusta `minka-backend/src/modules/auth/infrastructure/meta-one-time-code-sender.ts` (el enlace a la documentación está en ese archivo) y se cambia `DEFAULT_META_GRAPH_VERSION`.
+
+### WhatsApp notices (beta-launch block G)
+
+Besides the sign-in code, the API sends six **utility** notices by WhatsApp with the same Meta token and number:
+- registration received, with how to pay (only when the organizer has a Yape);
+- payment confirmed;
+- payment rejected, with the reason;
+- documents pending, 3 days before the event;
+- the reminder the day before, with kit pickup;
+- photos ready.
+
+**Who receives them.** Only accounts that turned on «Recibir avisos por WhatsApp» in their profile, which is off by default and needs a phone. The consent is stored with its version and date. Minors never receive anything. Email and the bell work without it.
+
+**Cost.** Minka pays each notice. `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` caps them per day, separately from the code cap. The super admin sees today's usage and the estimated cost (`MINKA_WHATSAPP_NOTICE_COST_PEN`) in «Servicios que paga Minka».
+
+**Delivery.**
+- Each notice is sent once per account and occasion.
+- A failure is retried twice (after 5 and 30 minutes) and never blocks the action that caused it.
+- Only Meta's error code is stored. Logs show the masked phone, never the token or the number.
+
+**Owner's steps.**
+1. Submit the six templates in [whatsapp-templates.md](beta-launch/whatsapp-templates.md) in WhatsApp Manager (category Utility, Spanish) and wait for approval.
+2. Set `MINKA_WHATSAPP_NOTICE_SENDER=meta`.
+
+With the Meta test number, notices reach only the recipients verified in the Meta app.
 
 ## CI
 

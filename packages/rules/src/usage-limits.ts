@@ -118,3 +118,27 @@ export const faceImageLimitAlert = (percent: FaceImageAlertPercent, limit: numbe
               title: 'La búsqueda por selfie va en el 80 % de su tope del mes',
               body: `En ${month} ya se usaron ${Math.ceil((limit * percent) / 100)} de las ${limit} imágenes del tope de ${FACE_IMAGE_MONTHLY_LIMIT_ENV} (fotos analizadas más búsquedas). Al llegar al tope, la búsqueda por selfie se pausa hasta el mes siguiente.`,
           };
+
+// ── WhatsApp notices ──────────────────────────────────────────────────────────────────────────
+
+export const WHATSAPP_NOTICE_DAILY_LIMIT_ENV = 'MINKA_WHATSAPP_NOTICE_DAILY_LIMIT';
+export const WHATSAPP_NOTICE_COST_ENV = 'MINKA_WHATSAPP_NOTICE_COST_PEN';
+
+/** Notices per Lima day for all of Minka, separate from the sign-in code cap (owner, 2026-12-17). */
+export const DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT = 200;
+
+/** Meta's approximate rate per utility message in Perú, in soles. */
+export const DEFAULT_WHATSAPP_NOTICE_COST_PEN = 0.1;
+
+export const whatsappNoticeDailyLimit = (env: Record<string, string | undefined>) =>
+    positiveIntegerFromEnv(env, WHATSAPP_NOTICE_DAILY_LIMIT_ENV, DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT);
+
+export const whatsappNoticeCostPen = (env: Record<string, string | undefined>) =>
+    unitCostFromEnv(env, WHATSAPP_NOTICE_COST_ENV, DEFAULT_WHATSAPP_NOTICE_COST_PEN);
+
+/** The alert to the super administrator when the notice cap is reached (once a day). */
+export const whatsappNoticeLimitAlert = (limit: number, day: string) => ({
+    key: `whatsapp-notice-daily-limit:${day}`,
+    title: 'Se llegó al tope diario de avisos por WhatsApp',
+    body: `Hoy (${day}) ya se enviaron ${limit} avisos por WhatsApp, el tope de ${WHATSAPP_NOTICE_DAILY_LIMIT_ENV}. Los avisos que faltan salen mañana; el correo y la campana siguen igual.`,
+});

@@ -1,0 +1,105 @@
+# WhatsApp notice templates (Meta)
+
+These are the six **utility** templates Minka sends as WhatsApp notices (beta-launch block G). The owner submits them in WhatsApp Manager for approval. The sign-in code template is separate and already exists.
+
+How to submit each one:
+
+1. Open [WhatsApp Manager → Message templates](https://business.facebook.com/wa/manage/message-templates/) and choose the Minka WhatsApp Business account.
+2. Click **Create template**, pick **Utility**, and copy the **name** below exactly. The API sends it by name.
+3. **Language:** Spanish (`es`).
+4. Paste the **body**. Each `{{n}}` is a variable: add the **example** shown for it, which Meta requires.
+5. Leave the header, footer and buttons empty, then **Submit**. Approval usually takes minutes to a few hours.
+
+Rules the texts follow, so Meta keeps them as utility (not marketing):
+
+- they only talk about something the person did or is taking part in;
+- no offers, discounts or invitations to other events;
+- no data about minors: the photos notice goes only to adults, about their own registration.
+
+The variables must keep this order. The backend fills them in this order, and a template whose variables differ from it is rejected by Meta when sent.
+
+## 1. Registration received, how to pay
+
+- **Name:** `minka_registration_received`
+- **When:** an order with a price is created and the organizer has a Yape. **To:** the account that paid.
+- **Body:**
+
+  > Hola {{1}}, recibimos tu inscripción a {{2}}. Para confirmarla, paga S/ {{3}} con Yape y sube la captura en Minka: {{4}}
+
+- **Examples:**
+  1. `Lucía`
+  2. `Evento de demostración`
+  3. `60.00`
+  4. `https://beta.example.com/mis-inscripciones`
+
+## 2. Payment confirmed, kit QR ready
+
+- **Name:** `minka_payment_confirmed`
+- **When:** the organizer confirms the payment. **To:** the account that paid.
+- **Body:**
+
+  > Hola {{1}}, {{2}} confirmó tu pago para {{3}}. Tu QR para recoger el kit ya está en Minka: {{4}}
+
+- **Examples:**
+  1. `Lucía`
+  2. `Organizador de demostración`
+  3. `Evento de demostración`
+  4. `https://beta.example.com/mis-inscripciones`
+
+## 3. Payment rejected, with reason
+
+- **Name:** `minka_payment_rejected`
+- **When:** the organizer rejects the payment. **To:** the account that paid.
+- **Body:**
+
+  > Hola {{1}}, {{2}} no pudo confirmar tu pago para {{3}}. Motivo: {{4}}. Puedes subir una nueva captura en Minka: {{5}}
+
+- **Examples:**
+  1. `Lucía`
+  2. `Organizador de demostración`
+  3. `Evento de demostración`
+  4. `el monto no coincide`
+  5. `https://beta.example.com/mis-inscripciones`
+
+## 4. Documents pending
+
+- **Name:** `minka_documents_pending`
+- **When:** 3 days before the event, if signatures are missing on a paid or in-review order. **To:** whoever has to sign (the adult participant with an account, or the guardian of a minor).
+- **Body:**
+
+  > Hola {{1}}, faltan firmas en los documentos de {{2}}, que es el {{3}}. Fírmalos en Minka antes del evento: {{4}}
+
+- **Examples:**
+  1. `Martín`
+  2. `Evento de demostración`
+  3. `domingo 17 de enero`
+  4. `https://beta.example.com/mis-inscripciones`
+
+## 5. Event reminder with kit pickup
+
+- **Name:** `minka_event_reminder`
+- **When:** the day before the event (not on the same day: the text says «mañana»). **To:** the account that paid, and the accounts that claimed or received a spot.
+- **Body:**
+
+  > Hola {{1}}, mañana es {{2}}. Entrega de kits: {{3}}. Lleva tu QR desde Minka: {{4}}
+
+- **Examples:**
+  1. `Lucía`
+  2. `Evento de demostración`
+  3. `sábado de 9:00 a 18:00 en el punto de partida`
+  4. `https://beta.example.com/mis-inscripciones`
+
+When the organizer did not write kit pickup details, `{{3}}` reads «revisa los detalles en la página del evento».
+
+## 6. Your photos are ready
+
+- **Name:** `minka_photos_ready`
+- **When:** an album of an event you ran is published. **To:** adults only, by their own confirmed registration. Never about minors.
+- **Body:**
+
+  > Hola {{1}}, ya están las fotos de {{2}}. Búscalas con tu número de dorsal en Minka: {{3}}
+
+- **Examples:**
+  1. `Lucía`
+  2. `Evento de demostración`
+  3. `https://beta.example.com/eventos/evento-de-demostracion/fotos`
