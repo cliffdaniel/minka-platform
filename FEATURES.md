@@ -598,6 +598,21 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 - **Rekognition cap:** reading bibs uses the same monthly image cap as selfie search (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`); at the cap, new photos stay without suggestions.
 - **Album panel:** explains that selfie search is blocked on events with minors and that bib search still works.
 
+## Beta demo accounts and demo event (Backend and Web, beta-launch block F)
+
+- **Script:** `scripts/beta/seed-beta-demo.sh [--apply]` (platform) or `npm run beta:seed-demo` (backend). It is a dry run unless `--apply` is passed.
+- **What it creates, only when missing:**
+  - the super administrator (`BETA_ADMIN_EMAIL`);
+  - «Organizador de demostración» with the owner's test Yape and an optional QR (`imports/peru-trail-series/demo-yape-qr.png`);
+  - «Evento de demostración», on the first Sunday at least four weeks ahead at 07:00 Lima, with 2K Kids (5–13), 5K (from 14) and 10K (18+), plus the demo waiver «Deslinde de responsabilidad (demostración)» signed by participants and guardians;
+  - the adult athlete;
+  - the athlete-parent with two minors;
+  - the parent who does not run, with a minimal profile and two minors.
+- **What it never does:** change an existing account, profile, event or minor, accept terms for anyone, or create the Perú Trail Series organizer and photographer (blocks C and D make those; it only checks them).
+- **People:** all fictional. Their documents are passports «DEMO…», never a real DNI. Emails and phones are the owner's, from `.env.beta`.
+- **Registration wizard:** «Yo» is preselected only when the account has nobody in its care, so a parent who does not run can register only the minors.
+- **Demo path:** [docs/beta-launch/DEMO_SCRIPT.md](docs/beta-launch/DEMO_SCRIPT.md).
+
 ## Endpoints
 
 | Endpoint | Acceso y comportamiento |

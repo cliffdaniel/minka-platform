@@ -1,10 +1,12 @@
 # Template for the local `.env.beta` (block A of docs/beta-launch/INSTRUCTIONS.md).
 # Copy it to the root of minka-platform as `.env.beta` and fill it in. Git ignores `.env.beta`:
 # never commit it. The keys are documented in docs/beta-launch/OWNER_SETUP.md.
+# The scripts load it with `source`: put a value with spaces between double quotes, e.g. KEY="Ana Pérez".
 
 # --- Hosting ---
 BETA_WEB_URL=https://minka-beta.vercel.app
 BETA_API_URL=https://minka-beta-api.onrender.com
+# Optional: without it, the scripts use the Vercel CLI signed in on this computer.
 VERCEL_TOKEN=
 VERCEL_ORG_ID=
 VERCEL_PROJECT_ID=
@@ -62,5 +64,12 @@ BETA_DEMO_PARENT_PHONE=
 BETA_DEMO_PASSWORD=
 
 # --- Your test Yape for the fictional demo event (never Perú Trail Series' real Yape) ---
+# Optional QR image: imports/peru-trail-series/demo-yape-qr.png (outside Git).
 BETA_DEMO_YAPE_NUMBER=
+# The holder name in double quotes, as it shows in Yape.
 BETA_DEMO_YAPE_HOLDER=
+
+# --- Secrets the agent generates (openssl rand); they go to Render and Vercel ---
+MINKA_PROXY_KEY=
+MINKA_DOWNLOAD_SECRET=
+MINKA_ADMIN_PASSWORD=
