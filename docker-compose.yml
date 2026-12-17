@@ -97,6 +97,15 @@ services:
       MINKA_PHONE_CODE_WEBHOOK_URL: ${MINKA_PHONE_CODE_WEBHOOK_URL:-}
       MINKA_PHONE_CODE_WEBHOOK_TOKEN: ${MINKA_PHONE_CODE_WEBHOOK_TOKEN:-}
       MINKA_PHONE_CODE_CHANNELS: ${MINKA_PHONE_CODE_CHANNELS:-}
+      # WhatsApp con Meta (MINKA_PHONE_CODE_SENDER=meta). Ver docs/despliegue.md, «WhatsApp con Meta».
+      MINKA_META_WA_TOKEN: ${MINKA_META_WA_TOKEN:-}
+      MINKA_META_WA_PHONE_NUMBER_ID: ${MINKA_META_WA_PHONE_NUMBER_ID:-}
+      MINKA_META_WA_TEMPLATE: ${MINKA_META_WA_TEMPLATE:-}
+      MINKA_META_WA_TEMPLATE_LANG: ${MINKA_META_WA_TEMPLATE_LANG:-}
+      MINKA_META_GRAPH_VERSION: ${MINKA_META_GRAPH_VERSION:-}
+      # Tope de gasto de los códigos (los paga Minka) y su tarifa estimada.
+      MINKA_PHONE_CODE_DAILY_LIMIT: ${MINKA_PHONE_CODE_DAILY_LIMIT:-}
+      MINKA_PHONE_CODE_COST_PEN: ${MINKA_PHONE_CODE_COST_PEN:-}
       # Clave compartida con la web para confiar en la IP del cliente que ella envía (límite de
       # intentos por persona). Sin clave, se limita por la IP de la conexión.
       MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
