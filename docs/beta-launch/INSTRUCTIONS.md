@@ -20,7 +20,7 @@ This document **is the owner's approval** for everything it lists. If something 
    - this document.
 
    Check the work log at the end and continue from the first block that is not closed.
-2. **Another agent may be running `/cobros-firmas` at the same time.** Work in a separate `git worktree`, on the branch `feat/beta-launch` in the platform and in every submodule that changes. Do not edit the payment, signing or WhatsApp-code files that `/cobros-firmas` owns, except to consume them. If you need a change there, log it in `docs/HANDOFF.md` and wait until that work is merged. Rebase or merge `origin/main` often.
+2. **Branches.** Start from an up-to-date `main` (`/cobros-firmas` is finished and merged). Create the branch `feat/beta-launch` in the platform and in every submodule that changes, and work there.
 3. **Authorization.** On December 17 the owner authorized in writing **commit, push, pull request and merge** into `main`/`master` for this work. Conditions:
    - Before the first merge, create and push the tag `pre-beta-launch` in every repo you merge.
    - Merge with a merge commit (no squash), block by block, and only when verification is green: submodules first, then the platform with the updated references.

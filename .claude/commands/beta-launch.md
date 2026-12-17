@@ -11,7 +11,7 @@ Before starting:
 2. Check `git status` in the platform and the submodules and keep any changes made by others.
 3. Check the work log (section K) and continue from the first open block.
 
-Another agent may be running `/cobros-firmas`: work in a separate `git worktree` on `feat/beta-launch` and do not edit the files that work owns.
+Start from an up-to-date `main` and create the branch `feat/beta-launch` in each repo you change.
 
 On December 17 the owner authorized in writing commit, push, pull requests and merge into `main`/`master` for this work, under the conditions in item 0.3 of the instructions:
 - tag `pre-beta-launch` before the first merge;
