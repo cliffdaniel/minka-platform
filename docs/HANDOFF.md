@@ -3,7 +3,7 @@
 Última actualización: 2026-12-16, Claude Code (logs de desarrollo sin datos sensibles).
 
 ## Última tarea
-**Logs de desarrollo sin datos sensibles** (2026-12-16; [minka-backend#17](https://github.com/cliffdaniel/minka-backend/pull/17) merge `ca01645a`, [minka-web#27](https://github.com/cliffdaniel/minka-web/pull/27) merge `1d622e14` y el PR de la plataforma con las referencias). Al probar la entrada con celular en la demo, los logs de desarrollo guardaban celulares completos, códigos, hashes y tokens, contra la regla del rediseño.
+**Logs de desarrollo sin datos sensibles** (2026-12-16; [minka-backend#17](https://github.com/cliffdaniel/minka-backend/pull/17) merge `ca01645a` y [#18](https://github.com/cliffdaniel/minka-backend/pull/18) merge `3e11a8d3` (la prueba quita los colores de la terminal: en CI TypeORM pinta el SQL), [minka-web#27](https://github.com/cliffdaniel/minka-web/pull/27) merge `1d622e14` y el PR de la plataforma con las referencias). Al probar la entrada con celular en la demo, los logs de desarrollo guardaban celulares completos, códigos, hashes y tokens, contra la regla del rediseño.
 
 - **Backend:** `QueryLoggerWithoutParameters` (`src/shared/infrastructure/query-logger.ts`) escribe las consultas de TypeORM sin sus parámetros y tapa el valor que Postgres cita en un error (`invalid input syntax for type uuid: "…"`). `databaseConfig` lo usa en todos los entornos; las consultas solo se ven en desarrollo, como antes.
 - **Web:** `next.config.ts` apaga `logging.serverFunctions` (los argumentos de las acciones) e ignora las visitas con `token`, `clave`, `firma`, `code`, `state` o `codigo` en la URL, también codificados dentro de `volver`.
