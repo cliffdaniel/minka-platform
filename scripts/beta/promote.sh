@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 source "$ROOT/scripts/beta/load-env.sh"
 node "$ROOT/scripts/beta/promotion-window.mjs"
-: "${RENDER_DEPLOY_HOOK_URL:?missing in .env.beta}" "${BETA_API_URL:?missing in .env.beta}" "${VERCEL_TOKEN:?missing in .env.beta}"
+: "${RENDER_DEPLOY_HOOK_URL:?missing in .env.beta}" "${BETA_API_URL:?missing in .env.beta}"
 STAGED="${1:-$(cat "$ROOT/.vercel-staged-url" 2>/dev/null || true)}"
 [[ -n "$STAGED" ]] || { echo "No staged web deployment: run scripts/beta/deploy-web.sh first." >&2; exit 1; }
 
@@ -26,5 +26,6 @@ done
 
 echo "4/4 Promoting the web: $STAGED"
 export VERCEL_ORG_ID VERCEL_PROJECT_ID
-npx --yes vercel@latest promote "$STAGED" --yes --token "$VERCEL_TOKEN"
+TOKEN=(${VERCEL_TOKEN:+--token "$VERCEL_TOKEN"})
+npx --yes vercel@latest promote "$STAGED" --yes "${TOKEN[@]}"
 echo "Promoted. Check $BETA_WEB_URL with scripts/beta/smoke.mjs."

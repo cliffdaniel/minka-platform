@@ -308,6 +308,22 @@ When closing each block, record:
   - `/code-review`: five findings fixed (a failed redo was lost, photos still in the queue kept the old text, renamed organizers or photographers were not redone, two workers could write the same photo, the old admin account could be taken over by whoever registers `minka.pe`).
 - **Photo counts per event:** still 0 in all four (empty folder).
 
+### Block F, beta demo accounts and the demo event (2026-12-17)
+
+- **Merged:** [minka-backend#29](https://github.com/cliffdaniel/minka-backend/pull/29) (`b57a98df`), [minka-web#38](https://github.com/cliffdaniel/minka-web/pull/38) (`38d1405`) and the platform PR of this block. Nothing deployed.
+- **What:**
+  - **`scripts/beta/seed-beta-demo.sh [--apply]`.** It is idempotent and a dry run by default. It reads the emails, phones, password and test Yape from `.env.beta`, creates the missing accounts (demo organizer, adult athlete, athlete-parent with two minors, parent who does not run with two minors), only checks the super admin, the Perú Trail Series organizer and the photographer, and never changes an existing account. Everyone is fictional, with `DEMO1001`–`DEMO1006` passports.
+  - **«Evento de demostración».** It belongs to «Organizador de demostración», falls on the first Sunday at least 28 days ahead, and has 2K Kids (5 to 13), 5K (14 and up) and 10K (18 and up) with the owner's test Yape and a waiver to sign. An interrupted run adopts the untagged event, so a rerun never publishes a second one.
+  - **The wizard never forces «Yo».** With dependents, nobody starts selected, so a parent can register only the children.
+  - **Beta scripts.** None of them creates the default admin, writes to this computer's disk when the bucket keys are missing, or starts the workers.
+  - **`docs/beta-launch/DEMO_SCRIPT.md`**, about 15 minutes per profile, and **`docs/beta-launch/OWNER_TODO.md`**, everything that depends on the owner.
+- **Verification:**
+  - `npm run verify` 14/14 (rules 236, backend 501, web 278, mobile 574);
+  - backend e2e 86/86, with `test/beta-demo.e2e-spec.ts`: dry run, apply and rerun with no change, a role conflict refused, then each profile end to end: the adult athlete pays, is confirmed, signs and opens the kit; the athlete-parent pays 100 for three with three kits and signs three times; the parent who does not run registers only the two minors and signs twice as guardian; the organizer sees the three orders; the admin, photographer and Perú Trail Series organizer open their metrics;
+  - `db:check` OK; stories 899/899;
+  - on the local beta, the seed applied once and the parent who does not run opens the wizard with nobody selected (screenshots `f-parent-registration` and `f-demo-event` at 390 and 1440 px);
+  - `/code-review`: five findings fixed (the scripts created the default admin, the super admin got the demo password, a dry run wrote profiles, an interrupted run could publish a second event, files could fall back to the local disk).
+
 ## L. Decisions waiting for the owner
 
 The agent uses the default until the owner answers in chat:

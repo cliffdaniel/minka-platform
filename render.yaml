@@ -7,6 +7,8 @@ services:
     name: minka-beta-api
     runtime: docker
     plan: standard
+    # Next to the Neon database (AWS us-east-1).
+    region: virginia
     dockerfilePath: ./minka-backend/Dockerfile
     dockerContext: .
     autoDeploy: false
