@@ -570,6 +570,17 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 - **Base de datos:** migración `AddPhotoYapePayments1795593000000`: columnas opcionales de la captura, su lectura y la revisión en `photo_orders`, índices por fotógrafo y operación, por fotógrafo y estado, y por huella, y `photo_ledger_entries."paidDirect"` (`false` en lo que ya existía); solo agrega.
 - **Privacidad:** la captura y su lectura solo las ven el fotógrafo del pedido y el super administrador; nunca van a los logs.
 
+## Private beta gate (Web and Backend, beta-launch block B)
+
+- **Switch:** `MINKA_BETA_MODE=true` with `MINKA_BETA_ACCESS_CODE` (8 to 64 characters; required with the beta on, or neither app starts in production). Rules and Spanish copy in `@minka/rules` (`beta.ts`), including `BRAND_NAME`, the single place for the product name.
+- **Gate page** (`/beta`, `BetaGateView`): Minka's logo, «Beta privada de Minka. Ingresa el código que te compartimos.», the field «Código de acceso» and «Entrar». Every page, public ones included, redirects there once per browser (`minka-web/proxy.ts`) and returns to where the person was going. The cookie `minka_beta` is httpOnly, signed (HMAC-SHA256 with a key from `MINKA_PROXY_KEY` and the code) and lasts 30 days; changing the code signs everyone out. Wrong code, empty code and too many tries each have their message.
+- **Limits:** the API checks the code (`POST /api/beta-access`) in constant time, 10 tries per IP every 10 minutes.
+- **API closed to the outside:** with the beta on, the API answers only the web server (`X-Minka-Proxy-Key`), except `GET /api/health`. The browser loads logos and watermarked photos through the web (`/media/...`).
+- **No indexing:** `robots.txt` disallows everything, every page has `noindex` (metadata and `X-Robots-Tag`).
+- **Banner** (`BetaBanner`): «Versión beta de demostración. Los datos pueden cambiar.» on every page.
+- **Deploy:** `render.yaml` (API, auto deploy off), `minka-web/vercel.json` (Git deploys off) and `scripts/beta/` (deploy, smoke test, promotion with the demo freeze). See [docs/despliegue.md](docs/despliegue.md#private-beta-beta-launch-december-2026).
+- **Safety:** `seed:demo` refuses to run with `MINKA_BETA_MODE=true`.
+
 ## Endpoints
 
 | Endpoint | Acceso y comportamiento |
@@ -577,6 +588,8 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 | `POST /api/auth/register` | Público. Cuerpo `{ name, email, password, legalVersion }`. Crea una cuenta de deportista (rol `athlete`), guarda la aceptación de los textos legales e inicia su sesión. 400 sin `legalVersion` o con una versión que no es la vigente. |
 | `POST /api/auth/login` | Público. Valida credenciales y devuelve una sesión con el rol. |
 | `GET /api/health` | Público, sin datos personales. 200 si PostgreSQL contesta y el almacenamiento de archivos acepta escrituras; 503 con el componente caído. Lo usa el `HEALTHCHECK` de la imagen. |
+| `POST /api/beta-access` | Only with `MINKA_BETA_MODE=true` and only from the web server. Body `{ code }`. 204 when the code is right, 401 wrong or empty, 404 with the beta off, 429 after 10 tries per IP in 10 minutes. |
+| `GET /media/{organizers\|photographers}/{id}/logo` and `GET /media/photos/{id}/{thumb\|preview}` (web) | The API's public images served through the web (`private` cache in the beta); anything else is 404. |
 | `GET /health` (web) | Público. 200 `{ status: 'ok' }` sin consultar la API; chequeo del contenedor de la web. |
 | `GET /api/auth/me` | Sesión activa. Devuelve la cuenta autenticada (`email` puede ser `null` en una cuenta creada con el celular), con `phone` (celular verificado en E.164, o `null`), `hasPassword` (`false` si se creó con una red social o con el celular) y `legalVersion` (última versión aceptada de los textos legales, o `null`). |
 | `POST /api/legal/acceptance` | Sesión activa. Cuerpo `{ legalVersion }`. Acepta la versión vigente de los términos y la privacidad (contexto `renewal`). 204; 400 si no es la vigente. |

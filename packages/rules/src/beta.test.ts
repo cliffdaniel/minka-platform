@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+    BETA_ACCESS_ATTEMPTS,
+    BETA_ACCESS_DAYS,
+    BETA_ACCESS_WINDOW_MS,
+    BRAND_NAME,
+    betaAccessCode,
+    betaAccessCodeProblem,
+    betaMessages,
+    isBetaMode,
+    normalizeBetaAccessCode,
+} from './beta';
+
+test('the gate limits match the owner decision', () => {
+    assert.equal(BETA_ACCESS_ATTEMPTS, 10);
+    assert.equal(BETA_ACCESS_WINDOW_MS, 10 * 60 * 1000);
+    assert.equal(BETA_ACCESS_DAYS, 30);
+});
+
+test('beta mode is on only with MINKA_BETA_MODE=true', () => {
+    assert.equal(isBetaMode({}), false);
+    assert.equal(isBetaMode({ MINKA_BETA_MODE: 'false' }), false);
+    assert.equal(isBetaMode({ MINKA_BETA_MODE: '1' }), false);
+    assert.equal(isBetaMode({ MINKA_BETA_MODE: ' TRUE ' }), true);
+});
+
+test('the access code is required, and long enough, only when the beta is on', () => {
+    assert.equal(betaAccessCodeProblem({}), null);
+    assert.match(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true' }) ?? '', /MINKA_BETA_ACCESS_CODE: falta/);
+    assert.match(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true', MINKA_BETA_ACCESS_CODE: 'corto' }) ?? '', /entre 8 y 64/);
+    assert.equal(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true', MINKA_BETA_ACCESS_CODE: 'trail-2026-demo' }), null);
+    assert.match(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true', MINKA_BETA_ACCESS_CODE: 'trail 2026 demo' }) ?? '', /espacios/);
+    assert.equal(betaAccessCode({ MINKA_BETA_ACCESS_CODE: '  ' }), undefined);
+});
+
+test('the typed code keeps its case and drops spaces', () => {
+    assert.equal(normalizeBetaAccessCode(' Trail 2026 '), 'Trail2026');
+    assert.equal(normalizeBetaAccessCode(42), '');
+    assert.equal(normalizeBetaAccessCode('x'.repeat(100)).length, 64);
+});
+
+test('the copy names the brand from one place and never another organization', () => {
+    assert.equal(BRAND_NAME, 'Minka');
+    assert.equal(betaMessages.gatePrompt, 'Beta privada de Minka. Ingresa el código que te compartimos.');
+    assert.equal(betaMessages.banner, 'Versión beta de demostración. Los datos pueden cambiar.');
+    assert.ok(Object.values(betaMessages).every((text) => !/Per[uú] Trail/i.test(text)));
+});

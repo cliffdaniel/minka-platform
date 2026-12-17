@@ -1,0 +1,285 @@
+# Online beta with the Perú Trail Series 2026 events: instructions for autonomous execution
+
+**Author:** the product owner (Daniel), December 17, 2026.
+**For:** the Claude Code agent in VS Code.
+**Run with:** `/beta-launch`.
+**Goal:** a private online beta on a Vercel domain, used only for demos. It shows the real Perú Trail Series 2026 events with their photos, and every user profile working end to end.
+
+This document **is the owner's approval** for everything it lists. If something is neither here nor in the code, do not invent it: log it as pending in the work log (section K).
+
+**Language rule (owner's decision, December 17):** everything in the repository is written in **English**. That covers branch names, code (identifiers, comments, enum values, file names), commits, PR titles and descriptions, migrations, Swagger descriptions, scripts, and documents and commands for agents. Only **text that end users see in the app** (screens, emails, WhatsApp messages, user-facing errors, legal texts) stays in **Spanish**. Quoted UI strings below are that user-facing copy.
+
+---
+
+## 0. How to work
+
+1. **Read first.** Before touching code, read:
+   - `AGENTS.md`, `CONTRIBUTING.md`, `docs/HANDOFF.md`, `FEATURES.md`;
+   - `docs/despliegue.md`, `docs/legal/`, `docs/producto/fotos.md`;
+   - `docs/demo-deportista/GUION_DEMO.md`;
+   - this document.
+
+   Check the work log at the end and continue from the first block that is not closed.
+2. **Branches.** Start from an up-to-date `main` (`/cobros-firmas` is finished and merged). Create the branch `feat/beta-launch` in the platform and in every submodule that changes, and work there.
+3. **Authorization.** On December 17 the owner authorized in writing **commit, push, pull request and merge** into `main`/`master` for this work. Conditions:
+   - Before the first merge, create and push the tag `pre-beta-launch` in every repo you merge.
+   - Merge with a merge commit (no squash), block by block, and only when verification is green: submodules first, then the platform with the updated references.
+   - Never `push --force`, `reset --hard` or `clean`.
+4. **Production deploys are manual promotions, not automatic on every push.** That way merges into `main` never change the live demo by surprise.
+   - Promote only after the smoke test in block I passes.
+   - **The last promotion before the Saturday, December 19 demo must happen by Friday the 18th at 18:00 (Lima time).** Do not promote anything from Friday 18:00 until Sunday the 20th unless the owner asks in chat.
+5. **All rules in `AGENTS.md` still apply.** In particular:
+   - migrations are non-destructive and registered;
+   - shared rules live in `@minka/rules` with tests;
+   - components and tokens come from the Design System;
+   - Swagger and `FEATURES.md` stay up to date;
+   - secrets go only in environment variables.
+6. **Do not sign up for accounts or accept terms on the owner's behalf.** The owner creates the accounts in block A and gives you the values. If a value is missing, prepare everything else, log exactly what is missing, and continue with the next block.
+7. **Photos and personal data:**
+   - **Never commit Perú Trail Series photos, logos or any real person's data to Git.** The platform repo is public.
+   - **Never download photos from social networks** (Instagram, Facebook, TikTok, YouTube), nor from any website.
+   - Photos come only from the folder the owner fills (block D).
+   - Payment screenshots, documents and phone numbers never go to logs.
+8. **Verification before every merge:**
+   - `npm run verify`;
+   - backend e2e against a throwaway database;
+   - `npm run db:check`;
+   - `npm run test:stories`;
+   - a browser check at **390 px and 1440 px**, with screenshots in `docs/beta-launch/screenshots/` (outside Git);
+   - `/code-review` of what changed.
+9. **After each block**, update `FEATURES.md`, `docs/HANDOFF.md`, `docs/PROJECT_STATUS.md`, `docs/despliegue.md` and the work log.
+
+## 1. Owner's decisions (December 17)
+
+| Topic | Decision |
+| --- | --- |
+| Name | The product stays **Minka** for now. It will be renamed later, so keep the brand name in one config value where practical. |
+| Where | **Private beta for demos** on a Vercel domain (`*.vercel.app`), not a personal domain. |
+| Content | **All Perú Trail Series events held in 2026, with all their photos.** The owner states he has Perú Trail Series' permission to publish them in this beta. |
+| Watermark | The photos carry a watermark with the **Perú Trail Series** credit (block E). |
+| Profiles to cover | Organizer; photographer; athlete; athlete who is also a parent of runners; parent who does not run but has children who run. |
+| Features to cover | Photo search (bib and selfie), bibs, kit pickup, **WhatsApp notices**, payments by Yape (QR, screenshot reading, organizer confirmation), and document signing once `/cobros-firmas` merges it. |
+| Costs | Minka pays WhatsApp and Rekognition, always under the caps in `/cobros-firmas` and in this document. |
+
+## 2. Facts about Perú Trail Series (checked on perutrailseries.pe, December 17)
+
+The 2026 calendar year has four events:
+
+| Event | Date | Season | Distances (from the site) | Notes |
+| --- | --- | --- | --- | --- |
+| Calango Infernal | Jan 17, 2026 | 2025-2026, stage 2 | check on the site | Past |
+| Asia Trail | Mar 14, 2026 | 2025-2026, stage 3 | check on the site | Past |
+| Paracas Trail, Gran Final | Apr 24, 2026 | 2025-2026, final | check on the site | Past, Reserva Nacional de Paracas |
+| Pachacamac Trail | Nov 15, 2026 | 2026-2027, stage 1 | 2K kids, 8K, 14K, 24K, 32K | Past, Santuario de Amancay (Lurín–Pachacamac) |
+
+Other facts:
+- The site credits the photos to **ProFocus**, but it has **no photo galleries or links**.
+- Every event has a **2K kids** race. Under the current rules, that blocks selfie search for these events (see decision B1 in section L).
+- The 2026-2027 season continues with Calango Infernal (Jan 17, 2027), Asia Trail (Mar 14, 2027) and Paracas Trail (Apr 24, 2027). They are not part of "2026 events"; block F uses them only if the owner approves (decision B4).
+
+---
+
+## A. Owner's setup checklist (write it, do not do it)
+
+Write `docs/beta-launch/OWNER_SETUP.md` in English, with one short section per service: what to create, which free plan or price, and exactly which values to hand to the agent in a local `.env.beta` that is never committed. Defaults, cheapest first:
+
+| Piece | Default | Notes |
+| --- | --- | --- |
+| Web | **Vercel**, `minka-beta.vercel.app` or similar | The Hobby plan is for non-commercial use. Fine for a private demo; switch to Pro before any public or paid use. |
+| API | **Render** web service from `minka-backend/Dockerfile` (or Railway or Fly.io) | Free instances sleep and have little memory. The photo worker and OCR need a small paid instance. Document the plan and its monthly price. |
+| Database | **Neon** PostgreSQL 16, free plan | Separate `beta` database. Daily backup script as in `docs/despliegue.md`. |
+| Files and photos | **Cloudflare R2** (S3-compatible, `S3_ENDPOINT`), private bucket | Estimate size from the number of photos; R2 has no download fees. |
+| Email | **A dedicated Gmail account with an app password over SMTP** | Without our own domain, providers such as Resend only deliver to the owner. Gmail has a daily sending limit: document it. Switch to Resend when there is a domain. |
+| WhatsApp | **Meta WhatsApp Cloud API test number** | It is free and sends to up to 5 verified recipient numbers, which is enough for the demo. The verified business and real number come later (see `/cobros-firmas`). |
+| Rekognition | AWS account with new-account credits and a **budget alert** | Only if decision B1 allows selfie search; bib reading also uses it (decision B2). |
+
+## B. Deploy pipeline and the private beta gate
+
+### B1. Deploy config
+- Add the deploy config for the chosen hosts (for example `vercel.json` in web and `render.yaml` in the platform), with no secrets.
+- Set `NEXT_PUBLIC_API_URL`, `MINKA_SITE_URL`, `MINKA_ALLOWED_ORIGINS` and the rest from `docs/despliegue.md`.
+- Migrations run on API start as today.
+- `/api/health` and `/health` must be green.
+
+### B2. Beta gate
+**Nothing is visible without it.**
+- Add `MINKA_BETA_ACCESS_CODE`, required when `MINKA_BETA_MODE=true`.
+- Every web route, including public pages, photos and `/verificar`, first asks for the code once per browser. The code is checked on the server and stored as an httpOnly, signed cookie valid for 30 days.
+- The API enforces the same for unauthenticated public endpoints, through the web proxy key.
+- With the gate on:
+  - `robots.txt` disallows everything and every page sends `noindex`;
+  - the page reads «Beta privada de Minka. Ingresa el código que te compartimos.»;
+  - Minka's logo is shown, never a Perú Trail Series logo;
+  - there is a rate limit of 10 tries per IP per 10 minutes.
+- Tests: gate on and off, wrong code, cookie tampering, and the API rejecting ungated calls.
+
+### B3. Beta banner
+A thin banner on every page: «Versión beta de demostración. Los datos pueden cambiar.» It is driven by `MINKA_BETA_MODE`.
+
+### B4. Production safety
+- `NODE_ENV=production`, the real providers (SMTP, Meta, S3/R2) and no `simulated` payment adapter.
+- `seed:demo` must never run against the beta database. Block F has its own idempotent beta seed.
+
+## C. Perú Trail Series organizer and events (import)
+
+1. **Import script.** Write a `scripts/beta/import-peru-trail-series` script (backend, TypeScript, idempotent, dry-run by default, `--apply` to write).
+   - It reads the **public event pages** on perutrailseries.pe: the home calendar, each `/producto/...` page, the reglamento and the deslinde.
+   - It saves a JSON snapshot in `imports/peru-trail-series/events.json` (gitignored).
+   - It caches the HTML in `imports/peru-trail-series/cache/` (gitignored) so it does not hit the site repeatedly. It identifies itself with a clear user agent and waits at least 2 seconds between requests.
+   - It never logs in or submits forms.
+2. **Organizer.** Create or update the organizer **«Perú Trail Series»** with its public data from the site: name, description, city, website, WhatsApp, and Instagram, Facebook, YouTube and TikTok links.
+   - The **logo** is uploaded only if the owner put it in `imports/peru-trail-series/logo.png`; do not download it.
+   - The organizer account gets an email from `.env.beta` (`BETA_PTS_ORGANIZER_EMAIL`). By default it is the owner's, so he can demo the organizer side.
+   - Payment data (Yape number, holder, QR) comes from `.env.beta` and the owner's local files. **Never use Perú Trail Series' real Yape** (see decision B4).
+3. **Events.** Create the **four 2026 events** from section 2, **published and in the past**. Each one gets:
+   - its real date, place, description and image (only if the owner supplied it);
+   - its modalities with distances and categories as listed on the site, the **2K kids** one with the right age range and marked as including minors;
+   - its prices, if the site shows them;
+   - its policies (reglamento and deslinde summarized; link to the original pages).
+
+   Mark them in the description as «Evento realizado» with a link to perutrailseries.pe.
+4. **Re-runs.** Running the import twice never duplicates anything: match by a stable source key stored on the event, added in a non-destructive migration.
+5. **Do not import real people.** No participants, results or standings unless the owner approves decision B3.
+
+## D. Photos from the owner's folder
+
+1. **Source folder.** The owner puts the originals (from Perú Trail Series or ProFocus, outside of social networks) in `imports/peru-trail-series/photos/<event-slug>/` (gitignored). An optional `credits.json` per event names the photographer for the credit line.
+   - If the folder is empty, write `imports/peru-trail-series/README.md` (this file *is* committed, without photos) explaining the expected layout. Log it as pending and continue with block E.
+2. **Photographer account.** Create one photographer account per photo source, by default **«Fotografía oficial Perú Trail Series»**. If `credits.json` names the studio and the owner approved decision B5, use that name instead.
+   - **Leave the photographer's Yape empty, so imported albums cannot be sold** (see decision B6). The gallery shows «Pronto podrás comprar estas fotos».
+   - Albums are published and selfie search follows decision B1.
+3. **Bulk import CLI.** Write `scripts/beta/import-album-photos <event-slug>`. It goes through the **same use cases as the upload screen**: content checks, EXIF rotation, GPS removal, preview and thumbnail, and queue.
+   - It never writes to storage directly.
+   - It is resumable: it skips photos already imported, using a source-file hash.
+   - It shows progress and a final count of done, skipped and failed.
+   - Batch size and concurrency must fit the API instance memory; document them.
+4. **Bibs.** After processing, the bib reader suggests bibs (decision B2). Add a **«Confirmar sugerencias con confianza alta»** action for the photographer (and a CLI flag for the import). It confirms only suggestions at or above `MINKA_BIB_AUTOCONFIRM_CONFIDENCE`, default 0.95, with a rule and test in `@minka/rules`. Those suggestions become searchable; the rest stay suggested for manual review.
+   - Thousands of photos cannot be confirmed one by one, so this is needed for the bib search to work.
+5. **Selfie search.** It follows decision B1. While that decision is pending, keep the current rule: events with minors stay blocked. Write in the album panel why.
+6. **Rekognition cap.** Check the monthly Rekognition cap from `/cobros-firmas` block F before analyzing. If the photo count exceeds it, stop at the cap, report how many are left, and continue next month or when the owner raises the cap.
+
+## E. Watermark with the event credit
+
+- Today the watermark is a fixed `minka.pe · {photographer}`. **Minka does not own `minka.pe`**, so it must change everywhere, including defaults and examples that use `minka.pe` (default admin email, comments). Use the configured site host or a neutral example.
+- Make the watermark text **configurable per album**, with the default «{organizer} · Foto: {photographer}». For the imported albums it reads **«Perú Trail Series · Foto: {photographer}»**.
+- Keep it diagonal and repeated, readable but not covering faces more than today. Previews and thumbnails get it; originals never do.
+- Reprocess the previews of existing albums only when their watermark text changes. Do it through the queue, without touching originals.
+- Tests: text per album, the default, and the original without watermark.
+
+## F. Beta demo accounts and a ready-to-run demo path
+
+Create an idempotent `scripts/beta/seed-beta-demo`. All people are **fictional**; only the Perú Trail Series organizer and events are real. Emails come from `.env.beta`, so the owner can receive mail and WhatsApp on his own devices.
+
+| Account | Covers |
+| --- | --- |
+| Organizer «Perú Trail Series» (block C) | Events, registrations, Yape QR review, kits and bibs, documents to sign, metrics, photos per event |
+| Photographer (block D) | Albums, bulk upload, bibs, earnings at 0 % |
+| Adult athlete | Profile, registers self, pays with Yape, signs, kit QR, finds photos by bib and by selfie, passport |
+| Athlete who is also a parent | Registers self **and** two minors in one order, signs for himself and as guardian, one kit per person |
+| Parent who does not run | Registers **only** two minors, with no registration for himself and a minimal own profile, signs as guardian, sees their kit QRs, results and photos |
+| Super admin | Beta metrics, WhatsApp and Rekognition usage and estimated cost |
+
+- **Upcoming event for registration.** The four 2026 events are past, so the registration, payment, signing and kit demo needs an upcoming event. By default, create **one fictional upcoming event under a demo organizer**, clearly named «Evento de demostración», with a 2K kids modality. Its Yape is the owner's test Yape from `.env.beta`. Use a real upcoming Perú Trail Series event only if the owner approves decision B4.
+- **Rewrite `docs/beta-launch/DEMO_SCRIPT.md`** (English headings; the clicks and on-screen texts in Spanish as they appear). It walks through each profile in about 15 minutes, on a phone (390 px) and a laptop.
+- **e2e against a local copy of the beta setup** for each row of the table. The **parent who does not run** case is new; make sure the wizard never forces «Yo».
+
+## G. WhatsApp notices (Meta)
+
+Today WhatsApp is used only for sign-in codes. Add notices through the same Meta adapter:
+
+| Notice | When | To |
+| --- | --- | --- |
+| Registration received, how to pay | Order created with a price | The account that paid |
+| Payment confirmed, kit QR ready | Organizer confirms | The account that paid |
+| Payment rejected, with reason | Organizer rejects | The account that paid |
+| Documents pending | 3 days before the event, if signatures are missing | The account that registered |
+| Event reminder with kit pickup info | 1 day before (reuse `ReminderWorker`) | The account that paid, and accounts that claimed or received a spot |
+| Your photos are ready | An album of an event you ran is published | Adults only, by registration; never about minors' faces |
+
+- **Templates.** Use Meta **utility** templates with Spanish text you propose in `docs/beta-launch/whatsapp-templates.md`; the owner submits them for approval.
+- **Opt-in:**
+  - The profile gets the checkbox «Recibir avisos por WhatsApp», **off by default**, together with the phone number. Store consent with version and date.
+  - Email and the bell keep working without it.
+  - Minors never receive anything.
+- **Costs and limits:**
+  - Minka pays: add `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT`, default 200 per day, separate from the code cap.
+  - Show usage and estimated cost in the super admin metrics, using `MINKA_WHATSAPP_NOTICE_COST_PEN`, default `0.10`, labeled as an estimate.
+  - Each notice is sent once (unique key per account and notice).
+  - Failures are retried at most twice and never block the action that triggered them.
+- **Tests:**
+  - opt-in on and off;
+  - the cap;
+  - idempotency;
+  - the token and phone numbers never appear in logs;
+  - minors excluded.
+
+## H. Coverage audit (report, do not build)
+
+Write `docs/beta-launch/COVERAGE.md`: a table of every profile and feature in section 1, with **works / partial / missing**, the evidence (test or screenshot) and the gap. Include the gaps already known:
+- staff for kit pickup (ROL-12);
+- circuits and standings (ESC-05);
+- clubs (ACT-08);
+- timers (ACT-07);
+- the mobile app being behind.
+
+The owner uses it to decide the next run.
+
+## I. Smoke test before promoting
+
+On the beta URL, with the gate code:
+- `/api/health` and `/health` are green.
+- Sign-in by email, Google and phone code with the Meta test number.
+- The full demo script from F at 390 px.
+- A WhatsApp notice arrives on a verified test number.
+- An email arrives at the owner's inbox.
+- Bib search finds photos in each imported event.
+- The gate blocks a fresh browser.
+- `robots.txt` disallows everything.
+
+Save the screenshots, then promote.
+
+## J. Out of scope
+
+- A personal domain.
+- Making the beta public or indexable.
+- Payment gateways.
+- Selling imported Perú Trail Series photos (decision B6).
+- Importing real participants or results (decision B3).
+- Circuits, clubs and staff roles.
+- The mobile app: it only needs to keep building and passing its tests.
+- Renaming the brand.
+
+## K. Agent work log
+
+When closing each block, record:
+- date and time;
+- what was merged, with its PR and merge;
+- what was deployed and promoted;
+- verification and screenshots;
+- photo counts per event;
+- assumptions and pending items.
+
+### Block A, owner's setup checklist (2026-12-17)
+
+- [OWNER_SETUP.md](OWNER_SETUP.md) and the template [env-beta.example](env-beta.example): one section per service (Vercel Hobby, Render Standard then Starter, Neon Free, Cloudflare R2, a dedicated Gmail with an app password, Meta's test number, Rekognition with a budget alert) and exactly which values go in `.env.beta`.
+- **Pending (owner):** create the accounts and `.env.beta`. On December 17 there is no `.env.beta`, so nothing can be deployed yet.
+
+### Block B, deploy pipeline and private beta gate (2026-12-17)
+
+- **What:** `MINKA_BETA_MODE` and `MINKA_BETA_ACCESS_CODE` (rules in `@minka/rules` `beta.ts`, with `BRAND_NAME`); gate page `/beta` and `minka-web/proxy.ts`; signed httpOnly cookie for 30 days; `POST /api/beta-access` (10 tries per IP every 10 minutes); the API refuses every call without the web's proxy key except `/api/health`; images through `/media/...`; `robots.txt` disallows everything and `noindex` everywhere; banner on every page; `render.yaml`, `minka-web/vercel.json`, `scripts/beta/` (deploy, smoke test, screenshots, promotion with the demo freeze); `seed:demo` refuses the beta.
+- **Verification:** `npm run verify` 14/14 (rules 230, backend 447, web 275, mobile 574); backend e2e 83/83 in 26 suites on a throwaway database (new `test/beta-gate.e2e-spec.ts`: gate on and off, wrong code, case, limit per IP, API rejecting ungated calls); `db:check` OK; stories pass; `scripts/beta/smoke.mjs` 7/7 against a local beta (API on 4100, `next start` on 3200); screenshots at 390 and 1440 px of the gate, the home page, events and sign-in in `docs/beta-launch/screenshots/` (outside Git); `/code-review`: four findings fixed (backup step of the promotion without R2, open redirect through `volver` with a tab, a code with spaces that could never be typed, Vercel CLI folder).
+- **Also fixed:** the «Saltar al contenido» skip link showed 7 px at the top of public pages.
+- **Assumptions:** the web deploys with the Vercel CLI from this computer (Vercel's Git integration does not clone private submodules); Render clones them through its GitHub app. Neither was tried: there are no accounts yet.
+
+## L. Decisions waiting for the owner
+
+The agent uses the default until the owner answers in chat:
+
+| # | Decision | Default until answered |
+| --- | --- | --- |
+| B1 | Selfie search on Perú Trail Series events, which include a 2K kids race | Blocked, as the current rule says |
+| B2 | Use Rekognition to read bibs on imported photos (about US$0.001 per photo, paid by Minka, under the cap) | On, under the cap |
+| B3 | Import real results or standings (real runners' names) | No |
+| B4 | Use a real upcoming Perú Trail Series event (Calango Infernal 2027) with their real Yape for the registration demo | No: a fictional demo event with the owner's test Yape |
+| B5 | Name the photographer (for example ProFocus) in the credit and the photographer profile | Generic «Fotografía oficial Perú Trail Series» |
+| B6 | Sell imported photos | No: view and search only |

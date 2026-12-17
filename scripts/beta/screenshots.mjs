@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+/**
+ * Screenshots of the beta at 390 px and 1440 px with Playwright (block I and the per-block browser
+ * check). They go to docs/beta-launch/screenshots/ (ignored by Git: they may show photos).
+ *   MINKA_BETA_CODE=<code> node scripts/beta/screenshots.mjs <web url> <name>=<path> [<name>=<path> …]
+ * The code is read from the environment and typed in the gate once per viewport; it is never printed.
+ */
+import { mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const { chromium } = createRequire(join(root, 'minka-web/package.json'))('@playwright/test');
+const [web, ...pages] = process.argv.slice(2);
+const code = process.env.MINKA_BETA_CODE;
+const out = join(root, 'docs/beta-launch/screenshots');
+mkdirSync(out, { recursive: true });
+
+const browser = await chromium.launch();
+try {
+  for (const [label, viewport] of [['390', { width: 390, height: 844 }], ['1440', { width: 1440, height: 900 }]]) {
+    const context = await browser.newContext({ viewport, locale: 'es-PE' });
+    const page = await context.newPage();
+    await page.goto(`${web}/`);
+    if (page.url().includes('/beta')) {
+      await page.screenshot({ path: join(out, `gate-${label}.png`), fullPage: true });
+      if (!code) throw new Error('MINKA_BETA_CODE is missing');
+      await page.getByLabel('Código de acceso').fill(code);
+      await page.getByRole('button', { name: 'Entrar' }).click();
+      await page.waitForURL((url) => !url.pathname.startsWith('/beta'));
+    }
+    for (const entry of pages) {
+      const [name, path] = entry.split('=');
+      await page.goto(`${web}${path}`);
+      await page.waitForLoadState('networkidle');
+      await page.screenshot({ path: join(out, `${name}-${label}.png`), fullPage: true });
+    }
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}
+console.log(`Screenshots in ${out}`);
