@@ -1,9 +1,20 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-16, Claude Code (logs de desarrollo sin datos sensibles).
+Última actualización: 2026-12-16, Claude Code (limpieza de ramas y capturas del portafolio).
 
 ## Última tarea
-**Logs de desarrollo sin datos sensibles** (2026-12-16; [minka-backend#17](https://github.com/cliffdaniel/minka-backend/pull/17) merge `ca01645a` y [#18](https://github.com/cliffdaniel/minka-backend/pull/18) merge `3e11a8d3` (la prueba quita los colores de la terminal: en CI TypeORM pinta el SQL), [minka-web#27](https://github.com/cliffdaniel/minka-web/pull/27) merge `1d622e14` y el PR de la plataforma con las referencias). Al probar la entrada con celular en la demo, los logs de desarrollo guardaban celulares completos, códigos, hashes y tokens, contra la regla del rediseño.
+**Limpieza de ramas y capturas del portafolio** (2026-12-16, a pedido del dueño; [minka-platform#31](https://github.com/cliffdaniel/minka-platform/pull/31) merge `8da4dbd0` y el PR de la plataforma con esta nota).
+
+- **Ramas:** cada repositorio queda solo con su rama principal (`main` en plataforma, backend y mobile; `master` en web), en local y en GitHub. Se borraron 75: 74 ya integradas (72 con su PR fusionado y dos de mobile que solo existían en local) y `portafolio-capturas` de minka-web, que nunca se integró. Antes de borrar cada una se comprobó que su último commit estuviera en la rama principal. Los PR siguen en GitHub y la etiqueta `pre-rediseno-acceso` sigue en los cuatro repos. **Las ramas que nombra este archivo ya no existen:** búscalas por su PR.
+- **`gh-pages` se queda** (decisión del dueño): publica https://cliffdaniel.github.io/minka-platform/ con el design system y los diagramas. No la borres en una limpieza.
+- **Capturas del portafolio:** las 10 capturas de web, app móvil y Storybook del 12 de diciembre solo estaban en `portafolio-capturas`. Ahora viven en [docs/portafolio/](portafolio/README.md), con un README de qué muestra cada una. Como la plataforma es pública y minka-web es privado, se revisaron antes de subirlas: portadas ilustradas, sin fotos de personas, y datos ficticios del seed.
+- **Demo:** se borró de `minka_demo` la cuenta de prueba «Prueba Celular» (`+51 900 000 999`) con sus sesiones, su aceptación de términos, su perfil y los códigos de ese número ([minka-platform#30](https://github.com/cliffdaniel/minka-platform/pull/30) merge `14455a9f` lo anota en la bitácora). Lucía conserva su celular.
+- **Permisos de Claude Code:** los personales van en `.claude/settings.local.json`, fuera de Git; `.claude/settings.json` se compartiría con todo el repo. El permiso de Claude en Chrome para `localhost:3100` (la web de la demo) se movió ahí.
+- **Verificación:** CI de la plataforma en verde en #31 y en `main` después del merge.
+
+### Antes: Logs de desarrollo sin datos sensibles (2026-12-16; [minka-backend#17](https://github.com/cliffdaniel/minka-backend/pull/17) merge `ca01645a` y [#18](https://github.com/cliffdaniel/minka-backend/pull/18) merge `3e11a8d3` (la prueba quita los colores de la terminal: en CI TypeORM pinta el SQL), [minka-web#27](https://github.com/cliffdaniel/minka-web/pull/27) merge `1d622e14` y [minka-platform#29](https://github.com/cliffdaniel/minka-platform/pull/29) merge `74cd01e7` con las referencias).
+
+Al probar la entrada con celular en la demo, los logs de desarrollo guardaban celulares completos, códigos, hashes y tokens, contra la regla del rediseño.
 
 - **Backend:** `QueryLoggerWithoutParameters` (`src/shared/infrastructure/query-logger.ts`) escribe las consultas de TypeORM sin sus parámetros y tapa el valor que Postgres cita en un error (`invalid input syntax for type uuid: "…"`). `databaseConfig` lo usa en todos los entornos; las consultas solo se ven en desarrollo, como antes.
 - **Web:** `next.config.ts` apaga `logging.serverFunctions` (los argumentos de las acciones) e ignora las visitas con `token`, `clave`, `firma`, `code`, `state` o `codigo` en la URL, también codificados dentro de `volver`.

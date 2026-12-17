@@ -1,6 +1,6 @@
 # Estado de Minka Platform
 
-Verificado el 2026-12-16 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/rediseno-acceso` (rediseño del acceso y entrada con celular), integrada en `main` el mismo día. Los e2e del backend (22 suites, 68 pruebas, incluidas `phone-sign-in` y `migrations`) corrieron contra una base desechable y la prueba de migraciones confirma que el esquema coincide con las entidades. Las historias de web pasan 854/854. El acceso se revisó a 390 y 1440 px (capturas en `docs/rediseno-acceso/capturas/`, fuera de Git).
+Verificado el 2026-12-16 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/rediseno-acceso` (rediseño del acceso y entrada con celular), integrada en `main` el mismo día. Los e2e del backend (22 suites, 68 pruebas, incluidas `phone-sign-in` y `migrations`) corrieron contra una base desechable y la prueba de migraciones confirma que el esquema coincide con las entidades. Las historias de web pasan 854/854. El acceso se revisó a 390 y 1440 px (capturas en `docs/rediseno-acceso/capturas/`, fuera de Git). Después, el CI de la plataforma pasó en `main` con los logs sin datos sensibles (minka-platform#29) y con las capturas del portafolio (minka-platform#31).
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
 | --- | --- | --- | --- | --- |
@@ -8,20 +8,13 @@ Verificado el 2026-12-16 con `npm run verify` (14 de 14) desde la raíz, en la r
 | minka-web | OK | `tsc` y `npm run build` OK (Next 16.5.2) | Vitest 257; historias 854/854 (Storybook 10.6) (2026-12-16, rama `feat/rediseno-acceso`); guion de la demo 11/11 en `main` | Acceso rediseñado y entrada con celular, con «Celular para entrar» en Mi cuenta (minka-web#26). «Ceder mi cupo» y `/ceder-cupo`. Dorsales por CSV en «Entrega de kits». «Otra persona (adulta)» en la inscripción, `/reclamar` y la invitación al cumplir 18. Pasaporte en `/dashboard/pasaporte`, el de cada menor a cargo y el público en `/deportistas/{slug}`. Resultados: página pública con clasificación comunitaria, carga del CSV en el panel y «Registrar mi tiempo». Campana de avisos en la barra superior. Perfil, bienvenida, personas a cargo, inscripción familiar, captura de Yape, Mis inscripciones con QR, código, dorsal, «Buscar mis fotos», `.ics` y cancelar, entrega de kits y dorsales, cancelación y devoluciones en el formulario del evento, vista de emergencia, «Para ti» y Guardados |
 | packages/rules | OK | `tsc` OK | `node --test` 184/184 (2026-12-16) | `phone-sign-in.ts` (código de 6 dígitos, límites, canales y mensajes) y `passwordStrength`; `athletes.ts`, `registration-orders.ts`, `kits.ts` (con el CSV de dorsales), `csv.ts`, `cancellations.ts`, `results.ts`, `passport.ts` (logros y mejores tiempos), `claims.ts` y `transfers.ts`; `LEGAL_VERSION` `2026-12-16` |
 | minka-mobile | OK | `npm run typecheck` OK | `npm test` 574/574 (2026-12-16) | Acepta cuentas sin correo (minka-mobile#7). Storybook 10.6 y `@storybook/react-native` 10.7; sin probar aún en emulador |
-| plataforma | — | `docker compose config` OK | `npm run demo` levanta la demo (base `minka_demo`) | `scripts/demo.mjs`; capturas de respaldo en `docs/demo-deportista/capturas/` |
+| plataforma | — | `docker compose config` OK | `npm run demo` levanta la demo (base `minka_demo`) | `scripts/demo.mjs`; capturas de respaldo en `docs/demo-deportista/capturas/`; capturas del portafolio en `docs/portafolio/` (minka-platform#31) |
 
 Correcciones del 2026-12-09 en la rama del bloque D (minka-platform#10, integradas aquí): `isDocumentType` ya no acepta claves heredadas como `constructor` (daba 500 en el Libro de Reclamaciones) y `scripts/restore.sh` revisa la carpeta, las sumas, la URL y el `.dump` antes de crear la base. Detalle en HANDOFF.md.
 
-## Pull requests (2026-12-09)
+## Pull requests y ramas (2026-12-16)
 
-Todos abiertos, sin conflictos y **sin merge**: nadie los mergea sin el OK del dueño. Backend, web y mobile no tienen CI propio; los cubre el CI de la plataforma con los mismos commits.
-
-| Bloque | Plataforma | Backend | Web | Mobile | Base |
-| --- | --- | --- | --- | --- | --- |
-| D: legal, despliegue y métricas | [#10](https://github.com/cliffdaniel/minka-platform/pull/10) `4f70fd7`, CI en verde | [#4](https://github.com/cliffdaniel/minka-backend/pull/4) `34e366db` | [#9](https://github.com/cliffdaniel/minka-web/pull/9) `4550b0a` | [#5](https://github.com/cliffdaniel/minka-mobile/pull/5) `4543aca` | `feat/beta-organizador-evento` |
-| E: fotógrafos y venta de fotos | [#11](https://github.com/cliffdaniel/minka-platform/pull/11), CI en verde | [#5](https://github.com/cliffdaniel/minka-backend/pull/5) `258dee5d` | [#10](https://github.com/cliffdaniel/minka-web/pull/10) `48b3160` | sin cambios | `feat/beta-legal-despliegue-metricas` |
-
-Orden para integrar: la cadena anterior (minka-platform#3 a #9, de Home v4 a los bloques A a C, con sus PR de submódulo), después el bloque D y al final el E; en cada bloque, primero los submódulos y al final la plataforma. Detalle en HANDOFF.md.
+No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `master` en web) y la plataforma conserva además `gh-pages`, que publica el design system y los diagramas en https://cliffdaniel.github.io/minka-platform/. Las demás ramas, incluidas las que nombran las secciones de abajo, se integraron y se borraron el 2026-12-16; sus PR siguen en GitHub. Backend, web y mobile no tienen CI propio; los cubre el CI de la plataforma con los mismos commits.
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
