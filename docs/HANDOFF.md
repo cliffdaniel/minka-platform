@@ -1,9 +1,13 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-16, Claude Code (limpieza de ramas y capturas del portafolio).
+Última actualización: 2026-12-17, Claude Code (cobros con Yape, firmas, WhatsApp y fotos sin comisión, en curso).
 
 ## Última tarea
-**Limpieza de ramas y capturas del portafolio** (2026-12-16, a pedido del dueño; [minka-platform#31](https://github.com/cliffdaniel/minka-platform/pull/31) merge `8da4dbd0` y el PR de la plataforma con esta nota).
+**Cobros con Yape, firma de documentos, código por WhatsApp y fotos sin comisión** (2026-12-17, en curso; rama `feat/cobros-firmas` en plataforma, backend y web). Instrucciones, decisiones del dueño y bitácora por bloque en [docs/cobros-firmas/INSTRUCCIONES.md](cobros-firmas/INSTRUCCIONES.md). Se lanza con `/cobros-firmas`. Etiqueta `pre-cobros-firmas` en cada repo con el estado anterior al primer merge.
+
+- **Bloque A, fotos sin comisión:** `DEFAULT_PHOTO_COMMISSION_PERCENT = 0` en `@minka/rules` y `photoCommissionNotice(percent)` («Minka no cobra comisión: recibes el 100 % de cada venta.»). `GET /api/metrics/photographer` y `GET /api/photo-earnings` suman `commissionPercent` (la vigente): el panel del fotógrafo y sus ganancias muestran el aviso según ese valor. Los pedidos guardan su porcentaje; los de antes conservan el suyo (prueba e2e cambiando la variable a mitad del pedido). **Contrato (para Mobile):** solo un campo nuevo en esas dos respuestas.
+
+### Antes: Limpieza de ramas y capturas del portafolio** (2026-12-16, a pedido del dueño; [minka-platform#31](https://github.com/cliffdaniel/minka-platform/pull/31) merge `8da4dbd0` y el PR de la plataforma con esta nota).
 
 - **Ramas:** cada repositorio queda solo con su rama principal (`main` en plataforma, backend y mobile; `master` en web), en local y en GitHub. Se borraron 75: 74 ya integradas (72 con su PR fusionado y dos de mobile que solo existían en local) y `portafolio-capturas` de minka-web, que nunca se integró. Antes de borrar cada una se comprobó que su último commit estuviera en la rama principal. Los PR siguen en GitHub y la etiqueta `pre-rediseno-acceso` sigue en los cuatro repos. **Las ramas que nombra este archivo ya no existen:** búscalas por su PR.
 - **`gh-pages` se queda** (decisión del dueño): publica https://cliffdaniel.github.io/minka-platform/ con el design system y los diagramas. No la borres en una limpieza.

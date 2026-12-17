@@ -8,6 +8,7 @@ import {
     normalizeBib,
     packageSaves,
     parseBibs,
+    photoCommissionNotice,
     photoCommissionPercent,
     photoCommissionProblem,
     photoOrderAmounts,
@@ -43,13 +44,20 @@ describe('bibs', () => {
 });
 
 describe('commission and amounts', () => {
-    it('uses 10% unless the environment sets a valid percentage', () => {
-        assert.equal(photoCommissionPercent({}), DEFAULT_PHOTO_COMMISSION_PERCENT);
+    it('charges no commission unless the environment sets a valid percentage', () => {
+        assert.equal(DEFAULT_PHOTO_COMMISSION_PERCENT, 0);
+        assert.equal(photoCommissionPercent({}), 0);
         assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '12.5' }), 12.5);
-        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '150' }), 10);
-        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: 'diez' }), 10);
+        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '0' }), 0);
+        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '150' }), 0);
+        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: 'diez' }), 0);
         assert.equal(photoCommissionProblem('diez')?.includes('MINKA_PHOTO_COMMISSION_PERCENT'), true);
         assert.equal(photoCommissionProblem(undefined), null);
+    });
+
+    it('tells the photographer what Minka keeps', () => {
+        assert.equal(photoCommissionNotice(0), 'Minka no cobra comisión: recibes el 100 % de cada venta.');
+        assert.equal(photoCommissionNotice(12.5), 'Minka cobra una comisión del 12,5 % de cada venta; recibes el resto.');
     });
 
     it('splits the total to the cent and both parts add up', () => {

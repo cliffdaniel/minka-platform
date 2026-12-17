@@ -51,8 +51,12 @@ export const parseBibs = (text: string): { bibs: string[] } | { error: string } 
 
 // ── Comisión y montos ──────────────────────────────────────────────────────────────────────────
 
-/** Comisión de Minka por defecto, en porcentaje. Decisión pendiente del dueño. */
-export const DEFAULT_PHOTO_COMMISSION_PERCENT = 10;
+/**
+ * Comisión de Minka por defecto, en porcentaje. El dueño decidió el 17 de diciembre de 2026 que
+ * Minka no cobra comisión por ahora; la variable de entorno la cambia en el futuro. Cada pedido
+ * guarda el porcentaje del día en que se hizo.
+ */
+export const DEFAULT_PHOTO_COMMISSION_PERCENT = 0;
 
 /** Variable de entorno que cambia la comisión (de 0 a 100, hasta dos decimales). */
 export const PHOTO_COMMISSION_ENV = 'MINKA_PHOTO_COMMISSION_PERCENT';
@@ -73,6 +77,15 @@ export const photoCommissionProblem = (value: string | undefined) => {
         ? null
         : `${PHOTO_COMMISSION_ENV}: debe ser un porcentaje de 0 a 100 con hasta dos decimales.`;
 };
+
+/**
+ * Lo que se le dice al fotógrafo sobre la comisión vigente. Con 0 %, que recibe todo; con otro
+ * porcentaje, cuánto se descuenta.
+ */
+export const photoCommissionNotice = (percent: number) =>
+    percent === 0
+        ? 'Minka no cobra comisión: recibes el 100 % de cada venta.'
+        : `Minka cobra una comisión del ${String(percent).replace('.', ',')} % de cada venta; recibes el resto.`;
 
 const toCents = (soles: number) => Math.round(soles * 100);
 const toSoles = (cents: number) => cents / 100;

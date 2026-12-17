@@ -276,3 +276,12 @@ La búsqueda con Rekognition ya existe. Minka la paga, así que:
 ## I. Bitácora del agente
 
 Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verificación, capturas, supuestos y pendientes.
+
+### Bloque A: fotos sin comisión (2026-12-17, 09:30 de Lima)
+
+- **Integrado:** [minka-backend#19](https://github.com/cliffdaniel/minka-backend/pull/19) (merge `1596fb96`), [minka-web#28](https://github.com/cliffdaniel/minka-web/pull/28) (merge `ce78d2b`) y [minka-platform#33](https://github.com/cliffdaniel/minka-platform/pull/33) con `@minka/rules` y las referencias. Etiqueta `pre-cobros-firmas` en plataforma (`95368eb`), backend (`3e11a8d3`) y web (`1d622e1`).
+- **Qué cambió:** `DEFAULT_PHOTO_COMMISSION_PERCENT = 0`; `photoCommissionNotice`; `commissionPercent` (vigente) en el panel del fotógrafo y en su libro de ganancias, que muestran «Minka no cobra comisión: recibes el 100 % de cada venta.». Los pedidos conservan su porcentaje; `.env.example` y `docs/despliegue.md` dicen 0 %.
+- **Textos revisados:** panel del fotógrafo, «Ganancias», pedidos y métricas del super administrador (siguen mostrando la comisión anotada, 0 desde ahora), correos (ninguno la nombra) y `docs/legal/terminos-compra-fotos.md` (no la nombra: sin cambios).
+- **Verificación:** `npm run verify` 14/14 (rules 185, backend 368, web 260, mobile 574), historias 855/855, e2e 68/68 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias, guion de la demo 11/11 tras `npm run demo -- --reset`, `/code-review` sin hallazgos importantes. Capturas `a-panel-fotografo` y `a-ganancias` a 390 y 1440 px en `docs/cobros-firmas/capturas/`.
+- **Supuestos:** la web no conoce la variable de la comisión: la API le devuelve la vigente. El libro del super administrador no muestra la frase «recibes el 100 %» (habla al fotógrafo).
+- **Visto de paso:** había un `next dev` (puerto 3100) y su API (4100) de una sesión anterior, apuntando a `minka_demo` con PostgreSQL apagado; impedían levantar la demo (Next no permite dos servidores de desarrollo en la misma carpeta). Se detuvieron.
