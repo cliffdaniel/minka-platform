@@ -306,7 +306,7 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 
 ### Bloque D: firma electrónica de documentos (2026-12-17, 10:25 de Lima)
 
-- **Integrado:** [minka-backend#22](https://github.com/cliffdaniel/minka-backend/pull/22) (merge `3f2cdeb9`), [minka-web#31](https://github.com/cliffdaniel/minka-web/pull/31) (merge `9e1833a`) y el PR de la plataforma con `@minka/rules`, el lockfile, la documentación y las referencias.
+- **Integrado:** [minka-backend#22](https://github.com/cliffdaniel/minka-backend/pull/22) (merge `3f2cdeb9`), [minka-web#31](https://github.com/cliffdaniel/minka-web/pull/31) (merge `9e1833a`) y [minka-platform#36](https://github.com/cliffdaniel/minka-platform/pull/36) (merge `34dc1ec`) con `@minka/rules`, el lockfile, la documentación y las referencias.
 - **Qué cambió:** el organizador sube documentos para firmar en `/dashboard/eventos/{id}/documentos` (PDF de hasta 10 MB, revisado y con páginas contadas con pdf-lib, huella SHA-256). Elige quién firma: cada adulto, el apoderado de cada menor o ambos. Un documento sin firmas se corrige o se quita; con firmas, solo admite versiones nuevas, que pueden pedir firmar otra vez. Ve el estado de cada inscrito, descarga cada firmado y todos en un ZIP (se arma mientras se envía). El deportista firma en «Firma los documentos» (`/dashboard/inscripciones/firmar`): llega desde el asistente de inscripción, antes de pagar, o desde «Mis inscripciones». Ve el PDF en la página con pdf.js (worker servido por la web), marca «Leí el documento completo» y elige por quién firma («Firmo como apoderado de…»). Firma con el dedo o escribiendo su nombre y confirma con un código de 6 dígitos por correo (WhatsApp solo sin correo, con el tope diario del bloque B). La «Hoja de firmas» lleva la evidencia; la tabla `document_signatures` solo agrega filas. `/verificar/<código>` muestra solo las iniciales. «Falta firmar» aparece en inscritos, «Mis inscripciones» y la entrega de kits (avisa, no bloquea). Migración `CreateEventDocuments1795592000000` (solo crea). Borrador legal en `docs/legal/documentos-firmados.md`, pendiente de revisión.
 - **Verificación:** `npm run verify` 14/14 (rules 217, backend 438, web 261, mobile 574), historias 883/883, e2e 74/74 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. Prueba en el navegador a 390 px de todo el paso de firma (`minka-web/tests/firma-documentos.spec.ts`, sobre la demo): el organizador sube un PDF sintético, Lucía lo lee, firma con el dedo y confirma con el código de su correo, y la verificación muestra «L. Q. M.». Después, `npm run demo -- --reset` y guion 11/11. `/code-review`: cinco hallazgos importantes, todos corregidos y con su prueba:
   - Una inscripción cedida mostraba al nuevo participante la firma del anterior.
@@ -328,3 +328,29 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
   - La verificación admite 30 consultas por minuto por IP.
   - El seed de la demo no trae documentos, así el guion no cambia; la prueba de firma agrega uno y después se reinicia la demo.
 - **Pendiente del dueño:** que el abogado revise `docs/legal/documentos-firmados.md`: la evidencia frente a la Ley 27269 y el Código Civil, y el plazo de conservación (hoy no se borra nada; propuesta: 2 o 10 años después del evento).
+
+### Bloque E: fotos por Yape directo al fotógrafo (2026-12-17, 11:40 de Lima)
+
+- **Integrado:** [minka-backend#23](https://github.com/cliffdaniel/minka-backend/pull/23) (merge `2678092d`), [minka-web#32](https://github.com/cliffdaniel/minka-web/pull/32) (merge `9a4e9cc`) y el PR de la plataforma con `@minka/rules`, la documentación y las referencias.
+- **Qué cambió:** adaptador `yape-direct`, que en producción es el único: un fotógrafo con número o QR de Yape vende sus fotos sin comisión y sin que Minka toque el dinero. El comprador ve en `/pedidos/{id}` el monto exacto, el QR y el número del fotógrafo, y sube la captura con los mismos componentes de las inscripciones. La API la lee con el mismo lector de C3, movido a `shared/` y ahora con dos colas, inscripciones y fotos. El fotógrafo confirma o rechaza con motivo en «Pedidos» (`/dashboard/pedidos-fotos`), con la misma revisión de C4 (`PaymentProofReview`, extraído de `OrderReviewPanel`). Al confirmar, el pedido queda pagado, se habilitan las descargas y el libro anota la venta con comisión 0. Un fotógrafo sin Yape no vende: su álbum dice «Pronto podrás comprar estas fotos». `simulated` queda solo fuera de producción, para fotógrafos sin Yape, y así la demo sigue igual. Migración `AddPhotoYapePayments1795593000000`, que solo agrega.
+- **Verificación:** `npm run verify` 14/14 (rules 220, backend 442, web 261, mobile 574), historias 892/892, e2e 76/76 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. Prueba en el navegador de todo el flujo sobre la demo (`minka-web/tests/fotos-yape.spec.ts`); después, `npm run demo -- --reset` y guion 11/11. `/code-review`: dos hallazgos importantes, corregidos con su prueba:
+  - La venta por Yape directo sumaba al saldo por liquidar y se le podía pagar dos veces al fotógrafo. Ahora queda `paidDirect`, que cuenta como venta y no se liquida.
+  - Si el fotógrafo quitaba su Yape, el comprador ya no podía subir la captura. Ahora puede subirla igual.
+
+  En la revisión del navegador, el álbum que no se vende todavía mostraba los precios; ya no los muestra. La prueba e2e nueva fallaba con la máquina cargada porque Jest corta a los 5 s; ahora tiene 60 s.
+- **Capturas** (en `docs/cobros-firmas/capturas/`, a 390 y 1440 px), del flujo completo sobre la demo:
+  - `e-comprador-paga-con-yape`: el monto, el número y la subida;
+  - `e-comprador-captura-enviada`;
+  - `e-fotografo-pedidos`: la revisión con «Ya lo comprobé en mi Yape»;
+  - `e-comprador-fotos-listas`;
+  - `e-fotografo-ganancias`: «Cobrado por Yape», con saldo por liquidar en 0;
+  - `e-album-sin-yape`: el aviso «Pronto podrás comprar estas fotos», tomado de Storybook porque la demo corre con pagos simulados.
+- **Supuestos:**
+  - Un fotógrafo «tiene Yape» si registró el número o el QR.
+  - La comisión por Yape directo es siempre 0, aunque `MINKA_PHOTO_COMMISSION_PERCENT` diga otra cosa: Minka no cobra lo que no pasa por ella.
+  - La venta cuenta en el neto del fotógrafo, pero queda `paidDirect` y no suma al saldo por liquidar.
+  - El fotógrafo no recibe correo ni aviso en la campana al llegar una captura: la ve en «Pedidos».
+  - El super administrador no puede marcar pagado un pedido por Yape.
+  - La operación repetida se busca entre los pedidos del mismo fotógrafo. La misma imagen se busca en inscripciones y en fotos.
+  - Si el fotógrafo quita su Yape después del pedido, el comprador igual puede subir la captura de lo que ya pagó.
+- **Pendiente del dueño:** nada nuevo. La revisión del abogado sobre el uso de las capturas (bloque C) también cubre las de fotos.

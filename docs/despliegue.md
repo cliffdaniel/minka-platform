@@ -68,7 +68,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_FACE_MATCH_THRESHOLD` | Similitud mínima (80 a 100 %) para que una foto cuente como de la persona | No (90) | `90` |
 | `MINKA_FACE_SEARCH_MAX_RESULTS` | Fotos que devuelve, como máximo, una búsqueda | No (50) | `50` |
 | `MINKA_FACE_WORKER_INTERVAL_MS` | Cada cuánto se indexan rostros de fotos nuevas y se borran los datos vencidos; `0` lo apaga (no se borra nada) | No (60000) | `60000` |
-| `MINKA_PAYMENT_PROVIDER` | Cobro de los pedidos de fotos. Todavía no hay cobro real: sin valor, los pedidos quedan pendientes. `simulated` (solo desarrollo; la API no arranca con él en producción) deja marcarlos pagados desde «Pedidos de fotos» | No | — |
+| `MINKA_PAYMENT_PROVIDER` | Cobro de los pedidos de fotos. Siempre se paga por Yape directo al fotógrafo (`yape-direct`): sin valor o con `yape-direct`, un fotógrafo sin Yape no vende. `simulated` (solo desarrollo) además vende los álbumes de fotógrafos sin Yape con pago simulado, que el super administrador marca desde «Pedidos de fotos». En producción la API no arranca con `simulated` ni con otro valor | No | — |
 | `MINKA_MAIL_PROVIDER` | `smtp` en producción. `log` solo sirve para desarrollo | Sí (`smtp`) | `smtp` |
 | `MINKA_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Minka <no-responder@tu-dominio>` |
 | `SMTP_HOST` | Servidor SMTP del proveedor ([Correo](#correo-smtp)) | Sí | `smtp.proveedor.example` |
@@ -162,12 +162,12 @@ La transferencia depende de las visitas: 10 000 vistas previas son unos 2,5 GB. 
 
 ## Capturas de Yape y QR
 
-El pago de una inscripción va directo al Yape del organizador: Minka no cobra ni retiene dinero. La API guarda dos tipos de imagen privada en el mismo almacenamiento que las fotos:
+El pago de una inscripción va directo al Yape del organizador, y el de un pedido de fotos, al del fotógrafo: Minka no cobra ni retiene dinero. La API guarda dos tipos de imagen privada en el mismo almacenamiento que las fotos:
 
 | Ruta | Qué es | Quién la ve |
 | --- | --- | --- |
 | `yape-qr/organizers/{userId}/{hash}.png`, `yape-qr/photographers/{userId}/{hash}.png` | El QR de Yape del perfil, vuelto a codificar sin EXIF (se guarda solo si tiene un código QR legible; el anterior se borra) | Su dueño y quien tiene un pago pendiente con él |
-| La captura del pago de cada orden | La imagen tal cual la subió quien pagó | Quien pagó, el organizador del evento y el super administrador |
+| La captura del pago de cada orden (`payment-proofs/…`) y de cada pedido de fotos (`payment-proofs/photo-orders/{id}/…`) | La imagen tal cual la subió quien pagó | Quien pagó, el organizador del evento (o el fotógrafo del pedido) y el super administrador |
 
 **Lectura de la captura.** Con `MINKA_PAYMENT_PROOF_READER=tesseract` (por defecto) la API lee cada captura en segundo plano con tesseract.js y el idioma español que trae el paquete npm `@tesseract.js-data/spa`: no descarga nada al arrancar ni manda la imagen fuera. Lee de a una (≈ 1 s por captura, hasta 60 s antes de rendirse; una captura que falla queda para revisar a mano sin frenar a las demás) y guarda solo el monto, la fecha y hora, el destinatario, el código de seguridad, el número de operación, el hash SHA-256 de la imagen, el resultado y sus motivos; **el texto completo no se guarda ni va a los logs**. Si falla, la orden queda para revisar a mano y el log solo dice el número de la orden y el error. Con varias instancias, dos pueden leer la misma captura a la vez: se guarda la primera lectura y solo si la captura no cambió mientras tanto.
 

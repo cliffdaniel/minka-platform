@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
     BIBS_PER_PHOTO_MAX,
+    canReviewPhotoPayment,
+    canUploadPhotoPaymentProof,
     cartTotal,
     checkPhotoBuyer,
     DEFAULT_PHOTO_COMMISSION_PERCENT,
@@ -13,6 +15,9 @@ import {
     photoCommissionProblem,
     photoOrderAmounts,
     photoOrderCode,
+    photoOrderCommissionPercent,
+    photoOrderStatusLabels,
+    PHOTO_ORDER_STATUSES,
     photoPurchaseConsentProblem,
     PHOTO_PURCHASE_TERMS_VERSION,
 } from './photo-orders';
@@ -96,5 +101,24 @@ describe('orders and buyers', () => {
         assert.equal(photoPurchaseConsentProblem(undefined), 'missing');
         assert.equal(photoPurchaseConsentProblem('2020-01-01'), 'outdated');
         assert.equal(photoPurchaseConsentProblem(PHOTO_PURCHASE_TERMS_VERSION), null);
+    });
+});
+
+describe('paying a photographer by Yape', () => {
+    it('takes a capture while pending or after a rejection, and reviews it only once uploaded', () => {
+        assert.deepEqual(PHOTO_ORDER_STATUSES.filter(canUploadPhotoPaymentProof), ['pending', 'rejected']);
+        assert.deepEqual(PHOTO_ORDER_STATUSES.filter(canReviewPhotoPayment), ['in_review']);
+    });
+
+    it('labels every status', () => {
+        assert.equal(photoOrderStatusLabels.in_review, 'Pago en revisión');
+        assert.equal(photoOrderStatusLabels.rejected, 'Pago rechazado');
+        assert.equal(Object.keys(photoOrderStatusLabels).length, PHOTO_ORDER_STATUSES.length);
+    });
+
+    it('charges no commission when the money goes straight to the photographer', () => {
+        assert.equal(photoOrderCommissionPercent('yape-direct', 10), 0);
+        assert.equal(photoOrderCommissionPercent('simulated', 10), 10);
+        assert.equal(photoOrderCommissionPercent('none', 0), 0);
     });
 });
