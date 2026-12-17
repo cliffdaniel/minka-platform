@@ -156,3 +156,7 @@ docs/rediseno-acceso/capturas/
 
 # Estado local de `npm run demo`: contraseñas generadas, archivos subidos y logs (nunca en Git)
 .demo/
+
+# Capturas reales de Yape para calibrar la lectura (solo local)
+pagos-dev/
+docs/cobros-firmas/capturas/
