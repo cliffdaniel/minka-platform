@@ -106,6 +106,8 @@ services:
       # Tope de gasto de los códigos (los paga Minka) y su tarifa estimada.
       MINKA_PHONE_CODE_DAILY_LIMIT: ${MINKA_PHONE_CODE_DAILY_LIMIT:-}
       MINKA_PHONE_CODE_COST_PEN: ${MINKA_PHONE_CODE_COST_PEN:-}
+      MINKA_PAYMENT_PROOF_READER: ${MINKA_PAYMENT_PROOF_READER:-}
+      MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS: ${MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS:-}
       # Clave compartida con la web para confiar en la IP del cliente que ella envía (límite de
       # intentos por persona). Sin clave, se limita por la IP de la conexión.
       MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}

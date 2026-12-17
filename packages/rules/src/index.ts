@@ -28,3 +28,5 @@ export * from './passport';
 export * from './claims';
 export * from './transfers';
 export * from './usage-limits';
+export * from './payment-proofs';
+export * from './yape-qr';

@@ -95,6 +95,8 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_META_GRAPH_VERSION` | Versión de la Graph API de Meta | No (`v27.0`) | `v27.0` |
 | `MINKA_PHONE_CODE_DAILY_LIMIT` | Códigos por día para todo Minka (cada uno lo paga Minka). Al llegar, «Por hoy no podemos enviar más códigos…» y un aviso al super administrador | No (300) | `300` |
 | `MINKA_PHONE_CODE_COST_PEN` | Tarifa estimada por código en soles, para las métricas del super administrador | No (0.10) | `0.10` |
+| `MINKA_PAYMENT_PROOF_READER` | Lector de las capturas de Yape ([Capturas de Yape](#capturas-de-yape-y-qr)): `tesseract` (lee dentro de la API, sin servicios externos) o `none` (todas quedan «Revisar a mano»). Con otro valor la API usa `none` y avisa al arrancar; en producción no arranca | No (`tesseract`) | `tesseract` |
+| `MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS` | Cada cuántos milisegundos busca capturas sin leer (desde 1000; otro valor usa 5000). No apaga la lectura: para eso está `MINKA_PAYMENT_PROOF_READER=none` | No (5000) | `5000` |
 | `MINKA_SEED_PASSWORD` | Solo para `npm run seed:demo`, que no corre en producción | No | — |
 
 ### Web
@@ -157,6 +159,19 @@ Estimación para planificar, no una cotización: los precios son los de lista de
 | `sa-east-1` (São Paulo) | unos US$ 0,59 | unos US$ 29 | unos US$ 0,15 |
 
 La transferencia depende de las visitas: 10 000 vistas previas son unos 2,5 GB. Lo que más pesa son las originales, así que el costo lo decide **cuánto tiempo se guardan**, que todavía no está decidido (ver [Pendientes](#pendientes-que-dependen-del-dueño)). Un servicio compatible sin costo de salida, como Cloudflare R2, cambia sobre todo el costo de transferencia; se usa con `S3_ENDPOINT`.
+
+## Capturas de Yape y QR
+
+El pago de una inscripción va directo al Yape del organizador: Minka no cobra ni retiene dinero. La API guarda dos tipos de imagen privada en el mismo almacenamiento que las fotos:
+
+| Ruta | Qué es | Quién la ve |
+| --- | --- | --- |
+| `yape-qr/organizers/{userId}/{hash}.png`, `yape-qr/photographers/{userId}/{hash}.png` | El QR de Yape del perfil, vuelto a codificar sin EXIF (se guarda solo si tiene un código QR legible; el anterior se borra) | Su dueño y quien tiene un pago pendiente con él |
+| La captura del pago de cada orden | La imagen tal cual la subió quien pagó | Quien pagó, el organizador del evento y el super administrador |
+
+**Lectura de la captura.** Con `MINKA_PAYMENT_PROOF_READER=tesseract` (por defecto) la API lee cada captura en segundo plano con tesseract.js y el idioma español que trae el paquete npm `@tesseract.js-data/spa`: no descarga nada al arrancar ni manda la imagen fuera. Lee de a una (≈ 1 s por captura, hasta 60 s antes de rendirse; una captura que falla queda para revisar a mano sin frenar a las demás) y guarda solo el monto, la fecha y hora, el destinatario, el código de seguridad, el número de operación, el hash SHA-256 de la imagen, el resultado y sus motivos; **el texto completo no se guarda ni va a los logs**. Si falla, la orden queda para revisar a mano y el log solo dice el número de la orden y el error. Con varias instancias, dos pueden leer la misma captura a la vez: se guarda la primera lectura y solo si la captura no cambió mientras tanto.
+
+No hay costo por captura ni proveedor que contratar. Si la lectura consume demasiada memoria en un servidor chico, `MINKA_PAYMENT_PROOF_READER=none` la apaga sin perder nada: el organizador revisa a mano como antes.
 
 ## Búsqueda por selfie y datos faciales
 
