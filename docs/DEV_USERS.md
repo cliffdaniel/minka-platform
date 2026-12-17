@@ -8,7 +8,7 @@ Con una base nueva, **ninguna**, salvo que definas `MINKA_ADMIN_PASSWORD`:
 
 | Correo | Rol | Cuándo existe |
 | --- | --- | --- |
-| `admin@minka.pe` | `super_admin` | Solo si `MINKA_ADMIN_PASSWORD` está definida al arrancar el backend. Su contraseña es ese valor (de 12 caracteres a 72 bytes UTF-8). |
+| `admin@minka.test` (o `MINKA_ADMIN_EMAIL`) | `super_admin` | Solo si `MINKA_ADMIN_PASSWORD` está definida al arrancar el backend. Su contraseña es ese valor (de 12 caracteres a 72 bytes UTF-8). |
 
 - El backend crea esa cuenta al arrancar (`minka-backend/src/seed/seed.service.ts`). Si la variable está vacía, que es lo predeterminado en `docker-compose.yml`, no crea nada.
 - Si la cuenta ya existe, el arranque no cambia su contraseña. Solo reemplaza la contraseña antigua por defecto, si todavía la tiene.
@@ -76,4 +76,4 @@ La contraseña de todas es el valor de `MINKA_SEED_PASSWORD` que usaste al corre
 | `jorge.deportista@minka.test` | `athlete` (Deportista) | — | Cusco | — |
 | `valeria.deportista@minka.test` | `athlete` (Deportista) | — | Chiclayo | — |
 
-Los cuatro primeros organizadores tienen eventos de running, atletismo, trail, ciclismo, triatlón, duatlón, natación y fitness. Los otros 17 (`minka-backend/src/seed/demo-catalog.ts`) tienen de 5 a 7 eventos cada uno de running, ciclismo, natación y triatlón en más de 40 ciudades. Cada evento tiene varias distancias (5K a 42K, contrarreloj a gran fondo, 500 m a 10 km, súper sprint a larga distancia) y cada distancia sus categorías: por edad (Juvenil 16-19, Máster 40-49, Ultramáster 60+…), Novel, Élite, Adaptada, infantiles, relevos y, en algunas, separadas en varones y damas. El script no crea super administradores: para ver el panel de super administrador, usa `admin@minka.pe`.
+Los cuatro primeros organizadores tienen eventos de running, atletismo, trail, ciclismo, triatlón, duatlón, natación y fitness. Los otros 17 (`minka-backend/src/seed/demo-catalog.ts`) tienen de 5 a 7 eventos cada uno de running, ciclismo, natación y triatlón en más de 40 ciudades. Cada evento tiene varias distancias (5K a 42K, contrarreloj a gran fondo, 500 m a 10 km, súper sprint a larga distancia) y cada distancia sus categorías: por edad (Juvenil 16-19, Máster 40-49, Ultramáster 60+…), Novel, Élite, Adaptada, infantiles, relevos y, en algunas, separadas en varones y damas. El script no crea super administradores: para ver el panel de super administrador, usa `admin@minka.test` (o el correo de `MINKA_ADMIN_EMAIL`).

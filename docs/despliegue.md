@@ -78,7 +78,8 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `SMTP_SECURE` | `true` para 465. Vacía: se deduce del puerto | No | `` |
 | `SMTP_USER` | Usuario SMTP del proveedor | Sí | `<usuario>` |
 | `SMTP_PASSWORD` | Contraseña o clave SMTP del proveedor | Sí | `<secreto>` |
-| `MINKA_ADMIN_PASSWORD` | Crea `admin@minka.pe` como super administrador si no existe, o reemplaza su contraseña antigua por defecto. De 12 caracteres a 72 bytes. Conviene quitarla después del primer arranque | No | `<contraseña larga>` |
+| `MINKA_ADMIN_EMAIL` | Correo del super administrador. Vacío: `admin@minka.test`. En la beta, el `BETA_ADMIN_EMAIL` del dueño. Ese correo queda reservado: nadie puede registrarse con él. Al arrancar, una cuenta antigua `admin@minka.pe` pasa a este correo (o, si ya existe, a `retired-admin-<id>@minka.invalid`). |
+| `MINKA_ADMIN_PASSWORD` | Crea `MINKA_ADMIN_EMAIL` (por defecto `admin@minka.test`) como super administrador si no existe, o reemplaza su contraseña antigua por defecto. De 12 caracteres a 72 bytes. Conviene quitarla después del primer arranque | No | `<contraseña larga>` |
 | `MINKA_COMPANY_LEGAL_NAME`, `MINKA_COMPANY_RUC`, `MINKA_COMPANY_ADDRESS`, `MINKA_PRIVACY_EMAIL` | Datos de la empresa en la constancia del Libro de Reclamaciones. Sin ellos, dice «POR COMPLETAR» y el arranque avisa | No (avisa) | `<razón social>` |
 | `MINKA_OAUTH_REDIRECT_ORIGINS` | Orígenes extra permitidos como retorno de las redes sociales | No | `https://staging.tu-dominio` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Acceso con Google. Sin las dos, el botón no aparece | No | `<id>` |
@@ -135,7 +136,7 @@ Los fotógrafos suben sus fotos a un álbum (Bloque E1). Cada foto queda en cuat
 | --- | --- | --- | --- |
 | `albums/{albumId}/incoming/{photoId}` | Lo que subió el fotógrafo, tal cual. Se borra al terminar de procesarla | Nadie | El de la cámara (hasta 25 MB) |
 | `albums/{albumId}/original/{photoId}.jpg` | La original, girada según su EXIF, sin ubicación GPS y con la hora de captura. Es la que se entregará al comprador (Bloque E2) | Nadie por ahora: es privada | 5 a 10 MB (24 MP) |
-| `albums/{albumId}/preview/{photoId}.jpg` | Vista previa de 1280 px, calidad 70, con marca de agua «minka.pe · fotógrafo» | Público, si el álbum está publicado | 150 a 250 KB |
+| `albums/{albumId}/preview/{photoId}.jpg` | Vista previa de 1280 px, calidad 70, con marca de agua «{organizador} · Foto: {fotógrafo}» o el texto propio del álbum; si el texto cambia, la cola la rehace desde la original | Público, si el álbum está publicado | 150 a 250 KB |
 | `albums/{albumId}/thumb/{photoId}.jpg` | Miniatura de 400 px con la misma marca de agua | Público si está publicado; en borrador, solo el panel | 25 a 40 KB |
 
 El procesamiento corre dentro de la API, con una cola en PostgreSQL (`FOR UPDATE SKIP LOCKED`, sin Redis): varias instancias pueden trabajar a la vez sin tomar la misma foto. Usa `sharp`, y la marca de agua necesita una fuente instalada: la imagen de la API instala `fontconfig` y `font-dejavu`. Si se despliega sin Docker, instala una fuente DejaVu o la marca de agua sale sin texto.

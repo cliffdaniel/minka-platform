@@ -47,6 +47,7 @@ MINKA_FACE_MONTHLY_IMAGE_LIMIT=5000
 MINKA_BIB_AUTOCONFIRM_CONFIDENCE=0.95
 
 # --- Accounts and demo identities (all people are fictional; the emails and phones are yours) ---
+# Also goes to the API as MINKA_ADMIN_EMAIL (the super administrator).
 BETA_ADMIN_EMAIL=
 BETA_PTS_ORGANIZER_EMAIL=
 BETA_PTS_PHOTOGRAPHER_EMAIL=

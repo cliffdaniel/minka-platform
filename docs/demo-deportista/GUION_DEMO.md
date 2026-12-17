@@ -44,7 +44,7 @@ Todas usan la **misma contraseña**, que el comando imprime al final (se genera 
 | Perfil a medias | `rosa.huaman@minka.test` | Rosa Huamán, 52, Cusco, caminatas y trail. Sin documento, celular ni contacto de emergencia y sin pasar el asistente. |
 | Organizador | `organizador.demo@minka.test` | Martín Rojas, «Corre Perú Eventos», con Yape. Organiza los seis eventos de la demo. |
 | Fotógrafo | `fotografo.demo@minka.test` | «Estudio Sur Fotografía», con un álbum publicado de la Media Maratón del Sur (imágenes de demostración, sin personas) y una compra pagada de Lucía. |
-| Super administrador | `admin@minka.pe` | Contraseña de `MINKA_ADMIN_PASSWORD` (de `.env.minka-demo` si existe; si no, generada en `.demo/secrets.json`). El comando la imprime. |
+| Super administrador | `admin@minka.test` | Contraseña de `MINKA_ADMIN_PASSWORD` (de `.env.minka-demo` si existe; si no, generada en `.demo/secrets.json`). El comando la imprime. |
 
 Eventos del organizador demo (fechas relativas al día en que se siembra):
 

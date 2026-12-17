@@ -19,8 +19,6 @@ export const PHOTO_THUMB_SIZE = 400;
 export const PHOTO_PREVIEW_SIZE = 1280;
 export const PHOTO_PREVIEW_QUALITY = 70;
 
-/** Texto fijo de la marca de agua; se repite junto al nombre del fotógrafo. */
-export const PHOTO_WATERMARK_TEXT = 'minka.pe';
 
 export type PhotoFormat = 'jpeg' | 'png' | 'webp';
 
@@ -148,8 +146,32 @@ export const photographerFieldMessages = {
     paymentAccount: `Escribe la cuenta en ${PHOTOGRAPHER_ACCOUNT_MAX_LENGTH} caracteres o menos.`,
 };
 
-/** Nombre del fotógrafo que va en la marca de agua: el comercial si lo tiene. */
-export const watermarkLabel = (photographerName: string) => {
-    const name = photographerName.trim();
-    return name ? `${PHOTO_WATERMARK_TEXT} · ${name}` : PHOTO_WATERMARK_TEXT;
+/** Longest watermark text an album can set. */
+export const WATERMARK_TEXT_MAX_LENGTH = 80;
+
+/**
+ * The watermark of an album's previews and thumbnails (beta-launch, block E). The album's own text
+ * when it has one; otherwise «{organizer} · Foto: {photographer}», with the commercial names.
+ * Originals never carry it.
+ */
+export const watermarkLabel = (album: {
+    watermarkText?: string | null;
+    organizerName?: string | null;
+    photographerName: string;
+}) => {
+    const custom = album.watermarkText?.replace(/\s+/g, ' ').trim();
+    if (custom) return custom;
+    const organizer = album.organizerName?.trim();
+    const photographer = album.photographerName.trim();
+    const credit = photographer ? `Foto: ${photographer}` : '';
+    return [organizer, credit].filter(Boolean).join(' · ') || 'Minka';
+};
+
+/** A problem with the album's watermark text, or `null` (empty means «use the default»). */
+export const watermarkTextProblem = (text: string | null | undefined) => {
+    const value = text?.trim() ?? '';
+    if (value.length > WATERMARK_TEXT_MAX_LENGTH) {
+        return `Escribe la marca de agua en ${WATERMARK_TEXT_MAX_LENGTH} caracteres o menos.`;
+    }
+    return /[\p{Cc}]/u.test(value) ? 'La marca de agua no puede tener saltos de línea ni caracteres de control.' : null;
 };
