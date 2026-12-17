@@ -34,6 +34,7 @@ services:
       # «node dist/scripts/migrate.js» como paso aparte del despliegue.
       DB_SYNC: ${DB_SYNC:-false}
       DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
+      MINKA_ADMIN_EMAIL: ${MINKA_ADMIN_EMAIL:-}
       MINKA_ADMIN_PASSWORD: ${MINKA_ADMIN_PASSWORD:-}
       # Archivos subidos (logos y fotos). Con «disk» viven en un volumen para sobrevivir a
       # reconstrucciones; con «s3», en el bucket de las variables S3_*.

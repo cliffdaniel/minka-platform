@@ -288,6 +288,26 @@ When closing each block, record:
 - **Verification:** rules 234; `npm run verify` 14/14; backend e2e 84/84 (new: confirming only high-confidence suggestions); `db:check` OK; stories 899/899; local runs with generated test images (not photos of people): dry run, apply, re-run all skipped, failed photo retried, bulk confirm leaving a 0.6 suggestion for review; screenshots `d-album-panel`, `d-gallery` at 390 and 1440 px; `/code-review`: three findings fixed (failed photos never retried, the cap checked only once, an image given back after Rekognition had billed it).
 - **Photo counts per event:** 0 in all four (empty folder).
 
+### Block E, watermark per album and no more `minka.pe` (2026-12-17)
+
+- **Merged:** [minka-backend#28](https://github.com/cliffdaniel/minka-backend/pull/28) (`26b777c0`), [minka-web#37](https://github.com/cliffdaniel/minka-web/pull/37) (`41803f0`), [minka-mobile#8](https://github.com/cliffdaniel/minka-mobile/pull/8) (`9e8affd`; tag `pre-beta-launch` on `53279af` before it), and the platform PR of this block. Nothing deployed.
+- **What:**
+  - **The watermark text per album.** It is optional, up to 80 characters, and set in «Texto de la marca de agua» on the album form, whose hint says what the watermark reads today. The default is «{organizer} · Foto: {photographer}», so the imported albums read «Perú Trail Series · Foto: Fotografía oficial Perú Trail Series» with nothing to set. It stays diagonal and repeated, as before. Previews and thumbnails carry it; originals never do.
+  - **Migration `AddAlbumWatermark1795596000000`.** It adds `photo_albums.watermarkText`, `photo_albums.watermarkApplied` and `album_photos.watermarkStale`, and marks every ready photo once so the old `minka.pe` previews are redone.
+  - **Redoing the previews.** The queue redoes them from the stored original when the text changes, when the organizer or photographer is renamed (checked every 5 minutes) and for photos still in the queue at the change. It holds each photo with a lease, so a failed write is retried and two workers never write the same photo.
+  - **The super administrator's email.** It is `MINKA_ADMIN_EMAIL` (default `admin@minka.test`; in the beta, the owner's `BETA_ADMIN_EMAIL`), and `render.yaml` has it with `sync: false`. On start, an old `admin@minka.pe` account moves to it.
+  - **`minka.pe` removed.** It is gone from the code, the examples and the docs, except the historical notes in HANDOFF and these instructions.
+- **Verification:**
+  - rules 236;
+  - `npm run verify` 14/14 (backend 495, web 277, mobile 574);
+  - backend e2e 84/84, extended with: default and custom text, a too-long text refused, preview and thumbnail redone, the original byte for byte the same, and the same text not redoing anything;
+  - `db:check` OK;
+  - stories 899/899;
+  - on the local beta, the migration and then the 5-minute check redid the 5 ready previews;
+  - screenshots `e-gallery` and `e-album-settings` at 390 and 1440 px;
+  - `/code-review`: five findings fixed (a failed redo was lost, photos still in the queue kept the old text, renamed organizers or photographers were not redone, two workers could write the same photo, the old admin account could be taken over by whoever registers `minka.pe`).
+- **Photo counts per event:** still 0 in all four (empty folder).
+
 ## L. Decisions waiting for the owner
 
 The agent uses the default until the owner answers in chat:

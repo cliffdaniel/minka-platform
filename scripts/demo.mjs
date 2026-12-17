@@ -324,7 +324,7 @@ const main = async () => {
     say('\n Cuentas demo (contraseña de todas):');
     say(`   ${MINKA_SEED_PASSWORD}`);
     accounts.forEach(([label, email]) => say(`   ${email.padEnd(30)} ${label}`));
-    say(`\n Super administrador: admin@minka.pe   contraseña: ${MINKA_ADMIN_PASSWORD}`);
+    say(`\n Super administrador: ${process.env.MINKA_ADMIN_EMAIL || 'admin@minka.test'}   contraseña: ${MINKA_ADMIN_PASSWORD}`);
     say(`\n Correos (invitaciones, avisos de pago): se escriben en ${backendLog}`);
     say(` Logs: ${backendLog} y ${webLog}`);
     say(' Volver a empezar de cero: npm run demo -- --reset');

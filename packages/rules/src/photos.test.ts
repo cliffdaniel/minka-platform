@@ -12,6 +12,7 @@ import {
     PHOTO_MAX_BYTES,
     readAlbumPrices,
     watermarkLabel,
+    watermarkTextProblem,
 } from './photos';
 
 const bytes = (...values: number[]) => Uint8Array.from(values);
@@ -72,8 +73,28 @@ describe('albums', () => {
         assert.match(albumPricesProblem({ pricePerPhoto: 10.001, packagePrice: null }) ?? '', /dos decimales/);
     });
 
-    it('signs the watermark with the photographer name', () => {
-        assert.equal(watermarkLabel('Foto Andina'), 'minka.pe · Foto Andina');
-        assert.equal(watermarkLabel('  '), 'minka.pe');
+    it('signs the watermark with the organizer and the photographer by default', () => {
+        assert.equal(
+            watermarkLabel({ organizerName: 'Perú Trail Series', photographerName: 'Foto Andina' }),
+            'Perú Trail Series · Foto: Foto Andina',
+        );
+        assert.equal(watermarkLabel({ organizerName: null, photographerName: 'Foto Andina' }), 'Foto: Foto Andina');
+        assert.equal(watermarkLabel({ organizerName: ' ', photographerName: '  ' }), 'Minka');
+    });
+
+    it("uses the album's own watermark text when it has one", () => {
+        assert.equal(
+            watermarkLabel({ watermarkText: '  Gran Final   2026 ', organizerName: 'Org', photographerName: 'Ana' }),
+            'Gran Final 2026',
+        );
+        assert.equal(watermarkLabel({ watermarkText: '   ', organizerName: 'Org', photographerName: 'Ana' }), 'Org · Foto: Ana');
+        assert.equal(watermarkTextProblem(null), null);
+        assert.equal(watermarkTextProblem('Perú Trail Series · Foto: ProFocus'), null);
+        assert.match(watermarkTextProblem('x'.repeat(81)) ?? '', /80 caracteres/);
+        assert.match(watermarkTextProblem('dos\nlíneas') ?? '', /saltos de línea/);
+    });
+
+    it('never mentions a domain Minka does not own', () => {
+        assert.doesNotMatch(watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }), /minka\.pe/);
     });
 });
