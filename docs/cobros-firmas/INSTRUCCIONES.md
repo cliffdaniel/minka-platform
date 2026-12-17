@@ -296,10 +296,94 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 
 ### Bloque C: Yape con QR y lectura de la captura (2026-12-17, 09:20 de Lima)
 
-- **Integrado:** [minka-backend#21](https://github.com/cliffdaniel/minka-backend/pull/21) (merge `2df5fb44`), [minka-web#30](https://github.com/cliffdaniel/minka-web/pull/30) (merge `6a70750`) y el PR de la plataforma con `@minka/rules`, el lockfile, la documentación y las referencias.
+- **Integrado:** [minka-backend#21](https://github.com/cliffdaniel/minka-backend/pull/21) (merge `2df5fb44`), [minka-web#30](https://github.com/cliffdaniel/minka-web/pull/30) (merge `6a70750`) y [minka-platform#35](https://github.com/cliffdaniel/minka-platform/pull/35) (merge `825fe5a`) con `@minka/rules`, el lockfile, la documentación y las referencias.
 - **Qué cambió:** QR de Yape en el perfil del organizador y del fotógrafo (PNG o JPG de hasta 2 MB, vuelto a codificar con `sharp` sin EXIF, guardado solo si `jsqr` encuentra un QR). Solo lo ve quien tiene un pago pendiente con ese organizador. Paso de pago con el monto exacto, el QR con «Descargar QR», el número con «Copiar», el titular y los tres pasos. Lectura de la captura en segundo plano con tesseract.js (`MINKA_PAYMENT_PROOF_READER`, `tesseract` por defecto o `none`), sin proveedores ni descargas. Resultado Coincide, Revisar (con motivos) o No se pudo leer, con reglas en `@minka/rules`. La revisión del organizador muestra el código de seguridad en grande y pide «Ya lo comprobé en mi Yape» si no coincide. Métricas de capturas. Migración `AddYapePayments1795591000000`, solo agrega. El texto leído no se guarda ni va a los logs.
 - **Verificación:** `npm run verify` 14/14 (rules 212, backend 408, web 261, mobile 574), historias 868/868, e2e 72/72 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. La imagen Docker del backend se construyó y leyó una captura sintética dentro del contenedor de producción. Guion de la demo 11/11 tras `npm run demo -- --reset`, antes y después de los últimos ajustes. `/code-review`: dos hallazgos, corregidos con su prueba. Una captura que fallaba (por ejemplo, el almacenamiento caído) frenaba la lectura de todas las siguientes. Con `MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS=0`, las capturas quedaban «Leyendo la captura…» para siempre; ahora el intervalo no se apaga fuera de las pruebas y para no leer está `none`. En el navegador apareció un desajuste de hidratación (la hora leída se formateaba con `Intl`, que pone espacios distintos en Node y en Chrome); se corrigió con un formato propio y su prueba.
 - **Capturas** (en `docs/cobros-firmas/capturas/`, a 390 y 1440 px, con detalle): `c-pago-yape` (paso de pago con QR), `c-perfil-qr` (QR en el perfil), `c-revision` (lectura «Coincide» con el código de seguridad), `c-revision-ilegible` (no se pudo leer, con «Ya lo comprobé en mi Yape»), `c-metricas` y `c-lucia-enviada`. Todo con un QR y una captura sintéticos.
 - **Supuestos:** el QR no se interpreta (Yape lo lee al escanear): basta con que haya un código legible. El destinatario se compara con el titular del perfil, tolerando nombres cortados como «Corre Peru Eve*». Las órdenes rechazadas no se leen hasta que suben otra captura. «Coincide» no confirma nada: el organizador siempre confirma de a una. Mobile no muestra el QR ni la lectura (fuera del alcance), pero acepta los campos nuevos.
 - **Visto de paso:** `createdAt` de las entidades es `timestamp without time zone`. Con Node en hora de Lima se lee corrido 5 horas; en producción (UTC) no pasa. La lectura lo evita con `AT TIME ZONE current_setting('TimeZone')`. Queda anotado por si otro cálculo compara esas fechas en local.
 - **Pendiente del dueño:** si hace falta calibrar con capturas reales, dejarlas en `pagos-dev/` (solo local, fuera de Git). Revisión del abogado sobre el uso de las capturas.
+
+### Bloque D: firma electrónica de documentos (2026-12-17, 10:25 de Lima)
+
+- **Integrado:** [minka-backend#22](https://github.com/cliffdaniel/minka-backend/pull/22) (merge `3f2cdeb9`), [minka-web#31](https://github.com/cliffdaniel/minka-web/pull/31) (merge `9e1833a`) y [minka-platform#36](https://github.com/cliffdaniel/minka-platform/pull/36) (merge `34dc1ec`) con `@minka/rules`, el lockfile, la documentación y las referencias.
+- **Qué cambió:** el organizador sube documentos para firmar en `/dashboard/eventos/{id}/documentos` (PDF de hasta 10 MB, revisado y con páginas contadas con pdf-lib, huella SHA-256). Elige quién firma: cada adulto, el apoderado de cada menor o ambos. Un documento sin firmas se corrige o se quita; con firmas, solo admite versiones nuevas, que pueden pedir firmar otra vez. Ve el estado de cada inscrito, descarga cada firmado y todos en un ZIP (se arma mientras se envía). El deportista firma en «Firma los documentos» (`/dashboard/inscripciones/firmar`): llega desde el asistente de inscripción, antes de pagar, o desde «Mis inscripciones». Ve el PDF en la página con pdf.js (worker servido por la web), marca «Leí el documento completo» y elige por quién firma («Firmo como apoderado de…»). Firma con el dedo o escribiendo su nombre y confirma con un código de 6 dígitos por correo (WhatsApp solo sin correo, con el tope diario del bloque B). La «Hoja de firmas» lleva la evidencia; la tabla `document_signatures` solo agrega filas. `/verificar/<código>` muestra solo las iniciales. «Falta firmar» aparece en inscritos, «Mis inscripciones» y la entrega de kits (avisa, no bloquea). Migración `CreateEventDocuments1795592000000` (solo crea). Borrador legal en `docs/legal/documentos-firmados.md`, pendiente de revisión.
+- **Verificación:** `npm run verify` 14/14 (rules 217, backend 438, web 261, mobile 574), historias 883/883, e2e 74/74 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. Prueba en el navegador a 390 px de todo el paso de firma (`minka-web/tests/firma-documentos.spec.ts`, sobre la demo): el organizador sube un PDF sintético, Lucía lo lee, firma con el dedo y confirma con el código de su correo, y la verificación muestra «L. Q. M.». Después, `npm run demo -- --reset` y guion 11/11. `/code-review`: cinco hallazgos importantes, todos corregidos y con su prueba:
+  - Una inscripción cedida mostraba al nuevo participante la firma del anterior.
+  - La verificación pública contaba a todos los visitantes como la IP del servidor de la web; ahora la web reenvía la IP de cada uno y, si la API no responde, pide reintentar en un minuto.
+  - El ZIP cargaba todos los PDF en memoria; ahora va en flujo, con 422 si pasaría de 4 GB.
+  - Firmar gastaba el código antes de revisar el original y podía dejar firmas a medias; ahora el original se revisa primero, todo se sella antes de guardar y las evidencias se guardan juntas solo si la versión no cambió.
+  - Firmar solo por una parte cerraba el formulario de las demás personas.
+
+  En la revisión del navegador, el PDF se estiraba al pasar a escritorio; ahora cada página se dibuja con un ancho máximo y no se estira.
+- **Capturas** (en `docs/cobros-firmas/capturas/`): a 390 y 1440 px, `d-organizador` (documentos con firmados y pendientes), `d-inscritos` y `d-kits` («Falta firmar»), `d-mis-inscripciones` (documentos firmados), `d-firmar` (el paso de firma) y `d-verificar` (válido) y `d-verificar-invalido`. Solo a 390, del paso completo: `d-organizador-documentos`, `d-firma-documento`, `d-firma-lista` y `d-firmado`. Todo con un PDF sintético.
+- **Supuestos:**
+  - El paso de firma va después de crear la orden y antes de pagar, pero la API no bloquea el pago: la entrega del kit avisa si falta firmar.
+  - La firma se ata a la inscripción y al perfil del participante.
+  - Un adulto inscrito por otra persona firma desde su propia cuenta; quien lo inscribió no puede firmar por él.
+  - Basta un apoderado activo por menor.
+  - `LEGAL_VERSION` no se subió: los textos vigentes no cambiaron, y subirla obligaría a las cuentas de la demo a aceptar otra vez.
+  - La firma dibujada se envía en 600 × 200 (hasta 60 KB) por el límite de 100 KB del cuerpo JSON.
+  - La copia por correo es un enlace de 7 días, nunca el PDF adjunto.
+  - La verificación admite 30 consultas por minuto por IP.
+  - El seed de la demo no trae documentos, así el guion no cambia; la prueba de firma agrega uno y después se reinicia la demo.
+- **Pendiente del dueño:** que el abogado revise `docs/legal/documentos-firmados.md`: la evidencia frente a la Ley 27269 y el Código Civil, y el plazo de conservación (hoy no se borra nada; propuesta: 2 o 10 años después del evento).
+
+### Bloque E: fotos por Yape directo al fotógrafo (2026-12-17, 11:40 de Lima)
+
+- **Integrado:** [minka-backend#23](https://github.com/cliffdaniel/minka-backend/pull/23) (merge `2678092d`), [minka-web#32](https://github.com/cliffdaniel/minka-web/pull/32) (merge `9a4e9cc`) y [minka-platform#37](https://github.com/cliffdaniel/minka-platform/pull/37) (merge `67b4485`) con `@minka/rules`, la documentación y las referencias.
+- **Qué cambió:** adaptador `yape-direct`, que en producción es el único: un fotógrafo con número o QR de Yape vende sus fotos sin comisión y sin que Minka toque el dinero. El comprador ve en `/pedidos/{id}` el monto exacto, el QR y el número del fotógrafo, y sube la captura con los mismos componentes de las inscripciones. La API la lee con el mismo lector de C3, movido a `shared/` y ahora con dos colas, inscripciones y fotos. El fotógrafo confirma o rechaza con motivo en «Pedidos» (`/dashboard/pedidos-fotos`), con la misma revisión de C4 (`PaymentProofReview`, extraído de `OrderReviewPanel`). Al confirmar, el pedido queda pagado, se habilitan las descargas y el libro anota la venta con comisión 0. Un fotógrafo sin Yape no vende: su álbum dice «Pronto podrás comprar estas fotos». `simulated` queda solo fuera de producción, para fotógrafos sin Yape, y así la demo sigue igual. Migración `AddPhotoYapePayments1795593000000`, que solo agrega.
+- **Verificación:** `npm run verify` 14/14 (rules 220, backend 442, web 261, mobile 574), historias 892/892, e2e 76/76 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. Prueba en el navegador de todo el flujo sobre la demo (`minka-web/tests/fotos-yape.spec.ts`); después, `npm run demo -- --reset` y guion 11/11. `/code-review`: dos hallazgos importantes, corregidos con su prueba:
+  - La venta por Yape directo sumaba al saldo por liquidar y se le podía pagar dos veces al fotógrafo. Ahora queda `paidDirect`, que cuenta como venta y no se liquida.
+  - Si el fotógrafo quitaba su Yape, el comprador ya no podía subir la captura. Ahora puede subirla igual.
+
+  En la revisión del navegador, el álbum que no se vende todavía mostraba los precios; ya no los muestra. La prueba e2e nueva fallaba con la máquina cargada porque Jest corta a los 5 s; ahora tiene 60 s.
+- **Capturas** (en `docs/cobros-firmas/capturas/`, a 390 y 1440 px), del flujo completo sobre la demo:
+  - `e-comprador-paga-con-yape`: el monto, el número y la subida;
+  - `e-comprador-captura-enviada`;
+  - `e-fotografo-pedidos`: la revisión con «Ya lo comprobé en mi Yape»;
+  - `e-comprador-fotos-listas`;
+  - `e-fotografo-ganancias`: «Cobrado por Yape», con saldo por liquidar en 0;
+  - `e-album-sin-yape`: el aviso «Pronto podrás comprar estas fotos», tomado de Storybook porque la demo corre con pagos simulados.
+- **Supuestos:**
+  - Un fotógrafo «tiene Yape» si registró el número o el QR.
+  - La comisión por Yape directo es siempre 0, aunque `MINKA_PHOTO_COMMISSION_PERCENT` diga otra cosa: Minka no cobra lo que no pasa por ella.
+  - La venta cuenta en el neto del fotógrafo, pero queda `paidDirect` y no suma al saldo por liquidar.
+  - El fotógrafo no recibe correo ni aviso en la campana al llegar una captura: la ve en «Pedidos».
+  - El super administrador no puede marcar pagado un pedido por Yape.
+  - La operación repetida se busca entre los pedidos del mismo fotógrafo. La misma imagen se busca en inscripciones y en fotos.
+  - Si el fotógrafo quita su Yape después del pedido, el comprador igual puede subir la captura de lo que ya pagó.
+- **Pendiente del dueño:** nada nuevo. La revisión del abogado sobre el uso de las capturas (bloque C) también cubre las de fotos.
+
+### Bloque F: tope de gasto de la búsqueda por selfie (2026-12-17, 11:54 de Lima)
+
+- **Integrado:** [minka-backend#24](https://github.com/cliffdaniel/minka-backend/pull/24) (merge `a3c822a1`), [minka-web#33](https://github.com/cliffdaniel/minka-web/pull/33) (merge `2cb4f10`) y [minka-platform#38](https://github.com/cliffdaniel/minka-platform/pull/38) con `@minka/rules`, la documentación, las variables y las referencias.
+- **Qué cambió:** `MINKA_FACE_MONTHLY_IMAGE_LIMIT` (5000 por mes de Lima) y `MINKA_FACE_COST_USD` (US$ 0,001), con su regla y sus pruebas en `usage-limits.ts`. `FaceImageQuota` cuenta cada imagen en `provider_usage` (servicio `face_image`) antes de llamar a Rekognition, con la misma reserva atómica del código por WhatsApp. El análisis de fotos toma solo las que caben y reserva exactamente esas; si la reserva falla, las devuelve a la cola sin gastar intentos. La búsqueda reserva una imagen y la devuelve si no llega al servicio. Al tope:
+  - los álbumes se publican igual y la búsqueda por dorsal no cambia;
+  - la galería deja de ofrecer la selfie y la API responde «La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal»;
+  - las fotos nuevas quedan en cola y se analizan el mes siguiente;
+  - el fotógrafo ve su selfie «En pausa» en el álbum, con el motivo.
+
+  Cada super administrador recibe un correo y un aviso en la campana al 80 % y al 100 %, una vez por mes cada uno. En Inicio ve las imágenes del mes con el tope y el costo estimado, marcado como estimación (`GET /api/metrics/face-images`, `ProviderCostsPanel`). Sin migración: la tabla ya existía. En `docs/despliegue.md`, la sección «Amazon Rekognition (pasos del dueño)» con la cuenta, los créditos, la región, el usuario con permisos mínimos (política IAM incluida), la alerta de presupuesto y las variables. Las variables de Rekognition y el consentimiento no cambiaron.
+- **Verificación:** `npm run verify` 14/14 (rules 225, backend 446, web 261, mobile 574), historias 894/894, e2e 77/77 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias y `docker compose config --quiet`. Después, `npm run demo -- --reset` y guion 11/11. `/code-review` encontró varios hallazgos, todos corregidos y cubiertos por pruebas:
+  - La reserva se hacía antes de tomar las fotos y podía disparar avisos de más. Ahora reserva lo que tomó.
+  - Dos reservas a la vez podían saltarse un umbral. Ahora la reserva devuelve el total.
+  - Una reserva se perdía si algo fallaba después. Ahora se devuelve.
+  - El fotógrafo seguía viendo «Activa». Ahora ve «En pausa».
+  - La galería consultaba el tope aunque ningún álbum tuviera la selfie. Ahora solo si alguno la tiene encendida.
+  - La prueba e2e no se podía repetir. Ahora sí.
+  - La tarifa podía salir con exponente. Ahora se escribe con sus decimales.
+- **Capturas** (en `docs/cobros-firmas/capturas/`, a 390 y 1440 px):
+  - `f-panel-costos` (y su `-detalle`): Inicio del super administrador en la demo, con los códigos, las imágenes de la selfie, el tope y el costo estimado;
+  - `f-panel-costos-tope`: la tarjeta al llegar al tope;
+  - `f-fotografo-selfie-en-pausa`: el álbum del fotógrafo con la selfie «En pausa» y el motivo;
+  - `f-selfie-no-disponible`: lo que ve quien busca al tope.
+
+  Las tres últimas se tomaron de Storybook, porque en la demo el tope no se alcanza.
+- **Supuestos:**
+  - Las fotos analizadas y las búsquedas comparten un solo contador, como dice el punto F.
+  - El mes es el calendario de Lima. El tope es para todo Minka, no por álbum ni por fotógrafo.
+  - En la demo y en desarrollo el adaptador `filename` también cuenta, para que el tope se pueda probar sin AWS.
+  - Una foto que el servicio no pudo analizar no cuenta. Una búsqueda que no encuentra a nadie sí cuenta, porque Rekognition la cobra igual.
+  - Al tope, el aviso al buscar es el mismo que cuando la selfie no está configurada.
+- **Pendiente del dueño:** la cuenta de AWS, los créditos, la región y la alerta de presupuesto, siguiendo [la sección nueva de despliegue](../despliegue.md#amazon-rekognition-pasos-del-dueño). La revisión del abogado de la búsqueda por selfie (datos biométricos y transferencia internacional) sigue pendiente desde antes.

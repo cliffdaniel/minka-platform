@@ -64,6 +64,9 @@ services:
       MINKA_FACE_MATCH_THRESHOLD: ${MINKA_FACE_MATCH_THRESHOLD:-}
       MINKA_FACE_SEARCH_MAX_RESULTS: ${MINKA_FACE_SEARCH_MAX_RESULTS:-}
       MINKA_FACE_WORKER_INTERVAL_MS: ${MINKA_FACE_WORKER_INTERVAL_MS:-60000}
+      # Tope de gasto de la selfie. Ver docs/despliegue.md, «Amazon Rekognition (pasos del dueño)».
+      MINKA_FACE_MONTHLY_IMAGE_LIMIT: ${MINKA_FACE_MONTHLY_IMAGE_LIMIT:-}
+      MINKA_FACE_COST_USD: ${MINKA_FACE_COST_USD:-}
       DATABASE_URL: postgresql://${POSTGRES_USER:-minka}:${POSTGRES_PASSWORD:-minka_secret}@postgres:5432/${POSTGRES_DB:-minka_db}
       # Acceso con redes sociales (opcional): cada proveedor se habilita solo con todas sus variables.
       # La API solo entrega códigos a {MINKA_SITE_URL}/auth/{proveedor}/callback y a los orígenes extra.

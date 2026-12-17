@@ -114,7 +114,7 @@ export const faceSearchMessages = {
     off: 'Este álbum no tiene búsqueda por selfie. Busca por tu número de dorsal.',
     minors: 'La búsqueda por selfie no está disponible en este evento porque tiene categorías de menores de edad. Busca por tu número de dorsal.',
     expired: 'La búsqueda por selfie de este álbum ya no está disponible: sus datos faciales se borraron. Busca por tu número de dorsal.',
-    unavailable: 'La búsqueda por selfie no está disponible por ahora. Busca por tu número de dorsal.',
+    unavailable: 'La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal.',
     limit: 'Hiciste muchas búsquedas en este álbum. Vuelve a intentarlo en una hora o busca por tu número de dorsal.',
     noFace: 'No encontramos un rostro en tu selfie. Prueba con otra foto, de frente y con buena luz.',
     invalidImage: 'La selfie debe ser una foto JPEG, PNG o WebP.',
@@ -187,4 +187,5 @@ export const faceSearchBlockedMessages = {
     minors: 'La búsqueda por selfie está bloqueada en este álbum: el evento tiene categorías de menores de 18 años. Queda apagada hasta que Minka lo decida; la búsqueda por dorsal sigue disponible.',
     expired: 'Ya pasó el plazo de conservación de los datos faciales de este evento: la búsqueda por selfie no se puede encender.',
     unavailable: 'La búsqueda por selfie todavía no está disponible en Minka.',
+    paused: 'En pausa hasta el próximo mes: Minka llegó a su tope mensual de imágenes. Las fotos nuevas se analizarán entonces; la búsqueda por dorsal sigue igual.',
 } as const;
