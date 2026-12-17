@@ -84,10 +84,17 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Acceso con Apple. La llave `.p8` va en una línea con `\n` | No | `<id>` |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | Acceso con Strava | No | `<id>` |
 | `GARMIN_CLIENT_ID`, `GARMIN_CLIENT_SECRET` | Acceso con Garmin (requiere aprobación de Garmin) | No | `<id>` |
-| `MINKA_PHONE_CODE_SENDER` | Entrar con celular: `log` o `webhook` ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)). Con `log` en producción no hay canales y el botón «Celular» dice «Pronto podrás entrar con tu celular» | No (`log`) | `webhook` |
+| `MINKA_PHONE_CODE_SENDER` | Entrar con celular: `log`, `meta` (WhatsApp Cloud API) o `webhook` ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)). Con `log` en producción no hay canales y el botón «Celular» dice «Pronto podrás entrar con tu celular» | No (`log`) | `webhook` |
 | `MINKA_PHONE_CODE_WEBHOOK_URL` | Dirección HTTPS que recibe cada código para enviarlo por SMS o WhatsApp | Con `webhook` | `https://mensajes.tu-dominio/otp` |
 | `MINKA_PHONE_CODE_WEBHOOK_TOKEN` | Secreto que la API manda como `Authorization: Bearer` | Con `webhook` | `<secreto>` |
 | `MINKA_PHONE_CODE_CHANNELS` | Canales que ofrece el proveedor, separados por comas: `whatsapp`, `sms` | No (los dos) | `whatsapp,sms` |
+| `MINKA_META_WA_TOKEN` | Token del usuario del sistema de Meta con el permiso `whatsapp_business_messaging` ([WhatsApp con Meta](#whatsapp-con-meta-pasos-del-dueño)) | Con `meta` | `<secreto>` |
+| `MINKA_META_WA_PHONE_NUMBER_ID` | Identificador del número de WhatsApp de Minka en Meta (no es el número) | Con `meta` | `123456789012345` |
+| `MINKA_META_WA_TEMPLATE` | Nombre de la plantilla de autenticación aprobada | Con `meta` | `minka_codigo` |
+| `MINKA_META_WA_TEMPLATE_LANG` | Idioma de la plantilla | No (`es`) | `es` |
+| `MINKA_META_GRAPH_VERSION` | Versión de la Graph API de Meta | No (`v27.0`) | `v27.0` |
+| `MINKA_PHONE_CODE_DAILY_LIMIT` | Códigos por día para todo Minka (cada uno lo paga Minka). Al llegar, «Por hoy no podemos enviar más códigos…» y un aviso al super administrador | No (300) | `300` |
+| `MINKA_PHONE_CODE_COST_PEN` | Tarifa estimada por código en soles, para las métricas del super administrador | No (0.10) | `0.10` |
 | `MINKA_SEED_PASSWORD` | Solo para `npm run seed:demo`, que no corre en producción | No | — |
 
 ### Web
@@ -263,16 +270,32 @@ El adaptador SMTP sirve con cualquier proveedor: cambiar de proveedor es cambiar
 
 ## Entrar con celular (SMS y WhatsApp)
 
-La API envía los códigos de un solo uso (6 dígitos, 10 minutos, 5 intentos) por el puerto `OneTimeCodeSender`, con dos adaptadores según `MINKA_PHONE_CODE_SENDER`:
+La API envía los códigos de un solo uso (6 dígitos, 10 minutos, 5 intentos) por el puerto `OneTimeCodeSender`, con tres adaptadores según `MINKA_PHONE_CODE_SENDER`:
 
 | Valor | Uso |
 | --- | --- |
 | `log` (por defecto) | Fuera de producción escribe el código en el log, con el número enmascarado (`+51 9•• ••• 123`), para probar sin proveedor. En producción no escribe ni envía nada: `GET /api/auth/phone` responde `available: false` y la web muestra «Pronto podrás entrar con tu celular». |
+| `meta` | **El elegido por el dueño (2026-12-17).** Envía por la WhatsApp Cloud API de Meta (`POST https://graph.facebook.com/<versión>/<MINKA_META_WA_PHONE_NUMBER_ID>/messages` con `Authorization: Bearer <MINKA_META_WA_TOKEN>`) un mensaje `template` con la plantilla de autenticación `MINKA_META_WA_TEMPLATE`; el código va en el cuerpo y en el botón «Copiar código». El único canal es WhatsApp (la web no ofrece SMS). Si Meta responde un error, la persona ve «No pudimos enviar el código…» y el log lleva solo el código de error de Meta. Si falta una variable, avisa en el log sin mostrar valores y queda en `log`. Pasos para el dueño en [WhatsApp con Meta](#whatsapp-con-meta-pasos-del-dueño). |
 | `webhook` | Por cada código hace `POST` a `MINKA_PHONE_CODE_WEBHOOK_URL` con `Authorization: Bearer <MINKA_PHONE_CODE_WEBHOOK_TOKEN>` y el cuerpo JSON `{ "to": "+51987654321", "channel": "whatsapp" \| "sms", "message": "Tu código de Minka es 123456. Vence en 10 minutos. No lo compartas con nadie." }`. Cualquier respuesta 2xx es un envío correcto; otra, o 10 s sin respuesta, es una falla (la persona ve «No pudimos enviar el código…» y el código queda anulado). En producción la dirección debe ser `https://`. Si falta una variable, la API avisa en el log y queda en `log`. |
 
-El proveedor de SMS o WhatsApp **no está elegido ni contratado** (decisión del dueño). El adaptador `webhook` no depende de ninguno: se conecta con un puente pequeño (o una función del proveedor) que traduzca ese JSON a su API, así que cambiar de proveedor es cambiar las variables. WhatsApp exige una plantilla de mensaje de autenticación aprobada por Meta en la cuenta del proveedor.
+El dueño eligió **Meta (WhatsApp Cloud API)** el 2026-12-17; no hay SMS. La cuenta de Meta **todavía no está creada**: hasta que el dueño siga los pasos de abajo, producción no ofrece el celular. El adaptador `webhook` queda para un proveedor intermedio si algún día hace falta.
+
+**Tope de gasto.** Cada código lo paga Minka (≈ S/ 0,10 en el Perú, tarifa de Meta para mensajes de autenticación desde el 1 de octubre de 2026). Se cuentan los códigos que salen cada día de Lima en la tabla `provider_usage`, y al llegar a `MINKA_PHONE_CODE_DAILY_LIMIT` (300 por defecto, en total para todo Minka) la API responde 429 con «Por hoy no podemos enviar más códigos; entra con tu correo o con Google» y no envía nada. La primera vez del día avisa a cada super administrador con un correo y un aviso en la campana. Un envío que falla no cuenta, y con el adaptador `log` (desarrollo) no se cuenta nada: no envía ni cuesta. En Inicio, el super administrador ve los códigos del mes y su costo estimado (`GET /api/metrics/phone-codes`, con `MINKA_PHONE_CODE_COST_PEN`): es una estimación, no la factura de Meta.
 
 Nunca van al log un código (salvo con `log` fuera de producción), su hash ni un número completo. Los códigos se guardan con bcrypt en `phone_sign_in_challenges`; los límites (5 códigos por número cada hora, uno cada 30 segundos y 10 pedidos por minuto por IP del cliente) se cuentan en la base, así que valen con varias instancias de la API, salvo el de IP.
+
+### WhatsApp con Meta (pasos del dueño)
+
+Nada de esto lo hace el agente: son cuentas y pagos de Minka.
+
+1. **Empresa en Meta Business.** Crear (o usar) la cuenta comercial de Minka en https://business.facebook.com y completar la verificación de la empresa (Configuración del negocio → Centro de seguridad → Verificación). Sin verificar, Meta limita cuántos mensajes se pueden enviar.
+2. **Número de Minka.** En WhatsApp Manager, agregar un número de celular que no esté usando la app de WhatsApp (o darlo de baja ahí primero), verificarlo con un código y anotar su **Phone number ID** (no es el número): va en `MINKA_META_WA_PHONE_NUMBER_ID`.
+3. **Plantilla de autenticación.** WhatsApp Manager → Plantillas → Crear → categoría **Autenticación**, idioma **Español**, entrega «Copiar código». El cuerpo lo fija Meta; en español queda así: «Tu código de verificación es *{{1}}*. Por tu seguridad, no lo compartas.», con el pie «Este código caduca en 10 minutos.» (activar el aviso de seguridad y el vencimiento de 10 minutos, el mismo de Minka) y el botón «Copiar código». Nombre sugerido: `minka_codigo`. Esperar a que quede **Aprobada**; su nombre va en `MINKA_META_WA_TEMPLATE` y su idioma (`es`) en `MINKA_META_WA_TEMPLATE_LANG`.
+4. **Token.** Configuración del negocio → Usuarios del sistema → crear uno (rol Administrador), asignarle la app y la cuenta de WhatsApp con control total, y generar un token **sin vencimiento** con los permisos `whatsapp_business_messaging` y `whatsapp_business_management`. Va en `MINKA_META_WA_TOKEN`; guárdalo solo en las variables del hosting.
+5. **Medio de pago.** En WhatsApp Manager → Configuración de pagos, agregar una tarjeta: Meta cobra cada mensaje de autenticación (≈ S/ 0,10 en el Perú). Sin medio de pago, Meta rechaza los envíos después de los gratuitos.
+6. **Variables.** `MINKA_PHONE_CODE_SENDER=meta` y las de arriba. Opcionales: `MINKA_PHONE_CODE_DAILY_LIMIT` (300), `MINKA_PHONE_CODE_COST_PEN` (0.10) y `MINKA_META_GRAPH_VERSION`. Al arrancar, la API avisa en el log si falta alguna (sin mostrar valores) y, mientras falte, el botón «Celular» dice «Pronto podrás entrar con tu celular». Probar entrando con un celular propio.
+
+**Subir la versión de la Graph API.** El código usa `v27.0` (la vigente el 2026-12-17; Meta mantiene cada versión unos dos años, ver https://developers.facebook.com/docs/graph-api/changelog). Para cambiarla basta `MINKA_META_GRAPH_VERSION=v28.0` y reiniciar la API; si Meta cambia el formato del mensaje, se ajusta `minka-backend/src/modules/auth/infrastructure/meta-one-time-code-sender.ts` (el enlace a la documentación está en ese archivo) y se cambia `DEFAULT_META_GRAPH_VERSION`.
 
 ## CI
 
@@ -302,5 +325,6 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 11. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
 12. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
 13. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://tu-dominio/auth/<proveedor>/callback`.
-14. **Venta de fotos (Bloque E2):** la comisión ya está decidida (0 % desde el 2026-12-17; `MINKA_PHOTO_COMMISSION_PERCENT` la cambia), el proveedor de cobro (hoy no hay: los pedidos quedan pendientes), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
-15. **Búsqueda por selfie (Bloque E3):** si se usa y con qué proveedor y región ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (hoy la selfie queda apagada y bloqueada) y cuánto se guardan los registros de búsquedas y de borrados.
+14. **WhatsApp con Meta:** empresa verificada, número, plantilla de autenticación aprobada, token del usuario del sistema y medio de pago ([pasos](#whatsapp-con-meta-pasos-del-dueño)).
+15. **Venta de fotos (Bloque E2):** la comisión ya está decidida (0 % desde el 2026-12-17; `MINKA_PHOTO_COMMISSION_PERCENT` la cambia), el proveedor de cobro (hoy no hay: los pedidos quedan pendientes), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
+16. **Búsqueda por selfie (Bloque E3):** si se usa y con qué proveedor y región ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (hoy la selfie queda apagada y bloqueada) y cuánto se guardan los registros de búsquedas y de borrados.

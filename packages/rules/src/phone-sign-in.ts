@@ -78,7 +78,8 @@ export type PhoneSignInProblem =
     | 'unavailable'
     | 'send_failed'
     | 'sign_up_expired'
-    | 'email_in_use';
+    | 'email_in_use'
+    | 'daily_limit';
 
 export const phoneSignInMessages: Record<PhoneSignInProblem, string> = {
     invalid_phone: 'Ingresa un celular peruano de 9 dígitos que empiece con 9.',
@@ -96,6 +97,7 @@ export const phoneSignInMessages: Record<PhoneSignInProblem, string> = {
     sign_up_expired: 'El registro venció. Vuelve a pedir un código.',
     email_in_use:
         'Ya existe una cuenta con ese correo. Si es tuya, entra con ella y agrega tu celular en «Mi cuenta»; si no, escribe otro correo o déjalo vacío.',
+    daily_limit: 'Por hoy no podemos enviar más códigos; entra con tu correo o con Google.',
 };
 
 /** «El código no es correcto. Te quedan 3 intentos.» */
