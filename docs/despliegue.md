@@ -379,6 +379,30 @@ No despliega ni publica imágenes. Los submódulos son privados, así que el che
 
 Las historias de Storybook (`npm run test:stories` en la web) no están en el CI: necesitan Playwright con navegador y se siguen corriendo localmente.
 
+## Private beta (beta-launch, December 2026)
+
+Written in English (owner's language rule of December 17). The private beta runs on **Vercel** (web) and **Render** (API, Docker), with **Neon** (PostgreSQL 16) and **Cloudflare R2** (files). The owner's checklist and the values to hand over are in [beta-launch/OWNER_SETUP.md](beta-launch/OWNER_SETUP.md).
+
+### Beta gate
+
+| Variable | Where | What it does |
+| --- | --- | --- |
+| `MINKA_BETA_MODE` | API and web | `true` turns the private beta on: the gate, the banner «Versión beta de demostración. Los datos pueden cambiar.», `noindex` everywhere and `robots.txt` with `Disallow: /`. Off by default |
+| `MINKA_BETA_ACCESS_CODE` | API and web | The code guests type once per browser (8 to 64 characters, case sensitive). Required with `MINKA_BETA_MODE=true`: neither the API nor the web starts in production without it. Changing it signs every browser out |
+
+- **Web:** `minka-web/proxy.ts` sends every page, public ones included (`/verificar`, photos, events), to `/beta?volver=<path>` until the browser has the `minka_beta` cookie: httpOnly, `SameSite=Lax`, `Secure` in production, signed with HMAC-SHA256 under a key derived from `MINKA_PROXY_KEY` and the code, valid for 30 days. Requests that are not pages (server actions, uploads, `/media/...`) get 401. Open without the code: `/beta`, `/health`, `/robots.txt` and the static files. Every response carries `X-Robots-Tag: noindex, nofollow`.
+- **Code check:** the web calls `POST /api/beta-access`, which compares the code in constant time and allows 10 tries per client IP every 10 minutes (the IP the web signs with `MINKA_PROXY_KEY`). The code never goes to a log.
+- **API:** with the beta on, every call without the web's `X-Minka-Proxy-Key` gets 403 «Esta beta es privada: entra desde la web con el código de acceso.», public endpoints included. Only `GET /api/health` stays open for Render's health check. The mobile app cannot use the beta API (out of scope).
+- **Build time too:** pages Next prerenders as static content keep the environment of the build, so `MINKA_BETA_MODE` and `MINKA_BETA_ACCESS_CODE` must also be set when building (Vercel does it: `vercel pull` brings the Production variables to `vercel build`). The gate itself runs on every request in `proxy.ts`.
+- **Images:** the browser never calls the API. Public logos and watermarked photos go through the web at `/media/...` (`app/media/[...path]/route.ts`), which only serves `organizers|photographers/<id>/logo` and `photos/<id>/thumb|preview`; in the beta they are `Cache-Control: private` so Vercel's CDN keeps nothing.
+
+### Hosts and promotion
+
+- **API on Render:** blueprint [`render.yaml`](../render.yaml): Docker from `minka-backend/Dockerfile`, health check `/api/health`, **auto deploy off**, plan Standard while photos are imported (Starter afterwards). Migrations run on start as always. Secrets are typed in Render's dashboard (`sync: false`), never in the blueprint.
+- **Web on Vercel:** deployed from this computer with the CLI, because the submodules are private and so that nothing deploys on its own (`minka-web/vercel.json` turns Git deploys off). Project Root Directory `minka-web`, Node 22. Variables in Vercel (Production): `NEXT_PUBLIC_API_URL` (Render URL), `MINKA_SITE_URL` (the `*.vercel.app` URL), `MINKA_PROXY_KEY` (same as the API), `MINKA_BETA_MODE=true`, `MINKA_BETA_ACCESS_CODE` and `MINKA_CONTACT_EMAIL` (optional).
+- **Manual promotion:** `scripts/beta/deploy-web.sh` builds and uploads a production deployment without the beta domain and prints its URL; `node scripts/beta/smoke.mjs <that url> <api url>` runs the automatic checks; `scripts/beta/promote.sh` backs up the database, calls Render's deploy hook, waits for `/api/health` and runs `vercel promote`. `scripts/beta/promotion-window.mjs` refuses from Friday, December 18 at 18:00 to Sunday the 20th (Lima) unless `MINKA_PROMOTE_OWNER_OK=1`, which only the owner's request in chat justifies.
+- **Production safety:** `NODE_ENV=production`, SMTP, Meta and R2 as in the blueprint, no `simulated` payments (the API refuses to start with it). `seed:demo` refuses to run with `MINKA_BETA_MODE=true`; the beta has its own idempotent seed (`seed:beta`, block F).
+
 ## Pendientes que dependen del dueño
 
 Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real, salvo los marcados como opcionales.

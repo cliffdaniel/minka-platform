@@ -259,6 +259,18 @@ When closing each block, record:
 - photo counts per event;
 - assumptions and pending items.
 
+### Block A, owner's setup checklist (2026-12-17)
+
+- [OWNER_SETUP.md](OWNER_SETUP.md) and the template [env-beta.example](env-beta.example): one section per service (Vercel Hobby, Render Standard then Starter, Neon Free, Cloudflare R2, a dedicated Gmail with an app password, Meta's test number, Rekognition with a budget alert) and exactly which values go in `.env.beta`.
+- **Pending (owner):** create the accounts and `.env.beta`. On December 17 there is no `.env.beta`, so nothing can be deployed yet.
+
+### Block B, deploy pipeline and private beta gate (2026-12-17)
+
+- **What:** `MINKA_BETA_MODE` and `MINKA_BETA_ACCESS_CODE` (rules in `@minka/rules` `beta.ts`, with `BRAND_NAME`); gate page `/beta` and `minka-web/proxy.ts`; signed httpOnly cookie for 30 days; `POST /api/beta-access` (10 tries per IP every 10 minutes); the API refuses every call without the web's proxy key except `/api/health`; images through `/media/...`; `robots.txt` disallows everything and `noindex` everywhere; banner on every page; `render.yaml`, `minka-web/vercel.json`, `scripts/beta/` (deploy, smoke test, screenshots, promotion with the demo freeze); `seed:demo` refuses the beta.
+- **Verification:** `npm run verify` 14/14 (rules 230, backend 447, web 275, mobile 574); backend e2e 83/83 in 26 suites on a throwaway database (new `test/beta-gate.e2e-spec.ts`: gate on and off, wrong code, case, limit per IP, API rejecting ungated calls); `db:check` OK; stories pass; `scripts/beta/smoke.mjs` 7/7 against a local beta (API on 4100, `next start` on 3200); screenshots at 390 and 1440 px of the gate, the home page, events and sign-in in `docs/beta-launch/screenshots/` (outside Git); `/code-review`: four findings fixed (backup step of the promotion without R2, open redirect through `volver` with a tab, a code with spaces that could never be typed, Vercel CLI folder).
+- **Also fixed:** the «Saltar al contenido» skip link showed 7 px at the top of public pages.
+- **Assumptions:** the web deploys with the Vercel CLI from this computer (Vercel's Git integration does not clone private submodules); Render clones them through its GitHub app. Neither was tried: there are no accounts yet.
+
 ## L. Decisions waiting for the owner
 
 The agent uses the default until the owner answers in chat:

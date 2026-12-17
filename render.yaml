@@ -1,0 +1,87 @@
+# Render blueprint for the private beta API (docs/beta-launch/OWNER_SETUP.md).
+# No secrets here: every `sync: false` value is typed in Render's dashboard by the owner or the agent.
+# Auto deploy is off: the API only changes when scripts/beta/promote.sh calls the deploy hook after
+# the smoke test (docs/beta-launch/INSTRUCTIONS.md, block I).
+services:
+  - type: web
+    name: minka-beta-api
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./minka-backend/Dockerfile
+    dockerContext: .
+    autoDeploy: false
+    branch: main
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: MINKA_BETA_MODE
+        value: "true"
+      - key: MINKA_BETA_ACCESS_CODE
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: MINKA_SITE_URL
+        sync: false
+      - key: MINKA_PROXY_KEY
+        sync: false
+      - key: MINKA_DOWNLOAD_SECRET
+        sync: false
+      - key: MINKA_ADMIN_PASSWORD
+        sync: false
+      - key: MINKA_STORAGE_PROVIDER
+        value: s3
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_FORCE_PATH_STYLE
+        value: "true"
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: MINKA_MAIL_PROVIDER
+        value: smtp
+      - key: MINKA_MAIL_FROM
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MINKA_PHONE_CODE_SENDER
+        value: meta
+      - key: MINKA_META_WA_TOKEN
+        sync: false
+      - key: MINKA_META_WA_PHONE_NUMBER_ID
+        sync: false
+      - key: MINKA_META_WA_TEMPLATE
+        sync: false
+      - key: MINKA_PHONE_CODE_CHANNELS
+        value: whatsapp
+      - key: MINKA_WHATSAPP_NOTICES
+        value: meta
+      - key: MINKA_BIB_READER
+        value: rekognition
+      - key: MINKA_FACE_SEARCH
+        value: none
+      - key: REKOGNITION_REGION
+        sync: false
+      - key: REKOGNITION_ACCESS_KEY_ID
+        sync: false
+      - key: REKOGNITION_SECRET_ACCESS_KEY
+        sync: false
+      - key: MINKA_FACE_COLLECTION_PREFIX
+        value: minka-beta
+      - key: MINKA_PAYMENT_PROOF_READER
+        value: tesseract

@@ -168,3 +168,7 @@ imports/peru-trail-series/*
 !imports/peru-trail-series/README.md
 .env.beta
 docs/beta-launch/screenshots/
+
+# Beta deploys from this computer (scripts/beta): staged Vercel URL and Vercel link
+.vercel-staged-url
+.vercel

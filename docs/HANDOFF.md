@@ -1,8 +1,14 @@
 # Handoff entre agentes
 
-Última actualización: 2026-12-17, Claude Code (cobros con Yape, firmas, WhatsApp y fotos sin comisión, en curso).
+Last update: 2026-12-17, Claude Code (private online beta with the Perú Trail Series events, in progress).
 
-## Última tarea
+## Current task: private online beta (beta-launch)
+**Private beta with the Perú Trail Series 2026 events** (2026-12-17, in progress; branch `feat/beta-launch` in the platform, backend and web). Instructions, owner's decisions and the per-block work log in [docs/beta-launch/INSTRUCTIONS.md](beta-launch/INSTRUCTIONS.md); run with `/beta-launch`. Tag `pre-beta-launch` in each merged repo marks the state before the first merge. Written in English (owner's language rule of December 17).
+
+- **Block A:** [OWNER_SETUP.md](beta-launch/OWNER_SETUP.md) and `env-beta.example`. No `.env.beta` yet: nothing is deployed.
+- **Block B, beta gate:** `@minka/rules` `beta.ts` (`isBetaMode`, `BRAND_NAME`, gate copy, limits). Web: `minka-web/proxy.ts`, `/beta`, `src/infrastructure/beta/beta-access.ts` (signed cookie, `safeReturnPath`), `BetaBanner` in the root layout, `app/robots.ts`, `/media/...` for API images (`apiAssetUrl` now returns `/media/...`), `serverApiFetch` and `proxyKeyHeaders`: **every server call to the API carries `X-Minka-Proxy-Key`; a new raw `fetch` to the API must use `serverApiFetch`.** API: `betaGate` middleware in `configureApp`, `BetaModule` with `POST /api/beta-access`. **Contract (for Mobile):** with the beta on, the API refuses the app (403); with it off, nothing changes.
+
+## Previous task
 **Cobros con Yape, firma de documentos, código por WhatsApp y fotos sin comisión** (2026-12-17, en curso; rama `feat/cobros-firmas` en plataforma, backend y web). Instrucciones, decisiones del dueño y bitácora por bloque en [docs/cobros-firmas/INSTRUCCIONES.md](cobros-firmas/INSTRUCCIONES.md). Se lanza con `/cobros-firmas`. Etiqueta `pre-cobros-firmas` en cada repo con el estado anterior al primer merge.
 
 - **Bloque A, fotos sin comisión:** `DEFAULT_PHOTO_COMMISSION_PERCENT = 0` en `@minka/rules` y `photoCommissionNotice(percent)` («Minka no cobra comisión: recibes el 100 % de cada venta.»). `GET /api/metrics/photographer` y `GET /api/photo-earnings` suman `commissionPercent` (la vigente): el panel del fotógrafo y sus ganancias muestran el aviso según ese valor. Los pedidos guardan su porcentaje; los de antes conservan el suyo (prueba e2e cambiando la variable a mitad del pedido). **Contrato (para Mobile):** solo un campo nuevo en esas dos respuestas.
