@@ -331,7 +331,7 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 
 ### Bloque E: fotos por Yape directo al fotógrafo (2026-12-17, 11:40 de Lima)
 
-- **Integrado:** [minka-backend#23](https://github.com/cliffdaniel/minka-backend/pull/23) (merge `2678092d`), [minka-web#32](https://github.com/cliffdaniel/minka-web/pull/32) (merge `9a4e9cc`) y el PR de la plataforma con `@minka/rules`, la documentación y las referencias.
+- **Integrado:** [minka-backend#23](https://github.com/cliffdaniel/minka-backend/pull/23) (merge `2678092d`), [minka-web#32](https://github.com/cliffdaniel/minka-web/pull/32) (merge `9a4e9cc`) y [minka-platform#37](https://github.com/cliffdaniel/minka-platform/pull/37) (merge `67b4485`) con `@minka/rules`, la documentación y las referencias.
 - **Qué cambió:** adaptador `yape-direct`, que en producción es el único: un fotógrafo con número o QR de Yape vende sus fotos sin comisión y sin que Minka toque el dinero. El comprador ve en `/pedidos/{id}` el monto exacto, el QR y el número del fotógrafo, y sube la captura con los mismos componentes de las inscripciones. La API la lee con el mismo lector de C3, movido a `shared/` y ahora con dos colas, inscripciones y fotos. El fotógrafo confirma o rechaza con motivo en «Pedidos» (`/dashboard/pedidos-fotos`), con la misma revisión de C4 (`PaymentProofReview`, extraído de `OrderReviewPanel`). Al confirmar, el pedido queda pagado, se habilitan las descargas y el libro anota la venta con comisión 0. Un fotógrafo sin Yape no vende: su álbum dice «Pronto podrás comprar estas fotos». `simulated` queda solo fuera de producción, para fotógrafos sin Yape, y así la demo sigue igual. Migración `AddPhotoYapePayments1795593000000`, que solo agrega.
 - **Verificación:** `npm run verify` 14/14 (rules 220, backend 442, web 261, mobile 574), historias 892/892, e2e 76/76 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. Prueba en el navegador de todo el flujo sobre la demo (`minka-web/tests/fotos-yape.spec.ts`); después, `npm run demo -- --reset` y guion 11/11. `/code-review`: dos hallazgos importantes, corregidos con su prueba:
   - La venta por Yape directo sumaba al saldo por liquidar y se le podía pagar dos veces al fotógrafo. Ahora queda `paidDirect`, que cuenta como venta y no se liquida.
@@ -354,3 +354,36 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
   - La operación repetida se busca entre los pedidos del mismo fotógrafo. La misma imagen se busca en inscripciones y en fotos.
   - Si el fotógrafo quita su Yape después del pedido, el comprador igual puede subir la captura de lo que ya pagó.
 - **Pendiente del dueño:** nada nuevo. La revisión del abogado sobre el uso de las capturas (bloque C) también cubre las de fotos.
+
+### Bloque F: tope de gasto de la búsqueda por selfie (2026-12-17, 11:54 de Lima)
+
+- **Integrado:** [minka-backend#24](https://github.com/cliffdaniel/minka-backend/pull/24) (merge `a3c822a1`), [minka-web#33](https://github.com/cliffdaniel/minka-web/pull/33) (merge `2cb4f10`) y [minka-platform#38](https://github.com/cliffdaniel/minka-platform/pull/38) con `@minka/rules`, la documentación, las variables y las referencias.
+- **Qué cambió:** `MINKA_FACE_MONTHLY_IMAGE_LIMIT` (5000 por mes de Lima) y `MINKA_FACE_COST_USD` (US$ 0,001), con su regla y sus pruebas en `usage-limits.ts`. `FaceImageQuota` cuenta cada imagen en `provider_usage` (servicio `face_image`) antes de llamar a Rekognition, con la misma reserva atómica del código por WhatsApp. El análisis de fotos toma solo las que caben y reserva exactamente esas; si la reserva falla, las devuelve a la cola sin gastar intentos. La búsqueda reserva una imagen y la devuelve si no llega al servicio. Al tope:
+  - los álbumes se publican igual y la búsqueda por dorsal no cambia;
+  - la galería deja de ofrecer la selfie y la API responde «La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal»;
+  - las fotos nuevas quedan en cola y se analizan el mes siguiente;
+  - el fotógrafo ve su selfie «En pausa» en el álbum, con el motivo.
+
+  Cada super administrador recibe un correo y un aviso en la campana al 80 % y al 100 %, una vez por mes cada uno. En Inicio ve las imágenes del mes con el tope y el costo estimado, marcado como estimación (`GET /api/metrics/face-images`, `ProviderCostsPanel`). Sin migración: la tabla ya existía. En `docs/despliegue.md`, la sección «Amazon Rekognition (pasos del dueño)» con la cuenta, los créditos, la región, el usuario con permisos mínimos (política IAM incluida), la alerta de presupuesto y las variables. Las variables de Rekognition y el consentimiento no cambiaron.
+- **Verificación:** `npm run verify` 14/14 (rules 225, backend 446, web 261, mobile 574), historias 894/894, e2e 77/77 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias y `docker compose config --quiet`. Después, `npm run demo -- --reset` y guion 11/11. `/code-review` encontró varios hallazgos, todos corregidos y cubiertos por pruebas:
+  - La reserva se hacía antes de tomar las fotos y podía disparar avisos de más. Ahora reserva lo que tomó.
+  - Dos reservas a la vez podían saltarse un umbral. Ahora la reserva devuelve el total.
+  - Una reserva se perdía si algo fallaba después. Ahora se devuelve.
+  - El fotógrafo seguía viendo «Activa». Ahora ve «En pausa».
+  - La galería consultaba el tope aunque ningún álbum tuviera la selfie. Ahora solo si alguno la tiene encendida.
+  - La prueba e2e no se podía repetir. Ahora sí.
+  - La tarifa podía salir con exponente. Ahora se escribe con sus decimales.
+- **Capturas** (en `docs/cobros-firmas/capturas/`, a 390 y 1440 px):
+  - `f-panel-costos` (y su `-detalle`): Inicio del super administrador en la demo, con los códigos, las imágenes de la selfie, el tope y el costo estimado;
+  - `f-panel-costos-tope`: la tarjeta al llegar al tope;
+  - `f-fotografo-selfie-en-pausa`: el álbum del fotógrafo con la selfie «En pausa» y el motivo;
+  - `f-selfie-no-disponible`: lo que ve quien busca al tope.
+
+  Las tres últimas se tomaron de Storybook, porque en la demo el tope no se alcanza.
+- **Supuestos:**
+  - Las fotos analizadas y las búsquedas comparten un solo contador, como dice el punto F.
+  - El mes es el calendario de Lima. El tope es para todo Minka, no por álbum ni por fotógrafo.
+  - En la demo y en desarrollo el adaptador `filename` también cuenta, para que el tope se pueda probar sin AWS.
+  - Una foto que el servicio no pudo analizar no cuenta. Una búsqueda que no encuentra a nadie sí cuenta, porque Rekognition la cobra igual.
+  - Al tope, el aviso al buscar es el mismo que cuando la selfie no está configurada.
+- **Pendiente del dueño:** la cuenta de AWS, los créditos, la región y la alerta de presupuesto, siguiendo [la sección nueva de despliegue](../despliegue.md#amazon-rekognition-pasos-del-dueño). La revisión del abogado de la búsqueda por selfie (datos biométricos y transferencia internacional) sigue pendiente desde antes.
