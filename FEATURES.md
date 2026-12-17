@@ -590,6 +590,14 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 - **Event page (web):** a description with several paragraphs shows the first under the title and the rest in «Sobre el evento», with clickable `https://` links.
 - **Safety:** `seed:demo` refuses a database with imported events.
 
+## Photo import and bulk bib confirmation (Backend and Web, beta-launch block D)
+
+- **Script:** `scripts/beta/import-album-photos.sh <event-slug> [--apply] [--confirm-high-confidence]` (platform) or `npm run beta:import-photos` (backend). Photos only from the owner's `imports/peru-trail-series/photos/<slug>/` (outside Git). Same steps as the upload screen; resumable by file hash; stops at the monthly Rekognition cap and reports what is left.
+- **Photographer:** «Fotografía oficial Perú Trail Series» (or the `credits.json` name once the owner approves B5), without Yape: the gallery shows «Pronto podrás comprar estas fotos». Album «Fotos oficiales», published.
+- **Bulk confirmation:** «Confirmar sugerencias con confianza alta» in the album panel confirms the bib suggestions read with confidence at or above `MINKA_BIB_AUTOCONFIRM_CONFIDENCE` (0.95); they become searchable and the rest stay suggested.
+- **Rekognition cap:** reading bibs uses the same monthly image cap as selfie search (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`); at the cap, new photos stay without suggestions.
+- **Album panel:** explains that selfie search is blocked on events with minors and that bib search still works.
+
 ## Endpoints
 
 | Endpoint | Acceso y comportamiento |
@@ -597,6 +605,7 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 | `POST /api/auth/register` | Público. Cuerpo `{ name, email, password, legalVersion }`. Crea una cuenta de deportista (rol `athlete`), guarda la aceptación de los textos legales e inicia su sesión. 400 sin `legalVersion` o con una versión que no es la vigente. |
 | `POST /api/auth/login` | Público. Valida credenciales y devuelve una sesión con el rol. |
 | `GET /api/health` | Público, sin datos personales. 200 si PostgreSQL contesta y el almacenamiento de archivos acepta escrituras; 503 con el componente caído. Lo usa el `HEALTHCHECK` de la imagen. |
+| `POST /api/albums/{id}/bibs/confirm-high-confidence` | Photographer who owns the album. Confirms the suggestions at or above `MINKA_BIB_AUTOCONFIRM_CONFIDENCE` on ready photos not yet reviewed. 200 `{ bibs, photos, threshold }`; 403 organizer or super admin; 404 not found. |
 | `POST /api/beta-access` | Only with `MINKA_BETA_MODE=true` and only from the web server. Body `{ code }`. 204 when the code is right, 401 wrong or empty, 404 with the beta off, 429 after 10 tries per IP in 10 minutes. |
 | `GET /media/{organizers\|photographers}/{id}/logo` and `GET /media/photos/{id}/{thumb\|preview}` (web) | The API's public images served through the web (`private` cache in the beta); anything else is 404. |
 | `GET /health` (web) | Público. 200 `{ status: 'ok' }` sin consultar la API; chequeo del contenedor de la web. |

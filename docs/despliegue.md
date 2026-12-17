@@ -407,6 +407,10 @@ Written in English (owner's language rule of December 17). The private beta runs
 
 After the first API deploy has run the migrations, from the owner's computer: `scripts/beta/import-peru-trail-series.sh` (dry run) and then `--apply`. It uses `BETA_DATABASE_URL`, `BETA_PTS_ORGANIZER_EMAIL`, `BETA_DEMO_PASSWORD` and the `S3_*` values from `.env.beta` (`MINKA_STORAGE_PROVIDER=s3` so a logo lands in R2), never starts the API's workers and can be run again. Details in [`imports/peru-trail-series/README.md`](../imports/peru-trail-series/README.md).
 
+### Importing photos
+
+`scripts/beta/import-album-photos.sh <event-slug>` (dry run) and then `--apply` (add `--confirm-high-confidence` to confirm bibs read at 0.95 or more). It needs `BETA_PTS_PHOTOGRAPHER_EMAIL`, the `S3_*` and `REKOGNITION_*` values in `.env.beta`. It runs on the owner's computer: batches of 20 originals (`--batch`, at most about 0.5 GB in memory), processed one at a time, so the API instance's memory is not involved. Each photo uses one Rekognition image of the monthly cap (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search); four events of about 2000 photos need two months, or a higher cap approved by the owner. Re-running is safe.
+
 ## Pendientes que dependen del dueño
 
 Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real, salvo los marcados como opcionales.

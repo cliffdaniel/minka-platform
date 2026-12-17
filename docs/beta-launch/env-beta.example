@@ -41,6 +41,10 @@ BETA_WHATSAPP_TEST_NUMBERS=
 REKOGNITION_REGION=us-east-1
 REKOGNITION_ACCESS_KEY_ID=
 REKOGNITION_SECRET_ACCESS_KEY=
+# Rekognition images per month for bibs and selfies together (the owner's cap; default 5000).
+MINKA_FACE_MONTHLY_IMAGE_LIMIT=5000
+# Bulk confirmation of bib suggestions: 0.95 unless the owner changes it.
+MINKA_BIB_AUTOCONFIRM_CONFIDENCE=0.95
 
 # --- Accounts and demo identities (all people are fictional; the emails and phones are yours) ---
 BETA_ADMIN_EMAIL=

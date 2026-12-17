@@ -32,3 +32,4 @@ export * from './payment-proofs';
 export * from './yape-qr';
 export * from './document-signing';
 export * from './beta';
+export * from './bib-autoconfirm';

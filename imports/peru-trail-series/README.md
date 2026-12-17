@@ -42,13 +42,33 @@ the import owns: prices, categories, extra distances or a cancellation made in t
 
 - Only originals that Perú Trail Series or ProFocus handed to the owner, outside social networks.
 - JPEG, PNG or WebP, up to 25 MB each (the same rules as the upload screen). Subfolders are read too.
-- Import one event at a time, from `minka-backend`:
+- Import one event at a time, from the platform root (with `.env.beta` filled, after the organizer
+  import, and with `BETA_PTS_PHOTOGRAPHER_EMAIL` set):
 
   ```sh
-  npm run build
-  npm run beta:import-photos -- pachacamac-trail-2026            # dry run: counts what it would do
-  npm run beta:import-photos -- pachacamac-trail-2026 --apply    # imports, resumable
+  scripts/beta/import-album-photos.sh pachacamac-trail-2026              # dry run: counts what it would do
+  scripts/beta/import-album-photos.sh pachacamac-trail-2026 --apply      # imports, resumable
+  scripts/beta/import-album-photos.sh pachacamac-trail-2026 --apply --confirm-high-confidence
   ```
+
+- It goes through the same steps as the upload screen (format check, EXIF rotation, GPS removal,
+  preview, thumbnail, watermark, bib reading) and never writes to storage on its own. Files already
+  imported (same SHA-256) are skipped, so a stopped run can simply be started again.
+- It uploads 20 photos (`--batch`, 1 to 100), processes them one at a time on this computer, and
+  repeats: it holds at most one batch of originals in memory (up to 25 MB each, about 0.5 GB),
+  so the Render API's memory is not involved. Progress is printed per batch, then the final counts:
+  imported, skipped, failed, still processing and left for later.
+- Rekognition reads the bibs. Each photo is one image of the owner's monthly cap
+  (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search). The import stops at the cap
+  and says how many photos wait; run it again next month or after the owner raises the cap.
+- `--confirm-high-confidence` confirms the bibs read with confidence 0.95 or more
+  (`MINKA_BIB_AUTOCONFIRM_CONFIDENCE`); the rest stay suggested for review in the album panel,
+  which has the same button («Confirmar sugerencias con confianza alta»).
+- The album is created as «Fotos oficiales», published, with selfie search off (blocked anyway on
+  events with minors, decision B1). The photographer has no Yape, so the gallery shows
+  «Pronto podrás comprar estas fotos» (decision B6).
+- `--use-credits-name` uses the name in `credits.json` instead of the generic one; only after the
+  owner approves decision B5.
 
 ## credits.json (optional)
 
