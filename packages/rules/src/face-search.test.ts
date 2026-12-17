@@ -7,6 +7,7 @@ import {
     FACE_SEARCH_CONSENT_VERSION,
     faceDataDeleteAt,
     faceSearchConsentProblem,
+    faceSearchPanelMessages,
     faceSearchSettingProblems,
     faceSearchSettings,
     faceSearchStatus,
@@ -78,6 +79,13 @@ describe('minors', () => {
         assert.equal(modalitiesIncludeMinors([{ categories: ['General'] }, { categories: ['Juvenil'] }]), true);
         assert.equal(modalitiesIncludeMinors([{ name: 'Carrera kids', categories: [] }]), true);
         assert.equal(modalitiesIncludeMinors([]), false);
+    });
+});
+
+describe('panel messages', () => {
+    it('tells the album owner why selfie search is blocked and that bib search still works', () => {
+        assert.match(faceSearchPanelMessages.minors, /menores de edad/);
+        assert.match(faceSearchPanelMessages.minors, /dorsal/);
     });
 });
 

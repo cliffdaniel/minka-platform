@@ -73,6 +73,9 @@ services:
         value: meta
       - key: MINKA_BIB_READER
         value: rekognition
+      # «Confirmar sugerencias con confianza alta» confirms bibs read at 0.95 or more (block D).
+      - key: MINKA_BIB_AUTOCONFIRM_CONFIDENCE
+        value: "0.95"
       - key: MINKA_FACE_SEARCH
         value: none
       - key: REKOGNITION_REGION

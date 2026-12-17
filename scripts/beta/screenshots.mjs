@@ -4,6 +4,9 @@
  * check). They go to docs/beta-launch/screenshots/ (ignored by Git: they may show photos).
  *   MINKA_BETA_CODE=<code> node scripts/beta/screenshots.mjs <web url> <name>=<path> [<name>=<path> …]
  * The code is read from the environment and typed in the gate once per viewport; it is never printed.
+ * To capture signed-in pages, also set MINKA_SCREENSHOT_EMAIL and MINKA_SCREENSHOT_PASSWORD (a demo
+ * account, never a real person's). The script never accepts terms for an account: if the account
+ * is asked to, it stops.
  */
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -29,6 +32,18 @@ try {
       await page.getByLabel('Código de acceso').fill(code);
       await page.getByRole('button', { name: 'Entrar' }).click();
       await page.waitForURL((url) => !url.pathname.startsWith('/beta'));
+    }
+    const email = process.env.MINKA_SCREENSHOT_EMAIL;
+    if (email) {
+      await page.goto(`${web}/login`);
+      await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+      await page.getByLabel('Contraseña', { exact: true }).fill(process.env.MINKA_SCREENSHOT_PASSWORD ?? '');
+      await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+      await page.waitForURL((url) => !url.pathname.startsWith('/login'));
+      await page.waitForLoadState('networkidle');
+      if (await page.getByRole('heading', { name: 'Términos y privacidad', level: 1 }).count()) {
+        throw new Error('The screenshot account has to accept the terms itself first.');
+      }
     }
     for (const entry of pages) {
       const [name, path] = entry.split('=');

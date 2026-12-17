@@ -99,6 +99,15 @@ export const faceSearchStatus = (input: {
     return 'on';
 };
 
+/**
+ * Why selfie search is blocked, for the album panel (photographer, organizer, super admin). The
+ * public message (`faceSearchBlockedMessages`) speaks to athletes instead.
+ */
+export const faceSearchPanelMessages = {
+    minors:
+        'La búsqueda por selfie está bloqueada en este álbum porque el evento tiene modalidades con menores de edad: así no se procesan rostros de menores. La búsqueda por dorsal funciona igual.',
+} as const;
+
 export const faceSearchStatusLabels: Record<FaceSearchStatus, string> = {
     on: 'Activa',
     off: 'Apagada',
