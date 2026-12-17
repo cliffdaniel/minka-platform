@@ -122,13 +122,41 @@ export const PHOTO_ORDER_MAX_PHOTOS = 200;
 
 // ── Pedido ─────────────────────────────────────────────────────────────────────────────────────
 
-export type PhotoOrderStatus = 'pending' | 'paid' | 'cancelled';
+/**
+ * `pending`: espera el pago. Con Yape directo, `in_review` cuando el comprador sube la captura y
+ * `rejected` si el fotógrafo no la confirma (se puede subir otra). `paid` habilita las descargas.
+ */
+export type PhotoOrderStatus = 'pending' | 'in_review' | 'rejected' | 'paid' | 'cancelled';
+
+export const PHOTO_ORDER_STATUSES: readonly PhotoOrderStatus[] = ['pending', 'in_review', 'rejected', 'paid', 'cancelled'];
 
 export const photoOrderStatusLabels: Record<PhotoOrderStatus, string> = {
     pending: 'Pendiente',
+    in_review: 'Pago en revisión',
+    rejected: 'Pago rechazado',
     paid: 'Pagado',
     cancelled: 'Cancelado',
 };
+
+/**
+ * Cobro de un pedido. `yape-direct`: el comprador paga al Yape del fotógrafo y el fotógrafo confirma
+ * (Minka no recibe el dinero, así que no hay comisión). `simulated`: solo fuera de producción, el
+ * super administrador lo marca pagado. `none`: pedidos anteriores, sin cobro.
+ */
+export type PhotoPaymentProvider = 'yape-direct' | 'simulated' | 'none';
+
+/** Lo que ve el comprador cuando el fotógrafo todavía no puede recibir pagos (no tiene Yape). */
+export const PHOTO_SALES_SOON = 'Pronto podrás comprar estas fotos';
+
+/** ¿El comprador puede subir (o volver a subir) la captura del Yape? */
+export const canUploadPhotoPaymentProof = (status: PhotoOrderStatus) => status === 'pending' || status === 'rejected';
+
+/** ¿El fotógrafo puede confirmar o rechazar el pago? Solo con la captura subida. */
+export const canReviewPhotoPayment = (status: PhotoOrderStatus) => status === 'in_review';
+
+/** Comisión de Minka de un pedido: con Yape directo el dinero no pasa por Minka, así que es 0. */
+export const photoOrderCommissionPercent = (provider: PhotoPaymentProvider, configured: number) =>
+    provider === 'yape-direct' ? 0 : configured;
 
 /** Código corto para mostrar y buscar un pedido: las primeras letras de su id. */
 export const photoOrderCode = (orderId: string) => `F-${orderId.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
