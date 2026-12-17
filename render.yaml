@@ -74,8 +74,14 @@ services:
         sync: false
       - key: MINKA_PHONE_CODE_CHANNELS
         value: whatsapp
-      - key: MINKA_WHATSAPP_NOTICES
+      # WhatsApp notices (block G): sent only after Meta approves the six templates in
+      # docs/beta-launch/whatsapp-templates.md; the test number reaches only its verified recipients.
+      - key: MINKA_WHATSAPP_NOTICE_SENDER
         value: meta
+      - key: MINKA_WHATSAPP_NOTICE_DAILY_LIMIT
+        value: "200"
+      - key: MINKA_WHATSAPP_NOTICE_COST_PEN
+        value: "0.10"
       - key: MINKA_BIB_READER
         value: rekognition
       # «Confirmar sugerencias con confianza alta» confirms bibs read at 0.95 or more (block D).

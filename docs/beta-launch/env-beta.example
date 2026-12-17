@@ -37,6 +37,8 @@ MINKA_MAIL_FROM=
 MINKA_META_WA_TOKEN=
 MINKA_META_WA_PHONE_NUMBER_ID=
 MINKA_META_WA_TEMPLATE=minka_codigo
+# Notices (block G) use the same token and number with the six templates in whatsapp-templates.md.
+MINKA_WHATSAPP_NOTICE_SENDER=meta
 BETA_WHATSAPP_TEST_NUMBERS=
 
 # --- Rekognition (bibs; selfie only after decision B1) ---
