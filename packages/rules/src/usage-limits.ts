@@ -73,3 +73,48 @@ export const phoneCodeLimitAlert = (limit: number, day: string) => ({
     title: 'Se llegó al tope diario de códigos por WhatsApp',
     body: `Hoy (${day}) ya se enviaron ${limit} códigos, el tope de ${PHONE_CODE_DAILY_LIMIT_ENV}. Hasta mañana, quien quiera entrar con su celular verá que debe usar su correo o Google.`,
 });
+
+// ── Imágenes de la búsqueda por selfie ────────────────────────────────────────────────────────
+
+export const FACE_IMAGE_MONTHLY_LIMIT_ENV = 'MINKA_FACE_MONTHLY_IMAGE_LIMIT';
+export const FACE_IMAGE_COST_ENV = 'MINKA_FACE_COST_USD';
+
+/**
+ * Imágenes por mes calendario de Lima, en total para todo Minka: cada foto analizada y cada selfie
+ * buscada es una imagen para Rekognition (decisión del dueño del 2026-12-17).
+ */
+export const DEFAULT_FACE_IMAGE_MONTHLY_LIMIT = 5000;
+
+/** Tarifa de Rekognition por imagen (primer millón de imágenes del mes), en dólares (aproximada). */
+export const DEFAULT_FACE_IMAGE_COST_USD = 0.001;
+
+export const faceImageMonthlyLimit = (env: Record<string, string | undefined>) =>
+    positiveIntegerFromEnv(env, FACE_IMAGE_MONTHLY_LIMIT_ENV, DEFAULT_FACE_IMAGE_MONTHLY_LIMIT);
+
+export const faceImageCostUsd = (env: Record<string, string | undefined>) =>
+    unitCostFromEnv(env, FACE_IMAGE_COST_ENV, DEFAULT_FACE_IMAGE_COST_USD);
+
+/** ¿Quedan imágenes este mes? `usedThisMonth` cuenta las ya usadas. */
+export const faceImagesLeft = (usedThisMonth: number, limit: number) => Math.max(limit - usedThisMonth, 0);
+
+/** Avisos al super administrador: al 80 % del tope y al llegar a él, una vez por mes cada uno. */
+export const FACE_IMAGE_ALERT_PERCENTS = [80, 100] as const;
+export type FaceImageAlertPercent = (typeof FACE_IMAGE_ALERT_PERCENTS)[number];
+
+/** Los avisos que se cruzan cuando el uso del mes pasa de `before` a `after` imágenes. */
+export const faceImageAlertsCrossed = (before: number, after: number, limit: number): FaceImageAlertPercent[] =>
+    FACE_IMAGE_ALERT_PERCENTS.filter((percent) => before * 100 < limit * percent && after * 100 >= limit * percent);
+
+/** El aviso de un umbral; `key` lo hace único en el mes. */
+export const faceImageLimitAlert = (percent: FaceImageAlertPercent, limit: number, month: string) =>
+    percent === 100
+        ? {
+              key: `face-images-limit:${month}`,
+              title: 'La búsqueda por selfie llegó a su tope del mes',
+              body: `En ${month} ya se usaron las ${limit} imágenes del tope de ${FACE_IMAGE_MONTHLY_LIMIT_ENV} (fotos analizadas más búsquedas). Hasta el mes siguiente, la búsqueda por selfie no está disponible y las fotos nuevas esperan para analizarse; los álbumes y la búsqueda por dorsal siguen igual.`,
+          }
+        : {
+              key: `face-images-80:${month}`,
+              title: 'La búsqueda por selfie va en el 80 % de su tope del mes',
+              body: `En ${month} ya se usaron ${Math.ceil((limit * percent) / 100)} de las ${limit} imágenes del tope de ${FACE_IMAGE_MONTHLY_LIMIT_ENV} (fotos analizadas más búsquedas). Al llegar al tope, la búsqueda por selfie se pausa hasta el mes siguiente.`,
+          };
