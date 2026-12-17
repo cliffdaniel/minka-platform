@@ -15,6 +15,12 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 - [ ] Borrador en [busqueda-por-selfie.md](busqueda-por-selfie.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/despliegue.md](../despliegue.md#búsqueda-por-selfie-y-datos-faciales).
 - [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `MINKA_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
 
+### Documentos firmados (cobros-firmas, bloque D, 2026-12-17)
+- [ ] Borrador en [documentos-firmados.md](documentos-firmados.md), **pendiente de revisión legal**: finalidad, quién firma (adulto o apoderado de un menor), evidencia de la hoja de firmas, versiones, quién ve cada PDF, verificación pública con iniciales y la propuesta de conservación (hoy no se borra nada). Los textos de la plataforma dicen siempre «firma electrónica», nunca «firma digital».
+- [ ] Revisar si la evidencia (código de un solo uso por correo o WhatsApp, IP, dispositivo, huellas SHA-256) basta frente a la Ley 27269 y su reglamento y al Código Civil (artículos 141 y 141-A).
+- [ ] Decidir el plazo de conservación (propuesta: 2 años después del evento, o 10) y si al vencer se dejan solo la huella y el código.
+- [ ] `LEGAL_VERSION` **no se subió** con este bloque: los términos y la privacidad vigentes no cambiaron de texto (subirla obligaría a todas las cuentas, también las de la demo del 19, a aceptar otra vez). Cuando el abogado apruebe el texto, se agrega a `/privacidad` y se sube la versión con la fecha.
+
 ### Demo del deportista: perfil, menores a cargo, salud y pagos por Yape (2026-12-16, versión `2026-12-16`)
 - [ ] **Menores sin cuenta propia (menos de 18 años):** el apoderado los agrega con una declaración versionada (`GUARDIAN_CONSENT_VERSION`, texto en `guardianDeclarationText` de `packages/rules/src/athletes.ts`). Revisar si una declaración con casilla basta como acreditación de patria potestad o tutela, sobre todo para menores de 14 años, y qué hacer si dos apoderados no están de acuerdo.
 - [ ] **Varios apoderados:** el principal invita a otro por correo y puede quitarlo. Revisar si el segundo apoderado debe dar su propia declaración (hoy sí la da al aceptar) y si el principal puede quitar a otro padre o madre sin más.

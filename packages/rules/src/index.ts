@@ -30,3 +30,4 @@ export * from './transfers';
 export * from './usage-limits';
 export * from './payment-proofs';
 export * from './yape-qr';
+export * from './document-signing';

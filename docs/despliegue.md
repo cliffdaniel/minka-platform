@@ -57,7 +57,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | Solo para un servicio compatible que no es AWS (Cloudflare R2, MinIO…): su dirección y `true` si pide rutas en lugar de subdominios | No | `https://<cuenta>.r2.cloudflarestorage.com` |
 | `MINKA_PHOTO_WORKER_INTERVAL_MS` | Cada cuánto busca la API fotos por procesar (marca de agua, miniatura). `0` lo apaga (las pruebas lo apagan solas) | No (3000) | `3000` |
 | `MINKA_REMINDER_WORKER_INTERVAL_MS` | Cada cuánto busca la API recordatorios de evento por enviar (correo y campana, 7 días y 1 día antes, a quien pagó). `0` lo apaga (las pruebas lo apagan solas). Con varias instancias no se duplican | No (600000) | `600000` |
-| `MINKA_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
+| `MINKA_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días) y de los documentos firmados (15 minutos desde la web; 7 días en el correo con la copia). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
 | `MINKA_PHOTO_COMMISSION_PERCENT` | Comisión de Minka por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. El dueño decidió **0 %** el 2026-12-17: dejarla vacía. Cada pedido guarda la suya | No (0) | `0` |
 | `MINKA_BIB_READER` | Lectura automática de dorsales: `none` o `rekognition`. `filename` es un lector falso de desarrollo y la API no arranca con él en producción. Lo leído queda «sugerido» hasta que el fotógrafo lo confirma | No (`none`) | `rekognition` |
 | `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de Amazon Rekognition, compartidas por la lectura de dorsales y la búsqueda por selfie. El usuario solo debe poder llamar lo que se use: `rekognition:DetectText` (dorsales) y `CreateCollection`, `IndexFaces`, `SearchFacesByImage` y `DeleteCollection` sobre colecciones `minka-album-*` (selfie). La región decide dónde viven los datos faciales ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)) | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
@@ -172,6 +172,17 @@ El pago de una inscripción va directo al Yape del organizador: Minka no cobra n
 **Lectura de la captura.** Con `MINKA_PAYMENT_PROOF_READER=tesseract` (por defecto) la API lee cada captura en segundo plano con tesseract.js y el idioma español que trae el paquete npm `@tesseract.js-data/spa`: no descarga nada al arrancar ni manda la imagen fuera. Lee de a una (≈ 1 s por captura, hasta 60 s antes de rendirse; una captura que falla queda para revisar a mano sin frenar a las demás) y guarda solo el monto, la fecha y hora, el destinatario, el código de seguridad, el número de operación, el hash SHA-256 de la imagen, el resultado y sus motivos; **el texto completo no se guarda ni va a los logs**. Si falla, la orden queda para revisar a mano y el log solo dice el número de la orden y el error. Con varias instancias, dos pueden leer la misma captura a la vez: se guarda la primera lectura y solo si la captura no cambió mientras tanto.
 
 No hay costo por captura ni proveedor que contratar. Si la lectura consume demasiada memoria en un servidor chico, `MINKA_PAYMENT_PROOF_READER=none` la apaga sin perder nada: el organizador revisa a mano como antes.
+
+## Documentos para firmar
+
+Los PDF que sube el organizador y los firmados se guardan en el mismo almacenamiento privado que las fotos. No hay variables nuevas ni proveedor que contratar: el código que confirma la firma va por el correo (SMTP) o, si la cuenta no tiene correo, por WhatsApp con el mismo envío y el mismo tope diario que la entrada con celular.
+
+| Ruta | Qué es | Quién la ve |
+| --- | --- | --- |
+| `documents/{eventId}/originals/…` | Cada versión del PDF tal como la subió el organizador (hasta 10 MB, con su huella SHA-256) | Quien debe firmarla, el organizador del evento y el super administrador |
+| `documents/{eventId}/signed/{uuid}.pdf` | El PDF con la «Hoja de firmas» agregada | Quien firmó, el apoderado del menor, el organizador del evento y el super administrador, siempre con enlaces que vencen (`MINKA_DOWNLOAD_SECRET`) |
+
+La evidencia de cada firma (tabla `document_signatures`) no se edita ni se borra desde la plataforma, y hoy no hay borrado automático: el plazo de conservación es una decisión pendiente (ver [legal/documentos-firmados.md](legal/documentos-firmados.md)). Los PDF, la imagen de la firma, la IP y el texto de los códigos nunca van a los logs. Un respaldo de la base sin el almacenamiento deja la evidencia sin sus PDF: respáldalos juntos.
 
 ## Búsqueda por selfie y datos faciales
 
