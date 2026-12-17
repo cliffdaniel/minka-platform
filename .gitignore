@@ -160,3 +160,11 @@ docs/rediseno-acceso/capturas/
 # Capturas reales de Yape para calibrar la lectura (solo local)
 pagos-dev/
 docs/cobros-firmas/capturas/
+
+# Beta imports: event snapshots, logos and photos (local only, never committed)
+imports/*
+!imports/peru-trail-series/
+imports/peru-trail-series/*
+!imports/peru-trail-series/README.md
+.env.beta
+docs/beta-launch/screenshots/
