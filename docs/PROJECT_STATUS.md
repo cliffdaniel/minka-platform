@@ -20,7 +20,7 @@ No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `mast
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
-Mobile app catch-up (2026-12-19, kits-circuits-mobile block D, one PR per step): step 1 brings the athlete profile, persons in care (add a minor, guardians, invitations by pasted link) and the welcome to the React Native app, step 2 web's five-step registration, on the same API as web; checked on the Android emulator, iOS pending (OWNER_TODO #23). The app cannot reach the beta API yet (OWNER_TODO #24).
+Mobile app catch-up (2026-12-19, kits-circuits-mobile block D, one PR per step): step 1 brings the athlete profile, persons in care (add a minor, guardians, invitations by pasted link) and the welcome to the React Native app, step 2 web's five-step registration, step 3 Yape payment with the screenshot and «Mis inscripciones», on the same API as web; checked on the Android emulator, iOS pending (OWNER_TODO #23). The app cannot reach the beta API yet (OWNER_TODO #24).
 
 Circuits with standings (2026-12-19, kits-circuits-mobile block B, branch `feat/circuits`): an organizer groups their events into a circuit with stages, a final, standings groups and points rules; the public page `/circuitos/{id}` shows the stages and the standings per group, computed from official results only (late results recompute); events show «Fecha N de <circuito>», and the organizer's page and the passports list circuits.
 
