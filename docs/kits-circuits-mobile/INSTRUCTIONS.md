@@ -26,12 +26,10 @@ Only **text that end users see in the app** stays in **Spanish**. Quoted UI stri
 
    Check the work log at the end and continue from the first block that is not closed.
 2. **Branches.** Start from an up-to-date `main`. Create one branch per block (`feat/kit-staff`, `feat/circuits`, `feat/adult-selfie`, `feat/mobile-catch-up`) in the platform and in every submodule that changes. Work straight through without asking for approval between blocks. Ask only before an irreversible and doubtful decision.
-3. **Authorization: commit, push and pull requests only. No merge yet.**
-   - The owner has **not** authorized merging this work into `main`/`master`. Open one pull request per block and per repo, with green verification, and **do not merge**.
-   - If the owner authorizes merging in chat, record his words and the date in the work log, then follow these rules:
-     - nothing merged before Sunday, December 20, 00:00 Lima time;
-     - create and push the tag `pre-kits-circuits-mobile` first;
-     - merge commit, no squash, block by block: submodules first, then the platform.
+3. **Authorization.** On December 19 the owner authorized in writing **commit, push, pull request and merge** into `main`/`master` for this work, in his words: «automáticamente debe pasar a main apenas se termine el desarrollo autónomo». Conditions:
+   - Before the first merge, create and push the tag `pre-kits-circuits-mobile` in every repo you merge.
+   - Merge each block as soon as it is finished and its verification is green. Use a merge commit, no squash: submodules first, then the platform with the updated references.
+   - If a block is not green, leave it on its branch with its pull request open, and tell the owner in chat.
    - Never `push --force`, `reset --hard` or `clean`. Do not promote anything to the online beta: promotion stays a manual step for the owner.
 4. **Repo rules.** All rules in `AGENTS.md` still apply:
    - non-destructive, registered migrations;
@@ -213,7 +211,7 @@ On events with minors, an album can turn on **«Búsqueda por selfie solo para a
 
 The demo ran in the phone's browser because the app is behind. Bring the app to parity with web for the athlete and the organizer on race day.
 
-**Order** (one pull request per step, opened when green):
+**Order** (merge each step on its own when green):
 1. **Athlete profile and minors:**
    - profile and documents;
    - persons in their care (add a minor, guardian invitations);
@@ -263,7 +261,7 @@ Rules for every step:
 
 ## F. Report to the owner
 At the end, a short summary in chat with:
-- the pull requests per block, ready to merge, and anything merged if the owner authorized it;
+- what was merged per block, with links to the PRs;
 - verification results;
 - screenshots;
 - updated `COVERAGE.md`;
@@ -273,6 +271,6 @@ At the end, a short summary in chat with:
 
 When closing each block, record:
 - date and time;
-- its pull requests, and the merge if one was authorized;
+- what was merged, with its PR and merge;
 - verification and screenshots;
 - assumptions and pending items.
