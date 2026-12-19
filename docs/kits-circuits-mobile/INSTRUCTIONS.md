@@ -319,3 +319,17 @@ When closing each block, record:
   - `firstStageNumber`: «Perú Trail Series 2025-2026» starts at «Fecha 2» because its first stage is not in Minka; it is published with no groups and no results.
   - A super admin can create a circuit for another organizer.
 - **Pending:** groups and mapping for the real Perú Trail Series circuit when real results are approved (OWNER_TODO #22).
+
+### Block D step 1, athlete profile and persons in care (mobile): merged (2026-12-19)
+
+- **Merged:** tag `pre-kits-circuits-mobile` on minka-mobile `9e8affd`; cliffdaniel/minka-mobile#9 (merge `6da9311`), then the platform PR with the reference and these notes. No backend change.
+- **Built by a subagent** to my brief; reviewed and verified by me.
+- **Verification:** mobile lint, typecheck, jest `--runInBand` 27 suites / 611 tests (all stories render). Walked on the Android emulator (MinkaPhone, 720×1600) against a local API with the demo seed: Lucía's profile and edits, Martín's persons in care and Valeria's page, adding and removing a minor, Martín inviting Rosa and Rosa accepting by pasted link, the welcome for a new account, «Otra disciplina» with a name. 25 screenshots in `docs/beta-launch/screenshots/mobile/step-1/` (git-ignored). Demo data restored by SQL afterwards.
+- **`/code-review` (high), three findings fixed with tests:** «Tus datos» sent `birthDate: ''` and failed for adults without a birth date; a person in care who turned 18 could not save «Sus datos» (the unchanged birth date hit the minor rule); «Otra disciplina» had no name input and failed every save. Sections now send only changed fields.
+- **Web has the same three bugs** (found while comparing): `profileInput` sends every text field, the minor's page always sends `birthDate`, and `SportsFields` has no name for «other». Fixed separately in minka-web (see below).
+- **Assumptions (defaults):**
+  - The app has no deep links: a guardian invitation is accepted by pasting the email link («Abrir una invitación»). App Links / Universal Links are a later step (HANDOFF).
+  - «Mis datos» and «Personas a mi cargo» are tabs on mobile instead of one long page.
+  - The welcome shows whenever an athlete's `onboardedAt` is empty (web shows it only right after sign-up).
+  - A pending guardian invitation cannot be cancelled (neither web nor the API can); «Quitar» removes an active guardian.
+- **Beta gate:** the app cannot reach the beta API; safe option proposed in HANDOFF («Beta gate and the mobile app»), owner decision OWNER_TODO #24. iOS check OWNER_TODO #23.
