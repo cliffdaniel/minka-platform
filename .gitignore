@@ -178,3 +178,6 @@ docs/beta-launch/screenshots/
 imports/featured-events/*
 !imports/featured-events/README.md
 !imports/featured-events/events.example.json
+
+# Timón import (local only)
+imports/timon/
