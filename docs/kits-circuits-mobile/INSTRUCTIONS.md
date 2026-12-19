@@ -350,3 +350,21 @@ When closing each block, record:
   - Mobile's Select cannot show disabled options, so ineligible modalities are listed under it with their reasons.
   - Each minor's guardian authorization sits in a card with their name.
   - «Otras personas que inscribes» (correcting a companion's data, resending the link) stays web only.
+
+### Web follow-up from step 2: merged (2026-12-19)
+
+- cliffdaniel/minka-web#44 (merge `e56244a`) and cliffdaniel/minka-platform#53: web's order sends the document pair when only one is corrected, a double click places one order (synchronous guard, `Wizard` `busy` on Web too) and `CompanionForm` saves once. Lint, `tsc`, Vitest 322, stories 949 (the new ones fail on the old code), browser at 390 and 1440 px. `/code-review` (high): no findings.
+
+### Block D step 3, Yape payment and «Mis inscripciones» (mobile): merged (2026-12-19)
+
+- **Merged:** cliffdaniel/minka-mobile#11 (merge `3ec43c9`), then the platform PR with the reference, the root `package-lock.json` and these notes. No backend change.
+- **What:** «Inscripciones» tab and «Mis inscripciones» screen with web's statuses and reasons; «Paga por Yape» with the private QR, number with «Copiar», holder and steps; the screenshot from the gallery or the camera with the operation number; «Pago en revisión», rejection with reason and retry, «Confirmada»; «Cancelar inscripción» and «Ceder mi cupo». The registration hands over to this screen; signing still opens web until step 4.
+- **New dependency:** `@react-native-clipboard/clipboard` 1.17.2 (MIT, native; React Native's own clipboard is deprecated). The image picker was already installed. iOS `Info.plist` gained `NSCameraUsageDescription` and a broader `NSPhotoLibraryUsageDescription`.
+- **Verification:** mobile lint, typecheck, jest `--runInBand` 28 suites / 655 tests. Emulator: Lucía's 10K order, QR and number copied, a fictional screenshot from the gallery (the local reader matched amount, holder and code), rejected by the organizer through the API and retried, a camera photo, confirmed. 16 screenshots in `docs/beta-launch/screenshots/mobile/step-3/` (git-ignored). Orders, the proof files and the fictional organizer QR were removed afterwards.
+- **`/code-review` (high), one finding fixed with a test:** a 5xx on upload showed the API's raw English text; now the Spanish retry message.
+- **Assumptions (defaults):**
+  - The payer never sees the automatic reading (as on web); only the status and the rejection reason.
+  - No «Descargar QR» in the app (it needs two more native modules); an app-only notice suggests copying the number or taking a screenshot.
+  - The image picker needs no Android camera permission; if step 5 declares `CAMERA`, «Tomar una foto» must request it first.
+  - The real demo QR in `imports/` shows a real person's name, so the walkthrough used a generated fictional QR.
+- **Pending:** iOS `pod install` and a check of camera, gallery and clipboard (OWNER_TODO #23); signing in the app is step 4.
