@@ -48,13 +48,14 @@ About 15 minutes, on a phone (390 px wide) and repeated quickly on a laptop. Hea
 2. **Evento de demostración** → **«Inscribirme»** → **«Quiénes»**: **nobody is preselected**. Tick only «Diego Huamán Chávez» and «Camila Huamán Chávez», never herself.
 3. Both go in 2K Kids. Accept the guardian authorization, confirm, and pay S/ 40 with Yape.
 
-## 5. Organizer reviews payments and kits (2 minutes, laptop)
+## 5. Organizer reviews payments and kits, with the volunteer (3 minutes, laptop and phone)
 
 1. **«Entrar»** as «Organizador de demostración».
 2. **«Eventos»** → **Evento de demostración** → **«Inscritos»** → **«Órdenes y pagos por Yape»**: three orders, each with **«Ver captura»**. Confirm each one. A rejection asks for a reason, which reaches the athlete by email and in the bell.
 3. **«Documentos»**: «Deslinde de responsabilidad (demostración)», with who signed and who is missing.
 4. **«Kits»**: scan or type a participant's kit code. It shows the person and whether signatures are pending.
-5. Event metrics: registered, confirmed and confirmed income.
+5. **«Staff del evento»** (in the event's page): the «Voluntaria de demostración» already has access. Sign in as her on the phone (the staff email in `.env.beta`, same demo password): **«Entrega de kits»** → the event → **«Escanear QR con la cámara»** on Lucía's kit QR → **«Marcar kit entregado»**, then **«Deshacer»** within 5 minutes. Back as the organizer, «Kits y dorsales» shows who delivered each kit and the delivery log CSV.
+6. Event metrics: registered, confirmed and confirmed income.
 
 ## 6. Signing and kit QR (2 minutes, phone)
 

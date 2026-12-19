@@ -60,6 +60,9 @@ BETA_DEMO_ORGANIZER_EMAIL=
 BETA_DEMO_ATHLETE_EMAIL=
 BETA_DEMO_PARENT_RUNNER_EMAIL=
 BETA_DEMO_PARENT_EMAIL=
+# Optional: the demo volunteer (kit pickup staff). Empty: the organizer's email with +staff
+# (demo@x.pe → demo+staff@x.pe), which reaches the same inbox.
+BETA_DEMO_STAFF_EMAIL=
 BETA_DEMO_ATHLETE_PHONE=
 BETA_DEMO_PARENT_RUNNER_PHONE=
 BETA_DEMO_PARENT_PHONE=
