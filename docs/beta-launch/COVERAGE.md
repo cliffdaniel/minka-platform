@@ -20,8 +20,8 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 | **Organizer** «Perú Trail Series» (real, block C) | Works | `beta-organizer.e2e-spec.ts`; screenshot `c-organizer` | Its four 2026 events are past, so registration is shown on the demo event (B4). |
 | **Demo organizer** «Organizador de demostración» (block F) | Works | `beta-demo.e2e-spec.ts` (sees the three orders, confirms payments, metrics per event) | — |
 | **Photographer** «Fotografía oficial Perú Trail Series» (block D) | Works | `photos.e2e-spec.ts`, `beta-demo.e2e-spec.ts`; screenshots `d-*`, `e-album-settings` | Earnings stay at 0 %: imported photos are not for sale (B6). |
-| **Adult athlete** (Lucía) | Works | `beta-demo.e2e-spec.ts`: registers for the 10K, Yape proof, confirmed, signs, kit QR | Selfie search is blocked on events with minors (B1). |
-| **Athlete who is also a parent** (Martín + 2 minors) | Works | `beta-demo.e2e-spec.ts`: one order for three (S/ 100), three kits, signs for himself and as guardian | Same selfie limit. |
+| **Adult athlete** (Lucía) | Works | `beta-demo.e2e-spec.ts`: registers for the 10K, Yape proof, confirmed, signs, kit QR | Selfie search works on events with a kids race once the album turns on «Búsqueda por selfie solo para adultos» (2026-12-19). |
+| **Athlete who is also a parent** (Martín + 2 minors) | Works | `beta-demo.e2e-spec.ts`: one order for three (S/ 100), three kits, signs for himself and as guardian | Adult-only selfie search; his children's faces are never indexed. |
 | **Parent who does not run** (Rosa + 2 minors) | Works | `beta-demo.e2e-spec.ts`: registers only the minors, signs twice as guardian; screenshot `f-parent-registration` (nobody selected by default) | — |
 | **Super admin** | Works | `metrics.e2e-spec.ts`, `beta-demo.e2e-spec.ts`; WhatsApp notices usage in `whatsapp-notices.e2e-spec.ts` | The account needs `BETA_ADMIN_EMAIL` and `MINKA_ADMIN_PASSWORD` in Render (OWNER_TODO). |
 
@@ -30,7 +30,7 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 | Feature | State | Evidence | Gap |
 | --- | --- | --- | --- |
 | **Photo search by bib** | Partial | `photos.e2e-spec.ts`, `photo-orders.e2e-spec.ts`; import in block D | The code works, but **no photos are loaded yet**: `imports/peru-trail-series/photos/` is empty (OWNER_TODO item 10). |
-| **Photo search by selfie** | Partial | `face-search.e2e-spec.ts` | Blocked on every Perú Trail Series event and on the demo event, because they include a kids race (B1). It also needs Rekognition keys (OWNER_TODO item 9). |
+| **Photo search by selfie** | Partial | `face-search.e2e-spec.ts`, `adult-selfie.spec.ts` | On events with a kids race the album can turn on «Búsqueda por selfie solo para adultos» (kits-circuits-mobile block C): only faces estimated 21+ are indexed and the selfie must be an adult's. Still needs Rekognition keys (OWNER_TODO item 9) and the lawyer's review (item 21). |
 | **Bibs read on photos** | Partial | `photos.e2e-spec.ts`; «Confirmar sugerencias con confianza alta» (block D) | It needs Rekognition keys and the cap decision (OWNER_TODO items 9 and 11). Without them, bibs are typed by hand. |
 | **Bibs for registrations** | Works | `kits.e2e-spec.ts` | — |
 | **Kit pickup with QR** | Works | `kits.e2e-spec.ts`, `beta-demo.e2e-spec.ts` | The organizer, a super admin or the event's staff can mark kits, scanning the QR with the phone camera in the browser. «Deshacer» for 5 minutes. |
@@ -66,7 +66,7 @@ The open decisions are B1–B6 in section L of [INSTRUCTIONS.md](INSTRUCTIONS.md
 
 The gaps above are candidates for the next run. In the order the demo would feel them most:
 1. ~~staff for kits~~ (done on 2026-12-19, kits-circuits-mobile block A);
-2. selfie search for adults on events with a kids race;
+2. ~~selfie search for adults on events with a kids race~~ (done on 2026-12-19, block C);
 3. the mobile app;
 4. circuits;
 5. clubs;

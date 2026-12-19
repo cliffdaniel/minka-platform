@@ -64,6 +64,8 @@ services:
       MINKA_FACE_SEARCH_HOURLY_LIMIT: ${MINKA_FACE_SEARCH_HOURLY_LIMIT:-}
       MINKA_FACE_MATCH_THRESHOLD: ${MINKA_FACE_MATCH_THRESHOLD:-}
       MINKA_FACE_SEARCH_MAX_RESULTS: ${MINKA_FACE_SEARCH_MAX_RESULTS:-}
+      # Adult-only selfie search: minimum estimated age of an indexed or searched face (default 21).
+      MINKA_ADULT_SELFIE_MIN_AGE: ${MINKA_ADULT_SELFIE_MIN_AGE:-}
       MINKA_FACE_WORKER_INTERVAL_MS: ${MINKA_FACE_WORKER_INTERVAL_MS:-60000}
       # Tope de gasto de la selfie. Ver docs/despliegue.md, «Amazon Rekognition (pasos del dueño)».
       MINKA_FACE_MONTHLY_IMAGE_LIMIT: ${MINKA_FACE_MONTHLY_IMAGE_LIMIT:-}
@@ -156,6 +158,7 @@ services:
       # Plazos del aviso de la búsqueda por selfie: los mismos de la API.
       MINKA_FACE_RETENTION_DAYS: ${MINKA_FACE_RETENTION_DAYS:-}
       MINKA_FACE_SEARCH_HOURLY_LIMIT: ${MINKA_FACE_SEARCH_HOURLY_LIMIT:-}
+      MINKA_ADULT_SELFIE_MIN_AGE: ${MINKA_ADULT_SELFIE_MIN_AGE:-}
       # Misma clave que el backend: la web le manda la IP de quien la usa, firmada con ella.
       MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
       # Datos de la empresa en /terminos, /privacidad y /libro-de-reclamaciones (se leen en cada pedido).

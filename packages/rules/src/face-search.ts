@@ -10,7 +10,7 @@ import type { ManagedEvent } from './events';
 type Env = Record<string, string | undefined>;
 
 /** Versión del aviso que acepta quien busca con su selfie. Cambiarla exige aceptarlo de nuevo. */
-export const FACE_SEARCH_CONSENT_VERSION = '2026-12-08';
+export const FACE_SEARCH_CONSENT_VERSION = '2026-12-19';
 export const faceSearchNoticePath = '/busqueda-por-selfie';
 
 /** Días después del evento en que se borran los datos faciales de un álbum (decisión del dueño). */
@@ -21,6 +21,11 @@ export const DEFAULT_FACE_SEARCH_HOURLY_LIMIT = 5;
 export const DEFAULT_FACE_MATCH_THRESHOLD = 90;
 /** Fotos que devuelve, como máximo, una búsqueda. */
 export const DEFAULT_FACE_SEARCH_MAX_RESULTS = 50;
+/**
+ * Adult-only selfie search: only faces whose estimated age range starts at this age or more are
+ * indexed or searched. The margin above 18 is on purpose: the estimate is imprecise.
+ */
+export const DEFAULT_ADULT_SELFIE_MIN_AGE = 21;
 /** Peso máximo de la selfie que se sube. */
 export const SELFIE_MAX_BYTES = 10 * 1024 * 1024;
 
@@ -38,6 +43,7 @@ const settings = {
     hourlyLimit: { env: 'MINKA_FACE_SEARCH_HOURLY_LIMIT', fallback: DEFAULT_FACE_SEARCH_HOURLY_LIMIT, min: 1, max: 100, integer: true, label: 'un número entero entre 1 y 100' },
     threshold: { env: 'MINKA_FACE_MATCH_THRESHOLD', fallback: DEFAULT_FACE_MATCH_THRESHOLD, min: 80, max: 100, integer: false, label: 'un porcentaje entre 80 y 100' },
     maxResults: { env: 'MINKA_FACE_SEARCH_MAX_RESULTS', fallback: DEFAULT_FACE_SEARCH_MAX_RESULTS, min: 1, max: 200, integer: true, label: 'un número entero entre 1 y 200' },
+    adultMinAge: { env: 'MINKA_ADULT_SELFIE_MIN_AGE', fallback: DEFAULT_ADULT_SELFIE_MIN_AGE, min: 18, max: 99, integer: true, label: 'un número entero de años entre 18 y 99' },
 } satisfies Record<string, Setting>;
 
 export type FaceSearchSettings = Record<keyof typeof settings, number>;
@@ -79,7 +85,8 @@ export const faceDataDeleteAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 
  * Estado de la búsqueda por selfie de un álbum:
  * - `on`: se indexa y se puede buscar.
  * - `off`: el fotógrafo no la encendió.
- * - `minors`: el evento tiene categorías de menores de 18 años; bloqueada hasta que el dueño decida.
+ * - `minors`: el evento tiene categorías de menores de 18 años y el álbum no tiene la búsqueda solo
+ *   para adultos; bloqueada.
  * - `expired`: pasó el plazo de conservación; los datos faciales se borran y no vuelve.
  * - `unavailable`: la plataforma no tiene un servicio de reconocimiento configurado.
  */
@@ -88,11 +95,13 @@ export type FaceSearchStatus = 'on' | 'off' | 'minors' | 'expired' | 'unavailabl
 export const faceSearchStatus = (input: {
     enabled: boolean;
     minors: boolean;
+    /** The album's «Búsqueda por selfie solo para adultos»: an event with minors is no longer blocked. */
+    adultsOnly?: boolean;
     deleteAt: Date;
     providerReady: boolean;
     now: Date;
 }): FaceSearchStatus => {
-    if (input.minors) return 'minors';
+    if (input.minors && !input.adultsOnly) return 'minors';
     if (!input.enabled) return 'off';
     if (input.now >= input.deleteAt) return 'expired';
     if (!input.providerReady) return 'unavailable';
@@ -105,7 +114,7 @@ export const faceSearchStatus = (input: {
  */
 export const faceSearchPanelMessages = {
     minors:
-        'La búsqueda por selfie está bloqueada en este álbum porque el evento tiene modalidades con menores de edad: así no se procesan rostros de menores. La búsqueda por dorsal funciona igual.',
+        'La búsqueda por selfie está bloqueada en este álbum porque el evento tiene modalidades con menores de edad: así no se procesan rostros de menores. Puedes encenderla solo para adultos. La búsqueda por dorsal funciona igual.',
 } as const;
 
 export const faceSearchStatusLabels: Record<FaceSearchStatus, string> = {
@@ -130,6 +139,8 @@ export const faceSearchMessages = {
     tooLarge: `La selfie pesa demasiado: el máximo es ${SELFIE_MAX_BYTES / 1024 / 1024} MB.`,
     noResults: 'No encontramos fotos tuyas en este álbum. Prueba con otra selfie o busca por tu número de dorsal.',
     matchExpired: 'Tu búsqueda venció. Vuelve a buscar con tu selfie para comprar el paquete.',
+    adultsOnly:
+        'La búsqueda por selfie es solo para adultos. Si eres adulto, prueba con otra selfie, de frente y con buena luz; si no, busca por tu número de dorsal.',
 };
 
 export const faceSearchConsentLabel =
@@ -189,12 +200,40 @@ export const modalitiesIncludeMinors = (
 
 export const minorsModalityLabel = 'Incluye participantes menores de 18 años';
 export const minorsModalityHint =
-    'Si la marcas, la búsqueda de fotos por selfie queda apagada en este evento.';
+    'Si la marcas, la búsqueda de fotos por selfie queda apagada en este evento, salvo en los álbumes con búsqueda solo para adultos.';
 
 /** Por qué el fotógrafo no puede encender la búsqueda por selfie, en el panel. */
 export const faceSearchBlockedMessages = {
-    minors: 'La búsqueda por selfie está bloqueada en este álbum: el evento tiene categorías de menores de 18 años. Queda apagada hasta que Minka lo decida; la búsqueda por dorsal sigue disponible.',
+    minors: 'La búsqueda por selfie está bloqueada en este álbum: el evento tiene categorías de menores de 18 años. Solo se puede encender con «Búsqueda por selfie solo para adultos»; la búsqueda por dorsal sigue disponible.',
     expired: 'Ya pasó el plazo de conservación de los datos faciales de este evento: la búsqueda por selfie no se puede encender.',
     unavailable: 'La búsqueda por selfie todavía no está disponible en Minka.',
     paused: 'En pausa hasta el próximo mes: Minka llegó a su tope mensual de imágenes. Las fotos nuevas se analizarán entonces; la búsqueda por dorsal sigue igual.',
 } as const;
+
+// ─── Adult-only selfie search ────────────────────────────────────────────────────────────────────
+
+/**
+ * Whether a detected face counts as an adult's: only when the provider's estimated age range starts
+ * at `minAge` or more. A face without an estimate is never an adult's.
+ */
+export const isAdultFace = (ageLow: number | null | undefined, minAge: number): boolean =>
+    typeof ageLow === 'number' && Number.isFinite(ageLow) && ageLow >= minAge;
+
+/**
+ * Images of the monthly cap that one photo (or one selfie search) uses: an adult-only album first
+ * detects the faces with their ages and then indexes (or searches), so it costs two.
+ */
+export const faceImagesPerPhoto = (adultsOnly: boolean): number => (adultsOnly ? 2 : 1);
+
+export const adultSelfieLabel = 'Búsqueda por selfie solo para adultos';
+
+export const adultSelfieHint = (minAge: number) =>
+    `Para eventos con menores. Antes de guardar cada foto estimamos la edad de cada rostro y solo guardamos los que parecen de ${minAge} años o más; los rostros de niños nunca se guardan. Cada foto cuenta doble en el tope mensual de imágenes.`;
+
+/** The album panel notice of an adult-only album. */
+export const adultSelfiePanelMessage = (minAge: number) =>
+    `Búsqueda solo para adultos: de cada foto solo se indexan los rostros que parecen de ${minAge} años o más. Los rostros de niños nunca se indexan y las fotos con dorsales de modalidades con menores no se analizan. Una foto encontrada puede incluir a un niño junto a un adulto.`;
+
+/** What the public selfie page says before searching in an adult-only album. */
+export const adultSelfieNotice = (minAge: number) =>
+    `En este álbum la búsqueda por selfie es solo para adultos: tu selfie debe parecer de ${minAge} años o más. De las fotos solo se guardan los rostros que parecen de ${minAge} años o más; los rostros de niños nunca se guardan. Una foto tuya puede incluir a un niño a tu lado.`;

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+    adultSelfieNotice,
+    adultSelfiePanelMessage,
     categoryLooksMinor,
     checkPhotoRemoval,
     DEFAULT_FACE_RETENTION_DAYS,
@@ -10,13 +12,16 @@ import {
     faceSearchPanelMessages,
     faceSearchSettingProblems,
     faceSearchSettings,
+    faceImagesPerPhoto,
     faceSearchStatus,
+    isAdultFace,
     modalitiesIncludeMinors,
 } from './index';
 
 describe('face search settings', () => {
     it('uses the defaults and reads valid values from the environment', () => {
-        assert.deepEqual(faceSearchSettings({}), { retentionDays: 90, hourlyLimit: 5, threshold: 90, maxResults: 50 });
+        assert.deepEqual(faceSearchSettings({}), { retentionDays: 90, hourlyLimit: 5, threshold: 90, maxResults: 50, adultMinAge: 21 });
+        assert.equal(faceSearchSettings({ MINKA_ADULT_SELFIE_MIN_AGE: '25' }).adultMinAge, 25);
         assert.equal(faceSearchSettings({ MINKA_FACE_RETENTION_DAYS: '30', MINKA_FACE_MATCH_THRESHOLD: '95.5' }).retentionDays, 30);
         assert.equal(faceSearchSettings({ MINKA_FACE_MATCH_THRESHOLD: '95.5' }).threshold, 95.5);
     });
@@ -29,6 +34,41 @@ describe('face search settings', () => {
             ['MINKA_FACE_RETENTION_DAYS', 'MINKA_FACE_SEARCH_HOURLY_LIMIT', 'MINKA_FACE_MATCH_THRESHOLD'],
         );
         assert.deepEqual(faceSearchSettingProblems({}), []);
+    });
+
+    it('accepts an adult selfie minimum age only as a whole number from 18 to 99', () => {
+        for (const raw of ['17', '100', '20.5', 'veinte']) {
+            assert.equal(faceSearchSettings({ MINKA_ADULT_SELFIE_MIN_AGE: raw }).adultMinAge, 21);
+            assert.deepEqual(
+                faceSearchSettingProblems({ MINKA_ADULT_SELFIE_MIN_AGE: raw }).map((line) => line.split(':')[0]),
+                ['MINKA_ADULT_SELFIE_MIN_AGE'],
+            );
+        }
+        assert.equal(faceSearchSettings({ MINKA_ADULT_SELFIE_MIN_AGE: '18' }).adultMinAge, 18);
+    });
+});
+
+describe('adult-only selfie search', () => {
+    it('counts a face as an adult only when its estimated range starts at the minimum age', () => {
+        assert.equal(isAdultFace(21, 21), true);
+        assert.equal(isAdultFace(35, 21), true);
+        assert.equal(isAdultFace(20, 21), false);
+        assert.equal(isAdultFace(18, 21), false);
+        assert.equal(isAdultFace(null, 21), false);
+        assert.equal(isAdultFace(undefined, 21), false);
+        assert.equal(isAdultFace(Number.NaN, 21), false);
+    });
+
+    it('uses two images per photo in an adult-only album and one otherwise', () => {
+        assert.equal(faceImagesPerPhoto(true), 2);
+        assert.equal(faceImagesPerPhoto(false), 1);
+    });
+
+    it('explains the minimum age in the panel and public notices', () => {
+        assert.match(adultSelfiePanelMessage(21), /21 años o más/);
+        assert.match(adultSelfiePanelMessage(21), /niños nunca se indexan/);
+        assert.match(adultSelfieNotice(25), /25 años o más/);
+        assert.match(adultSelfieNotice(25), /un niño a tu lado/);
     });
 });
 
@@ -51,6 +91,15 @@ describe('face search status', () => {
         assert.equal(faceSearchStatus({ ...base, enabled: false, minors: true }), 'minors');
         assert.equal(faceSearchStatus({ ...base, now: deleteAt }), 'expired');
         assert.equal(faceSearchStatus({ ...base, providerReady: false }), 'unavailable');
+    });
+
+    it('lets an event with minors on only for an adult-only album', () => {
+        assert.equal(faceSearchStatus({ ...base, minors: true, adultsOnly: true }), 'on');
+        assert.equal(faceSearchStatus({ ...base, minors: true, adultsOnly: false }), 'minors');
+        assert.equal(faceSearchStatus({ ...base, minors: true, adultsOnly: true, enabled: false }), 'off');
+        assert.equal(faceSearchStatus({ ...base, minors: true, adultsOnly: true, now: deleteAt }), 'expired');
+        assert.equal(faceSearchStatus({ ...base, minors: true, adultsOnly: true, providerReady: false }), 'unavailable');
+        assert.equal(faceSearchStatus({ ...base, adultsOnly: true }), 'on');
     });
 
     it('requires the current consent', () => {
