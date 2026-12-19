@@ -4,7 +4,11 @@
 **For:** the Claude Code agent in VS Code.
 **Run with:** `/featured-events`.
 
-**Why.** The home page says «Aún no hay eventos publicados». The Perú Trail Series events are all in the past, and «Lo más destacado» shows only upcoming events. The owner wants about **two important real events per discipline**, preferably in **Arequipa**, so the beta looks alive. He is asking each organizer for permission himself.
+**Why.** The home page says «Aún no hay eventos publicados». The Perú Trail Series events are all in the past, and «Lo más destacado» shows only upcoming events. The owner wants about **two important real events per discipline**, preferably in **Arequipa**, so the beta looks alive.
+
+**Permission (owner's statement, December 19):** «ya pedí permiso de todos». The owner states that every organizer in section 1.2 gave permission to show their event, its name, its photos and a link to their official page in the private beta. Record each entry with `permission: granted`, granted by the owner on 2026-12-19.
+
+**Nobody registers in Minka for these events.** Every one of them shows its real data and a link to the organizer's official page. Minka's registration, payment and kit flows are never offered on them.
 
 **Language.** Everything in the repository is in English. Only text that end users see stays in Spanish.
 
@@ -13,7 +17,13 @@
 - Read `AGENTS.md`, `CONTRIBUTING.md`, `FEATURES.md` and `docs/beta-launch/INSTRUCTIONS.md` (block C is the model to follow) before starting.
 - Branch: `feat/featured-events` in each repo that changes.
 - **Authorization: commit, push and pull requests only.** Do not merge into `main` unless the owner authorizes it in chat; record his words in the work log if he does. Never `push --force`, `reset --hard` or `clean`.
-- Follow every rule in `AGENTS.md`. Never commit photos, logos or anyone's personal data. Never download photos or logos from websites or social networks.
+- Follow every rule in `AGENTS.md`. **Never commit photos, logos or anyone's personal data to Git**: they live only in the gitignored import folder and in the beta's storage.
+- **Photos and logos (permission granted, see above):**
+  - Download them only from each organizer's **official website** (the domain listed as the event's source). **Never from social networks** (Instagram, Facebook, TikTok, YouTube, X), news sites, aggregators (finishers.com, running.life and similar) or image search.
+  - Use at most **one cover image and the organizer's logo** per event. Pick the cover from a page that shows the event itself, not a sponsor ad.
+  - Keep for each file: the source URL, the date downloaded and the credit to show. The credit is the photographer if the page names one; otherwise, «Foto: <organizer>».
+  - Every image is shown with its credit, through the existing `Foto` component and photo registry.
+  - If an official site has no usable image, use the discipline artwork as today and log it.
 - Tell the owner in chat, right away, whenever something needs him.
 
 ## 1. What to build
@@ -31,10 +41,11 @@ Generalize the Perú Trail Series importer (block C) into `scripts/beta/import-f
 - `sourceUrls`, the public pages the facts came from;
 - `permission`: `pending`, `granted` or `denied`, with a note of who granted it and when.
 
-**Publishing rules:**
-- A **published upcoming** event needs a `confirmedDate` in the future and `permission` not `denied`.
-- An entry with `confirmedDate: null` is created as a **draft** that nobody sees. Never invent a date.
-- `denied` removes the event from public view (unpublish, never delete).
+**Publishing rules (never invent a date):**
+- **Next edition announced** on an official source: publish it as an **upcoming** event with that date.
+- **Next edition not announced:** publish the **most recent edition** that already took place, with its real date, as a **past** event («Evento realizado el …»). Add the line «La próxima edición aún no tiene fecha oficial. Revisa la web del organizador.»
+- **No date can be confirmed at all:** create a **draft** and tell the owner.
+- `permission: denied` unpublishes the event (never delete it).
 
 **Organizer accounts.** Each organizer gets an account and profile from public data only, with an email from `.env.beta` (default: aliases of the owner's beta address). There is no Yape and no payment data.
 
@@ -44,12 +55,21 @@ Generalize the Perú Trail Series importer (block C) into `scripts/beta/import-f
 - ends with «Fuente: <web oficial>» and its link;
 - states «Inscripciones en la web oficial del organizador», because these events cannot take registrations or payments in Minka.
 
-Add a per-event flag `externalRegistration` with a link, so the event page shows «Inscribirse en la web oficial» instead of the Minka registration button. This is a small, generic feature: add it to `FEATURES.md`.
+Add a per-event flag `externalRegistration` with a link:
+- **Upcoming events:** the page shows «Ver en la web oficial» instead of the Minka registration button.
+- **Past events:** they only show the link.
+- **The API also refuses registrations** for an event with this flag (409 with a clear Spanish message), so nobody can register through any path.
+- This is a small, generic feature: add it to `FEATURES.md`.
+
+**Home page:** when «Lo más destacado» has fewer than 6 upcoming events, fill it with the most recent past real events, labeled «Realizado». The section must never say «Aún no hay eventos publicados» while published events exist. Upcoming events always go first.
 
 **Re-runs.** Match by a stable source key, as block C does. A re-run never duplicates anything and keeps edits made in the app.
 
 ### 1.2 The starting list
-Write `imports/featured-events/events.json` locally with the entries below, gitignored and never committed. Before writing each entry, check the facts on its public sources: name, city, venue, distances, and the 2027 date if it is published. Write only what a source confirms and keep each source URL in the entry.
+Write `imports/featured-events/events.json` locally with the entries below, gitignored and never committed.
+- **Bring every entry up to date** from the organizer's official website first, and from reliable press only when the official site does not say. That covers the exact event name, the organizer, the venue, the distances, the most recent edition's date and the 2027 date if announced.
+- Write only what a source confirms, and keep each source URL in the entry, with the official event page as `officialUrl`.
+- If an organizer's official site cannot be found, say so in the report.
 
 | Discipline | Event | Place | What is known (December 19) |
 | --- | --- | --- | --- |
@@ -71,25 +91,30 @@ Write `imports/featured-events/events.json` locally with the entries below, giti
 - **Competitive fitness:** no HYROX or similar event in Peru found for 2027.
 
 ### 1.3 Owner's tracker
-Add a section «Featured events» to `docs/beta-launch/OWNER_TODO.md`. List one row per event with:
-- organizer and official website;
-- what the owner must confirm with them: the 2027 date, permission to list the event, and optionally their logo and an event image;
-- status.
+Add a section «Featured events» to `docs/beta-launch/OWNER_TODO.md`, with one row per event:
+- organizer, official link and the date shown;
+- whether it is upcoming or past;
+- the image credit, or «sin imagen»;
+- permission: granted 2026-12-19.
 
-When the owner fills a date and permission in `events.json`, re-running the importer publishes the event.
+When an organizer announces its 2027 date, the owner (or the agent) updates `events.json` and re-runs the importer.
 
 ### 1.4 Tests and verification
 - Importer specs:
-  - draft without date;
-  - published with a future date;
+  - upcoming with an announced date;
+  - past edition when there is no announced date;
+  - draft when nothing is confirmed;
   - `denied` unpublishes;
   - idempotent re-run;
-  - external registration shown instead of the Minka button.
+  - the image credit is stored and shown.
+- e2e tests: the API refuses a registration on an event with external registration; the event page shows «Ver en la web oficial» and no Minka button.
+- Home page: «Lo más destacado» filled with past events when there are few upcoming ones.
 - Before opening each PR: `npm run verify`, backend e2e, `db:check`, `test:stories`, and screenshots of the home page and one imported event at 390 px and 1440 px.
 
 ## 2. Report
 In chat:
-- which entries were published and which stayed drafts, with the reason;
+- every entry, with its date, whether it is upcoming or past, its official link and its image credit;
+- the entries that stayed drafts, with the reason;
 - the disciplines still missing;
 - the PRs;
 - what the owner must confirm with each organizer.
