@@ -1,6 +1,6 @@
 # WhatsApp notice templates (Meta)
 
-These are the six **utility** templates Minka sends as WhatsApp notices (beta-launch block G). The owner submits them in WhatsApp Manager for approval. The sign-in code template is separate and already exists.
+These are the six **utility** templates Minka sends as WhatsApp notices (beta-launch block G). On 2026-12-18 the agent submitted them, with the sign-in code template `minka_codigo` (authentication, «Copiar código», 10 minutes), through the Graph API to the beta's WhatsApp account. To submit them again by hand, follow the steps below.
 
 How to submit each one:
 
@@ -9,6 +9,8 @@ How to submit each one:
 3. **Language:** Spanish (`es`).
 4. Paste the **body**. Each `{{n}}` is a variable: add the **example** shown for it, which Meta requires.
 5. Leave the header, footer and buttons empty, then **Submit**. Approval usually takes minutes to a few hours.
+
+Every body ends with the fixed line «Gracias, el equipo de Minka.»: Meta refuses a template that starts or ends with a variable.
 
 Rules the texts follow, so Meta keeps them as utility (not marketing):
 
@@ -25,6 +27,8 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **Body:**
 
   > Hola {{1}}, recibimos tu inscripción a {{2}}. Para confirmarla, paga S/ {{3}} con Yape y sube la captura en Minka: {{4}}
+  >
+  > Gracias, el equipo de Minka.
 
 - **Examples:**
   1. `Lucía`
@@ -39,6 +43,8 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **Body:**
 
   > Hola {{1}}, {{2}} confirmó tu pago para {{3}}. Tu QR para recoger el kit ya está en Minka: {{4}}
+  >
+  > Gracias, el equipo de Minka.
 
 - **Examples:**
   1. `Lucía`
@@ -53,6 +59,8 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **Body:**
 
   > Hola {{1}}, {{2}} no pudo confirmar tu pago para {{3}}. Motivo: {{4}}. Puedes subir una nueva captura en Minka: {{5}}
+  >
+  > Gracias, el equipo de Minka.
 
 - **Examples:**
   1. `Lucía`
@@ -68,6 +76,8 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **Body:**
 
   > Hola {{1}}, faltan firmas en los documentos de {{2}}, que es el {{3}}. Fírmalos en Minka antes del evento: {{4}}
+  >
+  > Gracias, el equipo de Minka.
 
 - **Examples:**
   1. `Martín`
@@ -82,6 +92,8 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **Body:**
 
   > Hola {{1}}, mañana es {{2}}. Entrega de kits: {{3}}. Lleva tu QR desde Minka: {{4}}
+  >
+  > Gracias, el equipo de Minka.
 
 - **Examples:**
   1. `Lucía`
@@ -98,6 +110,8 @@ When the organizer did not write kit pickup details, `{{3}}` reads «revisa los 
 - **Body:**
 
   > Hola {{1}}, ya están las fotos de {{2}}. Búscalas con tu número de dorsal en Minka: {{3}}
+  >
+  > Gracias, el equipo de Minka.
 
 - **Examples:**
   1. `Lucía`
