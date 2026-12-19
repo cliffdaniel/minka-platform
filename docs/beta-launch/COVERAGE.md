@@ -56,7 +56,7 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 | --- | --- | --- |
 | **Clubs** | ACT-08 | A club can be written in the profile, but there is no club account, roster or club registration. |
 | **Timers** | ACT-07 | There is no account for the timing company. Results are uploaded by the organizer (CSV) or declared by the athlete. |
-| **The mobile app is behind** | — | Mobile has sign-in, the home screen, events (create and edit), simple registration, organizer profile and metrics. It lacks:<br>• the athlete profile and minors;<br>• Yape QR and screenshots;<br>• signing;<br>• kits;<br>• photos and selfie search;<br>• WhatsApp opt-in;<br>• the beta gate.<br>The demo runs in the phone's browser at 390 px. |
+| **The mobile app is behind** | — | Mobile has sign-in, the home screen, events (create and edit), simple registration, organizer profile and metrics. Since 2026-12-19 (kits-circuits-mobile D1) it also has the athlete profile and persons in care. It lacks:<br>• Yape QR and screenshots;<br>• signing;<br>• kits;<br>• photos and selfie search;<br>• WhatsApp opt-in;<br>• the beta gate.<br>The demo runs in the phone's browser at 390 px. |
 | **Photos for sale** | B6 | Imported photos are shown, not sold, until the owner decides. |
 | **Real upcoming Perú Trail Series event** | B4 | Registration is shown on the fictional demo event until the owner approves using a real one. |
 
