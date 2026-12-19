@@ -33,7 +33,8 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 | **Photo search by selfie** | Partial | `face-search.e2e-spec.ts` | Blocked on every Perú Trail Series event and on the demo event, because they include a kids race (B1). It also needs Rekognition keys (OWNER_TODO item 9). |
 | **Bibs read on photos** | Partial | `photos.e2e-spec.ts`; «Confirmar sugerencias con confianza alta» (block D) | It needs Rekognition keys and the cap decision (OWNER_TODO items 9 and 11). Without them, bibs are typed by hand. |
 | **Bibs for registrations** | Works | `kits.e2e-spec.ts` | — |
-| **Kit pickup with QR** | Works | `kits.e2e-spec.ts`, `beta-demo.e2e-spec.ts` | Only the organizer or a super admin can mark kits. There is no staff role (ROL-12). |
+| **Kit pickup with QR** | Works | `kits.e2e-spec.ts`, `beta-demo.e2e-spec.ts` | The organizer, a super admin or the event's staff can mark kits, scanning the QR with the phone camera in the browser. «Deshacer» for 5 minutes. |
+| **Kit pickup staff** (ROL-12, ESC-09) | Works (2026-12-19) | `event-staff.e2e-spec.ts`, `beta-demo.e2e-spec.ts` (the demo volunteer delivers Lucía's kit) | Staff searches by name or bib and never gets the whole list, documents, phones or payments. Access ends 2 days after the event by default. |
 | **WhatsApp notices** (six kinds, block G) | Partial | `whatsapp-notices.e2e-spec.ts`: opt-in on and off, daily cap, idempotency, retries, no token or phone in logs, minors excluded | Nothing is sent until the owner sets the Meta values (OWNER_TODO item 8) and Meta approves the six templates in [whatsapp-templates.md](whatsapp-templates.md). Until then the notices stay queued or are skipped. |
 | **Sign-in code by WhatsApp** | Partial | `phone-sign-in.e2e-spec.ts` | It needs the Meta test number. Until then, sign-in is by email. |
 | **Sign-in with Google** | Partial | `oauth.e2e-spec.ts` | Optional: it needs the owner's Google client. Without it the button is hidden. |
@@ -52,7 +53,6 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 
 | Gap | Actor or scenario | What it means for the demo |
 | --- | --- | --- |
-| **Staff for kit pickup** | ROL-12 | Volunteers cannot mark kits with their own account. The organizer's account has to be used, or shared. |
 | **Circuits and standings** | ESC-05 | Perú Trail Series is a series, but each event stands alone. There is no series ranking across events. |
 | **Clubs** | ACT-08 | A club can be written in the profile, but there is no club account, roster or club registration. |
 | **Timers** | ACT-07 | There is no account for the timing company. Results are uploaded by the organizer (CSV) or declared by the athlete. |
@@ -65,7 +65,7 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 The open decisions are B1–B6 in section L of [INSTRUCTIONS.md](INSTRUCTIONS.md), and the post-demo items in [OWNER_TODO.md](OWNER_TODO.md).
 
 The gaps above are candidates for the next run. In the order the demo would feel them most:
-1. staff for kits;
+1. ~~staff for kits~~ (done on 2026-12-19, kits-circuits-mobile block A);
 2. selfie search for adults on events with a kids race;
 3. the mobile app;
 4. circuits;

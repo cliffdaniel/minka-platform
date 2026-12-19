@@ -46,3 +46,5 @@ Values go only in the local `.env.beta`, which Git ignores. Paste each value the
 | 16 | Open product decisions: photo payouts, phone-only accounts adding an email, codes for privileged roles, clubs (DEC-03), who approves results (DEC-05) | `docs/HANDOFF.md`, `docs/demo-deportista/` | todo |
 | 17 | Delete the Vultr API key and server when the beta ends (Vultr bills by the hour until the server is destroyed) | https://my.vultr.com | todo |
 | 18 | Renew `MINKA_SUBMODULES_TOKEN` when it expires | `docs/despliegue.md` | done (2026-12-07) |
+| 19 | Try the kit scanner on your own phone (Android Chrome and an iPhone): «Entrega de kits» → «Escanear QR con la cámara» on a kit QR. It was checked headless with a fake camera only | `docs/kits-circuits-mobile/INSTRUCTIONS.md` G | todo |
+| 20 | Optional: set `BETA_DEMO_STAFF_EMAIL` in `.env.beta` if the demo volunteer should use another inbox (default: your organizer email with `+staff`), then re-run `scripts/beta/seed-beta-demo.sh --apply` | `docs/beta-launch/env-beta.example` | todo |

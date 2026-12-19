@@ -21,6 +21,7 @@ export * from './photo-earnings';
 export * from './athletes';
 export * from './registration-orders';
 export * from './kits';
+export * from './event-staff';
 export * from './cancellations';
 export * from './results';
 export * from './csv';

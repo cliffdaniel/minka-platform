@@ -1,0 +1,290 @@
+# Kit staff, circuits with standings, adult-only selfie search and the mobile app catch-up: instructions for autonomous execution
+
+**Author:** the product owner (Daniel), December 19, 2026.
+**For:** the Claude Code agent in VS Code, opened at the root of `minka-platform`.
+**Run with:** `/kits-circuits-mobile`.
+
+This document **is the owner's approval** for everything it lists. He picked these four items from the gaps in `docs/beta-launch/COVERAGE.md` on December 19. If something is neither here nor in the code, do not invent it: log it as pending in the work log (section G).
+
+**Language rule:** everything in the repository is in **English**:
+- branch names and code (identifiers, comments, enum values, file names);
+- commits, PR titles and descriptions;
+- migrations and Swagger descriptions;
+- scripts, and documents and commands for agents.
+
+Only **text that end users see in the app** stays in **Spanish**. Quoted UI strings below are that user-facing copy.
+
+---
+
+## 0. How to work
+
+1. **Read first.** Read these documents before touching code:
+   - `AGENTS.md`, `CONTRIBUTING.md`, `docs/HANDOFF.md`, `FEATURES.md`, `docs/despliegue.md`;
+   - `docs/beta-launch/COVERAGE.md` and `docs/beta-launch/OWNER_TODO.md`;
+   - `docs/producto/` for the actors, roles and scenarios: ROL-12, ESC-05, ESC-07 and ESC-09;
+   - this document.
+
+   Check the work log at the end and continue from the first block that is not closed.
+2. **Branches.** Start from an up-to-date `main`. Create one branch per block (`feat/kit-staff`, `feat/circuits`, `feat/adult-selfie`, `feat/mobile-catch-up`) in the platform and in every submodule that changes. Work straight through without asking for approval between blocks. Ask only before an irreversible and doubtful decision.
+3. **Authorization.** On December 19 the owner authorized in writing **commit, push, pull request and merge** into `main`/`master` for this work, in his words: «automáticamente debe pasar a main apenas se termine el desarrollo autónomo». Conditions:
+   - Before the first merge, create and push the tag `pre-kits-circuits-mobile` in every repo you merge.
+   - Merge each block as soon as it is finished and its verification is green. Use a merge commit, no squash: submodules first, then the platform with the updated references.
+   - If a block is not green, leave it on its branch with its pull request open, and tell the owner in chat.
+   - Never `push --force`, `reset --hard` or `clean`. Do not promote anything to the online beta: promotion stays a manual step for the owner.
+4. **Repo rules.** All rules in `AGENTS.md` still apply:
+   - non-destructive, registered migrations;
+   - shared rules in `@minka/rules` with tests;
+   - Design System components and tokens, with stories and inventory;
+   - Swagger and `FEATURES.md` up to date;
+   - secrets only in environment variables;
+   - never real people's data or photos in Git.
+5. **Verification before every merge:**
+   - `npm run verify`;
+   - backend e2e against a throwaway database;
+   - `npm run db:check`;
+   - `npm run test:stories`;
+   - a browser check at **390 px and 1440 px**, with screenshots outside Git;
+   - for mobile, the Android emulator and the mobile tests;
+   - `/code-review` of what changed.
+6. **After each block**, update:
+   - `FEATURES.md`, `docs/HANDOFF.md` and `docs/PROJECT_STATUS.md`;
+   - `docs/beta-launch/COVERAGE.md` (mark what is now covered);
+   - `docs/beta-launch/OWNER_TODO.md` (add anything the owner must do);
+   - the work log.
+7. **Tell the owner in chat, right away, whenever something needs him.** Never leave a blocker only in a log.
+
+---
+
+## A. Kit pickup staff (ROL-12, ESC-09)
+
+Today only the event's organizer or a super admin can open `/dashboard/eventos/{id}/kits` and mark kits as delivered. On race day the organizer needs volunteers.
+
+### A1. Inviting staff
+- In event management, add a new «Staff del evento» section. The organizer adds a person by email and gives them **only** the «Entrega de kits» permission.
+  - The permission is per event, not a global role.
+  - Design the model so more permissions can be added later, but build only this one.
+- The person receives an email with the link «Ayudar en la entrega de kits de <evento>».
+  - If they have no account, they create one and go through the welcome flow.
+  - Staff never becomes an organizer, and gets no access to other events.
+- **Invitations:**
+  - They expire after 7 days and can be resent or cancelled.
+  - The same person can be staff on several events.
+  - Limit: 50 staff per event, with the rule and its test in `@minka/rules`.
+- **Revoking (ESC-09):**
+  - «Quitar acceso» ends the permission immediately for future actions.
+  - Deliveries already made keep the name of who made them.
+- Staff access can also end automatically, a configurable number of days after the event (default 2). Add the rule and its test.
+
+### A2. What staff can do
+- A staff member sees «Entrega de kits» in their panel, with their events. They see only today's and upcoming events, plus those within the access window.
+- The kit screen is the same as the organizer's, with the same minimal data:
+  - name, modality, category, size, bib, status;
+  - the minor warning;
+  - «Falta firmar».
+- **Staff never sees:**
+  - document, phone, email, health data;
+  - payments or the registrations list;
+  - the CSV export;
+  - the bulk bib tools.
+- Staff **can**:
+  - scan the QR or type the code;
+  - mark «Kit entregado» with «Entregado a»;
+  - search by name or bib.
+- They **cannot** change bibs.
+- **«Deshacer»** is available for 5 minutes after a delivery, only to the person who marked it or the organizer. It keeps an audit trail and never deletes the record.
+- **Scanning the QR:**
+  - In the browser with the phone camera: `BarcodeDetector` where available, with an open-source fallback under a permissive license (for example `jsqr`). Typing the code by hand stays available.
+  - It must be comfortable at 390 px with one hand.
+
+### A3. Organizer view
+- The kits page shows who delivered each kit, and counts per staff member. The event summary shows «Kits entregados X de Y».
+- Add a delivery log CSV with time, kit, staff member and «Entregado a», without personal data beyond names.
+
+### A4. Tests
+- e2e tests:
+  - invite, accept, deliver, undo within and after 5 minutes;
+  - revoke, then deliver refused;
+  - expired invitation;
+  - automatic end after the event;
+  - staff from event A refused on event B;
+  - staff never receives document, phone, email or health in any response.
+- Browser check at 390 px of the full scan-and-deliver flow.
+- Update the demo seed (`scripts/beta/seed-beta-demo`) with a fictional staff account for the demo event, and add it to `DEMO_SCRIPT.md`.
+
+---
+
+## B. Circuits and standings (ESC-05, ESC-07)
+
+A circuit is a series of events with a shared ranking, like Perú Trail Series (season 2025-2026: Calango Infernal, Asia Trail, Paracas Trail as the final). Today each event stands alone.
+
+### B1. Model
+- A **circuit** belongs to an organizer. It has:
+  - a name and a season label, for example «2025-2026»;
+  - a description;
+  - its **stages**: existing events of that same organizer, ordered, each optionally marked as «Final»;
+  - a status: draft or published.
+- **Categories of the standings.** Each circuit defines its **standings groups**: a distance band or modality name plus a category, for example «24K · General», «24K · Damas 30-39». Each stage maps its modalities and categories to those groups. The organizer chooses the mapping on screen, with suggestions by name.
+- **Points rules** (configurable per circuit, with rules and tests in `@minka/rules`):
+  - a points table by position (default: 100, 90, 80, 72, 65, 59, 54, 50, 46, 43, then −2 per place down to a minimum of 1 for finishers);
+  - the final can count double (on by default when a stage is marked «Final»);
+  - optionally, only the best N stages count (default: all);
+  - optionally, a minimum number of stages to appear in the final ranking (default 1);
+  - ties are broken by more stage wins, then better position in the final, then the best single result.
+- **What counts.** Only **official results** count (`event_results`, official), matched to a registration and to a person.
+  - Community (self-declared) results never count.
+  - Late official results (ESC-07) recompute the standings without deleting anything.
+
+### B2. Linking people across stages
+- A runner is the same across stages when the official results link to registrations of the same athlete profile.
+- Unlinked rows (people not in Minka) are matched by document number if present. Otherwise they appear by name with initials only, as on the public results page, and stay separate.
+- **Minors** appear with initials only, as in public results.
+
+### B3. Screens
+- **Organizer:**
+  - «Circuitos» in the organizer panel: create a circuit, add stages, set the mapping, review the points rules, preview the standings, publish.
+  - Publishing requires at least two stages.
+  - Editing the rules after publishing shows a warning and recomputes.
+- **Public page `/circuitos/{id}`:**
+  - name, season, stages with their date and status («Realizada», «Próxima»), and a «Ver resultados» link per stage;
+  - the standings per group: position, name, club, points per stage, total, and stages counted;
+  - a short «Cómo se calculan los puntos» section.
+- **Event pages:** an event that is a stage shows «Fecha N de <circuito>» with a link. The organizer's public page lists their published circuits.
+- **Athlete passport:** add «Circuitos» with their position and points in each circuit they ran.
+
+### B4. Data for the demo
+- In the beta import, create the circuit **«Perú Trail Series 2025-2026»** with the three 2026 stages of that season (Calango Infernal, Asia Trail, Paracas Trail as the final). Pachacamac 2026 belongs to the 2026-2027 season, and the first 2025-2026 stage is not in Minka. Write in the circuit description that the series has more stages on perutrailseries.pe.
+- **Do not import real results** (decision B3 is still "No"). Its standings stay empty with the message «Aún no hay resultados oficiales cargados».
+- For a demo with numbers, the demo seed creates a **fictional** circuit for the demo organizer: «Circuito de demostración», with three fictional past events, fictional official results and the demo accounts among the runners.
+
+### B5. Tests
+- Unit tests for the points rules:
+  - the table;
+  - double final;
+  - best N;
+  - minimum stages;
+  - ties.
+- e2e tests:
+  - create and publish;
+  - mapping;
+  - late results recompute;
+  - minors with initials;
+  - self-declared results ignored;
+  - an organizer cannot add another organizer's event.
+- Browser check of the public page at 390 px and 1440 px.
+
+---
+
+## C. Adult-only selfie search on events with a kids race
+
+### C0. Gate
+**The owner confirmed this feature on December 19**, after the explanation («ok ya entendí lo de los niños o selfie, deja la instrucción»). Build it like the other blocks, under the same rules in item 0.3.
+
+### C1. The problem
+Today any event with minors blocks selfie search completely. Every Perú Trail Series event has a 2K kids race, so nobody can find their photos with a selfie, adults included.
+
+### C2. The change
+On events with minors, an album can turn on **«Búsqueda por selfie solo para adultos»**:
+- **When indexing each photo:**
+  1. First detect the faces with the provider's face detection, including its age estimate (Rekognition `DetectFaces` with age range).
+  2. Index **only faces whose estimated age range starts at 21 or more**. That margin is on purpose: the estimate is imprecise, so a face estimated at 18–20 is skipped.
+  3. Faces below that are never indexed. Their detection data is discarded immediately and never stored.
+- **Bib numbers:** photos whose confirmed bibs belong to a modality marked as including minors are not indexed at all.
+- **When searching:**
+  - The selfie must also show an estimated age starting at 21 or more. Otherwise the search is refused with «La búsqueda por selfie es solo para adultos».
+  - The selfie is still never stored.
+- **Results:** they can still include photos where a minor appears next to the adult. That is the adult's photo, and the minor's face was never indexed.
+- **Notice:** the selfie notice and the album panel explain all this in plain Spanish.
+- **Costs:**
+  - Each photo costs one more call (detection plus indexing) and counts twice against the monthly cap (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`). Show that in the super admin estimate.
+  - Add `MINKA_ADULT_SELFIE_MIN_AGE` (default 21), with the rule and its test in `@minka/rules`.
+- **Legal:** update the drafts in `docs/legal/busqueda-por-selfie.md` and mark them «Pendiente de revisión legal». Add the item to `OWNER_TODO.md` for the lawyer: detecting minors' faces, even only to discard them, is processing of sensitive data.
+- **Tests:**
+  - with the fake adapter: minor faces never indexed;
+  - photos with kids-race bibs skipped;
+  - minor selfie refused;
+  - the cap counted twice;
+  - the toggle off deletes the album's face data, as today.
+
+---
+
+## D. Mobile app catch-up (React Native)
+
+The demo ran in the phone's browser because the app is behind. Bring the app to parity with web for the athlete and the organizer on race day.
+
+**Order** (merge each step on its own when green):
+1. **Athlete profile and minors:**
+   - profile and documents;
+   - persons in their care (add a minor, guardian invitations);
+   - the same rules from `@minka/rules`.
+2. **Registration:**
+   - the «Quiénes» step (Yo, minors, another adult, never preselecting «Yo» when the account has minors);
+   - modality and category;
+   - the order summary.
+3. **Yape payment:**
+   - the QR and number with «Copiar»;
+   - uploading the screenshot from the gallery or camera;
+   - the reading result and the order status;
+   - «Mis inscripciones» with statuses and reasons.
+4. **Document signing:**
+   - reading the PDF in the app;
+   - signing with a finger;
+   - the code by email;
+   - «Falta firmar».
+5. **Kit QR** in «Mis inscripciones», full screen, with the code under it. For **staff and organizers**, the kit pickup screen with the camera scanner (block A).
+6. **Photos:**
+   - event galleries;
+   - bib search;
+   - selfie search with the same notice and limits;
+   - «Pedir que quiten esta foto».
+7. **Notices:** the WhatsApp opt-in in the profile, and the in-app bell.
+
+Rules for every step:
+- **Design.** Use the existing Design System components and names (`docs/design-system/inventario.md`), with stories in the mobile Storybook. No new colors, type or components outside it.
+- **Contracts.** Reuse the same API contracts as web. If one is missing, add it to the backend with Swagger and tests, and note it in HANDOFF.md.
+- **Verification:**
+  - `npm run lint`, `npm run typecheck`, `npm test -- --runInBand` (all stories render);
+  - each step tested on the Android emulator, with screenshots;
+  - iOS is verified later by the owner on macOS (add it to `OWNER_TODO.md`).
+- **The beta gate does not apply to the app.** The app talks to the API with its own client, so check how the beta API's proxy key rule affects the app. If the app cannot reach the beta API, do not weaken the gate. Instead, propose the safe option in HANDOFF.md and tell the owner.
+
+---
+
+## E. Out of scope
+- Clubs (ACT-08).
+- Timers (ACT-07).
+- Other staff permissions beyond kit pickup.
+- Selling the imported photos (B6).
+- Importing real results (B3).
+- Renaming the brand.
+- Promoting to the online beta.
+- iOS builds.
+
+## F. Report to the owner
+At the end, a short summary in chat with:
+- what was merged per block, with links to the PRs;
+- verification results;
+- screenshots;
+- updated `COVERAGE.md`;
+- the open items in `OWNER_TODO.md`.
+
+## G. Agent work log
+
+When closing each block, record:
+- date and time;
+- what was merged, with its PR and merge;
+- verification and screenshots;
+- assumptions and pending items.
+
+### Block A, kit pickup staff: merged (2026-12-19, 12:00 Lima)
+
+- **Merged:** cliffdaniel/minka-backend#31 (merge `fc81aa19`), cliffdaniel/minka-web#40 (merge `c284bf3e`), then cliffdaniel/minka-platform#47 with the rules, the docs and the submodule refs. Tag `pre-kits-circuits-mobile` on the previous tips: backend `cf3cc7dd`, web `81f9321`, platform `b8b91de`.
+- **Verification:** `npm run verify` (mobile tests timed out under load in the parallel run and pass alone with `--runInBand`, 574/574); backend unit 542/542 and e2e 96/96 (29 suites) on a throwaway DB; the schema matches the entities; web Vitest 291 and stories 917/917; rules 257/257; `docker compose config --quiet`; platform CI green on #47.
+- **Browser (390 and 1440 px):** headless Chromium with a fake camera that shows a kit QR (a hand-written Y4M), against the branch's API and web on spare ports and a throwaway database seeded with the beta demo seed plus four confirmed registrations. Staff: «Entrega de kits» → «Entregar kits» (in-app link) → search «salazar» (only the three Salazar) → «Escanear QR con la cámara» reads Lucía's QR → «Marcar kit entregado» → «Deshacer» → deliver again. Organizer: kits page with «Voluntaria de demostración · 1 kit», delivery log CSV with the delivery, the undo and the second delivery, «Staff del evento» with invite and status badges. Invitation page signed out. Screenshots in `docs/beta-launch/screenshots/kit-staff/` (git-ignored).
+- **Found and fixed during verification:** the site sent `Permissions-Policy: camera=()`, which made the scanner fail everywhere; now `camera=(self)` on every page (a per-route header does not survive in-app links). Double period after dates ending in «p. m.», and the staff status badge stretched to the column width.
+- **`/code-review` (high), five findings fixed:** camera policy across in-app links; staff received the whole registrations list (now only `?q=` matches, at most 20); `BarcodeDetector` without QR support never fell back to `jsqr`; the kits page picked the staff view from the dashboard payload instead of the API's `access`; two invitations at once could pass the limit of 50 or return a 500 (the event row is now locked and a duplicate becomes a resend).
+- **Assumptions (defaults, logged for the owner):**
+  - «Staff never sees the registrations list» but «can search by name or bib»: staff gets no list until it searches; a search returns at most 20 matches (2+ letters of the name, or the exact bib).
+  - The camera is allowed for Minka's own origin on every page (`camera=(self)`); other origins stay blocked and the browser always asks the person.
+  - The demo volunteer's email defaults to the demo organizer's email with `+staff` (same inbox); `BETA_DEMO_STAFF_EMAIL` overrides it.
+  - Access ends at 23:59 Lima time on the last day of the window (event day + 2 by default).
+- **Pending:** try the scanner on a real Android and iPhone (owner to-do #19). Mobile app screens for staff come in block D.
