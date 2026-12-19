@@ -172,3 +172,12 @@ docs/beta-launch/screenshots/
 # Beta deploys from this computer (scripts/beta): staged Vercel URL and Vercel link
 .vercel-staged-url
 .vercel
+
+# Featured events import (local only; README and example are committed)
+!imports/featured-events/
+imports/featured-events/*
+!imports/featured-events/README.md
+!imports/featured-events/events.example.json
+
+# Timón import (local only)
+imports/timon/
