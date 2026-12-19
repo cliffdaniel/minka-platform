@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Deploys the beta API to its Vultr server (BETA_API_HOST): builds the image from the current
+# minka-backend checkout on this computer, copies it over SSH, writes the server's env file from
+# render.yaml (non-secret values) and .env.beta (secrets), runs the migrations, restarts the container
+# and waits for /api/health. Caddy on the server serves it over HTTPS at BETA_API_URL.
+# Usage: scripts/beta/deploy-api.sh [--env-only]
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+source "$ROOT/scripts/beta/load-env.sh"
+: "${BETA_API_HOST:?missing in .env.beta}" "${BETA_API_URL:?missing in .env.beta}"
+KEY="${BETA_API_SSH_KEY:-$HOME/.ssh/minka-beta-vultr}"
+SSH=(ssh -i "$KEY" -o BatchMode=yes "root@$BETA_API_HOST")
+ENV_FILE="$(mktemp)"
+trap 'rm -f "$ENV_FILE"' EXIT
+
+echo "1/4 Writing the API env file"
+python3 "$ROOT/scripts/beta/api-env.py" "$ROOT/render.yaml" "$ROOT/.env.beta" > "$ENV_FILE"
+scp -q -i "$KEY" "$ENV_FILE" "root@$BETA_API_HOST:/opt/minka/api.env"
+"${SSH[@]}" chmod 600 /opt/minka/api.env
+
+if [[ "${1:-}" != "--env-only" ]]; then
+  TAG="$(git -C "$ROOT/minka-backend" rev-parse --short HEAD)"
+  echo "2/4 Building and copying the image ($TAG)"
+  docker build -q -f "$ROOT/minka-backend/Dockerfile" -t "minka-beta-api:$TAG" -t minka-beta-api:latest "$ROOT" >/dev/null
+  docker save minka-beta-api:latest | gzip -1 | "${SSH[@]}" 'gunzip | docker load' >/dev/null
+  echo "3/4 Running the migrations"
+  # pipefail: the migration's exit code decides, not grep's (grep only trims the output).
+  "${SSH[@]}" 'set -o pipefail; docker run --rm --env-file /opt/minka/api.env minka-beta-api:latest node dist/scripts/migrate.js 2>&1 | { grep -E "^(Migraciones|No hay|El esquema)" || true; }'
+fi
+
+echo "4/4 Restarting the API and waiting for $BETA_API_URL/api/health"
+"${SSH[@]}" 'docker rm -f minka-api >/dev/null 2>&1 || true; docker run -d --name minka-api --restart unless-stopped --memory 700m -p 127.0.0.1:4000:4000 --env-file /opt/minka/api.env minka-beta-api:latest >/dev/null'
+for _ in $(seq 1 30); do
+  sleep 5
+  if curl -fsS "$BETA_API_URL/api/health" >/dev/null 2>&1; then echo "API healthy."; exit 0; fi
+done
+echo "The API did not become healthy: check with ssh root@$BETA_API_HOST docker logs minka-api" >&2
+exit 1

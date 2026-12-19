@@ -5,13 +5,14 @@
 
 # --- Hosting ---
 BETA_WEB_URL=https://minka-beta.vercel.app
-BETA_API_URL=https://minka-beta-api.onrender.com
+BETA_API_URL=https://45-77-103-241.sslip.io
 # Optional: without it, the scripts use the Vercel CLI signed in on this computer.
 VERCEL_TOKEN=
 VERCEL_ORG_ID=
 VERCEL_PROJECT_ID=
-RENDER_DEPLOY_HOOK_URL=
-RENDER_API_KEY=
+# The API runs on a Vultr server (vc2-1c-1gb, US$ 5/month) behind Caddy: scripts/beta/deploy-api.sh.
+BETA_API_HOST=
+VULTR_API_KEY=
 BETA_DATABASE_URL=postgresql://<user>:<password>@<host>/beta?sslmode=require
 
 # --- Private beta gate (you choose it; share it only with demo guests) ---
