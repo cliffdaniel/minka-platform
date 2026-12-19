@@ -48,6 +48,9 @@ REKOGNITION_ACCESS_KEY_ID=
 REKOGNITION_SECRET_ACCESS_KEY=
 # Rekognition images per month for bibs and selfies together (the owner's cap; default 5000).
 MINKA_FACE_MONTHLY_IMAGE_LIMIT=5000
+# Adult-only selfie search on events with a kids race: minimum estimated age of an indexed or
+# searched face (18 to 99; empty: 21). Each photo of such an album uses two images of the cap.
+MINKA_ADULT_SELFIE_MIN_AGE=
 # Bulk confirmation of bib suggestions: 0.95 unless the owner changes it.
 MINKA_BIB_AUTOCONFIRM_CONFIDENCE=0.95
 

@@ -288,3 +288,17 @@ When closing each block, record:
   - The demo volunteer's email defaults to the demo organizer's email with `+staff` (same inbox); `BETA_DEMO_STAFF_EMAIL` overrides it.
   - Access ends at 23:59 Lima time on the last day of the window (event day + 2 by default).
 - **Pending:** try the scanner on a real Android and iPhone (owner to-do #19). Mobile app screens for staff come in block D.
+
+### Block C, adult-only selfie search: merged (2026-12-19, 13:10 Lima)
+
+- **Merged:** cliffdaniel/minka-backend#32 (merge `92ac5972`), cliffdaniel/minka-web#41 (merge `9270f144`), then cliffdaniel/minka-platform#48 with the rules, config, legal draft and docs.
+- **Built by a subagent in a separate worktree** (`../minka-platform-c`) in parallel with block B, to my design; reviewed and verified by me.
+- **Verification:** rules 262/262; backend lint, build, unit 567/567, e2e 99/99 (29 suites) on a throwaway DB, migrations check matches; web lint, `tsc`, Vitest 292, stories 919/919; platform CI green (the e2e job failed once on `whatsapp-notices.e2e-spec.ts` › «retries a failed send at most twice», which failed again on the next run: the test marked notices due with the database clock while the queue uses the API clock, so CI clock skew left them not due; fixed in cliffdaniel/minka-backend#33, test only).
+- **Screens:** the album option and the selfie notice and refusal, at 390 and 1440 px, from the built Storybook (`docs/beta-launch/screenshots/adult-selfie/`, git-ignored). A full flow needs Rekognition keys (OWNER_TODO #9).
+- **`/code-review` (high), five findings fixed with regression tests:** faces left in the Rekognition collection when saving failed; adult-only turned on in the middle of an indexing batch; registration bibs changed after indexing; a photo skipped for a wrong kids' bib never re-queued; the monthly cap with one image left.
+- **Assumptions (defaults):**
+  - Rekognition calls: `DetectFaces` with `AGE_RANGE`, then `IndexFaces` on an image where faces under 21 are painted over (the API cannot index chosen faces), with an immediate `DeleteFaces` for any face that still comes back under 21.
+  - Turning the option on deletes the album's old face data and indexes again, adults only; turning it off on an event with minors deletes it at once.
+  - A kids-race bib matches registrations in any status; selfie searches count 2 images on adult-only albums (they counted 1 before).
+  - Consent version bumped to `2026-12-19`: people accept the notice again.
+- **Pending:** lawyer review (OWNER_TODO #21); Rekognition keys to try it for real (#9); `modalitiesIncludeMinors` ignores a modality's minimum age (only its checkbox and category words), noted for a later change; tiny window where `clear()` and a worker could leave orphan faces until the next clear.
