@@ -32,7 +32,6 @@ Only **text that end users see in the app** stays in **Spanish**. Quoted UI stri
      - nothing merged before Sunday, December 20, 00:00 Lima time;
      - create and push the tag `pre-kits-circuits-mobile` first;
      - merge commit, no squash, block by block: submodules first, then the platform.
-   - Block C is merged only if the owner also confirms the feature itself (see C0).
    - Never `push --force`, `reset --hard` or `clean`. Do not promote anything to the online beta: promotion stays a manual step for the owner.
 4. **Repo rules.** All rules in `AGENTS.md` still apply:
    - non-destructive, registered migrations;
@@ -180,7 +179,7 @@ A circuit is a series of events with a shared ranking, like Perú Trail Series (
 ## C. Adult-only selfie search on events with a kids race
 
 ### C0. Gate
-**Build this block on its branch and open its pull request, but it needs the owner's confirmation of the feature in chat before it can ever be merged.** He asked for an explanation first. If there is no confirmation, move on to block D and leave C open in the log, with a one-paragraph summary for the owner.
+**The owner confirmed this feature on December 19**, after the explanation («ok ya entendí lo de los niños o selfie, deja la instrucción»). Build it like the other blocks, under the same rules in item 0.3.
 
 ### C1. The problem
 Today any event with minors blocks selfie search completely. Every Perú Trail Series event has a 2K kids race, so nobody can find their photos with a selfie, adults included.
@@ -267,7 +266,6 @@ At the end, a short summary in chat with:
 - the pull requests per block, ready to merge, and anything merged if the owner authorized it;
 - verification results;
 - screenshots;
-- block C's status;
 - updated `COVERAGE.md`;
 - the open items in `OWNER_TODO.md`.
 
