@@ -9,7 +9,7 @@
 **Permission (owner's statement, December 19):** «ya pedí permiso de todos». The owner states that every organizer in section 1.2 gave permission to show their event, its name, its photos and a link to their official page in the private beta. Record each entry with `permission: granted`, granted by the owner on 2026-12-19.
 
 **Timón Eventos Running** (timon.pe; events in Tacna and Arequipa):
-- The owner asked on December 19 to add its three upcoming races.
+- The owner asked on December 19 to add its races: all nine listed on timon.pe.
 - Record them with `permission: pending` until the owner confirms Timón's permission in chat. Their public facts and the link to timon.pe are shown.
 - Their images are added only after that confirmation.
 - The owner plans to invite Timón to run its events on Minka, so keep its organizer profile accurate and complete: website, public email and phone from timon.pe, and the cities where it operates.
@@ -90,9 +90,7 @@ Write `imports/featured-events/events.json` locally with the entries below, giti
 | Cycling | Andean Raid | Cusco | Bikepacking race, **June 24, 2027**, organized by Cusco Expedition. |
 | Swimming | Travesía Máncora–Vichayito | Máncora, Piura | Open water, held in September (17th edition on September 26, 2026). 2027 date not confirmed. |
 | Swimming | Travesía de aguas abiertas Paita–Colán | Paita, Piura | International open water race. 2027 date not confirmed. |
-| Running and cycling | Corre frente al mar 13k | Tacna (route toward Los Palos) | Timón Eventos Running (timon.pe). **December 27, 2026, 08:00** per timon.pe. The December 20 post on their channel is a free training and route reconnaissance, not the race. |
-| Running | Reyes Run 8k | Check on timon.pe | Timón Eventos Running. **January 3, 2027, 08:10** per timon.pe. |
-| Running | Corre A TODA COSTA 7.7KM | Check on timon.pe | Timón Eventos Running. **January 17, 2027, 08:30** per timon.pe. |
+| Running | **Timón Eventos Running: its 9 races listed on timon.pe** | Tacna and Arequipa | Import **all nine** from timon.pe (events page and each event page), with their real dates, places, prices and categories. Upcoming: Corre A TODA COSTA 7.7KM (Jan 17, 2027, 08:30, S/ 25), Reyes Run 8k (Jan 3, 2027, 08:10, in person and virtual, S/ 30), Corre frente al mar 13k ciclismo y running (Dec 27, 2026, 08:00, S/ 30; the December 20 post on their channel is a free training and route reconnaissance, not the race). Past: MIAU RUN 7K Tacna (Dec 13, 2026, Calana), FUN RUN 8K Arequipa (Nov 1, 2026), Miculla trail internacional 8.8k Tacna (Oct 25, 2026), Tierra Bendita 2026 (Oct 17, 2026, La Yarada Los Palos), Gran carrera Dayan Jiménez 5k (Sep 13, 2026), Corre con Cusacani 5k Tacna (Sep 5, 2026). Check every value on timon.pe; their results pages (`resultados.php`) are the source for past results only if decision B3 changes. |
 
 **Missing disciplines.** Leave these out and tell the owner which ones need his input:
 - **Athletics (track):** no open event found yet.
