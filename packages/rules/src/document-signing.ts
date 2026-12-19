@@ -120,6 +120,12 @@ export const limaDateTime = (at: string | Date) => {
 };
 
 /**
+ * The user agent the Minka app sends when it signs (`MinkaApp (Android 14)`, `MinkaApp (iPhone; iOS 18.1)`),
+ * so the evidence says «App de Minka en Android» instead of the HTTP library's name.
+ */
+export const MINKA_APP_USER_AGENT = 'MinkaApp';
+
+/**
  * Navegador y sistema en pocas palabras para la evidencia («Chrome en Android»), sin guardar el
  * user-agent completo.
  */
@@ -127,7 +133,8 @@ export const deviceSummary = (userAgent: string | null | undefined) => {
     const agent = userAgent ?? '';
     if (!agent) return 'Desconocido';
     const browser =
-        /Edg\//.test(agent) ? 'Edge'
+        agent.startsWith(MINKA_APP_USER_AGENT) ? 'App de Minka'
+        : /Edg\//.test(agent) ? 'Edge'
             : /OPR\/|Opera/.test(agent) ? 'Opera'
                 : /SamsungBrowser/.test(agent) ? 'Samsung Internet'
                     : /Firefox\//.test(agent) ? 'Firefox'
