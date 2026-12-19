@@ -20,6 +20,8 @@ No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `mast
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
+Circuits with standings (2026-12-19, kits-circuits-mobile block B, branch `feat/circuits`): an organizer groups their events into a circuit with stages, a final, standings groups and points rules; the public page `/circuitos/{id}` shows the stages and the standings per group, computed from official results only (late results recompute); events show «Fecha N de <circuito>», and the organizer's page and the passports list circuits.
+
 Adult-only selfie search (2026-12-19, kits-circuits-mobile block C, branch `feat/adult-selfie`): on events with a kids race an album can turn on «Búsqueda por selfie solo para adultos»; only faces estimated 21+ are indexed (minors' faces are masked before indexing and never stored), photos with kids-race bibs are skipped, a minor's selfie is refused, and each photo or search counts twice against the monthly cap.
 
 Kit pickup staff (2026-12-19, kits-circuits-mobile block A, branch `feat/kit-staff`): the organizer invites volunteers by email with only «Entrega de kits» per event (limit 50, 7-day link, access ends 2 days after the event by default); staff scans the QR with the phone camera in the browser, marks «Kit entregado» with «Entregado a», finds people by name or bib without seeing the list, and can «Deshacer» for 5 minutes; the organizer sees who delivered each kit, counts per person, a delivery log CSV and «Kits entregados X de Y» in the event summary.
