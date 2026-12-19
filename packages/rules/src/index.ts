@@ -35,3 +35,4 @@ export * from './document-signing';
 export * from './beta';
 export * from './bib-autoconfirm';
 export * from './whatsapp-notices';
+export * from './circuits';

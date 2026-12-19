@@ -30,6 +30,7 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 | Feature | State | Evidence | Gap |
 | --- | --- | --- | --- |
 | **Photo search by bib** | Partial | `photos.e2e-spec.ts`, `photo-orders.e2e-spec.ts`; import in block D | The code works, but **no photos are loaded yet**: `imports/peru-trail-series/photos/` is empty (OWNER_TODO item 10). |
+| **Circuits and standings** (ESC-05, ESC-07) | Works (2026-12-19) | `circuits.e2e-spec.ts`, `circuit-standings.spec.ts`, `beta-demo.e2e-spec.ts` | «Perú Trail Series 2025-2026» is published with its three 2026 stages and no results (real results are not imported, B3), so its standings say «Aún no hay resultados oficiales cargados». The fictional «Circuito de demostración» has numbers. |
 | **Photo search by selfie** | Partial | `face-search.e2e-spec.ts`, `adult-selfie.spec.ts` | On events with a kids race the album can turn on «Búsqueda por selfie solo para adultos» (kits-circuits-mobile block C): only faces estimated 21+ are indexed and the selfie must be an adult's. Still needs Rekognition keys (OWNER_TODO item 9) and the lawyer's review (item 21). |
 | **Bibs read on photos** | Partial | `photos.e2e-spec.ts`; «Confirmar sugerencias con confianza alta» (block D) | It needs Rekognition keys and the cap decision (OWNER_TODO items 9 and 11). Without them, bibs are typed by hand. |
 | **Bibs for registrations** | Works | `kits.e2e-spec.ts` | — |
@@ -53,7 +54,6 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 
 | Gap | Actor or scenario | What it means for the demo |
 | --- | --- | --- |
-| **Circuits and standings** | ESC-05 | Perú Trail Series is a series, but each event stands alone. There is no series ranking across events. |
 | **Clubs** | ACT-08 | A club can be written in the profile, but there is no club account, roster or club registration. |
 | **Timers** | ACT-07 | There is no account for the timing company. Results are uploaded by the organizer (CSV) or declared by the athlete. |
 | **The mobile app is behind** | — | Mobile has sign-in, the home screen, events (create and edit), simple registration, organizer profile and metrics. It lacks:<br>• the athlete profile and minors;<br>• Yape QR and screenshots;<br>• signing;<br>• kits;<br>• photos and selfie search;<br>• WhatsApp opt-in;<br>• the beta gate.<br>The demo runs in the phone's browser at 390 px. |
@@ -68,6 +68,6 @@ The gaps above are candidates for the next run. In the order the demo would feel
 1. ~~staff for kits~~ (done on 2026-12-19, kits-circuits-mobile block A);
 2. ~~selfie search for adults on events with a kids race~~ (done on 2026-12-19, block C);
 3. the mobile app;
-4. circuits;
+4. ~~circuits~~ (done on 2026-12-19, block B);
 5. clubs;
 6. timers.

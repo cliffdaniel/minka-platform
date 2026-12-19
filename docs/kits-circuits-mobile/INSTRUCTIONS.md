@@ -302,3 +302,20 @@ When closing each block, record:
   - A kids-race bib matches registrations in any status; selfie searches count 2 images on adult-only albums (they counted 1 before).
   - Consent version bumped to `2026-12-19`: people accept the notice again.
 - **Pending:** lawyer review (OWNER_TODO #21); Rekognition keys to try it for real (#9); `modalitiesIncludeMinors` ignores a modality's minimum age (only its checkbox and category words), noted for a later change; tiny window where `clear()` and a worker could leave orphan faces until the next clear.
+
+### Block B, circuits and standings: merged (2026-12-19)
+
+- **Merged:** see the PRs below (backend, web, platform).
+- **Built by a subagent** in the main checkout to my brief, in parallel with block C; reviewed and verified by me.
+- **Verification:** rules 279/279; backend lint, build, unit 572/572, e2e 101/101 (29+ suites) on a throwaway DB, migrations check matches; web lint, `tsc`, Vitest 300, stories 941/941; platform CI.
+- **Browser (390 and 1440 px)** against the branch's API and web with the demo seed: public `/circuitos/{id}` of «Circuito de demostración» (stages with «Realizada» and «Final», four groups, minors with initials only, «Cómo se calculan los puntos»), the stage event showing «Fecha 2 de demostración», the organizer's list and editor, and Lucía's passport with its «Circuitos» panel. Screenshots in `docs/beta-launch/screenshots/circuits/` (git-ignored).
+- **Found and fixed in the browser check:** the public circuit page and the passport panel returned 500 (server components passed table `render` functions to a client component; Storybook cannot catch it). `CircuitStandings` and `AthleteCircuitsPanel` are now client components.
+- **`/code-review` (high), six findings fixed with tests:** name suggestions looked saved in the mapping (now hints with «Usar sugerencias»); saving one editor panel dropped unsaved edits in the others; a 21K modality could be suggested into «1K»; stages with a draft or cancelled event counted toward the two-stage minimum; saving groups or mappings could wipe a concurrent stage change (now one locked transaction that only updates mappings); placeholder documents («-», «0», «S/D») merged unregistered runners.
+- **Assumptions (defaults):**
+  - Standings are computed on read, never stored; only official, not hidden results count.
+  - Within a group, places are numbered 1..n per stage by official position, then time; several modalities feeding one group are ranked by time.
+  - A person is the same across stages by athlete profile, else by a real document number (6+ characters with a digit); a person who was a minor in any stage shows initials everywhere.
+  - Only stages whose event is published or completed are public and count; a draft circuit returns 404.
+  - `firstStageNumber`: «Perú Trail Series 2025-2026» starts at «Fecha 2» because its first stage is not in Minka; it is published with no groups and no results.
+  - A super admin can create a circuit for another organizer.
+- **Pending:** groups and mapping for the real Perú Trail Series circuit when real results are approved (OWNER_TODO #22).
