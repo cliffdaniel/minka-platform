@@ -333,3 +333,20 @@ When closing each block, record:
   - The welcome shows whenever an athlete's `onboardedAt` is empty (web shows it only right after sign-up).
   - A pending guardian invitation cannot be cancelled (neither web nor the API can); «Quitar» removes an active guardian.
 - **Beta gate:** the app cannot reach the beta API; safe option proposed in HANDOFF («Beta gate and the mobile app»), owner decision OWNER_TODO #24. iOS check OWNER_TODO #23.
+
+### Web follow-up from step 1: merged (2026-12-19)
+
+- cliffdaniel/minka-web#43 (merge `26c8eb5`) and cliffdaniel/minka-platform#51: web profile sections send only changed fields (adult without a birth date, person in care who turned 18; document pair together; WhatsApp notices with a changed phone) and «Otra disciplina» asks for its name. Lint, `tsc`, Vitest 320, stories 945, browser at 390 and 1440 px. `/code-review` (high): one finding (notices silently withdrawn when the phone was cleared) fixed with a test.
+
+### Block D step 2, registration (mobile): merged (2026-12-19)
+
+- **Merged:** cliffdaniel/minka-mobile#10 (merge `92a981c`), then the platform PR with the reference and these notes. No backend change.
+- **What:** web's five-step wizard in the app («Quiénes», «Datos», «Modalidad», «Condiciones», «Resumen»), same endpoints and payloads; «Yo» never preselected when the account has minors; free orders confirm; paid orders show the total and the organizer's Yape; «Tus inscripciones en este evento» lists pending orders above the wizard. The old short form is gone (its tests rewritten for the wizard, none deleted).
+- **Verification:** mobile lint, typecheck, jest `--runInBand` 27 suites / 628 tests. Emulator: Lucía 10K, Martín with two minors (Valeria in 2K Kids, 5K and 10K refused by age), Rosa with an incomplete profile, a pending order on reopen. 20 screenshots in `docs/beta-launch/screenshots/mobile/step-2/` (git-ignored). Orders created during the walk were deleted by SQL (counts back to the seed).
+- **`/code-review` (high), three findings fixed with tests:** a corrected document number was sent without its type in the order data; a quick double tap could create two orders (now a synchronous guard and a busy finish button, `Wizard` `busy` prop); reopening «Inscribirme» hid a pending order. Profile saves also send the document type and number together (found by the web review).
+- **Web has the same first two issues** (order data with only the number; no immediate double-submit guard in the wizard and `CompanionForm`): fixed separately in minka-web (see below).
+- **Assumptions (defaults):**
+  - Until step 3, paid orders hand over to web's «Mis inscripciones» (`siteUrl`), with the caption «Por ahora la firma, el pago con Yape y «Mis inscripciones» se abren en la web de Minka.».
+  - Mobile's Select cannot show disabled options, so ineligible modalities are listed under it with their reasons.
+  - Each minor's guardian authorization sits in a card with their name.
+  - «Otras personas que inscribes» (correcting a companion's data, resending the link) stays web only.
