@@ -274,3 +274,17 @@ When closing each block, record:
 - what was merged, with its PR and merge;
 - verification and screenshots;
 - assumptions and pending items.
+
+### Block A, kit pickup staff: merged (2026-12-19, 12:00 Lima)
+
+- **Merged:** cliffdaniel/minka-backend#31 (merge `fc81aa19`), cliffdaniel/minka-web#40 (merge `c284bf3e`), then cliffdaniel/minka-platform#47 with the rules, the docs and the submodule refs. Tag `pre-kits-circuits-mobile` on the previous tips: backend `cf3cc7dd`, web `81f9321`, platform `b8b91de`.
+- **Verification:** `npm run verify` (mobile tests timed out under load in the parallel run and pass alone with `--runInBand`, 574/574); backend unit 542/542 and e2e 96/96 (29 suites) on a throwaway DB; the schema matches the entities; web Vitest 291 and stories 917/917; rules 257/257; `docker compose config --quiet`; platform CI green on #47.
+- **Browser (390 and 1440 px):** headless Chromium with a fake camera that shows a kit QR (a hand-written Y4M), against the branch's API and web on spare ports and a throwaway database seeded with the beta demo seed plus four confirmed registrations. Staff: «Entrega de kits» → «Entregar kits» (in-app link) → search «salazar» (only the three Salazar) → «Escanear QR con la cámara» reads Lucía's QR → «Marcar kit entregado» → «Deshacer» → deliver again. Organizer: kits page with «Voluntaria de demostración · 1 kit», delivery log CSV with the delivery, the undo and the second delivery, «Staff del evento» with invite and status badges. Invitation page signed out. Screenshots in `docs/beta-launch/screenshots/kit-staff/` (git-ignored).
+- **Found and fixed during verification:** the site sent `Permissions-Policy: camera=()`, which made the scanner fail everywhere; now `camera=(self)` on every page (a per-route header does not survive in-app links). Double period after dates ending in «p. m.», and the staff status badge stretched to the column width.
+- **`/code-review` (high), five findings fixed:** camera policy across in-app links; staff received the whole registrations list (now only `?q=` matches, at most 20); `BarcodeDetector` without QR support never fell back to `jsqr`; the kits page picked the staff view from the dashboard payload instead of the API's `access`; two invitations at once could pass the limit of 50 or return a 500 (the event row is now locked and a duplicate becomes a resend).
+- **Assumptions (defaults, logged for the owner):**
+  - «Staff never sees the registrations list» but «can search by name or bib»: staff gets no list until it searches; a search returns at most 20 matches (2+ letters of the name, or the exact bib).
+  - The camera is allowed for Minka's own origin on every page (`camera=(self)`); other origins stay blocked and the browser always asks the person.
+  - The demo volunteer's email defaults to the demo organizer's email with `+staff` (same inbox); `BETA_DEMO_STAFF_EMAIL` overrides it.
+  - Access ends at 23:59 Lima time on the last day of the window (event day + 2 by default).
+- **Pending:** try the scanner on a real Android and iPhone (owner to-do #19). Mobile app screens for staff come in block D.
