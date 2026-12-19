@@ -305,7 +305,7 @@ When closing each block, record:
 
 ### Block B, circuits and standings: merged (2026-12-19)
 
-- **Merged:** see the PRs below (backend, web, platform).
+- **Merged:** cliffdaniel/minka-backend#34 (merge `b1795c82`), cliffdaniel/minka-web#42 (merge `16c39613`), then cliffdaniel/minka-platform#49.
 - **Built by a subagent** in the main checkout to my brief, in parallel with block C; reviewed and verified by me.
 - **Verification:** rules 279/279; backend lint, build, unit 572/572, e2e 101/101 (29+ suites) on a throwaway DB, migrations check matches; web lint, `tsc`, Vitest 300, stories 941/941; platform CI.
 - **Browser (390 and 1440 px)** against the branch's API and web with the demo seed: public `/circuitos/{id}` of «Circuito de demostración» (stages with «Realizada» and «Final», four groups, minors with initials only, «Cómo se calculan los puntos»), the stage event showing «Fecha 2 de demostración», the organizer's list and editor, and Lucía's passport with its «Circuitos» panel. Screenshots in `docs/beta-launch/screenshots/circuits/` (git-ignored).
