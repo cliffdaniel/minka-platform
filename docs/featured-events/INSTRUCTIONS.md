@@ -8,6 +8,12 @@
 
 **Permission (owner's statement, December 19):** «ya pedí permiso de todos». The owner states that every organizer in section 1.2 gave permission to show their event, its name, its photos and a link to their official page in the private beta. Record each entry with `permission: granted`, granted by the owner on 2026-12-19.
 
+**Timón Eventos Running** (timon.pe; events in Tacna and Arequipa):
+- The owner asked on December 19 to add its three upcoming races.
+- Record them with `permission: pending` until the owner confirms Timón's permission in chat. Their public facts and the link to timon.pe are shown.
+- Their images are added only after that confirmation.
+- The owner plans to invite Timón to run its events on Minka, so keep its organizer profile accurate and complete: website, public email and phone from timon.pe, and the cities where it operates.
+
 **Nobody registers in Minka for these events.** Every one of them shows its real data and a link to the organizer's official page. Minka's registration, payment and kit flows are never offered on them.
 
 **Language.** Everything in the repository is in English. Only text that end users see stays in Spanish.
@@ -84,6 +90,9 @@ Write `imports/featured-events/events.json` locally with the entries below, giti
 | Cycling | Andean Raid | Cusco | Bikepacking race, **June 24, 2027**, organized by Cusco Expedition. |
 | Swimming | Travesía Máncora–Vichayito | Máncora, Piura | Open water, held in September (17th edition on September 26, 2026). 2027 date not confirmed. |
 | Swimming | Travesía de aguas abiertas Paita–Colán | Paita, Piura | International open water race. 2027 date not confirmed. |
+| Running and cycling | Corre frente al mar 13k | Tacna (route toward Los Palos) | Timón Eventos Running (timon.pe). **December 27, 2026, 08:00** per timon.pe. The December 20 post on their channel is a free training and route reconnaissance, not the race. |
+| Running | Reyes Run 8k | Check on timon.pe | Timón Eventos Running. **January 3, 2027, 08:10** per timon.pe. |
+| Running | Corre A TODA COSTA 7.7KM | Check on timon.pe | Timón Eventos Running. **January 17, 2027, 08:30** per timon.pe. |
 
 **Missing disciplines.** Leave these out and tell the owner which ones need his input:
 - **Athletics (track):** no open event found yet.
