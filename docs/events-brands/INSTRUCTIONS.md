@@ -314,3 +314,26 @@ The agent uses the default until the owner answers:
 | J1 | Brand accent colors | A short list of existing Design System tokens (free colors break the Design System rule). |
 | J2 | Subdomains | Built, but off until there is a domain. |
 | J3 | Podium photos | Adults only, watermarked preview, athlete can hide it. |
+
+---
+
+## Work log
+
+### Start (2026-12-19)
+
+- **Precondition:** `/kits-circuits-mobile` finished with every block merged (final report in `docs/kits-circuits-mobile/INSTRUCTIONS.md`, platform #58). PR #45 (these instructions) merged into `main` as `c459011`.
+- **Merge authorization (item 0.3).** The owner wrote in chat on 2026-12-19, before traveling: «Run /events-brands from start to finish (blocks A to G), autonomously. I authorize commit, push, pull requests and merge into main/master for that work: tag pre-events-brands first, then merge each block as soon as its verification is green, submodules first, merge commits only. If a block is not green, leave its PR open, log why, and continue with the next block.» He also wrote that he will not answer while traveling: «never stop to ask; use the defaults in the instructions and log every assumption», and «Do not promote to the online beta».
+- **Tag `pre-events-brands`:** backend `b1795c82`, web `e56244a`, mobile `143ad03`, platform `c459011`.
+- **Order of work:** block A code first; in parallel, data-only research for C2 (official sites) and the timon.pe read for D1, written only to the git-ignored `imports/featured-events/research/` and `imports/timon/`.
+- **Checkpoint F:** the owner is traveling, so the report checkpoint is posted in chat and the work continues to block G without waiting.
+
+### Block A, brands with their own space (2026-12-19)
+
+- **PRs:** cliffdaniel/minka-backend#35, cliffdaniel/minka-web#45, and the platform PR with `@minka/rules` `brands.ts`, the references and these notes (CI run on the branch commits before merging the submodules).
+- **Built by a subagent** to my brief; reviewed and verified by me.
+- **What:** brands (max 5 per organizer, ~50 reserved slugs, six accents from existing tokens: `brand`, `sky`, `sun`, `coral`, `violet`, `mint`), «Mis marcas», brand select on events and circuits, public `/marcas/{slug}` (hidden → 404), compact brand header on event pages, share images with the brand logo. Migration `CreateBrands1795600000000` backfills one brand per organizer (description cut to 800 on a word boundary) and links events and circuits; `EnsureOrganizerBrand` gives importers and seeds the same first brand.
+- **Verification:** rules 290; backend lint, build, unit 94 suites / 598, e2e 31 suites / 104 (alone; two 5 s timeouts happened only while stories ran in parallel), `db:check` matches; web lint, `tsc`, build, Vitest 331, stories 971; mobile 32 suites / 776 (`--runInBand`). `seed:demo` (22 organizers, 22 brands, 0 unlinked events of 122) and `beta:import-pts --offline --apply` on fresh DBs. Browser at 390 and 1440 px: screenshots in `docs/beta-launch/screenshots/events-brands/A/` (git-ignored).
+- **`/code-review` (high) on backend and web, six findings fixed with tests:** generated slug collisions (now prefix lookup and retry), PATCH blocked by a long stored description, seeds and the PTS import crashing without `BrandEntity`, script paths deleting a logo a brand shares, importer events without a brand, and a stale «Ver su página» link in `BrandForm`. Follow-ups found while fixing: the PTS importer and both demo seeds now ensure the organizer's first brand.
+- **Assumptions (defaults):** J1 accents as above; a hidden brand's images keep being served (for «Mis marcas»), only its page and headers disappear; with several visible brands a new event gets none until chosen; share images keep Minka's green (they cannot read CSS tokens); events already started keep their backfilled brand.
+- **Noted, not changed:** `tsc -p tsconfig.json` in `minka-backend` reports type errors in three untouched `src/modules/photos/` specs (the backend has no `typecheck` script, so `verify` does not run it).
+- **Owner:** review the reserved slugs and the six accents (`packages/rules/src/brands.ts`).
