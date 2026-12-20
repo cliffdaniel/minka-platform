@@ -425,7 +425,7 @@ With the Meta test number, notices reach only the recipients verified in the Met
 
 ## CI
 
-`.github/workflows/ci.yml` corre en cada pull request y en cada push a `main`:
+**Paused since 2026-12-20 (owner's decision, to save GitHub Actions minutes):** `.github/workflows/ci.yml` no longer runs on pull requests or pushes, only by hand (Actions tab > CI > Run workflow). Every pull request is validated locally with `npm run verify` and the checks in CONTRIBUTING.md. When it runs, it does:
 
 - **verify:** instala con `npm ci`, revisa el compose y corre `turbo run lint typecheck test build` para backend, web y mobile (sin emulador), con caché de npm y de Turborepo.
 - **backend-e2e:** levanta un PostgreSQL 16 propio, corre las migraciones sobre la base vacía con `migrate.js` (que falla si el esquema no queda igual a las entidades) y después todos los e2e.
