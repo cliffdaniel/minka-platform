@@ -130,6 +130,8 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | El PostgreSQL del compose. En producción, una contraseña propia | `minka` |
 | `BACKEND_PORT`, `WEB_PORT`, `METRO_PORT` | Puertos publicados en la máquina | `4000` |
 
+**Renamed services (December 2026):** the compose services and containers are now `runkay-backend`, `runkay-web` and `runkay-mobile-metro`. Containers made before the rename (`minka-backend`, `minka-web`, `minka-mobile-metro`) are orphans that may still hold ports 4000, 3000 and 8081: `make up` and `make down` pass `--remove-orphans`, or run `docker compose down --remove-orphans` once. That removes only the old containers, never the volumes, so the data stays.
+
 La app móvil no usa variables de entorno: su API y su sitio van en `runkay-mobile/app.json` (`apiUrl`, `siteUrl`) y deben ser https fuera de desarrollo.
 
 ### Ensayo local de las imágenes

@@ -47,7 +47,7 @@ verify:
 # Levanta todos los servicios (producción)
 up:
 	@if [ ! -f .env ]; then cp .env.example .env; fi
-	docker compose up -d
+	docker compose up -d --remove-orphans
 
 # Levanta todos los servicios en modo desarrollo
 up-dev:
@@ -56,7 +56,7 @@ up-dev:
 
 # Detiene los servicios
 down:
-	docker compose down
+	docker compose down --remove-orphans
 
 # Reconstruye las imágenes
 build:
