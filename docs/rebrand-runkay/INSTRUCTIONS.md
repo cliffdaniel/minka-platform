@@ -111,3 +111,16 @@ In chat:
 - **Screenshots (git-ignored)** in `docs/beta-launch/screenshots/rebrand-runkay/before/` and `after/`: `web-{home,login,register,event-demo,event-timon,brand-timon,events,beta-gate}-{390,1440}.png`; e-mails `email-{password-reset,passwordless-account,organizer-invitation,photo-order-ready}.png` (plus `email-registration-{pending-payment,confirmed}.png` after); mobile `mobile-{launcher,sign-in,home,events,icon}.png`; web icons `web-{favicon-32,apple-icon-180,icon-512}.png` after.
 - **`/code-review` (high):** (1) the new guardian and health consent versions make older mobile builds fail those steps: kept on purpose, since no mobile build is installed outside development (the beta is web only and the app is not in the stores) and the code's rule is a new version per text change; (2) already seeded records kept «Minka»: fixed (seeders rename exact old seed texts). The demo waiver PDF already stored is left as is (documents are versioned and may be signed).
 - **Assumptions:** logo default (see Start); `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` = `2026-12-20` (every account accepts the terms again); participation, selfie-search and photo-purchase versions unchanged (their texts don't name the product); `runkay` added to reserved brand slugs; the in-app «R» is white on green like the old «M», the launcher icons and favicon use lime; Swagger says «Runkay API (servicio minka-backend)».
+
+### Summary for the owner (2026-12-20)
+
+- **Merged** (merge commits, submodules first, after green CI): jdanielarenasv/minka-backend#40 (`547a00f1`), jdanielarenasv/minka-web#51 (`a64fc89`), jdanielarenasv/minka-mobile#17 (`1d15515`), then jdanielarenasv/minka-platform#67 (`e29eb44`). Before that, platform #61 brought these instructions (`f7a6ced`). Tag `pre-rebrand-runkay` marks the start in all four repositories. Nothing failed and no PR was left open. Not promoted to the online beta.
+- **Before and after screenshots** (local, git-ignored): `docs/beta-launch/screenshots/rebrand-runkay/before/` and `after/`. Home, sign-in, create account, event pages, Timón's brand page, events list and beta gate at 390 and 1440 px; e-mails; the mobile launcher, sign-in, home and events; the new icons.
+- **What you must do** (`docs/beta-launch/OWNER_TODO.md`):
+  - #38: buy `runkay.pe`, `runkay.com` and `runkay.com.pe`, then DNS and Vercel for `runkay.pe` and `*.runkay.pe` (steps in `docs/despliegue.md`, «Runkay domains»);
+  - #39: sender name «Runkay» in `MINKA_MAIL_FROM`, and the `runkay.pe` sending domain once bought;
+  - #40: the six WhatsApp templates re-approved by Meta with the «Runkay» texts;
+  - #41: file «RUNKAY» at INDECOPI in classes 41, 42 and 9, and ask a trademark lawyer about RUNA and the new legal versions;
+  - #42: choose the logo and mascot (the «R» is a placeholder);
+  - #43: check the iOS name and icons on macOS; bundle IDs stay `com.minkaapp` unless you decide otherwise.
+- **Heads-up:** every account accepts the terms again (new legal version), and re-running the demo seed on the beta renames the old demo texts.
