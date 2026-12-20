@@ -136,7 +136,7 @@ A circuit is a series of events with a shared ranking, like Perú Trail Series (
 
 ### B2. Linking people across stages
 - A runner is the same across stages when the official results link to registrations of the same athlete profile.
-- Unlinked rows (people not in Minka) are matched by document number if present. Otherwise they appear by name with initials only, as on the public results page, and stay separate.
+- Unlinked rows (people not in Runkay) are matched by document number if present. Otherwise they appear by name with initials only, as on the public results page, and stay separate.
 - **Minors** appear with initials only, as in public results.
 
 ### B3. Screens
@@ -152,7 +152,7 @@ A circuit is a series of events with a shared ranking, like Perú Trail Series (
 - **Athlete passport:** add «Circuitos» with their position and points in each circuit they ran.
 
 ### B4. Data for the demo
-- In the beta import, create the circuit **«Perú Trail Series 2025-2026»** with the three 2026 stages of that season (Calango Infernal, Asia Trail, Paracas Trail as the final). Pachacamac 2026 belongs to the 2026-2027 season, and the first 2025-2026 stage is not in Minka. Write in the circuit description that the series has more stages on perutrailseries.pe.
+- In the beta import, create the circuit **«Perú Trail Series 2025-2026»** with the three 2026 stages of that season (Calango Infernal, Asia Trail, Paracas Trail as the final). Pachacamac 2026 belongs to the 2026-2027 season, and the first 2025-2026 stage is not in Runkay. Write in the circuit description that the series has more stages on perutrailseries.pe.
 - **Do not import real results** (decision B3 is still "No"). Its standings stay empty with the message «Aún no hay resultados oficiales cargados».
 - For a demo with numbers, the demo seed creates a **fictional** circuit for the demo organizer: «Circuito de demostración», with three fictional past events, fictional official results and the demo accounts among the runners.
 

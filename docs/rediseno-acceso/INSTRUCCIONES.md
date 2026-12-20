@@ -30,7 +30,7 @@ En las referencias, el rectángulo color arena es el lugar de la **foto del orga
 Componentes actuales: `app/(dashboard)/login/page.tsx`, `AuthPageLayout.tsx`, `AuthForm.tsx`, `SocialSignIn.tsx`, `ClientForms`, `auth.css`. Rehazlos para que se vean como las referencias, reutilizando lo que sirva.
 
 ### A1. Estructura de la página (escritorio)
-- Dos mitades. **Izquierda:** fondo crema, arriba el logo de Minka y a la derecha el enlace para cambiar de modo («¿No tienes cuenta? **Crear cuenta**» / «¿Ya tienes cuenta? **Entrar**»). El formulario va centrado, de unos 420 px de ancho, **sin tarjeta blanca alrededor**. Abajo, discretos: «¿Organizas eventos? Pide tu acceso de organizador» (enlace a la forma de contacto que ya exista; si no existe, a `/contacto` o al correo de contacto configurado) y «Ver eventos sin cuenta».
+- Dos mitades. **Izquierda:** fondo crema, arriba el logo de Runkay y a la derecha el enlace para cambiar de modo («¿No tienes cuenta? **Crear cuenta**» / «¿Ya tienes cuenta? **Entrar**»). El formulario va centrado, de unos 420 px de ancho, **sin tarjeta blanca alrededor**. Abajo, discretos: «¿Organizas eventos? Pide tu acceso de organizador» (enlace a la forma de contacto que ya exista; si no existe, a `/contacto` o al correo de contacto configurado) y «Ver eventos sin cuenta».
 - En estas pantallas **no** se usa el `PublicHeader` completo: solo logo y el enlace de cambio de modo, como en la referencia.
 - **Derecha:** panel redondeado (radio grande del Design System) con fondo verde muy claro (`brand-soft` o el token equivalente) y un dibujo de **curvas de nivel** tenues, como un mapa de trail (SVG generado, en el color de marca con opacidad baja; nada de imágenes externas). Contenido centrado en vertical:
   1. Fila de chips de disciplinas: Trail, Running, Ciclismo, Natación, Triatlón, Y más (texto global para todo deporte).
@@ -44,12 +44,12 @@ Componentes actuales: `app/(dashboard)/login/page.tsx`, `AuthPageLayout.tsx`, `A
 - Separador «o con tu correo».
 - Iniciar sesión: correo; contraseña con «¿La olvidaste?» a la derecha de la etiqueta y botón de mostrar; casilla «Mantener mi sesión iniciada» **solo si el backend ya soporta sesiones largas**; si no, no la pongas y anótalo en la bitácora; botón principal «Entrar →».
 - Crear cuenta: nombre y apellido, correo, contraseña con **barra de seguridad de 3 tramos** y una ayuda que use la regla real de `@runkay/rules`, casilla legal sin marcar (la existente), botón «Crear cuenta →». Si algún campo requerido actual no aparece en la referencia, mantenlo con el mismo estilo.
-- Campos de 54 px de alto, radio 16, fondo blanco, foco con anillo verde. Botón principal verde Minka, alto 56, píldora, con sombra suave.
+- Campos de 54 px de alto, radio 16, fondo blanco, foco con anillo verde. Botón principal verde Runkay, alto 56, píldora, con sombra suave.
 - Los errores de validación y de servidor siguen apareciendo en español en el lugar donde ya aparecen.
 
 ### A3. Celular (390 px)
 - Cabecera de unos 250 px con el panel verde claro y curvas de nivel, bordes inferiores redondeados: logo arriba a la izquierda y botón píldora blanco para cambiar de modo a la derecha; debajo, el título del panel a la izquierda y una miniatura de la foto (unos 130 × 140, redondeada) a la derecha.
-- Debajo, el formulario completo a todo el ancho con 22 px de margen, y al final «¿Nuevo en Minka? Crea tu cuenta gratis» / «¿Ya tienes cuenta? Entrar».
+- Debajo, el formulario completo a todo el ancho con 22 px de margen, y al final «¿Nuevo en Runkay? Crea tu cuenta gratis» / «¿Ya tienes cuenta? Entrar».
 - Sin chips ni tarjeta de evento en celular.
 
 ### A4. Datos del panel: nada inventado
@@ -91,7 +91,7 @@ No es parte de la demo. Solo asegúrate de que sigue compilando y pasando sus pr
 ## C. Fuera de alcance
 - Contratar o configurar un proveedor real de SMS o WhatsApp.
 - Cambiar el perfil del deportista, la inscripción o cualquier otra pantalla.
-- Cambiar el nombre o la marca Minka (el nombre sigue en evaluación).
+- Cambiar el nombre o la marca Runkay (el nombre sigue en evaluación).
 
 ## D. Bitácora del agente
 

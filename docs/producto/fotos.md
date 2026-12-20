@@ -1,4 +1,4 @@
-# Registro de fotos de Minka
+# Registro de fotos de Runkay
 
 Regla: en una web que dice «Perú», solo se publican fotos de deportistas peruanos y de eventos hechos en el Perú, con autor, permiso escrito y licencia registrados. Sin fila completa, la foto no se publica. No se descargan fotos de internet ni se generan con IA. Las fotos nuevas llegan con la solicitud a organizadores, fotógrafos y marcas.
 
@@ -62,7 +62,7 @@ De eventos realizados en el Perú, de distintas regiones (costa, sierra y selva)
 | Triatlón y duatlón | Banner, mosaico | 2 |
 | Atletismo (pista) | Mosaico | 1 a 2 |
 | Fitness competitivo | Mosaico | 1 |
-| Deporte adaptado o inclusivo | Banner, «Por qué Minka» | 2 |
+| Deporte adaptado o inclusivo | Banner, «Por qué Runkay» | 2 |
 | Ambiente de llegada o público | Cierre, organizadores | 2 |
 
 Deportistas extranjeros pueden aparecer solo si compitieron en un evento hecho en el Perú y con autorización.

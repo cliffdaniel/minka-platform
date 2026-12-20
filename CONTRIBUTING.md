@@ -1,4 +1,4 @@
-# Guía de contribución a Minka
+# Guía de contribución a Runkay
 
 ## Dónde trabajar
 

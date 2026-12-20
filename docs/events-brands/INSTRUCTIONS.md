@@ -2,7 +2,7 @@
 
 > ## Final summary (2026-12-20, written by the agent)
 >
-> **Every block of `/events-brands` is merged into `main`/`master`**, each after green CI, submodules first, merge commits only (tag `pre-events-brands` marks the start). Nothing was run against the beta, nothing was promoted, nobody registers in Minka for imported events.
+> **Every block of `/events-brands` is merged into `main`/`master`**, each after green CI, submodules first, merge commits only (tag `pre-events-brands` marks the start). Nothing was run against the beta, nothing was promoted, nobody registers in Runkay for imported events.
 >
 > | Block | What | Backend | Web | Mobile | Platform |
 > | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@
 >
 > Repos: `jdanielarenasv/runkay-backend`, `jdanielarenasv/runkay-web`, `jdanielarenasv/runkay-mobile`, `jdanielarenasv/runkay-platform` (the account `cliffdaniel` was renamed to `jdanielarenasv` during the work; old links redirect).
 >
-> **What failed (all fixed before merging, nothing left open):** two mobile tests timed out under parallel CI load in block C (pre-existing; `testTimeout` raised to 20 s); `/code-review` (high) found and the agent fixed 9 bugs in B, 7 in C, 2 in D, 4 in E and 1 in G, each with a regression test (details in each block's entry below). No block was left with an open PR. Open and untouched: platform PR #61 (rename Minka → Runki), out of scope.
+> **What failed (all fixed before merging, nothing left open):** two mobile tests timed out under parallel CI load in block C (pre-existing; `testTimeout` raised to 20 s); `/code-review` (high) found and the agent fixed 9 bugs in B, 7 in C, 2 in D, 4 in E and 1 in G, each with a regression test (details in each block's entry below). No block was left with an open PR. Open and untouched: platform PR #61 (rename Runkay → Runki), out of scope.
 >
 > **Timón's brand page screenshots** (git-ignored, local): `docs/beta-launch/screenshots/events-brands/D/brand-timon-1440.png` and `brand-timon-390.png`; its podiums in `…/E/timon-podiums-*.png` and `…/E/brand-latest-podiums-*.png` (taken before the «General» fix: they still show Damas/Varones, while Timón now shows one «General» because some of its results have no sex); on its subdomain in `…/G/localhost-brand-home-*.png`.
 >
@@ -96,8 +96,8 @@ This document **joins all the pending instructions in one**. It is the owner's a
 | --- | --- |
 | Featured events | About **two important real events per discipline**, Arequipa first, so the beta looks alive. |
 | Permission | «ya pedí permiso de todos»: the owner states that every organizer in section C gave permission to show their events, names, photos and links in the private beta. Record `permission: granted`, by the owner, 2026-12-19. |
-| Timón Eventos Running | **Scrape everything from timon.pe** and show it in Minka as Timón's own space. The owner wants to bring Timón onto Minka. |
-| Registration | **Nobody registers in Minka** for these imported events. They show real data and a link to the official page. |
+| Timón Eventos Running | **Scrape everything from timon.pe** and show it in Runkay as Timón's own space. The owner wants to bring Timón onto Runkay. |
+| Registration | **Nobody registers in Runkay** for these imported events. They show real data and a link to the official page. |
 | Organizer vs. brand | They are different: the **organizer** is the company that operates (RUC, Yape, staff, registrations, money); the **brand** is the public identity (name, logo, cover, own address). One organizer can have several brands. |
 | Subdomains | Each brand gets its own subdomain, for example `timon.<domain>`. **The domain waits for the product name decision**, so this goes last (block G) and stays off until then. |
 | Sponsors | Per event. |
@@ -184,7 +184,7 @@ Generalize the Perú Trail Series importer into `scripts/beta/import-featured-ev
 - **No date can be confirmed:** create a **draft** and tell the owner.
 - `permission: denied` unpublishes the event (never delete).
 
-**No registration in Minka.** Add a per-event `externalRegistration` flag with a link:
+**No registration in Runkay.** Add a per-event `externalRegistration` flag with a link:
 - upcoming events show «Ver en la web oficial» instead of the registration button;
 - past events show only the link;
 - **the API refuses registrations** for flagged events (409 with a clear Spanish message);
@@ -228,12 +228,12 @@ When «Lo más destacado» has fewer than 6 upcoming events, fill it with the mo
   - `denied` unpublishes;
   - idempotent re-run;
   - image credit stored and shown.
-- e2e: the API refuses registration on flagged events; the page shows «Ver en la web oficial» and no Minka button.
+- e2e: the API refuses registration on flagged events; the page shows «Ver en la web oficial» and no Runkay button.
 - Home page filled with past events when there are few upcoming ones.
 
 ## D. Timón's full space (scrape everything from timon.pe)
 
-The owner wants Timón Eventos Running to move its events onto Minka. Show it what its space looks like with all its own content.
+The owner wants Timón Eventos Running to move its events onto Runkay. Show it what its space looks like with all its own content.
 
 1. **Read every public page of timon.pe** with a clear user agent, at least 2 seconds between requests, cached in `imports/timon/cache/` (gitignored):
    - home, events, each event page;
@@ -269,13 +269,13 @@ The owner wants Timón Eventos Running to move its events onto Minka. Show it wh
 6. **Results.** Import the official results of each past race from timon.pe as official results of that event, with positions, categories and times, linked to the source.
    - The owner's permission covers this (section 1).
    - The public results rules apply: minors appear with initials only; never a document or an age.
-   - Unmatched people (not in Minka) appear as the results page shows them today.
+   - Unmatched people (not in Runkay) appear as the results page shows them today.
 7. **Podiums.** Timón's podiums come from those results (block E). Where timon.pe shows podium photos, use them as the podium photos for that event, with credit, for adults only.
 8. **Gallery.** Import Timón's gallery photos into a photographer album per event («Fotos oficiales de Timón»), with the watermark «Timón · Foto: <photographer or Timón>»:
    - not for sale;
    - bib search where bibs can be read;
    - selfie search under the current rules for events with minors.
-9. **The «Timón en Minka» demo.** Its brand page `/marcas/timon` must look complete: header, upcoming races, past races with results and podiums, sponsors and gallery. Add screenshots at 390 px and 1440 px to the report, so the owner can show Timón.
+9. **The «Timón en Runkay» demo.** Its brand page `/marcas/timon` must look complete: header, upcoming races, past races with results and podiums, sponsors and gallery. Add screenshots at 390 px and 1440 px to the report, so the owner can show Timón.
 10. **Tests:**
     - importer specs with cached fixtures written by hand, never real people's data in Git;
     - idempotent re-run;
@@ -328,7 +328,7 @@ Each brand is reachable at `{slug}.<root domain>`, for example `timon.<domain>`.
   2. wildcard DNS record;
   3. add the domain and wildcard in Vercel;
   4. set the variable and redeploy.
-- **Custom domains** (for example timon.pe pointing to its Minka space) are out of scope. Write a short note in HANDOFF.md on how it could work later.
+- **Custom domains** (for example timon.pe pointing to its Runkay space) are out of scope. Write a short note in HANDOFF.md on how it could work later.
 - **Tests:** routing with the variable on and off; reserved subdomains refused; unknown subdomain returns 404.
 
 ## H. Out of scope

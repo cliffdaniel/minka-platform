@@ -1,4 +1,4 @@
-# Instrucciones de Claude Code para Minka
+# Instrucciones de Claude Code para Runkay
 
 @AGENTS.md
 @CONTRIBUTING.md

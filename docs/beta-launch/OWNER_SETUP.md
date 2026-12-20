@@ -50,7 +50,7 @@ Prices are list prices as we understand them in December 2026. They change: chec
 - **Why Gmail:** without our own domain, providers such as Resend only deliver to the account owner. A Gmail account sends to anyone.
 - **Create:** a new Gmail account only for the beta (for example `minka.beta.demo@gmail.com`). Turn on 2-Step Verification, then create an **app password** (Google Account → Security → App passwords).
 - **Limit:** a regular Gmail account sends to about **500 recipients a day**; past that Google blocks sending for up to 24 hours. The demo sends a few dozen.
-- **Hand over in `.env.beta`:** `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER` (the address), `SMTP_PASSWORD` (the 16-letter app password), `RUNKAY_MAIL_FROM="Minka beta <the address>"`.
+- **Hand over in `.env.beta`:** `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER` (the address), `SMTP_PASSWORD` (the 16-letter app password), `RUNKAY_MAIL_FROM="Runkay beta <the address>"`.
 - **Later:** with our own domain, switch to Resend ([docs/despliegue.md](../despliegue.md#correo-smtp)): it is only these six variables.
 
 ## 6. Meta WhatsApp Cloud API (test number)
@@ -65,7 +65,7 @@ Prices are list prices as we understand them in December 2026. They change: chec
 ## 7. AWS Rekognition (bibs; selfie only after decision B1)
 
 - **Create:** follow [Amazon Rekognition (owner steps)](../despliegue.md#amazon-rekognition-pasos-del-dueño): an AWS account with MFA, the new-account credits, a least-privilege IAM user, and a **budget alert** (for example US$ 10 a month, emails at 80 % and 100 %).
-- **Bibs (decision B2, on by default):** `DetectText` costs about US$ 0.001 per photo, paid by Minka, under the monthly cap `RUNKAY_FACE_MONTHLY_IMAGE_LIMIT` (5000).
+- **Bibs (decision B2, on by default):** `DetectText` costs about US$ 0.001 per photo, paid by Runkay, under the monthly cap `RUNKAY_FACE_MONTHLY_IMAGE_LIMIT` (5000).
 - **Selfie (decision B1, blocked by default):** the Perú Trail Series events include a 2K kids race, so the selfie stays off until you decide.
 - **Hand over in `.env.beta`:** `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY`.
 

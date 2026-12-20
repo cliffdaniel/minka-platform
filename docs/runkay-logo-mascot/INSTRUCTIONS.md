@@ -62,7 +62,7 @@ The R uses an SVG `mask` for the speed cuts.
 - Run `npm run verify` from the root and `npm run test:stories` in web.
 - Open the web home, the beta gate and an email preview in the browser and check the new mark.
 - On the Android emulator, check the launcher icon and the app header.
-- The «Minka» guard tests must keep passing.
+- The brand-name guard tests must keep passing.
 - When done, update `docs/HANDOFF.md` and `docs/PROJECT_STATUS.md`.
 - Tell the owner in chat:
   - the pull request links;

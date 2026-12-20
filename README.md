@@ -1,6 +1,6 @@
 # Runkay Platform (runkay-platform)
 
-The product is **Runkay (formerly Minka)**. Internal names keep `minka` (repositories, packages, databases, Docker services, bundle IDs): see section 2.2 of [docs/rebrand-runkay/INSTRUCTIONS.md](docs/rebrand-runkay/INSTRUCTIONS.md).
+The product is **Runkay (formerly Minka)**. The project uses `runkay` everywhere; the only remaining `minka` names are listed in section 3 of [docs/rename-internal-runkay/INSTRUCTIONS.md](docs/rename-internal-runkay/INSTRUCTIONS.md).
 
 Repositorio orquestador de la plataforma Runkay. Gestiona los tres proyectos independientes via Git submodules y los levanta en conjunto mediante Docker Compose.
 

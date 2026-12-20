@@ -10,7 +10,7 @@ Everything in the repository is written in English. Only text that end users see
 
 Commit, push and open pull requests only. Do not merge into `main` unless I authorize it in chat; then follow item 0.3 of the instructions. Never `push --force`, `reset --hard` or `clean`.
 
-Never invent a date, a price or a result. Images only from the organizers' official websites, with their credit, never from social networks, and never committed to Git. Nobody can register in Minka for the imported events.
+Never invent a date, a price or a result. Images only from the organizers' official websites, with their credit, never from social networks, and never committed to Git. Nobody can register in Runkay for the imported events.
 
 Tell me in chat right away whenever something needs me.
 

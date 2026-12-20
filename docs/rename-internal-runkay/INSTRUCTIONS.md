@@ -97,6 +97,18 @@ Keep this list short and tested. Nothing else may keep the old name.
   - The code reads the template names from configuration, so switching is one variable change once Meta approves them.
 - **The production database name in Neon** (section 2, C.4).
 - **The old-name fallbacks** for environment variables, cookies and headers, for one release. Log in HANDOFF.md when to remove them.
+  - Also, for one release: the mobile keychain service `pe.minka.mobile.session`, the old beta cookie salt, `.env.minka-demo` and old `.demo/secrets.json` keys in `scripts/demo.mjs`, old `.env.beta` keys in `scripts/beta/load-env.sh` and `api-env.py`, `minka-db-*` backups in `restore.sh`, the CI secret `MINKA_SUBMODULES_TOKEN`, and the example password `minka_secret` that production still refuses.
+  - Moves the code makes from old names: seed accounts `@minka.test` and `admin@minka.pe`, seed texts that said «Minka», the user agent `MinkaApp` of app installs made before the rename, `scripts/rename-local-db.sh`, and the first-run cleanup in `scripts/beta/deploy-api.sh` (`minka-api`, `minka-beta-api`, `/opt/minka`, `~/.ssh/minka-beta-vultr`). Docs name the old containers (`minka-postgres`, `minka-backend`…) and the old app ID `com.minkaapp` so people can remove them.
+- **External names that cannot change without moving data or breaking what people have** (decision of 2026-12-20, block C):
+  - the beta's resources in the owner's accounts: Vercel project `minka-beta` and its `minka-beta.vercel.app` domain, R2 bucket `minka-beta`, Neon project `minka-beta`, Meta business portfolio «Minka» and system user `minka-beta`, IAM user `minka-beta-rekognition`, the mailbox `minka.beta@gmail.com` (and its `+` aliases) and its app password label;
+  - the Rekognition collection prefix default `minka` and `minka-album-*` collections (they exist in AWS);
+  - calendar event UIDs `…@minka` (renaming them duplicates events already in people's calendars);
+  - the reserved brand slug `minka` (nobody may register the old name);
+  - the two Docker volumes `minka-platform_postgres_data` and `minka-platform_backend_storage` (prefix `RUNKAY_VOLUME_PREFIX`).
+- **History:** links to old pull requests and repositories (GitHub redirects them), `docs/HANDOFF.md` and the agent work logs at the end of past instruction documents, these instructions and `docs/rebrand-runkay/`, and «Runkay (formerly Minka)».
+- **The guards themselves.** A scan in each repository fails on any other «minka», in any case, in code, config or docs: `packages/rules/src/internal-name.test.ts` (platform), `runkay-backend/src/shared/user-facing-brand.spec.ts`, `runkay-web/src/presentation/brand-name.test.ts` and `runkay-mobile/__tests__/brand-name.test.ts`. Their allow-lists (file and pattern) mirror this section: change both together.
+
+GitHub Actions is paused since 2026-12-20 (owner's decision, PR #74): CI runs only by hand, and every pull request of this work is validated locally (`npm run verify`, `docker compose config --quiet`, the backend e2e on a throwaway database and the checks in CONTRIBUTING.md) with the commands and results written in its description.
 
 ## 4. Report
 
