@@ -1,6 +1,18 @@
 # Handoff entre agentes
 
-Last update: 2026-12-20, Claude Code (rename-internal-runkay block D: docs and guards).
+Last update: 2026-12-20, Claude Code (beta promoted with the Runkay rename; block E: local folder).
+
+## Beta promoted, block E done (2026-12-20)
+- **Local folder:** the checkout is now `~/Projects/runkay-platform` (block E). The volumes keep their `minka-platform_*` names through `RUNKAY_VOLUME_PREFIX`'s default, and the 26 local databases kept the same tables and users.
+- **Beta promoted** from `main` (platform 438de8f, backend 1436bf32, web 51a94d6) with `scripts/beta/promote.sh`.
+  - The beta database was backed up first (`backups/beta/runkay-db-20261220T193451Z.dump`).
+  - Nine migrations ran, from `AddEventStaff` to `AddPodiums`, and the schema matches the entities.
+  - The API now runs as `runkay-api` with `/opt/runkay/api.env`.
+  - The smoke test passes 7/7 on the real domain, and the gate and events page work with the access code.
+- **The beta web is `https://minka-beta-cyan.vercel.app`.** `minka-beta.vercel.app` belongs to another organization. `.env.beta` had it as `BETA_WEB_URL`, so the API's `RUNKAY_SITE_URL`, and with it the links in emails and WhatsApp notices, pointed there. It is fixed in `.env.beta` and on the server (`deploy-api.sh --env-only`), and `env-beta.example` and `OWNER_SETUP.md` now say so. Run `scripts/beta/smoke.mjs` against the cyan URL.
+- **Vercel `RUNKAY_*` variables:** they are in Production with real values. `vercel pull` writes `[SENSITIVE]` for sensitive variables, so never copy values from `.vercel/.env.production.local`.
+- **WhatsApp `runkay_*` templates:** all seven were submitted to Meta and are pending (OWNER_TODO #46).
+
 
 ## rename-internal-runkay, block D: docs and guards
 **«minka» is gone from current docs, and a scan in each repository fails on any new one** (2026-12-20, branch `feat/rename-internal-docs` in the platform, backend, web and mobile). Instructions: [docs/rename-internal-runkay/INSTRUCTIONS.md](rename-internal-runkay/INSTRUCTIONS.md), section 2 D; what still says `minka`, and why: its section 3.
