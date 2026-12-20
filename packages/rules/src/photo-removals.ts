@@ -4,6 +4,7 @@
  * buscarse y descargarse, también en pedidos ya pagados.
  */
 
+import { BRAND_NAME } from './beta';
 export const PHOTO_REMOVAL_REASON_MAX = 1000;
 
 export type PhotoRemovalStatus = 'pending' | 'hidden' | 'dismissed';
@@ -17,7 +18,7 @@ export const photoRemovalStatusLabels: Record<PhotoRemovalStatus, string> = {
 export const photoRemovalMessages = {
     email: 'Escribe un correo válido: ahí te avisamos qué pasó con tu pedido.',
     reason: `Cuéntanos por qué quieres que la quitemos (de 10 a ${PHOTO_REMOVAL_REASON_MAX} caracteres).`,
-    sent: 'Recibimos tu pedido. Un administrador de Minka lo revisará y te escribirá a tu correo.',
+    sent: `Recibimos tu pedido. Un administrador de ${BRAND_NAME} lo revisará y te escribirá a tu correo.`,
     notFound: 'Esta foto ya no está publicada.',
     notPending: 'Este pedido ya fue atendido.',
 };

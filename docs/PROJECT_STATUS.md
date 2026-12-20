@@ -20,6 +20,8 @@ No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `mast
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
+Product renamed to Runkay (2026-12-20, rebrand-runkay): everything users see says Runkay (screens, e-mails, messages, legal texts, metadata, the mobile app name), with the «runkay» wordmark and an «R» mark until the owner chooses a logo; internal names keep `minka`. Terms and the guardian and health consents have a new version (2026-12-20), so every account accepts them again.
+
 Brand subdomains (2026-12-20, events-brands block G): with `MINKA_BRAND_ROOT_DOMAIN` set, each brand opens at `{slug}.<domain>` (its page at `/`, its events, results and podiums on the subdomain; sign-in, dashboard and global pages on the root domain; reserved and unknown subdomains 404). Off by default and in the beta: there is no domain until the product name is decided.
 
 Featured podiums (2026-12-20, events-brands block E): `/eventos/{id}/podios` built from official results (General Damas and Varones when every result has a sex, otherwise one General; then each category's top 3), adults' watermarked photos from the album (the athlete can hide them in «Mi perfil», the organizer can choose another or none), minors and runners not in Minka with initials, a link to the passport only when public, principal sponsors, a «Compartir podio» image without people, a «Podios» card on the event page, «Últimos podios» on brand pages and «Podios» in the passport; the organizer can hide a podium. Results accept an optional «sexo» column.

@@ -761,6 +761,16 @@ Off until the owner buys the domain (decision J2): without `MINKA_BRAND_ROOT_DOM
 - **Safety:** the brand a page is served for comes only from request headers `proxy.ts` sets (`x-minka-brand-host`, `x-minka-root-url`); it drops any the browser sends. In production the web refuses to start if the variable is not a bare domain or is not the domain of `MINKA_SITE_URL`.
 - **Not built (out of scope):** custom domains (for example timon.pe pointing to its Minka space); a session shared across subdomains (a signed-in person browsing a brand subdomain sees the public header; signing in happens on the root domain).
 
+## Product name Runkay (Web, Mobile, Backend and rules, rebrand-runkay)
+
+- **One source:** `BRAND_NAME` in `@minka/rules` is «Runkay». Every user-facing text in web, mobile, the API (e-mails, messages, errors, PDFs, calendar files, Swagger, seeds) and the rules goes through it. Internal names keep `minka` (repositories, packages, `MINKA_*`, cookie and storage keys, API paths, bundle IDs, WhatsApp template names).
+- **Logo:** the wordmark «runkay» (Geist Bold) plus one swappable mark (`BrandMark` in web, `LogoMark` in mobile), an «R» monogram until the owner chooses a logo.
+- **Icons:** web favicon, `/icon/32|192|512`, `/apple-icon` and a PWA manifest (`/manifest.webmanifest`, «Runkay»), open without the beta cookie and on brand subdomains; Android and iOS launcher icons with the «R» mark.
+- **Mobile:** display name «Runkay» (Android `app_name`, iOS `CFBundleDisplayName`, `app.json` `displayName`); bundle and application IDs and the `MinkaApp` module name unchanged.
+- **E-mails:** signed «Runkay»; the sender name comes from `MINKA_MAIL_FROM`. Downloaded files are named `runkay-…` (`.ics`, photos, CSV exports).
+- **Versions:** `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` are `2026-12-20` (their texts name the product): every account accepts the terms again.
+- **Guards:** a test in web (`src/presentation/brand-name.test.ts`), mobile (`__tests__/brand-name.test.ts`) and backend (`src/shared/user-facing-brand.spec.ts`) fails if «Minka» appears in user-facing strings, with a short allow-list of internal names.
+
 ## Endpoints
 
 | Endpoint | Acceso y comportamiento |

@@ -35,6 +35,7 @@ SMTP_PORT=465
 SMTP_SECURE=true
 SMTP_USER=
 SMTP_PASSWORD=
+# Sender name «Runkay» with the Gmail address, e.g. Runkay <the-beta-gmail-address>
 MINKA_MAIL_FROM=
 
 # --- WhatsApp (Meta Cloud API test number) ---

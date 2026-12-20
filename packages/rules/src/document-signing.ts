@@ -5,6 +5,7 @@
  */
 
 /** PDF de hasta 10 MB. */
+import { BRAND_NAME } from './beta';
 export const EVENT_DOCUMENT_MAX_BYTES = 10 * 1024 * 1024;
 export const EVENT_DOCUMENT_TITLE_MAX_LENGTH = 120;
 /**
@@ -46,14 +47,14 @@ export const SIGNATURES_PENDING_LABEL = 'Falta firmar';
 export const SIGNING_STEP_TITLE = 'Firma los documentos';
 export const DOCUMENT_READ_CONFIRMATION = 'Leí el documento completo';
 export const ELECTRONIC_SIGNATURE_NOTICE =
-    'Firmas con una firma electrónica (Ley 27269 y su reglamento). Minka agrega al documento una hoja de firmas con un código para verificarlo.';
+    `Firmas con una firma electrónica (Ley 27269 y su reglamento). ${BRAND_NAME} agrega al documento una hoja de firmas con un código para verificarlo.`;
 
 /** «Firmo como apoderado de Mateo Mendoza Torres». */
 export const guardianSignatureLabel = (minorName: string) => `Firmo como apoderado de ${minorName}`;
 
 /** Lo que el deportista ve de una inscripción que le falta firmar y no puede firmar desde su cuenta. */
 export const signsFromOwnAccount = (name: string) =>
-    `${name} lo firma desde su propia cuenta de Minka.`;
+    `${name} lo firma desde su propia cuenta de ${BRAND_NAME}.`;
 
 export const documentMessages = {
     missing: 'Elige el PDF del documento.',
@@ -121,7 +122,7 @@ export const limaDateTime = (at: string | Date) => {
 
 /**
  * The user agent the Minka app sends when it signs (`MinkaApp (Android 14)`, `MinkaApp (iPhone; iOS 18.1)`),
- * so the evidence says «App de Minka en Android» instead of the HTTP library's name.
+ * so the evidence says «App de Runkay en Android» instead of the HTTP library's name.
  */
 export const MINKA_APP_USER_AGENT = 'MinkaApp';
 
@@ -133,7 +134,7 @@ export const deviceSummary = (userAgent: string | null | undefined) => {
     const agent = userAgent ?? '';
     if (!agent) return 'Desconocido';
     const browser =
-        agent.startsWith(MINKA_APP_USER_AGENT) ? 'App de Minka'
+        agent.startsWith(MINKA_APP_USER_AGENT) ? `App de ${BRAND_NAME}`
         : /Edg\//.test(agent) ? 'Edge'
             : /OPR\/|Opera/.test(agent) ? 'Opera'
                 : /SamsungBrowser/.test(agent) ? 'Samsung Internet'
@@ -153,4 +154,4 @@ export const deviceSummary = (userAgent: string | null | undefined) => {
 
 /** Texto del correo o del WhatsApp con el código para firmar. No nombra el documento. */
 export const signingCodeMessage = (code: string, minutes: number) =>
-    `Tu código para firmar en Minka es ${code}. Vence en ${minutes} minutos. No lo compartas con nadie.`;
+    `Tu código para firmar en ${BRAND_NAME} es ${code}. Vence en ${minutes} minutos. No lo compartas con nadie.`;

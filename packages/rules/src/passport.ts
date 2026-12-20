@@ -2,6 +2,7 @@
  * Pasaporte deportivo (demo del deportista, fase 7): historial de eventos, mejores tiempos y logros
  * calculados. Lo usan la API (que arma el pasaporte) y la web (que lo muestra).
  */
+import { BRAND_NAME } from './beta';
 import type { AthleteDiscipline } from './athletes';
 import type { ResultSource } from './results';
 
@@ -154,7 +155,7 @@ export interface Achievement {
 }
 
 const achievementTexts: Record<AchievementKey, { title: string; description: string }> = {
-    first_event: { title: 'Primer evento', description: 'Participó en su primer evento en Minka.' },
+    first_event: { title: 'Primer evento', description: `Participó en su primer evento en ${BRAND_NAME}.` },
     three_disciplines: { title: 'Tres disciplinas', description: 'Participó en eventos de tres disciplinas distintas.' },
     five_events: { title: 'Cinco eventos', description: 'Participó en cinco eventos.' },
     first_half_marathon: { title: 'Primera media maratón', description: 'Terminó su primera media maratón.' },

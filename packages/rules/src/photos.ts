@@ -3,6 +3,7 @@
  * precios de un álbum y los estados del álbum y de cada foto. Las aplican la API (que decide) y la
  * web (que avisa antes de subir y muestra los estados).
  */
+import { BRAND_NAME } from './beta';
 import { MAX_MODALITY_PRICE } from './registrations';
 
 /** Peso máximo de una foto: 25 MB. */
@@ -164,7 +165,7 @@ export const watermarkLabel = (album: {
     const organizer = album.organizerName?.trim();
     const photographer = album.photographerName.trim();
     const credit = photographer ? `Foto: ${photographer}` : '';
-    return [organizer, credit].filter(Boolean).join(' · ') || 'Minka';
+    return [organizer, credit].filter(Boolean).join(' · ') || BRAND_NAME;
 };
 
 /** A problem with the album's watermark text, or `null` (empty means «use the default»). */

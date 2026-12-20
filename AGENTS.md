@@ -4,6 +4,7 @@ Fuente compartida. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): estructura, e
 
 ## Contexto rápido
 
+- **Product name:** the product is **Runkay (formerly Minka)**, renamed on December 20, 2026 ([docs/rebrand-runkay/](docs/rebrand-runkay/INSTRUCTIONS.md)). Internal names keep `minka` (section 2.2 of docs/rebrand-runkay/INSTRUCTIONS.md); the product name is Runkay. User-facing text takes the name from `BRAND_NAME` in `@minka/rules` (or says «Runkay» where a constant cannot be used); a test in each app fails if «Minka» reaches a user.
 - `minka-platform` es el orquestador (Docker Compose + submódulos Git). Los tres submódulos tienen su propio historial: `minka-backend` (NestJS + PostgreSQL, rama `main`), `minka-web` (Next.js, rama `master`) y `minka-mobile` (React Native, rama `main`).
 - La plataforma es un workspace de npm con Turborepo: un solo `package-lock.json` en la raíz para las tres apps (los submódulos no tienen lockfile propio). Instala con `npm ci` en la raíz usando el Node de `.nvmrc`, verifica con `npm run verify` o `npx turbo run <tareas> --filter=<paquete>` (paquetes: `minka-backend`, `minka-web`, `MinkaApp`) y agrega dependencias con `npm install <paquete> -w <paquete>` desde la raíz. Los Dockerfiles se construyen desde la raíz con `turbo prune`.
 - Reglas compartidas en `packages/rules` (`@minka/rules`): RUC, WhatsApp, redes sociales, sus mensajes de error y el perfil incompleto. Backend, web y mobile las importan; no las copies en una app. Pruebas con `node:test` dentro del paquete.

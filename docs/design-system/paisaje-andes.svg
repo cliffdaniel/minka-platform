@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="1200" height="600" role="img" aria-label="Paisaje de los Andes al atardecer">
-  <!-- Ilustración de Minka (sin fotos ni personas). Colores del Design System v1: sunset-top, sunset-bottom, surface y mountain-1…4. -->
+  <!-- Ilustración de Runkay (sin fotos ni personas). Colores del Design System v1: sunset-top, sunset-bottom, surface y mountain-1…4. -->
   <defs>
     <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFE7B8"/>

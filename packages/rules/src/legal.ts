@@ -3,6 +3,7 @@
  * privacidad (la aceptan el registro y la inscripción), los datos de la empresa (salen del entorno,
  * nunca del código) y la forma de un reclamo. Las aplican la API, web y mobile.
  */
+import { BRAND_NAME } from './beta';
 import { normalizeDocument, normalizePhone, isDocumentType } from './registrations';
 import type { DocumentType } from './registrations';
 
@@ -11,7 +12,7 @@ import type { DocumentType } from './registrations';
  * Cambia (con la fecha del cambio) cada vez que cambia cualquiera de los dos textos: quien aceptó
  * una versión anterior debe aceptar la nueva.
  */
-export const LEGAL_VERSION = '2026-12-16';
+export const LEGAL_VERSION = '2026-12-20';
 
 /** Páginas públicas de los textos legales. */
 export const legalPaths = {
@@ -24,7 +25,7 @@ export const legalPaths = {
 export const LEGAL_DRAFT_NOTICE = 'Borrador sujeto a revisión legal';
 
 /** Lo que dice la casilla de consentimiento; «términos» y «política» enlazan a sus páginas. */
-export const legalConsentLabel = 'Acepto los términos y condiciones y la política de privacidad de Minka.';
+export const legalConsentLabel = `Acepto los términos y condiciones y la política de privacidad de ${BRAND_NAME}.`;
 
 export const legalConsentMessages = {
     missing: 'Para continuar, acepta los términos y condiciones y la política de privacidad.',
@@ -98,7 +99,7 @@ export const complaintKindLabels: Record<ComplaintKind, string> = {
 };
 
 export const complaintKindHints: Record<ComplaintKind, string> = {
-    claim: 'No estás conforme con el servicio de Minka.',
+    claim: `No estás conforme con el servicio de ${BRAND_NAME}.`,
     grievance: 'No estás conforme con la atención, aunque no tenga que ver con el servicio.',
 };
 

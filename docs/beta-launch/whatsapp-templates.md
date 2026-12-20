@@ -1,16 +1,24 @@
 # WhatsApp notice templates (Meta)
 
-These are the six **utility** templates Minka sends as WhatsApp notices (beta-launch block G). On 2026-12-18 the agent submitted them, with the sign-in code template `minka_codigo` (authentication, «Copiar código», 10 minutes), through the Graph API to the beta's WhatsApp account. To submit them again by hand, follow the steps below.
+These are the six **utility** templates Runkay sends as WhatsApp notices (beta-launch block G). On 2026-12-18 the agent submitted them, with the sign-in code template `minka_codigo` (authentication, «Copiar código», 10 minutes), through the Graph API to the beta's WhatsApp account. To submit them again by hand, follow the steps below.
+
+## Rename to Runkay (2026-12-20)
+
+The product is now called **Runkay** (formerly Minka), so the bodies below say «Runkay», including the closing line «Gracias, el equipo de Runkay.».
+
+- **Meta must approve the new texts again.** The six templates approved on 2026-12-18 still say «Minka». Edit each one in WhatsApp Manager (same name, same category, same variables and examples) and paste the new body; Meta reviews an edited template again. Meta limits how often an approved template can be edited, so edit each one once, with the final text.
+- **The code keeps the approved names** (`minka_registration_received`, `minka_payment_confirmed`, `minka_payment_rejected`, `minka_documents_pending`, `minka_event_reminder`, `minka_photos_ready` and `minka_codigo`). Names are internal and changing them would mean new templates and a code change. Until Meta approves the edited bodies, people keep receiving the approved «Minka» text.
+- `minka_codigo` is an **authentication** template: Meta writes its body («<código> es tu código de verificación…»), so it has no product name to change.
 
 How to submit each one:
 
-1. Open [WhatsApp Manager → Message templates](https://business.facebook.com/wa/manage/message-templates/) and choose the Minka WhatsApp Business account.
+1. Open [WhatsApp Manager → Message templates](https://business.facebook.com/wa/manage/message-templates/) and choose the WhatsApp Business account of the product (created as Minka; its display name can be changed to Runkay in WhatsApp Manager, which Meta also reviews).
 2. Click **Create template**, pick **Utility**, and copy the **name** below exactly. The API sends it by name.
 3. **Language:** Spanish (`es`).
 4. Paste the **body**. Each `{{n}}` is a variable: add the **example** shown for it, which Meta requires.
 5. Leave the header, footer and buttons empty, then **Submit**. Approval usually takes minutes to a few hours.
 
-Every body ends with the fixed line «Gracias, el equipo de Minka.»: Meta refuses a template that starts or ends with a variable.
+Every body ends with the fixed line «Gracias, el equipo de Runkay.»: Meta refuses a template that starts or ends with a variable.
 
 Rules the texts follow, so Meta keeps them as utility (not marketing):
 
@@ -26,9 +34,9 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** an order with a price is created and the organizer has a Yape. **To:** the account that paid.
 - **Body:**
 
-  > Hola {{1}}, recibimos tu inscripción a {{2}}. Para confirmarla, paga S/ {{3}} con Yape y sube la captura en Minka: {{4}}
+  > Hola {{1}}, recibimos tu inscripción a {{2}}. Para confirmarla, paga S/ {{3}} con Yape y sube la captura en Runkay: {{4}}
   >
-  > Gracias, el equipo de Minka.
+  > Gracias, el equipo de Runkay.
 
 - **Examples:**
   1. `Lucía`
@@ -42,9 +50,9 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** the organizer confirms the payment. **To:** the account that paid.
 - **Body:**
 
-  > Hola {{1}}, {{2}} confirmó tu pago para {{3}}. Tu QR para recoger el kit ya está en Minka: {{4}}
+  > Hola {{1}}, {{2}} confirmó tu pago para {{3}}. Tu QR para recoger el kit ya está en Runkay: {{4}}
   >
-  > Gracias, el equipo de Minka.
+  > Gracias, el equipo de Runkay.
 
 - **Examples:**
   1. `Lucía`
@@ -58,9 +66,9 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** the organizer rejects the payment. **To:** the account that paid.
 - **Body:**
 
-  > Hola {{1}}, {{2}} no pudo confirmar tu pago para {{3}}. Motivo: {{4}}. Puedes subir una nueva captura en Minka: {{5}}
+  > Hola {{1}}, {{2}} no pudo confirmar tu pago para {{3}}. Motivo: {{4}}. Puedes subir una nueva captura en Runkay: {{5}}
   >
-  > Gracias, el equipo de Minka.
+  > Gracias, el equipo de Runkay.
 
 - **Examples:**
   1. `Lucía`
@@ -75,9 +83,9 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** 3 days before the event, if signatures are missing on a paid or in-review order. **To:** whoever has to sign (the adult participant with an account, or the guardian of a minor).
 - **Body:**
 
-  > Hola {{1}}, faltan firmas en los documentos de {{2}}, que es el {{3}}. Fírmalos en Minka antes del evento: {{4}}
+  > Hola {{1}}, faltan firmas en los documentos de {{2}}, que es el {{3}}. Fírmalos en Runkay antes del evento: {{4}}
   >
-  > Gracias, el equipo de Minka.
+  > Gracias, el equipo de Runkay.
 
 - **Examples:**
   1. `Martín`
@@ -91,9 +99,9 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** the day before the event (not on the same day: the text says «mañana»). **To:** the account that paid, and the accounts that claimed or received a spot.
 - **Body:**
 
-  > Hola {{1}}, mañana es {{2}}. Entrega de kits: {{3}}. Lleva tu QR desde Minka: {{4}}
+  > Hola {{1}}, mañana es {{2}}. Entrega de kits: {{3}}. Lleva tu QR desde Runkay: {{4}}
   >
-  > Gracias, el equipo de Minka.
+  > Gracias, el equipo de Runkay.
 
 - **Examples:**
   1. `Lucía`
@@ -109,9 +117,9 @@ When the organizer did not write kit pickup details, `{{3}}` reads «revisa los 
 - **When:** an album of an event you ran is published. **To:** adults only, by their own confirmed registration. Never about minors.
 - **Body:**
 
-  > Hola {{1}}, ya están las fotos de {{2}}. Búscalas con tu número de dorsal en Minka: {{3}}
+  > Hola {{1}}, ya están las fotos de {{2}}. Búscalas con tu número de dorsal en Runkay: {{3}}
   >
-  > Gracias, el equipo de Minka.
+  > Gracias, el equipo de Runkay.
 
 - **Examples:**
   1. `Lucía`

@@ -4,7 +4,7 @@
  */
 
 /** The product name shown to users. The brand will change: keep it here, not spread in the copy. */
-export const BRAND_NAME = 'Minka';
+export const BRAND_NAME = 'Runkay';
 
 export const BETA_MODE_ENV = 'MINKA_BETA_MODE';
 export const BETA_ACCESS_CODE_ENV = 'MINKA_BETA_ACCESS_CODE';

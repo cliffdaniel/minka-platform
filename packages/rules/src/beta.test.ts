@@ -41,8 +41,8 @@ test('the typed code keeps its case and drops spaces', () => {
 });
 
 test('the copy names the brand from one place and never another organization', () => {
-    assert.equal(BRAND_NAME, 'Minka');
-    assert.equal(betaMessages.gatePrompt, 'Beta privada de Minka. Ingresa el código que te compartimos.');
+    assert.equal(BRAND_NAME, 'Runkay');
+    assert.equal(betaMessages.gatePrompt, 'Beta privada de Runkay. Ingresa el código que te compartimos.');
     assert.equal(betaMessages.banner, 'Versión beta de demostración. Los datos pueden cambiar.');
     assert.ok(Object.values(betaMessages).every((text) => !/Per[uú] Trail/i.test(text)));
 });

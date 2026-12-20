@@ -1,3 +1,4 @@
+import { BRAND_NAME } from './beta';
 import { categoryLooksMinor } from './face-search';
 import { isDocumentType, normalizeDocument, normalizePhone } from './registrations';
 import type { DocumentType } from './registrations';
@@ -216,15 +217,15 @@ export const guardianRelationshipLabels: Record<GuardianRelationship, string> = 
 export const isGuardianRelationship = (value: unknown): value is GuardianRelationship =>
     typeof value === 'string' && Object.hasOwn(guardianRelationshipLabels, value);
 
-export const GUARDIAN_CONSENT_VERSION = '2026-12-15';
+export const GUARDIAN_CONSENT_VERSION = '2026-12-20';
 
 export const guardianDeclarationText =
-    'Declaro que soy su madre, padre o tutor legal, o que tengo la autorización de ellos para registrarlo, y acepto que Minka trate los datos de esta persona menor de edad según la política de privacidad.';
+    `Declaro que soy su madre, padre o tutor legal, o que tengo la autorización de ellos para registrarlo, y acepto que ${BRAND_NAME} trate los datos de esta persona menor de edad según la política de privacidad.`;
 
-export const HEALTH_CONSENT_VERSION = '2026-12-15';
+export const HEALTH_CONSENT_VERSION = '2026-12-20';
 
 export const healthConsentText =
-    'Autorizo a Minka a guardar estos datos de salud, que son sensibles, solo para que el organizador de un evento en el que esté inscrito los consulte en caso de emergencia. Puedo retirar esta autorización cuando quiera y los datos se borran.';
+    `Autorizo a ${BRAND_NAME} a guardar estos datos de salud, que son sensibles, solo para que el organizador de un evento en el que esté inscrito los consulte en caso de emergencia. Puedo retirar esta autorización cuando quiera y los datos se borran.`;
 
 export const PARTICIPATION_AUTHORIZATION_VERSION = '2026-12-15';
 

@@ -1,8 +1,15 @@
 # Handoff entre agentes
 
-Last update: 2026-12-20, Claude Code (events-brands, in progress by blocks: A–D done).
+Last update: 2026-12-20, Claude Code (rebrand-runkay: product renamed to Runkay; events-brands finished).
 
-## Current task: events-brands
+## Current task: rebrand-runkay
+**The product is called Runkay (formerly Minka)** (2026-12-20). Instructions, owner's merge authorization and work log in [docs/rebrand-runkay/INSTRUCTIONS.md](rebrand-runkay/INSTRUCTIONS.md).
+
+- **Contract:** `BRAND_NAME` (`@minka/rules`) = «Runkay»; any new user-facing text uses it, and the guard tests in web, mobile and backend fail on «Minka» in user-facing strings. `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` = `2026-12-20` (clients send the constant: web and mobile pick them up when rebuilt; the API rejects older ones). The order e-mail moved to `events/domain/registration-order-mail.ts`.
+- **Logo:** to change the mark, edit `BrandMark` (`minka-web/src/presentation/components/ui/Media.tsx`) and run `node scripts/brand-favicon.mjs <web-url>` in web to regenerate `app/favicon.ico`; edit `LogoMark` (`minka-mobile/src/presentation/components/ui/Logo/LogoMark.tsx`) and regenerate the launcher icons with the PIL script described in the work log.
+- **Internal names stay `minka`** (repositories, packages, `MinkaApp`, `MINKA_*`, database and Docker names, migrations, cookie and storage keys, API paths, bundle IDs `com.minkaapp`, WhatsApp template names `minka_*`). Renaming them (for example the GitHub repositories, which GitHub redirects) is a possible later step that only the owner decides.
+
+## Previous task: events-brands
 **Featured real events, Timón's space, brands, sponsors, podiums and brand subdomains** (2026-12-19, in progress, one branch per block). Instructions, owner's merge authorization and the work log in [docs/events-brands/INSTRUCTIONS.md](events-brands/INSTRUCTIONS.md).
 
 - **Block A, brands:** **API contract change.** New module `/api/brands`: `GET /api/brands/manage?organizerId=` (organizer: own brands; super admin: all or one organizer's), `POST /api/brands` (`{ name, slug?, description?, website?, instagram?, facebook?, tiktok?, strava?, accent?, organizerId? }`; 409 at 5 brands or taken address), `GET /api/brands/{id}/manage`, `PATCH /api/brands/{id}` (also `status: active|hidden`), `PUT|DELETE /api/brands/{id}/{logo|cover}` (multipart `image`, PNG/JPEG ≤ 512 KB), public `GET /api/brands/{id}/{logo|cover}` and `GET /api/brands/{slug}` (404 when hidden). `EventDto` gains optional `brandId` (the chosen brand, even if hidden) and `brand: { id, slug, name, accent, logoUrl? }` (only while active). `POST /api/events` and `PUT /api/events/{id}` accept `brandId` (same organizer; `null` removes it; omitted: the organizer's only visible brand on create, unchanged on edit); 400 «La marca elegida no existe.», 403 another organizer's brand. Circuits: `brandId` in `POST /api/circuits`, `PATCH /api/circuits/{id}`, the managed circuit and summaries. Migration `CreateBrands1795600000000` gives every existing organizer one brand. `EnsureOrganizerBrand` / `defaultBrandOf` give importers and seeds the same default. Rules in `@minka/rules` `brands.ts`. Mobile ignores the new fields.
