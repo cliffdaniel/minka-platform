@@ -21,6 +21,28 @@ export const RESULTS_CSV_MAX_BYTES = 1024 * 1024;
 /** Largo máximo del club o equipo de una fila (la columna guarda 80). */
 export const RESULTS_CLUB_MAX_LENGTH = 80;
 
+/** The sex of an official result, for the «General Damas» and «General Varones» podiums. */
+export type ResultSex = 'female' | 'male';
+
+const RESULT_SEX: Record<string, ResultSex> = {
+    f: 'female',
+    femenino: 'female',
+    female: 'female',
+    mujer: 'female',
+    dama: 'female',
+    damas: 'female',
+    m: 'male',
+    masculino: 'male',
+    male: 'male',
+    hombre: 'male',
+    varon: 'male',
+    varones: 'male',
+};
+
+/** «F», «Femenino», «Damas» → `female`; «M», «Masculino», «Varones» → `male`; anything else → `null`. */
+export const parseResultSex = (value: string | null | undefined): ResultSex | null =>
+    RESULT_SEX[csvHeaderKey(value ?? '')] ?? null;
+
 /** Tiempo escrito como `h:mm:ss` (hasta 99 h), `mm:ss` o con décimas (`1:02:03.4`); en milisegundos, o `null`. */
 export const parseRaceTime = (value: string | null | undefined): number | null => {
     const text = (value ?? '').trim().replace(',', '.');
@@ -65,6 +87,8 @@ export interface ResultsCsvRow {
     category: string | null;
     /** Club or team as the organizer published it, when the CSV has the column. */
     club: string | null;
+    /** From the optional «sexo» column; `null` when it is missing or unreadable. */
+    sex: ResultSex | null;
 }
 
 export interface ResultsCsvProblem {
@@ -92,6 +116,10 @@ const HEADERS: Record<string, keyof Omit<ResultsCsvRow, 'line' | 'timeMs'> | 'ti
     club: 'club',
     equipo: 'club',
     team: 'club',
+    sexo: 'sex',
+    sex: 'sex',
+    genero: 'sex',
+    rama: 'sex',
 };
 
 const position = (value: string | undefined) => {
@@ -102,7 +130,7 @@ const position = (value: string | undefined) => {
 
 export const resultsMessages = {
     empty: 'El archivo no tiene filas de resultados.',
-    header: 'La primera fila debe tener los encabezados: «dorsal» o «documento», «tiempo» y, si los tienes, «posicion», «posicion_categoria», «categoria», «nombre» y «club».',
+    header: 'La primera fila debe tener los encabezados: «dorsal» o «documento», «tiempo» y, si los tienes, «posicion», «posicion_categoria», «categoria», «nombre», «club» y «sexo» (F o M).',
     tooMany: `El archivo tiene más de ${RESULTS_CSV_MAX_ROWS} filas.`,
     tooBig: 'El archivo pesa más de 1 MB.',
     time: 'Escribe el tiempo como h:mm:ss o mm:ss.',
@@ -169,6 +197,7 @@ export const parseResultsCsv = (text: string): { rows: ResultsCsvRow[]; problems
             categoryPosition,
             category: value('category')?.slice(0, 60) || null,
             club: value('club')?.slice(0, RESULTS_CLUB_MAX_LENGTH) || null,
+            sex: parseResultSex(value('sex')),
         });
     });
     return { rows, problems };

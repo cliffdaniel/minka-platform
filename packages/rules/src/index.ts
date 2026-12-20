@@ -38,3 +38,4 @@ export * from './whatsapp-notices';
 export * from './circuits';
 export * from './brands';
 export * from './sponsors';
+export * from './podiums';

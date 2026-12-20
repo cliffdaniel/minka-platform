@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { RESULTS_CLUB_MAX_LENGTH, communityRanking, formatRaceTime, normalizeEvidenceUrl, parseRaceTime, parseResultsCsv, publicInitials, resultsMessages } from './results';
+import { RESULTS_CLUB_MAX_LENGTH, communityRanking, formatRaceTime, normalizeEvidenceUrl, parseRaceTime, parseResultSex, parseResultsCsv, publicInitials, resultsMessages } from './results';
 
 describe('results', () => {
     it('reads and writes race times', () => {
@@ -46,6 +46,20 @@ describe('results', () => {
         const withoutClub = parseResultsCsv('dorsal,tiempo\n7,1:00:00');
         assert.ok(!('error' in withoutClub));
         assert.equal(withoutClub.rows[0].club, null);
+    });
+
+    it('reads the optional «sexo» column as F/M, Femenino/Masculino or Damas/Varones', () => {
+        const parsed = parseResultsCsv('dorsal;tiempo;Sexo\n1;1:00:00;F\n2;1:00:01;masculino\n3;1:00:02;Damas\n4;1:00:03;VARONES\n5;1:00:04;\n6;1:00:05;X\n7;1:00:06;Femenino\n8;1:00:07;Varón');
+        assert.ok(!('error' in parsed));
+        assert.deepEqual(parsed.rows.map((row) => row.sex), ['female', 'male', 'female', 'male', null, null, 'female', 'male']);
+        // An unreadable sex never drops the result.
+        assert.equal(parsed.problems.length, 0);
+        const withoutSex = parseResultsCsv('dorsal,tiempo\n7,1:00:00');
+        assert.ok(!('error' in withoutSex));
+        assert.equal(withoutSex.rows[0].sex, null);
+        assert.equal(parseResultSex(' m '), 'male');
+        assert.equal(parseResultSex(undefined), null);
+        assert.match(resultsMessages.header, /«sexo»/);
     });
 
     it('accepts only Strava or Garmin activity links', () => {
