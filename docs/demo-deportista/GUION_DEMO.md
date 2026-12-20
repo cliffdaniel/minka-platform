@@ -6,7 +6,7 @@ Duración objetivo: 10 minutos. Se muestra en un celular (y se repite rápido en
 
 ### Levantar la demo
 
-Desde la raíz de `minka-platform`, con Docker y el Node de `.nvmrc` (`npm ci` ya hecho):
+Desde la raíz de `runkay-platform`, con Docker y el Node de `.nvmrc` (`npm ci` ya hecho):
 
 ```sh
 npm run demo            # usa la base minka_demo (la crea si falta) y siembra los datos
@@ -74,7 +74,7 @@ Eventos del organizador demo (fechas relativas al día en que se siembra):
 
 ## Prueba automática del guion
 
-`minka-web/tests/demo-deportista.spec.ts` recorre los pasos 1 a 12 en un celular de 390×844 y guarda las capturas a 390 y 1440 px en `docs/demo-deportista/capturas/`. Con la demo recién levantada (`npm run demo -- --reset`, porque inscribe a la familia de Carlos), desde `minka-web`:
+`runkay-web/tests/demo-deportista.spec.ts` recorre los pasos 1 a 12 en un celular de 390×844 y guarda las capturas a 390 y 1440 px en `docs/demo-deportista/capturas/`. Con la demo recién levantada (`npm run demo -- --reset`, porque inscribe a la familia de Carlos), desde `runkay-web`:
 
 ```sh
 MINKA_DEMO=1 MINKA_WEB_URL=http://127.0.0.1:3000 npx playwright test demo-deportista

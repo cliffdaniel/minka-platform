@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Demo del deportista con un solo comando, desde la raíz de minka-platform:
+ * Demo del deportista con un solo comando, desde la raíz de runkay-platform:
  *
  *   npm run demo                 levanta todo sobre la base `minka_demo` (la crea si falta)
  *   npm run demo -- --reset      recrea la base y los archivos de la demo y vuelve a sembrar
@@ -241,9 +241,9 @@ const main = async () => {
     await startPostgres();
 
     say('▸ Compilo @minka/rules y el backend (turbo, con caché)');
-    run('npx', ['turbo', 'run', 'build', '--filter=minka-backend', '--output-logs=errors-only']);
+    run('npx', ['turbo', 'run', 'build', '--filter=runkay-backend', '--output-logs=errors-only']);
 
-    const backendDir = join(root, 'minka-backend');
+    const backendDir = join(root, 'runkay-backend');
     const backendEnv = {
         ...process.env,
         NODE_ENV: 'development',
@@ -280,7 +280,7 @@ const main = async () => {
     const backendLog = launch('backend', 'node', ['dist/main.js'], { cwd: backendDir, env: backendEnv });
     await waitFor('El backend', httpOk(`http://127.0.0.1:${apiPort}/api/health`), 90);
 
-    const webDir = join(root, 'minka-web');
+    const webDir = join(root, 'runkay-web');
     const webEnv = {
         ...process.env,
         NEXT_PUBLIC_API_URL: publicApi,
@@ -295,7 +295,7 @@ const main = async () => {
     };
     if (prod) {
         say('▸ Compilo la web con la dirección de la API de esta red (next build)');
-        run('npm', ['run', 'build', '-w', 'minka-web'], { env: { ...webEnv, NODE_ENV: 'production' } });
+        run('npm', ['run', 'build', '-w', 'runkay-web'], { env: { ...webEnv, NODE_ENV: 'production' } });
     }
     say(`▸ Web en 0.0.0.0:${webPort} (${prod ? 'next start' : 'next dev'})`);
     const nextArgs = prod

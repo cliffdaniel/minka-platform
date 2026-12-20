@@ -47,7 +47,7 @@ verify:
 # Levanta todos los servicios (producción)
 up:
 	@if [ ! -f .env ]; then cp .env.example .env; fi
-	docker compose up -d
+	docker compose up -d --remove-orphans
 
 # Levanta todos los servicios en modo desarrollo
 up-dev:
@@ -56,7 +56,7 @@ up-dev:
 
 # Detiene los servicios
 down:
-	docker compose down
+	docker compose down --remove-orphans
 
 # Reconstruye las imágenes
 build:
@@ -67,13 +67,13 @@ logs:
 	docker compose logs -f
 
 logs-backend:
-	docker compose logs -f minka-backend
+	docker compose logs -f runkay-backend
 
 logs-web:
-	docker compose logs -f minka-web
+	docker compose logs -f runkay-web
 
 logs-mobile:
-	docker compose logs -f minka-mobile-metro
+	docker compose logs -f runkay-mobile-metro
 
 # Estado de los contenedores
 ps:
@@ -81,11 +81,11 @@ ps:
 
 # Shell en backend
 shell-backend:
-	docker compose exec minka-backend sh
+	docker compose exec runkay-backend sh
 
 # Shell en web
 shell-web:
-	docker compose exec minka-web sh
+	docker compose exec runkay-web sh
 
 # Limpieza total
 clean:

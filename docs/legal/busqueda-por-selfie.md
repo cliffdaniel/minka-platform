@@ -3,7 +3,7 @@
 > **Borrador sujeto a revisión legal.** Ningún abogado revisó este texto. Lo marcado «POR COMPLETAR» falta o lo decide el dueño. Trata datos biométricos y una posible transferencia internacional: no se enciende en producción sin esta revisión.
 
 - Versión: `FACE_SEARCH_CONSENT_VERSION` en `packages/rules/src/face-search.ts` (hoy `2026-12-19`: it changed for adult-only search, so everyone accepts it again). Cambia con la fecha cada vez que cambia el texto; quien busque después debe aceptarlo de nuevo.
-- Página pública: `/busqueda-por-selfie` (`minka-web/src/presentation/components/Legal/legal-content.tsx`, `faceSearchSections`).
+- Página pública: `/busqueda-por-selfie` (`runkay-web/src/presentation/components/Legal/legal-content.tsx`, `faceSearchSections`).
 - Aceptación: en la página de la selfie de cada álbum, un resumen corto y una casilla **sin marcar**; hasta marcarla no se puede elegir ni tomar la selfie. Cada búsqueda guarda la versión aceptada (`face_searches.consentVersion`). Sin aceptarla no hay búsqueda por selfie; la búsqueda por dorsal sigue igual.
 
 ## Texto

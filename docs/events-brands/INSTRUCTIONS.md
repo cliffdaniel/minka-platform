@@ -14,7 +14,7 @@
 > | F | Checkpoint posted in chat; continued without waiting | — | — | — | — |
 > | G | Brand subdomains `{slug}.<domain>`, built and **off** | — | #50 | — | #65 |
 >
-> Repos: `jdanielarenasv/minka-backend`, `jdanielarenasv/minka-web`, `jdanielarenasv/minka-mobile`, `jdanielarenasv/minka-platform` (the account `cliffdaniel` was renamed to `jdanielarenasv` during the work; old links redirect).
+> Repos: `jdanielarenasv/runkay-backend`, `jdanielarenasv/runkay-web`, `jdanielarenasv/runkay-mobile`, `jdanielarenasv/runkay-platform` (the account `cliffdaniel` was renamed to `jdanielarenasv` during the work; old links redirect).
 >
 > **What failed (all fixed before merging, nothing left open):** two mobile tests timed out under parallel CI load in block C (pre-existing; `testTimeout` raised to 20 s); `/code-review` (high) found and the agent fixed 9 bugs in B, 7 in C, 2 in D, 4 in E and 1 in G, each with a regression test (details in each block's entry below). No block was left with an open PR. Open and untouched: platform PR #61 (rename Minka → Runki), out of scope.
 >

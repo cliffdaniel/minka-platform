@@ -2,7 +2,7 @@
 
 **For:** the owner (Daniel). **Written:** December 17, 2026, block A of [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
-The agent does not create accounts or accept terms. You create each account below and put the values in a local file `.env.beta` at the root of `minka-platform`. Git ignores that file: never commit it, never paste it in a chat or a PR. A template with every key is in [env-beta.example](env-beta.example): copy it to `.env.beta` and fill it in.
+The agent does not create accounts or accept terms. You create each account below and put the values in a local file `.env.beta` at the root of `runkay-platform`. Git ignores that file: never commit it, never paste it in a chat or a PR. A template with every key is in [env-beta.example](env-beta.example): copy it to `.env.beta` and fill it in.
 
 Prices are list prices as we understand them in December 2026. They change: check each provider's pricing page before you pay.
 
@@ -20,14 +20,14 @@ Prices are list prices as we understand them in December 2026. They change: chec
 ## 1. Vercel (web)
 
 - **Create:** a Vercel account (sign in with GitHub) and an empty project named `minka-beta`. You do **not** need to connect the Git repository: the web is deployed from this computer with the Vercel CLI, because the submodules are private and so that nothing deploys on its own.
-- **Project settings:** Framework Next.js, Root Directory `minka-web`, Node.js 22.x.
+- **Project settings:** Framework Next.js, Root Directory `runkay-web`, Node.js 22.x.
 - **Plan:** Hobby (free). Vercel's terms allow Hobby only for non-commercial use: fine for a private demo. Move to Pro (US$ 20 per member per month) before any public or paid use.
 - **Domain:** the project gets `minka-beta.vercel.app` (or the closest free name). Write it down: it is `MINKA_SITE_URL`.
 - **Hand over in `.env.beta`:** `VERCEL_TOKEN` (Account settings → Tokens, scope: your account, expiry 30 days), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (Project → Settings → General), and `BETA_WEB_URL`.
 
 ## 2. Render (API)
 
-- **Create:** a Render account and a **Web Service** from the GitHub repository `cliffdaniel/minka-platform`, with the blueprint [render.yaml](../../render.yaml) (New → Blueprint). Give Render's GitHub app access to the four repositories (`minka-platform`, `minka-backend`, `minka-web`, `minka-mobile`): the platform clones its submodules.
+- **Create:** a Render account and a **Web Service** from the GitHub repository `jdanielarenasv/runkay-platform`, with the blueprint [render.yaml](../../render.yaml) (New → Blueprint). Give Render's GitHub app access to the four repositories (`runkay-platform`, `runkay-backend`, `runkay-web`, `runkay-mobile`): the platform clones its submodules.
 - **Auto deploy is off** in the blueprint: the API only changes when the agent (or you) calls the deploy hook after the smoke test.
 - **Plan:** the photo worker, the bib reader and the Yape OCR need memory. Use **Standard (2 GB, about US$ 25/month)** while the photos are imported and processed, then **Starter (512 MB, about US$ 7/month)** is enough for the demo. Free instances sleep after 15 minutes and have 512 MB: the first visit of a demo would wait about a minute, so they are not recommended.
 - **Hand over in `.env.beta`:** `BETA_API_URL` (`https://<service>.onrender.com`), `RENDER_DEPLOY_HOOK_URL` (Service → Settings → Deploy Hook; it is a secret) and `RENDER_API_KEY` (Account settings → API keys), so the agent can read the deploy status.

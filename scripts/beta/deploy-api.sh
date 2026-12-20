@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploys the beta API to its Vultr server (BETA_API_HOST): builds the image from the current
-# minka-backend checkout on this computer, copies it over SSH, writes the server's env file from
+# runkay-backend checkout on this computer, copies it over SSH, writes the server's env file from
 # render.yaml (non-secret values) and .env.beta (secrets), runs the migrations, restarts the container
 # and waits for /api/health. Caddy on the server serves it over HTTPS at BETA_API_URL.
 # Usage: scripts/beta/deploy-api.sh [--env-only]
@@ -19,9 +19,9 @@ scp -q -i "$KEY" "$ENV_FILE" "root@$BETA_API_HOST:/opt/minka/api.env"
 "${SSH[@]}" chmod 600 /opt/minka/api.env
 
 if [[ "${1:-}" != "--env-only" ]]; then
-  TAG="$(git -C "$ROOT/minka-backend" rev-parse --short HEAD)"
+  TAG="$(git -C "$ROOT/runkay-backend" rev-parse --short HEAD)"
   echo "2/4 Building and copying the image ($TAG)"
-  docker build -q -f "$ROOT/minka-backend/Dockerfile" -t "minka-beta-api:$TAG" -t minka-beta-api:latest "$ROOT" >/dev/null
+  docker build -q -f "$ROOT/runkay-backend/Dockerfile" -t "minka-beta-api:$TAG" -t minka-beta-api:latest "$ROOT" >/dev/null
   docker save minka-beta-api:latest | gzip -1 | "${SSH[@]}" 'gunzip | docker load' >/dev/null
   echo "3/4 Running the migrations"
   # pipefail: the migration's exit code decides, not grep's (grep only trims the output).

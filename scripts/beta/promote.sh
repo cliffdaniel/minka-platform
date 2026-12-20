@@ -7,12 +7,12 @@ ROOT="$(git rev-parse --show-toplevel)"
 source "$ROOT/scripts/beta/load-env.sh"
 node "$ROOT/scripts/beta/promotion-window.mjs"
 : "${BETA_API_HOST:?missing in .env.beta}" "${BETA_API_URL:?missing in .env.beta}"
-# The API image is built from this computer's checkout: only a clean minka-backend at origin/main ships.
-git -C "$ROOT/minka-backend" fetch -q origin main
-[[ -z "$(git -C "$ROOT/minka-backend" status --porcelain)" && -z "$(git -C "$ROOT" status --porcelain -- packages/rules)" ]] \
-  || { echo "minka-backend or packages/rules has local changes: commit or stash them first." >&2; exit 1; }
-[[ "$(git -C "$ROOT/minka-backend" rev-parse HEAD)" == "$(git -C "$ROOT/minka-backend" rev-parse origin/main)" ]] \
-  || { echo "minka-backend is not at origin/main: check out main and pull before promoting." >&2; exit 1; }
+# The API image is built from this computer's checkout: only a clean runkay-backend at origin/main ships.
+git -C "$ROOT/runkay-backend" fetch -q origin main
+[[ -z "$(git -C "$ROOT/runkay-backend" status --porcelain)" && -z "$(git -C "$ROOT" status --porcelain -- packages/rules)" ]] \
+  || { echo "runkay-backend or packages/rules has local changes: commit or stash them first." >&2; exit 1; }
+[[ "$(git -C "$ROOT/runkay-backend" rev-parse HEAD)" == "$(git -C "$ROOT/runkay-backend" rev-parse origin/main)" ]] \
+  || { echo "runkay-backend is not at origin/main: check out main and pull before promoting." >&2; exit 1; }
 STAGED="${1:-$(cat "$ROOT/.vercel-staged-url" 2>/dev/null || true)}"
 [[ -n "$STAGED" ]] || { echo "No staged web deployment: run scripts/beta/deploy-web.sh first." >&2; exit 1; }
 

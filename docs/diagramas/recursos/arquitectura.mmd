@@ -5,12 +5,12 @@ flowchart TB
     end
 
     subgraph compose["Docker Compose"]
-        web["minka-web · Next.js · 3000"]
-        api["minka-backend · NestJS · 4000"]
+        web["runkay-web · Next.js · 3000"]
+        api["runkay-backend · NestJS · 4000"]
         db[("postgres · PostgreSQL 16 · 5432")]
         volume[("postgres_data · volumen")]
         storage[("backend_storage · volumen · logos")]
-        metro["minka-mobile-metro · 8081 · desarrollo"]
+        metro["runkay-mobile-metro · 8081 · desarrollo"]
     end
 
     browser -->|"Páginas y formularios"| web

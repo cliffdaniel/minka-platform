@@ -11,7 +11,7 @@
         "^build"
       ]
     },
-    "minka-web#typecheck": {
+    "runkay-web#typecheck": {
       "dependsOn": [
         "^build",
         "build"

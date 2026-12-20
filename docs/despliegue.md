@@ -8,14 +8,14 @@ Estado al 2026-12-06 (Bloque D2). El proyecto está listo para desplegarse en cu
 
 | Pieza | Imagen o servicio | Puerto | Salud |
 | --- | --- | --- | --- |
-| API (NestJS) | `minka-backend/Dockerfile` | 4000 | `GET /api/health` (base de datos y almacenamiento) |
-| Web (Next.js) | `minka-web/Dockerfile` | 3000 | `GET /health` (solo el servidor de la web) |
+| API (NestJS) | `runkay-backend/Dockerfile` | 4000 | `GET /api/health` (base de datos y almacenamiento) |
+| Web (Next.js) | `runkay-web/Dockerfile` | 3000 | `GET /health` (solo el servidor de la web) |
 | Base de datos | PostgreSQL 16 (administrada o el servicio `postgres` del compose) | 5432 | — |
 | Archivos subidos (logos) | Disco del backend en `MINKA_STORAGE_DIR` (volumen `backend_storage`) | — | Incluido en `/api/health` |
 
-Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose build`, o `docker build -f minka-backend/Dockerfile .`). Corren con un usuario sin privilegios, con el código en solo lectura, sin devDependencies y con `HEALTHCHECK`.
+Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose build`, o `docker build -f runkay-backend/Dockerfile .`). Corren con un usuario sin privilegios, con el código en solo lectura, sin devDependencies y con `HEALTHCHECK`.
 
-**La web se construye para cada entorno:** Next fija `NEXT_PUBLIC_API_URL` al compilar. Es la dirección de la API que usa el navegador, por ejemplo para los logos. Pásala al construir (`NEXT_PUBLIC_API_URL=https://api.runkay.pe docker compose build minka-web`) y reconstruye la imagen si cambia. Si la imagen se construyó con localhost, la web no arranca en producción.
+**La web se construye para cada entorno:** Next fija `NEXT_PUBLIC_API_URL` al compilar. Es la dirección de la API que usa el navegador, por ejemplo para los logos. Pásala al construir (`NEXT_PUBLIC_API_URL=https://api.runkay.pe docker compose build runkay-web`) y reconstruye la imagen si cambia. Si la imagen se construyó con localhost, la web no arranca en producción.
 
 ## Pasos de un despliegue
 
@@ -30,9 +30,9 @@ Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose
 
 ### Migraciones
 
-- `DB_SYNC` es `false` por defecto: el esquema sale solo de las migraciones versionadas (`minka-backend/src/shared/infrastructure/migrations.ts`). `DB_SYNC=true` existe únicamente para desarrollo local; nunca lo uses en producción.
+- `DB_SYNC` es `false` por defecto: el esquema sale solo de las migraciones versionadas (`runkay-backend/src/shared/infrastructure/migrations.ts`). `DB_SYNC=true` existe únicamente para desarrollo local; nunca lo uses en producción.
 - Para correr las migraciones como paso aparte del despliegue: `DB_MIGRATIONS_RUN=false` en la API y, antes de arrancarla, `node dist/scripts/migrate.js` dentro de la imagen del backend.
-- `node dist/scripts/migrate.js --check` (o `npm run db:check` en `minka-backend`) no cambia nada. Falla si hay migraciones pendientes o si el esquema no coincide con las entidades. Sirve para revisar una base antes o después de desplegar.
+- `node dist/scripts/migrate.js --check` (o `npm run db:check` en `runkay-backend`) no cambia nada. Falla si hay migraciones pendientes o si el esquema no coincide con las entidades. Sirve para revisar una base antes o después de desplegar.
 - Probado en tres casos: una base vacía, una copia de la base local (con migraciones a medias) y una base creada antes solo por la sincronización. En los tres el esquema queda igual a las entidades y no se pierde ningún dato. La prueba `test/migrations.e2e-spec.ts` repite los casos de la base vacía y de la base sincronizada en cada corrida del CI.
 
 ## Variables de entorno
@@ -114,7 +114,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | Variable | Para qué sirve | Obligatoria | Ejemplo |
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_API_URL` | Dirección pública de la API, **fijada al construir la imagen** (argumento de build). No puede ser localhost en producción | Sí (al construir) | `https://api.runkay.pe` |
-| `API_URL` | Dirección interna de la API para el servidor de la web (red privada). Vacía: usa la pública | No | `http://minka-backend:4000` |
+| `API_URL` | Dirección interna de la API para el servidor de la web (red privada). Vacía: usa la pública | No | `http://runkay-backend:4000` |
 | `MINKA_SITE_URL` | Dirección pública de la web, con https | Sí | `https://runkay.pe` |
 | `MINKA_PROXY_KEY` | La misma clave de la API | Sí | `<la misma de la API>` |
 | `MINKA_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@runkay.pe` |
@@ -130,7 +130,9 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | El PostgreSQL del compose. En producción, una contraseña propia | `minka` |
 | `BACKEND_PORT`, `WEB_PORT`, `METRO_PORT` | Puertos publicados en la máquina | `4000` |
 
-La app móvil no usa variables de entorno: su API y su sitio van en `minka-mobile/app.json` (`apiUrl`, `siteUrl`) y deben ser https fuera de desarrollo.
+**Renamed services (December 2026):** the compose services and containers are now `runkay-backend`, `runkay-web` and `runkay-mobile-metro`. Containers made before the rename (`minka-backend`, `minka-web`, `minka-mobile-metro`) are orphans that may still hold ports 4000, 3000 and 8081: `make up` and `make down` pass `--remove-orphans`, or run `docker compose down --remove-orphans` once. That removes only the old containers, never the volumes, so the data stays.
+
+La app móvil no usa variables de entorno: su API y su sitio van en `runkay-mobile/app.json` (`apiUrl`, `siteUrl`) y deben ser https fuera de desarrollo.
 
 ### Ensayo local de las imágenes
 
@@ -308,7 +310,7 @@ scripts/backup.sh /ruta/segura  # otra carpeta
 
 - Escribe `minka-db-<fecha>.dump` (pg_dump en formato custom), `minka-storage-<fecha>.tar.gz` (los logos y las fotos) y un `.sha256` con sus sumas. Los archivos solo los puede leer el usuario que los creó. Avisa si el `.tar.gz` sale sin ningún archivo.
 - **Con `MINKA_STORAGE_PROVIDER=s3` los archivos no entran en este respaldo:** el script respalda solo la base y lo avisa. El bucket se protege aparte, con versionado de objetos (para recuperar lo borrado) o réplica a otra cuenta o región. Sin eso, una base restaurada tiene álbumes y pedidos pagados cuyas fotos ya no existen.
-- Por defecto lee del compose (servicios `postgres` y `minka-backend`). Para una base administrada: `MINKA_BACKUP_DATABASE_URL=<url> scripts/backup.sh` (usa el `pg_dump` de la imagen `postgres:16-alpine`). Para una carpeta de archivos en el disco: `MINKA_BACKUP_STORAGE_DIR=<carpeta>`.
+- Por defecto lee del compose (servicios `postgres` y `runkay-backend`). Para una base administrada: `MINKA_BACKUP_DATABASE_URL=<url> scripts/backup.sh` (usa el `pg_dump` de la imagen `postgres:16-alpine`). Para una carpeta de archivos en el disco: `MINKA_BACKUP_STORAGE_DIR=<carpeta>`.
 - No borra respaldos anteriores: la rotación es una decisión del dueño (ver abajo).
 
 ### Restaurar
@@ -377,7 +379,7 @@ Nada de esto lo hace el agente: son cuentas y pagos de Runkay.
 5. **Medio de pago.** En WhatsApp Manager → Configuración de pagos, agregar una tarjeta: Meta cobra cada mensaje de autenticación (≈ S/ 0,10 en el Perú). Sin medio de pago, Meta rechaza los envíos después de los gratuitos.
 6. **Variables.** `MINKA_PHONE_CODE_SENDER=meta` y las de arriba. Opcionales: `MINKA_PHONE_CODE_DAILY_LIMIT` (300), `MINKA_PHONE_CODE_COST_PEN` (0.10) y `MINKA_META_GRAPH_VERSION`. Al arrancar, la API avisa en el log si falta alguna (sin mostrar valores) y, mientras falte, el botón «Celular» dice «Pronto podrás entrar con tu celular». Probar entrando con un celular propio.
 
-**Subir la versión de la Graph API.** El código usa `v27.0` (la vigente el 2026-12-17; Meta mantiene cada versión unos dos años, ver https://developers.facebook.com/docs/graph-api/changelog). Para cambiarla basta `MINKA_META_GRAPH_VERSION=v28.0` y reiniciar la API; si Meta cambia el formato del mensaje, se ajusta `minka-backend/src/modules/auth/infrastructure/meta-one-time-code-sender.ts` (el enlace a la documentación está en ese archivo) y se cambia `DEFAULT_META_GRAPH_VERSION`.
+**Subir la versión de la Graph API.** El código usa `v27.0` (la vigente el 2026-12-17; Meta mantiene cada versión unos dos años, ver https://developers.facebook.com/docs/graph-api/changelog). Para cambiarla basta `MINKA_META_GRAPH_VERSION=v28.0` y reiniciar la API; si Meta cambia el formato del mensaje, se ajusta `runkay-backend/src/modules/auth/infrastructure/meta-one-time-code-sender.ts` (el enlace a la documentación está en ese archivo) y se cambia `DEFAULT_META_GRAPH_VERSION`.
 
 ### WhatsApp notices (beta-launch block G)
 
@@ -411,7 +413,7 @@ With the Meta test number, notices reach only the recipients verified in the Met
 - **verify:** instala con `npm ci`, revisa el compose y corre `turbo run lint typecheck test build` para backend, web y mobile (sin emulador), con caché de npm y de Turborepo.
 - **backend-e2e:** levanta un PostgreSQL 16 propio, corre las migraciones sobre la base vacía con `migrate.js` (que falla si el esquema no queda igual a las entidades) y después todos los e2e.
 
-No despliega ni publica imágenes. Los submódulos son privados, así que el checkout necesita el secreto `MINKA_SUBMODULES_TOKEN` en el repositorio `minka-platform`. Es un token de GitHub de solo lectura (contenido) sobre `minka-backend`, `minka-web` y `minka-mobile`. Sin él, el CI falla al descargar los submódulos.
+No despliega ni publica imágenes. Los submódulos son privados, así que el checkout necesita el secreto `RUNKAY_SUBMODULES_TOKEN` en el repositorio `runkay-platform` (mientras no exista, el CI usa el anterior `MINKA_SUBMODULES_TOKEN`; renombrar los repositorios no invalida el token). Es un token de GitHub de solo lectura (contenido) sobre `runkay-backend`, `runkay-web` y `runkay-mobile`. Sin él, el CI falla al descargar los submódulos.
 
 Las historias de Storybook (`npm run test:stories` en la web) no están en el CI: necesitan Playwright con navegador y se siguen corriendo localmente.
 
@@ -426,7 +428,7 @@ Written in English (owner's language rule of December 17). The private beta runs
 | `MINKA_BETA_MODE` | API and web | `true` turns the private beta on: the gate, the banner «Versión beta de demostración. Los datos pueden cambiar.», `noindex` everywhere and `robots.txt` with `Disallow: /`. Off by default |
 | `MINKA_BETA_ACCESS_CODE` | API and web | The code guests type once per browser (8 to 64 characters, case sensitive). Required with `MINKA_BETA_MODE=true`: neither the API nor the web starts in production without it. Changing it signs every browser out |
 
-- **Web:** `minka-web/proxy.ts` sends every page, public ones included (`/verificar`, photos, events), to `/beta?volver=<path>` until the browser has the `minka_beta` cookie: httpOnly, `SameSite=Lax`, `Secure` in production, signed with HMAC-SHA256 under a key derived from `MINKA_PROXY_KEY` and the code, valid for 30 days. Requests that are not pages (server actions, uploads, `/media/...`) get 401. Open without the code: `/beta`, `/health`, `/robots.txt` and the static files. Every response carries `X-Robots-Tag: noindex, nofollow`.
+- **Web:** `runkay-web/proxy.ts` sends every page, public ones included (`/verificar`, photos, events), to `/beta?volver=<path>` until the browser has the `minka_beta` cookie: httpOnly, `SameSite=Lax`, `Secure` in production, signed with HMAC-SHA256 under a key derived from `MINKA_PROXY_KEY` and the code, valid for 30 days. Requests that are not pages (server actions, uploads, `/media/...`) get 401. Open without the code: `/beta`, `/health`, `/robots.txt` and the static files. Every response carries `X-Robots-Tag: noindex, nofollow`.
 - **Code check:** the web calls `POST /api/beta-access`, which compares the code in constant time and allows 10 tries per client IP every 10 minutes (the IP the web signs with `MINKA_PROXY_KEY`). The code never goes to a log.
 - **API:** with the beta on, every call without the web's `X-Minka-Proxy-Key` gets 403 «Esta beta es privada: entra desde la web con el código de acceso.», public endpoints included. Only `GET /api/health` stays open for Render's health check. The mobile app cannot use the beta API (out of scope).
 - **Build time too:** pages Next prerenders as static content keep the environment of the build, so `MINKA_BETA_MODE` and `MINKA_BETA_ACCESS_CODE` must also be set when building (Vercel does it: `vercel pull` brings the Production variables to `vercel build`). The gate itself runs on every request in `proxy.ts`.
@@ -434,8 +436,8 @@ Written in English (owner's language rule of December 17). The private beta runs
 
 ### Hosts and promotion
 
-- **API on Render:** blueprint [`render.yaml`](../render.yaml): Docker from `minka-backend/Dockerfile`, health check `/api/health`, **auto deploy off**, plan Standard while photos are imported (Starter afterwards). Migrations run on start as always. Secrets are typed in Render's dashboard (`sync: false`), never in the blueprint.
-- **Web on Vercel:** deployed from this computer with the CLI, because the submodules are private and so that nothing deploys on its own (`minka-web/vercel.json` turns Git deploys off). Project Root Directory `minka-web`, Node 22. Variables in Vercel (Production): `NEXT_PUBLIC_API_URL` (Render URL), `MINKA_SITE_URL` (the `*.vercel.app` URL), `MINKA_PROXY_KEY` (same as the API), `MINKA_BETA_MODE=true`, `MINKA_BETA_ACCESS_CODE` and `MINKA_CONTACT_EMAIL` (optional).
+- **API on Render:** blueprint [`render.yaml`](../render.yaml): Docker from `runkay-backend/Dockerfile`, health check `/api/health`, **auto deploy off**, plan Standard while photos are imported (Starter afterwards). Migrations run on start as always. Secrets are typed in Render's dashboard (`sync: false`), never in the blueprint.
+- **Web on Vercel:** deployed from this computer with the CLI, because the submodules are private and so that nothing deploys on its own (`runkay-web/vercel.json` turns Git deploys off). Project Root Directory `runkay-web`, Node 22. Variables in Vercel (Production): `NEXT_PUBLIC_API_URL` (Render URL), `MINKA_SITE_URL` (the `*.vercel.app` URL), `MINKA_PROXY_KEY` (same as the API), `MINKA_BETA_MODE=true`, `MINKA_BETA_ACCESS_CODE` and `MINKA_CONTACT_EMAIL` (optional).
 - **Manual promotion:** `scripts/beta/deploy-web.sh` builds and uploads a production deployment without the beta domain and prints its URL; `node scripts/beta/smoke.mjs <that url> <api url>` runs the automatic checks; `scripts/beta/promote.sh` backs up the database, calls Render's deploy hook, waits for `/api/health` and runs `vercel promote`. `scripts/beta/promotion-window.mjs` refuses from Friday, December 18 at 18:00 to Sunday the 20th (Lima) unless `MINKA_PROMOTE_OWNER_OK=1`, which only the owner's request in chat justifies.
 - **Production safety:** `NODE_ENV=production`, SMTP, Meta and R2 as in the blueprint, no `simulated` payments (the API refuses to start with it). `seed:demo` refuses to run with `MINKA_BETA_MODE=true`; the beta has its own idempotent seed (`seed:beta`, block F).
 
@@ -496,7 +498,7 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 6. **Opcional: proveedor de SMS o WhatsApp** para entrar con celular. Sin él, el botón «Celular» dice «Pronto podrás entrar con tu celular» y lo demás funciona igual ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)).
 7. **Secretos de producción:** generar `MINKA_PROXY_KEY`, la contraseña de PostgreSQL y, si se usa, `MINKA_ADMIN_PASSWORD`, y guardarlos en el gestor del hosting.
 8. **Destino de los respaldos y quién los programa:** dónde se copian (fuera del servidor) y el cron diario (ver [Frecuencia recomendada](#frecuencia-recomendada)).
-9. **GitHub:** crear el secreto `MINKA_SUBMODULES_TOKEN` para que corra el CI, y decidir si `main` exige que el CI pase antes de mergear. Hoy `minka-platform` es público y los submódulos privados: confirmar que así lo quieres.
+9. **GitHub:** crear el secreto `RUNKAY_SUBMODULES_TOKEN` (antes `MINKA_SUBMODULES_TOKEN`) para que corra el CI, y decidir si `main` exige que el CI pase antes de mergear. Hoy `runkay-platform` es público y los submódulos privados: confirmar que así lo quieres.
 10. **Datos de la empresa** (del Bloque D1): razón social, RUC, domicilio y correo de privacidad.
 11. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
 12. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.

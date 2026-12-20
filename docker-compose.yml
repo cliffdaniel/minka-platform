@@ -19,12 +19,12 @@ services:
     networks:
       - minka-network
 
-  minka-backend:
+  runkay-backend:
     build:
       # Contexto = raíz del workspace de Turborepo; el Dockerfile recorta con turbo prune.
       context: .
-      dockerfile: minka-backend/Dockerfile
-    container_name: minka-backend
+      dockerfile: runkay-backend/Dockerfile
+    container_name: runkay-backend
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -137,15 +137,15 @@ services:
     networks:
       - minka-network
 
-  minka-web:
+  runkay-web:
     build:
       # Contexto = raíz del workspace de Turborepo; el Dockerfile recorta con turbo prune.
       context: .
-      dockerfile: minka-web/Dockerfile
+      dockerfile: runkay-web/Dockerfile
       args:
         # Queda fija en la imagen (Next la compila): reconstruye la web si cambia.
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-    container_name: minka-web
+    container_name: runkay-web
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -169,32 +169,32 @@ services:
       MINKA_COMPANY_ADDRESS: ${MINKA_COMPANY_ADDRESS:-}
       MINKA_PRIVACY_EMAIL: ${MINKA_PRIVACY_EMAIL:-}
       # Internal API URL used server-side (container-to-container)
-      API_URL: http://minka-backend:4000
+      API_URL: http://runkay-backend:4000
     ports:
       - "${WEB_PORT:-3000}:3000"
     depends_on:
-      minka-backend:
+      runkay-backend:
         condition: service_healthy
     networks:
       - minka-network
 
-  minka-mobile-metro:
+  runkay-mobile-metro:
     build:
       # Contexto = raíz del workspace de Turborepo; el Dockerfile recorta con turbo prune.
       context: .
-      dockerfile: minka-mobile/Dockerfile
-    container_name: minka-mobile-metro
+      dockerfile: runkay-mobile/Dockerfile
+    container_name: runkay-mobile-metro
     restart: unless-stopped
     environment:
-      API_URL: http://minka-backend:4000
+      API_URL: http://runkay-backend:4000
     ports:
       - "${METRO_PORT:-8081}:8081"
     volumes:
       # Hot reload: mount source for development
-      - ./minka-mobile:/app/minka-mobile
-      - /app/minka-mobile/node_modules
+      - ./runkay-mobile:/app/runkay-mobile
+      - /app/runkay-mobile/node_modules
     depends_on:
-      - minka-backend
+      - runkay-backend
     networks:
       - minka-network
 

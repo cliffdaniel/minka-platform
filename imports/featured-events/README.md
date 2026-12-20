@@ -22,7 +22,7 @@ scripts/beta/import-featured-events.sh            # dry run: prints the plan and
 scripts/beta/import-featured-events.sh --apply    # creates or updates; safe to run again
 ```
 
-A local database, from `minka-backend` after `npm run build`:
+A local database, from `runkay-backend` after `npm run build`:
 
 ```sh
 DATABASE_URL=postgresql://…/minka_local BETA_ADMIN_EMAIL=you@example.com \
@@ -89,5 +89,5 @@ confirms is left out, never estimated.
 
 Timón (events-brands block D) uses the same importer with a source adapter instead of `events.json`:
 `scripts/beta/import-timon.sh` reads the git-ignored `imports/timon/timon.json` (see
-`minka-backend/src/scripts/beta/timon/source.ts`). Another organizer can come the same way: a
+`runkay-backend/src/scripts/beta/timon/source.ts`). Another organizer can come the same way: a
 git-ignored read of its official site and a small adapter to this format.

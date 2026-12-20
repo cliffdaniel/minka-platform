@@ -1,5 +1,5 @@
 {
-  "name": "minka-platform",
+  "name": "runkay-platform",
   "private": true,
   "packageManager": "npm@10.9.3",
   "engines": {
@@ -7,9 +7,9 @@
   },
   "workspaces": [
     "packages/*",
-    "minka-backend",
-    "minka-web",
-    "minka-mobile"
+    "runkay-backend",
+    "runkay-web",
+    "runkay-mobile"
   ],
   "scripts": {
     "postinstall": "node scripts/build-shared-packages.mjs",

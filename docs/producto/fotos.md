@@ -2,7 +2,7 @@
 
 Regla: en una web que dice «Perú», solo se publican fotos de deportistas peruanos y de eventos hechos en el Perú, con autor, permiso escrito y licencia registrados. Sin fila completa, la foto no se publica. No se descargan fotos de internet ni se generan con IA. Las fotos nuevas llegan con la solicitud a organizadores, fotógrafos y marcas.
 
-Este archivo es la auditoría y la lista de fotos pedidas. **El registro que habilita publicar una foto en la web es [`minka-web/docs/producto/fotos.md`](../../minka-web/docs/producto/fotos.md)** (archivo, evento, autor, permiso sí/no y de quién, fecha y crédito): `npm run build` de la web corre `scripts/check-fotos.mjs` y falla si hay un archivo en `public/fotos/` sin su fila con permiso = sí, o si el código nombra `fotos-dev/`. Las fotos de prueba van en `minka-web/public/fotos-dev/`, que está fuera de Git y de la imagen de Docker. El componente `Foto` muestra el crédito visible; `/creditos` se arma desde `photo-registry.ts`.
+Este archivo es la auditoría y la lista de fotos pedidas. **El registro que habilita publicar una foto en la web es [`runkay-web/docs/producto/fotos.md`](../../runkay-web/docs/producto/fotos.md)** (archivo, evento, autor, permiso sí/no y de quién, fecha y crédito): `npm run build` de la web corre `scripts/check-fotos.mjs` y falla si hay un archivo en `public/fotos/` sin su fila con permiso = sí, o si el código nombra `fotos-dev/`. Las fotos de prueba van en `runkay-web/public/fotos-dev/`, que está fuera de Git y de la imagen de Docker. El componente `Foto` muestra el crédito visible; `/creditos` se arma desde `photo-registry.ts`.
 
 ## Fotos publicadas
 
@@ -16,7 +16,7 @@ Todavía no hay ninguna.
 
 | Imagen | Origen | Autor | Licencia | ¿Del Perú? | Estado |
 | --- | --- | --- | --- | --- | --- |
-| `public/dashboard/running-arequipa.webp` (y sus copias en `docs/design-system/` y `minka-mobile/src/presentation/assets/`) | Desconocido (sin registro) | Desconocido | Sin licencia registrada | No se sabe | **Eliminada el 2026-12-02** con el OK del dueño. Las historias del catálogo usan ahora la ilustración propia `public/ilustraciones/paisaje-andes.svg` (PNG en mobile), sin fotos ni personas. |
+| `public/dashboard/running-arequipa.webp` (y sus copias en `docs/design-system/` y `runkay-mobile/src/presentation/assets/`) | Desconocido (sin registro) | Desconocido | Sin licencia registrada | No se sabe | **Eliminada el 2026-12-02** con el OK del dueño. Las historias del catálogo usan ahora la ilustración propia `public/ilustraciones/paisaje-andes.svg` (PNG en mobile), sin fotos ni personas. |
 | `public/sitio/running-maraton-piernas.webp` (retirada) | Openverse → rawpixel | sin autor | CC0 | **No**: deportistas y lugares fuera del Perú | Retirada de la portada, eventos y acceso el 2026-12-02 |
 | `public/sitio/running-ruta.webp` (retirada) | Openverse → rawpixel | U.S. Marine Corps | CC0 | **No**: deportistas y lugares fuera del Perú | Retirada de la portada, eventos y acceso el 2026-12-02 |
 | `public/sitio/running-trail-bosque.webp` (retirada) | Openverse → rawpixel | sin autor | CC0 | **No**: deportistas y lugares fuera del Perú | Retirada de la portada, eventos y acceso el 2026-12-02 |

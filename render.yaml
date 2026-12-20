@@ -9,7 +9,7 @@ services:
     plan: standard
     # Next to the Neon database (AWS us-east-1).
     region: virginia
-    dockerfilePath: ./minka-backend/Dockerfile
+    dockerfilePath: ./runkay-backend/Dockerfile
     dockerContext: .
     autoDeploy: false
     branch: main

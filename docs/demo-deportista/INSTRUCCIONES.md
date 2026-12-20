@@ -1,7 +1,7 @@
 # Demo del deportista: instrucciones para ejecutar de forma autónoma
 
 **Autor:** el dueño del producto (Daniel), 15 de diciembre de 2026.
-**Para:** el agente de Claude Code en VS Code, abierto en la raíz de `minka-platform`.
+**Para:** el agente de Claude Code en VS Code, abierto en la raíz de `runkay-platform`.
 **Objetivo:** una demo funcional del **deportista y su relación con los eventos**, incluidos **niños y apoderados**, lista para mostrarse el **sábado 19 de diciembre de 2026** en la web, desde un celular y desde una PC.
 
 Este documento **es la aprobación del dueño** para todo lo que lista. La regla de `AGENTS.md` que pide aprobación antes de implementar funciones nuevas queda cumplida para el alcance de este documento, y solo para él. Las decisiones del dueño están en [DECISIONES.md](DECISIONES.md) y el recorrido de la demo en [GUION_DEMO.md](GUION_DEMO.md). Léelos antes de empezar.
@@ -29,10 +29,10 @@ Este documento **es la aprobación del dueño** para todo lo que lista. La regla
 Hoy nada de la beta está en `main`/`master`: hay pull requests abiertos y apilados. La demo debe partir de una base integrada.
 
 1. En cada repo, haz `git fetch` de todas las ramas. Ramas superiores de cada pila:
-   - `minka-backend`: `feat/beta-fotografos`
-   - `minka-web`: `feat/beta-fotografos`
-   - `minka-mobile`: `feat/beta-legal-despliegue-metricas`
-   - `minka-platform`: `feat/demo-deportista` (esta rama; parte de `feat/beta-fotografos` y suma estas instrucciones)
+   - `runkay-backend`: `feat/beta-fotografos`
+   - `runkay-web`: `feat/beta-fotografos`
+   - `runkay-mobile`: `feat/beta-legal-despliegue-metricas`
+   - `runkay-platform`: `feat/demo-deportista` (esta rama; parte de `feat/beta-fotografos` y suma estas instrucciones)
 2. Comprueba con `git merge-base --is-ancestor` que cada rama de PR abierto (Design System, home v4, redes sociales, catálogo demo, organizador, legal, fotógrafos) está contenida en la rama superior. Si alguna no lo está, intégrala primero en la superior y resuelve conflictos. Si un PR abierto quedó obsoleto o contradice lo integrado, no lo fuerces: anótalo en la bitácora.
 3. Antes del primer merge, crea en cada repo la etiqueta `pre-demo-deportista` sobre el `main`/`master` actual y súbela (permite volver atrás).
 4. Corre la verificación completa sobre la rama superior. Si pasa, intégrala en `main`/`master` con **merge commit** (sin squash) para que GitHub cierre los PR como integrados. Orden: backend, web, mobile y al final la plataforma con las referencias de los submódulos actualizadas.
@@ -174,7 +174,7 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Ramas fuera de la pila:** `seed-demo-catalog` (backend#1 y plataforma#1, el catálogo de 17 organizadores) no estaba en la rama superior; se integró con un merge sin conflictos en el backend y, en la plataforma, conservando el estado y el handoff de la beta. Ningún PR quedó obsoleto.
 - **Cómo:** cada PR de la pila se reapuntó a `main`/`master` y se mergeó el superior; así los de abajo quedan integrados con sus commits.
 - **Verificación sobre las ramas superiores:** `npm run verify` 14/14; e2e del backend 46/46 (16 suites) contra una base desechable; `npm run test:stories` 735/735; Playwright de la web 5/5 (1 opcional saltado) contra una base nueva con el seed demo.
-- **Arreglo necesario:** los e2e de Playwright no se corrían desde el 2026-12-02 y fallaban por la pantalla de términos (D1), el alta de organizadores por invitación y el límite de 10 accesos por minuto. Se pusieron al día con un ayudante común (`minka-web/tests/support.ts`), sin borrar ni saltar pruebas.
+- **Arreglo necesario:** los e2e de Playwright no se corrían desde el 2026-12-02 y fallaban por la pantalla de términos (D1), el alta de organizadores por invitación y el límite de 10 accesos por minuto. Se pusieron al día con un ayudante común (`runkay-web/tests/support.ts`), sin borrar ni saltar pruebas.
 - **Pendiente:** nada de la fase.
 
 ### Fases 1 a 5 (P0) y fase 8: perfil, menores, inscripción familiar, Yape y demo (2026-12-16, cerradas en su P0)
@@ -185,7 +185,7 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Fase 3 (P0):** `participantProfileId` separado de quien inscribe (sin migración destructiva), asistente Quiénes → Datos → Modalidad → Condiciones → Resumen, modalidad por participante filtrada por edad y sexo el día del evento, edades mínima y máxima editables por el organizador, autorización del apoderado por menor, una orden con total, cupos con el evento bloqueado, gratis confirmada. «Otra persona» (3b, P1) no se muestra.
 - **Fase 4 (P0):** captura de Yape (JPEG, PNG o WebP hasta 5 MB, privada, número de operación opcional) → «Pago en revisión»; el organizador confirma o rechaza con motivo, agrupado por orden; correos por `MailSender`.
 - **Fase 5 (P0):** Mis inscripciones, QR con código opaco, `.ics`, «Cerca de mí» por región del perfil, «Para mis hijos», orden por fecha, guardar eventos y «Guardados». P1 pendientes: página de kits, dorsales, cancelar, recordatorios; P2: ceder cupo.
-- **Fase 8:** `npm run demo` con el seed de la demo, `minka-web/tests/demo-deportista.spec.ts` a 390×844 (pasos 1 a 7 y 11 del guion), capturas a 390 y 1440 en `docs/demo-deportista/capturas/` (ignoradas por Git a propósito: quedan en el equipo), cuentas en GUION_DEMO.md.
+- **Fase 8:** `npm run demo` con el seed de la demo, `runkay-web/tests/demo-deportista.spec.ts` a 390×844 (pasos 1 a 7 y 11 del guion), capturas a 390 y 1440 en `docs/demo-deportista/capturas/` (ignoradas por Git a propósito: quedan en el equipo), cuentas en GUION_DEMO.md.
 - **Privacidad (sección 10):** salud solo en la vista de emergencia del organizador (o super administrador) con registro de cada consulta, fuera del CSV y de los correos; QR, enlaces y correos sin datos personales en la URL; borradores de `/privacidad` y `/terminos` al día (versión `2026-12-16`, siguen como «Borrador sujeto a revisión legal») y puntos para el abogado en `docs/legal/README.md`.
 - **Verificación:** `npm run verify` 14/14; e2e del backend 49/49 (17 suites) en base desechable y `db:check` sin diferencias; `npm run test:stories` 757/757; Playwright de la web 5/5 (1 opcional saltado) y guion 6/6; pantallas revisadas a 390 y 1440 px; CI de minka-platform#13 en verde.
 - **Revisión:** `/code-review` antes del push encontró y se corrigió: el formulario corto asociaba a otra persona al perfil del titular; la vista de emergencia mostraba el contacto del perfil en lugar del de la inscripción; confirmar una orden no era atómico; la migración podía darle al titular el documento de un hijo y su reversión fallaba a medias; un nombre `null` se guardaba como «null»; el celular se exigía por la edad de hoy y no la del evento.

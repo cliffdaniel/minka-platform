@@ -3,7 +3,7 @@
 > **Borrador sujeto a revisión legal.** Ningún abogado revisó este texto. Lo marcado «POR COMPLETAR» falta o lo decide el dueño.
 
 - Versión: `PHOTO_PURCHASE_TERMS_VERSION` en `packages/rules/src/photo-orders.ts` (hoy `2026-12-08`). Cambia con la fecha cada vez que cambia el texto.
-- Página pública: `/terminos-de-compra-de-fotos` (`minka-web/src/presentation/components/Legal/legal-content.tsx`, `photoPurchaseSections`).
+- Página pública: `/terminos-de-compra-de-fotos` (`runkay-web/src/presentation/components/Legal/legal-content.tsx`, `photoPurchaseSections`).
 - Aceptación: casilla obligatoria, sin marcar, antes de hacer el pedido. El pedido guarda la versión aceptada y la fecha (`photo_orders.termsVersion` y `termsAcceptedAt`). El comprador no necesita cuenta.
 
 ## Texto

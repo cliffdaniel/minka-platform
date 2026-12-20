@@ -1,7 +1,7 @@
 # Rediseño del acceso y entrada con celular: instrucciones para ejecutar de forma autónoma
 
 **Autor:** el dueño del producto (Daniel), 16 de diciembre de 2026.
-**Para:** el agente de Claude Code en VS Code, abierto en la raíz de `minka-platform`.
+**Para:** el agente de Claude Code en VS Code, abierto en la raíz de `runkay-platform`.
 **Objetivo:** que las pantallas de **iniciar sesión** y **crear cuenta** queden como las referencias aprobadas, y agregar una sexta forma de entrar: **con el celular y un código**. Debe estar listo para la demo del **sábado 19 de diciembre**.
 
 Este documento **es la aprobación del dueño** para todo lo que lista. Las referencias visuales aprobadas están en [referencia/](referencia/):

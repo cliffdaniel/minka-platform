@@ -1,4 +1,4 @@
-// Genera minka-web/src/presentation/theme/tokens.css desde docs/design-system/tokens.json.
+// Genera runkay-web/src/presentation/theme/tokens.css desde docs/design-system/tokens.json.
 // Si existe docs/design-system/tokens.experimental.json (valores en revisión), genera también
 // tokens.experimental.css con las mismas variables, para cargarlo después de tokens.css.
 // Uso: node scripts/sync-tokens.mjs
@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const theme = join(root, 'minka-web/src/presentation/theme');
+const theme = join(root, 'runkay-web/src/presentation/theme');
 
 const unit = { space: 'px', radius: 'px', typeSize: 'px', layout: 'px', motionMs: 'ms', breakpoint: 'px', focus: 'px' };
 const prefix = { color: 'color', space: 'space', radius: 'radius', typeSize: 'type', layout: 'layout', motionMs: 'motion', layers: 'layer', lineHeight: 'line', letterSpacing: 'tracking', fontWeight: 'weight', breakpoint: 'breakpoint', shadow: 'shadow', focus: 'focus', font: 'font' };

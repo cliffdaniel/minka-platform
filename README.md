@@ -1,4 +1,4 @@
-# Runkay Platform (minka-platform)
+# Runkay Platform (runkay-platform)
 
 The product is **Runkay (formerly Minka)**. Internal names keep `minka` (repositories, packages, `MINKA_*` variables, databases, Docker services, bundle IDs): see section 2.2 of [docs/rebrand-runkay/INSTRUCTIONS.md](docs/rebrand-runkay/INSTRUCTIONS.md).
 
@@ -14,9 +14,9 @@ La [biblioteca de diagramas](docs/diagramas/index.html) reúne la arquitectura y
 
 | Proyecto | Tecnología | Puerto |
 |---|---|---|
-| [minka-web](./minka-web) | Next.js 15 (App Router, Tailwind CSS) | `3000` |
-| [minka-backend](./minka-backend) | NestJS 11 (TypeScript) | `4000` |
-| [minka-mobile](./minka-mobile) | React Native (Metro Bundler) | `8081` |
+| [runkay-web](./runkay-web) | Next.js 15 (App Router, Tailwind CSS) | `3000` |
+| [runkay-backend](./runkay-backend) | NestJS 11 (TypeScript) | `4000` |
+| [runkay-mobile](./runkay-mobile) | React Native (Metro Bundler) | `8081` |
 
 ## Requisitos
 
@@ -31,9 +31,9 @@ La [biblioteca de diagramas](docs/diagramas/index.html) reúne la arquitectura y
 ### 1. Crear los repositorios en GitHub
 
 Crea tres repositorios en GitHub (pueden ser privados):
-- `minka-web`
-- `minka-backend`
-- `minka-mobile`
+- `runkay-web`
+- `runkay-backend`
+- `runkay-mobile`
 
 ### 2. Actualizar las URLs de los submodules
 
@@ -41,35 +41,35 @@ Edita `.gitmodules` y reemplaza `YOUR_GITHUB_USERNAME` con tu usuario u organiza
 
 ```bash
 # Ejemplo con usuario "acme-org"
-git config -f .gitmodules submodule.minka-web.url https://github.com/acme-org/minka-web.git
-git config -f .gitmodules submodule.minka-backend.url https://github.com/acme-org/minka-backend.git
-git config -f .gitmodules submodule.minka-mobile.url https://github.com/acme-org/minka-mobile.git
+git config -f .gitmodules submodule.runkay-web.url https://github.com/acme-org/runkay-web.git
+git config -f .gitmodules submodule.runkay-backend.url https://github.com/acme-org/runkay-backend.git
+git config -f .gitmodules submodule.runkay-mobile.url https://github.com/acme-org/runkay-mobile.git
 ```
 
 ### 3. Hacer push de cada subrepo a GitHub
 
 ```bash
-# minka-web
-cd minka-web
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/minka-web.git
+# runkay-web
+cd runkay-web
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/runkay-web.git
 git push -u origin main
 
-# minka-backend
-cd ../minka-backend
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/minka-backend.git
+# runkay-backend
+cd ../runkay-backend
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/runkay-backend.git
 git push -u origin main
 
-# minka-mobile
-cd ../minka-mobile
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/minka-mobile.git
+# runkay-mobile
+cd ../runkay-mobile
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/runkay-mobile.git
 git push -u origin main
 ```
 
 ### 4. Clonar el proyecto (en una máquina nueva)
 
 ```bash
-git clone --recurse-submodules https://github.com/YOUR_GITHUB_USERNAME/minka-platform.git
-cd minka-platform
+git clone --recurse-submodules https://github.com/YOUR_GITHUB_USERNAME/runkay-platform.git
+cd runkay-platform
 make init
 nvm use        # Node de .nvmrc
 npm ci         # instala las tres apps desde el único package-lock.json de la raíz
@@ -77,13 +77,13 @@ npm ci         # instala las tres apps desde el único package-lock.json de la r
 
 ## Monorepo con Turborepo
 
-La plataforma es un workspace de npm con [Turborepo](https://turborepo.dev/): `minka-backend`, `minka-web` y `minka-mobile` (paquete `MinkaApp`) se instalan juntos desde la raíz con un solo `package-lock.json`. Las apps ya no tienen lockfile propio.
+La plataforma es un workspace de npm con [Turborepo](https://turborepo.dev/): `runkay-backend`, `runkay-web` y `runkay-mobile` (paquete `MinkaApp`) se instalan juntos desde la raíz con un solo `package-lock.json`. Las apps ya no tienen lockfile propio.
 
 ```bash
 npm run verify                              # lint, typecheck, test y build de las tres apps
-npx turbo run test --filter=minka-web       # una sola app
+npx turbo run test --filter=runkay-web       # una sola app
 npx turbo run lint test --filter=MinkaApp   # mobile
-npm run dev -w minka-web                    # un script de una app
+npm run dev -w runkay-web                    # un script de una app
 ```
 
 Turborepo guarda en caché el resultado de cada tarea (`.turbo/`): si una app no cambió, sus tareas no se vuelven a ejecutar. Las imágenes Docker se construyen desde la raíz y cada Dockerfile recorta el workspace con `turbo prune`.
@@ -127,7 +127,7 @@ cp .env.example .env
 │              minka-network (Docker)          │
 │                                             │
 │  ┌──────────────┐    ┌──────────────────┐  │
-│  │  minka-web   │───▶│  minka-backend   │  │
+│  │  runkay-web   │───▶│  runkay-backend   │  │
 │  │  Next.js     │    │  NestJS API      │  │
 │  │  :3000       │    │  :4000           │  │
 │  └──────────────┘    └────────┬─────────┘  │
@@ -138,7 +138,7 @@ cp .env.example .env
 │                      └──────────────────┘  │
 │                                             │
 │  ┌──────────────────────────────────────┐  │
-│  │  minka-mobile-metro (Metro Bundler)   │  │
+│  │  runkay-mobile-metro (Metro Bundler)   │  │
 │  │  :8081  ◀── dispositivo físico/emu   │  │
 │  └──────────────────────────────────────┘  │
 └─────────────────────────────────────────────┘
@@ -155,7 +155,7 @@ El Metro Bundler corre dentro de Docker en el puerto `8081`. Para conectar tu di
 ## Estructura del repositorio
 
 ```
-minka-platform/
+runkay-platform/
 ├── .gitmodules            ← URLs de los tres submodules
 ├── package.json           ← Workspace de npm y scripts de Turborepo
 ├── package-lock.json      ← Único lockfile de las tres apps
@@ -165,7 +165,7 @@ minka-platform/
 ├── docker-compose.dev.yml ← Overrides desarrollo (hot reload)
 ├── .env.example           ← Template de variables de entorno
 ├── Makefile               ← Comandos de conveniencia
-├── minka-web/             ← Submodule: Next.js
-├── minka-backend/         ← Submodule: NestJS
-└── minka-mobile/          ← Submodule: React Native
+├── runkay-web/             ← Submodule: Next.js
+├── runkay-backend/         ← Submodule: NestJS
+└── runkay-mobile/          ← Submodule: React Native
 ```
