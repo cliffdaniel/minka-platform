@@ -20,6 +20,8 @@ No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `mast
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
+Sponsors per event (2026-12-19, events-brands block B): organizers add up to 30 sponsors per event in «Auspiciadores» (tier, logo, https link, order); the event page shows them by tier, results show the principal ones, the brand page lists its sponsors, and clicks are counted per day without personal data («Clics por auspiciador»).
+
 Brands with their own space (2026-12-19, events-brands block A): organizers manage up to five brands in «Mis marcas» (logo, cover, description, links, accent), choose the brand of each event and circuit, and each brand has a public page `/marcas/{slug}`; every existing organizer got one brand.
 
 Mobile app catch-up (2026-12-19, kits-circuits-mobile block D, finished, one PR per step): step 1 brings the athlete profile, persons in care (add a minor, guardians, invitations by pasted link) and the welcome to the React Native app, step 2 web's five-step registration, step 3 Yape payment with the screenshot and «Mis inscripciones», step 4 document signing with a finger and the email code, step 5 the kit QR and the kit pickup with the camera scanner for staff and organizers, step 6 event photos with bib and selfie search and removal requests (no purchases in the app), step 7 the notifications bell and the WhatsApp opt-in, on the same API as web; checked on the Android emulator, iOS pending (OWNER_TODO #23). The app cannot reach the beta API yet (OWNER_TODO #24).
