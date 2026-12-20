@@ -3,7 +3,9 @@
  * with a confidence from 0 to 1; only those at or above the threshold can be confirmed in bulk, the
  * rest wait for the photographer's review. Thousands of photos cannot be confirmed one by one.
  */
-export const BIB_AUTOCONFIRM_CONFIDENCE_ENV = 'MINKA_BIB_AUTOCONFIRM_CONFIDENCE';
+import { readEnv } from './env';
+
+export const BIB_AUTOCONFIRM_CONFIDENCE_ENV = 'RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE';
 
 export const DEFAULT_BIB_AUTOCONFIRM_CONFIDENCE = 0.95;
 
@@ -16,11 +18,11 @@ const readThreshold = (value: string | undefined) => {
 
 /** The threshold from the environment, or the default when it is missing or not valid. */
 export const bibAutoconfirmConfidence = (env: Record<string, string | undefined>) =>
-    readThreshold(env[BIB_AUTOCONFIRM_CONFIDENCE_ENV]) ?? DEFAULT_BIB_AUTOCONFIRM_CONFIDENCE;
+    readThreshold(readEnv(env, BIB_AUTOCONFIRM_CONFIDENCE_ENV)) ?? DEFAULT_BIB_AUTOCONFIRM_CONFIDENCE;
 
 /** A message when the configured threshold is not a number above 0 and up to 1; `null` when fine. */
 export const bibAutoconfirmProblem = (env: Record<string, string | undefined>) =>
-    readThreshold(env[BIB_AUTOCONFIRM_CONFIDENCE_ENV]) === null
+    readThreshold(readEnv(env, BIB_AUTOCONFIRM_CONFIDENCE_ENV)) === null
         ? `${BIB_AUTOCONFIRM_CONFIDENCE_ENV} must be a number above 0 and up to 1, such as 0.95.`
         : null;
 

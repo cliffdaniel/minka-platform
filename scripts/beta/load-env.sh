@@ -10,4 +10,13 @@ if [[ ! -f "$BETA_ENV_FILE" ]]; then
 fi
 # shellcheck disable=SC1090
 source "$BETA_ENV_FILE"
+# For one release, an .env.beta that still uses the old MINKA_* names works too (docs/HANDOFF.md).
+for _old in $(compgen -v MINKA_ || true); do
+  _new="RUNKAY_${_old#MINKA_}"
+  if [[ -z "${!_new:-}" && -n "${!_old:-}" ]]; then
+    printf -v "$_new" '%s' "${!_old}"
+    echo "$_old in $BETA_ENV_FILE is deprecated: rename it to $_new" >&2
+  fi
+done
+unset _old _new
 set +a

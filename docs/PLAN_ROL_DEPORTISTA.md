@@ -3,7 +3,7 @@
 Estado: **aprobado e implementado el 2026-11-29, en las ramas `rol-athlete`**. Se eligió:
 - el camino A, expandir y contraer;
 - el paso previo a la sincronización;
-- renombrar también las historias y las variables `MINKA_RUNNER_*`.
+- renombrar también las historias y las variables `RUNKAY_RUNNER_*`.
 
 **Paso 3 hecho el 2026-11-30:** se quitó `withCurrentRoles` de web, de mobile y de `@runkay/rules`. El backend ya responde `athlete`, y ninguna app guarda el rol: web guarda solo el token en una cookie, mobile el id y el token en el llavero, y las dos piden el rol a `/auth/me`. El backend conserva la migración y el paso previo a la sincronización, que convierten las bases que todavía tengan `runner`.
 
@@ -16,7 +16,7 @@ Desde la Fase 1 la interfaz ya muestra «Deportista». Este plan cambia el **ide
 | Valor del enum de PostgreSQL `users_role_enum`: `runner` pasa a `athlete` | Los ids, correos, contraseñas y sesiones de las cuentas |
 | `UserRole.RUNNER = 'runner'` pasa a `UserRole.ATHLETE = 'athlete'` (backend), y el tipo `UserRole` de web y mobile | Los textos visibles: ya dicen «Deportista» |
 | El valor `role` en las respuestas de la API (`/auth/*`, `/dashboard`, `/users`) y el enum de Swagger | Las rutas de la API y la forma de las respuestas |
-| Las variables de prueba e2e `MINKA_RUNNER_*`, que pasan a `MINKA_ATHLETE_*` | Los nombres propios de los datos de ejemplo, como «Club Misti Runners» |
+| Las variables de prueba e2e `RUNKAY_RUNNER_*`, que pasan a `RUNKAY_ATHLETE_*` | Los nombres propios de los datos de ejemplo, como «Club Misti Runners» |
 | | Las etapas `AS runner` de los Dockerfile: son nombres de etapa de Docker, no el rol |
 
 Conteo real del identificador (sin nombres propios ni etapas de Docker): **11 archivos en backend, 19 en web y 18 en mobile**. Las ~90 coincidencias que estimaba el prompt incluían esos falsos positivos. `packages/rules` no usa el rol.
@@ -45,10 +45,10 @@ Conteo real del identificador (sin nombres propios ni etapas de Docker): **11 ar
   - `src/presentation/components/Dashboard/DashboardView.tsx`;
   - `app/(dashboard)/dashboard/eventos/page.tsx` y `eventos/nuevo/page.tsx`.
 - **Pruebas e historias:**
-  - `ui.test.ts`, `list-filters.test.ts` y `tests/dashboard-navigation.spec.ts` (Playwright, con `MINKA_RUNNER_*`);
+  - `ui.test.ts`, `list-filters.test.ts` y `tests/dashboard-navigation.spec.ts` (Playwright, con `RUNKAY_RUNNER_*`);
   - `src/stories/fixtures/demo.ts` (`accounts.runner`);
   - historias de `RoleBadge`, `AccountMenu`, `AppSidebar`, `AppTabBar`, `AppTopBar`, `DashboardShell`, `DashboardView` y `UsersTable`.
-- **Documentación:** `README.md` (`MINKA_RUNNER_*`).
+- **Documentación:** `README.md` (`RUNKAY_RUNNER_*`).
 
 ### runkay-mobile
 - **Tipos:** `src/domain/entities/index.ts`.
@@ -147,7 +147,7 @@ En los dos caminos, cada submódulo va en su rama (`rol-athlete`). Se publica el
 ## 6. Verificación propuesta
 
 - **Backend:** lint, build, pruebas unitarias y e2e con base desechable. El e2e cubre `up` y `down` sobre una cuenta existente y una sesión abierta antes de migrar.
-- **Web:** lint, `tsc`, Vitest, `test:stories` y el e2e de Playwright con `MINKA_ATHLETE_*`.
+- **Web:** lint, `tsc`, Vitest, `test:stories` y el e2e de Playwright con `RUNKAY_ATHLETE_*`.
 - **Mobile:** lint, typecheck y las pruebas existentes, sin emulador, como pidió el dueño.
 - **Plataforma:** `npm run verify` y `docker compose config`.
 - **Arranque:** comprobar que el backend arranca con `DB_SYNC=true` sobre una copia de una base con cuentas `runner`. Este es el riesgo de 3.2, y la prueba requiere levantar la base, así que necesita el OK del dueño.
@@ -157,4 +157,4 @@ En los dos caminos, cada submódulo va en su rama (`rol-athlete`). Se publica el
 1. **¿Se aprueba el renombre** a `athlete`? ¿O prefieres otro identificador, como `sportsperson` o `member`?
 2. **¿Camino A o B?** Depende de si existe algún entorno desplegado o builds de mobile fuera de los equipos de desarrollo.
 3. **¿Se agrega el paso previo a la sincronización** (3.2)? ¿O prefieres la alternativa documentada?
-4. **¿Se renombran también las historias** (`Runner` a `Athlete`) y las variables `MINKA_RUNNER_*`?
+4. **¿Se renombran también las historias** (`Runner` a `Athlete`) y las variables `RUNKAY_RUNNER_*`?

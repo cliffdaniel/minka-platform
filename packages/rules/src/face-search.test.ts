@@ -21,30 +21,30 @@ import {
 describe('face search settings', () => {
     it('uses the defaults and reads valid values from the environment', () => {
         assert.deepEqual(faceSearchSettings({}), { retentionDays: 90, hourlyLimit: 5, threshold: 90, maxResults: 50, adultMinAge: 21 });
-        assert.equal(faceSearchSettings({ MINKA_ADULT_SELFIE_MIN_AGE: '25' }).adultMinAge, 25);
-        assert.equal(faceSearchSettings({ MINKA_FACE_RETENTION_DAYS: '30', MINKA_FACE_MATCH_THRESHOLD: '95.5' }).retentionDays, 30);
-        assert.equal(faceSearchSettings({ MINKA_FACE_MATCH_THRESHOLD: '95.5' }).threshold, 95.5);
+        assert.equal(faceSearchSettings({ RUNKAY_ADULT_SELFIE_MIN_AGE: '25' }).adultMinAge, 25);
+        assert.equal(faceSearchSettings({ RUNKAY_FACE_RETENTION_DAYS: '30', RUNKAY_FACE_MATCH_THRESHOLD: '95.5' }).retentionDays, 30);
+        assert.equal(faceSearchSettings({ RUNKAY_FACE_MATCH_THRESHOLD: '95.5' }).threshold, 95.5);
     });
 
     it('falls back on invalid values and reports them', () => {
-        const env = { MINKA_FACE_RETENTION_DAYS: '0', MINKA_FACE_MATCH_THRESHOLD: '50', MINKA_FACE_SEARCH_HOURLY_LIMIT: '2.5' };
+        const env = { RUNKAY_FACE_RETENTION_DAYS: '0', RUNKAY_FACE_MATCH_THRESHOLD: '50', RUNKAY_FACE_SEARCH_HOURLY_LIMIT: '2.5' };
         assert.equal(faceSearchSettings(env).retentionDays, DEFAULT_FACE_RETENTION_DAYS);
         assert.deepEqual(
             faceSearchSettingProblems(env).map((line) => line.split(':')[0]),
-            ['MINKA_FACE_RETENTION_DAYS', 'MINKA_FACE_SEARCH_HOURLY_LIMIT', 'MINKA_FACE_MATCH_THRESHOLD'],
+            ['RUNKAY_FACE_RETENTION_DAYS', 'RUNKAY_FACE_SEARCH_HOURLY_LIMIT', 'RUNKAY_FACE_MATCH_THRESHOLD'],
         );
         assert.deepEqual(faceSearchSettingProblems({}), []);
     });
 
     it('accepts an adult selfie minimum age only as a whole number from 18 to 99', () => {
         for (const raw of ['17', '100', '20.5', 'veinte']) {
-            assert.equal(faceSearchSettings({ MINKA_ADULT_SELFIE_MIN_AGE: raw }).adultMinAge, 21);
+            assert.equal(faceSearchSettings({ RUNKAY_ADULT_SELFIE_MIN_AGE: raw }).adultMinAge, 21);
             assert.deepEqual(
-                faceSearchSettingProblems({ MINKA_ADULT_SELFIE_MIN_AGE: raw }).map((line) => line.split(':')[0]),
-                ['MINKA_ADULT_SELFIE_MIN_AGE'],
+                faceSearchSettingProblems({ RUNKAY_ADULT_SELFIE_MIN_AGE: raw }).map((line) => line.split(':')[0]),
+                ['RUNKAY_ADULT_SELFIE_MIN_AGE'],
             );
         }
-        assert.equal(faceSearchSettings({ MINKA_ADULT_SELFIE_MIN_AGE: '18' }).adultMinAge, 18);
+        assert.equal(faceSearchSettings({ RUNKAY_ADULT_SELFIE_MIN_AGE: '18' }).adultMinAge, 18);
     });
 });
 

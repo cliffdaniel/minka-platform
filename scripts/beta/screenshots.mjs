@@ -2,9 +2,9 @@
 /**
  * Screenshots of the beta at 390 px and 1440 px with Playwright (block I and the per-block browser
  * check). They go to docs/beta-launch/screenshots/ (ignored by Git: they may show photos).
- *   MINKA_BETA_CODE=<code> node scripts/beta/screenshots.mjs <web url> <name>=<path> [<name>=<path> …]
+ *   RUNKAY_BETA_CODE=<code> node scripts/beta/screenshots.mjs <web url> <name>=<path> [<name>=<path> …]
  * The code is read from the environment and typed in the gate once per viewport; it is never printed.
- * To capture signed-in pages, also set MINKA_SCREENSHOT_EMAIL and MINKA_SCREENSHOT_PASSWORD (a demo
+ * To capture signed-in pages, also set RUNKAY_SCREENSHOT_EMAIL and RUNKAY_SCREENSHOT_PASSWORD (a demo
  * account, never a real person's). The script never accepts terms for an account: if the account
  * is asked to, it stops.
  */
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const { chromium } = createRequire(join(root, 'runkay-web/package.json'))('@playwright/test');
 const [web, ...pages] = process.argv.slice(2);
-const code = process.env.MINKA_BETA_CODE;
+const code = process.env.RUNKAY_BETA_CODE;
 const out = join(root, 'docs/beta-launch/screenshots');
 mkdirSync(out, { recursive: true });
 
@@ -28,16 +28,16 @@ try {
     await page.goto(`${web}/`);
     if (page.url().includes('/beta')) {
       await page.screenshot({ path: join(out, `gate-${label}.png`), fullPage: true });
-      if (!code) throw new Error('MINKA_BETA_CODE is missing');
+      if (!code) throw new Error('RUNKAY_BETA_CODE is missing');
       await page.getByLabel('Código de acceso').fill(code);
       await page.getByRole('button', { name: 'Entrar' }).click();
       await page.waitForURL((url) => !url.pathname.startsWith('/beta'));
     }
-    const email = process.env.MINKA_SCREENSHOT_EMAIL;
+    const email = process.env.RUNKAY_SCREENSHOT_EMAIL;
     if (email) {
       await page.goto(`${web}/login`);
       await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
-      await page.getByLabel('Contraseña', { exact: true }).fill(process.env.MINKA_SCREENSHOT_PASSWORD ?? '');
+      await page.getByLabel('Contraseña', { exact: true }).fill(process.env.RUNKAY_SCREENSHOT_PASSWORD ?? '');
       await page.getByRole('button', { name: 'Entrar', exact: true }).click();
       await page.waitForURL((url) => !url.pathname.startsWith('/login'));
       await page.waitForLoadState('networkidle');

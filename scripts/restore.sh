@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Restaura un respaldo de scripts/backup.sh en una base NUEVA, sin tocar la que está en uso.
 #
-#   scripts/restore.sh <minka-db-….dump> <base-nueva> [<minka-storage-….tar.gz> <carpeta-nueva>]
+#   scripts/restore.sh <runkay-db-….dump> <base-nueva> [<runkay-storage-….tar.gz> <carpeta-nueva>]
+#
+# Acepta también los respaldos de antes del cambio de nombre interno (minka-db-….dump y minka-….sha256).
 #
 # - Crea <base-nueva> en el servicio «postgres» de Compose (falla si ya existe: nunca sobrescribe) y
-#   carga el respaldo. Con MINKA_RESTORE_DATABASE_URL apunta a otro servidor (la URL de su base
+#   carga el respaldo. Con RUNKAY_RESTORE_DATABASE_URL apunta a otro servidor (la URL de su base
 #   «postgres» o de otra que permita CREATE DATABASE).
 # - Si se pasa el respaldo de archivos, lo extrae en <carpeta-nueva>, que debe no existir o estar
 #   vacía.
@@ -16,7 +18,7 @@
 # - Las rutas relativas se toman desde la carpeta donde se llama al script.
 #
 # Para pasar a usar lo restaurado: apunta DATABASE_URL a <base-nueva> y monta <carpeta-nueva> como
-# MINKA_STORAGE_DIR (ver docs/despliegue.md, «Restaurar»). La base anterior queda intacta.
+# RUNKAY_STORAGE_DIR (ver docs/despliegue.md, «Restaurar»). La base anterior queda intacta.
 set -euo pipefail
 
 usage='Uso: scripts/restore.sh <respaldo.dump> <base-nueva> [<archivos.tar.gz> <carpeta-nueva>]'
@@ -53,7 +55,10 @@ if [ -n "$storage" ]; then
     [ -z "$(ls -A "$storage_dir")" ] || fail "$storage_dir no está vacía: no se sobrescriben archivos."
 fi
 
-sums="$(dirname "$dump")/minka-$(basename "$dump" .dump | sed 's/^minka-db-//').sha256"
+# runkay-db-<fecha>.dump → runkay-<fecha>.sha256 (minka-db-… → minka-…, los de antes del cambio de nombre).
+dump_name="$(basename "$dump" .dump)"
+prefix="${dump_name%%-db-*}"
+sums="$(dirname "$dump")/$prefix-${dump_name#*-db-}.sha256"
 check_sum() { # Verifica un archivo contra su línea del .sha256, esté en la carpeta que esté.
     local file="$1" line
     line="$(awk -v name="$(basename "$file")" '$2 == name { print; exit }' "$sums")"
@@ -68,14 +73,14 @@ if [ -f "$sums" ]; then
 fi
 
 target_url=""
-if [ -n "${MINKA_RESTORE_DATABASE_URL:-}" ]; then
+if [ -n "${RUNKAY_RESTORE_DATABASE_URL:-}" ]; then
     # postgresql://usuario:clave@servidor:puerto[/base][?opciones] → la misma con /<base-nueva>.
-    [[ "$MINKA_RESTORE_DATABASE_URL" =~ ^(postgres(ql)?://[^/?]+)(/[^?]*)?(\?.*)?$ ]] ||
-        fail "MINKA_RESTORE_DATABASE_URL no es una URL postgresql:// válida."
+    [[ "$RUNKAY_RESTORE_DATABASE_URL" =~ ^(postgres(ql)?://[^/?]+)(/[^?]*)?(\?.*)?$ ]] ||
+        fail "RUNKAY_RESTORE_DATABASE_URL no es una URL postgresql:// válida."
     server="${BASH_REMATCH[1]}"
     options="${BASH_REMATCH[4]}"
     # Un dbname en las opciones manda sobre la ruta: se restauraría en otra base.
-    [[ ! "$options" =~ [?\&]dbname= ]] || fail "Quita dbname= de las opciones de MINKA_RESTORE_DATABASE_URL."
+    [[ ! "$options" =~ [?\&]dbname= ]] || fail "Quita dbname= de las opciones de RUNKAY_RESTORE_DATABASE_URL."
     target_url="$server/$target$options"
 fi
 
@@ -89,14 +94,14 @@ fi || fail "El respaldo de la base está dañado o no es de pg_dump: $dump"
 # ─── Restaurar ───────────────────────────────────────────────────────────────────────────────────
 echo "→ Creando la base $target y cargando $(basename "$dump")"
 if [ -n "$target_url" ]; then
-    docker run --rm -i -e PGURL="$MINKA_RESTORE_DATABASE_URL" -e TARGET="$target" -e TARGET_URL="$target_url" \
+    docker run --rm -i -e PGURL="$RUNKAY_RESTORE_DATABASE_URL" -e TARGET="$target" -e TARGET_URL="$target_url" \
         postgres:16-alpine sh -c '
         set -e
         psql "$PGURL" -v ON_ERROR_STOP=1 -qc "CREATE DATABASE \"$TARGET\""
         pg_restore --no-owner --no-privileges --exit-on-error -d "$TARGET_URL"
     ' < "$dump"
 else
-    user="$(env_value POSTGRES_USER minka)"
+    user="$(env_value POSTGRES_USER runkay)"
     docker compose exec -T postgres psql -U "$user" -d postgres -v ON_ERROR_STOP=1 -qc "CREATE DATABASE \"$target\""
     docker compose exec -T postgres pg_restore --no-owner --no-privileges --exit-on-error -U "$user" -d "$target" < "$dump"
 fi

@@ -4,11 +4,12 @@
  * avisa al super administrador; la web muestra lo usado en el mes y el costo estimado. Los costos
  * son una estimación con la tarifa que fija cada variable, no lo que factura el proveedor.
  */
+import { readEnv } from './env';
 import { limaDay, limaMonthKey } from './metrics';
 
 /** Un entero mayor que cero del entorno, o `fallback` si falta o no es válido. */
 export const positiveIntegerFromEnv = (env: Record<string, string | undefined>, key: string, fallback: number) => {
-    const text = env[key]?.trim();
+    const text = readEnv(env, key)?.trim();
     if (!text || !/^\d{1,9}$/.test(text)) return fallback;
     const value = Number(text);
     return value > 0 ? value : fallback;
@@ -16,7 +17,7 @@ export const positiveIntegerFromEnv = (env: Record<string, string | undefined>, 
 
 /** Un monto de cero o más, con hasta cuatro decimales, del entorno; `fallback` si falta o no es válido. */
 export const unitCostFromEnv = (env: Record<string, string | undefined>, key: string, fallback: number) => {
-    const text = env[key]?.trim().replace(',', '.');
+    const text = readEnv(env, key)?.trim().replace(',', '.');
     if (!text || !/^\d{1,6}(\.\d{1,4})?$/.test(text)) return fallback;
     return Number(text);
 };
@@ -50,8 +51,8 @@ export const usageMonth = (at: Date | number | string) => limaMonthKey(at);
 
 // ── Códigos por WhatsApp ───────────────────────────────────────────────────────────────────────
 
-export const PHONE_CODE_DAILY_LIMIT_ENV = 'MINKA_PHONE_CODE_DAILY_LIMIT';
-export const PHONE_CODE_COST_ENV = 'MINKA_PHONE_CODE_COST_PEN';
+export const PHONE_CODE_DAILY_LIMIT_ENV = 'RUNKAY_PHONE_CODE_DAILY_LIMIT';
+export const PHONE_CODE_COST_ENV = 'RUNKAY_PHONE_CODE_COST_PEN';
 
 /** Códigos por día, en total, para todo Runkay (decisión del dueño del 2026-12-17). */
 export const DEFAULT_PHONE_CODE_DAILY_LIMIT = 300;
@@ -76,8 +77,8 @@ export const phoneCodeLimitAlert = (limit: number, day: string) => ({
 
 // ── Imágenes de la búsqueda por selfie ────────────────────────────────────────────────────────
 
-export const FACE_IMAGE_MONTHLY_LIMIT_ENV = 'MINKA_FACE_MONTHLY_IMAGE_LIMIT';
-export const FACE_IMAGE_COST_ENV = 'MINKA_FACE_COST_USD';
+export const FACE_IMAGE_MONTHLY_LIMIT_ENV = 'RUNKAY_FACE_MONTHLY_IMAGE_LIMIT';
+export const FACE_IMAGE_COST_ENV = 'RUNKAY_FACE_COST_USD';
 
 /**
  * Imágenes por mes calendario de Lima, en total para todo Runkay: cada foto analizada y cada selfie
@@ -121,8 +122,8 @@ export const faceImageLimitAlert = (percent: FaceImageAlertPercent, limit: numbe
 
 // ── WhatsApp notices ──────────────────────────────────────────────────────────────────────────
 
-export const WHATSAPP_NOTICE_DAILY_LIMIT_ENV = 'MINKA_WHATSAPP_NOTICE_DAILY_LIMIT';
-export const WHATSAPP_NOTICE_COST_ENV = 'MINKA_WHATSAPP_NOTICE_COST_PEN';
+export const WHATSAPP_NOTICE_DAILY_LIMIT_ENV = 'RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT';
+export const WHATSAPP_NOTICE_COST_ENV = 'RUNKAY_WHATSAPP_NOTICE_COST_PEN';
 
 /** Notices per Lima day for all of Runkay, separate from the sign-in code cap (owner, 2026-12-17). */
 export const DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT = 200;

@@ -97,13 +97,13 @@ Write `docs/beta-launch/OWNER_SETUP.md` in English, with one short section per s
 
 ### B1. Deploy config
 - Add the deploy config for the chosen hosts (for example `vercel.json` in web and `render.yaml` in the platform), with no secrets.
-- Set `NEXT_PUBLIC_API_URL`, `MINKA_SITE_URL`, `MINKA_ALLOWED_ORIGINS` and the rest from `docs/despliegue.md`.
+- Set `NEXT_PUBLIC_API_URL`, `RUNKAY_SITE_URL`, `RUNKAY_ALLOWED_ORIGINS` and the rest from `docs/despliegue.md`.
 - Migrations run on API start as today.
 - `/api/health` and `/health` must be green.
 
 ### B2. Beta gate
 **Nothing is visible without it.**
-- Add `MINKA_BETA_ACCESS_CODE`, required when `MINKA_BETA_MODE=true`.
+- Add `RUNKAY_BETA_ACCESS_CODE`, required when `RUNKAY_BETA_MODE=true`.
 - Every web route, including public pages, photos and `/verificar`, first asks for the code once per browser. The code is checked on the server and stored as an httpOnly, signed cookie valid for 30 days.
 - The API enforces the same for unauthenticated public endpoints, through the web proxy key.
 - With the gate on:
@@ -114,7 +114,7 @@ Write `docs/beta-launch/OWNER_SETUP.md` in English, with one short section per s
 - Tests: gate on and off, wrong code, cookie tampering, and the API rejecting ungated calls.
 
 ### B3. Beta banner
-A thin banner on every page: «Versión beta de demostración. Los datos pueden cambiar.» It is driven by `MINKA_BETA_MODE`.
+A thin banner on every page: «Versión beta de demostración. Los datos pueden cambiar.» It is driven by `RUNKAY_BETA_MODE`.
 
 ### B4. Production safety
 - `NODE_ENV=production`, the real providers (SMTP, Meta, S3/R2) and no `simulated` payment adapter.
@@ -153,7 +153,7 @@ A thin banner on every page: «Versión beta de demostración. Los datos pueden 
    - It is resumable: it skips photos already imported, using a source-file hash.
    - It shows progress and a final count of done, skipped and failed.
    - Batch size and concurrency must fit the API instance memory; document them.
-4. **Bibs.** After processing, the bib reader suggests bibs (decision B2). Add a **«Confirmar sugerencias con confianza alta»** action for the photographer (and a CLI flag for the import). It confirms only suggestions at or above `MINKA_BIB_AUTOCONFIRM_CONFIDENCE`, default 0.95, with a rule and test in `@runkay/rules`. Those suggestions become searchable; the rest stay suggested for manual review.
+4. **Bibs.** After processing, the bib reader suggests bibs (decision B2). Add a **«Confirmar sugerencias con confianza alta»** action for the photographer (and a CLI flag for the import). It confirms only suggestions at or above `RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE`, default 0.95, with a rule and test in `@runkay/rules`. Those suggestions become searchable; the rest stay suggested for manual review.
    - Thousands of photos cannot be confirmed one by one, so this is needed for the bib search to work.
 5. **Selfie search.** It follows decision B1. While that decision is pending, keep the current rule: events with minors stay blocked. Write in the album panel why.
 6. **Rekognition cap.** Check the monthly Rekognition cap from `/cobros-firmas` block F before analyzing. If the photo count exceeds it, stop at the cap, report how many are left, and continue next month or when the owner raises the cap.
@@ -202,8 +202,8 @@ Today WhatsApp is used only for sign-in codes. Add notices through the same Meta
   - Email and the bell keep working without it.
   - Minors never receive anything.
 - **Costs and limits:**
-  - Minka pays: add `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT`, default 200 per day, separate from the code cap.
-  - Show usage and estimated cost in the super admin metrics, using `MINKA_WHATSAPP_NOTICE_COST_PEN`, default `0.10`, labeled as an estimate.
+  - Minka pays: add `RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT`, default 200 per day, separate from the code cap.
+  - Show usage and estimated cost in the super admin metrics, using `RUNKAY_WHATSAPP_NOTICE_COST_PEN`, default `0.10`, labeled as an estimate.
   - Each notice is sent once (unique key per account and notice).
   - Failures are retried at most twice and never block the action that triggered them.
 - **Tests:**
@@ -266,7 +266,7 @@ When closing each block, record:
 
 ### Block B, deploy pipeline and private beta gate (2026-12-17)
 
-- **What:** `MINKA_BETA_MODE` and `MINKA_BETA_ACCESS_CODE` (rules in `@runkay/rules` `beta.ts`, with `BRAND_NAME`); gate page `/beta` and `runkay-web/proxy.ts`; signed httpOnly cookie for 30 days; `POST /api/beta-access` (10 tries per IP every 10 minutes); the API refuses every call without the web's proxy key except `/api/health`; images through `/media/...`; `robots.txt` disallows everything and `noindex` everywhere; banner on every page; `render.yaml`, `runkay-web/vercel.json`, `scripts/beta/` (deploy, smoke test, screenshots, promotion with the demo freeze); `seed:demo` refuses the beta.
+- **What:** `RUNKAY_BETA_MODE` and `RUNKAY_BETA_ACCESS_CODE` (rules in `@runkay/rules` `beta.ts`, with `BRAND_NAME`); gate page `/beta` and `runkay-web/proxy.ts`; signed httpOnly cookie for 30 days; `POST /api/beta-access` (10 tries per IP every 10 minutes); the API refuses every call without the web's proxy key except `/api/health`; images through `/media/...`; `robots.txt` disallows everything and `noindex` everywhere; banner on every page; `render.yaml`, `runkay-web/vercel.json`, `scripts/beta/` (deploy, smoke test, screenshots, promotion with the demo freeze); `seed:demo` refuses the beta.
 - **Verification:** `npm run verify` 14/14 (rules 230, backend 447, web 275, mobile 574); backend e2e 83/83 in 26 suites on a throwaway database (new `test/beta-gate.e2e-spec.ts`: gate on and off, wrong code, case, limit per IP, API rejecting ungated calls); `db:check` OK; stories pass; `scripts/beta/smoke.mjs` 7/7 against a local beta (API on 4100, `next start` on 3200); screenshots at 390 and 1440 px of the gate, the home page, events and sign-in in `docs/beta-launch/screenshots/` (outside Git); `/code-review`: four findings fixed (backup step of the promotion without R2, open redirect through `volver` with a tab, a code with spaces that could never be typed, Vercel CLI folder).
 - **Also fixed:** the «Saltar al contenido» skip link showed 7 px at the top of public pages.
 - **Assumptions:** the web deploys with the Vercel CLI from this computer (Vercel's Git integration does not clone private submodules); Render clones them through its GitHub app. Neither was tried: there are no accounts yet.
@@ -282,8 +282,8 @@ When closing each block, record:
 
 - **Folder:** `imports/peru-trail-series/photos/<event-slug>/` is **empty** on December 17: no photo was imported. The committed [README](../../imports/peru-trail-series/README.md) explains the layout, `credits.json` and the commands. **Pending (owner):** put the originals there and run the import per event.
 - **What:** `scripts/beta/import-album-photos.sh <slug>` (platform) runs `npm run beta:import-photos` (backend, `src/scripts/beta/import-album-photos.ts` and `album-photos/`): dry run by default, `--apply`, `--confirm-high-confidence`, `--use-credits-name` (only after decision B5), `--batch` (default 20). It creates the photographer «Fotografía oficial Perú Trail Series» (`BETA_PTS_PHOTOGRAPHER_EMAIL`, no Yape: «Pronto podrás comprar estas fotos», decision B6), one album «Fotos oficiales» per event (selfie off; blocked anyway on events with minors), uploads through `PhotoUploads` and processes through `PhotoProcessing` (format check, EXIF rotation, GPS removal, preview, thumbnail, watermark, bib reading), then publishes the album. Resumable by the SHA-256 of each file (`album_photos.sourceHash`, unique per album); photos whose processing failed are retried on the next run. Memory: one batch of originals at a time (about 0.5 GB at 25 MB each) on the owner's computer; the Render API is not involved.
-- **Bibs:** the reader now returns a confidence (0–1, `photo_bibs.confidence`); `MINKA_BIB_AUTOCONFIRM_CONFIDENCE` (default 0.95, rule and tests in `@runkay/rules` `bib-autoconfirm.ts`). «Confirmar sugerencias con confianza alta» in the album panel and `POST /api/albums/:id/bibs/confirm-high-confidence` confirm only suggestions at or above it; a photo with nothing left to review is marked reviewed.
-- **Rekognition cap:** bib reading now counts against the owner's monthly image cap (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search, as decided on December 17). At the cap the API skips the reading (the photo stays without suggestions) and the import stops, reporting how many photos wait; it checks the cap before each batch.
+- **Bibs:** the reader now returns a confidence (0–1, `photo_bibs.confidence`); `RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE` (default 0.95, rule and tests in `@runkay/rules` `bib-autoconfirm.ts`). «Confirmar sugerencias con confianza alta» in the album panel and `POST /api/albums/:id/bibs/confirm-high-confidence` confirm only suggestions at or above it; a photo with nothing left to review is marked reviewed.
+- **Rekognition cap:** bib reading now counts against the owner's monthly image cap (`RUNKAY_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search, as decided on December 17). At the cap the API skips the reading (the photo stays without suggestions) and the import stops, reporting how many photos wait; it checks the cap before each batch.
 - **Selfie panel:** the album panel now says why selfie search is blocked on events with minors, in words for the photographer.
 - **Verification:** rules 234; `npm run verify` 14/14; backend e2e 84/84 (new: confirming only high-confidence suggestions); `db:check` OK; stories 899/899; local runs with generated test images (not photos of people): dry run, apply, re-run all skipped, failed photo retried, bulk confirm leaving a 0.6 suggestion for review; screenshots `d-album-panel`, `d-gallery` at 390 and 1440 px; `/code-review`: three findings fixed (failed photos never retried, the cap checked only once, an image given back after Rekognition had billed it).
 - **Photo counts per event:** 0 in all four (empty folder).
@@ -295,7 +295,7 @@ When closing each block, record:
   - **The watermark text per album.** It is optional, up to 80 characters, and set in «Texto de la marca de agua» on the album form, whose hint says what the watermark reads today. The default is «{organizer} · Foto: {photographer}», so the imported albums read «Perú Trail Series · Foto: Fotografía oficial Perú Trail Series» with nothing to set. It stays diagonal and repeated, as before. Previews and thumbnails carry it; originals never do.
   - **Migration `AddAlbumWatermark1795596000000`.** It adds `photo_albums.watermarkText`, `photo_albums.watermarkApplied` and `album_photos.watermarkStale`, and marks every ready photo once so the old `minka.pe` previews are redone.
   - **Redoing the previews.** The queue redoes them from the stored original when the text changes, when the organizer or photographer is renamed (checked every 5 minutes) and for photos still in the queue at the change. It holds each photo with a lease, so a failed write is retried and two workers never write the same photo.
-  - **The super administrator's email.** It is `MINKA_ADMIN_EMAIL` (default `admin@runkay.test`; in the beta, the owner's `BETA_ADMIN_EMAIL`), and `render.yaml` has it with `sync: false`. On start, an old `admin@minka.pe` account moves to it.
+  - **The super administrator's email.** It is `RUNKAY_ADMIN_EMAIL` (default `admin@runkay.test`; in the beta, the owner's `BETA_ADMIN_EMAIL`), and `render.yaml` has it with `sync: false`. On start, an old `admin@minka.pe` account moves to it.
   - **`minka.pe` removed.** It is gone from the code, the examples and the docs, except the historical notes in HANDOFF and these instructions.
 - **Verification:**
   - rules 236;
@@ -343,8 +343,8 @@ When closing each block, record:
     - only Meta's error code is stored, and the phone is read at send time;
     - logs carry the masked phone only;
     - it never blocks the action that caused it.
-  - **Cap:** `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` (200), separate from the code cap. The rest wait for the next day, with one alert a day to the super admin.
-  - **Cost:** `MINKA_WHATSAPP_NOTICE_COST_PEN` (0.10). The super admin sees today's usage and the estimate in «Servicios que paga Minka».
+  - **Cap:** `RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT` (200), separate from the code cap. The rest wait for the next day, with one alert a day to the super admin.
+  - **Cost:** `RUNKAY_WHATSAPP_NOTICE_COST_PEN` (0.10). The super admin sees today's usage and the estimate in «Servicios que paga Minka».
 - **Verification:**
   - `npm run verify` 14/14 (rules 248, backend 529, web 287, mobile 574);
   - backend e2e 94/94, with `test/whatsapp-notices.e2e-spec.ts`: opt-in on and off, the cap, idempotency, retries, no token or phone in logs, minors excluded, and the six triggers;

@@ -5,6 +5,8 @@
  * docs/beta-launch/whatsapp-templates.md exactly: Meta rejects a send whose variables differ.
  */
 import { isMinorOn } from './athletes';
+import { readEnv } from './env';
+import type { Env } from './env';
 import { limaDay } from './metrics';
 
 /** Version of the «Recibir avisos por WhatsApp» consent. Raise it when the consent text changes. */
@@ -24,8 +26,43 @@ export type WhatsAppNoticeKind = (typeof WHATSAPP_NOTICE_KINDS)[number];
 export const isWhatsAppNoticeKind = (value: unknown): value is WhatsAppNoticeKind =>
     typeof value === 'string' && (WHATSAPP_NOTICE_KINDS as readonly string[]).includes(value);
 
+/** Variable with the prefix of the six notice templates' names in WhatsApp Manager. */
+export const WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV = 'RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX';
+
+/**
+ * The prefix Meta approved: the templates were created as `minka_*` before the internal rename. Once
+ * Meta approves the `runkay_*` copies (docs/beta-launch/whatsapp-templates.md), the owner sets
+ * `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX=runkay`; then this default can become `runkay`.
+ */
+export const DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX = 'minka';
+
+/** Meta template names: lower-case letters, digits and single underscores. */
+const TEMPLATE_PREFIX_PATTERN = /^[a-z0-9]+(_[a-z0-9]+)*$/;
+const TEMPLATE_PREFIX_MAX = 40;
+
+const configuredPrefix = (env: Env) => readEnv(env, WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV)?.trim() || undefined;
+
+const validPrefix = (prefix: string) => prefix.length <= TEMPLATE_PREFIX_MAX && TEMPLATE_PREFIX_PATTERN.test(prefix);
+
+/** Why the configured prefix cannot name a template; `null` when it can (or it is unset). */
+export const whatsappNoticeTemplatePrefixProblem = (env: Env) => {
+    const prefix = configuredPrefix(env);
+    return prefix && !validPrefix(prefix)
+        ? `${WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV}: only lower-case letters, digits and single underscores, up to ${TEMPLATE_PREFIX_MAX} (for example runkay).`
+        : null;
+};
+
+/** The configured prefix, or the default when it is unset or invalid. */
+export const whatsappNoticeTemplatePrefix = (env: Env) => {
+    const prefix = configuredPrefix(env);
+    return prefix && validPrefix(prefix) ? prefix : DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX;
+};
+
 /** The approved template's name in WhatsApp Manager, for example `minka_photos_ready`. */
-export const whatsappNoticeTemplate = <K extends WhatsAppNoticeKind>(kind: K) => `minka_${kind}` as const;
+export const whatsappNoticeTemplate = <K extends WhatsAppNoticeKind>(
+    kind: K,
+    prefix: string = DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX,
+) => `${prefix}_${kind}`;
 
 /** Shown when the account turns the notices on without a phone number on its profile. */
 export const WHATSAPP_NOTICE_PHONE_REQUIRED = 'Para recibir avisos por WhatsApp, escribe tu celular.';

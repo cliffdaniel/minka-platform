@@ -9,7 +9,7 @@ Duración objetivo: 10 minutos. Se muestra en un celular (y se repite rápido en
 Desde la raíz de `runkay-platform`, con Docker y el Node de `.nvmrc` (`npm ci` ya hecho):
 
 ```sh
-npm run demo            # usa la base minka_demo (la crea si falta) y siembra los datos
+npm run demo            # usa la base runkay_demo (la crea si falta) y siembra los datos
 npm run demo -- --reset # recrea la base y los archivos de la demo: empezar de cero antes de presentar
 ```
 
@@ -26,7 +26,7 @@ La web corre con `next dev` porque la versión compilada marca la cookie de sesi
    - **Linux:** `hostname -I` (la primera de la forma `192.168…` o `10…`).
    - **macOS:** `ipconfig getifaddr en0` (Wi-Fi).
    - **Windows:** `ipconfig` → «Adaptador de LAN inalámbrica Wi-Fi» → «Dirección IPv4».
-   - Si la detectada no es la correcta (VPN, varias redes): `MINKA_DEMO_HOST=192.168.1.20 npm run demo`.
+   - Si la detectada no es la correcta (VPN, varias redes): `RUNKAY_DEMO_HOST=192.168.1.20 npm run demo`.
 3. El firewall debe dejar entrar a los puertos 3000 (web) y 4000 (API): Windows y macOS preguntan la primera vez si permiten a Node aceptar conexiones (responder «Permitir» en redes privadas); en Linux con `ufw`: `sudo ufw allow 3000,4000/tcp`.
 4. Si el celular no carga, probar primero `http://<IP>:4000/api/health` en su navegador: si no responde, es la red o el firewall.
 
@@ -34,7 +34,7 @@ Sin hosting ni túneles: para mostrarla fuera de la red local haría falta un t�
 
 ### Cuentas de demo
 
-Todas usan la **misma contraseña**, que el comando imprime al final (se genera una vez y queda en `.demo/secrets.json`, fuera de Git; o se fija con `MINKA_SEED_PASSWORD`). Los datos son ficticios.
+Todas usan la **misma contraseña**, que el comando imprime al final (se genera una vez y queda en `.demo/secrets.json`, fuera de Git; o se fija con `RUNKAY_SEED_PASSWORD`). Los datos son ficticios.
 
 | Cuenta | Correo | Qué tiene |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Todas usan la **misma contraseña**, que el comando imprime al final (se genera 
 | Perfil a medias | `rosa.huaman@runkay.test` | Rosa Huamán, 52, Cusco, caminatas y trail. Sin documento, celular ni contacto de emergencia y sin pasar el asistente. |
 | Organizador | `organizador.demo@runkay.test` | Martín Rojas, «Corre Perú Eventos», con Yape. Organiza los seis eventos de la demo. |
 | Fotógrafo | `fotografo.demo@runkay.test` | «Estudio Sur Fotografía», con un álbum publicado de la Media Maratón del Sur (imágenes de demostración, sin personas) y una compra pagada de Lucía. |
-| Super administrador | `admin@runkay.test` | Contraseña de `MINKA_ADMIN_PASSWORD` (de `.env.minka-demo` si existe; si no, generada en `.demo/secrets.json`). El comando la imprime. |
+| Super administrador | `admin@runkay.test` | Contraseña de `RUNKAY_ADMIN_PASSWORD` (de `.env.runkay-demo` si existe; si no, generada en `.demo/secrets.json`). El comando la imprime. |
 
 Eventos del organizador demo (fechas relativas al día en que se siembra):
 
@@ -77,7 +77,7 @@ Eventos del organizador demo (fechas relativas al día en que se siembra):
 `runkay-web/tests/demo-deportista.spec.ts` recorre los pasos 1 a 12 en un celular de 390×844 y guarda las capturas a 390 y 1440 px en `docs/demo-deportista/capturas/`. Con la demo recién levantada (`npm run demo -- --reset`, porque inscribe a la familia de Carlos), desde `runkay-web`:
 
 ```sh
-MINKA_DEMO=1 MINKA_WEB_URL=http://127.0.0.1:3000 npx playwright test demo-deportista
+RUNKAY_DEMO=1 RUNKAY_WEB_URL=http://127.0.0.1:3000 npx playwright test demo-deportista
 ```
 
 Después, `npm run demo -- --reset` otra vez para dejar la base lista para presentar.

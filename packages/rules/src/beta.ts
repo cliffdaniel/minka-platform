@@ -6,11 +6,17 @@
 /** The product name shown to users. The brand will change: keep it here, not spread in the copy. */
 export const BRAND_NAME = 'Runkay';
 
-export const BETA_MODE_ENV = 'MINKA_BETA_MODE';
-export const BETA_ACCESS_CODE_ENV = 'MINKA_BETA_ACCESS_CODE';
+export const BETA_MODE_ENV = 'RUNKAY_BETA_MODE';
+export const BETA_ACCESS_CODE_ENV = 'RUNKAY_BETA_ACCESS_CODE';
 
 /** The gate's httpOnly cookie, signed by the web server. */
-export const BETA_ACCESS_COOKIE = 'minka_beta';
+export const BETA_ACCESS_COOKIE = 'runkay_beta';
+
+/**
+ * The cookie's name before the internal rename. For one release the web still accepts it (and
+ * replaces it with the new one), so nobody has to type the code again (docs/HANDOFF.md).
+ */
+export const LEGACY_BETA_ACCESS_COOKIE = 'minka_beta';
 export const BETA_ACCESS_DAYS = 30;
 
 /** Wrong or right, each try counts: at most 10 per IP every 10 minutes. */
@@ -21,12 +27,13 @@ export const BETA_ACCESS_WINDOW_MS = 10 * 60 * 1000;
 export const BETA_ACCESS_CODE_MIN_LENGTH = 8;
 export const BETA_ACCESS_CODE_MAX_LENGTH = 64;
 
-type Env = Record<string, string | undefined>;
+import { readEnv } from './env';
+import type { Env } from './env';
 
-export const isBetaMode = (env: Env) => env[BETA_MODE_ENV]?.trim().toLowerCase() === 'true';
+export const isBetaMode = (env: Env) => readEnv(env, BETA_MODE_ENV)?.trim().toLowerCase() === 'true';
 
 /** The configured code, or `undefined` when it is missing. */
-export const betaAccessCode = (env: Env) => env[BETA_ACCESS_CODE_ENV]?.trim() || undefined;
+export const betaAccessCode = (env: Env) => readEnv(env, BETA_ACCESS_CODE_ENV)?.trim() || undefined;
 
 /** Why the beta settings cannot start in production; `null` when they can (or the beta is off). */
 export const betaAccessCodeProblem = (env: Env) => {

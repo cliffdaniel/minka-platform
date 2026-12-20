@@ -139,7 +139,7 @@ Recomendación: WhatsApp como canal por defecto (ya lo es en la web) por costar 
 - **`normalizeSignInPhone` en vez de `normalizePhone`:** `@runkay/rules` ya tiene `normalizePhone` (en `registrations.ts`, con otro significado: números internacionales de las inscripciones). El alias nuevo reutiliza `normalizeWhatsapp` sin duplicar la lógica.
 - **Radio 14 (`radius-sm`) en los campos, no 16:** el Design System no tiene un radio de 16 y no se crean tokens sueltos.
 - **Tarjeta del evento sin número de inscritos ni círculos de avatares:** la API pública solo expone los cupos libres (`spotsLeft`), no los inscritos confirmados. En su lugar va la ciudad con la hora.
-- **«Pide tu acceso de organizador»** lleva al correo `MINKA_CONTACT_EMAIL` (el mismo de la portada) y, si no está configurado, a la sección de organizadores de la portada (`/#organizadores`): no existe `/contacto`.
+- **«Pide tu acceso de organizador»** lleva al correo `RUNKAY_CONTACT_EMAIL` (el mismo de la portada) y, si no está configurado, a la sección de organizadores de la portada (`/#organizadores`): no existe `/contacto`.
 - **Orden de las formas de entrar:** el de las referencias (Google, Apple, Facebook, Strava, Garmin, Celular), no el de `@runkay/rules`.
 - **Asteriscos de campo obligatorio:** se mantienen (convención del Design System), aunque las referencias no los muestran.
 - **Beneficios del panel de crear cuenta:** los tres propuestos ya están en `FEATURES.md` de `main` (Yape, personas a cargo, pasaporte con logros y fotos); no hubo que cambiar ninguno.
@@ -149,7 +149,7 @@ Recomendación: WhatsApp como canal por defecto (ya lo es en la web) por costar 
 - **`PASSWORDLESS_ACCOUNT_MESSAGE`** (API) y el aviso de «Mi cuenta» (web) ahora nombran también el celular.
 
 **Pendientes del dueño:**
-- Elegir y contratar el proveedor (con la plantilla de WhatsApp aprobada por Meta) y configurar `MINKA_PHONE_CODE_*` en producción. Mientras tanto, en producción el botón Celular dice «Pronto podrás entrar con tu celular».
+- Elegir y contratar el proveedor (con la plantilla de WhatsApp aprobada por Meta) y configurar `RUNKAY_PHONE_CODE_*` en producción. Mientras tanto, en producción el botón Celular dice «Pronto podrás entrar con tu celular».
 - Decidir si una cuenta creada con el celular puede agregar después un correo o una contraseña (hoy no hay pantalla para eso).
 - Revisar si los textos legales deben mencionar el celular como dato para entrar (contexto de aceptación nuevo `phone_sign_up`).
 - Mobile no tiene la entrada con celular (fuera de alcance, B4).

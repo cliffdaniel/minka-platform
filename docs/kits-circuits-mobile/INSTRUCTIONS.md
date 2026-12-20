@@ -195,8 +195,8 @@ On events with minors, an album can turn on **«Búsqueda por selfie solo para a
 - **Results:** they can still include photos where a minor appears next to the adult. That is the adult's photo, and the minor's face was never indexed.
 - **Notice:** the selfie notice and the album panel explain all this in plain Spanish.
 - **Costs:**
-  - Each photo costs one more call (detection plus indexing) and counts twice against the monthly cap (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`). Show that in the super admin estimate.
-  - Add `MINKA_ADULT_SELFIE_MIN_AGE` (default 21), with the rule and its test in `@runkay/rules`.
+  - Each photo costs one more call (detection plus indexing) and counts twice against the monthly cap (`RUNKAY_FACE_MONTHLY_IMAGE_LIMIT`). Show that in the super admin estimate.
+  - Add `RUNKAY_ADULT_SELFIE_MIN_AGE` (default 21), with the rule and its test in `@runkay/rules`.
 - **Legal:** update the drafts in `docs/legal/busqueda-por-selfie.md` and mark them «Pendiente de revisión legal». Add the item to `OWNER_TODO.md` for the lawyer: detecting minors' faces, even only to discard them, is processing of sensitive data.
 - **Tests:**
   - with the fake adapter: minor faces never indexed;

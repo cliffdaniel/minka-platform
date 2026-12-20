@@ -12,7 +12,7 @@ export DATABASE_URL="${BETA_DATABASE_URL:?Missing BETA_DATABASE_URL in .env.beta
 # script also forces it; see runkay-backend/src/shared/infrastructure/utc-process.ts).
 export TZ=UTC
 # Covers and logos go to the beta bucket, as the API stores them.
-export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
+export RUNKAY_STORAGE_PROVIDER="${RUNKAY_STORAGE_PROVIDER:-s3}"
 npm run build -w @runkay/rules >/dev/null
 npm run build -w runkay-backend >/dev/null
 cd runkay-backend

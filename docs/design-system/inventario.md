@@ -142,7 +142,7 @@ El sitio público (`PublicSite/public-site.css` y `Landing/landing.css`) agrega 
 | --- | --- |
 | `DashboardShell` | Plantilla `DashboardLayout` con `AppSidebar`, `AppTopBar` y `AppTabBar` |
 | `BetaGateView` (`/beta`, solo Web) | Tarjeta con `Logo`, `Heading`, `Text` y `BetaGateForm`: `Input` «Código de acceso» con su error y `Button` «Entrar» |
-| `BetaBanner` (solo Web) | `Banner` `info` de ancho completo con «Versión beta de demostración. Los datos pueden cambiar.» mientras `MINKA_BETA_MODE=true` |
+| `BetaBanner` (solo Web) | `Banner` `info` de ancho completo con «Versión beta de demostración. Los datos pueden cambiar.» mientras `RUNKAY_BETA_MODE=true` |
 | `AppSidebar` | `Sidebar` con `collapsed="auto"`, `Logo` y los destinos del rol |
 | `AppTabBar` | `TabBar` con los destinos del rol |
 | `AppTopBar` | `Navbar` con `leading` (volver), `brandOn="compact"`, `Button` «Nuevo evento» (`compact="mobile"`) y el menú de la cuenta; sin título (va en el `PageHeader`) |

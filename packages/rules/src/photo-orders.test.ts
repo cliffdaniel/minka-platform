@@ -52,11 +52,11 @@ describe('commission and amounts', () => {
     it('charges no commission unless the environment sets a valid percentage', () => {
         assert.equal(DEFAULT_PHOTO_COMMISSION_PERCENT, 0);
         assert.equal(photoCommissionPercent({}), 0);
-        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '12.5' }), 12.5);
-        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '0' }), 0);
-        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: '150' }), 0);
-        assert.equal(photoCommissionPercent({ MINKA_PHOTO_COMMISSION_PERCENT: 'diez' }), 0);
-        assert.equal(photoCommissionProblem('diez')?.includes('MINKA_PHOTO_COMMISSION_PERCENT'), true);
+        assert.equal(photoCommissionPercent({ RUNKAY_PHOTO_COMMISSION_PERCENT: '12.5' }), 12.5);
+        assert.equal(photoCommissionPercent({ RUNKAY_PHOTO_COMMISSION_PERCENT: '0' }), 0);
+        assert.equal(photoCommissionPercent({ RUNKAY_PHOTO_COMMISSION_PERCENT: '150' }), 0);
+        assert.equal(photoCommissionPercent({ RUNKAY_PHOTO_COMMISSION_PERCENT: 'diez' }), 0);
+        assert.equal(photoCommissionProblem('diez')?.includes('RUNKAY_PHOTO_COMMISSION_PERCENT'), true);
         assert.equal(photoCommissionProblem(undefined), null);
     });
 

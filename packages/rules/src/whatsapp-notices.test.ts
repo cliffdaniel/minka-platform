@@ -9,6 +9,7 @@ import {
     whatsappNoticeLimitAlert,
 } from './usage-limits';
 import {
+    DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX,
     isWhatsAppNoticeKind,
     kitPickupFromDescription,
     limaDayRange,
@@ -18,11 +19,14 @@ import {
     WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK,
     WHATSAPP_NOTICE_MAX_ATTEMPTS,
     WHATSAPP_NOTICE_PHONE_REQUIRED,
+    WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV,
     whatsappNoticeBlock,
     whatsappNoticeEventDay,
     whatsappNoticeFirstName,
     whatsappNoticeRetryDelayMs,
     whatsappNoticeTemplate,
+    whatsappNoticeTemplatePrefix,
+    whatsappNoticeTemplatePrefixProblem,
     whatsappNoticeVariable,
     whatsappNoticeVariableCount,
     whatsappNoticeVariables,
@@ -31,9 +35,9 @@ import {
 const link = 'https://beta.example.com/dashboard/inscripciones';
 
 describe('WhatsApp notice templates', () => {
-    it('names each template minka_<kind>', () => {
+    it('names each template <prefix>_<kind>, minka_ until Meta approves the runkay_ copies', () => {
         assert.deepEqual(
-            WHATSAPP_NOTICE_KINDS.map(whatsappNoticeTemplate),
+            WHATSAPP_NOTICE_KINDS.map((kind) => whatsappNoticeTemplate(kind)),
             [
                 'minka_registration_received',
                 'minka_payment_confirmed',
@@ -47,6 +51,20 @@ describe('WhatsApp notice templates', () => {
         assert.equal(isWhatsAppNoticeKind('marketing'), false);
         assert.equal(WHATSAPP_NOTICE_CONSENT_VERSION, '2026-12-17');
         assert.equal(WHATSAPP_NOTICE_PHONE_REQUIRED, 'Para recibir avisos por WhatsApp, escribe tu celular.');
+    });
+
+    it('reads the template prefix from RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX', () => {
+        assert.equal(WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV, 'RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX');
+        assert.equal(DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX, 'minka');
+        assert.equal(whatsappNoticeTemplatePrefix({}), 'minka');
+        assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: ' runkay ' }), 'runkay');
+        assert.equal(whatsappNoticeTemplate('photos_ready', whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'runkay' })), 'runkay_photos_ready');
+        assert.equal(whatsappNoticeTemplatePrefixProblem({}), null);
+        assert.equal(whatsappNoticeTemplatePrefixProblem({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'runkay' }), null);
+        for (const bad of ['Runkay', 'runkay_', 'run-kay', 'runkay__x', 'a'.repeat(41)]) {
+            assert.match(whatsappNoticeTemplatePrefixProblem({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }) ?? '', /^RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: /);
+            assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }), 'minka');
+        }
     });
 
     it('fills the variables in the documented order', () => {
@@ -159,21 +177,21 @@ describe('WhatsApp notice daily limit', () => {
     it('allows 200 notices a day, separate from the sign-in codes', () => {
         assert.equal(DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT, 200);
         assert.equal(whatsappNoticeDailyLimit({}), 200);
-        assert.equal(whatsappNoticeDailyLimit({ MINKA_WHATSAPP_NOTICE_DAILY_LIMIT: '5' }), 5);
-        assert.equal(whatsappNoticeDailyLimit({ MINKA_WHATSAPP_NOTICE_DAILY_LIMIT: '0' }), 200);
-        assert.equal(phoneCodeDailyLimit({ MINKA_WHATSAPP_NOTICE_DAILY_LIMIT: '5' }), 300);
+        assert.equal(whatsappNoticeDailyLimit({ RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT: '5' }), 5);
+        assert.equal(whatsappNoticeDailyLimit({ RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT: '0' }), 200);
+        assert.equal(phoneCodeDailyLimit({ RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT: '5' }), 300);
     });
 
     it('estimates 0.10 soles per notice unless the environment says otherwise', () => {
         assert.equal(DEFAULT_WHATSAPP_NOTICE_COST_PEN, 0.1);
         assert.equal(whatsappNoticeCostPen({}), 0.1);
-        assert.equal(whatsappNoticeCostPen({ MINKA_WHATSAPP_NOTICE_COST_PEN: '0,25' }), 0.25);
-        assert.equal(whatsappNoticeCostPen({ MINKA_WHATSAPP_NOTICE_COST_PEN: 'gratis' }), 0.1);
+        assert.equal(whatsappNoticeCostPen({ RUNKAY_WHATSAPP_NOTICE_COST_PEN: '0,25' }), 0.25);
+        assert.equal(whatsappNoticeCostPen({ RUNKAY_WHATSAPP_NOTICE_COST_PEN: 'gratis' }), 0.1);
     });
 
     it('alerts once a day', () => {
         const alert = whatsappNoticeLimitAlert(200, '2026-12-17');
         assert.equal(alert.key, 'whatsapp-notice-daily-limit:2026-12-17');
-        assert.match(alert.body, /MINKA_WHATSAPP_NOTICE_DAILY_LIMIT/);
+        assert.match(alert.body, /RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT/);
     });
 });

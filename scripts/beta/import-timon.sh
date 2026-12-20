@@ -14,7 +14,7 @@ export DATABASE_URL="${BETA_DATABASE_URL:?Missing BETA_DATABASE_URL in .env.beta
 export TZ=UTC
 # The organizer account: BETA_TIMON_ORGANIZER_EMAIL, or the alias +timon of BETA_ADMIN_EMAIL.
 # Covers and logos go to the beta bucket, as the API stores them.
-export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
+export RUNKAY_STORAGE_PROVIDER="${RUNKAY_STORAGE_PROVIDER:-s3}"
 npm run build -w @runkay/rules >/dev/null
 npm run build -w runkay-backend >/dev/null
 cd runkay-backend

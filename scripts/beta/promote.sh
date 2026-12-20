@@ -18,7 +18,7 @@ STAGED="${1:-$(cat "$ROOT/.vercel-staged-url" 2>/dev/null || true)}"
 
 echo "1/4 Backing up the beta database"
 # The photos live in R2 (backed up by bucket versioning), so only the database is dumped here.
-MINKA_STORAGE_PROVIDER=s3 MINKA_BACKUP_DATABASE_URL="$BETA_DATABASE_URL" "$ROOT/scripts/backup.sh" "$ROOT/backups/beta" >/dev/null
+RUNKAY_STORAGE_PROVIDER=s3 RUNKAY_BACKUP_DATABASE_URL="$BETA_DATABASE_URL" "$ROOT/scripts/backup.sh" "$ROOT/backups/beta" >/dev/null
 
 echo "2-3/4 Deploying the API and waiting for $BETA_API_URL/api/health"
 "$ROOT/scripts/beta/deploy-api.sh" || { echo "The API did not become healthy: the web was NOT promoted." >&2; exit 1; }

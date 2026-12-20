@@ -22,7 +22,7 @@ Prices are list prices as we understand them in December 2026. They change: chec
 - **Create:** a Vercel account (sign in with GitHub) and an empty project named `minka-beta`. You do **not** need to connect the Git repository: the web is deployed from this computer with the Vercel CLI, because the submodules are private and so that nothing deploys on its own.
 - **Project settings:** Framework Next.js, Root Directory `runkay-web`, Node.js 22.x.
 - **Plan:** Hobby (free). Vercel's terms allow Hobby only for non-commercial use: fine for a private demo. Move to Pro (US$ 20 per member per month) before any public or paid use.
-- **Domain:** the project gets `minka-beta.vercel.app` (or the closest free name). Write it down: it is `MINKA_SITE_URL`.
+- **Domain:** the project gets `minka-beta.vercel.app` (or the closest free name). Write it down: it is `RUNKAY_SITE_URL`.
 - **Hand over in `.env.beta`:** `VERCEL_TOKEN` (Account settings → Tokens, scope: your account, expiry 30 days), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (Project → Settings → General), and `BETA_WEB_URL`.
 
 ## 2. Render (API)
@@ -36,7 +36,7 @@ Prices are list prices as we understand them in December 2026. They change: chec
 
 - **Create:** a Neon project in the region closest to Render's (for example AWS `us-east-1` if Render is in Virginia, or `sa-east-1`), PostgreSQL **16**, and a database named `beta`. Do not use the default `neondb` for anything else.
 - **Plan:** Free (0.5 GB of storage per project). The beta data without photos is a few MB.
-- **Backups:** Neon's free plan keeps a short restore window only. Run `MINKA_BACKUP_DATABASE_URL=<url> scripts/backup.sh` once a day during the beta, as in [docs/despliegue.md](../despliegue.md#respaldos-y-recuperación); the agent runs it before each promotion.
+- **Backups:** Neon's free plan keeps a short restore window only. Run `RUNKAY_BACKUP_DATABASE_URL=<url> scripts/backup.sh` once a day during the beta, as in [docs/despliegue.md](../despliegue.md#respaldos-y-recuperación); the agent runs it before each promotion.
 - **Hand over in `.env.beta`:** `BETA_DATABASE_URL`, the **pooled** connection string with `?sslmode=require`. The agent copies it to Render's `DATABASE_URL`.
 
 ## 4. Cloudflare R2 (files and photos)
@@ -50,7 +50,7 @@ Prices are list prices as we understand them in December 2026. They change: chec
 - **Why Gmail:** without our own domain, providers such as Resend only deliver to the account owner. A Gmail account sends to anyone.
 - **Create:** a new Gmail account only for the beta (for example `minka.beta.demo@gmail.com`). Turn on 2-Step Verification, then create an **app password** (Google Account → Security → App passwords).
 - **Limit:** a regular Gmail account sends to about **500 recipients a day**; past that Google blocks sending for up to 24 hours. The demo sends a few dozen.
-- **Hand over in `.env.beta`:** `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER` (the address), `SMTP_PASSWORD` (the 16-letter app password), `MINKA_MAIL_FROM="Minka beta <the address>"`.
+- **Hand over in `.env.beta`:** `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER` (the address), `SMTP_PASSWORD` (the 16-letter app password), `RUNKAY_MAIL_FROM="Minka beta <the address>"`.
 - **Later:** with our own domain, switch to Resend ([docs/despliegue.md](../despliegue.md#correo-smtp)): it is only these six variables.
 
 ## 6. Meta WhatsApp Cloud API (test number)
@@ -60,12 +60,12 @@ Prices are list prices as we understand them in December 2026. They change: chec
 - **Templates:** submit the templates in [whatsapp-templates.md](whatsapp-templates.md) (category *Utility*, language Spanish) and the sign-in code template (category *Authentication*, see [docs/despliegue.md](../despliegue.md#whatsapp-con-meta-pasos-del-dueño)). Wait until each one is *Approved*.
 - **Token:** the temporary token from API Setup lasts 24 hours. For the demo create a **system user** token without expiry (Business settings → System users) with `whatsapp_business_messaging`.
 - **Cost:** the test number is free for its verified recipients. The verified business and our own number come later (see `/cobros-firmas`).
-- **Hand over in `.env.beta`:** `MINKA_META_WA_TOKEN`, `MINKA_META_WA_PHONE_NUMBER_ID`, `MINKA_META_WA_TEMPLATE` (the sign-in code template name), and the verified recipient numbers in `BETA_WHATSAPP_TEST_NUMBERS` (comma separated, `+51…`).
+- **Hand over in `.env.beta`:** `RUNKAY_META_WA_TOKEN`, `RUNKAY_META_WA_PHONE_NUMBER_ID`, `RUNKAY_META_WA_TEMPLATE` (the sign-in code template name), and the verified recipient numbers in `BETA_WHATSAPP_TEST_NUMBERS` (comma separated, `+51…`).
 
 ## 7. AWS Rekognition (bibs; selfie only after decision B1)
 
 - **Create:** follow [Amazon Rekognition (owner steps)](../despliegue.md#amazon-rekognition-pasos-del-dueño): an AWS account with MFA, the new-account credits, a least-privilege IAM user, and a **budget alert** (for example US$ 10 a month, emails at 80 % and 100 %).
-- **Bibs (decision B2, on by default):** `DetectText` costs about US$ 0.001 per photo, paid by Minka, under the monthly cap `MINKA_FACE_MONTHLY_IMAGE_LIMIT` (5000).
+- **Bibs (decision B2, on by default):** `DetectText` costs about US$ 0.001 per photo, paid by Minka, under the monthly cap `RUNKAY_FACE_MONTHLY_IMAGE_LIMIT` (5000).
 - **Selfie (decision B1, blocked by default):** the Perú Trail Series events include a 2K kids race, so the selfie stays off until you decide.
 - **Hand over in `.env.beta`:** `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY`.
 
@@ -82,7 +82,7 @@ Put these on this computer; none of them goes to Git.
 
 ## 9. Secrets the agent generates
 
-The agent generates these with `openssl rand -hex 32` when it sets up Render and Vercel, and shows them only to you: `MINKA_PROXY_KEY`, `MINKA_DOWNLOAD_SECRET`, `MINKA_ADMIN_PASSWORD`. You choose `MINKA_BETA_ACCESS_CODE` (the code you share with demo guests; at least 8 characters) and put it in `.env.beta`.
+The agent generates these with `openssl rand -hex 32` when it sets up Render and Vercel, and shows them only to you: `RUNKAY_PROXY_KEY`, `RUNKAY_DOWNLOAD_SECRET`, `RUNKAY_ADMIN_PASSWORD`. You choose `RUNKAY_BETA_ACCESS_CODE` (the code you share with demo guests; at least 8 characters) and put it in `.env.beta`.
 
 ## What happens with each missing value
 

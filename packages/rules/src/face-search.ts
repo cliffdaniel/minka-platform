@@ -5,6 +5,7 @@
  */
 
 import { BRAND_NAME } from './beta';
+import { readEnv } from './env';
 import { eventEndsAt } from './events';
 import type { ManagedEvent } from './events';
 
@@ -40,11 +41,11 @@ interface Setting {
 }
 
 const settings = {
-    retentionDays: { env: 'MINKA_FACE_RETENTION_DAYS', fallback: DEFAULT_FACE_RETENTION_DAYS, min: 1, max: 3650, integer: true, label: 'un número entero de días entre 1 y 3650' },
-    hourlyLimit: { env: 'MINKA_FACE_SEARCH_HOURLY_LIMIT', fallback: DEFAULT_FACE_SEARCH_HOURLY_LIMIT, min: 1, max: 100, integer: true, label: 'un número entero entre 1 y 100' },
-    threshold: { env: 'MINKA_FACE_MATCH_THRESHOLD', fallback: DEFAULT_FACE_MATCH_THRESHOLD, min: 80, max: 100, integer: false, label: 'un porcentaje entre 80 y 100' },
-    maxResults: { env: 'MINKA_FACE_SEARCH_MAX_RESULTS', fallback: DEFAULT_FACE_SEARCH_MAX_RESULTS, min: 1, max: 200, integer: true, label: 'un número entero entre 1 y 200' },
-    adultMinAge: { env: 'MINKA_ADULT_SELFIE_MIN_AGE', fallback: DEFAULT_ADULT_SELFIE_MIN_AGE, min: 18, max: 99, integer: true, label: 'un número entero de años entre 18 y 99' },
+    retentionDays: { env: 'RUNKAY_FACE_RETENTION_DAYS', fallback: DEFAULT_FACE_RETENTION_DAYS, min: 1, max: 3650, integer: true, label: 'un número entero de días entre 1 y 3650' },
+    hourlyLimit: { env: 'RUNKAY_FACE_SEARCH_HOURLY_LIMIT', fallback: DEFAULT_FACE_SEARCH_HOURLY_LIMIT, min: 1, max: 100, integer: true, label: 'un número entero entre 1 y 100' },
+    threshold: { env: 'RUNKAY_FACE_MATCH_THRESHOLD', fallback: DEFAULT_FACE_MATCH_THRESHOLD, min: 80, max: 100, integer: false, label: 'un porcentaje entre 80 y 100' },
+    maxResults: { env: 'RUNKAY_FACE_SEARCH_MAX_RESULTS', fallback: DEFAULT_FACE_SEARCH_MAX_RESULTS, min: 1, max: 200, integer: true, label: 'un número entero entre 1 y 200' },
+    adultMinAge: { env: 'RUNKAY_ADULT_SELFIE_MIN_AGE', fallback: DEFAULT_ADULT_SELFIE_MIN_AGE, min: 18, max: 99, integer: true, label: 'un número entero de años entre 18 y 99' },
 } satisfies Record<string, Setting>;
 
 export type FaceSearchSettings = Record<keyof typeof settings, number>;
@@ -64,13 +65,13 @@ const parse = (setting: Setting, raw: string | undefined): number | null => {
 /** Los valores vigentes; uno inválido usa su valor por defecto (en producción, la API no arranca). */
 export const faceSearchSettings = (env: Env): FaceSearchSettings =>
     Object.fromEntries(
-        Object.entries(settings).map(([key, setting]) => [key, parse(setting, env[setting.env]) ?? setting.fallback]),
+        Object.entries(settings).map(([key, setting]) => [key, parse(setting, readEnv(env, setting.env)) ?? setting.fallback]),
     ) as FaceSearchSettings;
 
 /** Una línea por variable inválida, para no arrancar en producción. */
 export const faceSearchSettingProblems = (env: Env): string[] =>
     Object.values(settings)
-        .filter((setting) => parse(setting, env[setting.env]) === null)
+        .filter((setting) => parse(setting, readEnv(env, setting.env)) === null)
         .map((setting) => `${setting.env}: debe ser ${setting.label}.`);
 
 const DAY_MS = 24 * 60 * 60 * 1000;

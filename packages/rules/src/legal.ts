@@ -4,6 +4,7 @@
  * nunca del código) y la forma de un reclamo. Las aplican la API, web y mobile.
  */
 import { BRAND_NAME } from './beta';
+import { readEnv } from './env';
 import { normalizeDocument, normalizePhone, isDocumentType } from './registrations';
 import type { DocumentType } from './registrations';
 
@@ -60,10 +61,10 @@ export interface CompanyInfo {
 
 /** Variable de entorno de cada dato. Las leen la API y la web. */
 export const companyEnvNames: Record<keyof CompanyInfo, string> = {
-    legalName: 'MINKA_COMPANY_LEGAL_NAME',
-    ruc: 'MINKA_COMPANY_RUC',
-    address: 'MINKA_COMPANY_ADDRESS',
-    privacyEmail: 'MINKA_PRIVACY_EMAIL',
+    legalName: 'RUNKAY_COMPANY_LEGAL_NAME',
+    ruc: 'RUNKAY_COMPANY_RUC',
+    address: 'RUNKAY_COMPANY_ADDRESS',
+    privacyEmail: 'RUNKAY_PRIVACY_EMAIL',
 };
 
 export const companyFieldLabels: Record<keyof CompanyInfo, string> = {
@@ -77,7 +78,7 @@ const companyKeys = Object.keys(companyEnvNames) as (keyof CompanyInfo)[];
 
 /** Los datos de la empresa desde el entorno; los vacíos quedan en `null`. */
 export const companyFromEnv = (env: Record<string, string | undefined>): CompanyInfo => {
-    const read = (key: keyof CompanyInfo) => env[companyEnvNames[key]]?.trim() || null;
+    const read = (key: keyof CompanyInfo) => readEnv(env, companyEnvNames[key])?.trim() || null;
     return { legalName: read('legalName'), ruc: read('ruc'), address: read('address'), privacyEmail: read('privacyEmail') };
 };
 

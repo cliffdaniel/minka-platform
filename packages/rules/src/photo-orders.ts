@@ -8,6 +8,7 @@
 
 /** Largo máximo de un dorsal: números y, a veces, letras (por ejemplo «A123»). */
 import { BRAND_NAME } from './beta';
+import { readEnv } from './env';
 export const BIB_MAX_LENGTH = 8;
 
 /** Cuántos dorsales puede tener una foto. */
@@ -60,11 +61,11 @@ export const parseBibs = (text: string): { bibs: string[] } | { error: string } 
 export const DEFAULT_PHOTO_COMMISSION_PERCENT = 0;
 
 /** Variable de entorno que cambia la comisión (de 0 a 100, hasta dos decimales). */
-export const PHOTO_COMMISSION_ENV = 'MINKA_PHOTO_COMMISSION_PERCENT';
+export const PHOTO_COMMISSION_ENV = 'RUNKAY_PHOTO_COMMISSION_PERCENT';
 
 /** La comisión del entorno, o la de por defecto si falta o no es un porcentaje válido. */
 export const photoCommissionPercent = (env: Record<string, string | undefined>) => {
-    const text = env[PHOTO_COMMISSION_ENV]?.trim();
+    const text = readEnv(env, PHOTO_COMMISSION_ENV)?.trim();
     if (!text || !/^\d{1,3}(\.\d{1,2})?$/.test(text)) return DEFAULT_PHOTO_COMMISSION_PERCENT;
     const percent = Number(text);
     return percent <= 100 ? percent : DEFAULT_PHOTO_COMMISSION_PERCENT;

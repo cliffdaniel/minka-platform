@@ -4,13 +4,13 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 
 - Contenido de las páginas: `runkay-web/src/presentation/components/Legal/legal-content.tsx`.
 - Versión aceptada por cada cuenta: `LEGAL_VERSION` en `packages/rules/src/legal.ts`. **Cada cambio de texto que se publique debe subir esa versión (con la fecha)**: así las cuentas aceptan la nueva antes de seguir.
-- Datos de la empresa: variables `MINKA_COMPANY_LEGAL_NAME`, `MINKA_COMPANY_RUC`, `MINKA_COMPANY_ADDRESS` y `MINKA_PRIVACY_EMAIL` (backend y web). Sin ellas, las páginas dicen «POR COMPLETAR».
+- Datos de la empresa: variables `RUNKAY_COMPANY_LEGAL_NAME`, `RUNKAY_COMPANY_RUC`, `RUNKAY_COMPANY_ADDRESS` y `RUNKAY_PRIVACY_EMAIL` (backend y web). Sin ellas, las páginas dicen «POR COMPLETAR».
 
 ## Rename to Runkay (2026-12-20, version `2026-12-20`)
 
 - The product is now called **Runkay** (formerly Minka). The product name was replaced in these drafts, in the in-app texts that come from `@runkay/rules` (`BRAND_NAME`) and in the legal pages of the web. Nothing else in the terms or the privacy policy changed.
 - `LEGAL_VERSION` went from `2026-12-16` to `2026-12-20`: every account (demo accounts included) accepts the terms and the privacy policy again before going on.
-- The company's legal name, RUC, address and privacy e-mail still come from the `MINKA_COMPANY_*` and `MINKA_PRIVACY_EMAIL` variables and say «POR COMPLETAR» until the owner sets them.
+- The company's legal name, RUC, address and privacy e-mail still come from the `RUNKAY_COMPANY_*` and `RUNKAY_PRIVACY_EMAIL` variables and say «POR COMPLETAR» until the owner sets them.
 - The guardian declaration and the health data consent name the product, so `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` also went to `2026-12-20` (the API refuses an older version: an old app build must be updated before adding a minor or saving health data). `PARTICIPATION_AUTHORIZATION_VERSION` did not change (its text does not name the product).
 - [ ] For the lawyer: confirm that the rename only needs the new versions (no extra notice), and whether `FACE_SEARCH_CONSENT_VERSION` and `PHOTO_PURCHASE_TERMS_VERSION` should change if their web texts name the product.
 
@@ -21,7 +21,7 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 
 ### Búsqueda por selfie y pedidos de retiro (Bloque E3)
 - [ ] Borrador en [busqueda-por-selfie.md](busqueda-por-selfie.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/despliegue.md](../despliegue.md#búsqueda-por-selfie-y-datos-faciales).
-- [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `MINKA_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
+- [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `RUNKAY_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
 
 ### Documentos firmados (cobros-firmas, bloque D, 2026-12-17)
 - [ ] Borrador en [documentos-firmados.md](documentos-firmados.md), **pendiente de revisión legal**: finalidad, quién firma (adulto o apoderado de un menor), evidencia de la hoja de firmas, versiones, quién ve cada PDF, verificación pública con iniciales y la propuesta de conservación (hoy no se borra nada). Los textos de la plataforma dicen siempre «firma electrónica», nunca «firma digital».
@@ -87,7 +87,7 @@ Ninguno está hecho. Cada uno es un pendiente del dueño.
 | --- | --- |
 | Contraseñas | Guardadas con bcrypt (no reversibles). |
 | Enlaces de activación y de cambio de contraseña | Guardados solo como huella (sha256); vencen a los 7 días y a la hora. |
-| Sesiones | Cookie HttpOnly `minka_session`, 7 días. |
+| Sesiones | Cookie HttpOnly `runkay_session`, 7 días. |
 | Cifrado de la base en reposo | No lo hace la aplicación. Depende del hosting que se elija. |
 | Conexión cifrada (HTTPS) | Depende del despliegue; la app móvil exige HTTPS fuera de desarrollo. |
 | Quién ve una inscripción | La persona inscrita, el organizador de ese evento y el super administrador. |
