@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { communityRanking, formatRaceTime, normalizeEvidenceUrl, parseRaceTime, parseResultsCsv, publicInitials, resultsMessages } from './results';
+import { RESULTS_CLUB_MAX_LENGTH, communityRanking, formatRaceTime, normalizeEvidenceUrl, parseRaceTime, parseResultsCsv, publicInitials, resultsMessages } from './results';
 
 describe('results', () => {
     it('reads and writes race times', () => {
@@ -33,6 +33,19 @@ describe('results', () => {
         assert.deepEqual((parseResultsCsv('documento,tiempo\n12345678pasaporteextranjero,1:00:00') as { problems: { message: string }[] }).problems.map((problem) => problem.message), [resultsMessages.document]);
         assert.ok('error' in parseResultsCsv('nombre,tiempo\nAna,1:00:00'));
         assert.ok('error' in parseResultsCsv('dorsal,tiempo\n'));
+    });
+
+    it('reads the optional club or team column, cut to its limit', () => {
+        const parsed = parseResultsCsv(`dorsal,tiempo,equipo\n7,0:24:56.044,Club Ficticio\n8,0:25:10,\n9,0:26:00,${'x'.repeat(90)}`);
+        assert.ok(!('error' in parsed));
+        assert.deepEqual(parsed.rows.map((row) => [row.timeMs, row.club]), [
+            [1_496_044, 'Club Ficticio'],
+            [1_510_000, null],
+            [1_560_000, 'x'.repeat(RESULTS_CLUB_MAX_LENGTH)],
+        ]);
+        const withoutClub = parseResultsCsv('dorsal,tiempo\n7,1:00:00');
+        assert.ok(!('error' in withoutClub));
+        assert.equal(withoutClub.rows[0].club, null);
     });
 
     it('accepts only Strava or Garmin activity links', () => {
