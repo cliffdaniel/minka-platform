@@ -1,8 +1,8 @@
 ---
-description: After events-brands, rename the product from Minka to Runki in everything users see (name, logo, icons, emails, legal, app name), keeping internal names
+description: After events-brands, rename the product from Minka to Runkay in everything users see (name, logo, icons, emails, legal, app name), keeping internal names
 ---
 
-Run the work in `docs/rebrand-runki/INSTRUCTIONS.md` from start to finish.
+Run the work in `docs/rebrand-runkay/INSTRUCTIONS.md` from start to finish.
 
 Start only after `/events-brands` has finished. If it is still running, stop and tell me.
 
