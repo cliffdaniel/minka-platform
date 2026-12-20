@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Imports Timón's full space (docs/events-brands/INSTRUCTIONS.md, block D) from the timon.pe read in
+# the git-ignored imports/timon into the private beta database: the organizer, the brand «Timón», its
+# nine races and their official results. Dry run unless `--apply` is passed.
+# Usage: scripts/beta/import-timon.sh [--apply]
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+# shellcheck disable=SC1091
+source scripts/beta/load-env.sh
+export DATABASE_URL="${BETA_DATABASE_URL:?Missing BETA_DATABASE_URL in .env.beta}"
+# Dates without time zone are written in the process's time zone: UTC, like the API image (the
+# script also forces it; see minka-backend/src/shared/infrastructure/utc-process.ts).
+export TZ=UTC
+# The organizer account: BETA_TIMON_ORGANIZER_EMAIL, or the alias +timon of BETA_ADMIN_EMAIL.
+# Covers and logos go to the beta bucket, as the API stores them.
+export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
+npm run build -w @minka/rules >/dev/null
+npm run build -w minka-backend >/dev/null
+cd minka-backend
+node dist/scripts/beta/import-timon.js --dir "$ROOT/imports/timon" "$@"

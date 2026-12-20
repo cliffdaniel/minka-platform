@@ -69,6 +69,9 @@ BETA_DEMO_STAFF_EMAIL=
 # Optional: base email of the featured real events' organizer accounts (events-brands block C).
 # Each organizer gets an alias of it (you@x.pe → you+featured-<organizer>@x.pe). Empty: BETA_ADMIN_EMAIL.
 BETA_FEATURED_ORGANIZER_EMAIL=
+# Optional: email of the «Timón Eventos Running» organizer account (events-brands block D,
+# scripts/beta/import-timon.sh). Empty: BETA_ADMIN_EMAIL with +timon (you@x.pe → you+timon@x.pe).
+BETA_TIMON_ORGANIZER_EMAIL=
 BETA_DEMO_ATHLETE_PHONE=
 BETA_DEMO_PARENT_RUNNER_PHONE=
 BETA_DEMO_PARENT_PHONE=

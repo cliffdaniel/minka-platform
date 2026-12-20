@@ -48,9 +48,16 @@ confirms is left out, never estimated.
   `minAge`, `prices[]` with `amount`, `currency` `PEN` or `USD` and optional `label`, `categories[]`),
   `extraFees[]`, `officialUrl` (https or `null`), `sourceUrls[]` (`url`, `readOn`, `what`),
   `permission` (`status` `granted` or `denied`, `by`, `on`), an optional `cover` and `notes`.
+  Optional too: `draftReason` (kept as a draft whatever its date, e.g. an owner's decision),
+  `organizerLines` (replace «Organiza: <organizer>.», e.g. «Coorganiza: …»), `facts` (more lines as
+  published), `documents[]` (`title`, https `url`: linked, never copied) and `results` (`sourceUrl`
+  and `rows[]` with `modality`, `position`, `categoryPosition`, `category`, `name`, `bib`, `time`,
+  `club` and `minor`; a row without `minor: false` is stored with initials only and no club).
+- **Organizers (optional):** `contactEmail` and `whatsapp`, only as the organizer's own site shows them.
 - **Images (`logo`, `cover`):** `file` (a path inside this folder), `sourceUrl` (the official page it
-  came from, never a social network), `downloadedOn` and `credit` (up to 160 characters: «Foto: …» for
-  covers).
+  came from, never a social network), `downloadedOn`, `credit` (up to 160 characters: «Foto: …» for
+  covers) and an optional `keepTop` (share of the height kept from the top, to crop away a strip with
+  someone's payment details).
 
 ## What the import does
 
@@ -77,3 +84,10 @@ confirms is left out, never estimated.
   profile or brand is never overwritten; only a missing logo is added.
 - **Permission `denied`:** a published event goes back to draft (never deleted) and its cover file is
   removed; a later `granted` publishes it again. A new denied event is skipped.
+
+## Other sources
+
+Timón (events-brands block D) uses the same importer with a source adapter instead of `events.json`:
+`scripts/beta/import-timon.sh` reads the git-ignored `imports/timon/timon.json` (see
+`minka-backend/src/scripts/beta/timon/source.ts`). Another organizer can come the same way: a
+git-ignored read of its official site and a small adapter to this format.

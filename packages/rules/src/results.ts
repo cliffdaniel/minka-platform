@@ -18,6 +18,8 @@ export const RESULTS_CSV_MAX_ROWS = 5000;
 export const RESULTS_DOCUMENT_MAX_LENGTH = 20;
 /** Límite en caracteres (≈ bytes para un CSV de texto común). */
 export const RESULTS_CSV_MAX_BYTES = 1024 * 1024;
+/** Largo máximo del club o equipo de una fila (la columna guarda 80). */
+export const RESULTS_CLUB_MAX_LENGTH = 80;
 
 /** Tiempo escrito como `h:mm:ss` (hasta 99 h), `mm:ss` o con décimas (`1:02:03.4`); en milisegundos, o `null`. */
 export const parseRaceTime = (value: string | null | undefined): number | null => {
@@ -61,6 +63,8 @@ export interface ResultsCsvRow {
     overallPosition: number | null;
     categoryPosition: number | null;
     category: string | null;
+    /** Club or team as the organizer published it, when the CSV has the column. */
+    club: string | null;
 }
 
 export interface ResultsCsvProblem {
@@ -85,6 +89,9 @@ const HEADERS: Record<string, keyof Omit<ResultsCsvRow, 'line' | 'timeMs'> | 'ti
     puestocategoria: 'categoryPosition',
     categoria: 'category',
     category: 'category',
+    club: 'club',
+    equipo: 'club',
+    team: 'club',
 };
 
 const position = (value: string | undefined) => {
@@ -95,7 +102,7 @@ const position = (value: string | undefined) => {
 
 export const resultsMessages = {
     empty: 'El archivo no tiene filas de resultados.',
-    header: 'La primera fila debe tener los encabezados: «dorsal» o «documento», «tiempo» y, si los tienes, «posicion», «posicion_categoria», «categoria» y «nombre».',
+    header: 'La primera fila debe tener los encabezados: «dorsal» o «documento», «tiempo» y, si los tienes, «posicion», «posicion_categoria», «categoria», «nombre» y «club».',
     tooMany: `El archivo tiene más de ${RESULTS_CSV_MAX_ROWS} filas.`,
     tooBig: 'El archivo pesa más de 1 MB.',
     time: 'Escribe el tiempo como h:mm:ss o mm:ss.',
@@ -161,6 +168,7 @@ export const parseResultsCsv = (text: string): { rows: ResultsCsvRow[]; problems
             overallPosition,
             categoryPosition,
             category: value('category')?.slice(0, 60) || null,
+            club: value('club')?.slice(0, RESULTS_CLUB_MAX_LENGTH) || null,
         });
     });
     return { rows, problems };
