@@ -6,6 +6,8 @@ Ordered by what blocks the **Saturday, December 19 demo** first. The local demo 
 
 Values go only in the local `.env.beta`, which Git ignores. Paste each value there yourself (or tell the agent in chat), then say «listo». The agent tests each value right away and never prints it.
 
+> **Runkay rename finished (2026-12-20).** Everything users see says «Runkay» (web, e-mails, messages, legal texts, the mobile app name and icons); internal names keep `minka`. Merged: minka-backend#40, minka-web#51, minka-mobile#17, minka-platform#67 (tag `pre-rebrand-runkay`). Before and after screenshots in `docs/beta-launch/screenshots/rebrand-runkay/` (local). Your items: #38 domains, DNS and Vercel for `runkay.pe` and `*.runkay.pe`; #39 e-mail sender and domain; #40 Meta re-approval of the WhatsApp templates; #41 INDECOPI filing (classes 41, 42, 9) and the lawyer on RUNA; #42 choose the logo and mascot; #43 iOS check. Summary in [docs/rebrand-runkay/INSTRUCTIONS.md](../rebrand-runkay/INSTRUCTIONS.md). Not promoted to the beta.
+
 > **events-brands finished (2026-12-20).** Blocks A–G are merged (brands, sponsors, featured real events, Timón's space, podiums, brand subdomains off). Full summary, PRs, featured events list and missing disciplines at the top of [docs/events-brands/INSTRUCTIONS.md](../events-brands/INSTRUCTIONS.md). Your items from it: #26–#37 below (run the featured and Timón imports on the beta, IRONMAN 2027 date, drafts and missing images, missing disciplines, Lima times, tell Timón about the data leaks on its site, political drafts, Timón's co-organized races and start times, sponsors and photos from Timón, a domain for brand subdomains). Nothing was run on the beta and nothing was promoted.
 
 ## Blocks the online demo on Saturday
