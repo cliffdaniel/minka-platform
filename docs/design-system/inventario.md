@@ -20,6 +20,7 @@ Mismos tokens (`minka-mobile/src/theme/tokens.ts`, con `shadowFloat` como traduc
 - Título de historia: `Atoms/Button`, `Molecules/FormField`, etc. Un archivo de historias por componente.
 - Un átomo no importa otros átomos con lógica propia. Una molécula compone átomos. Un organismo compone moléculas y átomos.
 - Colores, espaciado, radios, tamaños de texto, sombras y tiempos salen de los tokens. Nada de hex sueltos en componentes.
+- Illustration colors (group `illustration` of `tokens.json`, the vicuña fur) belong to `Mascot` only: never use them for UI.
 - No se cambia la identidad visual (verde `#265846`). La tipografía oficial es **Geist** (y **Geist Mono** para código y teclas), en Web, Android e iOS; los tokens `font.sans` y `font.mono` de `tokens.json` la definen. Los archivos están en `docs/design-system/fonts/` (Web y documentación), `minka-web/.storybook/fonts/` (Storybook) y `minka-mobile/assets/fonts/` (Mobile), con su licencia OFL.
 - Cada componente documenta sus variantes, estados (normal, foco, deshabilitado, error, carga cuando aplique) y tamaños en historias.
 
@@ -35,6 +36,7 @@ Mismos tokens (`minka-mobile/src/theme/tokens.ts`, con `shadowFloat` como traduc
 | `Foundations/Layout` | Anchos de barra, rail, altura de barras, tamaño mínimo de toque, breakpoints. |
 | `Foundations/Motion` | Duraciones `fast` y `standard`. |
 | `Foundations/Iconography` | Todos los íconos del sistema en una cuadrícula con su nombre. |
+| `Foundations/Illustrations` | `Mascot`: Wiku the vicuña («Wiku canchero», `docs/rebrand-runkay/assets/wiku-canchero.svg`), full body, as an SVG illustration with `size` (height; the width keeps 340 × 460) and the accessible name «Wiku». Same name in both apps (Web `ui/Mascot.tsx`, Mobile `ui/Mascot/`), drawn from the same data (`mascot-art.ts`, identical in both; a mobile test compares them). It uses `ink`, `brand`, `lime` and `canvas` plus the fur colors of the `illustration` group of `tokens.json` (`vicuna-fur` #C8894F, `vicuna-fur-shade` #A56E3C, `vicuna-fur-light` #F4E6D3, `vicuna-fur-dark` #6B4426): **illustration only, never UI** (they are not in `tokens.css` or `tokens.ts`). Not placed on product screens until the owner approves where. |
 
 ## Átomos (Atoms), 58
 
@@ -60,7 +62,7 @@ Mismos tokens (`minka-mobile/src/theme/tokens.ts`, con `shadowFloat` como traduc
 | 18 | `Tag` | etiqueta de texto, `tone` |
 | 19 | `Chip` | `selected`, `removable`, `disabled`. Design System v1: `variant` `pill` (disciplinas) o `filter` (radio `sm`); con `href` (+ `linkAs`) es un enlace y `selected` se anuncia con `aria-current`. El activo va en tinta. Web: `as="span"` para una etiqueta fija sin acción |
 | 20 | `Avatar` | `src`, `name` (iniciales), `size`, `decorative` (no se anuncia si el nombre está escrito al lado) |
-| 21 | `Logo` | marca Runkay: la marca y el logotipo «runkay» en minúsculas (Geist Bold, peso `display`, color `brand`); el nombre sale de `BRAND_NAME` de `@minka/rules`. `variant`: full, mark. La marca es una sola pieza intercambiable (`BrandMark` en Web, en `Media.tsx`): hasta que el dueño elija el logo muestra el monograma «R» en la insignia de siempre (fondo `brand`, radio `sm`). La misma pieza dibuja el favicon y los íconos de la app (`app/icon.tsx`, `app/apple-icon.tsx`; `app/favicon.ico` se regenera con `node scripts/brand-favicon.mjs`) |
+| 21 | `Logo` | Runkay brand: «La R veloz» (a heavy italic R with three speed cuts, `docs/rebrand-runkay/assets/runkay-mark.svg`) and the lowercase wordmark «runkay» (Geist Bold, weight `display`, color `brand`); the name comes from `BRAND_NAME` in `@minka/rules`. `variant`: full, mark. `surface` (`light` by default, `dark`, `brand`) colors the R for the background: `ink` on light, `canvas` (cream) on ink, `lime` on the brand green; on `dark` and `brand` the wordmark is cream. The mark is one swappable piece (`BrandMark` in Web, in `Media.tsx`; `LogoMark` in Mobile), drawn from one even-odd path (`ui/brand-mark.ts` in Web, `ui/Logo/brand-mark.ts` in Mobile). The same path draws the app icon (ink R on a lime tile, `runkay-app-icon-lime.svg`): favicon and web icons (`app/icon.tsx`, `app/apple-icon.tsx`; `app/favicon.ico` is regenerated with `node scripts/brand-favicon.mjs`) and the Android and iOS launcher icons (`node minka-mobile/scripts/brand-icons.mjs`). Usage (minimum size, clear space, backgrounds): «Brand» section of [index.html](index.html#marca) |
 | 22 | `Spinner` | `size`, `tone` |
 | 23 | `Skeleton` | `shape`: line, block, circle |
 | 24 | `ProgressBar` | `value`, `max`, `tone` |

@@ -2,6 +2,8 @@
 
 Verificado el 2026-12-16 con `npm run verify` (14 de 14) desde la raíz, en la rama `feat/rediseno-acceso` (rediseño del acceso y entrada con celular), integrada en `main` el mismo día. Los e2e del backend (22 suites, 68 pruebas, incluidas `phone-sign-in` y `migrations`) corrieron contra una base desechable y la prueba de migraciones confirma que el esquema coincide con las entidades. Las historias de web pasan 854/854. El acceso se revisó a 390 y 1440 px (capturas en `docs/rediseno-acceso/capturas/`, fuera de Git). Después, el CI de la plataforma pasó en `main` con los logs sin datos sensibles (minka-platform#29) y con las capturas del portafolio (minka-platform#31).
 
+2026-12-20, branch `feat/runkay-logo-mascot` (platform, web, mobile): `npm run verify` 14/14 (rules 328, backend 717, web Vitest 400, mobile 791, web build OK); web stories 1028/1028; Android launcher (adaptive icon) and app header checked on the emulator; iOS icons generated but not checked in Xcode.
+
 2026-12-19, branch `feat/kit-staff` (kits-circuits-mobile block A): `npm run verify` OK except mobile tests that timed out under load and pass alone with `--runInBand` (574/574); backend e2e 96/96 (29 suites); `db:check` matches the entities; web Vitest 291 and stories 916+; rules 257.
 
 | Repositorio | lint | typecheck / build | pruebas | Notas |
@@ -19,6 +21,8 @@ Correcciones del 2026-12-09 en la rama del bloque D (minka-platform#10, integrad
 No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `master` en web) y la plataforma conserva además `gh-pages`, que publica el design system y los diagramas en https://cliffdaniel.github.io/minka-platform/. Las demás ramas, incluidas las que nombran las secciones de abajo, se integraron y se borraron el 2026-12-16; sus PR siguen en GitHub. Backend, web y mobile no tienen CI propio; los cubre el CI de la plataforma con los mismos commits.
 
 ## Funcionalidades (según FEATURES.md y los commits)
+
+Runkay logo and mascot (2026-12-20, runkay-logo-mascot): the chosen mark «La R veloz» replaces the placeholder «R» in web and mobile, and the favicon, web and PWA icons and the Android (now with an adaptive icon) and iOS launcher icons show the ink R on lime; Wiku the vicuña is a Design System illustration (`Mascot`), not yet on product screens.
 
 Product renamed to Runkay (2026-12-20, rebrand-runkay): everything users see says Runkay (screens, e-mails, messages, legal texts, metadata, the mobile app name), with the «runkay» wordmark and an «R» mark until the owner chooses a logo; internal names keep `minka`. Terms and the guardian and health consents have a new version (2026-12-20), so every account accepts them again.
 
