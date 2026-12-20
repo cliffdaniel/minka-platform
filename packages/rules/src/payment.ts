@@ -1,5 +1,5 @@
 /**
- * Datos de cobro del organizador: cómo le pagan los deportistas mientras Minka no cobra en línea.
+ * Datos de cobro del organizador: cómo le pagan los deportistas mientras Runkay no cobra en línea.
  * Todos son opcionales. Los usan la API (validación y normalización) y los formularios de web y
  * mobile.
  */

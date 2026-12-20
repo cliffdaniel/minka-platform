@@ -3,7 +3,7 @@
  * Automatic part of the block I smoke test. Usage:
  *   node scripts/beta/smoke.mjs <web url> <api url>
  * Checks the health endpoints, robots.txt, that a fresh browser is sent to the gate, that the API
- * refuses direct calls, and that the gate page names Minka and nobody else. The access code is never
+ * refuses direct calls, and that the gate page names Runkay and nobody else. The access code is never
  * needed here: what needs it (sign-in, demo script, WhatsApp, email, bib search) is in DEMO_SCRIPT.md.
  */
 const [web, api] = process.argv.slice(2).map((url) => url?.replace(/\/+$/, ''));
@@ -42,7 +42,7 @@ await check('photos are refused without the code', async () => {
   const response = await get(`${web}/media/photos/00000000-0000-4000-8000-000000000000/thumb`);
   expect(response.status === 401, `status ${response.status}`);
 });
-await check('the gate page shows the Minka prompt only', async () => {
+await check('the gate page shows the Runkay prompt only', async () => {
   const html = await (await get(`${web}/beta`, { headers: { accept: 'text/html' } })).text();
   expect(html.includes('Ingresa el código que te compartimos'), 'prompt missing');
   expect(!/Per[uú] Trail/i.test(html), 'mentions another organization');

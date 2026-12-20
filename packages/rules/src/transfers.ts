@@ -2,7 +2,7 @@
  * Ceder el cupo (demo del deportista, P2): si el organizador lo permite y hasta su plazo, quien tiene
  * una inscripción confirmada se la ofrece a otra persona por correo. La otra persona la acepta desde
  * su propia cuenta, con su perfil completo y si cumple la modalidad; hasta entonces el cupo sigue
- * siendo de quien lo ofrece. El pago no cambia de dueño: el dinero se arregla fuera de Minka.
+ * siendo de quien lo ofrece. El pago no cambia de dueño: el dinero se arregla fuera de Runkay.
  */
 import { normalizeEmail } from './claims';
 

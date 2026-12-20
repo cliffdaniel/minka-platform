@@ -3,7 +3,7 @@
 # Default target
 help:
 	@echo ""
-	@echo "  Minka Platform — Comandos disponibles"
+	@echo "  Runkay Platform — Comandos disponibles"
 	@echo "  ─────────────────────────────────────"
 	@echo "  make init          Inicializa/actualiza git submodules y copia .env"
 	@echo "  make install       Instala las tres apps desde el lockfile de la raíz (npm ci)"

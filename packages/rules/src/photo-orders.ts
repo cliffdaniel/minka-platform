@@ -53,8 +53,8 @@ export const parseBibs = (text: string): { bibs: string[] } | { error: string } 
 // ── Comisión y montos ──────────────────────────────────────────────────────────────────────────
 
 /**
- * Comisión de Minka por defecto, en porcentaje. El dueño decidió el 17 de diciembre de 2026 que
- * Minka no cobra comisión por ahora; la variable de entorno la cambia en el futuro. Cada pedido
+ * Comisión de Runkay por defecto, en porcentaje. El dueño decidió el 17 de diciembre de 2026 que
+ * Runkay no cobra comisión por ahora; la variable de entorno la cambia en el futuro. Cada pedido
  * guarda el porcentaje del día en que se hizo.
  */
 export const DEFAULT_PHOTO_COMMISSION_PERCENT = 0;
@@ -92,7 +92,7 @@ const toCents = (soles: number) => Math.round(soles * 100);
 const toSoles = (cents: number) => cents / 100;
 
 /**
- * Lo que paga el comprador, lo que retiene Minka y lo que queda para el fotógrafo. La comisión se
+ * Lo que paga el comprador, lo que retiene Runkay y lo que queda para el fotógrafo. La comisión se
  * redondea al céntimo (medio céntimo hacia arriba) y el fotógrafo recibe el resto: las dos partes
  * siempre suman el total.
  */
@@ -141,7 +141,7 @@ export const photoOrderStatusLabels: Record<PhotoOrderStatus, string> = {
 
 /**
  * Cobro de un pedido. `yape-direct`: el comprador paga al Yape del fotógrafo y el fotógrafo confirma
- * (Minka no recibe el dinero, así que no hay comisión). `simulated`: solo fuera de producción, el
+ * (Runkay no recibe el dinero, así que no hay comisión). `simulated`: solo fuera de producción, el
  * super administrador lo marca pagado. `none`: pedidos anteriores, sin cobro.
  */
 export type PhotoPaymentProvider = 'yape-direct' | 'simulated' | 'none';
@@ -155,7 +155,7 @@ export const canUploadPhotoPaymentProof = (status: PhotoOrderStatus) => status =
 /** ¿El fotógrafo puede confirmar o rechazar el pago? Solo con la captura subida. */
 export const canReviewPhotoPayment = (status: PhotoOrderStatus) => status === 'in_review';
 
-/** Comisión de Minka de un pedido: con Yape directo el dinero no pasa por Minka, así que es 0. */
+/** Comisión de Runkay de un pedido: con Yape directo el dinero no pasa por Runkay, así que es 0. */
 export const photoOrderCommissionPercent = (provider: PhotoPaymentProvider, configured: number) =>
     provider === 'yape-direct' ? 0 : configured;
 

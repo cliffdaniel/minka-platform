@@ -1,7 +1,7 @@
 /**
  * Cancelación por el deportista (demo del deportista, P1): el organizador decide si su evento la
  * permite y hasta cuándo (sin fecha, hasta que empieza). Las devoluciones se coordinan fuera de
- * Minka según el texto del organizador.
+ * Runkay según el texto del organizador.
  */
 
 export interface CancellationPolicy {

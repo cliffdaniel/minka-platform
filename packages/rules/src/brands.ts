@@ -50,7 +50,7 @@ export const isBrandAccent = (value: unknown): value is BrandAccent =>
     typeof value === 'string' && (BRAND_ACCENTS as readonly string[]).includes(value);
 
 /**
- * Slugs no brand can take: they are (or will be) paths and subdomains of Minka itself. Brand
+ * Slugs no brand can take: they are (or will be) paths and subdomains of Runkay itself. Brand
  * subdomains (block G) use the same list, so a brand can never shadow `api.<domain>` or similar.
  */
 export const RESERVED_BRAND_SLUGS: readonly string[] = [
@@ -166,5 +166,5 @@ export const normalizeWebsite = (value: string) => {
     return `${match[1].toLowerCase()}://${host}${match[3] ?? ''}${match[4] ?? ''}`;
 };
 
-/** The CSS variable of an accent token (web): `var(--minka-color-sky)`. */
-export const brandAccentVar = (accent: BrandAccent) => `var(--minka-color-${accent})`;
+/** The CSS variable of an accent token (web): `var(--runkay-color-sky)`. */
+export const brandAccentVar = (accent: BrandAccent) => `var(--runkay-color-${accent})`;

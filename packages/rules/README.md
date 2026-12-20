@@ -1,4 +1,4 @@
-# @minka/rules
+# @runkay/rules
 
 Reglas compartidas de Runkay (antes Minka). Las importan la API (`runkay-backend`), web (`runkay-web`) y mobile (`runkay-mobile`), así validan y responden exactamente igual.
 
@@ -12,12 +12,12 @@ Reglas compartidas de Runkay (antes Minka). Las importan la API (`runkay-backend
 ## Uso
 
 ```ts
-import { contactFieldError, normalizeWhatsapp } from '@minka/rules';
+import { contactFieldError, normalizeWhatsapp } from '@runkay/rules';
 ```
 
 ## Desarrollo
 
 - `npm ci` en la raíz compila el paquete (`postinstall`).
-- Después de editarlo, `npm run build -w @minka/rules` o `npm run verify` en la raíz; Turborepo lo compila antes que las apps.
-- Pruebas: `npm test -w @minka/rules` (`node:test` sobre la salida de `tsc`).
+- Después de editarlo, `npm run build -w @runkay/rules` o `npm run verify` en la raíz; Turborepo lo compila antes que las apps.
+- Pruebas: `npm test -w @runkay/rules` (`node:test` sobre la salida de `tsc`).
 - No usa APIs del navegador ni de Node (tampoco `URL`), para funcionar igual en React Native.

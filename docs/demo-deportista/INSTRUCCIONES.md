@@ -16,7 +16,7 @@ Este documento **es la aprobación del dueño** para todo lo que lista. La regla
 4. **Siguen vigentes** todas las reglas de `AGENTS.md` y `CONTRIBUTING.md`, con estas precisiones:
    - Push y merge **sí** están autorizados para este trabajo. **Nunca** `push --force`, `reset --hard`, `clean`, ni reescribir historia publicada.
    - Migraciones versionadas y no destructivas, registradas en `migrations.ts`; `test/migrations.e2e-spec.ts` y `npm run db:check` deben pasar.
-   - Reglas compartidas (edades, tallas, estados, dinero) en `@minka/rules` con pruebas.
+   - Reglas compartidas (edades, tallas, estados, dinero) en `@runkay/rules` con pruebas.
    - Diseño del home v4 y del Design System: componentes del catálogo, tokens, nada oscuro, sin mayúsculas gigantes. Componentes nuevos con su historia de Storybook.
    - Textos en español e inclusivos: ningún texto global se limita a un deporte ni a una ciudad.
    - Sin secretos en Git. Sin datos personales reales en el seed.
@@ -43,7 +43,7 @@ Hoy nada de la beta está en `main`/`master`: hay pull requests abiertos y apila
 Hoy el deportista solo tiene «Mi cuenta» con nombre, correo y contraseña. Construye su perfil completo.
 
 1. **Entidad `AthleteProfile`** (uno por persona deportista, sea titular de cuenta o menor a cargo; ver fase 2), con secciones:
-   - **Básicos y documento:** nombres, apellidos, tipo y número de documento (DNI, CE, pasaporte; reglas en `@minka/rules`), fecha de nacimiento, sexo (femenino, masculino, prefiero no decir; para categorías), celular, región, provincia y distrito del Perú (lista fija en `@minka/rules`), país si no reside en Perú.
+   - **Básicos y documento:** nombres, apellidos, tipo y número de documento (DNI, CE, pasaporte; reglas en `@runkay/rules`), fecha de nacimiento, sexo (femenino, masculino, prefiero no decir; para categorías), celular, región, provincia y distrito del Perú (lista fija en `@runkay/rules`), país si no reside en Perú.
    - **Deportivos:** disciplinas que practica (catálogo de la visión: running y atletismo, trail, ciclismo, natación, multideporte, fitness competitivo, recreación; lista abierta), nivel por disciplina (empezando, intermedio, avanzado, élite), club o equipo (texto libre por ahora: clubes como entidad no entran en la demo), marcas personales (disciplina, distancia, tiempo, fecha, evento opcional, enlace opcional).
    - **Kit:** talla de polo (XS a XXL, más tallas de niño 4, 6, 8, 10, 12, 14), talla de zapatilla opcional.
    - **Emergencia:** nombre, parentesco y celular del contacto de emergencia (obligatorio para inscribirse).
@@ -61,7 +61,7 @@ Decisión del dueño: **un menor de 18 años no tiene cuenta propia.** Lo gestio
 
 1. En «Mi perfil», sección **«Personas a mi cargo»**: agregar, editar y quitar menores. Cada menor tiene su `AthleteProfile` (mismos campos que un adulto, sin correo ni contraseña).
 2. **Relación apoderado–menor** con: tipo (madre, padre, tutor legal, otro apoderado autorizado), fecha y versión del consentimiento. Al agregar un menor, el adulto marca una declaración obligatoria: que es su padre, madre o tutor legal, o que tiene autorización de ellos, y que acepta el tratamiento de los datos del menor según la política de privacidad (texto versionado, como el consentimiento del Bloque D1).
-3. **Reglas** (en `@minka/rules`, con pruebas):
+3. **Reglas** (en `@runkay/rules`, con pruebas):
    - Solo se agrega como menor a quien tiene menos de 18 años según su fecha de nacimiento.
    - Un menor puede tener más de un apoderado: el apoderado principal invita a otro adulto por correo (reutiliza el patrón de invitación). Cada apoderado ve y gestiona al menor; solo el principal puede quitar a otro apoderado.
    - Un mismo documento no puede registrarse dos veces como menor: si ya existe, se pide al apoderado actual que invite.
@@ -83,7 +83,7 @@ Hoy la inscripción es de una persona, con datos escritos a mano y `userId` igua
    3. Revisar los datos prellenados desde el perfil (editables) y completar lo que falte.
    4. Aceptar las condiciones del evento y, por cada menor, la **autorización del apoderado** para que participe (texto del organizador o uno por defecto, versionado).
    5. Resumen con total en soles y pago (fase 4).
-3. **Restricciones por edad en el evento:** agrega a cada modalidad (y a cada categoría si el evento las tiene) edad mínima y máxima opcionales, calculadas al día del evento, y la marca «admite menores». El organizador las edita en su formulario. Valida en backend y en web con la misma regla de `@minka/rules`.
+3. **Restricciones por edad en el evento:** agrega a cada modalidad (y a cada categoría si el evento las tiene) edad mínima y máxima opcionales, calculadas al día del evento, y la marca «admite menores». El organizador las edita en su formulario. Valida en backend y en web con la misma regla de `@runkay/rules`.
 4. Todo en una sola **orden de inscripción** (`RegistrationOrder`) con varias inscripciones y un total. Los cupos se descuentan con la misma protección contra concurrencia que ya existe; si un cupo se acaba a mitad del flujo, se informa y se puede quitar a ese participante.
 5. Gratis: confirmada al instante. Con precio: pendiente hasta confirmar el pago.
 
@@ -127,7 +127,7 @@ Decisión del dueño: en la demo se paga por Yape directo al organizador, sin pa
 
 ## 8. Fase 7 (P1): pasaporte deportivo y fotos
 
-1. **Pasaporte** (`/dashboard/pasaporte` y uno por cada menor dentro de la cuenta del apoderado): eventos en los que participó, resultados con su fuente, marcas personales, disciplinas, fotos compradas y **logros** sencillos calculados (primer evento, 3 disciplinas distintas, 5 eventos, primera media maratón, mejora de marca personal, etc.; definidos en `@minka/rules`).
+1. **Pasaporte** (`/dashboard/pasaporte` y uno por cada menor dentro de la cuenta del apoderado): eventos en los que participó, resultados con su fuente, marcas personales, disciplinas, fotos compradas y **logros** sencillos calculados (primer evento, 3 disciplinas distintas, 5 eventos, primera media maratón, mejora de marca personal, etc.; definidos en `@runkay/rules`).
 2. **Pasaporte público opcional, solo adultos** (`/deportistas/{slug}`): nombre, disciplinas, club, historial y logros. Nunca documento, edad exacta, celular, salud, menores a cargo ni ubicación precisa. Apagado por defecto.
 3. **Mis fotos:** desde cada inscripción con dorsal, botón «Buscar mis fotos» que abre la galería del evento filtrada por ese dorsal. Las fotos compradas aparecen en el pasaporte. Las fotos de un menor solo las ve su apoderado.
 
@@ -181,7 +181,7 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 
 - **Integrado** en `main`/`master` con merge commit: [minka-backend#6](https://github.com/cliffdaniel/minka-backend/pull/6) (merge `b5e271ef`), [minka-web#11](https://github.com/cliffdaniel/minka-web/pull/11) (merge `72541f3`) y [minka-platform#13](https://github.com/cliffdaniel/minka-platform/pull/13) (reglas compartidas, documentación y referencias a esos merges). Mobile sin cambios.
 - **Fase 1 (P0):** perfil de deportista por secciones con indicador de avance, bienvenida en 3 pasos con «Completar después» y oferta de agregar hijos, datos del perfil que llenan la inscripción con la casilla para guardar cambios, salud opcional con consentimiento aparte. Swagger y migración `CreateAthleteProfiles1795583000000`.
-- **Fase 2 (P0):** menores sin cuenta a cargo de su apoderado, «Personas a mi cargo», relación y declaración versionada, reglas en `@minka/rules`, varios apoderados invitados por correo, el principal quita a otros, documento repetido → 409 que pide la invitación, menores nunca públicos ni con correos. E2E de un padre con hijos de 9 y 15 años (`athlete-registrations`). Cumplir 18: aviso en la ficha (el traspaso es P1).
+- **Fase 2 (P0):** menores sin cuenta a cargo de su apoderado, «Personas a mi cargo», relación y declaración versionada, reglas en `@runkay/rules`, varios apoderados invitados por correo, el principal quita a otros, documento repetido → 409 que pide la invitación, menores nunca públicos ni con correos. E2E de un padre con hijos de 9 y 15 años (`athlete-registrations`). Cumplir 18: aviso en la ficha (el traspaso es P1).
 - **Fase 3 (P0):** `participantProfileId` separado de quien inscribe (sin migración destructiva), asistente Quiénes → Datos → Modalidad → Condiciones → Resumen, modalidad por participante filtrada por edad y sexo el día del evento, edades mínima y máxima editables por el organizador, autorización del apoderado por menor, una orden con total, cupos con el evento bloqueado, gratis confirmada. «Otra persona» (3b, P1) no se muestra.
 - **Fase 4 (P0):** captura de Yape (JPEG, PNG o WebP hasta 5 MB, privada, número de operación opcional) → «Pago en revisión»; el organizador confirma o rechaza con motivo, agrupado por orden; correos por `MailSender`.
 - **Fase 5 (P0):** Mis inscripciones, QR con código opaco, `.ics`, «Cerca de mí» por región del perfil, «Para mis hijos», orden por fecha, guardar eventos y «Guardados». P1 pendientes: página de kits, dorsales, cancelar, recordatorios; P2: ceder cupo.
@@ -190,12 +190,12 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 - **Verificación:** `npm run verify` 14/14; e2e del backend 49/49 (17 suites) en base desechable y `db:check` sin diferencias; `npm run test:stories` 757/757; Playwright de la web 5/5 (1 opcional saltado) y guion 6/6; pantallas revisadas a 390 y 1440 px; CI de minka-platform#13 en verde.
 - **Revisión:** `/code-review` antes del push encontró y se corrigió: el formulario corto asociaba a otra persona al perfil del titular; la vista de emergencia mostraba el contacto del perfil en lugar del de la inscripción; confirmar una orden no era atómico; la migración podía darle al titular el documento de un hijo y su reversión fallaba a medias; un nombre `null` se guardaba como «null»; el celular se exigía por la edad de hoy y no la del evento.
 - **Arreglos vistos al recorrer la demo en el celular:** `next dev` bloqueaba sus recursos al entrar por la IP de la red (ningún botón respondía); la estrella de guardar quedaba debajo del enlace de la tarjeta; el `Stepper` partía las etiquetas letra por letra; la tabla de inscritos permitía confirmar una inscripción de una orden sin revisar la captura.
-- **Pendientes:** P1 de las fases 2 a 5 (kits, dorsales, cancelar, recordatorios, otro adulto, edición por el organizador de cancelación, devoluciones y autorización, traspaso al cumplir 18), fases 6 (resultados) y 7 (pasaporte y fotos), P2 (ceder cupo). Unificar las regiones de la web y de `@minka/rules`. `npm run demo -- --prod` sigue sin probar (la cookie `Secure` impide entrar por `http://IP`).
+- **Pendientes:** P1 de las fases 2 a 5 (kits, dorsales, cancelar, recordatorios, otro adulto, edición por el organizador de cancelación, devoluciones y autorización, traspaso al cumplir 18), fases 6 (resultados) y 7 (pasaporte y fotos), P2 (ceder cupo). Unificar las regiones de la web y de `@runkay/rules`. `npm run demo -- --prod` sigue sin probar (la cookie `Secure` impide entrar por `http://IP`).
 - **Supuestos:** en DECISIONES.md (2026-12-15 y 2026-12-16).
 
 ### Fase 5 (P1): entrega de kits y dorsales (2026-12-16, cerrada)
 
-- **Integrado** con merge commit: [minka-backend#7](https://github.com/cliffdaniel/minka-backend/pull/7) (merge `61c716ad`), [minka-web#12](https://github.com/cliffdaniel/minka-web/pull/12) (merge `72ad45d`) y [minka-platform#14](https://github.com/cliffdaniel/minka-platform/pull/14) (`kits.ts` en `@minka/rules`, documentación y referencias). Mobile sin cambios.
+- **Integrado** con merge commit: [minka-backend#7](https://github.com/cliffdaniel/minka-backend/pull/7) (merge `61c716ad`), [minka-web#12](https://github.com/cliffdaniel/minka-web/pull/12) (merge `72ad45d`) y [minka-platform#14](https://github.com/cliffdaniel/minka-platform/pull/14) (`kits.ts` en `@runkay/rules`, documentación y referencias). Mobile sin cambios.
 - **Hecho:** `/dashboard/eventos/{id}/kits` (enlace «Kits y dorsales» en Inscritos): el QR abre la página con el código, o se escribe el código que «Mis inscripciones» muestra bajo el QR; tarjeta con solo nombre, modalidad, categoría, talla y dorsal; «Marcar kit entregado» una vez, con quién, a quién y cuándo. Dorsales numerados en bloque por modalidad desde un número (saltando los usados) o uno por uno, únicos entre las inscripciones activas del evento; se ven en «Mis inscripciones», y en eventos pasados «Buscar mis fotos» abre la galería filtrada por dorsal. Migración `AddRegistrationBibUnique1795584000000`.
 - **Verificación:** `npm run verify` 14/14; e2e del backend 51/51 (18 suites) y `db:check` sin diferencias; historias 764/764; guion de la demo 7/7 (pasos 1 a 8 y 11) a 390×844 con capturas a 390 y 1440; CI de minka-platform#14 en verde.
 - **Revisión:** `/code-review` encontró y se corrigió: el dorsal de una inscripción cancelada quedaba ocupado para siempre; los dorsales antiguos sin normalizar podían repetirse (`08` y `8`); un dorsal manual durante la numeración en bloque terminaba en 500; la búsqueda por dorsal de la lista no normalizaba; faltaban errores en Swagger.
@@ -204,7 +204,7 @@ Anota aquí, al cerrar cada fase: fecha y hora, qué se integró, PR y merge, ve
 
 ### Fase 5 (P1): cancelar la inscripción (2026-12-16, cerrada)
 
-- **Integrado** con merge commit: [minka-backend#8](https://github.com/cliffdaniel/minka-backend/pull/8) (merge `1ee2fda0`), [minka-web#13](https://github.com/cliffdaniel/minka-web/pull/13) (merge `b6b517b`) y [minka-platform#15](https://github.com/cliffdaniel/minka-platform/pull/15) (`cancellations.ts` en `@minka/rules`, documentación y referencias). Mobile sin cambios.
+- **Integrado** con merge commit: [minka-backend#8](https://github.com/cliffdaniel/minka-backend/pull/8) (merge `1ee2fda0`), [minka-web#13](https://github.com/cliffdaniel/minka-web/pull/13) (merge `b6b517b`) y [minka-platform#15](https://github.com/cliffdaniel/minka-platform/pull/15) (`cancellations.ts` en `@runkay/rules`, documentación y referencias). Mobile sin cambios.
 - **Hecho:** el organizador decide en el formulario del evento si se permite cancelar, hasta qué fecha y hora (no después del inicio) y la política de devoluciones (texto libre; Minka no devuelve dinero). Quien inscribió cancela desde «Mis inscripciones» con un diálogo que muestra la política; no se puede con el kit entregado, con el pago en revisión, fuera de plazo ni si el evento no lo permite. Al cancelar baja el total de la orden pendiente o rechazada y, si no queda nadie, la orden queda cancelada; el QR solo se muestra en inscripciones confirmadas.
 - **Verificación:** `npm run verify` 14/14; backend 312/312 y e2e 52/52 (18 suites) en base desechable; Vitest 241; historias 765/765; guion de la demo 7/7 (el paso 7 abre el diálogo de cancelación) con capturas a 390 y 1440; CI de minka-platform#15 en verde.
 - **Revisión:** `/code-review` encontró y se corrigió: el total de una orden en revisión cambiaba al cancelar; el QR seguía visible en canceladas; carrera entre cancelar y entregar el kit (ahora en la misma transacción); el plazo se comparaba con la fecha de la modalidad y no con la del evento; saltos de línea `\r\n` en la política; el contrato para Mobile en HANDOFF.

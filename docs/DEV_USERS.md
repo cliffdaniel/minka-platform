@@ -8,10 +8,11 @@ Con una base nueva, **ninguna**, salvo que definas `MINKA_ADMIN_PASSWORD`:
 
 | Correo | Rol | Cuándo existe |
 | --- | --- | --- |
-| `admin@minka.test` (o `MINKA_ADMIN_EMAIL`) | `super_admin` | Solo si `MINKA_ADMIN_PASSWORD` está definida al arrancar el backend. Su contraseña es ese valor (de 12 caracteres a 72 bytes UTF-8). |
+| `admin@runkay.test` (o `MINKA_ADMIN_EMAIL`) | `super_admin` | Solo si `MINKA_ADMIN_PASSWORD` está definida al arrancar el backend. Su contraseña es ese valor (de 12 caracteres a 72 bytes UTF-8). |
 
 - El backend crea esa cuenta al arrancar (`runkay-backend/src/seed/seed.service.ts`). Si la variable está vacía, que es lo predeterminado en `docker-compose.yml`, no crea nada.
 - Si la cuenta ya existe, el arranque no cambia su contraseña. Solo reemplaza la contraseña antigua por defecto, si todavía la tiene.
+- Before the internal rename (December 2026) the seeded accounts used `@minka.test`. Starting the backend moves `admin@minka.test` to `admin@runkay.test` (only while `MINKA_ADMIN_EMAIL` is empty, so the default applies), and re-running the demo seed moves every `…@minka.test` demo account to the same name at `@runkay.test`, in place (same id, profile and data), as long as the new email does not exist yet in any case. The rows that keep the email as text move with it: photo order buyers, guardian invitations, profile claims, registration transfers, event staff and contact emails (`runkay-backend/src/seed/renamed-seed-email.ts`). Re-seeding never duplicates accounts.
 - Las demás cuentas se crean desde las apps: `POST /api/auth/register` crea una cuenta de deportista (`athlete`) y el super administrador crea organizadores con `POST /api/users/organizers`.
 
 ```sh
@@ -51,29 +52,29 @@ La contraseña de todas es el valor de `MINKA_SEED_PASSWORD` que usaste al corre
 
 | Correo | Rol | Organización | Región | Perfil |
 | --- | --- | --- | --- | --- |
-| `lucia.organizadora@minka.test` | `organizer` | Lima Corre Club | Lima | Completo |
-| `mateo.organizador@minka.test` | `organizer` | Andes Trail Cusco | Cusco | Completo |
-| `rosa.organizadora@minka.test` | `organizer` | Piura Tri Team | Piura | Incompleto: sin descripción ni logo |
-| `diego.organizador@minka.test` | `organizer` | Misti Multideporte | Arequipa | Incompleto: sin contacto |
-| `carla.organizadora@minka.test` | `organizer` | Trujillo Runners | Trujillo | Completo |
-| `renzo.organizador@minka.test` | `organizer` | Pedal Sur Arequipa | Arequipa | Completo |
-| `milagros.organizadora@minka.test` | `organizer` | Club Aguas Abiertas Pacífico | Lima | Completo |
-| `gonzalo.organizador@minka.test` | `organizer` | TriNorte Chiclayo | Chiclayo | Completo |
-| `patricia.organizadora@minka.test` | `organizer` | Huancayo Corre | Huancayo | Incompleto: sin logo |
-| `andres.organizador@minka.test` | `organizer` | Selva Bike Tarapoto | Tarapoto | Completo |
-| `fiorella.organizadora@minka.test` | `organizer` | Ica Desert Sports | Ica | Completo |
-| `julio.organizador@minka.test` | `organizer` | Altiplano Running Puno | Puno | Incompleto: sin contacto |
-| `daniela.organizadora@minka.test` | `organizer` | Costa Verde Triatlón | Lima | Completo |
-| `miguel.organizador@minka.test` | `organizer` | Ciclismo Cajamarca | Cajamarca | Completo |
-| `sofia.organizadora@minka.test` | `organizer` | Nado Libre Tacna | Tacna | Completo |
-| `hector.organizador@minka.test` | `organizer` | Amazonía Multisport | Iquitos | Completo |
-| `karina.organizadora@minka.test` | `organizer` | Ayacucho Runners | Ayacucho | Completo |
-| `luis.organizador@minka.test` | `organizer` | Chimbote Tri & Bike | Chimbote | Incompleto: sin descripción |
-| `veronica.organizadora@minka.test` | `organizer` | Moquegua Endurance | Moquegua | Completo |
-| `oscar.organizador@minka.test` | `organizer` | Tumbes Playa Sport | Tumbes | Completo |
-| `natalia.organizadora@minka.test` | `organizer` | Huánuco Sport Events | Huánuco | Completo |
-| `ana.deportista@minka.test` | `athlete` (Deportista) | — | Lima | — |
-| `jorge.deportista@minka.test` | `athlete` (Deportista) | — | Cusco | — |
-| `valeria.deportista@minka.test` | `athlete` (Deportista) | — | Chiclayo | — |
+| `lucia.organizadora@runkay.test` | `organizer` | Lima Corre Club | Lima | Completo |
+| `mateo.organizador@runkay.test` | `organizer` | Andes Trail Cusco | Cusco | Completo |
+| `rosa.organizadora@runkay.test` | `organizer` | Piura Tri Team | Piura | Incompleto: sin descripción ni logo |
+| `diego.organizador@runkay.test` | `organizer` | Misti Multideporte | Arequipa | Incompleto: sin contacto |
+| `carla.organizadora@runkay.test` | `organizer` | Trujillo Runners | Trujillo | Completo |
+| `renzo.organizador@runkay.test` | `organizer` | Pedal Sur Arequipa | Arequipa | Completo |
+| `milagros.organizadora@runkay.test` | `organizer` | Club Aguas Abiertas Pacífico | Lima | Completo |
+| `gonzalo.organizador@runkay.test` | `organizer` | TriNorte Chiclayo | Chiclayo | Completo |
+| `patricia.organizadora@runkay.test` | `organizer` | Huancayo Corre | Huancayo | Incompleto: sin logo |
+| `andres.organizador@runkay.test` | `organizer` | Selva Bike Tarapoto | Tarapoto | Completo |
+| `fiorella.organizadora@runkay.test` | `organizer` | Ica Desert Sports | Ica | Completo |
+| `julio.organizador@runkay.test` | `organizer` | Altiplano Running Puno | Puno | Incompleto: sin contacto |
+| `daniela.organizadora@runkay.test` | `organizer` | Costa Verde Triatlón | Lima | Completo |
+| `miguel.organizador@runkay.test` | `organizer` | Ciclismo Cajamarca | Cajamarca | Completo |
+| `sofia.organizadora@runkay.test` | `organizer` | Nado Libre Tacna | Tacna | Completo |
+| `hector.organizador@runkay.test` | `organizer` | Amazonía Multisport | Iquitos | Completo |
+| `karina.organizadora@runkay.test` | `organizer` | Ayacucho Runners | Ayacucho | Completo |
+| `luis.organizador@runkay.test` | `organizer` | Chimbote Tri & Bike | Chimbote | Incompleto: sin descripción |
+| `veronica.organizadora@runkay.test` | `organizer` | Moquegua Endurance | Moquegua | Completo |
+| `oscar.organizador@runkay.test` | `organizer` | Tumbes Playa Sport | Tumbes | Completo |
+| `natalia.organizadora@runkay.test` | `organizer` | Huánuco Sport Events | Huánuco | Completo |
+| `ana.deportista@runkay.test` | `athlete` (Deportista) | — | Lima | — |
+| `jorge.deportista@runkay.test` | `athlete` (Deportista) | — | Cusco | — |
+| `valeria.deportista@runkay.test` | `athlete` (Deportista) | — | Chiclayo | — |
 
-Los cuatro primeros organizadores tienen eventos de running, atletismo, trail, ciclismo, triatlón, duatlón, natación y fitness. Los otros 17 (`runkay-backend/src/seed/demo-catalog.ts`) tienen de 5 a 7 eventos cada uno de running, ciclismo, natación y triatlón en más de 40 ciudades. Cada evento tiene varias distancias (5K a 42K, contrarreloj a gran fondo, 500 m a 10 km, súper sprint a larga distancia) y cada distancia sus categorías: por edad (Juvenil 16-19, Máster 40-49, Ultramáster 60+…), Novel, Élite, Adaptada, infantiles, relevos y, en algunas, separadas en varones y damas. El script no crea super administradores: para ver el panel de super administrador, usa `admin@minka.test` (o el correo de `MINKA_ADMIN_EMAIL`).
+Los cuatro primeros organizadores tienen eventos de running, atletismo, trail, ciclismo, triatlón, duatlón, natación y fitness. Los otros 17 (`runkay-backend/src/seed/demo-catalog.ts`) tienen de 5 a 7 eventos cada uno de running, ciclismo, natación y triatlón en más de 40 ciudades. Cada evento tiene varias distancias (5K a 42K, contrarreloj a gran fondo, 500 m a 10 km, súper sprint a larga distancia) y cada distancia sus categorías: por edad (Juvenil 16-19, Máster 40-49, Ultramáster 60+…), Novel, Élite, Adaptada, infantiles, relevos y, en algunas, separadas en varones y damas. El script no crea super administradores: para ver el panel de super administrador, usa `admin@runkay.test` (o el correo de `MINKA_ADMIN_EMAIL`).

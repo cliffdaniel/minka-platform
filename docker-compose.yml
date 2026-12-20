@@ -109,7 +109,7 @@ services:
       MINKA_META_WA_TEMPLATE: ${MINKA_META_WA_TEMPLATE:-}
       MINKA_META_WA_TEMPLATE_LANG: ${MINKA_META_WA_TEMPLATE_LANG:-}
       MINKA_META_GRAPH_VERSION: ${MINKA_META_GRAPH_VERSION:-}
-      # Tope de gasto de los códigos (los paga Minka) y su tarifa estimada.
+      # Tope de gasto de los códigos (los paga Runkay) y su tarifa estimada.
       MINKA_PHONE_CODE_DAILY_LIMIT: ${MINKA_PHONE_CODE_DAILY_LIMIT:-}
       MINKA_PHONE_CODE_COST_PEN: ${MINKA_PHONE_CODE_COST_PEN:-}
       MINKA_PAYMENT_PROOF_READER: ${MINKA_PAYMENT_PROOF_READER:-}

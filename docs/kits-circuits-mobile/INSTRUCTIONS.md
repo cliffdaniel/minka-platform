@@ -33,7 +33,7 @@ Only **text that end users see in the app** stays in **Spanish**. Quoted UI stri
    - Never `push --force`, `reset --hard` or `clean`. Do not promote anything to the online beta: promotion stays a manual step for the owner.
 4. **Repo rules.** All rules in `AGENTS.md` still apply:
    - non-destructive, registered migrations;
-   - shared rules in `@minka/rules` with tests;
+   - shared rules in `@runkay/rules` with tests;
    - Design System components and tokens, with stories and inventory;
    - Swagger and `FEATURES.md` up to date;
    - secrets only in environment variables;
@@ -69,7 +69,7 @@ Today only the event's organizer or a super admin can open `/dashboard/eventos/{
 - **Invitations:**
   - They expire after 7 days and can be resent or cancelled.
   - The same person can be staff on several events.
-  - Limit: 50 staff per event, with the rule and its test in `@minka/rules`.
+  - Limit: 50 staff per event, with the rule and its test in `@runkay/rules`.
 - **Revoking (ESC-09):**
   - «Quitar acceso» ends the permission immediately for future actions.
   - Deliveries already made keep the name of who made them.
@@ -124,7 +124,7 @@ A circuit is a series of events with a shared ranking, like Perú Trail Series (
   - its **stages**: existing events of that same organizer, ordered, each optionally marked as «Final»;
   - a status: draft or published.
 - **Categories of the standings.** Each circuit defines its **standings groups**: a distance band or modality name plus a category, for example «24K · General», «24K · Damas 30-39». Each stage maps its modalities and categories to those groups. The organizer chooses the mapping on screen, with suggestions by name.
-- **Points rules** (configurable per circuit, with rules and tests in `@minka/rules`):
+- **Points rules** (configurable per circuit, with rules and tests in `@runkay/rules`):
   - a points table by position (default: 100, 90, 80, 72, 65, 59, 54, 50, 46, 43, then −2 per place down to a minimum of 1 for finishers);
   - the final can count double (on by default when a stage is marked «Final»);
   - optionally, only the best N stages count (default: all);
@@ -196,7 +196,7 @@ On events with minors, an album can turn on **«Búsqueda por selfie solo para a
 - **Notice:** the selfie notice and the album panel explain all this in plain Spanish.
 - **Costs:**
   - Each photo costs one more call (detection plus indexing) and counts twice against the monthly cap (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`). Show that in the super admin estimate.
-  - Add `MINKA_ADULT_SELFIE_MIN_AGE` (default 21), with the rule and its test in `@minka/rules`.
+  - Add `MINKA_ADULT_SELFIE_MIN_AGE` (default 21), with the rule and its test in `@runkay/rules`.
 - **Legal:** update the drafts in `docs/legal/busqueda-por-selfie.md` and mark them «Pendiente de revisión legal». Add the item to `OWNER_TODO.md` for the lawyer: detecting minors' faces, even only to discard them, is processing of sensitive data.
 - **Tests:**
   - with the fake adapter: minor faces never indexed;
@@ -215,7 +215,7 @@ The demo ran in the phone's browser because the app is behind. Bring the app to 
 1. **Athlete profile and minors:**
    - profile and documents;
    - persons in their care (add a minor, guardian invitations);
-   - the same rules from `@minka/rules`.
+   - the same rules from `@runkay/rules`.
 2. **Registration:**
    - the «Quiénes» step (Yo, minors, another adult, never preselecting «Yo» when the account has minors);
    - modality and category;
@@ -371,9 +371,9 @@ When closing each block, record:
 
 ### Block D step 4, document signing (mobile): merged (2026-12-19)
 
-- **Merged:** cliffdaniel/minka-mobile#12 (merge `00b66f0`), then the platform PR with the reference, the root `package-lock.json`, the `@minka/rules` change and these notes. No backend change.
+- **Merged:** cliffdaniel/minka-mobile#12 (merge `00b66f0`), then the platform PR with the reference, the root `package-lock.json`, the `@runkay/rules` change and these notes. No backend change.
 - **What:** the «Firmar» screen (port of web's `DocumentSigningFlow`): the PDF (first page in the screen, every page full screen), «Leí el documento completo», who signs, «Dibujar» with a finger in a `Dialog` or «Escribir mi nombre», the email code with resend, «Firmaste…», «Documentos firmados» with «Descargar» and «Verificar» (opens web's `/verificar/<code>`); «Falta firmar» and the signed list in «Mis inscripciones». Same payload as web.
-- **Rules:** `deviceSummary` reads the app's user agent `MinkaApp (Android N)` / `MinkaApp (iPhone; iOS x)` as «App de Minka en Android / iOS» in the signature evidence (+2 assertions).
+- **Rules:** `deviceSummary` reads the app's user agent `RunkayApp (Android N)` / `RunkayApp (iPhone; iOS x)` as «App de Minka en Android / iOS» in the signature evidence (+2 assertions).
 - **New dependencies:** `react-native-pdf` 7.0.5 and `react-native-blob-util` 1.2.0 (MIT, native). The finger pad needs none (`react-native-svg` plus a small PNG encoder). The library's storage permissions are capped at Android 9 (`maxSdkVersion="28"`, used only to save to «Descargas» there) and `READ_EXTERNAL_STORAGE` / `DOWNLOAD_WITHOUT_NOTIFICATION` are removed in the app manifest (checked in the merged manifest).
 - **Verification:** mobile lint, typecheck, jest `--runInBand` 29 suites / 679 tests; rules 279/279. Emulator: Martín with Valeria on «Evento de demostración», «Falta firmar», the PDF, a finger signature, the email code (read from the local mail log without printing it), two signed copies, the evidence «App de Minka en Android», downloads to «Descargas». 15 screenshots in `docs/beta-launch/screenshots/mobile/step-4/` (git-ignored). Orders, signatures, codes, signed PDFs and downloads were removed afterwards; the demo PDF was restored with the same checksum.
 - **`/code-review` (high), five findings fixed:** a stroke starting on the placeholder was measured from the wrong origin; tapping the selected method cleared the signature; the PDF could not scroll inside the page on Android (now a first-page preview that opens full screen); the original PDF download handed the bearer token to the DownloadManager (now app cache plus MediaStore); iOS kept PDFs in `Documents` (now the cache).

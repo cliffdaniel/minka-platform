@@ -18,7 +18,7 @@ const declarations = (tokens) => {
         if (!prefix[group]) continue;
         lines.push(`    /* ${group} */`);
         for (const [name, value] of Object.entries(values)) {
-            lines.push(`    --minka-${prefix[group]}-${name}: ${value}${typeof value === 'number' ? (unit[group] ?? '') : ''};`);
+            lines.push(`    --runkay-${prefix[group]}-${name}: ${value}${typeof value === 'number' ? (unit[group] ?? '') : ''};`);
         }
     }
     return lines;
@@ -27,7 +27,7 @@ const declarations = (tokens) => {
 const write = (source, target, header) => {
     const lines = declarations(JSON.parse(readFileSync(join(root, source), 'utf8')));
     writeFileSync(join(theme, target), `${header}\n:root {\n${lines.join('\n')}\n}\n`);
-    console.log(`${target}: ${lines.filter((line) => line.includes('--minka-')).length} tokens`);
+    console.log(`${target}: ${lines.filter((line) => line.includes('--runkay-')).length} tokens`);
 };
 
 write('docs/design-system/tokens.json', 'tokens.css', '/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.json. No editar a mano. */');

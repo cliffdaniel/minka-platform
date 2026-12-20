@@ -1,5 +1,5 @@
 /**
- * Topes de gasto de los servicios que paga Minka: los códigos por WhatsApp (Meta cobra cada uno) y
+ * Topes de gasto de los servicios que paga Runkay: los códigos por WhatsApp (Meta cobra cada uno) y
  * las imágenes que analiza la búsqueda por selfie (Rekognition cobra cada una). La API los aplica y
  * avisa al super administrador; la web muestra lo usado en el mes y el costo estimado. Los costos
  * son una estimación con la tarifa que fija cada variable, no lo que factura el proveedor.
@@ -53,7 +53,7 @@ export const usageMonth = (at: Date | number | string) => limaMonthKey(at);
 export const PHONE_CODE_DAILY_LIMIT_ENV = 'MINKA_PHONE_CODE_DAILY_LIMIT';
 export const PHONE_CODE_COST_ENV = 'MINKA_PHONE_CODE_COST_PEN';
 
-/** Códigos por día, en total, para todo Minka (decisión del dueño del 2026-12-17). */
+/** Códigos por día, en total, para todo Runkay (decisión del dueño del 2026-12-17). */
 export const DEFAULT_PHONE_CODE_DAILY_LIMIT = 300;
 
 /** Tarifa de Meta por código de autenticación en el Perú desde el 1 de octubre de 2026, en soles (aproximada). */
@@ -80,7 +80,7 @@ export const FACE_IMAGE_MONTHLY_LIMIT_ENV = 'MINKA_FACE_MONTHLY_IMAGE_LIMIT';
 export const FACE_IMAGE_COST_ENV = 'MINKA_FACE_COST_USD';
 
 /**
- * Imágenes por mes calendario de Lima, en total para todo Minka: cada foto analizada y cada selfie
+ * Imágenes por mes calendario de Lima, en total para todo Runkay: cada foto analizada y cada selfie
  * buscada es una imagen para Rekognition (decisión del dueño del 2026-12-17).
  */
 export const DEFAULT_FACE_IMAGE_MONTHLY_LIMIT = 5000;
@@ -124,7 +124,7 @@ export const faceImageLimitAlert = (percent: FaceImageAlertPercent, limit: numbe
 export const WHATSAPP_NOTICE_DAILY_LIMIT_ENV = 'MINKA_WHATSAPP_NOTICE_DAILY_LIMIT';
 export const WHATSAPP_NOTICE_COST_ENV = 'MINKA_WHATSAPP_NOTICE_COST_PEN';
 
-/** Notices per Lima day for all of Minka, separate from the sign-in code cap (owner, 2026-12-17). */
+/** Notices per Lima day for all of Runkay, separate from the sign-in code cap (owner, 2026-12-17). */
 export const DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT = 200;
 
 /** Meta's approximate rate per utility message in Perú, in soles. */

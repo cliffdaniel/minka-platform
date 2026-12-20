@@ -12,7 +12,7 @@ export DATABASE_URL="${BETA_DATABASE_URL:?Missing BETA_DATABASE_URL in .env.beta
 export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
 export MINKA_BIB_READER="${MINKA_BIB_READER:-rekognition}"
 export MINKA_FACE_SEARCH="${MINKA_FACE_SEARCH:-none}"
-npm run build -w @minka/rules >/dev/null
+npm run build -w @runkay/rules >/dev/null
 npm run build -w runkay-backend >/dev/null
 cd runkay-backend
 node dist/scripts/beta/import-album-photos.js "$@" --dir "$ROOT/imports/peru-trail-series"

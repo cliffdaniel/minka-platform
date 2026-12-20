@@ -45,7 +45,7 @@ export type WhatsAppNoticeContent =
     | { kind: 'event_reminder'; eventTitle: string; kitPickup: string | null; link: string }
     | { kind: 'photos_ready'; eventTitle: string; link: string };
 
-/** Longest text Minka puts in one variable (Meta allows more; a notice stays short). */
+/** Longest text Runkay puts in one variable (Meta allows more; a notice stays short). */
 export const WHATSAPP_NOTICE_VARIABLE_MAX = 300;
 
 /**

@@ -111,7 +111,7 @@ export interface BestTime {
     date: string;
 }
 
-/** El mejor tiempo en Minka por disciplina y distancia (solo modalidades que dicen su distancia). */
+/** El mejor tiempo en Runkay por disciplina y distancia (solo modalidades que dicen su distancia). */
 export const bestTimes = (entries: readonly PassportEntry[]): BestTime[] => {
     const best = new Map<string, BestTime>();
     byDate(entries).forEach((entry) => {
@@ -175,7 +175,7 @@ const nthDistinct = (entries: readonly PassportEntry[], goal: number, key: (entr
 
 /**
  * Mejora de marca: un tiempo que baja el mejor anterior en la misma disciplina y distancia, sea de
- * otro evento en Minka o una marca declarada en el perfil con fecha anterior.
+ * otro evento en Runkay o una marca declarada en el perfil con fecha anterior.
  */
 const firstPersonalBest = (entries: readonly PassportEntry[], declared: readonly DeclaredBest[]) => {
     const best = new Map<string, { ms: number; date: string }[]>();

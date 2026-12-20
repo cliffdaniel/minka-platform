@@ -83,7 +83,7 @@ export const buildPodiums = <T extends PodiumCandidate>(results: readonly T[]): 
     const general = (kind: Exclude<PodiumKind, 'category'>, rows: readonly T[]): Podium<T>[] =>
         rows.length ? [{ key: slug(podiumTitles[kind]), kind, title: podiumTitles[kind], category: null, places: podiumPlaces(rows, (row) => row.overallPosition) }] : [];
     // Damas and Varones only when every row has a sex: otherwise someone without one (a runner not
-    // in Minka, a CSV without «sexo») would vanish from the general podiums.
+    // in Runkay, a CSV without «sexo») would vanish from the general podiums.
     const bySex = results.every((row) => row.sex !== null);
     const generals = bySex
         ? [...general('female', results.filter((row) => row.sex === 'female')), ...general('male', results.filter((row) => row.sex === 'male'))]

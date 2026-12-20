@@ -40,7 +40,7 @@
 
         <figure class="diagram-panel">
             <div class="diagram-stage diagram-stage-flow" tabindex="0" role="region" aria-label="Diagrama del workspace">
-                <img src="recursos/workspace.svg" alt="El workspace runkay-platform tiene un lockfile único, turbo.json y .nvmrc. El paquete @minka/rules en packages/rules se compila primero y lo usan runkay-backend, runkay-web y runkay-mobile. Backend y web generan sus imágenes Docker con turbo prune.">
+                <img src="recursos/workspace.svg" alt="El workspace runkay-platform tiene un lockfile único, turbo.json y .nvmrc. El paquete @runkay/rules en packages/rules se compila primero y lo usan runkay-backend, runkay-web y runkay-mobile. Backend y web generan sus imágenes Docker con turbo prune.">
             </div>
             <figcaption class="diagram-links">
                 <a href="recursos/workspace.svg">Abrir a tamaño completo</a>
@@ -51,9 +51,9 @@
         <section class="notes" aria-labelledby="comandos">
             <h2 id="comandos">Instalar y verificar</h2>
             <ul>
-                <li><strong>Instalar.</strong> <code>npm ci</code> en la raíz, nunca dentro de una app. El <code>postinstall</code> compila <code>@minka/rules</code>.</li>
-                <li><strong>Verificar.</strong> <code>npx turbo run lint typecheck test build</code>; una app sola con <code>--filter=runkay-backend</code>, <code>--filter=runkay-web</code> o <code>--filter=MinkaApp</code>.</li>
-                <li><strong>Reglas compartidas.</strong> RUC, WhatsApp, redes sociales y lo que falta del perfil viven solo en <code>packages/rules</code>; backend, web y mobile las importan desde <code>@minka/rules</code>.</li>
+                <li><strong>Instalar.</strong> <code>npm ci</code> en la raíz, nunca dentro de una app. El <code>postinstall</code> compila <code>@runkay/rules</code>.</li>
+                <li><strong>Verificar.</strong> <code>npx turbo run lint typecheck test build</code>; una app sola con <code>--filter=runkay-backend</code>, <code>--filter=runkay-web</code> o <code>--filter=RunkayApp</code>.</li>
+                <li><strong>Reglas compartidas.</strong> RUC, WhatsApp, redes sociales y lo que falta del perfil viven solo en <code>packages/rules</code>; backend, web y mobile las importan desde <code>@runkay/rules</code>.</li>
                 <li><strong>Docker.</strong> Las imágenes se construyen desde la raíz: cada Dockerfile usa <code>turbo prune --docker</code> y solo incluye lo que su app necesita.</li>
             </ul>
         </section>

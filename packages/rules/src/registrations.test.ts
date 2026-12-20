@@ -44,7 +44,7 @@ describe('modality sales', () => {
         assert.equal(registrationClosedReason(event, { price: 0, registrationDeadline: '2027-02-28T12:00:00Z' }, 0, now), 'closed');
         assert.equal(registrationClosedReason({ ...event, date: '2027-02-28T12:00:00Z' }, { price: 0 }, 0, now), 'closed');
         assert.equal(registrationClosedReason({ ...event, status: 'draft' }, modality, 0, now), 'not_open');
-        // An event that registers on its official site is closed in Minka whatever its modalities say.
+        // An event that registers on its official site is closed in Runkay whatever its modalities say.
         assert.equal(registrationClosedReason({ ...event, externalRegistration: true }, modality, 0, now), 'external');
         assert.equal(registrationClosedReason({ ...event, externalRegistration: true, status: 'draft' }, {}, 0, now), 'external');
         assert.equal(registrationClosedReason({ ...event, externalRegistration: false }, modality, 1, now), null);

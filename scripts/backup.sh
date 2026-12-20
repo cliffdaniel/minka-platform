@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Respaldo de Minka: la base PostgreSQL (formato custom de pg_dump) y los archivos subidos (logos y fotos).
+# Respaldo de Runkay: la base PostgreSQL (formato custom de pg_dump) y los archivos subidos (logos y fotos).
 #
 #   scripts/backup.sh [carpeta]          por defecto ./backups
 #

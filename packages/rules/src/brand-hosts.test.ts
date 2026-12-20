@@ -20,7 +20,7 @@ describe('brand root domain', () => {
     });
 
     it('refuses a URL, a port, a path or a wildcard, and stays off', () => {
-        for (const bad of ['https://runkay.pe', 'runkay.pe:3000', 'runkay.pe/', '*.runkay.pe', 'minka..pe', '-runkay.pe', 'mín ka.pe']) {
+        for (const bad of ['https://runkay.pe', 'runkay.pe:3000', 'runkay.pe/', '*.runkay.pe', 'runkay..pe', '-runkay.pe', 'mín ka.pe']) {
             assert.ok(brandRootDomainProblem(env(bad))?.startsWith(BRAND_ROOT_DOMAIN_ENV), bad);
             assert.equal(brandRootDomain(env(bad)), undefined, bad);
         }
