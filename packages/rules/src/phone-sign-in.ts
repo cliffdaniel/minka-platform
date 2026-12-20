@@ -3,6 +3,7 @@
  * comprueba los códigos) y en los formularios de web y mobile (que validan antes de enviar y
  * muestran los mensajes). El número es un celular peruano, igual que el WhatsApp del organizador.
  */
+import { BRAND_NAME } from './beta';
 import { normalizeWhatsapp } from './contact';
 import type { LegalAcceptanceContext } from './legal';
 
@@ -90,7 +91,7 @@ export const phoneSignInMessages: Record<PhoneSignInProblem, string> = {
     locked: 'Escribiste mal el código demasiadas veces. Pide uno nuevo.',
     resend_too_soon: `Espera ${PHONE_CODE_RESEND_SECONDS} segundos antes de pedir otro código.`,
     hourly_limit: 'Pediste demasiados códigos para este número. Vuelve a intentarlo en una hora.',
-    phone_in_use: 'Este celular ya está vinculado a otra cuenta de Minka.',
+    phone_in_use: `Este celular ya está vinculado a otra cuenta de ${BRAND_NAME}.`,
     last_sign_in_method: 'No puedes quitar tu celular: es tu única forma de entrar. Agrega otra antes de quitarlo.',
     unavailable: 'Pronto podrás entrar con tu celular.',
     send_failed: 'No pudimos enviar el código. Vuelve a intentarlo en unos minutos.',
@@ -109,7 +110,7 @@ export const wrongPhoneCodeMessage = (remainingAttempts: number) => {
 
 /** Texto del mensaje con el código. No nombra el número ni la cuenta. */
 export const phoneCodeMessage = (code: string) =>
-    `Tu código de Minka es ${code}. Vence en ${PHONE_CODE_TTL_MINUTES} minutos. No lo compartas con nadie.`;
+    `Tu código de ${BRAND_NAME} es ${code}. Vence en ${PHONE_CODE_TTL_MINUTES} minutos. No lo compartas con nadie.`;
 
 /** Lo que se sabe de un código para decidir si todavía se puede comprobar. */
 export interface PhoneCodeState {

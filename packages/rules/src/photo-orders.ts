@@ -7,6 +7,7 @@
 // ── Dorsales ───────────────────────────────────────────────────────────────────────────────────
 
 /** Largo máximo de un dorsal: números y, a veces, letras (por ejemplo «A123»). */
+import { BRAND_NAME } from './beta';
 export const BIB_MAX_LENGTH = 8;
 
 /** Cuántos dorsales puede tener una foto. */
@@ -84,8 +85,8 @@ export const photoCommissionProblem = (value: string | undefined) => {
  */
 export const photoCommissionNotice = (percent: number) =>
     percent === 0
-        ? 'Minka no cobra comisión: recibes el 100 % de cada venta.'
-        : `Minka cobra una comisión del ${String(percent).replace('.', ',')} % de cada venta; recibes el resto.`;
+        ? `${BRAND_NAME} no cobra comisión: recibes el 100 % de cada venta.`
+        : `${BRAND_NAME} cobra una comisión del ${String(percent).replace('.', ',')} % de cada venta; recibes el resto.`;
 
 const toCents = (soles: number) => Math.round(soles * 100);
 const toSoles = (cents: number) => cents / 100;

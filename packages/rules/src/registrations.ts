@@ -3,6 +3,7 @@
  * participante y resumen para el organizador. Las aplican la API (que decide) y web y mobile (que
  * muestran y marcan los campos antes de enviar).
  */
+import { BRAND_NAME } from './beta';
 import { normalizeWhatsapp } from './contact';
 
 /** Precio máximo de una modalidad, en soles, y cupo máximo. */
@@ -68,7 +69,7 @@ export type RegistrationClosedReason = 'external' | 'not_open' | 'no_price' | 'c
 
 /** The Spanish message the API sends with its 409 when an event takes registrations only on its official site. */
 export const externalRegistrationMessage =
-    'Las inscripciones de este evento se hacen en la web oficial del organizador, no en Minka.';
+    `Las inscripciones de este evento se hacen en la web oficial del organizador, no en ${BRAND_NAME}.`;
 
 export const registrationClosedMessages: Record<RegistrationClosedReason, string> = {
     external: externalRegistrationMessage,

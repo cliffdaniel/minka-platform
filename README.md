@@ -1,6 +1,8 @@
-# Minka Platform
+# Runkay Platform (minka-platform)
 
-Repositorio orquestador de la plataforma Minka. Gestiona los tres proyectos independientes via Git submodules y los levanta en conjunto mediante Docker Compose.
+The product is **Runkay (formerly Minka)**. Internal names keep `minka` (repositories, packages, `MINKA_*` variables, databases, Docker services, bundle IDs): see section 2.2 of [docs/rebrand-runkay/INSTRUCTIONS.md](docs/rebrand-runkay/INSTRUCTIONS.md).
+
+Repositorio orquestador de la plataforma Runkay. Gestiona los tres proyectos independientes via Git submodules y los levanta en conjunto mediante Docker Compose.
 
 La [guía de contribución](CONTRIBUTING.md) reúne las reglas de trabajo, los comandos de verificación y el flujo de entrega para el equipo.
 

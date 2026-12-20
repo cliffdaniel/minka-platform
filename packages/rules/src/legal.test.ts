@@ -41,11 +41,11 @@ describe('legal consent', () => {
 
 describe('company data', () => {
     it('reads the company from the environment and lists what is missing', () => {
-        const company = companyFromEnv({ MINKA_COMPANY_LEGAL_NAME: ' Minka S.A.C. ', MINKA_COMPANY_RUC: '' });
-        assert.deepEqual(company, { legalName: 'Minka S.A.C.', ruc: null, address: null, privacyEmail: null });
+        const company = companyFromEnv({ MINKA_COMPANY_LEGAL_NAME: ' Runkay S.A.C. ', MINKA_COMPANY_RUC: '' });
+        assert.deepEqual(company, { legalName: 'Runkay S.A.C.', ruc: null, address: null, privacyEmail: null });
         assert.deepEqual(missingCompanyEnv(company), ['MINKA_COMPANY_RUC', 'MINKA_COMPANY_ADDRESS', 'MINKA_PRIVACY_EMAIL']);
         assert.equal(companyText(company.ruc), PENDING_LEGAL_DATA);
-        assert.equal(companyText(company.legalName), 'Minka S.A.C.');
+        assert.equal(companyText(company.legalName), 'Runkay S.A.C.');
     });
 });
 

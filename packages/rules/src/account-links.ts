@@ -4,6 +4,7 @@
  */
 
 /** Por qué un enlace no sirve. */
+import { BRAND_NAME } from './beta';
 export type AccountLinkProblem = 'invalid' | 'expired' | 'used';
 
 /** Estado HTTP con el que la API responde cada problema. */
@@ -19,7 +20,7 @@ export const accountLinkProblemOf = (status: number): AccountLinkProblem | null 
 
 export const invitationMessages: Record<AccountLinkProblem, string> = {
     invalid: 'Este enlace de activación no es válido. Revisa que esté completo; si te enviaron otro más reciente, usa ese.',
-    expired: 'Este enlace de activación venció. Pide al equipo de Minka que te envíe uno nuevo.',
+    expired: `Este enlace de activación venció. Pide al equipo de ${BRAND_NAME} que te envíe uno nuevo.`,
     used: 'Tu cuenta ya está activada. Inicia sesión con tu correo y la contraseña que elegiste.',
 };
 

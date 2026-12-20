@@ -4,6 +4,7 @@
  * (name, logo, cover, accent and its own page `/marcas/{slug}`, later its own subdomain). One
  * organizer can have several brands; events and circuits may carry one brand of the same organizer.
  */
+import { BRAND_NAME } from './beta';
 import { normalizeText } from './search';
 
 /** An organizer can have at most this many brands, hidden ones included. */
@@ -37,7 +38,7 @@ export type BrandAccent = (typeof BRAND_ACCENTS)[number];
 export const BRAND_DEFAULT_ACCENT: BrandAccent = 'brand';
 
 export const brandAccentLabels: Record<BrandAccent, string> = {
-    brand: 'Verde Minka',
+    brand: `Verde ${BRAND_NAME}`,
     sky: 'Cielo',
     sun: 'Sol',
     coral: 'Coral',
@@ -56,7 +57,7 @@ export const RESERVED_BRAND_SLUGS: readonly string[] = [
     'www', 'api', 'admin', 'app', 'beta', 'mail', 'email', 'smtp', 'static', 'media', 'img', 'images',
     'marcas', 'marca', 'eventos', 'evento', 'organizadores', 'circuitos', 'deportistas', 'fotografos',
     'dashboard', 'panel', 'cdn', 'assets', 'files', 'staging', 'stage', 'dev', 'test', 'demo', 'preview',
-    'help', 'ayuda', 'soporte', 'support', 'status', 'docs', 'blog', 'login', 'auth', 'cuenta', 'minka',
+    'help', 'ayuda', 'soporte', 'support', 'status', 'docs', 'blog', 'login', 'auth', 'cuenta', 'minka', 'runkay',
     'manage', 'nueva', 'nuevo', 'health', 'ftp', 'ns1', 'ns2',
 ];
 
@@ -68,7 +69,7 @@ export const brandMessages = {
     name: `Escribe el nombre de la marca (hasta ${BRAND_NAME_MAX} caracteres).`,
     description: `La descripción puede tener hasta ${BRAND_DESCRIPTION_MAX} caracteres.`,
     slugFormat: `La dirección debe tener de ${BRAND_SLUG_MIN} a ${BRAND_SLUG_MAX} letras minúsculas, números o guiones, sin empezar ni terminar con guion.`,
-    slugReserved: 'Esa dirección está reservada por Minka. Elige otra.',
+    slugReserved: `Esa dirección está reservada por ${BRAND_NAME}. Elige otra.`,
     slugTaken: 'Otra marca ya usa esa dirección. Elige otra.',
     accent: 'Elige uno de los colores de la lista.',
     status: 'El estado debe ser «Visible» u «Oculta».',

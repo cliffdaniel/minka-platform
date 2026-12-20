@@ -4,6 +4,7 @@
  * se borran solos. Los valores que no decidió el dueño son configurables por variables de entorno.
  */
 
+import { BRAND_NAME } from './beta';
 import { eventEndsAt } from './events';
 import type { ManagedEvent } from './events';
 
@@ -206,8 +207,8 @@ export const minorsModalityHint =
 export const faceSearchBlockedMessages = {
     minors: 'La búsqueda por selfie está bloqueada en este álbum: el evento tiene categorías de menores de 18 años. Solo se puede encender con «Búsqueda por selfie solo para adultos»; la búsqueda por dorsal sigue disponible.',
     expired: 'Ya pasó el plazo de conservación de los datos faciales de este evento: la búsqueda por selfie no se puede encender.',
-    unavailable: 'La búsqueda por selfie todavía no está disponible en Minka.',
-    paused: 'En pausa hasta el próximo mes: Minka llegó a su tope mensual de imágenes. Las fotos nuevas se analizarán entonces; la búsqueda por dorsal sigue igual.',
+    unavailable: `La búsqueda por selfie todavía no está disponible en ${BRAND_NAME}.`,
+    paused: `En pausa hasta el próximo mes: ${BRAND_NAME} llegó a su tope mensual de imágenes. Las fotos nuevas se analizarán entonces; la búsqueda por dorsal sigue igual.`,
 } as const;
 
 // ─── Adult-only selfie search ────────────────────────────────────────────────────────────────────

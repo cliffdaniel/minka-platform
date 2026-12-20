@@ -12,25 +12,25 @@ const sampleForm = select('sample-form');
 
 const roleDetails = {
     organizer: {
-        name: 'Organizador Minka',
+        name: 'Organizador Runkay',
         label: 'Organizador',
         initials: 'OM',
         races: 'Mis eventos',
         welcome: 'Consulta tus próximos eventos y organiza lo que viene.',
     },
     athlete: {
-        name: 'Runner Minka',
+        name: 'Runner Runkay',
         label: 'Runner',
         initials: 'RM',
         races: 'Próximos eventos',
-        welcome: 'Encuentra tu próximo evento en la comunidad Minka.',
+        welcome: 'Encuentra tu próximo evento en la comunidad Runkay.',
     },
     super_admin: {
-        name: 'Admin Minka',
+        name: 'Admin Runkay',
         label: 'Super administrador',
         initials: 'AM',
         races: 'Todos los eventos',
-        welcome: 'Consulta los eventos y las cuentas de Minka.',
+        welcome: 'Consulta los eventos y las cuentas de Runkay.',
     },
 };
 
@@ -82,7 +82,7 @@ function showPage(page) {
     currentPage = page;
     const signedOut = page === 'signedOut';
     const role = roleDetails[roleSelect.value];
-    const titles = { home: 'Inicio', races: role.races, accounts: 'Usuarios', signedOut: 'Minka' };
+    const titles = { home: 'Inicio', races: role.races, accounts: 'Usuarios', signedOut: 'Runkay' };
 
     for (const [key, screen] of Object.entries(screens)) {
         screen.hidden = key !== page;

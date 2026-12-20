@@ -4,6 +4,7 @@
  * standings groups; only official results count, and the standings are computed from them on every
  * read, so late official results recompute them without deleting anything.
  */
+import { BRAND_NAME } from './beta';
 import { modalityDistanceKm } from './passport';
 import { normalizeText } from './search';
 
@@ -68,7 +69,7 @@ export const circuitMessages = {
     minStages: `El mínimo de fechas para aparecer es un número entero de 1 a ${CIRCUIT_MAX_STAGES}.`,
     rulesAfterPublishing: 'El circuito ya está publicado: al guardar, la clasificación se vuelve a calcular con las reglas nuevas.',
     deletePublished: 'Para eliminar el circuito, primero despublícalo.',
-    firstStageNumber: `El número de la primera fecha en Minka es un número entero de 1 a ${CIRCUIT_MAX_STAGES}.`,
+    firstStageNumber: `El número de la primera fecha en ${BRAND_NAME} es un número entero de 1 a ${CIRCUIT_MAX_STAGES}.`,
 } as const;
 
 /** The points rules of a circuit. `pointsTable: null` uses the default table. */
@@ -186,7 +187,7 @@ export const circuitPointsSummary = (rules: CircuitRules, hasFinal: boolean): st
         ...(rules.minStages > 1 ? [`Para aparecer en la clasificación hay que correr al menos ${rules.minStages} fechas.`] : []),
         'Solo cuentan los resultados oficiales; los tiempos registrados por los propios deportistas no suman.',
         'Empates: gana quien tiene más victorias de fecha, luego el mejor puesto en la final y luego el mejor resultado en una fecha.',
-        'Los menores de edad y quienes no están inscritos en Minka aparecen con sus iniciales.',
+        `Los menores de edad y quienes no están inscritos en ${BRAND_NAME} aparecen con sus iniciales.`,
     ];
 };
 

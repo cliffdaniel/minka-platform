@@ -60,9 +60,9 @@ describe('commission and amounts', () => {
         assert.equal(photoCommissionProblem(undefined), null);
     });
 
-    it('tells the photographer what Minka keeps', () => {
-        assert.equal(photoCommissionNotice(0), 'Minka no cobra comisión: recibes el 100 % de cada venta.');
-        assert.equal(photoCommissionNotice(12.5), 'Minka cobra una comisión del 12,5 % de cada venta; recibes el resto.');
+    it('tells the photographer what Runkay keeps', () => {
+        assert.equal(photoCommissionNotice(0), 'Runkay no cobra comisión: recibes el 100 % de cada venta.');
+        assert.equal(photoCommissionNotice(12.5), 'Runkay cobra una comisión del 12,5 % de cada venta; recibes el resto.');
     });
 
     it('splits the total to the cent and both parts add up', () => {

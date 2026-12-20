@@ -1,6 +1,6 @@
 # @minka/rules
 
-Reglas compartidas de Minka. Las importan la API (`minka-backend`), web (`minka-web`) y mobile (`minka-mobile`), así validan y responden exactamente igual.
+Reglas compartidas de Runkay (antes Minka). Las importan la API (`minka-backend`), web (`minka-web`) y mobile (`minka-mobile`), así validan y responden exactamente igual.
 
 - **Contacto del organizador:**
   - RUC (prefijo de SUNAT y dígito verificador);

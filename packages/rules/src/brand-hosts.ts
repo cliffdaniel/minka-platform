@@ -26,13 +26,13 @@ export const hostNameOf = (host: string | null | undefined): string | undefined 
 
 /**
  * What is wrong with `MINKA_BRAND_ROOT_DOMAIN`, or `null` when it is unset or valid. The value is a
- * bare host name (`minka.pe`, or `localhost` to try it locally): no scheme, port, path or wildcard.
+ * bare host name (`runkay.pe`, or `localhost` to try it locally): no scheme, port, path or wildcard.
  */
 export const brandRootDomainProblem = (env: Env): string | null => {
     const raw = env[BRAND_ROOT_DOMAIN_ENV]?.trim();
     if (!raw) return null;
     if (!isHostName(raw.toLowerCase().replace(/\.$/, ''))) {
-        return `${BRAND_ROOT_DOMAIN_ENV}: write the bare domain of the web, for example minka.pe (no https://, port, path or *.).`;
+        return `${BRAND_ROOT_DOMAIN_ENV}: write the bare domain of the web, for example runkay.pe (no https://, port, path or *.).`;
     }
     return null;
 };

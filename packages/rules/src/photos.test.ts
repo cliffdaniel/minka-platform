@@ -79,7 +79,7 @@ describe('albums', () => {
             'Perú Trail Series · Foto: Foto Andina',
         );
         assert.equal(watermarkLabel({ organizerName: null, photographerName: 'Foto Andina' }), 'Foto: Foto Andina');
-        assert.equal(watermarkLabel({ organizerName: ' ', photographerName: '  ' }), 'Minka');
+        assert.equal(watermarkLabel({ organizerName: ' ', photographerName: '  ' }), 'Runkay');
     });
 
     it("uses the album's own watermark text when it has one", () => {
@@ -94,7 +94,7 @@ describe('albums', () => {
         assert.match(watermarkTextProblem('dos\nlíneas') ?? '', /saltos de línea/);
     });
 
-    it('never mentions a domain Minka does not own', () => {
-        assert.doesNotMatch(watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }), /minka\.pe/);
+    it('never mentions a domain the product does not own', () => {
+        assert.doesNotMatch(watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }), /(minka|runkay)\.pe/);
     });
 });

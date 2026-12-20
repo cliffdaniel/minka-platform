@@ -1,4 +1,6 @@
-# Despliegue de Minka
+# Despliegue de Runkay
+
+Runkay is the product name (formerly Minka). Internal names keep `minka`: `MINKA_*` variables, `minka-*` services and images, the `minka` database and the cookies. Domains: [Runkay domains](#runkay-domains).
 
 Estado al 2026-12-06 (Bloque D2). El proyecto está listo para desplegarse en cualquier servicio que ejecute contenedores Docker y ofrezca PostgreSQL 16. Todavía no hay hosting, dominio ni proveedor de correo elegidos: ver [Pendientes que dependen del dueño](#pendientes-que-dependen-del-dueño).
 
@@ -13,7 +15,7 @@ Estado al 2026-12-06 (Bloque D2). El proyecto está listo para desplegarse en cu
 
 Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose build`, o `docker build -f minka-backend/Dockerfile .`). Corren con un usuario sin privilegios, con el código en solo lectura, sin devDependencies y con `HEALTHCHECK`.
 
-**La web se construye para cada entorno:** Next fija `NEXT_PUBLIC_API_URL` al compilar. Es la dirección de la API que usa el navegador, por ejemplo para los logos. Pásala al construir (`NEXT_PUBLIC_API_URL=https://api.tu-dominio docker compose build minka-web`) y reconstruye la imagen si cambia. Si la imagen se construyó con localhost, la web no arranca en producción.
+**La web se construye para cada entorno:** Next fija `NEXT_PUBLIC_API_URL` al compilar. Es la dirección de la API que usa el navegador, por ejemplo para los logos. Pásala al construir (`NEXT_PUBLIC_API_URL=https://api.runkay.pe docker compose build minka-web`) y reconstruye la imagen si cambia. Si la imagen se construyó con localhost, la web no arranca en producción.
 
 ## Pasos de un despliegue
 
@@ -24,7 +26,7 @@ Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose
    - revisa las variables obligatorias y, si falta alguna, se detiene con la lista de lo que falta, sin mostrar valores;
    - corre las migraciones pendientes en una sola transacción, con un candado de PostgreSQL (`pg_advisory_lock`): si arrancan varias instancias, una migra y las demás esperan.
 5. Arranca la web. También se detiene si le falta una variable obligatoria.
-6. Comprueba `GET https://api.tu-dominio/api/health` y `GET https://tu-dominio/health`.
+6. Comprueba `GET https://api.runkay.pe/api/health` y `GET https://runkay.pe/health`.
 
 ### Migraciones
 
@@ -46,8 +48,8 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `DATABASE_URL` | Conexión a PostgreSQL. No puede usar la contraseña de ejemplo `minka_secret` | Sí | `postgresql://minka:<contraseña>@db.interna:5432/minka` |
 | `DB_SYNC` | Sincronizar el esquema desde las entidades. Solo desarrollo | No (`false`) | `false` |
 | `DB_MIGRATIONS_RUN` | Correr las migraciones pendientes al arrancar. `false` las deja para `migrate.js` | No (`true`) | `true` |
-| `MINKA_SITE_URL` | Dirección pública de la web: enlaces de los correos, retorno de las redes sociales y origen permitido por CORS. Debe ser https | Sí | `https://tu-dominio` |
-| `MINKA_ALLOWED_ORIGINS` | Orígenes del navegador que pueden llamar a la API, separados por comas. Vacía: solo el de `MINKA_SITE_URL` | No | `https://tu-dominio,https://www.tu-dominio` |
+| `MINKA_SITE_URL` | Dirección pública de la web: enlaces de los correos, retorno de las redes sociales y origen permitido por CORS. Debe ser https | Sí | `https://runkay.pe` |
+| `MINKA_ALLOWED_ORIGINS` | Orígenes del navegador que pueden llamar a la API, separados por comas. Vacía: solo el de `MINKA_SITE_URL` | No | `https://runkay.pe,https://www.runkay.pe` |
 | `MINKA_ENABLE_DOCS` | `true` publica Swagger (`/api/docs`) en producción. Apagado por defecto | No | `true` |
 | `MINKA_PROXY_KEY` | Clave compartida con la web, de al menos 32 caracteres. La web firma con ella la IP de cada persona; sin ella, todos comparten la IP del servidor de la web y el límite de intentos sería uno solo para todos. Genera una con `openssl rand -hex 32` | Sí | `<64 caracteres hex>` |
 | `MINKA_STORAGE_PROVIDER` | Dónde se guardan los archivos subidos (logos y fotos): `disk` (la carpeta de `MINKA_STORAGE_DIR`) o `s3` (un bucket compatible con S3, con las variables `S3_*`). Ver [Almacenamiento de fotos](#almacenamiento-de-fotos) | No (`disk`) | `s3` |
@@ -58,7 +60,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_PHOTO_WORKER_INTERVAL_MS` | Cada cuánto busca la API fotos por procesar (marca de agua, miniatura). `0` lo apaga (las pruebas lo apagan solas) | No (3000) | `3000` |
 | `MINKA_REMINDER_WORKER_INTERVAL_MS` | Cada cuánto busca la API recordatorios de evento por enviar (correo y campana, 7 días y 1 día antes, a quien pagó). `0` lo apaga (las pruebas lo apagan solas). Con varias instancias no se duplican | No (600000) | `600000` |
 | `MINKA_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días) y de los documentos firmados (15 minutos desde la web; 7 días en el correo con la copia). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
-| `MINKA_PHOTO_COMMISSION_PERCENT` | Comisión de Minka por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. El dueño decidió **0 %** el 2026-12-17: dejarla vacía. Cada pedido guarda la suya | No (0) | `0` |
+| `MINKA_PHOTO_COMMISSION_PERCENT` | Comisión de Runkay por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. El dueño decidió **0 %** el 2026-12-17: dejarla vacía. Cada pedido guarda la suya | No (0) | `0` |
 | `MINKA_BIB_READER` | Lectura automática de dorsales: `none` o `rekognition`. `filename` es un lector falso de desarrollo y la API no arranca con él en producción. Lo leído queda «sugerido» hasta que el fotógrafo lo confirma | No (`none`) | `rekognition` |
 | `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de Amazon Rekognition, compartidas por la lectura de dorsales y la búsqueda por selfie. El usuario solo debe poder llamar lo que se use: `rekognition:DetectText` (dorsales) y `CreateCollection`, `IndexFaces`, `SearchFacesByImage`, `DeleteFaces` y `DeleteCollection` sobre colecciones `minka-album-*` (selfie). La región decide dónde viven los datos faciales ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)) | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
 | `MINKA_FACE_SEARCH` | Búsqueda de fotos por selfie: `none` o `rekognition`. `filename` es un falso de desarrollo (lee «rostro-ana» del nombre del archivo) y la API no arranca con él en producción. Sin servicio, ningún álbum ofrece la selfie | No (`none`) | `rekognition` |
@@ -68,12 +70,12 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_FACE_MATCH_THRESHOLD` | Similitud mínima (80 a 100 %) para que una foto cuente como de la persona | No (90) | `90` |
 | `MINKA_FACE_SEARCH_MAX_RESULTS` | Fotos que devuelve, como máximo, una búsqueda | No (50) | `50` |
 | `MINKA_ADULT_SELFIE_MIN_AGE` | Adult-only selfie search (albums of events with minors, «Búsqueda por selfie solo para adultos»): only faces whose estimated age range starts at this age or more are indexed, and a selfie must look that age. Whole number from 18 to 99; an invalid value stops the API in production | No (21) | `21` |
-| `MINKA_FACE_MONTHLY_IMAGE_LIMIT` | Tope de imágenes por mes de Lima para todo Minka: fotos analizadas más búsquedas por selfie (cada una la paga Minka). Al llegar, la selfie dice «La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal», las fotos nuevas esperan al mes siguiente y el super administrador recibe un aviso ([Amazon Rekognition](#amazon-rekognition-pasos-del-dueño)) | No (5000) | `5000` |
+| `MINKA_FACE_MONTHLY_IMAGE_LIMIT` | Tope de imágenes por mes de Lima para todo Runkay: fotos analizadas más búsquedas por selfie (cada una la paga Runkay). Al llegar, la selfie dice «La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal», las fotos nuevas esperan al mes siguiente y el super administrador recibe un aviso ([Amazon Rekognition](#amazon-rekognition-pasos-del-dueño)) | No (5000) | `5000` |
 | `MINKA_FACE_COST_USD` | Costo estimado por imagen, en dólares, para las métricas del super administrador. Es una estimación, no la factura de AWS | No (0.001) | `0.001` |
 | `MINKA_FACE_WORKER_INTERVAL_MS` | Cada cuánto se indexan rostros de fotos nuevas y se borran los datos vencidos; `0` lo apaga (no se borra nada) | No (60000) | `60000` |
 | `MINKA_PAYMENT_PROVIDER` | Cobro de los pedidos de fotos. Siempre se paga por Yape directo al fotógrafo (`yape-direct`): sin valor o con `yape-direct`, un fotógrafo sin Yape no vende. `simulated` (solo desarrollo) además vende los álbumes de fotógrafos sin Yape con pago simulado, que el super administrador marca desde «Pedidos de fotos». En producción la API no arranca con `simulated` ni con otro valor | No | — |
 | `MINKA_MAIL_PROVIDER` | `smtp` en producción. `log` solo sirve para desarrollo | Sí (`smtp`) | `smtp` |
-| `MINKA_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Minka <no-responder@tu-dominio>` |
+| `MINKA_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Runkay <no-responder@runkay.pe>` |
 | `SMTP_HOST` | Servidor SMTP del proveedor ([Correo](#correo-smtp)) | Sí | `smtp.proveedor.example` |
 | `SMTP_PORT` | 587 (STARTTLS) o 465 (TLS directo) | Sí | `587` |
 | `SMTP_SECURE` | `true` para 465. Vacía: se deduce del puerto | No | `` |
@@ -82,25 +84,25 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_ADMIN_EMAIL` | Correo del super administrador. Vacío: `admin@minka.test`. En la beta, el `BETA_ADMIN_EMAIL` del dueño. Ese correo queda reservado: nadie puede registrarse con él. Al arrancar, una cuenta antigua `admin@minka.pe` pasa a este correo (o, si ya existe, a `retired-admin-<id>@minka.invalid`). |
 | `MINKA_ADMIN_PASSWORD` | Crea `MINKA_ADMIN_EMAIL` (por defecto `admin@minka.test`) como super administrador si no existe, o reemplaza su contraseña antigua por defecto. De 12 caracteres a 72 bytes. Conviene quitarla después del primer arranque | No | `<contraseña larga>` |
 | `MINKA_COMPANY_LEGAL_NAME`, `MINKA_COMPANY_RUC`, `MINKA_COMPANY_ADDRESS`, `MINKA_PRIVACY_EMAIL` | Datos de la empresa en la constancia del Libro de Reclamaciones. Sin ellos, dice «POR COMPLETAR» y el arranque avisa | No (avisa) | `<razón social>` |
-| `MINKA_OAUTH_REDIRECT_ORIGINS` | Orígenes extra permitidos como retorno de las redes sociales | No | `https://staging.tu-dominio` |
+| `MINKA_OAUTH_REDIRECT_ORIGINS` | Orígenes extra permitidos como retorno de las redes sociales | No | `https://staging.runkay.pe` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Acceso con Google. Sin las dos, el botón no aparece | No | `<id>` |
 | `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` | Acceso con Facebook | No | `<id>` |
 | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Acceso con Apple. La llave `.p8` va en una línea con `\n` | No | `<id>` |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | Acceso con Strava | No | `<id>` |
 | `GARMIN_CLIENT_ID`, `GARMIN_CLIENT_SECRET` | Acceso con Garmin (requiere aprobación de Garmin) | No | `<id>` |
 | `MINKA_PHONE_CODE_SENDER` | Entrar con celular: `log`, `meta` (WhatsApp Cloud API) o `webhook` ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)). Con `log` en producción no hay canales y el botón «Celular» dice «Pronto podrás entrar con tu celular» | No (`log`) | `webhook` |
-| `MINKA_PHONE_CODE_WEBHOOK_URL` | Dirección HTTPS que recibe cada código para enviarlo por SMS o WhatsApp | Con `webhook` | `https://mensajes.tu-dominio/otp` |
+| `MINKA_PHONE_CODE_WEBHOOK_URL` | Dirección HTTPS que recibe cada código para enviarlo por SMS o WhatsApp | Con `webhook` | `https://mensajes.runkay.pe/otp` |
 | `MINKA_PHONE_CODE_WEBHOOK_TOKEN` | Secreto que la API manda como `Authorization: Bearer` | Con `webhook` | `<secreto>` |
 | `MINKA_PHONE_CODE_CHANNELS` | Canales que ofrece el proveedor, separados por comas: `whatsapp`, `sms` | No (los dos) | `whatsapp,sms` |
 | `MINKA_META_WA_TOKEN` | Token del usuario del sistema de Meta con el permiso `whatsapp_business_messaging` ([WhatsApp con Meta](#whatsapp-con-meta-pasos-del-dueño)) | Con `meta` | `<secreto>` |
-| `MINKA_META_WA_PHONE_NUMBER_ID` | Identificador del número de WhatsApp de Minka en Meta (no es el número) | Con `meta` | `123456789012345` |
+| `MINKA_META_WA_PHONE_NUMBER_ID` | Identificador del número de WhatsApp de Runkay en Meta (no es el número) | Con `meta` | `123456789012345` |
 | `MINKA_META_WA_TEMPLATE` | Nombre de la plantilla de autenticación aprobada | Con `meta` | `minka_codigo` |
 | `MINKA_META_WA_TEMPLATE_LANG` | Idioma de la plantilla | No (`es`) | `es` |
 | `MINKA_META_GRAPH_VERSION` | Versión de la Graph API de Meta | No (`v27.0`) | `v27.0` |
-| `MINKA_PHONE_CODE_DAILY_LIMIT` | Códigos por día para todo Minka (cada uno lo paga Minka). Al llegar, «Por hoy no podemos enviar más códigos…» y un aviso al super administrador | No (300) | `300` |
+| `MINKA_PHONE_CODE_DAILY_LIMIT` | Códigos por día para todo Runkay (cada uno lo paga Runkay). Al llegar, «Por hoy no podemos enviar más códigos…» y un aviso al super administrador | No (300) | `300` |
 | `MINKA_PHONE_CODE_COST_PEN` | Tarifa estimada por código en soles, para las métricas del super administrador | No (0.10) | `0.10` |
 | `MINKA_WHATSAPP_NOTICE_SENDER` | Avisos por WhatsApp (inscripción, pago, documentos, recordatorio, fotos): `log` o `meta`, con el mismo token y número de `MINKA_META_WA_*` y las seis plantillas de [whatsapp-templates.md](beta-launch/whatsapp-templates.md). Con `log` en producción los avisos quedan como omitidos | No (`log`) | `meta` |
-| `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` | Avisos por día para todo Minka, aparte del tope de códigos. Al llegar, los que faltan pasan al día siguiente y el super administrador recibe un aviso una vez por día | No (200) | `200` |
+| `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` | Avisos por día para todo Runkay, aparte del tope de códigos. Al llegar, los que faltan pasan al día siguiente y el super administrador recibe un aviso una vez por día | No (200) | `200` |
 | `MINKA_WHATSAPP_NOTICE_COST_PEN` | Tarifa estimada por aviso (plantilla de utilidad) en soles, para las métricas del super administrador | No (0.10) | `0.10` |
 | `MINKA_WHATSAPP_NOTICE_WORKER_INTERVAL_MS` | Cada cuánto envía la API los avisos pendientes. `0` lo apaga | No (60000) | `60000` |
 | `MINKA_PAYMENT_PROOF_READER` | Lector de las capturas de Yape ([Capturas de Yape](#capturas-de-yape-y-qr)): `tesseract` (lee dentro de la API, sin servicios externos) o `none` (todas quedan «Revisar a mano»). Con otro valor la API usa `none` y avisa al arrancar; en producción no arranca | No (`tesseract`) | `tesseract` |
@@ -111,14 +113,14 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 
 | Variable | Para qué sirve | Obligatoria | Ejemplo |
 | --- | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Dirección pública de la API, **fijada al construir la imagen** (argumento de build). No puede ser localhost en producción | Sí (al construir) | `https://api.tu-dominio` |
+| `NEXT_PUBLIC_API_URL` | Dirección pública de la API, **fijada al construir la imagen** (argumento de build). No puede ser localhost en producción | Sí (al construir) | `https://api.runkay.pe` |
 | `API_URL` | Dirección interna de la API para el servidor de la web (red privada). Vacía: usa la pública | No | `http://minka-backend:4000` |
-| `MINKA_SITE_URL` | Dirección pública de la web, con https | Sí | `https://tu-dominio` |
+| `MINKA_SITE_URL` | Dirección pública de la web, con https | Sí | `https://runkay.pe` |
 | `MINKA_PROXY_KEY` | La misma clave de la API | Sí | `<la misma de la API>` |
-| `MINKA_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@tu-dominio` |
+| `MINKA_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@runkay.pe` |
 | `MINKA_COMPANY_*`, `MINKA_PRIVACY_EMAIL` | Las mismas cuatro de la API, para `/terminos`, `/privacidad` y `/libro-de-reclamaciones`. Se leen en cada pedido | No (avisa) | — |
 | `MINKA_FACE_RETENTION_DAYS`, `MINKA_FACE_SEARCH_HOURLY_LIMIT`, `MINKA_ADULT_SELFIE_MIN_AGE` | Los mismos valores de la API, para que el aviso `/busqueda-por-selfie` diga los plazos vigentes (and the adult-only age) | No (90, 5 and 21) | `90` |
-| `MINKA_BRAND_ROOT_DOMAIN` | Brand subdomains (events-brands block G): the bare domain of the web, so each brand answers at `{slug}.<domain>`. Unset by default and in the beta: brands live at `/marcas/{slug}` only. Server only (no public twin: the browser does not need it). Must be the domain of `MINKA_SITE_URL`. See [Brand subdomains](#brand-subdomains-events-brands-block-g) | No | `tu-dominio` |
+| `MINKA_BRAND_ROOT_DOMAIN` | Brand subdomains (events-brands block G): the bare domain of the web, so each brand answers at `{slug}.<domain>`. Unset by default and in the beta: brands live at `/marcas/{slug}` only. Server only (no public twin: the browser does not need it). Must be the domain of `MINKA_SITE_URL`. See [Brand subdomains](#brand-subdomains-events-brands-block-g) | No | `runkay.pe` |
 | `PORT` | Puerto del servidor de la web | No (3000) | `3000` |
 
 ### Solo para `docker-compose.yml`
@@ -171,7 +173,7 @@ La transferencia depende de las visitas: 10 000 vistas previas son unos 2,5 GB. 
 
 ## Capturas de Yape y QR
 
-El pago de una inscripción va directo al Yape del organizador, y el de un pedido de fotos, al del fotógrafo: Minka no cobra ni retiene dinero. La API guarda dos tipos de imagen privada en el mismo almacenamiento que las fotos:
+El pago de una inscripción va directo al Yape del organizador, y el de un pedido de fotos, al del fotógrafo: Runkay no cobra ni retiene dinero. La API guarda dos tipos de imagen privada en el mismo almacenamiento que las fotos:
 
 | Ruta | Qué es | Quién la ve |
 | --- | --- | --- |
@@ -211,7 +213,7 @@ El trabajo programado (`MINKA_FACE_WORKER_INTERVAL_MS`) corre dentro de la API: 
 
 **Adult-only albums** («Búsqueda por selfie solo para adultos», for events with minors): for each photo the worker first checks its confirmed bibs (a bib of a registration in a modality with minors: the photo is not analysed), then calls `DetectFaces` with `AGE_RANGE`, paints solid rectangles over the faces whose estimated range starts below `MINKA_ADULT_SELFIE_MIN_AGE` (in memory, with `sharp`), and indexes the masked image with `IndexFaces` asking for `AGE_RANGE` too. A face the indexer still estimates below the minimum age is deleted at once (`DeleteFaces`) and logged as a warning. Detection results are never stored. A search first calls `DetectFaces` on the selfie: if its largest face is not estimated at the minimum age, the search is refused. Confirming a kids-race bib later on an indexed photo deletes its faces. Turning the option on deletes the face data indexed so far (reason `adults_only`) and indexes again; turning it off on an event with minors deletes it (reason `minors`).
 
-**Tope de gasto.** Cada foto analizada (`IndexFaces`) y cada búsqueda (`SearchFacesByImage`) es una imagen que paga Minka. In adult-only albums each photo and each search costs two (`DetectFaces` first), and both are reserved before calling the service; what does not reach it goes back. Se cuentan por mes de Lima en la tabla `provider_usage` (servicio `face_image`), reservando antes de llamar al servicio, y no se pasa de `MINKA_FACE_MONTHLY_IMAGE_LIMIT` (5000 por defecto, en total para todo Minka). Al llegar al tope:
+**Tope de gasto.** Cada foto analizada (`IndexFaces`) y cada búsqueda (`SearchFacesByImage`) es una imagen que paga Runkay. In adult-only albums each photo and each search costs two (`DetectFaces` first), and both are reserved before calling the service; what does not reach it goes back. Se cuentan por mes de Lima en la tabla `provider_usage` (servicio `face_image`), reservando antes de llamar al servicio, y no se pasa de `MINKA_FACE_MONTHLY_IMAGE_LIMIT` (5000 por defecto, en total para todo Runkay). Al llegar al tope:
 
 - los álbumes se siguen publicando y la búsqueda por dorsal sigue igual;
 - la selfie deja de ofrecerse en la galería y la API responde 409 con «La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal»;
@@ -236,7 +238,7 @@ Con el tope por defecto (5000 imágenes al mes), el gasto de la selfie no pasa d
 
 La API ya trae el adaptador (`MINKA_FACE_SEARCH=rekognition`); falta la cuenta. Antes de encender la selfie en producción, el abogado debe revisar el aviso, la transferencia internacional y la política de privacidad (ver arriba).
 
-1. **Crear la cuenta de AWS** en aws.amazon.com con un correo de Minka, no uno personal. Activa la verificación en dos pasos (MFA) del usuario raíz y no lo uses para nada más.
+1. **Crear la cuenta de AWS** en aws.amazon.com con un correo de Runkay, no uno personal. Activa la verificación en dos pasos (MFA) del usuario raíz y no lo uses para nada más.
 2. **Activar los créditos de la capa gratuita para cuentas nuevas.** Al crear la cuenta, AWS ofrece créditos de bienvenida y más créditos por completar actividades de inicio. Revisa en la página de la capa gratuita (Free Tier) cuánto dan hoy, hasta cuándo valen y si cubren Rekognition, y anótalo.
 3. **Elegir una región que tenga Rekognition con colecciones de rostros.** Revisa en la lista de regiones de Rekognition si São Paulo (`sa-east-1`, la más cercana) tiene `IndexFaces` y `SearchFacesByImage`; si no, usa `us-east-1`. La región decide dónde viven los datos faciales, así que va en la revisión del abogado.
 4. **Crear un usuario con permisos mínimos** en IAM (no el usuario raíz), con una clave de acceso y solo esta política (cambia `<región>`, `<cuenta>` y el prefijo si usas otro `MINKA_FACE_COLLECTION_PREFIX`):
@@ -262,7 +264,7 @@ La API ya trae el adaptador (`MINKA_FACE_SEARCH=rekognition`); falta la cuenta. 
    ```
 
    `DetectText` solo hace falta si se leen dorsales con Rekognition (`MINKA_BIB_READER=rekognition`). La API manda las imágenes a Rekognition en la petición: Rekognition no lee el bucket. Si las fotos también se guardan en S3 con este usuario, agrega `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` y `s3:ListBucket` solo sobre ese bucket ([Almacenamiento de fotos](#almacenamiento-de-fotos)).
-5. **Configurar una alerta de presupuesto de AWS** (Billing → Budgets): un presupuesto de costo mensual, por ejemplo US$ 10, con avisos por correo al 80 % y al 100 %. Es la red de seguridad por si algo se escapa del tope de Minka.
+5. **Configurar una alerta de presupuesto de AWS** (Billing → Budgets): un presupuesto de costo mensual, por ejemplo US$ 10, con avisos por correo al 80 % y al 100 %. Es la red de seguridad por si algo se escapa del tope de Runkay.
 6. **Llenar las variables:** `MINKA_FACE_SEARCH=rekognition`, `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID` y `REKOGNITION_SECRET_ACCESS_KEY`. Opcionales: `MINKA_FACE_MONTHLY_IMAGE_LIMIT` (5000) y `MINKA_FACE_COST_USD` (0.001, la tarifa de la región elegida). Al arrancar, la API avisa en el log si falta alguna, sin mostrar valores. Después, prueba con un álbum de fotos propias: Inicio debe mostrar las imágenes del mes.
 
 ## Seguridad de la API
@@ -331,7 +333,7 @@ scripts/restore.sh backups/minka-db-<fecha>.dump minka_restaurada \
 | Base y archivos | Antes de cada despliegue que trae migraciones | El último, hasta el siguiente despliegue |
 | Prueba de restauración | Una vez al mes, sobre una base desechable | — |
 
-Los respaldos deben salir del servidor donde corre Minka: otro proveedor o un bucket con acceso restringido. Contienen datos personales (documentos, celulares, fechas de nacimiento), así que van cifrados en reposo y con acceso solo para quien los necesita. Si la base es administrada y tiene respaldos automáticos con recuperación a un punto en el tiempo, úsalos además de este respaldo lógico, no en su lugar: el `.dump` permite restaurar en cualquier otro PostgreSQL.
+Los respaldos deben salir del servidor donde corre Runkay: otro proveedor o un bucket con acceso restringido. Contienen datos personales (documentos, celulares, fechas de nacimiento), así que van cifrados en reposo y con acceso solo para quien los necesita. Si la base es administrada y tiene respaldos automáticos con recuperación a un punto en el tiempo, úsalos además de este respaldo lógico, no en su lugar: el `.dump` permite restaurar en cualquier otro PostgreSQL.
 
 ## Correo (SMTP)
 
@@ -356,21 +358,21 @@ La API envía los códigos de un solo uso (6 dígitos, 10 minutos, 5 intentos) p
 | --- | --- |
 | `log` (por defecto) | Fuera de producción escribe el código en el log, con el número enmascarado (`+51 9•• ••• 123`), para probar sin proveedor. En producción no escribe ni envía nada: `GET /api/auth/phone` responde `available: false` y la web muestra «Pronto podrás entrar con tu celular». |
 | `meta` | **El elegido por el dueño (2026-12-17).** Envía por la WhatsApp Cloud API de Meta (`POST https://graph.facebook.com/<versión>/<MINKA_META_WA_PHONE_NUMBER_ID>/messages` con `Authorization: Bearer <MINKA_META_WA_TOKEN>`) un mensaje `template` con la plantilla de autenticación `MINKA_META_WA_TEMPLATE`; el código va en el cuerpo y en el botón «Copiar código». El único canal es WhatsApp (la web no ofrece SMS). Si Meta responde un error, la persona ve «No pudimos enviar el código…» y el log lleva solo el código de error de Meta. Si falta una variable, avisa en el log sin mostrar valores y queda en `log`. Pasos para el dueño en [WhatsApp con Meta](#whatsapp-con-meta-pasos-del-dueño). |
-| `webhook` | Por cada código hace `POST` a `MINKA_PHONE_CODE_WEBHOOK_URL` con `Authorization: Bearer <MINKA_PHONE_CODE_WEBHOOK_TOKEN>` y el cuerpo JSON `{ "to": "+51987654321", "channel": "whatsapp" \| "sms", "message": "Tu código de Minka es 123456. Vence en 10 minutos. No lo compartas con nadie." }`. Cualquier respuesta 2xx es un envío correcto; otra, o 10 s sin respuesta, es una falla (la persona ve «No pudimos enviar el código…» y el código queda anulado). En producción la dirección debe ser `https://`. Si falta una variable, la API avisa en el log y queda en `log`. |
+| `webhook` | Por cada código hace `POST` a `MINKA_PHONE_CODE_WEBHOOK_URL` con `Authorization: Bearer <MINKA_PHONE_CODE_WEBHOOK_TOKEN>` y el cuerpo JSON `{ "to": "+51987654321", "channel": "whatsapp" \| "sms", "message": "Tu código de Runkay es 123456. Vence en 10 minutos. No lo compartas con nadie." }`. Cualquier respuesta 2xx es un envío correcto; otra, o 10 s sin respuesta, es una falla (la persona ve «No pudimos enviar el código…» y el código queda anulado). En producción la dirección debe ser `https://`. Si falta una variable, la API avisa en el log y queda en `log`. |
 
 El dueño eligió **Meta (WhatsApp Cloud API)** el 2026-12-17; no hay SMS. La cuenta de Meta **todavía no está creada**: hasta que el dueño siga los pasos de abajo, producción no ofrece el celular. El adaptador `webhook` queda para un proveedor intermedio si algún día hace falta.
 
-**Tope de gasto.** Cada código lo paga Minka (≈ S/ 0,10 en el Perú, tarifa de Meta para mensajes de autenticación desde el 1 de octubre de 2026). Se cuentan los códigos que salen cada día de Lima en la tabla `provider_usage`, y al llegar a `MINKA_PHONE_CODE_DAILY_LIMIT` (300 por defecto, en total para todo Minka) la API responde 429 con «Por hoy no podemos enviar más códigos; entra con tu correo o con Google» y no envía nada. La primera vez del día avisa a cada super administrador con un correo y un aviso en la campana. Un envío que falla no cuenta, y con el adaptador `log` (desarrollo) no se cuenta nada: no envía ni cuesta. En Inicio, el super administrador ve los códigos del mes y su costo estimado (`GET /api/metrics/phone-codes`, con `MINKA_PHONE_CODE_COST_PEN`): es una estimación, no la factura de Meta.
+**Tope de gasto.** Cada código lo paga Runkay (≈ S/ 0,10 en el Perú, tarifa de Meta para mensajes de autenticación desde el 1 de octubre de 2026). Se cuentan los códigos que salen cada día de Lima en la tabla `provider_usage`, y al llegar a `MINKA_PHONE_CODE_DAILY_LIMIT` (300 por defecto, en total para todo Runkay) la API responde 429 con «Por hoy no podemos enviar más códigos; entra con tu correo o con Google» y no envía nada. La primera vez del día avisa a cada super administrador con un correo y un aviso en la campana. Un envío que falla no cuenta, y con el adaptador `log` (desarrollo) no se cuenta nada: no envía ni cuesta. En Inicio, el super administrador ve los códigos del mes y su costo estimado (`GET /api/metrics/phone-codes`, con `MINKA_PHONE_CODE_COST_PEN`): es una estimación, no la factura de Meta.
 
 Nunca van al log un código (salvo con `log` fuera de producción), su hash ni un número completo. Los códigos se guardan con bcrypt en `phone_sign_in_challenges`; los límites (5 códigos por número cada hora, uno cada 30 segundos y 10 pedidos por minuto por IP del cliente) se cuentan en la base, así que valen con varias instancias de la API, salvo el de IP.
 
 ### WhatsApp con Meta (pasos del dueño)
 
-Nada de esto lo hace el agente: son cuentas y pagos de Minka.
+Nada de esto lo hace el agente: son cuentas y pagos de Runkay.
 
-1. **Empresa en Meta Business.** Crear (o usar) la cuenta comercial de Minka en https://business.facebook.com y completar la verificación de la empresa (Configuración del negocio → Centro de seguridad → Verificación). Sin verificar, Meta limita cuántos mensajes se pueden enviar.
-2. **Número de Minka.** En WhatsApp Manager, agregar un número de celular que no esté usando la app de WhatsApp (o darlo de baja ahí primero), verificarlo con un código y anotar su **Phone number ID** (no es el número): va en `MINKA_META_WA_PHONE_NUMBER_ID`.
-3. **Plantilla de autenticación.** WhatsApp Manager → Plantillas → Crear → categoría **Autenticación**, idioma **Español**, entrega «Copiar código». El cuerpo lo fija Meta; en español queda así: «Tu código de verificación es *{{1}}*. Por tu seguridad, no lo compartas.», con el pie «Este código caduca en 10 minutos.» (activar el aviso de seguridad y el vencimiento de 10 minutos, el mismo de Minka) y el botón «Copiar código». Nombre sugerido: `minka_codigo`. Esperar a que quede **Aprobada**; su nombre va en `MINKA_META_WA_TEMPLATE` y su idioma (`es`) en `MINKA_META_WA_TEMPLATE_LANG`.
+1. **Empresa en Meta Business.** Crear (o usar) la cuenta comercial de Runkay en https://business.facebook.com y completar la verificación de la empresa (Configuración del negocio → Centro de seguridad → Verificación). Sin verificar, Meta limita cuántos mensajes se pueden enviar.
+2. **Número de Runkay.** En WhatsApp Manager, agregar un número de celular que no esté usando la app de WhatsApp (o darlo de baja ahí primero), verificarlo con un código y anotar su **Phone number ID** (no es el número): va en `MINKA_META_WA_PHONE_NUMBER_ID`.
+3. **Plantilla de autenticación.** WhatsApp Manager → Plantillas → Crear → categoría **Autenticación**, idioma **Español**, entrega «Copiar código». El cuerpo lo fija Meta; en español queda así: «Tu código de verificación es *{{1}}*. Por tu seguridad, no lo compartas.», con el pie «Este código caduca en 10 minutos.» (activar el aviso de seguridad y el vencimiento de 10 minutos, el mismo de Runkay) y el botón «Copiar código». Nombre sugerido: `minka_codigo`. Esperar a que quede **Aprobada**; su nombre va en `MINKA_META_WA_TEMPLATE` y su idioma (`es`) en `MINKA_META_WA_TEMPLATE_LANG`.
 4. **Token.** Configuración del negocio → Usuarios del sistema → crear uno (rol Administrador), asignarle la app y la cuenta de WhatsApp con control total, y generar un token **sin vencimiento** con los permisos `whatsapp_business_messaging` y `whatsapp_business_management`. Va en `MINKA_META_WA_TOKEN`; guárdalo solo en las variables del hosting.
 5. **Medio de pago.** En WhatsApp Manager → Configuración de pagos, agregar una tarjeta: Meta cobra cada mensaje de autenticación (≈ S/ 0,10 en el Perú). Sin medio de pago, Meta rechaza los envíos después de los gratuitos.
 6. **Variables.** `MINKA_PHONE_CODE_SENDER=meta` y las de arriba. Opcionales: `MINKA_PHONE_CODE_DAILY_LIMIT` (300), `MINKA_PHONE_CODE_COST_PEN` (0.10) y `MINKA_META_GRAPH_VERSION`. Al arrancar, la API avisa en el log si falta alguna (sin mostrar valores) y, mientras falte, el botón «Celular» dice «Pronto podrás entrar con tu celular». Probar entrando con un celular propio.
@@ -389,7 +391,7 @@ Besides the sign-in code, the API sends six **utility** notices by WhatsApp with
 
 **Who receives them.** Only accounts that turned on «Recibir avisos por WhatsApp» in their profile, which is off by default and needs a phone. The consent is stored with its version and date. Minors never receive anything. Email and the bell work without it.
 
-**Cost.** Minka pays each notice. `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` caps them per day, separately from the code cap. The super admin sees today's usage and the estimated cost (`MINKA_WHATSAPP_NOTICE_COST_PEN`) in «Servicios que paga Minka».
+**Cost.** Runkay pays each notice. `MINKA_WHATSAPP_NOTICE_DAILY_LIMIT` caps them per day, separately from the code cap. The super admin sees today's usage and the estimated cost (`MINKA_WHATSAPP_NOTICE_COST_PEN`) in «Servicios que paga Runkay».
 
 **Delivery.**
 - Each notice is sent once per account and occasion.
@@ -451,27 +453,42 @@ After the first API deploy has run the migrations, from the owner's computer: `s
 
 ## Brand subdomains (events-brands block G)
 
-Written in English (owner's language rule of December 17). Built and tested, **off** until there is a domain (the product name is undecided; open platform PR #61 proposes renaming Minka to Runki, which is out of scope here). Keep it off in the private beta: `*.vercel.app` does not allow wildcard subdomains.
+Written in English (owner's language rule of December 17). Built and tested, **off** until `runkay.pe` is bought and its DNS is set ([Runkay domains](#runkay-domains)). Keep it off in the private beta: `*.vercel.app` does not allow wildcard subdomains.
 
 - **On:** `MINKA_BRAND_ROOT_DOMAIN=<domain>` on the web. `https://timon.<domain>/` shows the brand page of `timon`; its events, results and podiums stay on the subdomain; sign in, the panel, registration, photos, passports, circuits, the catalog and legal pages go to `https://<domain>` (307), where the session cookie lives, so nothing about sessions or OAuth changes. `www.<domain>` goes to `<domain>` (308). Reserved subdomains (`api`, `admin`, `beta`… from `@minka/rules` `RESERVED_BRAND_SLUGS`), malformed and deeper ones answer 404, and so does an unknown brand. Any other host (the `*.vercel.app` URL, an IP) behaves as if the variable were unset. The brand page's canonical and share address become `https://{slug}.<domain>/`.
 - **Off (default):** nothing changes, paths only (`/marcas/{slug}`).
 - **API:** nothing to configure. The browser never calls the API (images go through the web's `/media`), so CORS (`MINKA_ALLOWED_ORIGINS`) needs no subdomains; e-mails and OAuth keep using `MINKA_SITE_URL`.
 - **Beta gate:** if the beta and the subdomains are ever on together, each subdomain asks for the code once (its own `minka_beta` cookie), because the gate page `/beta` is served on the subdomain.
 - **Startup check:** in production the web does not start if the variable is not a bare domain (no `https://`, port, path or `*.`) or is not the host of `MINKA_SITE_URL`.
-- **Try it locally:** `MINKA_BRAND_ROOT_DOMAIN=minka.localhost MINKA_SITE_URL=http://minka.localhost:3200 npx next dev -H localhost -p 3200` and open `http://timon.minka.localhost:3200/` (Chrome resolves `*.localhost` to this computer). With `MINKA_BRAND_ROOT_DOMAIN=localhost` the brand pages work at `http://timon.localhost:3200/` too, but Next sees every local request as `localhost`, so global paths are then served on the subdomain instead of redirected. Bind with `-H localhost`, not `-H 127.0.0.1`: with `127.0.0.1` Next fetches the brand home's internal rewrite as an external page and the brand is lost.
+- **Try it locally:** `MINKA_BRAND_ROOT_DOMAIN=runkay.localhost MINKA_SITE_URL=http://runkay.localhost:3200 npx next dev -H localhost -p 3200` and open `http://timon.runkay.localhost:3200/` (Chrome resolves `*.localhost` to this computer). With `MINKA_BRAND_ROOT_DOMAIN=localhost` the brand pages work at `http://timon.localhost:3200/` too, but Next sees every local request as `localhost`, so global paths are then served on the subdomain instead of redirected. Bind with `-H localhost`, not `-H 127.0.0.1`: with `127.0.0.1` Next fetches the brand home's internal rewrite as an external page and the brand is lost.
 
 ### Owner's steps to turn it on
 
-1. **Buy the domain** once the product name is decided.
+1. **Buy the domain:** `runkay.pe` (the product is Runkay since 2026-12-20).
 2. **DNS:** the apex `<domain>` and a wildcard `*.<domain>` for the web. Vercel issues wildcard certificates only when the domain uses Vercel's nameservers, so the simplest path is to point the domain's nameservers to Vercel and keep any other record (for example `api.<domain>` for the API, which an explicit record keeps out of the wildcard) in Vercel's DNS.
 3. **Vercel:** add `<domain>` and `*.<domain>` to the web project (Settings → Domains). `*.vercel.app` does not allow wildcard subdomains, so this needs the own domain.
 4. **Variables:** set `MINKA_SITE_URL=https://<domain>` and `MINKA_BRAND_ROOT_DOMAIN=<domain>` on the web (Production), point the API's `MINKA_SITE_URL` to the same address, and redeploy the web. Check `https://<a brand slug>.<domain>/`, an event and its podiums, a reserved subdomain such as `https://admin.<domain>/` (404) and an unknown one (404).
+
+## Runkay domains
+
+The product is called Runkay since 2026-12-20. `runkay.pe`, `runkay.com` and `runkay.com.pe` were free that day and none is bought yet: until then the beta keeps its `*.vercel.app` and Render addresses and nothing here applies. `runkay.pe` is the main domain; the other two only redirect to it. Variable names do not change (`MINKA_*`).
+
+1. **Buy** `runkay.pe`, `runkay.com` and `runkay.com.pe`.
+2. **DNS for `runkay.pe`:** point its nameservers to Vercel (Vercel issues wildcard certificates only for domains on its nameservers). In Vercel's DNS keep the apex `runkay.pe` and the wildcard `*.runkay.pe` for the web, and add an explicit record for the API, for example `api.runkay.pe` → the Render service (an explicit record wins over the wildcard; `api` is a reserved brand slug, so no brand can take it). Add `api.runkay.pe` as a custom domain in Render too.
+3. **Vercel (web project → Settings → Domains):** add `runkay.pe`, `www.runkay.pe` and `*.runkay.pe`.
+4. **Variables, then redeploy both:**
+   - web (Production): `MINKA_SITE_URL=https://runkay.pe`, `MINKA_BRAND_ROOT_DOMAIN=runkay.pe` and, if the API moves to its own host, `NEXT_PUBLIC_API_URL=https://api.runkay.pe` (fixed at build time, so rebuild);
+   - API: `MINKA_SITE_URL=https://runkay.pe` (e-mail links, OAuth return, CORS) and, if it is set, `MINKA_ALLOWED_ORIGINS=https://runkay.pe,https://www.runkay.pe`.
+   - Check `https://runkay.pe/`, `https://timon.runkay.pe/` (Timón's brand page, see [Brand subdomains](#brand-subdomains-events-brands-block-g)), `https://admin.runkay.pe/` (404) and sign in.
+5. **E-mail sending domain:** add `runkay.pe` in the mail provider ([Correo (SMTP)](#correo-smtp)), copy its SPF, DKIM and DMARC records into Vercel's DNS and wait until it says verified. Then set `MINKA_MAIL_FROM=Runkay <no-responder@runkay.pe>` on the API. Until then keep the address that is verified today: only the sender name changes to «Runkay».
+6. **Redirects:** add `runkay.com`, `www.runkay.com`, `runkay.com.pe` and `www.runkay.com.pe` to the same Vercel project and set each one to redirect (308) to `https://runkay.pe` (Settings → Domains → Redirect to). They need no wildcard and no e-mail records. Doing it at the registrar instead also works.
+7. **Social sign-in:** in each console (Google, Facebook, Apple, Strava, Garmin) add `https://runkay.pe/auth/<proveedor>/callback` as a return address.
 
 ## Pendientes que dependen del dueño
 
 Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real, salvo los marcados como opcionales.
 
-1. **Dominio:** comprarlo y definir las direcciones, por ejemplo `tu-dominio` para la web y `api.tu-dominio` para la API. Con eso se completan `MINKA_SITE_URL`, `NEXT_PUBLIC_API_URL` y `MINKA_MAIL_FROM`.
+1. **Dominio:** comprar `runkay.pe` (y `runkay.com` y `runkay.com.pe` para redirigir) y definir las direcciones, por ejemplo `runkay.pe` para la web y `api.runkay.pe` para la API ([Runkay domains](#runkay-domains)). Con eso se completan `MINKA_SITE_URL`, `NEXT_PUBLIC_API_URL` y `MINKA_MAIL_FROM`.
 2. **Hosting de contenedores con HTTPS:** dónde corren la API y la web, quién emite y renueva los certificados, y dónde se guardan los secretos.
 3. **Base de datos administrada (PostgreSQL 16)** o, si es en el mismo servidor, un volumen con respaldos fuera de él. Definir si tiene recuperación a un punto en el tiempo.
 4. **Almacenamiento de archivos:** logos y fotos van al disco del backend (`disk`) o a un bucket compatible con S3 (`s3`, desde el Bloque E1). Elegir proveedor y región, crear el bucket privado y un usuario que solo acceda a él, y decidir **cuánto tiempo se guardan las originales** de las fotos: es lo que define el costo (ver [Volumen y costo estimado](#volumen-y-costo-estimado)).
@@ -483,8 +500,8 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 10. **Datos de la empresa** (del Bloque D1): razón social, RUC, domicilio y correo de privacidad.
 11. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
 12. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
-13. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://tu-dominio/auth/<proveedor>/callback`.
+13. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://runkay.pe/auth/<proveedor>/callback`.
 14. **WhatsApp con Meta:** empresa verificada, número, plantilla de autenticación aprobada, token del usuario del sistema y medio de pago ([pasos](#whatsapp-con-meta-pasos-del-dueño)).
 15. **Venta de fotos (Bloque E2):** la comisión ya está decidida (0 % desde el 2026-12-17; `MINKA_PHOTO_COMMISSION_PERCENT` la cambia), el cobro (ya decidido: Yape directo al fotógrafo, sin comisión), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
 16. **Búsqueda por selfie (Bloque E3):** si se usa, con qué región y la cuenta de AWS (pasos en [Amazon Rekognition](#amazon-rekognition-pasos-del-dueño); el tope mensual ya está en 5000 imágenes) ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (blocked unless the album turns on adult-only search, decided on December 19; the lawyer still has to review it) y cuánto se guardan los registros de búsquedas y de borrados.
-17. **Brand subdomains (events-brands block G):** buy the domain once the product name is decided, wildcard DNS, the domain and `*.<domain>` in Vercel, then `MINKA_BRAND_ROOT_DOMAIN` and a redeploy ([steps](#owners-steps-to-turn-it-on)).
+17. **Brand subdomains (events-brands block G):** buy `runkay.pe`, wildcard DNS, the domain and `*.<domain>` in Vercel, then `MINKA_BRAND_ROOT_DOMAIN` and a redeploy ([steps](#owners-steps-to-turn-it-on)).
