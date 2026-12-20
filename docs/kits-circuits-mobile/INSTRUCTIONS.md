@@ -1,7 +1,7 @@
 # Kit staff, circuits with standings, adult-only selfie search and the mobile app catch-up: instructions for autonomous execution
 
 **Author:** the product owner (Daniel), December 19, 2026.
-**For:** the Claude Code agent in VS Code, opened at the root of `minka-platform`.
+**For:** the Claude Code agent in VS Code, opened at the root of `runkay-platform`.
 **Run with:** `/kits-circuits-mobile`.
 
 This document **is the owner's approval** for everything it lists. He picked these four items from the gaps in `docs/beta-launch/COVERAGE.md` on December 19. If something is neither here nor in the code, do not invent it: log it as pending in the work log (section G).

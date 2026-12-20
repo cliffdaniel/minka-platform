@@ -15,4 +15,4 @@ Capturas de Minka tomadas el 12 de diciembre de 2026, antes del rediseño del ac
 | `storybook_01.png` | Storybook: colores del design system |
 | `storybook_02.png` | Storybook: portadas por disciplina |
 
-Vivían en la rama `portafolio-capturas` de minka-web, que nunca se integró y se borró el 16 de diciembre de 2026.
+Vivían en la rama `portafolio-capturas` de runkay-web, que nunca se integró y se borró el 16 de diciembre de 2026.

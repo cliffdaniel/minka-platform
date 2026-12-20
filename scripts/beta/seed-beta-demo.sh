@@ -16,6 +16,6 @@ QR="$ROOT/imports/peru-trail-series/demo-yape-qr.png"
 EXTRA=()
 [[ -f "$QR" ]] && EXTRA=(--yape-qr "$QR")
 npm run build -w @minka/rules >/dev/null
-npm run build -w minka-backend >/dev/null
-cd minka-backend
+npm run build -w runkay-backend >/dev/null
+cd runkay-backend
 node dist/scripts/beta/seed-beta-demo.js "$@" "${EXTRA[@]}"

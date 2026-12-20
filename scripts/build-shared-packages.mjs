@@ -1,5 +1,5 @@
 // Compila los paquetes compartidos (packages/*) después de `npm ci` en la raíz, para que las apps
-// los encuentren ya listos al correr directo (por ejemplo `npm run dev` en minka-web).
+// los encuentren ya listos al correr directo (por ejemplo `npm run dev` en runkay-web).
 // En Docker, la etapa que instala solo tiene los package.json: ahí no hay código y se omite.
 import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';

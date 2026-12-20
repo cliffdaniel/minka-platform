@@ -7,7 +7,7 @@
 # - Base: el servicio «postgres» de Compose con POSTGRES_USER y POSTGRES_DB del .env. Con
 #   MINKA_BACKUP_DATABASE_URL (una base administrada, por ejemplo) usa esa URL con el pg_dump de la
 #   imagen postgres:16-alpine, sin instalar nada.
-# - Archivos: la carpeta /app/storage del contenedor «minka-backend» (el volumen backend_storage).
+# - Archivos: la carpeta /app/storage del contenedor «runkay-backend» (el volumen backend_storage).
 #   Con MINKA_BACKUP_STORAGE_DIR, esa carpeta del disco. Con MINKA_STORAGE_PROVIDER=s3 los archivos
 #   viven en el bucket y no se copian: el script lo avisa y el bucket se respalda aparte.
 #
@@ -58,7 +58,7 @@ echo "→ Archivos subidos → $storage_file"
 if [ -n "${MINKA_BACKUP_STORAGE_DIR:-}" ]; then
     tar -C "$MINKA_BACKUP_STORAGE_DIR" -czf "$storage_file" .
 else
-    docker compose exec -T minka-backend tar -C /app/storage -czf - . > "$storage_file"
+    docker compose exec -T runkay-backend tar -C /app/storage -czf - . > "$storage_file"
 fi
 if ! tar -tzf "$storage_file" | grep -qv '^\./$'; then
     echo "⚠ El respaldo de archivos no tiene ningún archivo: revisa la carpeta o el proveedor de archivos." >&2

@@ -1,11 +1,11 @@
 flowchart TB
-    subgraph root["minka-platform"]
+    subgraph root["runkay-platform"]
         config["package-lock.json único · turbo.json · .nvmrc Node 22.20"]
         rules["packages/rules · @minka/rules · RUC, WhatsApp, redes y perfil"]
         subgraph apps["Submódulos"]
-            backend["minka-backend · NestJS"]
-            web["minka-web · Next.js"]
-            mobile["minka-mobile · paquete MinkaApp"]
+            backend["runkay-backend · NestJS"]
+            web["runkay-web · Next.js"]
+            mobile["runkay-mobile · paquete MinkaApp"]
         end
     end
 

@@ -23,7 +23,7 @@ Conteo real del identificador (sin nombres propios ni etapas de Docker): **11 ar
 
 ## 2. Archivos afectados por repositorio
 
-### minka-backend
+### runkay-backend
 - **Dominio y entidad:**
   - `src/modules/users/domain/user-role.ts`: `RUNNER` pasa a `ATHLETE = 'athlete'`.
   - `src/modules/users/domain/entities/user.entity.ts`: el valor por defecto del enum.
@@ -37,7 +37,7 @@ Conteo real del identificador (sin nombres propios ni etapas de Docker): **11 ar
 - **Documentación:** `README.md` (registro y migración de roles) y Swagger. Swagger se actualiza solo, porque usa `enum: UserRole`.
 - **Sin cambios:** `define-user-roles.migration.ts`. Es historia y no se edita (ver 3.3).
 
-### minka-web
+### runkay-web
 - **Tipos:** `src/domain/entities/index.ts` (`UserRole` y `Exclude<UserRole, 'runner'>` en el historial).
 - **Lógica por rol:**
   - `src/presentation/components/Navigation/dashboard-routes.ts` (`dashboardRoles` y `canShowPublish`);
@@ -50,7 +50,7 @@ Conteo real del identificador (sin nombres propios ni etapas de Docker): **11 ar
   - historias de `RoleBadge`, `AccountMenu`, `AppSidebar`, `AppTabBar`, `AppTopBar`, `DashboardShell`, `DashboardView` y `UsersTable`.
 - **Documentación:** `README.md` (`MINKA_RUNNER_*`).
 
-### minka-mobile
+### runkay-mobile
 - **Tipos:** `src/domain/entities/index.ts`.
 - **Lógica por rol:**
   - `src/presentation/components/ui/RoleBadge/RoleBadge.tsx` (etiqueta y tono);

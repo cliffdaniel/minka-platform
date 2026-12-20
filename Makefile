@@ -67,13 +67,13 @@ logs:
 	docker compose logs -f
 
 logs-backend:
-	docker compose logs -f minka-backend
+	docker compose logs -f runkay-backend
 
 logs-web:
-	docker compose logs -f minka-web
+	docker compose logs -f runkay-web
 
 logs-mobile:
-	docker compose logs -f minka-mobile-metro
+	docker compose logs -f runkay-mobile-metro
 
 # Estado de los contenedores
 ps:
@@ -81,11 +81,11 @@ ps:
 
 # Shell en backend
 shell-backend:
-	docker compose exec minka-backend sh
+	docker compose exec runkay-backend sh
 
 # Shell en web
 shell-web:
-	docker compose exec minka-web sh
+	docker compose exec runkay-web sh
 
 # Limpieza total
 clean:

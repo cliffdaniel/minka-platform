@@ -10,7 +10,7 @@ source "$ROOT/scripts/beta/load-env.sh"
 # Without VERCEL_TOKEN, the Vercel CLI session of this computer is used.
 TOKEN=(${VERCEL_TOKEN:+--token "$VERCEL_TOKEN"})
 export VERCEL_ORG_ID VERCEL_PROJECT_ID
-# From the platform root: the Vercel project has Root Directory `minka-web` and adds it itself.
+# From the platform root: the Vercel project has Root Directory `runkay-web` and adds it itself.
 cd "$ROOT"
 VERCEL="npx --yes vercel@latest"
 $VERCEL pull --yes --environment=production "${TOKEN[@]}" >/dev/null

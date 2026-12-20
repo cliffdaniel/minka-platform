@@ -9,14 +9,14 @@
 **/test-results
 **/playwright-report
 **/coverage
-minka-backend/storage
-minka-mobile/android/build
-minka-mobile/android/app/build
-minka-mobile/android/.gradle
-minka-mobile/android/app/.cxx
-minka-mobile/ios/Pods
-minka-mobile/ios/build
-# Fotos de prueba locales de la web: nunca entran en la imagen (ver minka-web/docs/producto/fotos.md).
+runkay-backend/storage
+runkay-mobile/android/build
+runkay-mobile/android/app/build
+runkay-mobile/android/.gradle
+runkay-mobile/android/app/.cxx
+runkay-mobile/ios/Pods
+runkay-mobile/ios/build
+# Fotos de prueba locales de la web: nunca entran en la imagen (ver runkay-web/docs/producto/fotos.md).
 **/public/fotos-dev
 **/.env
 **/.env.*

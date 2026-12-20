@@ -2,7 +2,7 @@
 
 Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de la demo del deportista). Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Runkay ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
 
-- Contenido de las páginas: `minka-web/src/presentation/components/Legal/legal-content.tsx`.
+- Contenido de las páginas: `runkay-web/src/presentation/components/Legal/legal-content.tsx`.
 - Versión aceptada por cada cuenta: `LEGAL_VERSION` en `packages/rules/src/legal.ts`. **Cada cambio de texto que se publique debe subir esa versión (con la fecha)**: así las cuentas aceptan la nueva antes de seguir.
 - Datos de la empresa: variables `MINKA_COMPANY_LEGAL_NAME`, `MINKA_COMPANY_RUC`, `MINKA_COMPANY_ADDRESS` y `MINKA_PRIVACY_EMAIL` (backend y web). Sin ellas, las páginas dicen «POR COMPLETAR».
 

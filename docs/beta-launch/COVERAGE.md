@@ -8,7 +8,7 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 - **Missing:** not built.
 
 **Evidence:**
-- Backend e2e tests are in `minka-backend/test/`.
+- Backend e2e tests are in `runkay-backend/test/`.
 - Screenshots are in `docs/beta-launch/screenshots/`. That folder is outside Git and holds the 390 px and 1440 px captures taken by `scripts/beta/screenshots.mjs`.
 
 **The beta is web only.** See [Gaps already known](#gaps-already-known) for the mobile app.

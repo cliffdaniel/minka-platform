@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const { chromium } = createRequire(join(root, 'minka-web/package.json'))('@playwright/test');
+const { chromium } = createRequire(join(root, 'runkay-web/package.json'))('@playwright/test');
 const [web, ...pages] = process.argv.slice(2);
 const code = process.env.MINKA_BETA_CODE;
 const out = join(root, 'docs/beta-launch/screenshots');

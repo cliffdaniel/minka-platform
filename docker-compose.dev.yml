@@ -2,33 +2,33 @@
 # Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 
 services:
-  minka-backend:
+  runkay-backend:
     build:
       context: .
-      dockerfile: minka-backend/Dockerfile
+      dockerfile: runkay-backend/Dockerfile
       target: deps
-    working_dir: /app/minka-backend
+    working_dir: /app/runkay-backend
     command: npm run start:dev
     environment:
       NODE_ENV: development
     volumes:
-      - ./minka-backend:/app/minka-backend
-      - /app/minka-backend/node_modules
+      - ./runkay-backend:/app/runkay-backend
+      - /app/runkay-backend/node_modules
 
-  minka-web:
+  runkay-web:
     build:
       context: .
-      dockerfile: minka-web/Dockerfile
+      dockerfile: runkay-web/Dockerfile
       target: deps
-    working_dir: /app/minka-web
+    working_dir: /app/runkay-web
     command: npm run dev
     environment:
       NODE_ENV: development
     volumes:
-      - ./minka-web:/app/minka-web
-      - /app/minka-web/node_modules
-      - /app/minka-web/.next
+      - ./runkay-web:/app/runkay-web
+      - /app/runkay-web/node_modules
+      - /app/runkay-web/.next
 
-  minka-mobile-metro:
+  runkay-mobile-metro:
     environment:
       NODE_ENV: development

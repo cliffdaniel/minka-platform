@@ -1,5 +1,5 @@
 # Template for the local `.env.beta` (block A of docs/beta-launch/INSTRUCTIONS.md).
-# Copy it to the root of minka-platform as `.env.beta` and fill it in. Git ignores `.env.beta`:
+# Copy it to the root of runkay-platform as `.env.beta` and fill it in. Git ignores `.env.beta`:
 # never commit it. The keys are documented in docs/beta-launch/OWNER_SETUP.md.
 # The scripts load it with `source`: put a value with spaces between double quotes, e.g. KEY="Ana Pérez".
 

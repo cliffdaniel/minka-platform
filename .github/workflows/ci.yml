@@ -1,8 +1,9 @@
 # Verificación de cada pull request: lint, tipos, pruebas y build de backend, web y mobile (sin
 # emulador), más los e2e del backend contra un PostgreSQL propio. No despliega nada.
 #
-# Los submódulos son privados: el checkout usa el secreto MINKA_SUBMODULES_TOKEN, un token de GitHub
-# de solo lectura sobre minka-backend, minka-web y minka-mobile (ver docs/despliegue.md).
+# Los submódulos son privados: el checkout usa el secreto RUNKAY_SUBMODULES_TOKEN (o, mientras no exista,
+# el anterior MINKA_SUBMODULES_TOKEN), un token de GitHub
+# de solo lectura sobre runkay-backend, runkay-web y runkay-mobile (ver docs/despliegue.md).
 name: CI
 
 on:
@@ -30,7 +31,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
-          token: ${{ secrets.MINKA_SUBMODULES_TOKEN }}
+          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN || secrets.MINKA_SUBMODULES_TOKEN }}
           persist-credentials: false
 
       - uses: actions/setup-node@v5
@@ -86,7 +87,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
-          token: ${{ secrets.MINKA_SUBMODULES_TOKEN }}
+          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN || secrets.MINKA_SUBMODULES_TOKEN }}
           persist-credentials: false
 
       - uses: actions/setup-node@v5
@@ -98,7 +99,7 @@ jobs:
         run: npm ci
 
       - name: Migraciones sobre la base vacía y esquema igual a las entidades
-        run: npm run build -w minka-backend && npm run db:migrate -w minka-backend
+        run: npm run build -w runkay-backend && npm run db:migrate -w runkay-backend
 
       - name: Pruebas e2e
-        run: npm run test:e2e -w minka-backend -- --runInBand
+        run: npm run test:e2e -w runkay-backend -- --runInBand
