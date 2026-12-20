@@ -7,6 +7,9 @@ import {
     modalitySalesProblem,
     normalizeDocument,
     normalizePhone,
+    externalRegistrationMessage,
+    registersExternally,
+    registrationClosedMessages,
     registrationClosedReason,
     spotsLeft,
     summarizeRegistrations,
@@ -41,6 +44,10 @@ describe('modality sales', () => {
         assert.equal(registrationClosedReason(event, { price: 0, registrationDeadline: '2027-02-28T12:00:00Z' }, 0, now), 'closed');
         assert.equal(registrationClosedReason({ ...event, date: '2027-02-28T12:00:00Z' }, { price: 0 }, 0, now), 'closed');
         assert.equal(registrationClosedReason({ ...event, status: 'draft' }, modality, 0, now), 'not_open');
+        // An event that registers on its official site is closed in Minka whatever its modalities say.
+        assert.equal(registrationClosedReason({ ...event, externalRegistration: true }, modality, 0, now), 'external');
+        assert.equal(registrationClosedReason({ ...event, externalRegistration: true, status: 'draft' }, {}, 0, now), 'external');
+        assert.equal(registrationClosedReason({ ...event, externalRegistration: false }, modality, 1, now), null);
         assert.equal(spotsLeft(null, 5), null);
         assert.equal(spotsLeft(3, 5), 0);
     });
@@ -104,5 +111,19 @@ describe('readModalitySales', () => {
         assert.deepEqual(readModalitySales({ price: '0', capacity: '', deadlineDay: '', deadlineTime: '' }, '21K'), { price: 0 });
         assert.match((readModalitySales({ price: 'gratis', capacity: '', deadlineDay: '', deadlineTime: '' }, '21K') as { error: string }).error, /precio de «21K»/);
         assert.match((readModalitySales({ price: '', capacity: '', deadlineDay: '2027-03-30', deadlineTime: '' }, '21K') as { error: string }).error, /fecha y la hora/);
+    });
+});
+
+describe('external registration', () => {
+    it('flags only events that say so', () => {
+        assert.equal(registersExternally({ externalRegistration: true }), true);
+        assert.equal(registersExternally({ externalRegistration: false }), false);
+        assert.equal(registersExternally({ externalRegistration: null }), false);
+        assert.equal(registersExternally({}), false);
+    });
+
+    it('explains in Spanish where to register', () => {
+        assert.equal(registrationClosedMessages.external, externalRegistrationMessage);
+        assert.match(externalRegistrationMessage, /web oficial del organizador/);
     });
 });

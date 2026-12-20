@@ -59,27 +59,40 @@ export const modalitySalesProblem = (modality: ModalitySales, eventStart: string
 export const spotsLeft = (capacity: number | null | undefined, taken: number) =>
     capacity === null || capacity === undefined ? null : Math.max(0, capacity - taken);
 
-/** Por qué no se puede inscribir en una modalidad. */
-export type RegistrationClosedReason = 'not_open' | 'no_price' | 'closed' | 'full';
+/**
+ * Por qué no se puede inscribir en una modalidad. `external`: el evento se inscribe solo en la web
+ * oficial del organizador (events-brands C1, eventos destacados importados): Minka no recibe
+ * inscripciones ni pagos para él.
+ */
+export type RegistrationClosedReason = 'external' | 'not_open' | 'no_price' | 'closed' | 'full';
+
+/** The Spanish message the API sends with its 409 when an event takes registrations only on its official site. */
+export const externalRegistrationMessage =
+    'Las inscripciones de este evento se hacen en la web oficial del organizador, no en Minka.';
 
 export const registrationClosedMessages: Record<RegistrationClosedReason, string> = {
+    external: externalRegistrationMessage,
     not_open: 'Este evento no recibe inscripciones.',
     no_price: 'El organizador todavía no definió el precio: consulta con él para inscribirte.',
     closed: 'Las inscripciones de esta modalidad ya cerraron.',
     full: 'No quedan cupos en esta modalidad.',
 };
 
+/** Does the event take registrations only on its official site (`externalRegistration`)? */
+export const registersExternally = (event: { externalRegistration?: boolean | null }) => event.externalRegistration === true;
+
 /**
- * Motivo por el que no se puede inscribir en `modality`, o `null` si se puede. El evento debe estar
- * publicado; la modalidad, tener precio; la inscripción cierra en la fecha límite o, sin ella, al
+ * Motivo por el que no se puede inscribir en `modality`, o `null` si se puede. Un evento con
+ * inscripción externa nunca se inscribe en Minka. El evento debe estar publicado; la modalidad, tener precio; la inscripción cierra en la fecha límite o, sin ella, al
  * inicio de la modalidad; y `taken` (pendientes y confirmadas) no puede llegar al cupo.
  */
 export const registrationClosedReason = (
-    event: { status: string; date: string | Date },
+    event: { status: string; date: string | Date; externalRegistration?: boolean | null },
     modality: ModalitySales,
     taken: number,
     now: number,
 ): RegistrationClosedReason | null => {
+    if (registersExternally(event)) return 'external';
     if (event.status !== 'published') return 'not_open';
     if (modality.price === null || modality.price === undefined) return 'no_price';
     const eventStart = event.date instanceof Date ? event.date.getTime() : toTime(event.date);

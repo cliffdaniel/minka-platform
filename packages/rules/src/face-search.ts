@@ -78,7 +78,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * Cuándo se borran los datos faciales: `days` días después de que termina el evento (lo último entre
  * su inicio, su fin y las fechas de sus modalidades; una fecha vacía o inválida no cuenta).
  */
-export const faceDataDeleteAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities'>, days: number) =>
+export const faceDataDeleteAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities' | 'timeUnknown'>, days: number) =>
     new Date(eventEndsAt(event) + days * DAY_MS);
 
 /**

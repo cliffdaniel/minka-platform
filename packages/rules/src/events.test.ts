@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import {
     canDuplicateEvent,
     duplicateEventValues,
+    endOfLimaDay,
     eventEndsAt,
     eventFormValues,
     eventStage,
@@ -27,6 +28,26 @@ describe('event changes', () => {
         const withModality = event('2027-03-02T12:00:00Z', { modalities: [{ endDate: '2027-03-03T18:00:00.000Z' }] });
         assert.equal(eventEndsAt(withModality), Date.parse('2027-03-03T18:00:00Z'));
         assert.equal(eventEndsAt({ date: new Date('2027-03-02T12:00:00Z'), endDate: null }), Date.parse('2027-03-02T12:00:00Z'));
+    });
+
+    it('without published times, ends at the end of its last day in Lima', () => {
+        // Stored at 00:00 Lima (05:00 UTC): it lasts until 00:00 Lima of the next day.
+        assert.equal(eventEndsAt({ date: '2027-05-09T05:00:00.000Z', timeUnknown: true }), Date.parse('2027-05-10T05:00:00Z'));
+        // A multi-day event: until the end of its last day, not 00:00 of that day.
+        assert.equal(
+            eventEndsAt({ date: '2027-09-15T05:00:00.000Z', endDate: '2027-09-21T05:00:00.000Z', timeUnknown: true }),
+            Date.parse('2027-09-22T05:00:00Z'),
+        );
+        // A real midnight start with a published time keeps its hour.
+        assert.equal(eventEndsAt({ date: '2027-05-09T05:00:00.000Z', timeUnknown: false }), Date.parse('2027-05-09T05:00:00Z'));
+        assert.equal(endOfLimaDay(Date.parse('2027-05-10T04:59:59Z')), Date.parse('2027-05-10T05:00:00Z'));
+        assert.equal(endOfLimaDay(Date.parse('2027-05-10T05:00:00Z')), Date.parse('2027-05-11T05:00:00Z'));
+    });
+
+    it('keeps an event without published times in progress on race morning', () => {
+        const raceDay = event('2027-05-09T05:00:00.000Z', { timeUnknown: true });
+        assert.equal(eventStage(raceDay, Date.parse('2027-05-09T13:00:00Z')), 'published');
+        assert.equal(eventStage(raceDay, Date.parse('2027-05-10T05:00:00Z')), 'finished');
     });
 
     it('lets the owner and the super admin change an event, but no other organizer', () => {

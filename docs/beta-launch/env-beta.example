@@ -66,6 +66,9 @@ BETA_DEMO_PARENT_EMAIL=
 # Optional: the demo volunteer (kit pickup staff). Empty: the organizer's email with +staff
 # (demo@x.pe → demo+staff@x.pe), which reaches the same inbox.
 BETA_DEMO_STAFF_EMAIL=
+# Optional: base email of the featured real events' organizer accounts (events-brands block C).
+# Each organizer gets an alias of it (you@x.pe → you+featured-<organizer>@x.pe). Empty: BETA_ADMIN_EMAIL.
+BETA_FEATURED_ORGANIZER_EMAIL=
 BETA_DEMO_ATHLETE_PHONE=
 BETA_DEMO_PARENT_RUNNER_PHONE=
 BETA_DEMO_PARENT_PHONE=
