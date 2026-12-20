@@ -750,6 +750,17 @@ Rules and Spanish copy in `@minka/rules` (`podiums.ts`, and `results.ts` for the
 - **«Compartir podio»:** shares (or copies) the link to that podium (`/eventos/{id}/podios?modalidad=&podio=#…`); its preview is a 1200 × 630 image with the event, the podium and the three names, the brand or organizer logo and **no photos of people** (`/eventos/{id}/podios/imagen`).
 - **Not built:** the event's own podium photo (D7): timon.pe has none.
 
+## Brand subdomains (Web, events-brands block G)
+
+Off until the owner buys the domain (decision J2): without `MINKA_BRAND_ROOT_DOMAIN` (the default, and the private beta) nothing changes and every brand lives at `/marcas/{slug}`. Rules in `@minka/rules` (`brand-hosts.ts`); routing in `minka-web/proxy.ts` and `src/infrastructure/brand-hosts/`. No API change.
+
+- **Address:** with `MINKA_BRAND_ROOT_DOMAIN=<domain>` each active brand is at `https://{slug}.<domain>/`, which shows its brand page; `/marcas/{slug}` on the subdomain goes to `/`. The brand page's canonical and share address become the subdomain.
+- **What stays on the subdomain:** the brand's events (`/eventos/{id}`), their results and podiums (`/resultados`, `/podios`, `/podios/imagen`), share images, the sponsor click beacon, images (`/media`), static files and the beta gate (`/beta`, so its cookie belongs to the subdomain). Those links keep plain paths.
+- **What goes to the root domain:** everything else (sign in, the panel, registration, photos, athlete passports, circuits, organizers, the catalog, legal pages, other brands) with a 307 to the same path on `<domain>`, where the session cookie is. Header, footer, breadcrumbs («Inicio», «Eventos»), the organizer, circuit, photo and discipline links and other brands' related events are written with the root domain's absolute address on a subdomain. `www.<domain>` goes to `<domain>` (308).
+- **Refused:** reserved slugs (`RESERVED_BRAND_SLUGS`: `api`, `admin`, `beta`…), malformed ones and deeper subdomains (`a.b.<domain>`) answer 404. An unknown subdomain answers 404 on its home and on every event, results or podium page; another brand's event (or one without a brand) is a 404 on a brand subdomain too. Other hosts (a preview `*.vercel.app` URL, an IP) work as if the variable were unset.
+- **Safety:** the brand a page is served for comes only from request headers `proxy.ts` sets (`x-minka-brand-host`, `x-minka-root-url`); it drops any the browser sends. In production the web refuses to start if the variable is not a bare domain or is not the domain of `MINKA_SITE_URL`.
+- **Not built (out of scope):** custom domains (for example timon.pe pointing to its Minka space); a session shared across subdomains (a signed-in person browsing a brand subdomain sees the public header; signing in happens on the root domain).
+
 ## Endpoints
 
 | Endpoint | Acceso y comportamiento |
