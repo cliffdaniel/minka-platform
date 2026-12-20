@@ -59,10 +59,10 @@ the import owns: prices, categories, extra distances or a cancellation made in t
   so the Render API's memory is not involved. Progress is printed per batch, then the final counts:
   imported, skipped, failed, still processing and left for later.
 - Rekognition reads the bibs. Each photo is one image of the owner's monthly cap
-  (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search). The import stops at the cap
+  (`RUNKAY_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search). The import stops at the cap
   and says how many photos wait; run it again next month or after the owner raises the cap.
 - `--confirm-high-confidence` confirms the bibs read with confidence 0.95 or more
-  (`MINKA_BIB_AUTOCONFIRM_CONFIDENCE`); the rest stay suggested for review in the album panel,
+  (`RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE`); the rest stay suggested for review in the album panel,
   which has the same button («Confirmar sugerencias con confianza alta»).
 - The album is created as «Fotos oficiales», published, with selfie search off (blocked anyway on
   events with minors, decision B1). The photographer has no Yape, so the gallery shows

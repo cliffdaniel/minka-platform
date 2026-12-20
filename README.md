@@ -1,6 +1,6 @@
 # Runkay Platform (runkay-platform)
 
-The product is **Runkay (formerly Minka)**. Internal names keep `minka` (repositories, packages, `MINKA_*` variables, databases, Docker services, bundle IDs): see section 2.2 of [docs/rebrand-runkay/INSTRUCTIONS.md](docs/rebrand-runkay/INSTRUCTIONS.md).
+The product is **Runkay (formerly Minka)**. Internal names keep `minka` (repositories, packages, databases, Docker services, bundle IDs): see section 2.2 of [docs/rebrand-runkay/INSTRUCTIONS.md](docs/rebrand-runkay/INSTRUCTIONS.md).
 
 Repositorio orquestador de la plataforma Runkay. Gestiona los tres proyectos independientes via Git submodules y los levanta en conjunto mediante Docker Compose.
 
@@ -111,9 +111,9 @@ cp .env.example .env
 
 | Variable | Descripción | Defecto |
 |---|---|---|
-| `POSTGRES_USER` | Usuario de la base de datos | `minka` |
-| `POSTGRES_PASSWORD` | Contraseña de la base de datos | `minka_secret` |
-| `POSTGRES_DB` | Nombre de la base de datos | `minka_db` |
+| `POSTGRES_USER` | Usuario de la base de datos | `runkay` |
+| `POSTGRES_PASSWORD` | Contraseña de la base de datos | `runkay_secret` |
+| `POSTGRES_DB` | Nombre de la base de datos | `runkay_db` |
 | `POSTGRES_PORT` | Puerto expuesto de Postgres | `5432` |
 | `BACKEND_PORT` | Puerto del API NestJS | `4000` |
 | `WEB_PORT` | Puerto del web Next.js | `3000` |
@@ -124,7 +124,7 @@ cp .env.example .env
 
 ```
 ┌─────────────────────────────────────────────┐
-│              minka-network (Docker)          │
+│              runkay-network (Docker)          │
 │                                             │
 │  ┌──────────────┐    ┌──────────────────┐  │
 │  │  runkay-web   │───▶│  runkay-backend   │  │

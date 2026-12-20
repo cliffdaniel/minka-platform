@@ -11,7 +11,7 @@ cd "$ROOT"
 source scripts/beta/load-env.sh
 export DATABASE_URL="${BETA_DATABASE_URL:?Missing BETA_DATABASE_URL in .env.beta}"
 # The waiver PDF and the Yape QR go to the beta bucket, as the API stores them.
-export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
+export RUNKAY_STORAGE_PROVIDER="${RUNKAY_STORAGE_PROVIDER:-s3}"
 QR="$ROOT/imports/peru-trail-series/demo-yape-qr.png"
 EXTRA=()
 [[ -f "$QR" ]] && EXTRA=(--yape-qr "$QR")

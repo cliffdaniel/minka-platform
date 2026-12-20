@@ -4,7 +4,7 @@
 # the smoke test (docs/beta-launch/INSTRUCTIONS.md, block I).
 services:
   - type: web
-    name: minka-beta-api
+    name: runkay-beta-api
     runtime: docker
     plan: standard
     # Next to the Neon database (AWS us-east-1).
@@ -19,24 +19,24 @@ services:
         value: production
       - key: PORT
         value: "4000"
-      - key: MINKA_BETA_MODE
+      - key: RUNKAY_BETA_MODE
         value: "true"
-      - key: MINKA_BETA_ACCESS_CODE
+      - key: RUNKAY_BETA_ACCESS_CODE
         sync: false
       - key: DATABASE_URL
         sync: false
-      - key: MINKA_SITE_URL
+      - key: RUNKAY_SITE_URL
         sync: false
-      - key: MINKA_PROXY_KEY
+      - key: RUNKAY_PROXY_KEY
         sync: false
-      - key: MINKA_DOWNLOAD_SECRET
+      - key: RUNKAY_DOWNLOAD_SECRET
         sync: false
       # The super administrator's email: the owner's BETA_ADMIN_EMAIL.
-      - key: MINKA_ADMIN_EMAIL
+      - key: RUNKAY_ADMIN_EMAIL
         sync: false
-      - key: MINKA_ADMIN_PASSWORD
+      - key: RUNKAY_ADMIN_PASSWORD
         sync: false
-      - key: MINKA_STORAGE_PROVIDER
+      - key: RUNKAY_STORAGE_PROVIDER
         value: s3
       - key: S3_ENDPOINT
         sync: false
@@ -50,9 +50,9 @@ services:
         sync: false
       - key: S3_SECRET_ACCESS_KEY
         sync: false
-      - key: MINKA_MAIL_PROVIDER
+      - key: RUNKAY_MAIL_PROVIDER
         value: smtp
-      - key: MINKA_MAIL_FROM
+      - key: RUNKAY_MAIL_FROM
         sync: false
       - key: SMTP_HOST
         value: smtp.gmail.com
@@ -64,30 +64,34 @@ services:
         sync: false
       - key: SMTP_PASSWORD
         sync: false
-      - key: MINKA_PHONE_CODE_SENDER
+      - key: RUNKAY_PHONE_CODE_SENDER
         value: meta
-      - key: MINKA_META_WA_TOKEN
+      - key: RUNKAY_META_WA_TOKEN
         sync: false
-      - key: MINKA_META_WA_PHONE_NUMBER_ID
+      - key: RUNKAY_META_WA_PHONE_NUMBER_ID
         sync: false
-      - key: MINKA_META_WA_TEMPLATE
+      - key: RUNKAY_META_WA_TEMPLATE
         sync: false
-      - key: MINKA_PHONE_CODE_CHANNELS
+      - key: RUNKAY_PHONE_CODE_CHANNELS
         value: whatsapp
       # WhatsApp notices (block G): sent only after Meta approves the six templates in
       # docs/beta-launch/whatsapp-templates.md; the test number reaches only its verified recipients.
-      - key: MINKA_WHATSAPP_NOTICE_SENDER
+      - key: RUNKAY_WHATSAPP_NOTICE_SENDER
         value: meta
-      - key: MINKA_WHATSAPP_NOTICE_DAILY_LIMIT
+      - key: RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT
         value: "200"
-      - key: MINKA_WHATSAPP_NOTICE_COST_PEN
+      - key: RUNKAY_WHATSAPP_NOTICE_COST_PEN
         value: "0.10"
-      - key: MINKA_BIB_READER
+      # Empty means minka, the six notice templates Meta approved; set it to runkay in .env.beta once
+      # Meta approves the runkay_* copies (docs/beta-launch/whatsapp-templates.md), like RUNKAY_META_WA_TEMPLATE.
+      - key: RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX
+        sync: false
+      - key: RUNKAY_BIB_READER
         value: rekognition
       # «Confirmar sugerencias con confianza alta» confirms bibs read at 0.95 or more (block D).
-      - key: MINKA_BIB_AUTOCONFIRM_CONFIDENCE
+      - key: RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE
         value: "0.95"
-      - key: MINKA_FACE_SEARCH
+      - key: RUNKAY_FACE_SEARCH
         value: none
       - key: REKOGNITION_REGION
         sync: false
@@ -95,7 +99,8 @@ services:
         sync: false
       - key: REKOGNITION_SECRET_ACCESS_KEY
         sync: false
-      - key: MINKA_FACE_COLLECTION_PREFIX
+      # Names the Rekognition collections that already exist: it keeps «minka» (rename-internal-runkay section 3).
+      - key: RUNKAY_FACE_COLLECTION_PREFIX
         value: minka-beta
-      - key: MINKA_PAYMENT_PROOF_READER
+      - key: RUNKAY_PAYMENT_PROOF_READER
         value: tesseract

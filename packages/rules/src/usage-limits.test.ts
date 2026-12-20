@@ -27,11 +27,11 @@ describe('phone code daily limit', () => {
     it('allows 300 codes a day for all of Runkay unless the environment says otherwise', () => {
         assert.equal(DEFAULT_PHONE_CODE_DAILY_LIMIT, 300);
         assert.equal(phoneCodeDailyLimit({}), 300);
-        assert.equal(phoneCodeDailyLimit({ MINKA_PHONE_CODE_DAILY_LIMIT: '50' }), 50);
-        assert.equal(phoneCodeDailyLimit({ MINKA_PHONE_CODE_DAILY_LIMIT: '0' }), 300);
-        assert.equal(phoneCodeDailyLimit({ MINKA_PHONE_CODE_DAILY_LIMIT: 'mil' }), 300);
-        assert.equal(positiveIntegerProblem('MINKA_PHONE_CODE_DAILY_LIMIT', '-3')?.includes('entero'), true);
-        assert.equal(positiveIntegerProblem('MINKA_PHONE_CODE_DAILY_LIMIT', undefined), null);
+        assert.equal(phoneCodeDailyLimit({ RUNKAY_PHONE_CODE_DAILY_LIMIT: '50' }), 50);
+        assert.equal(phoneCodeDailyLimit({ RUNKAY_PHONE_CODE_DAILY_LIMIT: '0' }), 300);
+        assert.equal(phoneCodeDailyLimit({ RUNKAY_PHONE_CODE_DAILY_LIMIT: 'mil' }), 300);
+        assert.equal(positiveIntegerProblem('RUNKAY_PHONE_CODE_DAILY_LIMIT', '-3')?.includes('entero'), true);
+        assert.equal(positiveIntegerProblem('RUNKAY_PHONE_CODE_DAILY_LIMIT', undefined), null);
     });
 
     it('stops at the limit, not one code later', () => {
@@ -44,7 +44,7 @@ describe('phone code daily limit', () => {
         assert.equal(phoneSignInMessages.daily_limit, 'Por hoy no podemos enviar más códigos; entra con tu correo o con Google.');
         const alert = phoneCodeLimitAlert(300, '2026-12-17');
         assert.match(alert.body, /300 códigos/);
-        assert.match(alert.body, /MINKA_PHONE_CODE_DAILY_LIMIT/);
+        assert.match(alert.body, /RUNKAY_PHONE_CODE_DAILY_LIMIT/);
     });
 
     it('counts the day and the month in Lima time', () => {
@@ -58,10 +58,10 @@ describe('estimated cost', () => {
     it('uses S/ 0.10 per code unless the environment says otherwise', () => {
         assert.equal(DEFAULT_PHONE_CODE_COST_PEN, 0.1);
         assert.equal(phoneCodeCostPen({}), 0.1);
-        assert.equal(phoneCodeCostPen({ MINKA_PHONE_CODE_COST_PEN: '0.12' }), 0.12);
-        assert.equal(phoneCodeCostPen({ MINKA_PHONE_CODE_COST_PEN: '0,08' }), 0.08);
-        assert.equal(phoneCodeCostPen({ MINKA_PHONE_CODE_COST_PEN: 'diez' }), 0.1);
-        assert.equal(unitCostProblem('MINKA_PHONE_CODE_COST_PEN', 'diez')?.includes('MINKA_PHONE_CODE_COST_PEN'), true);
+        assert.equal(phoneCodeCostPen({ RUNKAY_PHONE_CODE_COST_PEN: '0.12' }), 0.12);
+        assert.equal(phoneCodeCostPen({ RUNKAY_PHONE_CODE_COST_PEN: '0,08' }), 0.08);
+        assert.equal(phoneCodeCostPen({ RUNKAY_PHONE_CODE_COST_PEN: 'diez' }), 0.1);
+        assert.equal(unitCostProblem('RUNKAY_PHONE_CODE_COST_PEN', 'diez')?.includes('RUNKAY_PHONE_CODE_COST_PEN'), true);
     });
 
     it('rounds to the cent and writes it the Peruvian way', () => {
@@ -77,16 +77,16 @@ describe('selfie search monthly image limit', () => {
     it('allows 5000 images a calendar month (photos analyzed plus searches) unless the environment says otherwise', () => {
         assert.equal(DEFAULT_FACE_IMAGE_MONTHLY_LIMIT, 5000);
         assert.equal(faceImageMonthlyLimit({}), 5000);
-        assert.equal(faceImageMonthlyLimit({ MINKA_FACE_MONTHLY_IMAGE_LIMIT: '20000' }), 20000);
-        assert.equal(faceImageMonthlyLimit({ MINKA_FACE_MONTHLY_IMAGE_LIMIT: '0' }), 5000);
-        assert.equal(faceImageMonthlyLimit({ MINKA_FACE_MONTHLY_IMAGE_LIMIT: 'mucho' }), 5000);
-        assert.equal(positiveIntegerProblem('MINKA_FACE_MONTHLY_IMAGE_LIMIT', '-1'), 'MINKA_FACE_MONTHLY_IMAGE_LIMIT: debe ser un número entero mayor que cero.');
+        assert.equal(faceImageMonthlyLimit({ RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: '20000' }), 20000);
+        assert.equal(faceImageMonthlyLimit({ RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: '0' }), 5000);
+        assert.equal(faceImageMonthlyLimit({ RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: 'mucho' }), 5000);
+        assert.equal(positiveIntegerProblem('RUNKAY_FACE_MONTHLY_IMAGE_LIMIT', '-1'), 'RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: debe ser un número entero mayor que cero.');
     });
 
     it('estimates 0.001 US dollars per image', () => {
         assert.equal(DEFAULT_FACE_IMAGE_COST_USD, 0.001);
         assert.equal(faceImageCostUsd({}), 0.001);
-        assert.equal(faceImageCostUsd({ MINKA_FACE_COST_USD: '0.0008' }), 0.0008);
+        assert.equal(faceImageCostUsd({ RUNKAY_FACE_COST_USD: '0.0008' }), 0.0008);
         assert.equal(estimatedCost(5000, faceImageCostUsd({})), 5);
         assert.equal(costLabel(estimatedCost(1234, 0.001), 'USD'), 'US$ 1,23');
     });

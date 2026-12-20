@@ -9,9 +9,9 @@ cd "$ROOT"
 source scripts/beta/load-env.sh
 export DATABASE_URL="${BETA_DATABASE_URL:?Missing BETA_DATABASE_URL in .env.beta}"
 # The same storage, bib reader and Rekognition cap as the beta API (see render.yaml).
-export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
-export MINKA_BIB_READER="${MINKA_BIB_READER:-rekognition}"
-export MINKA_FACE_SEARCH="${MINKA_FACE_SEARCH:-none}"
+export RUNKAY_STORAGE_PROVIDER="${RUNKAY_STORAGE_PROVIDER:-s3}"
+export RUNKAY_BIB_READER="${RUNKAY_BIB_READER:-rekognition}"
+export RUNKAY_FACE_SEARCH="${RUNKAY_FACE_SEARCH:-none}"
 npm run build -w @runkay/rules >/dev/null
 npm run build -w runkay-backend >/dev/null
 cd runkay-backend

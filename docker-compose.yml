@@ -1,23 +1,23 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: minka-postgres
+    container_name: runkay-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-minka}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-minka_secret}
-      POSTGRES_DB: ${POSTGRES_DB:-minka_db}
+      POSTGRES_USER: ${POSTGRES_USER:-runkay}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-runkay_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-runkay_db}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-minka} -d ${POSTGRES_DB:-minka_db}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-runkay} -d ${POSTGRES_DB:-runkay_db}"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - minka-network
+      - runkay-network
 
   runkay-backend:
     build:
@@ -34,47 +34,47 @@ services:
       # «node dist/scripts/migrate.js» como paso aparte del despliegue.
       DB_SYNC: ${DB_SYNC:-false}
       DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
-      MINKA_ADMIN_EMAIL: ${MINKA_ADMIN_EMAIL:-}
-      MINKA_ADMIN_PASSWORD: ${MINKA_ADMIN_PASSWORD:-}
+      RUNKAY_ADMIN_EMAIL: ${RUNKAY_ADMIN_EMAIL:-}
+      RUNKAY_ADMIN_PASSWORD: ${RUNKAY_ADMIN_PASSWORD:-}
       # Archivos subidos (logos y fotos). Con «disk» viven en un volumen para sobrevivir a
       # reconstrucciones; con «s3», en el bucket de las variables S3_*.
-      MINKA_STORAGE_DIR: /app/storage
-      MINKA_STORAGE_PROVIDER: ${MINKA_STORAGE_PROVIDER:-disk}
+      RUNKAY_STORAGE_DIR: /app/storage
+      RUNKAY_STORAGE_PROVIDER: ${RUNKAY_STORAGE_PROVIDER:-disk}
       S3_BUCKET: ${S3_BUCKET:-}
       S3_REGION: ${S3_REGION:-}
       S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
       S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
       S3_ENDPOINT: ${S3_ENDPOINT:-}
       S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
-      MINKA_PHOTO_WORKER_INTERVAL_MS: ${MINKA_PHOTO_WORKER_INTERVAL_MS:-3000}
-      MINKA_REMINDER_WORKER_INTERVAL_MS: ${MINKA_REMINDER_WORKER_INTERVAL_MS:-600000}
+      RUNKAY_PHOTO_WORKER_INTERVAL_MS: ${RUNKAY_PHOTO_WORKER_INTERVAL_MS:-3000}
+      RUNKAY_REMINDER_WORKER_INTERVAL_MS: ${RUNKAY_REMINDER_WORKER_INTERVAL_MS:-600000}
       # Venta de fotos (E2). «filename» y «simulated» (de .env.example) solo actúan con
       # docker-compose.dev.yml; con NODE_ENV=production se ignoran y en un despliegue real lo impiden.
-      MINKA_DOWNLOAD_SECRET: ${MINKA_DOWNLOAD_SECRET:-}
-      MINKA_PHOTO_COMMISSION_PERCENT: ${MINKA_PHOTO_COMMISSION_PERCENT:-}
-      MINKA_BIB_READER: ${MINKA_BIB_READER:-}
+      RUNKAY_DOWNLOAD_SECRET: ${RUNKAY_DOWNLOAD_SECRET:-}
+      RUNKAY_PHOTO_COMMISSION_PERCENT: ${RUNKAY_PHOTO_COMMISSION_PERCENT:-}
+      RUNKAY_BIB_READER: ${RUNKAY_BIB_READER:-}
       REKOGNITION_REGION: ${REKOGNITION_REGION:-}
       REKOGNITION_ACCESS_KEY_ID: ${REKOGNITION_ACCESS_KEY_ID:-}
       REKOGNITION_SECRET_ACCESS_KEY: ${REKOGNITION_SECRET_ACCESS_KEY:-}
-      MINKA_PAYMENT_PROVIDER: ${MINKA_PAYMENT_PROVIDER:-}
+      RUNKAY_PAYMENT_PROVIDER: ${RUNKAY_PAYMENT_PROVIDER:-}
       # Búsqueda por selfie (E3). «filename» solo actúa con docker-compose.dev.yml.
-      MINKA_FACE_SEARCH: ${MINKA_FACE_SEARCH:-}
-      MINKA_FACE_COLLECTION_PREFIX: ${MINKA_FACE_COLLECTION_PREFIX:-}
-      MINKA_FACE_RETENTION_DAYS: ${MINKA_FACE_RETENTION_DAYS:-}
-      MINKA_FACE_SEARCH_HOURLY_LIMIT: ${MINKA_FACE_SEARCH_HOURLY_LIMIT:-}
-      MINKA_FACE_MATCH_THRESHOLD: ${MINKA_FACE_MATCH_THRESHOLD:-}
-      MINKA_FACE_SEARCH_MAX_RESULTS: ${MINKA_FACE_SEARCH_MAX_RESULTS:-}
+      RUNKAY_FACE_SEARCH: ${RUNKAY_FACE_SEARCH:-}
+      RUNKAY_FACE_COLLECTION_PREFIX: ${RUNKAY_FACE_COLLECTION_PREFIX:-}
+      RUNKAY_FACE_RETENTION_DAYS: ${RUNKAY_FACE_RETENTION_DAYS:-}
+      RUNKAY_FACE_SEARCH_HOURLY_LIMIT: ${RUNKAY_FACE_SEARCH_HOURLY_LIMIT:-}
+      RUNKAY_FACE_MATCH_THRESHOLD: ${RUNKAY_FACE_MATCH_THRESHOLD:-}
+      RUNKAY_FACE_SEARCH_MAX_RESULTS: ${RUNKAY_FACE_SEARCH_MAX_RESULTS:-}
       # Adult-only selfie search: minimum estimated age of an indexed or searched face (default 21).
-      MINKA_ADULT_SELFIE_MIN_AGE: ${MINKA_ADULT_SELFIE_MIN_AGE:-}
-      MINKA_FACE_WORKER_INTERVAL_MS: ${MINKA_FACE_WORKER_INTERVAL_MS:-60000}
+      RUNKAY_ADULT_SELFIE_MIN_AGE: ${RUNKAY_ADULT_SELFIE_MIN_AGE:-}
+      RUNKAY_FACE_WORKER_INTERVAL_MS: ${RUNKAY_FACE_WORKER_INTERVAL_MS:-60000}
       # Tope de gasto de la selfie. Ver docs/despliegue.md, «Amazon Rekognition (pasos del dueño)».
-      MINKA_FACE_MONTHLY_IMAGE_LIMIT: ${MINKA_FACE_MONTHLY_IMAGE_LIMIT:-}
-      MINKA_FACE_COST_USD: ${MINKA_FACE_COST_USD:-}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-minka}:${POSTGRES_PASSWORD:-minka_secret}@postgres:5432/${POSTGRES_DB:-minka_db}
+      RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: ${RUNKAY_FACE_MONTHLY_IMAGE_LIMIT:-}
+      RUNKAY_FACE_COST_USD: ${RUNKAY_FACE_COST_USD:-}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-runkay}:${POSTGRES_PASSWORD:-runkay_secret}@postgres:5432/${POSTGRES_DB:-runkay_db}
       # Acceso con redes sociales (opcional): cada proveedor se habilita solo con todas sus variables.
-      # La API solo entrega códigos a {MINKA_SITE_URL}/auth/{proveedor}/callback y a los orígenes extra.
-      MINKA_SITE_URL: ${MINKA_SITE_URL:-http://localhost:3000}
-      MINKA_OAUTH_REDIRECT_ORIGINS: ${MINKA_OAUTH_REDIRECT_ORIGINS:-}
+      # La API solo entrega códigos a {RUNKAY_SITE_URL}/auth/{proveedor}/callback y a los orígenes extra.
+      RUNKAY_SITE_URL: ${RUNKAY_SITE_URL:-http://localhost:3000}
+      RUNKAY_OAUTH_REDIRECT_ORIGINS: ${RUNKAY_OAUTH_REDIRECT_ORIGINS:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
@@ -88,9 +88,9 @@ services:
       GARMIN_CLIENT_ID: ${GARMIN_CLIENT_ID:-}
       GARMIN_CLIENT_SECRET: ${GARMIN_CLIENT_SECRET:-}
       # Correo (invitaciones y «Olvidé mi contraseña»). «log» escribe los correos en el log (en
-      # producción, sin el cuerpo); «smtp» los envía con las variables SMTP_* y MINKA_MAIL_FROM.
-      MINKA_MAIL_PROVIDER: ${MINKA_MAIL_PROVIDER:-log}
-      MINKA_MAIL_FROM: ${MINKA_MAIL_FROM:-}
+      # producción, sin el cuerpo); «smtp» los envía con las variables SMTP_* y RUNKAY_MAIL_FROM.
+      RUNKAY_MAIL_PROVIDER: ${RUNKAY_MAIL_PROVIDER:-log}
+      RUNKAY_MAIL_FROM: ${RUNKAY_MAIL_FROM:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-}
       SMTP_SECURE: ${SMTP_SECURE:-}
@@ -98,35 +98,35 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       # Entrar con celular. «log» escribe el código en el log fuera de producción (en producción no
       # hay canales: «Pronto podrás entrar con tu celular»); «webhook» lo envía con las variables
-      # MINKA_PHONE_CODE_*. Ver docs/despliegue.md, «Entrar con celular».
-      MINKA_PHONE_CODE_SENDER: ${MINKA_PHONE_CODE_SENDER:-log}
-      MINKA_PHONE_CODE_WEBHOOK_URL: ${MINKA_PHONE_CODE_WEBHOOK_URL:-}
-      MINKA_PHONE_CODE_WEBHOOK_TOKEN: ${MINKA_PHONE_CODE_WEBHOOK_TOKEN:-}
-      MINKA_PHONE_CODE_CHANNELS: ${MINKA_PHONE_CODE_CHANNELS:-}
-      # WhatsApp con Meta (MINKA_PHONE_CODE_SENDER=meta). Ver docs/despliegue.md, «WhatsApp con Meta».
-      MINKA_META_WA_TOKEN: ${MINKA_META_WA_TOKEN:-}
-      MINKA_META_WA_PHONE_NUMBER_ID: ${MINKA_META_WA_PHONE_NUMBER_ID:-}
-      MINKA_META_WA_TEMPLATE: ${MINKA_META_WA_TEMPLATE:-}
-      MINKA_META_WA_TEMPLATE_LANG: ${MINKA_META_WA_TEMPLATE_LANG:-}
-      MINKA_META_GRAPH_VERSION: ${MINKA_META_GRAPH_VERSION:-}
+      # RUNKAY_PHONE_CODE_*. Ver docs/despliegue.md, «Entrar con celular».
+      RUNKAY_PHONE_CODE_SENDER: ${RUNKAY_PHONE_CODE_SENDER:-log}
+      RUNKAY_PHONE_CODE_WEBHOOK_URL: ${RUNKAY_PHONE_CODE_WEBHOOK_URL:-}
+      RUNKAY_PHONE_CODE_WEBHOOK_TOKEN: ${RUNKAY_PHONE_CODE_WEBHOOK_TOKEN:-}
+      RUNKAY_PHONE_CODE_CHANNELS: ${RUNKAY_PHONE_CODE_CHANNELS:-}
+      # WhatsApp con Meta (RUNKAY_PHONE_CODE_SENDER=meta). Ver docs/despliegue.md, «WhatsApp con Meta».
+      RUNKAY_META_WA_TOKEN: ${RUNKAY_META_WA_TOKEN:-}
+      RUNKAY_META_WA_PHONE_NUMBER_ID: ${RUNKAY_META_WA_PHONE_NUMBER_ID:-}
+      RUNKAY_META_WA_TEMPLATE: ${RUNKAY_META_WA_TEMPLATE:-}
+      RUNKAY_META_WA_TEMPLATE_LANG: ${RUNKAY_META_WA_TEMPLATE_LANG:-}
+      RUNKAY_META_GRAPH_VERSION: ${RUNKAY_META_GRAPH_VERSION:-}
       # Tope de gasto de los códigos (los paga Runkay) y su tarifa estimada.
-      MINKA_PHONE_CODE_DAILY_LIMIT: ${MINKA_PHONE_CODE_DAILY_LIMIT:-}
-      MINKA_PHONE_CODE_COST_PEN: ${MINKA_PHONE_CODE_COST_PEN:-}
-      MINKA_PAYMENT_PROOF_READER: ${MINKA_PAYMENT_PROOF_READER:-}
-      MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS: ${MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS:-}
+      RUNKAY_PHONE_CODE_DAILY_LIMIT: ${RUNKAY_PHONE_CODE_DAILY_LIMIT:-}
+      RUNKAY_PHONE_CODE_COST_PEN: ${RUNKAY_PHONE_CODE_COST_PEN:-}
+      RUNKAY_PAYMENT_PROOF_READER: ${RUNKAY_PAYMENT_PROOF_READER:-}
+      RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS: ${RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS:-}
       # Clave compartida con la web para confiar en la IP del cliente que ella envía (límite de
       # intentos por persona). Sin clave, se limita por la IP de la conexión.
-      MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
+      RUNKAY_PROXY_KEY: ${RUNKAY_PROXY_KEY:-}
       # Orígenes del navegador que pueden llamar a la API en producción (separados por comas). Vacío:
-      # solo el de MINKA_SITE_URL. Fuera de producción, cualquiera.
-      MINKA_ALLOWED_ORIGINS: ${MINKA_ALLOWED_ORIGINS:-}
+      # solo el de RUNKAY_SITE_URL. Fuera de producción, cualquiera.
+      RUNKAY_ALLOWED_ORIGINS: ${RUNKAY_ALLOWED_ORIGINS:-}
       # Swagger (/api/docs) en producción: apagado salvo «true».
-      MINKA_ENABLE_DOCS: ${MINKA_ENABLE_DOCS:-}
+      RUNKAY_ENABLE_DOCS: ${RUNKAY_ENABLE_DOCS:-}
       # Datos de la empresa para la constancia del Libro de Reclamaciones (sin ellos dice «POR COMPLETAR»).
-      MINKA_COMPANY_LEGAL_NAME: ${MINKA_COMPANY_LEGAL_NAME:-}
-      MINKA_COMPANY_RUC: ${MINKA_COMPANY_RUC:-}
-      MINKA_COMPANY_ADDRESS: ${MINKA_COMPANY_ADDRESS:-}
-      MINKA_PRIVACY_EMAIL: ${MINKA_PRIVACY_EMAIL:-}
+      RUNKAY_COMPANY_LEGAL_NAME: ${RUNKAY_COMPANY_LEGAL_NAME:-}
+      RUNKAY_COMPANY_RUC: ${RUNKAY_COMPANY_RUC:-}
+      RUNKAY_COMPANY_ADDRESS: ${RUNKAY_COMPANY_ADDRESS:-}
+      RUNKAY_PRIVACY_EMAIL: ${RUNKAY_PRIVACY_EMAIL:-}
     ports:
       - "${BACKEND_PORT:-4000}:4000"
     volumes:
@@ -135,7 +135,7 @@ services:
       postgres:
         condition: service_healthy
     networks:
-      - minka-network
+      - runkay-network
 
   runkay-web:
     build:
@@ -152,22 +152,22 @@ services:
       PORT: ${WEB_PORT:-3000}
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
       # Dirección pública del sitio: hace absolutos los enlaces e imágenes al compartir (Open Graph).
-      MINKA_SITE_URL: ${MINKA_SITE_URL:-http://localhost:3000}
+      RUNKAY_SITE_URL: ${RUNKAY_SITE_URL:-http://localhost:3000}
       # Correo para que los organizadores pidan su cuenta; sin él, la portada no muestra el botón.
-      MINKA_CONTACT_EMAIL: ${MINKA_CONTACT_EMAIL:-}
+      RUNKAY_CONTACT_EMAIL: ${RUNKAY_CONTACT_EMAIL:-}
       # Brand subdomains ({slug}.<domain>); empty keeps brands at /marcas/{slug} only.
-      MINKA_BRAND_ROOT_DOMAIN: ${MINKA_BRAND_ROOT_DOMAIN:-}
+      RUNKAY_BRAND_ROOT_DOMAIN: ${RUNKAY_BRAND_ROOT_DOMAIN:-}
       # Plazos del aviso de la búsqueda por selfie: los mismos de la API.
-      MINKA_FACE_RETENTION_DAYS: ${MINKA_FACE_RETENTION_DAYS:-}
-      MINKA_FACE_SEARCH_HOURLY_LIMIT: ${MINKA_FACE_SEARCH_HOURLY_LIMIT:-}
-      MINKA_ADULT_SELFIE_MIN_AGE: ${MINKA_ADULT_SELFIE_MIN_AGE:-}
+      RUNKAY_FACE_RETENTION_DAYS: ${RUNKAY_FACE_RETENTION_DAYS:-}
+      RUNKAY_FACE_SEARCH_HOURLY_LIMIT: ${RUNKAY_FACE_SEARCH_HOURLY_LIMIT:-}
+      RUNKAY_ADULT_SELFIE_MIN_AGE: ${RUNKAY_ADULT_SELFIE_MIN_AGE:-}
       # Misma clave que el backend: la web le manda la IP de quien la usa, firmada con ella.
-      MINKA_PROXY_KEY: ${MINKA_PROXY_KEY:-}
+      RUNKAY_PROXY_KEY: ${RUNKAY_PROXY_KEY:-}
       # Datos de la empresa en /terminos, /privacidad y /libro-de-reclamaciones (se leen en cada pedido).
-      MINKA_COMPANY_LEGAL_NAME: ${MINKA_COMPANY_LEGAL_NAME:-}
-      MINKA_COMPANY_RUC: ${MINKA_COMPANY_RUC:-}
-      MINKA_COMPANY_ADDRESS: ${MINKA_COMPANY_ADDRESS:-}
-      MINKA_PRIVACY_EMAIL: ${MINKA_PRIVACY_EMAIL:-}
+      RUNKAY_COMPANY_LEGAL_NAME: ${RUNKAY_COMPANY_LEGAL_NAME:-}
+      RUNKAY_COMPANY_RUC: ${RUNKAY_COMPANY_RUC:-}
+      RUNKAY_COMPANY_ADDRESS: ${RUNKAY_COMPANY_ADDRESS:-}
+      RUNKAY_PRIVACY_EMAIL: ${RUNKAY_PRIVACY_EMAIL:-}
       # Internal API URL used server-side (container-to-container)
       API_URL: http://runkay-backend:4000
     ports:
@@ -176,7 +176,7 @@ services:
       runkay-backend:
         condition: service_healthy
     networks:
-      - minka-network
+      - runkay-network
 
   runkay-mobile-metro:
     build:
@@ -196,12 +196,16 @@ services:
     depends_on:
       - runkay-backend
     networks:
-      - minka-network
+      - runkay-network
 
+# The volumes keep the names they had before the internal rename (and before the folder is renamed,
+# which would change the compose project name): they hold the database and the uploaded files.
 volumes:
   postgres_data:
+    name: minka-platform_postgres_data
   backend_storage:
+    name: minka-platform_backend_storage
 
 networks:
-  minka-network:
+  runkay-network:
     driver: bridge

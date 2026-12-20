@@ -1,3 +1,4 @@
+import { readEnv } from './env';
 import { brandSlugProblem } from './brands';
 
 /**
@@ -5,7 +6,7 @@ import { brandSlugProblem } from './brands';
  * example `timon.<domain>`. Off by default: without the variable every brand lives at
  * `/marcas/{slug}` only, as in the private beta.
  */
-export const BRAND_ROOT_DOMAIN_ENV = 'MINKA_BRAND_ROOT_DOMAIN';
+export const BRAND_ROOT_DOMAIN_ENV = 'RUNKAY_BRAND_ROOT_DOMAIN';
 
 type Env = Record<string, string | undefined>;
 
@@ -25,11 +26,11 @@ export const hostNameOf = (host: string | null | undefined): string | undefined 
 };
 
 /**
- * What is wrong with `MINKA_BRAND_ROOT_DOMAIN`, or `null` when it is unset or valid. The value is a
+ * What is wrong with `RUNKAY_BRAND_ROOT_DOMAIN`, or `null` when it is unset or valid. The value is a
  * bare host name (`runkay.pe`, or `localhost` to try it locally): no scheme, port, path or wildcard.
  */
 export const brandRootDomainProblem = (env: Env): string | null => {
-    const raw = env[BRAND_ROOT_DOMAIN_ENV]?.trim();
+    const raw = readEnv(env, BRAND_ROOT_DOMAIN_ENV)?.trim();
     if (!raw) return null;
     if (!isHostName(raw.toLowerCase().replace(/\.$/, ''))) {
         return `${BRAND_ROOT_DOMAIN_ENV}: write the bare domain of the web, for example runkay.pe (no https://, port, path or *.).`;
@@ -40,7 +41,7 @@ export const brandRootDomainProblem = (env: Env): string | null => {
 /** The configured root domain, or `undefined` when brand subdomains are off (unset or invalid). */
 export const brandRootDomain = (env: Env): string | undefined => {
     if (brandRootDomainProblem(env)) return undefined;
-    const raw = env[BRAND_ROOT_DOMAIN_ENV]?.trim().toLowerCase().replace(/\.$/, '');
+    const raw = readEnv(env, BRAND_ROOT_DOMAIN_ENV)?.trim().toLowerCase().replace(/\.$/, '');
     return raw || undefined;
 };
 

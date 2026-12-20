@@ -56,7 +56,7 @@ Este documento **es la aprobación del dueño** para todo lo que lista. Las deci
 
 ## A. Fotos sin comisión (pequeño, primero)
 
-- En `@runkay/rules` (`photo-orders.ts`): `DEFAULT_PHOTO_COMMISSION_PERCENT = 0`. La variable `MINKA_PHOTO_COMMISSION_PERCENT` sigue existiendo para cambiarla en el futuro. Actualiza las pruebas.
+- En `@runkay/rules` (`photo-orders.ts`): `DEFAULT_PHOTO_COMMISSION_PERCENT = 0`. La variable `RUNKAY_PHOTO_COMMISSION_PERCENT` sigue existiendo para cambiarla en el futuro. Actualiza las pruebas.
 - Revisa cada texto que mencione la comisión en web, correos, el panel del fotógrafo y `docs/legal/terminos-compra-fotos.md`. Con 0 %, di **«Minka no cobra comisión: recibes el 100 % de cada venta»**. El libro de ganancias sigue anotando la comisión (0) por si cambia.
 - Los pedidos ya creados conservan su porcentaje guardado: no reescribas datos.
 
@@ -65,25 +65,25 @@ Este documento **es la aprobación del dueño** para todo lo que lista. Las deci
 Hoy el puerto `OneTimeCodeSender` tiene los adaptadores `log` y `webhook` (`runkay-backend/src/modules/auth/infrastructure/one-time-code-senders.ts`).
 
 ### B1. Adaptador `meta`
-- Agrega `MINKA_PHONE_CODE_SENDER=meta`, que envía por la **WhatsApp Cloud API** de Meta:
+- Agrega `RUNKAY_PHONE_CODE_SENDER=meta`, que envía por la **WhatsApp Cloud API** de Meta:
   - `POST https://graph.facebook.com/<versión>/<PHONE_NUMBER_ID>/messages`, con `Authorization: Bearer <token>`.
   - Mensaje de tipo `template` y categoría **autenticación**, con el código como parámetro del cuerpo y del botón «Copiar código». Usa el formato de la documentación oficial de Meta, consultada al implementar, y deja el enlace en el código.
 - Variables, todas obligatorias salvo las que tienen valor por defecto:
-  - `MINKA_META_WA_TOKEN`: token de usuario del sistema.
-  - `MINKA_META_WA_PHONE_NUMBER_ID`
-  - `MINKA_META_WA_TEMPLATE`: nombre de la plantilla aprobada.
-  - `MINKA_META_WA_TEMPLATE_LANG`: por defecto `es`.
-  - `MINKA_META_GRAPH_VERSION`: fija una versión vigente al implementar y documenta cómo subirla.
+  - `RUNKAY_META_WA_TOKEN`: token de usuario del sistema.
+  - `RUNKAY_META_WA_PHONE_NUMBER_ID`
+  - `RUNKAY_META_WA_TEMPLATE`: nombre de la plantilla aprobada.
+  - `RUNKAY_META_WA_TEMPLATE_LANG`: por defecto `es`.
+  - `RUNKAY_META_GRAPH_VERSION`: fija una versión vigente al implementar y documenta cómo subirla.
 - Validación y fallas:
   - Si falta algo, avisa sin mostrar valores y cae a `log`, como hoy. En producción, sin canales, el botón Celular dice «Pronto podrás entrar con tu celular».
   - Con `meta`, el único canal es `whatsapp`. La web ya arma las opciones desde `channels`: comprueba que con un solo canal no aparezca la elección SMS/WhatsApp.
   - Errores de Meta: el usuario ve el mensaje de `send_failed` ya existente. El log lleva solo el código de error de Meta, nunca el número, el código ni el token.
 
 ### B2. Tope de gasto
-Cada código lo paga Minka. Agrega `MINKA_PHONE_CODE_DAILY_LIMIT` (por defecto **300** códigos por día, en total, para todo Minka), con su regla y su prueba en `@runkay/rules`.
+Cada código lo paga Minka. Agrega `RUNKAY_PHONE_CODE_DAILY_LIMIT` (por defecto **300** códigos por día, en total, para todo Minka), con su regla y su prueba en `@runkay/rules`.
 - Al llegar al tope, `start` responde un error claro en español («Por hoy no podemos enviar más códigos; entra con tu correo o con Google») y la web lo muestra en el paso del número.
 - Avisa al super administrador una vez por día, con un correo y un aviso en la campana.
-- Muestra en las métricas del super administrador los códigos enviados en el mes y el costo estimado. Usa `MINKA_PHONE_CODE_COST_PEN`, por defecto `0.10`, y di que es una estimación.
+- Muestra en las métricas del super administrador los códigos enviados en el mes y el costo estimado. Usa `RUNKAY_PHONE_CODE_COST_PEN`, por defecto `0.10`, y di que es una estimación.
 
 ### B3. Pruebas y documentación
 - Pruebas del adaptador con un `HttpClient` falso:
@@ -127,7 +127,7 @@ Hoy, en la inscripción, el deportista ve el número y el titular de Yape del or
 - **Puerto `PaymentProofReader`** con dos adaptadores:
   - `tesseract`: `tesseract.js`, licencia Apache 2.0, con los datos del idioma español **instalados desde npm y sin descargas en tiempo de ejecución**;
   - `none`: no lee y deja «Revisar a mano».
-- Variable `MINKA_PAYMENT_PROOF_READER`: por defecto `tesseract`, también en producción (no tiene costo). Si no carga, usa `none` y avisa al arrancar.
+- Variable `RUNKAY_PAYMENT_PROOF_READER`: por defecto `tesseract`, también en producción (no tiene costo). Si no carga, usa `none` y avisa al arrancar.
 - La lectura corre **en segundo plano**, en la cola o el worker existente, y no bloquea la subida.
 - Saca de la captura, si aparecen: monto, fecha y hora, nombre del destinatario (Yape lo muestra recortado), número de operación y **código de seguridad** (3 dígitos).
 - El analizador del texto es una función pura con pruebas. Usa varias variantes de captura: pantalla de «¡Yapeaste!», tema claro y oscuro, recortada y con zoom. Genera las imágenes **dentro de las pruebas** con `sharp` a partir de SVG con textos similares. Nunca uses capturas reales en el repo.
@@ -242,12 +242,12 @@ Hoy el cobro de fotos tiene `PaymentPort` con `none` y `simulated` (`runkay-back
 ## F. Búsqueda por selfie con tope de gasto
 
 La búsqueda con Rekognition ya existe. Minka la paga, así que:
-- Agrega `MINKA_FACE_MONTHLY_IMAGE_LIMIT`, por defecto **5000** imágenes (fotos analizadas más búsquedas) por mes calendario, con su regla y su prueba.
+- Agrega `RUNKAY_FACE_MONTHLY_IMAGE_LIMIT`, por defecto **5000** imágenes (fotos analizadas más búsquedas) por mes calendario, con su regla y su prueba.
 - Al llegar al tope:
   - los álbumes se siguen publicando y la búsqueda por dorsal sigue funcionando;
   - la búsqueda por selfie dice «La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal»;
   - las fotos nuevas quedan en cola para analizarse el mes siguiente, sin perderse.
-- En las métricas del super administrador: imágenes del mes y costo estimado. Usa `MINKA_FACE_COST_USD`, por defecto `0.001` por imagen, y di que es una estimación.
+- En las métricas del super administrador: imágenes del mes y costo estimado. Usa `RUNKAY_FACE_COST_USD`, por defecto `0.001` por imagen, y di que es una estimación.
 - Al acercarse al tope (80 % y 100 %), avisa al super administrador una sola vez por mes.
 - En `docs/despliegue.md`, sección **«Amazon Rekognition (pasos del dueño)»**:
   - crear la cuenta de AWS;
@@ -289,7 +289,7 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 ### Bloque B: código por WhatsApp con Meta y tope de gasto (2026-12-17, 08:10 de Lima)
 
 - **Integrado:** [minka-backend#20](https://github.com/cliffdaniel/minka-backend/pull/20) (merge `af2a3052`), [minka-web#29](https://github.com/cliffdaniel/minka-web/pull/29) (merge `17f1dc5`) y [minka-platform#34](https://github.com/cliffdaniel/minka-platform/pull/34) con `@runkay/rules` y las referencias.
-- **Qué cambió:** adaptador `meta` (WhatsApp Cloud API, Graph `v27.0`, plantilla de autenticación con el código en el cuerpo y en el botón «Copiar código»; formato tomado de la documentación oficial de Meta el 17 de diciembre, con los enlaces en `meta-one-time-code-sender.ts`). Tope `MINKA_PHONE_CODE_DAILY_LIMIT` (300) con reserva atómica en `provider_usage` (migración nueva, no destructiva); al llegar, 429 «Por hoy no podemos enviar más códigos; entra con tu correo o con Google» y un aviso por día a cada super administrador (correo y campana). `GET /api/metrics/phone-codes` y el panel «Servicios que paga Minka» en Inicio del super administrador, con el costo estimado (`MINKA_PHONE_CODE_COST_PEN`, 0,10). Reglas nuevas en `@runkay/rules` (`usage-limits.ts`) con sus pruebas. Pasos del dueño en `docs/despliegue.md`, «WhatsApp con Meta (pasos del dueño)».
+- **Qué cambió:** adaptador `meta` (WhatsApp Cloud API, Graph `v27.0`, plantilla de autenticación con el código en el cuerpo y en el botón «Copiar código»; formato tomado de la documentación oficial de Meta el 17 de diciembre, con los enlaces en `meta-one-time-code-sender.ts`). Tope `RUNKAY_PHONE_CODE_DAILY_LIMIT` (300) con reserva atómica en `provider_usage` (migración nueva, no destructiva); al llegar, 429 «Por hoy no podemos enviar más códigos; entra con tu correo o con Google» y un aviso por día a cada super administrador (correo y campana). `GET /api/metrics/phone-codes` y el panel «Servicios que paga Minka» en Inicio del super administrador, con el costo estimado (`RUNKAY_PHONE_CODE_COST_PEN`, 0,10). Reglas nuevas en `@runkay/rules` (`usage-limits.ts`) con sus pruebas. Pasos del dueño en `docs/despliegue.md`, «WhatsApp con Meta (pasos del dueño)».
 - **Verificación:** `npm run verify` 14/14 (rules 191, backend 378, web 260, mobile 574), historias 860/860, e2e 69/69 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias, guion de la demo 11/11 tras `npm run demo -- --reset`. Capturas `b-costos-admin` (y su detalle) y `b-login` a 390 y 1440 px en `docs/cobros-firmas/capturas/`. `/code-review`: un hallazgo del bloque, corregido (el adaptador gratuito `log` contaba para el tope y el costo; ahora no cuenta). Los demás hallazgos eran del lector de capturas del bloque C, todavía sin publicar, y se corrigen en ese bloque.
 - **Supuestos:** el tope cuenta todo envío que cuesta (`meta` y `webhook`), no solo WhatsApp; el adaptador `log` no cuenta. El aviso al llegar al tope enlaza a Inicio. El costo es una estimación con la tarifa configurada, no la factura de Meta.
 - **Pendiente del dueño:** todo lo de Meta (empresa verificada, número, plantilla aprobada, token, medio de pago y variables). Mientras tanto, producción sigue sin canal de celular («Pronto podrás entrar con tu celular»).
@@ -297,8 +297,8 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 ### Bloque C: Yape con QR y lectura de la captura (2026-12-17, 09:20 de Lima)
 
 - **Integrado:** [minka-backend#21](https://github.com/cliffdaniel/minka-backend/pull/21) (merge `2df5fb44`), [minka-web#30](https://github.com/cliffdaniel/minka-web/pull/30) (merge `6a70750`) y [minka-platform#35](https://github.com/cliffdaniel/minka-platform/pull/35) (merge `825fe5a`) con `@runkay/rules`, el lockfile, la documentación y las referencias.
-- **Qué cambió:** QR de Yape en el perfil del organizador y del fotógrafo (PNG o JPG de hasta 2 MB, vuelto a codificar con `sharp` sin EXIF, guardado solo si `jsqr` encuentra un QR). Solo lo ve quien tiene un pago pendiente con ese organizador. Paso de pago con el monto exacto, el QR con «Descargar QR», el número con «Copiar», el titular y los tres pasos. Lectura de la captura en segundo plano con tesseract.js (`MINKA_PAYMENT_PROOF_READER`, `tesseract` por defecto o `none`), sin proveedores ni descargas. Resultado Coincide, Revisar (con motivos) o No se pudo leer, con reglas en `@runkay/rules`. La revisión del organizador muestra el código de seguridad en grande y pide «Ya lo comprobé en mi Yape» si no coincide. Métricas de capturas. Migración `AddYapePayments1795591000000`, solo agrega. El texto leído no se guarda ni va a los logs.
-- **Verificación:** `npm run verify` 14/14 (rules 212, backend 408, web 261, mobile 574), historias 868/868, e2e 72/72 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. La imagen Docker del backend se construyó y leyó una captura sintética dentro del contenedor de producción. Guion de la demo 11/11 tras `npm run demo -- --reset`, antes y después de los últimos ajustes. `/code-review`: dos hallazgos, corregidos con su prueba. Una captura que fallaba (por ejemplo, el almacenamiento caído) frenaba la lectura de todas las siguientes. Con `MINKA_PAYMENT_PROOF_WORKER_INTERVAL_MS=0`, las capturas quedaban «Leyendo la captura…» para siempre; ahora el intervalo no se apaga fuera de las pruebas y para no leer está `none`. En el navegador apareció un desajuste de hidratación (la hora leída se formateaba con `Intl`, que pone espacios distintos en Node y en Chrome); se corrigió con un formato propio y su prueba.
+- **Qué cambió:** QR de Yape en el perfil del organizador y del fotógrafo (PNG o JPG de hasta 2 MB, vuelto a codificar con `sharp` sin EXIF, guardado solo si `jsqr` encuentra un QR). Solo lo ve quien tiene un pago pendiente con ese organizador. Paso de pago con el monto exacto, el QR con «Descargar QR», el número con «Copiar», el titular y los tres pasos. Lectura de la captura en segundo plano con tesseract.js (`RUNKAY_PAYMENT_PROOF_READER`, `tesseract` por defecto o `none`), sin proveedores ni descargas. Resultado Coincide, Revisar (con motivos) o No se pudo leer, con reglas en `@runkay/rules`. La revisión del organizador muestra el código de seguridad en grande y pide «Ya lo comprobé en mi Yape» si no coincide. Métricas de capturas. Migración `AddYapePayments1795591000000`, solo agrega. El texto leído no se guarda ni va a los logs.
+- **Verificación:** `npm run verify` 14/14 (rules 212, backend 408, web 261, mobile 574), historias 868/868, e2e 72/72 en `minka_e2e_cobros` (desechable), `db:check` sin diferencias. La imagen Docker del backend se construyó y leyó una captura sintética dentro del contenedor de producción. Guion de la demo 11/11 tras `npm run demo -- --reset`, antes y después de los últimos ajustes. `/code-review`: dos hallazgos, corregidos con su prueba. Una captura que fallaba (por ejemplo, el almacenamiento caído) frenaba la lectura de todas las siguientes. Con `RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS=0`, las capturas quedaban «Leyendo la captura…» para siempre; ahora el intervalo no se apaga fuera de las pruebas y para no leer está `none`. En el navegador apareció un desajuste de hidratación (la hora leída se formateaba con `Intl`, que pone espacios distintos en Node y en Chrome); se corrigió con un formato propio y su prueba.
 - **Capturas** (en `docs/cobros-firmas/capturas/`, a 390 y 1440 px, con detalle): `c-pago-yape` (paso de pago con QR), `c-perfil-qr` (QR en el perfil), `c-revision` (lectura «Coincide» con el código de seguridad), `c-revision-ilegible` (no se pudo leer, con «Ya lo comprobé en mi Yape»), `c-metricas` y `c-lucia-enviada`. Todo con un QR y una captura sintéticos.
 - **Supuestos:** el QR no se interpreta (Yape lo lee al escanear): basta con que haya un código legible. El destinatario se compara con el titular del perfil, tolerando nombres cortados como «Corre Peru Eve*». Las órdenes rechazadas no se leen hasta que suben otra captura. «Coincide» no confirma nada: el organizador siempre confirma de a una. Mobile no muestra el QR ni la lectura (fuera del alcance), pero acepta los campos nuevos.
 - **Visto de paso:** `createdAt` de las entidades es `timestamp without time zone`. Con Node en hora de Lima se lee corrido 5 horas; en producción (UTC) no pasa. La lectura lo evita con `AT TIME ZONE current_setting('TimeZone')`. Queda anotado por si otro cálculo compara esas fechas en local.
@@ -347,7 +347,7 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
   - `e-album-sin-yape`: el aviso «Pronto podrás comprar estas fotos», tomado de Storybook porque la demo corre con pagos simulados.
 - **Supuestos:**
   - Un fotógrafo «tiene Yape» si registró el número o el QR.
-  - La comisión por Yape directo es siempre 0, aunque `MINKA_PHOTO_COMMISSION_PERCENT` diga otra cosa: Minka no cobra lo que no pasa por ella.
+  - La comisión por Yape directo es siempre 0, aunque `RUNKAY_PHOTO_COMMISSION_PERCENT` diga otra cosa: Minka no cobra lo que no pasa por ella.
   - La venta cuenta en el neto del fotógrafo, pero queda `paidDirect` y no suma al saldo por liquidar.
   - El fotógrafo no recibe correo ni aviso en la campana al llegar una captura: la ve en «Pedidos».
   - El super administrador no puede marcar pagado un pedido por Yape.
@@ -358,7 +358,7 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 ### Bloque F: tope de gasto de la búsqueda por selfie (2026-12-17, 11:54 de Lima)
 
 - **Integrado:** [minka-backend#24](https://github.com/cliffdaniel/minka-backend/pull/24) (merge `a3c822a1`), [minka-web#33](https://github.com/cliffdaniel/minka-web/pull/33) (merge `2cb4f10`) y [minka-platform#38](https://github.com/cliffdaniel/minka-platform/pull/38) con `@runkay/rules`, la documentación, las variables y las referencias.
-- **Qué cambió:** `MINKA_FACE_MONTHLY_IMAGE_LIMIT` (5000 por mes de Lima) y `MINKA_FACE_COST_USD` (US$ 0,001), con su regla y sus pruebas en `usage-limits.ts`. `FaceImageQuota` cuenta cada imagen en `provider_usage` (servicio `face_image`) antes de llamar a Rekognition, con la misma reserva atómica del código por WhatsApp. El análisis de fotos toma solo las que caben y reserva exactamente esas; si la reserva falla, las devuelve a la cola sin gastar intentos. La búsqueda reserva una imagen y la devuelve si no llega al servicio. Al tope:
+- **Qué cambió:** `RUNKAY_FACE_MONTHLY_IMAGE_LIMIT` (5000 por mes de Lima) y `RUNKAY_FACE_COST_USD` (US$ 0,001), con su regla y sus pruebas en `usage-limits.ts`. `FaceImageQuota` cuenta cada imagen en `provider_usage` (servicio `face_image`) antes de llamar a Rekognition, con la misma reserva atómica del código por WhatsApp. El análisis de fotos toma solo las que caben y reserva exactamente esas; si la reserva falla, las devuelve a la cola sin gastar intentos. La búsqueda reserva una imagen y la devuelve si no llega al servicio. Al tope:
   - los álbumes se publican igual y la búsqueda por dorsal no cambia;
   - la galería deja de ofrecer la selfie y la API responde «La búsqueda por selfie no está disponible por ahora; busca por tu número de dorsal»;
   - las fotos nuevas quedan en cola y se analizan el mes siguiente;

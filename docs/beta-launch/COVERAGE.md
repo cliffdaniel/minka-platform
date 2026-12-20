@@ -23,7 +23,7 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 | **Adult athlete** (Lucía) | Works | `beta-demo.e2e-spec.ts`: registers for the 10K, Yape proof, confirmed, signs, kit QR | Selfie search works on events with a kids race once the album turns on «Búsqueda por selfie solo para adultos» (2026-12-19). |
 | **Athlete who is also a parent** (Martín + 2 minors) | Works | `beta-demo.e2e-spec.ts`: one order for three (S/ 100), three kits, signs for himself and as guardian | Adult-only selfie search; his children's faces are never indexed. |
 | **Parent who does not run** (Rosa + 2 minors) | Works | `beta-demo.e2e-spec.ts`: registers only the minors, signs twice as guardian; screenshot `f-parent-registration` (nobody selected by default) | — |
-| **Super admin** | Works | `metrics.e2e-spec.ts`, `beta-demo.e2e-spec.ts`; WhatsApp notices usage in `whatsapp-notices.e2e-spec.ts` | The account needs `BETA_ADMIN_EMAIL` and `MINKA_ADMIN_PASSWORD` in Render (OWNER_TODO). |
+| **Super admin** | Works | `metrics.e2e-spec.ts`, `beta-demo.e2e-spec.ts`; WhatsApp notices usage in `whatsapp-notices.e2e-spec.ts` | The account needs `BETA_ADMIN_EMAIL` and `RUNKAY_ADMIN_PASSWORD` in Render (OWNER_TODO). |
 
 ## Features
 

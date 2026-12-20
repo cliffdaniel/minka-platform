@@ -68,20 +68,20 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: minka
-          POSTGRES_PASSWORD: minka_ci
-          POSTGRES_DB: minka_ci
+          POSTGRES_USER: runkay
+          POSTGRES_PASSWORD: runkay_ci
+          POSTGRES_DB: runkay_ci
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U minka -d minka_ci"
+          --health-cmd "pg_isready -U runkay -d runkay_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
       # Base desechable del propio workflow: la crean las migraciones, como en un despliegue.
-      DATABASE_URL: postgresql://minka:minka_ci@localhost:5432/minka_ci
-      MINKA_SITE_URL: http://localhost:3000
+      DATABASE_URL: postgresql://runkay:runkay_ci@localhost:5432/runkay_ci
+      RUNKAY_SITE_URL: http://localhost:3000
       NODE_ENV: test
     steps:
       - uses: actions/checkout@v5

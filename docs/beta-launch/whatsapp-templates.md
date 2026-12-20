@@ -10,6 +10,15 @@ The product is now called **Runkay** (formerly Minka), so the bodies below say �
 - **The code keeps the approved names** (`minka_registration_received`, `minka_payment_confirmed`, `minka_payment_rejected`, `minka_documents_pending`, `minka_event_reminder`, `minka_photos_ready` and `minka_codigo`). Names are internal and changing them would mean new templates and a code change. Until Meta approves the edited bodies, people keep receiving the approved «Minka» text.
 - `minka_codigo` is an **authentication** template: Meta writes its body («<código> es tu código de verificación…»), so it has no product name to change.
 
+## Internal rename: `runkay_*` copies (2026-12-20)
+
+The internal rename removes «minka» from names too, but an approved template cannot be renamed. So:
+
+- **Create seven new templates** with the same category, language, body, variables and examples as below, named `runkay_registration_received`, `runkay_payment_confirmed`, `runkay_payment_rejected`, `runkay_documents_pending`, `runkay_event_reminder`, `runkay_photos_ready` (utility) and `runkay_codigo` (authentication, «Copiar código», 10 minutes, like `minka_codigo`). Use the «Runkay» bodies of this file.
+- **The code reads the names from configuration:** the six notices use `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` (`<prefix>_<kind>`, default `minka`) and the sign-in code uses `RUNKAY_META_WA_TEMPLATE` (the beta has `minka_codigo`). Once Meta approves all seven, set `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX=runkay` and `RUNKAY_META_WA_TEMPLATE=runkay_codigo` on the API: no code change.
+- **Keep the `minka_*` templates** until then (they are what the beta sends today); delete them in WhatsApp Manager only after the switch, if at all.
+- The headings below keep the `minka_*` names that are approved and in use; for each copy replace `minka_` with `runkay_`.
+
 How to submit each one:
 
 1. Open [WhatsApp Manager → Message templates](https://business.facebook.com/wa/manage/message-templates/) and choose the WhatsApp Business account of the product (created as Minka; its display name can be changed to Runkay in WhatsApp Manager, which Meta also reviews).

@@ -18,20 +18,20 @@ test('the gate limits match the owner decision', () => {
     assert.equal(BETA_ACCESS_DAYS, 30);
 });
 
-test('beta mode is on only with MINKA_BETA_MODE=true', () => {
+test('beta mode is on only with RUNKAY_BETA_MODE=true', () => {
     assert.equal(isBetaMode({}), false);
-    assert.equal(isBetaMode({ MINKA_BETA_MODE: 'false' }), false);
-    assert.equal(isBetaMode({ MINKA_BETA_MODE: '1' }), false);
-    assert.equal(isBetaMode({ MINKA_BETA_MODE: ' TRUE ' }), true);
+    assert.equal(isBetaMode({ RUNKAY_BETA_MODE: 'false' }), false);
+    assert.equal(isBetaMode({ RUNKAY_BETA_MODE: '1' }), false);
+    assert.equal(isBetaMode({ RUNKAY_BETA_MODE: ' TRUE ' }), true);
 });
 
 test('the access code is required, and long enough, only when the beta is on', () => {
     assert.equal(betaAccessCodeProblem({}), null);
-    assert.match(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true' }) ?? '', /MINKA_BETA_ACCESS_CODE: falta/);
-    assert.match(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true', MINKA_BETA_ACCESS_CODE: 'corto' }) ?? '', /entre 8 y 64/);
-    assert.equal(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true', MINKA_BETA_ACCESS_CODE: 'trail-2026-demo' }), null);
-    assert.match(betaAccessCodeProblem({ MINKA_BETA_MODE: 'true', MINKA_BETA_ACCESS_CODE: 'trail 2026 demo' }) ?? '', /espacios/);
-    assert.equal(betaAccessCode({ MINKA_BETA_ACCESS_CODE: '  ' }), undefined);
+    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true' }) ?? '', /RUNKAY_BETA_ACCESS_CODE: falta/);
+    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'corto' }) ?? '', /entre 8 y 64/);
+    assert.equal(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'trail-2026-demo' }), null);
+    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'trail 2026 demo' }) ?? '', /espacios/);
+    assert.equal(betaAccessCode({ RUNKAY_BETA_ACCESS_CODE: '  ' }), undefined);
 });
 
 test('the typed code keeps its case and drops spaces', () => {
