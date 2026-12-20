@@ -22,7 +22,7 @@ Prices are list prices as we understand them in December 2026. They change: chec
 - **Create:** a Vercel account (sign in with GitHub) and an empty project named `minka-beta`. You do **not** need to connect the Git repository: the web is deployed from this computer with the Vercel CLI, because the submodules are private and so that nothing deploys on its own.
 - **Project settings:** Framework Next.js, Root Directory `runkay-web`, Node.js 22.x.
 - **Plan:** Hobby (free). Vercel's terms allow Hobby only for non-commercial use: fine for a private demo. Move to Pro (US$ 20 per member per month) before any public or paid use.
-- **Domain:** the project gets `minka-beta.vercel.app` (or the closest free name). Write it down: it is `RUNKAY_SITE_URL`.
+- **Domain:** the project gets `minka-beta.vercel.app` (or the closest free name). Write it down: it is `RUNKAY_SITE_URL`. The beta got `minka-beta-cyan.vercel.app`: `minka-beta.vercel.app` belongs to another organization, so never use it in `.env.beta` or Vercel.
 - **Hand over in `.env.beta`:** `VERCEL_TOKEN` (Account settings → Tokens, scope: your account, expiry 30 days), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (Project → Settings → General), and `BETA_WEB_URL`.
 
 ## 2. Render (API)

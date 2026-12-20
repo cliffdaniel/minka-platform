@@ -4,7 +4,7 @@
 # The scripts load it with `source`: put a value with spaces between double quotes, e.g. KEY="Ana Pérez".
 
 # --- Hosting ---
-BETA_WEB_URL=https://minka-beta.vercel.app
+BETA_WEB_URL=https://minka-beta-cyan.vercel.app
 BETA_API_URL=https://45-77-103-241.sslip.io
 # Optional: without it, the scripts use the Vercel CLI signed in on this computer.
 VERCEL_TOKEN=
