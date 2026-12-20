@@ -17,6 +17,9 @@ BETA_DATABASE_URL=postgresql://<user>:<password>@<host>/beta?sslmode=require
 
 # --- Private beta gate (you choose it; share it only with demo guests) ---
 MINKA_BETA_ACCESS_CODE=
+# Brand subdomains (events-brands block G) stay OFF in the beta: *.vercel.app has no wildcard
+# subdomains and there is no domain yet. Do not set it on the beta's Vercel project.
+# MINKA_BRAND_ROOT_DOMAIN=
 
 # --- Files and photos (Cloudflare R2) ---
 S3_ENDPOINT=https://<account id>.r2.cloudflarestorage.com

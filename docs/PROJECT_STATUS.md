@@ -20,6 +20,8 @@ No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `mast
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
+Brand subdomains (2026-12-20, events-brands block G): with `MINKA_BRAND_ROOT_DOMAIN` set, each brand opens at `{slug}.<domain>` (its page at `/`, its events, results and podiums on the subdomain; sign-in, dashboard and global pages on the root domain; reserved and unknown subdomains 404). Off by default and in the beta: there is no domain until the product name is decided.
+
 Featured podiums (2026-12-20, events-brands block E): `/eventos/{id}/podios` built from official results (General Damas and Varones when every result has a sex, otherwise one General; then each category's top 3), adults' watermarked photos from the album (the athlete can hide them in «Mi perfil», the organizer can choose another or none), minors and runners not in Minka with initials, a link to the passport only when public, principal sponsors, a «Compartir podio» image without people, a «Podios» card on the event page, «Últimos podios» on brand pages and «Podios» in the passport; the organizer can hide a podium. Results accept an optional «sexo» column.
 
 Timón's full space (2026-12-20, events-brands block D): an importer for the Tacna and Arequipa running organizer Timón (brand page `/marcas/timon`) built from a polite read of timon.pe: nine races (three upcoming, four past, two political campaign races kept as unpublished drafts), «Ver en la web oficial» to timon.pe, credited posters (payment details cropped off), bases linked, and the official results of three races (minors and unlinked runners with initials, no club next to initials). Results accept an optional «club» column. Not run against the beta (owner's step).

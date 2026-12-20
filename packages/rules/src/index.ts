@@ -39,3 +39,4 @@ export * from './circuits';
 export * from './brands';
 export * from './sponsors';
 export * from './podiums';
+export * from './brand-hosts';

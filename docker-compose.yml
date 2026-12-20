@@ -155,6 +155,8 @@ services:
       MINKA_SITE_URL: ${MINKA_SITE_URL:-http://localhost:3000}
       # Correo para que los organizadores pidan su cuenta; sin él, la portada no muestra el botón.
       MINKA_CONTACT_EMAIL: ${MINKA_CONTACT_EMAIL:-}
+      # Brand subdomains ({slug}.<domain>); empty keeps brands at /marcas/{slug} only.
+      MINKA_BRAND_ROOT_DOMAIN: ${MINKA_BRAND_ROOT_DOMAIN:-}
       # Plazos del aviso de la búsqueda por selfie: los mismos de la API.
       MINKA_FACE_RETENTION_DAYS: ${MINKA_FACE_RETENTION_DAYS:-}
       MINKA_FACE_SEARCH_HOURLY_LIMIT: ${MINKA_FACE_SEARCH_HOURLY_LIMIT:-}

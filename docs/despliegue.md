@@ -118,6 +118,7 @@ Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la A
 | `MINKA_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@tu-dominio` |
 | `MINKA_COMPANY_*`, `MINKA_PRIVACY_EMAIL` | Las mismas cuatro de la API, para `/terminos`, `/privacidad` y `/libro-de-reclamaciones`. Se leen en cada pedido | No (avisa) | — |
 | `MINKA_FACE_RETENTION_DAYS`, `MINKA_FACE_SEARCH_HOURLY_LIMIT`, `MINKA_ADULT_SELFIE_MIN_AGE` | Los mismos valores de la API, para que el aviso `/busqueda-por-selfie` diga los plazos vigentes (and the adult-only age) | No (90, 5 and 21) | `90` |
+| `MINKA_BRAND_ROOT_DOMAIN` | Brand subdomains (events-brands block G): the bare domain of the web, so each brand answers at `{slug}.<domain>`. Unset by default and in the beta: brands live at `/marcas/{slug}` only. Server only (no public twin: the browser does not need it). Must be the domain of `MINKA_SITE_URL`. See [Brand subdomains](#brand-subdomains-events-brands-block-g) | No | `tu-dominio` |
 | `PORT` | Puerto del servidor de la web | No (3000) | `3000` |
 
 ### Solo para `docker-compose.yml`
@@ -448,6 +449,24 @@ After the first API deploy has run the migrations, from the owner's computer: `s
 
 `scripts/beta/import-album-photos.sh <event-slug>` (dry run) and then `--apply` (add `--confirm-high-confidence` to confirm bibs read at 0.95 or more). It needs `BETA_PTS_PHOTOGRAPHER_EMAIL`, the `S3_*` and `REKOGNITION_*` values in `.env.beta`. It runs on the owner's computer: batches of 20 originals (`--batch`, at most about 0.5 GB in memory), processed one at a time, so the API instance's memory is not involved. Each photo uses one Rekognition image of the monthly cap (`MINKA_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search); four events of about 2000 photos need two months, or a higher cap approved by the owner. Re-running is safe.
 
+## Brand subdomains (events-brands block G)
+
+Written in English (owner's language rule of December 17). Built and tested, **off** until there is a domain (the product name is undecided; open platform PR #61 proposes renaming Minka to Runki, which is out of scope here). Keep it off in the private beta: `*.vercel.app` does not allow wildcard subdomains.
+
+- **On:** `MINKA_BRAND_ROOT_DOMAIN=<domain>` on the web. `https://timon.<domain>/` shows the brand page of `timon`; its events, results and podiums stay on the subdomain; sign in, the panel, registration, photos, passports, circuits, the catalog and legal pages go to `https://<domain>` (307), where the session cookie lives, so nothing about sessions or OAuth changes. `www.<domain>` goes to `<domain>` (308). Reserved subdomains (`api`, `admin`, `beta`… from `@minka/rules` `RESERVED_BRAND_SLUGS`), malformed and deeper ones answer 404, and so does an unknown brand. Any other host (the `*.vercel.app` URL, an IP) behaves as if the variable were unset. The brand page's canonical and share address become `https://{slug}.<domain>/`.
+- **Off (default):** nothing changes, paths only (`/marcas/{slug}`).
+- **API:** nothing to configure. The browser never calls the API (images go through the web's `/media`), so CORS (`MINKA_ALLOWED_ORIGINS`) needs no subdomains; e-mails and OAuth keep using `MINKA_SITE_URL`.
+- **Beta gate:** if the beta and the subdomains are ever on together, each subdomain asks for the code once (its own `minka_beta` cookie), because the gate page `/beta` is served on the subdomain.
+- **Startup check:** in production the web does not start if the variable is not a bare domain (no `https://`, port, path or `*.`) or is not the host of `MINKA_SITE_URL`.
+- **Try it locally:** `MINKA_BRAND_ROOT_DOMAIN=minka.localhost MINKA_SITE_URL=http://minka.localhost:3200 npx next dev -H localhost -p 3200` and open `http://timon.minka.localhost:3200/` (Chrome resolves `*.localhost` to this computer). With `MINKA_BRAND_ROOT_DOMAIN=localhost` the brand pages work at `http://timon.localhost:3200/` too, but Next sees every local request as `localhost`, so global paths are then served on the subdomain instead of redirected. Bind with `-H localhost`, not `-H 127.0.0.1`: with `127.0.0.1` Next fetches the brand home's internal rewrite as an external page and the brand is lost.
+
+### Owner's steps to turn it on
+
+1. **Buy the domain** once the product name is decided.
+2. **DNS:** the apex `<domain>` and a wildcard `*.<domain>` for the web. Vercel issues wildcard certificates only when the domain uses Vercel's nameservers, so the simplest path is to point the domain's nameservers to Vercel and keep any other record (for example `api.<domain>` for the API, which an explicit record keeps out of the wildcard) in Vercel's DNS.
+3. **Vercel:** add `<domain>` and `*.<domain>` to the web project (Settings → Domains). `*.vercel.app` does not allow wildcard subdomains, so this needs the own domain.
+4. **Variables:** set `MINKA_SITE_URL=https://<domain>` and `MINKA_BRAND_ROOT_DOMAIN=<domain>` on the web (Production), point the API's `MINKA_SITE_URL` to the same address, and redeploy the web. Check `https://<a brand slug>.<domain>/`, an event and its podiums, a reserved subdomain such as `https://admin.<domain>/` (404) and an unknown one (404).
+
 ## Pendientes que dependen del dueño
 
 Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real, salvo los marcados como opcionales.
@@ -468,3 +487,4 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 14. **WhatsApp con Meta:** empresa verificada, número, plantilla de autenticación aprobada, token del usuario del sistema y medio de pago ([pasos](#whatsapp-con-meta-pasos-del-dueño)).
 15. **Venta de fotos (Bloque E2):** la comisión ya está decidida (0 % desde el 2026-12-17; `MINKA_PHOTO_COMMISSION_PERCENT` la cambia), el cobro (ya decidido: Yape directo al fotógrafo, sin comisión), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `MINKA_DOWNLOAD_SECRET`.
 16. **Búsqueda por selfie (Bloque E3):** si se usa, con qué región y la cuenta de AWS (pasos en [Amazon Rekognition](#amazon-rekognition-pasos-del-dueño); el tope mensual ya está en 5000 imágenes) ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`MINKA_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (blocked unless the album turns on adult-only search, decided on December 19; the lawyer still has to review it) y cuánto se guardan los registros de búsquedas y de borrados.
+17. **Brand subdomains (events-brands block G):** buy the domain once the product name is decided, wildcard DNS, the domain and `*.<domain>` in Vercel, then `MINKA_BRAND_ROOT_DOMAIN` and a redeploy ([steps](#owners-steps-to-turn-it-on)).
