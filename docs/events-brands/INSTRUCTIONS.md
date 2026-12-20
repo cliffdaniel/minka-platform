@@ -1,5 +1,47 @@
 # Featured real events, Timón's full space, brands, sponsors and featured podiums: instructions for autonomous execution
 
+> ## Final summary (2026-12-20, written by the agent)
+>
+> **Every block of `/events-brands` is merged into `main`/`master`**, each after green CI, submodules first, merge commits only (tag `pre-events-brands` marks the start). Nothing was run against the beta, nothing was promoted, nobody registers in Minka for imported events.
+>
+> | Block | What | Backend | Web | Mobile | Platform |
+> | --- | --- | --- | --- | --- | --- |
+> | A | Brands with their own page `/marcas/{slug}` and «Mis marcas» | #35 | #45 | — | #59 |
+> | B | Sponsors per event (three tiers, logos, click counts) | #36 | #46 | — | #60 |
+> | C | Featured real events (importer, «Ver en la web oficial», credited covers, `TZ=UTC`) | #37 | #47 | #16 | #62 |
+> | D | Timón's full space from timon.pe (nine races, official results, «club» column) | #38 | #48 | — | #63 |
+> | E | Featured podiums (`/eventos/{id}/podios`, adults' watermarked photos, opt-out, share image) | #39 | #49 | — | #64 |
+> | F | Checkpoint posted in chat; continued without waiting | — | — | — | — |
+> | G | Brand subdomains `{slug}.<domain>`, built and **off** | — | #50 | — | #65 |
+>
+> Repos: `jdanielarenasv/minka-backend`, `jdanielarenasv/minka-web`, `jdanielarenasv/minka-mobile`, `jdanielarenasv/minka-platform` (the account `cliffdaniel` was renamed to `jdanielarenasv` during the work; old links redirect).
+>
+> **What failed (all fixed before merging, nothing left open):** two mobile tests timed out under parallel CI load in block C (pre-existing; `testTimeout` raised to 20 s); `/code-review` (high) found and the agent fixed 9 bugs in B, 7 in C, 2 in D, 4 in E and 1 in G, each with a regression test (details in each block's entry below). No block was left with an open PR. Open and untouched: platform PR #61 (rename Minka → Runki), out of scope.
+>
+> **Timón's brand page screenshots** (git-ignored, local): `docs/beta-launch/screenshots/events-brands/D/brand-timon-1440.png` and `brand-timon-390.png`; its podiums in `…/E/timon-podiums-*.png` and `…/E/brand-latest-podiums-*.png` (taken before the «General» fix: they still show Damas/Varones, while Timón now shows one «General» because some of its results have no sex); on its subdomain in `…/G/localhost-brand-home-*.png`.
+>
+> **Featured events** (block C; permission granted by the owner 2026-12-19):
+>
+> | Event | Date | State | Official link | Image credit |
+> | --- | --- | --- | --- | --- |
+> | Machu Picchu Epic XCM | 2027-09-15 to 09-21 | upcoming | https://machupicchuepic.com/ | none (the site refuses downloads) |
+> | Andean Raid | 2027-06-24 to 06-29 | upcoming | https://www.andeanraid.com/ | «Foto: Stephane Vallin / Yunka Images» |
+> | Maratón Internacional Virgen de la Candelaria de Cayma | 2026-03-22 | past | https://municayma.gob.pe/maraton/ | «Foto: Municipalidad Distrital de Cayma» |
+> | Media Maratón «Ciudad de Arequipa» | 2026-08-09 | past | gob.pe news (Municipalidad de Yanahuara) | none |
+> | Ascenso al Misti – Skyrunning | 2025-08-24 (2026 cancelled by rain) | past | no official site (press) | none |
+> | Misti Ultra Summit | 2026-09-12 | past | https://mistiultrasummit.com/ | «Foto: Misti Ultra Summit» |
+> | IRONMAN 70.3 Perú | 2026-04-26 (2027 date not confirmed officially) | past | https://www.ironman.com/races/im703-peru | none |
+> | Triatlón Huarmey | 2026-03-22 | past | https://triatlonhuarmey.pe/ | «Foto: Triatlón Huarmey» |
+> | XVII Travesía Máncora – Vichayito | 2026-09-26 | past | https://aguasabiertasperu.com/ | «Foto: Aguas Abiertas Perú» |
+> | Duatlón Cross Arequipa | last found 2022-10-23 | draft | none | none |
+> | Travesía Paita–Colán | last confirmed 2024-04-27 | draft | none | none |
+>
+> Timón's races (block D; all link to `https://timon.pe/evento.php?id=<id>`, credit «Foto: Timón»): upcoming Corre frente al mar 13k (2026-12-27), Reyes Run 8k (2027-01-03), Corre A TODA COSTA 7.7KM (2027-01-17); past MIAU RUN 7K (2026-12-13), FUN RUN 8K Arequipa (2026-11-01), Miculla trail 8.8k (2026-10-25), Tierra Bendita (2026-10-17, no poster); drafts Gran carrera Dayan Jiménez 5k and Corre con Cusacani 5k (political campaigns).
+>
+> **Missing disciplines:** athletics on track (no open meet with a 2027 date), a second duathlon (none found), competitive fitness (no HYROX or similar in Peru; nearest Santiago de Chile, 2027-03-06).
+>
+> **What the owner does when back** (details in `docs/beta-launch/OWNER_TODO.md`): #26 and #31 run the featured and Timón imports on the beta (dry run, then `--apply`); #27 IRONMAN 2027 date; #28 the two drafts and the missing images; #29 missing disciplines; #30 re-run the Perú Trail Series import if it was ever run from Lima; #32 tell Timón its site exposes runners' ID numbers and addresses and private payment details; #33 decide on the political drafts; #34 confirm the races Timón didn't run alone; #35 start-time conflicts; #36 ask Timón for sponsors, podium photos and a gallery; #37 domain and DNS for brand subdomains (after the product name, PR #61). Also: the public 404 page is Next's default in English (no `not-found.tsx`), worth a small fix.
+
 **Author:** the product owner (Daniel), December 19, 2026.
 **For:** the Claude Code agent in VS Code.
 **Run with:** `/events-brands`.

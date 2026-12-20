@@ -6,6 +6,8 @@ Ordered by what blocks the **Saturday, December 19 demo** first. The local demo 
 
 Values go only in the local `.env.beta`, which Git ignores. Paste each value there yourself (or tell the agent in chat), then say «listo». The agent tests each value right away and never prints it.
 
+> **events-brands finished (2026-12-20).** Blocks A–G are merged (brands, sponsors, featured real events, Timón's space, podiums, brand subdomains off). Full summary, PRs, featured events list and missing disciplines at the top of [docs/events-brands/INSTRUCTIONS.md](../events-brands/INSTRUCTIONS.md). Your items from it: #26–#37 below (run the featured and Timón imports on the beta, IRONMAN 2027 date, drafts and missing images, missing disciplines, Lima times, tell Timón about the data leaks on its site, political drafts, Timón's co-organized races and start times, sponsors and photos from Timón, a domain for brand subdomains). Nothing was run on the beta and nothing was promoted.
+
 ## Blocks the online demo on Saturday
 
 | # | What | Why it blocks | Steps | Time | Cost | Status |
