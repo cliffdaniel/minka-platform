@@ -1,12 +1,20 @@
 # Handoff entre agentes
 
-Last update: 2026-12-20, Claude Code (rebrand-runkay: product renamed to Runkay; events-brands finished).
+Last update: 2026-12-20, Claude Code (runkay-logo-mascot: «La R veloz» and Wiku; rebrand-runkay finished).
 
-## Current task: rebrand-runkay
+## Current task: runkay-logo-mascot
+**The chosen logo «La R veloz» replaces the placeholder «R», and Wiku the vicuña joins the Design System** (2026-12-20, branch `feat/runkay-logo-mascot` in the platform, web and mobile; committed locally, not pushed). Instructions in [docs/runkay-logo-mascot/INSTRUCTIONS.md](runkay-logo-mascot/INSTRUCTIONS.md); sources in `docs/rebrand-runkay/assets/`.
+
+- **Mark:** one even-odd path (the source's three mask cuts are holes inside the stem; same look, no mask ids) in `minka-web/src/presentation/components/ui/brand-mark.ts` and `minka-mobile/src/presentation/components/ui/Logo/brand-mark.ts`; tests in both apps check it against `runkay-mark.svg`. `BrandMark` (web) and `LogoMark` (mobile) draw the bare R; **Design System contract change:** `Logo` (both apps) and `LogoMark` take an optional `surface` (`light` default: ink R; `dark`: cream R and wordmark; `brand`: lime R, cream wordmark). Every current call site sits on a light background (public header over the cream hero, auth, beta gate card, top bar, sidebar), so all use `light`.
+- **Icons:** web icons come from `BrandMark` with `paint` (`og/brand-icon-paint.ts`: ink R on lime, `runkay-app-icon-lime.svg`): `/icon/32|192|512` (tab and PWA manifest), `/apple-icon` (square); `app/favicon.ico` regenerated with `node scripts/brand-favicon.mjs <web-url>`. Mobile: `node minka-mobile/scripts/brand-icons.mjs` (Node of `.nvmrc`, imports the TS modules; sharp from the workspace) rewrites the legacy `mipmap-*/ic_launcher(_round).png`, the iOS `AppIcon.appiconset` PNGs (square, opaque) and adds the **Android adaptive icon** (`mipmap-anydpi-v26/ic_launcher(_round).xml`, lime `values/ic_launcher_background.xml`, `drawable/ic_launcher_foreground.xml` with the skew baked in, inside the 66 dp safe zone, also used as the monochrome layer).
+- **Mascot:** `Mascot` (`size` = height, accessible name «Wiku») in web `ui/Mascot.tsx` and mobile `ui/Mascot/`, from `mascot-art.ts` (identical in both apps; a mobile test compares them); stories `Foundations/Illustrations` in both. Fur colors live in the new `illustration` group of `docs/design-system/tokens.json` (not generated into `tokens.css` or `tokens.ts`): illustration only. **Not placed on product screens** until the owner approves where.
+- **Docs:** «Brand» section in `docs/design-system/index.html` (`#marca`: allowed backgrounds, minimum size, clear space, app icons, Wiku and its colors); the placeholder «R» in the Design System pages' header is now the R; inventory rows `Logo` and `Foundations/Illustrations`. E-mails are plain text with no mark: nothing to change in the backend.
+
+## Previous task: rebrand-runkay
 **The product is called Runkay (formerly Minka)** (2026-12-20). Instructions, owner's merge authorization and work log in [docs/rebrand-runkay/INSTRUCTIONS.md](rebrand-runkay/INSTRUCTIONS.md).
 
 - **Contract:** `BRAND_NAME` (`@minka/rules`) = «Runkay»; any new user-facing text uses it, and the guard tests in web, mobile and backend fail on «Minka» in user-facing strings. `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` = `2026-12-20` (clients send the constant: web and mobile pick them up when rebuilt; the API rejects older ones). The order e-mail moved to `events/domain/registration-order-mail.ts`.
-- **Logo:** to change the mark, edit `BrandMark` (`minka-web/src/presentation/components/ui/Media.tsx`) and run `node scripts/brand-favicon.mjs <web-url>` in web to regenerate `app/favicon.ico`; edit `LogoMark` (`minka-mobile/src/presentation/components/ui/Logo/LogoMark.tsx`) and regenerate the launcher icons with the PIL script described in the work log.
+- **Logo:** replaced by «La R veloz» in runkay-logo-mascot (see above for how the mark and icons are regenerated now).
 - **Internal names stay `minka`** (repositories, packages, `MinkaApp`, `MINKA_*`, database and Docker names, migrations, cookie and storage keys, API paths, bundle IDs `com.minkaapp`, WhatsApp template names `minka_*`). Renaming them (for example the GitHub repositories, which GitHub redirects) is a possible later step that only the owner decides.
 
 ## Previous task: events-brands

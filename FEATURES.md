@@ -764,8 +764,8 @@ Off until the owner buys the domain (decision J2): without `MINKA_BRAND_ROOT_DOM
 ## Product name Runkay (Web, Mobile, Backend and rules, rebrand-runkay)
 
 - **One source:** `BRAND_NAME` in `@minka/rules` is «Runkay». Every user-facing text in web, mobile, the API (e-mails, messages, errors, PDFs, calendar files, Swagger, seeds) and the rules goes through it. Internal names keep `minka` (repositories, packages, `MINKA_*`, cookie and storage keys, API paths, bundle IDs, WhatsApp template names).
-- **Logo:** the wordmark «runkay» (Geist Bold) plus one swappable mark (`BrandMark` in web, `LogoMark` in mobile), an «R» monogram until the owner chooses a logo.
-- **Icons:** web favicon, `/icon/32|192|512`, `/apple-icon` and a PWA manifest (`/manifest.webmanifest`, «Runkay»), open without the beta cookie and on brand subdomains; Android and iOS launcher icons with the «R» mark.
+- **Logo:** the wordmark «runkay» (Geist Bold) plus the mark «La R veloz» (a heavy italic R with three speed cuts; `BrandMark` in web, `LogoMark` in mobile), chosen by the owner on 2026-12-20: ink on light backgrounds, cream on dark, lime on the brand green.
+- **Icons:** web favicon, `/icon/32|192|512`, `/apple-icon` and a PWA manifest (`/manifest.webmanifest`, «Runkay»), open without the beta cookie and on brand subdomains; Android (legacy and adaptive: lime background, R on the foreground) and iOS launcher icons, all drawn as the app icon: ink R on lime.
 - **Mobile:** display name «Runkay» (Android `app_name`, iOS `CFBundleDisplayName`, `app.json` `displayName`); bundle and application IDs and the `MinkaApp` module name unchanged.
 - **E-mails:** signed «Runkay»; the sender name comes from `MINKA_MAIL_FROM`. Downloaded files are named `runkay-…` (`.ics`, photos, CSV exports).
 - **Versions:** `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` are `2026-12-20` (their texts name the product): every account accepts the terms again.

@@ -80,15 +80,13 @@ main:focus-visible {
     text-decoration: none;
     letter-spacing: -0.04em;
 }
+/* «La R veloz», the Runkay mark: ink on light backgrounds (see «Marca» in index.html). */
 .mark {
-    display: grid;
-    place-items: center;
+    display: block;
+    flex: none;
     width: 36px;
     aspect-ratio: 1;
-    background: var(--brand);
-    border-radius: 12px;
-    color: white;
-    font-size: 16px;
+    color: var(--ink);
 }
 .text-link {
     font-weight: 650;
@@ -489,4 +487,100 @@ tbody tr + tr {
 
 .password-field input {
     width: 0;
+}
+
+/* Brand section of index.html: «La R veloz» on each allowed background, the app icons and Wiku. */
+.brand-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.brand-tile {
+    display: grid;
+    gap: 14px;
+    align-content: space-between;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--canvas);
+    color: var(--ink);
+}
+.brand-tile figcaption {
+    color: var(--muted);
+    font-size: 13px;
+}
+.brand-tile[data-surface='dark'] {
+    background: var(--ink);
+    color: var(--canvas);
+}
+.brand-tile[data-surface='brand'] {
+    background: var(--brand);
+    color: var(--canvas);
+}
+.brand-tile[data-surface='dark'] figcaption,
+.brand-tile[data-surface='brand'] figcaption {
+    color: var(--canvas);
+}
+.brand-tile[data-surface='brand'] .brand-r {
+    color: var(--lime);
+}
+.brand-lockup {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 32px;
+    font-weight: 780;
+    letter-spacing: -0.04em;
+}
+.brand-r {
+    width: 40px;
+    height: 40px;
+    flex: none;
+}
+.brand-icons {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+}
+.brand-icon {
+    width: 56px;
+    height: 56px;
+}
+.brand-icon + .brand-icon {
+    width: 32px;
+    height: 32px;
+}
+.brand-mascot {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.brand-wiku {
+    width: 140px;
+    height: auto;
+}
+.brand-fur {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.brand-fur li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.brand-fur span {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+}
+@media (max-width: 900px) {
+    .brand-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
