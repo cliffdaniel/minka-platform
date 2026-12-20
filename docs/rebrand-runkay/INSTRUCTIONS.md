@@ -38,6 +38,7 @@ The owner should file the mark in 41, 42 and 9 soon and ask a trademark lawyer a
 **Logo and mascot.** The owner is choosing among three logo options (the R summit, the trail seal, the terraces) and three mascots (Wiku the vicuña, Taru the taruka, Atuq the Andean fox), drawn on December 20 with the current colors.
 - Use the option he names in chat.
 - If he has not chosen when this work starts, build the wordmark and leave the mark as a swappable component, then tell him.
+- **Update (December 20):** he chose «La R veloz» and «Wiku canchero». Follow-up work: [docs/runkay-logo-mascot/](../runkay-logo-mascot/INSTRUCTIONS.md).
 
 ## 2. Scope: rename what people see, keep internal names
 
