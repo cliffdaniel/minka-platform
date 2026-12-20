@@ -12,7 +12,7 @@ Con una base nueva, **ninguna**, salvo que definas `MINKA_ADMIN_PASSWORD`:
 
 - El backend crea esa cuenta al arrancar (`runkay-backend/src/seed/seed.service.ts`). Si la variable está vacía, que es lo predeterminado en `docker-compose.yml`, no crea nada.
 - Si la cuenta ya existe, el arranque no cambia su contraseña. Solo reemplaza la contraseña antigua por defecto, si todavía la tiene.
-- Before the internal rename (December 2026) the seeded accounts used `@minka.test`. Starting the backend moves `admin@minka.test` to `admin@runkay.test`, and re-running the demo seed moves every `…@minka.test` demo account to the same name at `@runkay.test`, in place (same id, profile and data), as long as the new email does not exist yet (`runkay-backend/src/seed/renamed-seed-email.ts`). Re-seeding never duplicates accounts.
+- Before the internal rename (December 2026) the seeded accounts used `@minka.test`. Starting the backend moves `admin@minka.test` to `admin@runkay.test` (only while `MINKA_ADMIN_EMAIL` is empty, so the default applies), and re-running the demo seed moves every `…@minka.test` demo account to the same name at `@runkay.test`, in place (same id, profile and data), as long as the new email does not exist yet in any case. The rows that keep the email as text move with it: photo order buyers, guardian invitations, profile claims, registration transfers, event staff and contact emails (`runkay-backend/src/seed/renamed-seed-email.ts`). Re-seeding never duplicates accounts.
 - Las demás cuentas se crean desde las apps: `POST /api/auth/register` crea una cuenta de deportista (`athlete`) y el super administrador crea organizadores con `POST /api/users/organizers`.
 
 ```sh
