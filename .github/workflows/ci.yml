@@ -6,10 +6,10 @@
 # de solo lectura sobre runkay-backend, runkay-web y runkay-mobile (ver docs/despliegue.md).
 name: CI
 
+# Paused on 2026-12-20 by the owner to save GitHub Actions minutes: it only runs when started by hand
+# (Actions tab > CI > Run workflow). Pull requests are validated locally with `npm run verify`.
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
