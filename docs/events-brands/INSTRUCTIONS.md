@@ -345,3 +345,30 @@ The agent uses the default until the owner answers:
 - **Verification:** rules 307; backend unit 96 suites / 650, e2e 32 suites / 109 (alone), `db:check` matches; web Vitest 345, stories 991; mobile 776 (`--runInBand`; 5 s timeouts under parallel turbo load only, in untouched mobile code). Browser at 390 and 1440 px with six fictional sponsors (drawn logos, `example.com` links), removed afterwards: screenshots in `docs/beta-launch/screenshots/events-brands/B/` (git-ignored). The browser check found and fixed a crash when choosing a tier and a 4 px horizontal scroll at 390 px.
 - **`/code-review` (high) on backend and web, nine findings fixed with tests:** symbol-only or non-Latin sponsor names collapsing on the brand page; a link without `https://` near 300 characters failing with 500; `host:port` and international hosts refused; a logo-file race (now one file per upload, per sponsor); CSS loading functions (`image-set`, `cross-fade`…) kept in SVGs; the add form wiped after a failed add; a partial edit reported as a failure; a refused logo not blocking the submit; parent updates during render.
 - **Assumptions (defaults):** clicks via a beacon (the link is the sponsor's own URL, no redirect); strict allow-list sanitizer instead of DOMPurify with jsdom; logos optional (the name shows instead); sponsors only on public events; the brand page shows sponsors of the last 365 days and upcoming events, de-duplicated by name, highest tier wins, max 30; «Auspiciador oficial» preselected when adding; invisible format characters (e.g. U+202E) refused in links.
+
+### Block C, featured real events per discipline (2026-12-20)
+
+- **PRs:** jdanielarenasv/minka-backend#37, jdanielarenasv/minka-web#47, jdanielarenasv/minka-mobile#16 (hides «Inscribirme» for flagged events), and the platform PR with the rules, `scripts/beta/import-featured-events.sh`, `imports/featured-events/README.md` and `events.example.json` (fictional values), `BETA_FEATURED_ORGANIZER_EMAIL` in `env-beta.example`, the references and these notes. (The owner's GitHub account `cliffdaniel` now shows as `jdanielarenasv`; same account, old URLs redirect.)
+- **Data:** gathered from official sites first (git-ignored `imports/featured-events/research/`), turned into the git-ignored `imports/featured-events/events.json`. Read with user agent `MinkaBetaImporter/1.0`, robots.txt respected, 2 s between requests; Machu Picchu Epic answered 403 and was not worked around.
+- **Featured events as published** (permission: granted by the owner, 2026-12-19):
+
+| Event | Discipline | Date | State | Official link | Image |
+| --- | --- | --- | --- | --- | --- |
+| Maratón Internacional Virgen de la Candelaria de Cayma | Running | 2026-03-22 | past | https://municayma.gob.pe/maraton/ | «Foto: Municipalidad Distrital de Cayma» |
+| Media Maratón «Ciudad de Arequipa» | Running | 2026-08-09 | past | gob.pe news of the Municipalidad de Yanahuara | none |
+| Competencia Internacional de Ascenso al Misti – Skyrunning | Trail | 2025-08-24 (2026 cancelled by rain) | past | no official site (press) | none |
+| Misti Ultra Summit | Trail | 2026-09-12 | past | https://mistiultrasummit.com/ | «Foto: Misti Ultra Summit» |
+| IRONMAN 70.3 Perú | Triathlon | 2026-04-26 (2027 date not confirmed officially) | past | https://www.ironman.com/races/im703-peru | none |
+| Triatlón Huarmey | Triathlon | 2026-03-22 | past | https://triatlonhuarmey.pe/ | «Foto: Triatlón Huarmey» |
+| Machu Picchu Epic XCM | Cycling | 2027-09-15 to 2027-09-21 | upcoming | https://machupicchuepic.com/ | none (site refuses downloads) |
+| Andean Raid | Cycling | 2027-06-24 04:00 to 2027-06-29 | upcoming | https://www.andeanraid.com/ | «Foto: Stephane Vallin / Yunka Images» |
+| XVII Travesía Máncora – Vichayito 2026 | Swimming | 2026-09-26 06:00 | past | https://aguasabiertasperu.com/ | «Foto: Aguas Abiertas Perú» |
+| Duatlón Cross Arequipa | Duathlon | last found 2022-10-23 | draft | none | none |
+| Travesía de aguas abiertas Paita–Colán | Swimming | last confirmed 2024-04-27 | draft | none | none |
+
+- **Missing disciplines:** athletics on track (no open meet with a 2027 date), a second duathlon (none found), competitive fitness (no HYROX or similar in Peru; nearest Santiago de Chile, 2027-03-06). OWNER_TODO #29.
+- **What:** importer `beta:import-featured` (dry run default, `--apply`, idempotent by source key, keeps app edits, denied unpublishes and drops the cover), `externalRegistration` (409 on registrations and orders; «Ver en la web oficial»), credited covers, `timeUnknown` (upcoming until the end of the Lima day), `GET /api/events/past` with server filters, home filled with «Realizado» events, and `TZ=UTC` in every backend entry point (fixes a 5 h shift for data written from a machine in Lima; the Perú Trail Series importer had it too).
+- **Verification:** `npm run verify` 14/14 (rules 311, backend 99 suites / 675, web 356, mobile 777); backend e2e 33 suites / 114 alone; `db:check` matches; stories 997. Importer on the local browser DB: dry run, `--apply`, re-run unchanged (11 events, 10 organizers). Browser at 390 and 1440 px: screenshots in `docs/beta-launch/screenshots/events-brands/C/` (git-ignored). **Not run against the beta** (OWNER_TODO #26).
+- **`/code-review` (high) on backend and web, seven findings fixed with tests:** events without a published time shown as past on race day; the generic «00:00 means no time» guess hiding real midnight starts (now an explicit `timeUnknown`); the 5 h timezone shift; the cover cached for a year after denial; the filtered home not filling; `completed` events left out.
+- **Assumptions (defaults):** prices go in the description, not as Minka modality prices; saved profiles and brands are never overwritten (only a missing logo is added); a new event with permission denied is not created; the logo credit is in the import report only; no RUC or legal name stored; Event Sport and Event Sports treated as one producer.
+- **Owner:** OWNER_TODO #26 (run the import on the beta), #27 (IRONMAN 2027 date), #28 (drafts and missing images), #29 (missing disciplines), #30 (times written from Lima).

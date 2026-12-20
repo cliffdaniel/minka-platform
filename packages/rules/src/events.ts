@@ -26,6 +26,11 @@ export interface ManagedEvent {
     status: string;
     organizerId?: string | null;
     modalities?: readonly { date?: string | null; endDate?: string | null }[] | null;
+    /**
+     * Its times were not published (imported featured events): the dates are days in Lima, stored
+     * at 00:00, and the event lasts until the end of its last day.
+     */
+    timeUnknown?: boolean | null;
 }
 
 /** Cuenta que pide el cambio. */
@@ -36,14 +41,28 @@ export interface EventManager {
 
 const toTime = (value: string | Date) => (value instanceof Date ? value.getTime() : Date.parse(value));
 
-/** Cuándo termina el evento: lo último entre su inicio, su fin y el inicio o fin de cada modalidad. */
-export const eventEndsAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities'>): number =>
-    Math.max(
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** Perú stays at UTC−5 all year (no daylight saving time). */
+const LIMA_OFFSET_MS = 5 * 60 * 60 * 1000;
+
+/** The first instant after the Lima day that `time` falls on (the next 00:00 in Lima). */
+export const endOfLimaDay = (time: number) =>
+    Math.floor((time - LIMA_OFFSET_MS) / DAY_MS) * DAY_MS + DAY_MS + LIMA_OFFSET_MS;
+
+/**
+ * Cuándo termina el evento: lo último entre su inicio, su fin y el inicio o fin de cada modalidad.
+ * Sin horas publicadas (`timeUnknown`), al final de ese último día en Lima: un evento importado sin
+ * hora no termina a las 00:00 del día de la carrera.
+ */
+export const eventEndsAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities' | 'timeUnknown'>): number => {
+    const last = Math.max(
         ...[event.date, event.endDate, ...(event.modalities ?? []).flatMap((item) => [item.date, item.endDate])]
             .filter((value): value is string | Date => Boolean(value))
             .map(toTime)
             .filter((time) => Number.isFinite(time)),
     );
+    return event.timeUnknown === true && Number.isFinite(last) ? endOfLimaDay(last) : last;
+};
 
 /** ¿El evento está cancelado? Un evento cancelado no cuenta en indicadores ni gráficos. */
 export const isCancelledEvent = (event: Pick<ManagedEvent, 'status'>) => event.status === 'cancelled';
@@ -102,7 +121,7 @@ export const eventStageLabels: Record<EventStage, string> = {
  * Etapa de un evento: cancelado, borrador, finalizado (publicado y ya terminó, o marcado como
  * completado) o publicado.
  */
-export const eventStage = (event: Pick<ManagedEvent, 'status' | 'date' | 'endDate' | 'modalities'>, now: number): EventStage => {
+export const eventStage = (event: Pick<ManagedEvent, 'status' | 'date' | 'endDate' | 'modalities' | 'timeUnknown'>, now: number): EventStage => {
     if (isCancelledEvent(event)) return 'cancelled';
     if (isDraftEvent(event)) return 'draft';
     if (event.status === 'completed' || eventEndsAt(event) <= now) return 'finished';

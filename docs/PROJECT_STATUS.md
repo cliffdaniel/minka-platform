@@ -20,6 +20,8 @@ No hay PR abiertos. Cada repositorio tiene solo su rama principal (`main`; `mast
 
 ## Funcionalidades (según FEATURES.md y los commits)
 
+Featured real events (2026-12-20, events-brands block C): an idempotent importer of real events from organizers' official sites (nine ready: two upcoming in 2027, seven past; two drafts), shown with «Ver en la web oficial» and no registration in Minka, credited covers, and a home that fills «Lo más destacado» with recent past events labeled «Realizado». Not run against the beta (owner's step).
+
 Sponsors per event (2026-12-19, events-brands block B): organizers add up to 30 sponsors per event in «Auspiciadores» (tier, logo, https link, order); the event page shows them by tier, results show the principal ones, the brand page lists its sponsors, and clicks are counted per day without personal data («Clics por auspiciador»).
 
 Brands with their own space (2026-12-19, events-brands block A): organizers manage up to five brands in «Mis marcas» (logo, cover, description, links, accent), choose the brand of each event and circuit, and each brand has a public page `/marcas/{slug}`; every existing organizer got one brand.
