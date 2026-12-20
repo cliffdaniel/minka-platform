@@ -25,7 +25,7 @@ scripts/beta/import-featured-events.sh --apply    # creates or updates; safe to 
 A local database, from `runkay-backend` after `npm run build`:
 
 ```sh
-DATABASE_URL=postgresql://…/minka_local BETA_ADMIN_EMAIL=you@example.com \
+DATABASE_URL=postgresql://…/runkay_local BETA_ADMIN_EMAIL=you@example.com \
   npm run beta:import-featured -- [--apply] [--dir ../imports/featured-events]
 ```
 
@@ -70,8 +70,8 @@ confirms is left out, never estimated.
   00:00 Lima with `timeUnknown`: the site shows only the days and the event lasts until the end of its
   last day. An hour is never made up. The script runs in UTC whatever the computer's time zone.
 - **Registration:** every imported event has `externalRegistration` on. The page shows «Ver en la web
-  oficial» (`officialUrl`) instead of the Minka button, and the API refuses registrations and orders
-  with 409. Prices are written in the description, never as Minka prices.
+  oficial» (`officialUrl`) instead of the Runkay button, and the API refuses registrations and orders
+  with 409. Prices are written in the description, never as Runkay prices.
 - **Organizers:** one account per organizer, from public data only, with the email alias
   `<base>+featured-<key>@<domain>` (base: `BETA_FEATURED_ORGANIZER_EMAIL`, or `BETA_ADMIN_EMAIL`), so
   every account reaches the owner's inbox. No RUC, legal name, Yape or payment data. Each organizer

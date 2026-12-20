@@ -23,6 +23,21 @@
       ],
       "outputs": []
     },
+    "@runkay/rules#test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/**",
+        "!$TURBO_ROOT$/runkay-backend/**",
+        "!$TURBO_ROOT$/runkay-web/**",
+        "!$TURBO_ROOT$/runkay-mobile/**",
+        "!$TURBO_ROOT$/packages/rules/test-dist/**",
+        "!$TURBO_ROOT$/packages/rules/dist/**"
+      ]
+    },
     "build": {
       "outputs": [
         "dist/**",

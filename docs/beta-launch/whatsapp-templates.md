@@ -21,7 +21,7 @@ The internal rename removes «minka» from names too, but an approved template c
 
 How to submit each one:
 
-1. Open [WhatsApp Manager → Message templates](https://business.facebook.com/wa/manage/message-templates/) and choose the WhatsApp Business account of the product (created as Minka; its display name can be changed to Runkay in WhatsApp Manager, which Meta also reviews).
+1. Open [WhatsApp Manager → Message templates](https://business.facebook.com/wa/manage/message-templates/) and choose the WhatsApp Business account of the product (created as Runkay; its display name can be changed to Runkay in WhatsApp Manager, which Meta also reviews).
 2. Click **Create template**, pick **Utility**, and copy the **name** below exactly. The API sends it by name.
 3. **Language:** Spanish (`es`).
 4. Paste the **body**. Each `{{n}}` is a variable: add the **example** shown for it, which Meta requires.

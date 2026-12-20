@@ -25,7 +25,7 @@ Este documento **es la aprobación del dueño** para todo lo que lista. Las deci
    - textos en español;
    - Swagger y `FEATURES.md` al día;
    - secretos solo por variables de entorno, documentadas en `docs/despliegue.md`, `.env.example` y `docker-compose.yml`.
-5. **Nada de pasarelas de pago** (Culqi, Niubiz, Izipay, Mercado Pago ni otras): el dueño las descartó. Minka **no recibe ni retiene dinero**: el pago va directo del deportista al organizador o al fotógrafo.
+5. **Nada de pasarelas de pago** (Culqi, Niubiz, Izipay, Mercado Pago ni otras): el dueño las descartó. Runkay **no recibe ni retiene dinero**: el pago va directo del deportista al organizador o al fotógrafo.
 6. **No contrates ni configures cuentas** de Meta, AWS ni ningún proveedor. Deja los adaptadores listos y los pasos para el dueño en `docs/despliegue.md`.
 7. **Datos personales:**
    - Las capturas de pago, los documentos firmados y el texto leído de las capturas son privados.
@@ -44,20 +44,20 @@ Este documento **es la aprobación del dueño** para todo lo que lista. Las deci
 
 | Tema | Decisión |
 | --- | --- |
-| Comisión de fotos | **0 %**. Minka no cobra al fotógrafo por ahora. |
+| Comisión de fotos | **0 %**. Runkay no cobra al fotógrafo por ahora. |
 | Cobro de inscripciones y fotos | **Yape directo** al organizador o al fotógrafo, con **QR**. Lo descrito en esta tabla se hace en el bloque C. |
-| Lectura de la captura | Una lectura automática (OCR gratuito en el servidor de Minka) revisa la captura y dice **«Coincide»** o **«Revisar»**. |
+| Lectura de la captura | Una lectura automática (OCR gratuito en el servidor de Runkay) revisa la captura y dice **«Coincide»** o **«Revisar»**. |
 | Confirmación del pago | **El organizador (o fotógrafo) siempre confirma.** Lo hace comparando el código de seguridad de la captura con la notificación de su Yape. Nunca se confirma un pago solo. |
-| Código por celular | **Meta, WhatsApp Cloud API**, con una plantilla de autenticación. **Minka asume el costo** (≈ S/ 0,10 por código, tarifa de Meta para Perú desde el 1 de octubre de 2026). No hay SMS. |
-| Firma de documentos | **Firma electrónica propia de Minka**, gratis y sin imprimir. El organizador sube el PDF y el deportista (o su apoderado) lo lee, firma con el dedo o con su nombre, y confirma con un código. Minka sella el PDF con una hoja de firmas y un registro de evidencias. Se llama **«firma electrónica»**, nunca «firma digital». Requiere revisión de abogado antes de producción. |
-| Búsqueda por selfie | **Amazon Rekognition** (ya construido). **Minka paga el costo** (≈ US$ 0,001 por foto analizada y por búsqueda). Debe tener un límite mensual para que el gasto no se dispare. |
+| Código por celular | **Meta, WhatsApp Cloud API**, con una plantilla de autenticación. **Runkay asume el costo** (≈ S/ 0,10 por código, tarifa de Meta para Perú desde el 1 de octubre de 2026). No hay SMS. |
+| Firma de documentos | **Firma electrónica propia de Runkay**, gratis y sin imprimir. El organizador sube el PDF y el deportista (o su apoderado) lo lee, firma con el dedo o con su nombre, y confirma con un código. Runkay sella el PDF con una hoja de firmas y un registro de evidencias. Se llama **«firma electrónica»**, nunca «firma digital». Requiere revisión de abogado antes de producción. |
+| Búsqueda por selfie | **Amazon Rekognition** (ya construido). **Runkay paga el costo** (≈ US$ 0,001 por foto analizada y por búsqueda). Debe tener un límite mensual para que el gasto no se dispare. |
 
 ---
 
 ## A. Fotos sin comisión (pequeño, primero)
 
 - En `@runkay/rules` (`photo-orders.ts`): `DEFAULT_PHOTO_COMMISSION_PERCENT = 0`. La variable `RUNKAY_PHOTO_COMMISSION_PERCENT` sigue existiendo para cambiarla en el futuro. Actualiza las pruebas.
-- Revisa cada texto que mencione la comisión en web, correos, el panel del fotógrafo y `docs/legal/terminos-compra-fotos.md`. Con 0 %, di **«Minka no cobra comisión: recibes el 100 % de cada venta»**. El libro de ganancias sigue anotando la comisión (0) por si cambia.
+- Revisa cada texto que mencione la comisión en web, correos, el panel del fotógrafo y `docs/legal/terminos-compra-fotos.md`. Con 0 %, di **«Runkay no cobra comisión: recibes el 100 % de cada venta»**. El libro de ganancias sigue anotando la comisión (0) por si cambia.
 - Los pedidos ya creados conservan su porcentaje guardado: no reescribas datos.
 
 ## B. Código por WhatsApp con Meta
@@ -80,7 +80,7 @@ Hoy el puerto `OneTimeCodeSender` tiene los adaptadores `log` y `webhook` (`runk
   - Errores de Meta: el usuario ve el mensaje de `send_failed` ya existente. El log lleva solo el código de error de Meta, nunca el número, el código ni el token.
 
 ### B2. Tope de gasto
-Cada código lo paga Minka. Agrega `RUNKAY_PHONE_CODE_DAILY_LIMIT` (por defecto **300** códigos por día, en total, para todo Minka), con su regla y su prueba en `@runkay/rules`.
+Cada código lo paga Runkay. Agrega `RUNKAY_PHONE_CODE_DAILY_LIMIT` (por defecto **300** códigos por día, en total, para todo Runkay), con su regla y su prueba en `@runkay/rules`.
 - Al llegar al tope, `start` responde un error claro en español («Por hoy no podemos enviar más códigos; entra con tu correo o con Google») y la web lo muestra en el paso del número.
 - Avisa al super administrador una vez por día, con un correo y un aviso en la campana.
 - Muestra en las métricas del super administrador los códigos enviados en el mes y el costo estimado. Usa `RUNKAY_PHONE_CODE_COST_PEN`, por defecto `0.10`, y di que es una estimación.
@@ -94,7 +94,7 @@ Cada código lo paga Minka. Agrega `RUNKAY_PHONE_CODE_DAILY_LIMIT` (por defecto 
 - Prueba del tope diario.
 - En `docs/despliegue.md`, sección **«WhatsApp con Meta (pasos del dueño)»**:
   1. Crear y verificar la empresa en Meta Business.
-  2. Registrar un número de celular para Minka.
+  2. Registrar un número de celular para Runkay.
   3. Crear la plantilla de autenticación en español (texto sugerido, botón «Copiar código») y esperar su aprobación.
   4. Crear un usuario del sistema con el permiso `whatsapp_business_messaging` y generar el token.
   5. Agregar un medio de pago en Meta.
@@ -180,7 +180,7 @@ En la gestión del evento, sección **«Documentos para firmar»**:
 ### D2. El deportista firma
 - **Dónde:** en el asistente de inscripción, después de elegir a los participantes y antes del pago, un paso **«Firma los documentos»**. También desde «Mis inscripciones» si quedó pendiente.
 - Una inscripción con firmas pendientes queda marcada como **«Falta firmar»**. El organizador lo ve en la lista, y el check-in del kit lo advierte.
-- **Lectura:** el PDF se ve dentro de la página, cómodo en celular (`pdfjs-dist`, Apache 2.0, con el worker servido por Minka). Antes de firmar marca «Leí el documento completo».
+- **Lectura:** el PDF se ve dentro de la página, cómodo en celular (`pdfjs-dist`, Apache 2.0, con el worker servido por Runkay). Antes de firmar marca «Leí el documento completo».
 - **Firma:**
   - con el dedo o el mouse (canvas), o escribiendo su nombre completo;
   - se muestra su nombre y su documento tal como están en su perfil;
@@ -191,7 +191,7 @@ En la gestión del evento, sección **«Documentos para firmar»**:
   - los códigos se guardan como hash.
 
 ### D3. Sellado y evidencias
-- Con `pdf-lib`, Minka agrega al final del PDF una **«Hoja de firmas»** con:
+- Con `pdf-lib`, Runkay agrega al final del PDF una **«Hoja de firmas»** con:
   - título y versión del documento, evento y organizador;
   - nombre y documento de quien firma (y del menor representado, si aplica);
   - la imagen de la firma;
@@ -241,7 +241,7 @@ Hoy el cobro de fotos tiene `PaymentPort` con `none` y `simulated` (`runkay-back
 
 ## F. Búsqueda por selfie con tope de gasto
 
-La búsqueda con Rekognition ya existe. Minka la paga, así que:
+La búsqueda con Rekognition ya existe. Runkay la paga, así que:
 - Agrega `RUNKAY_FACE_MONTHLY_IMAGE_LIMIT`, por defecto **5000** imágenes (fotos analizadas más búsquedas) por mes calendario, con su regla y su prueba.
 - Al llegar al tope:
   - los álbumes se siguen publicando y la búsqueda por dorsal sigue funcionando;
@@ -265,7 +265,7 @@ La búsqueda con Rekognition ya existe. Minka la paga, así que:
 - SMS.
 - Firma digital con DNI electrónico o certificados.
 - La app móvil: solo asegúrate de que sigue compilando y pasando sus pruebas si cambia un contrato de la API.
-- Cambiar el nombre o la marca Minka.
+- Cambiar el nombre o la marca Runkay.
 
 ## H. Pendientes del dueño (para la bitácora final)
 - Meta: empresa verificada, número, plantilla aprobada, token y medio de pago.

@@ -1,6 +1,6 @@
 # Capturas para el portafolio
 
-Capturas de Minka tomadas el 12 de diciembre de 2026, antes del rediseño del acceso. Muestran la web, la app móvil y Storybook con los datos ficticios del seed de la demo (Ana Torres, Lucía Paredes y sus eventos).
+Capturas de Runkay tomadas el 12 de diciembre de 2026, antes del rediseño del acceso. Muestran la web, la app móvil y Storybook con los datos ficticios del seed de la demo (Ana Torres, Lucía Paredes y sus eventos).
 
 | Archivo | Qué muestra |
 | --- | --- |

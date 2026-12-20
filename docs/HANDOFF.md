@@ -1,6 +1,14 @@
 # Handoff entre agentes
 
-Last update: 2026-12-20, Claude Code (runkay-logo-mascot: «La R veloz» and Wiku; rebrand-runkay finished).
+Last update: 2026-12-20, Claude Code (rename-internal-runkay block D: docs and guards).
+
+## rename-internal-runkay, block D: docs and guards
+**«minka» is gone from current docs, and a scan in each repository fails on any new one** (2026-12-20, branch `feat/rename-internal-docs` in the platform, backend, web and mobile). Instructions: [docs/rename-internal-runkay/INSTRUCTIONS.md](rename-internal-runkay/INSTRUCTIONS.md), section 2 D; what still says `minka`, and why: its section 3.
+
+- **Guards (contract for every session):** `packages/rules/src/internal-name.test.ts` (platform files), `runkay-backend/src/shared/user-facing-brand.spec.ts`, `runkay-web/src/presentation/brand-name.test.ts` and `runkay-mobile/__tests__/brand-name.test.ts` read every file Git tracks and fail on any «minka», in any case, outside an allow-list of file and pattern that mirrors section 3. Kept whole: `docs/rebrand-runkay/`, `docs/rename-internal-runkay/`, their two commands, this work log, and the agent work-log sections of past instruction documents (from their «Agent work log» / «Bitácora del agente» heading). Old PR and repository links pass everywhere. The literal scans for «Minka» in user-facing strings stay. A new name for something on the keep-list goes into the guard and section 3 together.
+- **Turborepo:** `@runkay/rules#test` hashes the platform's own files (not the submodules), so a doc change reruns the platform scan in `npm run verify`.
+- **Docs:** product prose says Runkay (FEATURES, despliegue, design system source, diagrams and their SVG ids, the library pages, past instruction documents outside their work logs, `runkay-web/docs/design/home-v4.html`, the backend and mobile READMEs); stale names fixed (`runkay_db`, `runkay_demo`, `runkay_local`, `runkay-fotos`, `runkay-prod`, `runkay_beta` cookie in FEATURES). AGENTS.md: «The project uses `runkay` everywhere; the only remaining `minka` names are listed in docs/rename-internal-runkay section 3».
+- **GitHub Actions is paused** (PR #74): pull requests are validated locally and say so (also recorded in section 3 of the instructions).
 
 ## rename-internal-runkay, block C: configuration and runtime
 **`MINKA_*` → `RUNKAY_*`, Docker `runkay-*`, local databases `runkay*`, cookies `runkay_*`, headers `x-runkay-*`** (2026-12-20, branch `feat/rename-internal-config` in the platform, backend, web and mobile; committed locally). Instructions: [docs/rename-internal-runkay/INSTRUCTIONS.md](rename-internal-runkay/INSTRUCTIONS.md), section 2 C.
@@ -29,7 +37,7 @@ Remove them **one release after the owner renamed the variables in Vercel and on
 
 - **Contract:** `BRAND_NAME` (`@runkay/rules`) = «Runkay»; any new user-facing text uses it, and the guard tests in web, mobile and backend fail on «Minka» in user-facing strings. `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` = `2026-12-20` (clients send the constant: web and mobile pick them up when rebuilt; the API rejects older ones). The order e-mail moved to `events/domain/registration-order-mail.ts`.
 - **Logo:** replaced by «La R veloz» in runkay-logo-mascot (see above for how the mark and icons are regenerated now).
-- **Internal names stay `minka`** (repositories, packages, `RunkayApp`, database and Docker names, migrations, cookie and storage keys, API paths, bundle IDs `com.minkaapp`, WhatsApp template names `minka_*`). Renaming them (for example the GitHub repositories, which GitHub redirects) is a possible later step that only the owner decides.
+- **Internal names stayed `minka`** at the time; **reversed on 2026-12-20** by rename-internal-runkay (see its section 3 for what still says `minka`). Then: (repositories, packages, `RunkayApp`, database and Docker names, migrations, cookie and storage keys, API paths, bundle IDs `com.minkaapp`, WhatsApp template names `minka_*`). Renaming them (for example the GitHub repositories, which GitHub redirects) is a possible later step that only the owner decides.
 
 ## Previous task: events-brands
 **Featured real events, Timón's space, brands, sponsors, podiums and brand subdomains** (2026-12-19, in progress, one branch per block). Instructions, owner's merge authorization and the work log in [docs/events-brands/INSTRUCTIONS.md](events-brands/INSTRUCTIONS.md).

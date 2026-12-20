@@ -1,12 +1,12 @@
-# Minka
+# Runkay
 
 Todo el deporte del Perú, en un solo lugar. Centralizado, parejo y abierto a todos.
 
-Este sistema describe la apariencia de Minka en web, móvil y panel. Nace del home aprobado (v4). Si algo no está aquí, no se inventa: se propone y se aprueba.
+Este sistema describe la apariencia de Runkay en web, móvil y panel. Nace del home aprobado (v4). Si algo no está aquí, no se inventa: se propone y se aprueba.
 
 ## Principios
 - **Claro y cálido.** Fondo crema, tarjetas blancas, nada de modo oscuro.
-- **Una sola voz de color por disciplina.** Cada disciplina tiene su paisaje y su color de acento; el verde Minka es solo la firma.
+- **Una sola voz de color por disciplina.** Cada disciplina tiene su paisaje y su color de acento; el verde Runkay es solo la firma.
 - **Paisaje, no muñecos.** Las portadas de eventos son paisajes peruanos (Andes, mar, dunas) en SVG. Se reemplazan por fotos reales solo si están registradas con permiso.
 - **Inclusivo.** Para cualquier deporte y cualquier nivel. "Deportista", nunca "runner" como identidad.
 - **Suave, no pesado.** Bordes finos `border`, sombras suaves, radios generosos. Prohibidos los bordes negros gruesos, los stickers y las sombras sólidas.

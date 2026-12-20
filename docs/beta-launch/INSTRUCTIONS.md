@@ -53,13 +53,13 @@ This document **is the owner's approval** for everything it lists. If something 
 
 | Topic | Decision |
 | --- | --- |
-| Name | The product stays **Minka** for now. It will be renamed later, so keep the brand name in one config value where practical. |
+| Name | The product stays **Runkay** for now. It will be renamed later, so keep the brand name in one config value where practical. |
 | Where | **Private beta for demos** on a Vercel domain (`*.vercel.app`), not a personal domain. |
 | Content | **All Perú Trail Series events held in 2026, with all their photos.** The owner states he has Perú Trail Series' permission to publish them in this beta. |
 | Watermark | The photos carry a watermark with the **Perú Trail Series** credit (block E). |
 | Profiles to cover | Organizer; photographer; athlete; athlete who is also a parent of runners; parent who does not run but has children who run. |
 | Features to cover | Photo search (bib and selfie), bibs, kit pickup, **WhatsApp notices**, payments by Yape (QR, screenshot reading, organizer confirmation), and document signing once `/cobros-firmas` merges it. |
-| Costs | Minka pays WhatsApp and Rekognition, always under the caps in `/cobros-firmas` and in this document. |
+| Costs | Runkay pays WhatsApp and Rekognition, always under the caps in `/cobros-firmas` and in this document. |
 
 ## 2. Facts about Perú Trail Series (checked on perutrailseries.pe, December 17)
 
@@ -108,8 +108,8 @@ Write `docs/beta-launch/OWNER_SETUP.md` in English, with one short section per s
 - The API enforces the same for unauthenticated public endpoints, through the web proxy key.
 - With the gate on:
   - `robots.txt` disallows everything and every page sends `noindex`;
-  - the page reads «Beta privada de Minka. Ingresa el código que te compartimos.»;
-  - Minka's logo is shown, never a Perú Trail Series logo;
+  - the page reads «Beta privada de Runkay. Ingresa el código que te compartimos.»;
+  - Runkay's logo is shown, never a Perú Trail Series logo;
   - there is a rate limit of 10 tries per IP per 10 minutes.
 - Tests: gate on and off, wrong code, cookie tampering, and the API rejecting ungated calls.
 
@@ -160,7 +160,7 @@ A thin banner on every page: «Versión beta de demostración. Los datos pueden 
 
 ## E. Watermark with the event credit
 
-- Today the watermark is a fixed `minka.pe · {photographer}`. **Minka does not own `minka.pe`**, so it must change everywhere, including defaults and examples that use `minka.pe` (default admin email, comments). Use the configured site host or a neutral example.
+- Today the watermark is a fixed `<old domain>.pe · {photographer}`. **Runkay does not own that domain**, so it must change everywhere, including defaults and examples that use it (default admin email, comments). Use the configured site host or a neutral example.
 - Make the watermark text **configurable per album**, with the default «{organizer} · Foto: {photographer}». For the imported albums it reads **«Perú Trail Series · Foto: {photographer}»**.
 - Keep it diagonal and repeated, readable but not covering faces more than today. Previews and thumbnails get it; originals never do.
 - Reprocess the previews of existing albums only when their watermark text changes. Do it through the queue, without touching originals.
@@ -202,7 +202,7 @@ Today WhatsApp is used only for sign-in codes. Add notices through the same Meta
   - Email and the bell keep working without it.
   - Minors never receive anything.
 - **Costs and limits:**
-  - Minka pays: add `RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT`, default 200 per day, separate from the code cap.
+  - Runkay pays: add `RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT`, default 200 per day, separate from the code cap.
   - Show usage and estimated cost in the super admin metrics, using `RUNKAY_WHATSAPP_NOTICE_COST_PEN`, default `0.10`, labeled as an estimate.
   - Each notice is sent once (unique key per account and notice).
   - Failures are retried at most twice and never block the action that triggered them.
