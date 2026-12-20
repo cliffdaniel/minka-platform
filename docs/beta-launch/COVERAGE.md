@@ -56,7 +56,7 @@ This report covers every profile and feature from section 1 of [INSTRUCTIONS.md]
 | --- | --- | --- |
 | **Clubs** | ACT-08 | A club can be written in the profile, but there is no club account, roster or club registration. |
 | **Timers** | ACT-07 | There is no account for the timing company. Results are uploaded by the organizer (CSV) or declared by the athlete. |
-| **The mobile app is behind** | — | Mobile has sign-in, the home screen, events (create and edit), registration, organizer profile and metrics. Since 2026-12-19 (kits-circuits-mobile D1) it also has the athlete profile, persons in care, the five-step registration, Yape payment with the screenshot, «Mis inscripciones», document signing, the kit QR, the kit pickup scanner, and photos with bib and selfie search (buying photos stays on web). It lacks:<br>• WhatsApp opt-in;<br>• the beta gate.<br>The demo runs in the phone's browser at 390 px. |
+| **The mobile app caught up (except the beta gate)** | — | Since 2026-12-19 (kits-circuits-mobile block D, steps 1–7) the app has, besides sign-in, events and organizer screens: the athlete profile and persons in care, the five-step registration, Yape payment with the screenshot, «Mis inscripciones», document signing, the kit QR and the kit pickup scanner, photos with bib and selfie search (buying photos stays on web, store rules), the notifications bell and the WhatsApp opt-in. Checked on the Android emulator; iOS is unchecked (OWNER_TODO #23). It still **cannot reach the beta API** (the beta gate; proposal in HANDOFF, OWNER_TODO #24), has no deep links (invitations are pasted) and no push notifications. The demo still runs in the phone's browser at 390 px. |
 | **Photos for sale** | B6 | Imported photos are shown, not sold, until the owner decides. |
 | **Real upcoming Perú Trail Series event** | B4 | Registration is shown on the fictional demo event until the owner approves using a real one. |
 
@@ -67,7 +67,7 @@ The open decisions are B1–B6 in section L of [INSTRUCTIONS.md](INSTRUCTIONS.md
 The gaps above are candidates for the next run. In the order the demo would feel them most:
 1. ~~staff for kits~~ (done on 2026-12-19, kits-circuits-mobile block A);
 2. ~~selfie search for adults on events with a kids race~~ (done on 2026-12-19, block C);
-3. the mobile app;
+3. ~~the mobile app~~ (done on 2026-12-19, block D; beta access pending the owner's decision);
 4. ~~circuits~~ (done on 2026-12-19, block B);
 5. clubs;
 6. timers.

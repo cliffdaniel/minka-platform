@@ -398,3 +398,36 @@ When closing each block, record:
 - **Verification:** mobile lint, typecheck, jest `--runInBand` 31 suites / 759 tests. Emulator with a fictional 66-photo album made by a throwaway photographer (drawn images, no people): bib search, the filtered album, full screen, a removal request, paging, the selfie notice and consent, a 422 «sin rostro» and the unavailable state. 17 screenshots in `docs/beta-launch/screenshots/mobile/step-6/` (git-ignored; 03, 04, 09, 10, 14 and 15 predate the review fixes and still show prices or the old selfie dialog). The album, its photos, bibs, face rows, searches, the removal request, the throwaway photographer and all files were removed afterwards.
 - **`/code-review` (high), five findings fixed with tests:** two iOS modal-stacking problems (removal form and selfie picker launched while a modal was dismissing); a failed first page looked like an empty album; the bib keyboard was numeric-only though bibs may have letters; the outside-purchase link (above).
 - **Not shown on the device:** a selfie result with photos and `not_adult` (Android 13+'s picker returns a media id instead of the file name the local fake recognizer reads); both are covered by tests and stories.
+
+### Block D step 7, notices (mobile): merged (2026-12-19)
+
+- **Merged:** cliffdaniel/minka-mobile#15 (merge `143ad03`), then the platform PR with the reference, these notes and the final report. No backend change, no new dependency.
+- **What:** `NotificationBell` in the dashboard's top bar for every role (unread badge, «Marcar todo como leído», each notice opens the matching app screen or the same page on Minka's site), reloading on focus and when the app returns; «Recibir avisos por WhatsApp» under the phone in «Tus datos», never for minors, sent with every phone change.
+- **Verification:** mobile lint, typecheck, jest `--runInBand` 32 suites / 776 tests. Emulator: bell with unread notices, opening one, marking all, a notice added in the background appearing on return, the opt-in on and off, the phone rule error, the organizer's empty bell. 11 screenshots in `docs/beta-launch/screenshots/mobile/step-7/` (git-ignored). Inserted notices deleted and Lucía's profile restored.
+- **`/code-review` (high), two findings fixed by me with tests:** a slow load that started before «Marcar todo como leído» could bring back the unread badge (generation counter); an absolute link to another host would open as-is (now only Minka's own site).
+- **Assumptions (defaults):** the bell is on the dashboard's top bar only, not on every pushed screen's back bar; the phone rule is checked by the API so the messages are web's; small Design System changes (mobile `bell` icon, `MenuItem` labels wrap, `DropdownMenu` sheet scrolls).
+
+## Final report: kits-circuits-mobile finished (2026-12-19)
+
+All four blocks are merged into `main`/`master` with merge commits, submodules first. Tag `pre-kits-circuits-mobile` marks the starting point in the four repos (backend `cf3cc7dd`, web `81f9321`, mobile `9e8affd`, platform `b8b91de`).
+
+| Block | Submodule PRs | Platform PR |
+| --- | --- | --- |
+| A. Kit pickup staff | minka-backend#31, minka-web#40 | #47 |
+| C. Adult-only selfie search | minka-backend#32, #33 (e2e flake fix), minka-web#41 | #48 |
+| B. Circuits with standings | minka-backend#34, minka-web#42 | #49 |
+| D1. Athlete profile and persons in care | minka-mobile#9 | #50 |
+| Web fix found in D1 (partial profile saves, «Otra disciplina») | minka-web#43 | #51 |
+| D2. Registration | minka-mobile#10 | #52 |
+| Web fix found in D2 (document pair, double submit) | minka-web#44 | #53 |
+| D3. Yape payment and «Mis inscripciones» | minka-mobile#11 | #54 |
+| D4. Document signing | minka-mobile#12 | #55 |
+| D5. Kit QR and kit pickup | minka-mobile#13 | #56 |
+| D6. Photos | minka-mobile#14 | #57 |
+| D7. Notices | minka-mobile#15 | this PR |
+
+- **Verification:** every block passed its checks before merging (rules 279; backend unit 572 and e2e 101/101; web Vitest 322 and stories 949; mobile 32 suites / 776 tests), platform CI green on every PR, `/code-review` (high) on every PR with all findings fixed.
+- **Screenshots** (git-ignored): `docs/beta-launch/screenshots/kit-staff/`, `circuits/`, `adult-selfie/`, `web-profile-fix/`, `web-registration-fix/` and `mobile/step-1/` to `step-7/`.
+- **Nothing failed or was left open.**
+- **Owner items opened by this run** (`docs/beta-launch/OWNER_TODO.md`): #19 try the kit scanner on a real phone; #20 optional `BETA_DEMO_STAFF_EMAIL`; #21 lawyer on adult-only selfie search; #22 the Perú Trail Series circuit groups when real results are approved; #23 iOS check of the mobile app on macOS (`pod install` for the new native modules); #24 decide the app's access to the beta API (proposal in HANDOFF); #25 photo purchases in the app (default: no prices or outside-purchase link).
+- **Known limits of the app:** no deep links (invitations are pasted), no push notifications, iOS not built, the beta API is closed to it.
