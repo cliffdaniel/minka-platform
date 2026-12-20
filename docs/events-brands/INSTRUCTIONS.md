@@ -70,7 +70,7 @@ This document **joins all the pending instructions in one**. It is the owner's a
 4. **Repo rules.** All rules in `AGENTS.md` apply, in particular:
    - the Design System: no colors, fonts or components outside it;
    - non-destructive migrations;
-   - `@minka/rules` with tests;
+   - `@runkay/rules` with tests;
    - Swagger and `FEATURES.md`.
 5. **Photos, logos and personal data.**
    - Never commit photos, logos or anyone's personal data to Git. They live only in gitignored import folders and in the beta's storage.
@@ -111,13 +111,13 @@ This document **joins all the pending instructions in one**. It is the owner's a
 - **Brands** belong to one organizer. A brand has:
   - name and a unique slug (`timon`);
   - logo, cover image, short description;
-  - website and social links (rules from `@minka/rules`);
+  - website and social links (rules from `@runkay/rules`);
   - an **accent** chosen from a short list of existing Design System tokens (no free colors, decision J1);
   - status (active or hidden).
 - **Events and circuits** get an optional brand of the same organizer.
 - **Backfill.** A non-destructive migration creates one brand per existing organizer, with its name, slug and logo, and links that organizer's events and circuits to it. Nothing visible breaks.
 - **Organizer panel.** A new section «Mis marcas» to create, edit or hide brands and to choose the brand of each event and circuit.
-- **Limits.** 5 brands per organizer, with the rule and its test in `@minka/rules`. Reserved slugs: `www`, `api`, `admin`, `app`, `beta`, `mail`, `static`, `media` and similar.
+- **Limits.** 5 brands per organizer, with the rule and its test in `@runkay/rules`. Reserved slugs: `www`, `api`, `admin`, `app`, `beta`, `mail`, `static`, `media` and similar.
 
 ### A2. Brand page `/marcas/{slug}`
 - **The page shows:**
@@ -371,7 +371,7 @@ The agent uses the default until the owner answers:
 
 ### Block A, brands with their own space (2026-12-19)
 
-- **PRs:** cliffdaniel/minka-backend#35, cliffdaniel/minka-web#45, and the platform PR with `@minka/rules` `brands.ts`, the references and these notes (CI run on the branch commits before merging the submodules).
+- **PRs:** cliffdaniel/minka-backend#35, cliffdaniel/minka-web#45, and the platform PR with `@runkay/rules` `brands.ts`, the references and these notes (CI run on the branch commits before merging the submodules).
 - **Built by a subagent** to my brief; reviewed and verified by me.
 - **What:** brands (max 5 per organizer, ~50 reserved slugs, six accents from existing tokens: `brand`, `sky`, `sun`, `coral`, `violet`, `mint`), «Mis marcas», brand select on events and circuits, public `/marcas/{slug}` (hidden → 404), compact brand header on event pages, share images with the brand logo. Migration `CreateBrands1795600000000` backfills one brand per organizer (description cut to 800 on a word boundary) and links events and circuits; `EnsureOrganizerBrand` gives importers and seeds the same first brand.
 - **Verification:** rules 290; backend lint, build, unit 94 suites / 598, e2e 31 suites / 104 (alone; two 5 s timeouts happened only while stories ran in parallel), `db:check` matches; web lint, `tsc`, build, Vitest 331, stories 971; mobile 32 suites / 776 (`--runInBand`). `seed:demo` (22 organizers, 22 brands, 0 unlinked events of 122) and `beta:import-pts --offline --apply` on fresh DBs. Browser at 390 and 1440 px: screenshots in `docs/beta-launch/screenshots/events-brands/A/` (git-ignored).
@@ -382,7 +382,7 @@ The agent uses the default until the owner answers:
 
 ### Block B, sponsors per event (2026-12-19)
 
-- **PRs:** cliffdaniel/minka-backend#36, cliffdaniel/minka-web#46, and the platform PR with `@minka/rules` `sponsors.ts`, the root `package-lock.json` (`fast-xml-parser` 4.5.7 for the backend), the references and these notes (CI on the branch commits before merging the submodules).
+- **PRs:** cliffdaniel/minka-backend#36, cliffdaniel/minka-web#46, and the platform PR with `@runkay/rules` `sponsors.ts`, the root `package-lock.json` (`fast-xml-parser` 4.5.7 for the backend), the references and these notes (CI on the branch commits before merging the submodules).
 - **What:** sponsors per event (max 30, three tiers, order, https links, PNG/JPEG/sanitized SVG logos ≤ 512 KB), «Auspiciadores» in event management, sponsors by tier on the event page, principal sponsors on results, the brand's sponsors on its page, click counts per sponsor and day without IP or user, «Clics por auspiciador» in the event summary. Migration `CreateEventSponsors1795601000000`.
 - **Verification:** rules 307; backend unit 96 suites / 650, e2e 32 suites / 109 (alone), `db:check` matches; web Vitest 345, stories 991; mobile 776 (`--runInBand`; 5 s timeouts under parallel turbo load only, in untouched mobile code). Browser at 390 and 1440 px with six fictional sponsors (drawn logos, `example.com` links), removed afterwards: screenshots in `docs/beta-launch/screenshots/events-brands/B/` (git-ignored). The browser check found and fixed a crash when choosing a tier and a 4 px horizontal scroll at 390 px.
 - **`/code-review` (high) on backend and web, nine findings fixed with tests:** symbol-only or non-Latin sponsor names collapsing on the brand page; a link without `https://` near 300 characters failing with 500; `host:port` and international hosts refused; a logo-file race (now one file per upload, per sponsor); CSS loading functions (`image-set`, `cross-fade`…) kept in SVGs; the add form wiped after a failed add; a partial edit reported as a failure; a refused logo not blocking the submit; parent updates during render.
@@ -417,7 +417,7 @@ The agent uses the default until the owner answers:
 
 ### Block D, Timón's full space (2026-12-20)
 
-- **PRs:** jdanielarenasv/minka-backend#38, jdanielarenasv/minka-web#48 and the platform PR with `@minka/rules` (optional «club» results column), `scripts/beta/import-timon.sh`, `BETA_TIMON_ORGANIZER_EMAIL` in `env-beta.example`, the import README, the references and these notes.
+- **PRs:** jdanielarenasv/minka-backend#38, jdanielarenasv/minka-web#48 and the platform PR with `@runkay/rules` (optional «club» results column), `scripts/beta/import-timon.sh`, `BETA_TIMON_ORGANIZER_EMAIL` in `env-beta.example`, the import README, the references and these notes.
 - **Data:** a polite read of timon.pe (robots.txt answers 404; user agent `MinkaBetaImporter/1.0`, 185 requests, ≥ 2 s apart), git-ignored in `imports/timon/` (`timon.json`, `README.md`, `files/`, `cache/` with ID numbers and addresses redacted). Permission: granted by the owner, 2026-12-19.
 - **Races as imported** (all with «Ver en la web oficial» → `https://timon.pe/evento.php?id=<id>`; nobody registers in Minka):
 
@@ -442,7 +442,7 @@ The agent uses the default until the owner answers:
 
 ### Block E, featured podiums (2026-12-20)
 
-- **PRs:** jdanielarenasv/minka-backend#39, jdanielarenasv/minka-web#49 and the platform PR with `@minka/rules` (`podiums.ts`, the «sexo» results column), the references and these notes.
+- **PRs:** jdanielarenasv/minka-backend#39, jdanielarenasv/minka-web#49 and the platform PR with `@runkay/rules` (`podiums.ts`, the «sexo» results column), the references and these notes.
 - **What:** `/eventos/{id}/podios` (visual podium 2-1-3, stacked on mobile; name, time, club, position), General Damas/Varones (only when every result of the modality has a sex, otherwise one «General») and each category's top 3; ties by time unless official positions differ; organizer «Podios» desk (hide per modality, choose another photo or none); adults' watermarked album photo with their confirmed bib, never the original, removed if withdrawn; athlete opt-out «Ocultar mi foto en los podios» in «Mi perfil»; passport link only when public; minors and unlinked runners with initials, no photo, no link; principal sponsors under the generals; «Compartir podio» Open Graph image 1200×630 without people; «Podios» card on the event page, «Últimos podios» on the brand page, «Podios» in the passport. Result sex from the CSV («sexo») or the linked profile; the featured and Timón importers carry it (Timón: MIAU RUN 38 F / 46 M / 5 unknown, FUN RUN 16/31/1, Miculla 28/49/6, so their podiums show one «General»). Migration `AddPodiums1795605000000`.
 - **Not built:** the event's own podium photo (D7): timon.pe has none. Timón's podiums show no photos.
 - **Verification:** turbo lint/typecheck/test/build green (rules 319, backend 709, web 363, mobile 777); backend e2e 34 suites / 116; `db:check` matches; stories 1023. Browser at 390 and 1440 px with a fictional event (five invented athletes, an invented photographer, drawn photos; removed afterwards): screenshots in `docs/beta-launch/screenshots/events-brands/E/` (git-ignored): `fictional-podiums-*`, `fictional-event-card-*`, `timon-podiums-*` and `brand-latest-podiums-*` (taken before the «General» fix, so they still show Damas/Varones), `passport-podiums-*`, `organizer-podiums-*`, `organizer-choose-photo-1440`, `share-image-1200x630`.
@@ -455,7 +455,7 @@ Posted in chat after block E: what is built, the PRs of A–E, Timón's brand pa
 
 ### Block G, brand subdomains (2026-12-20)
 
-- **PRs:** jdanielarenasv/minka-web#50 and the platform PR with `@minka/rules` `brand-hosts.ts`, `.env.example`, `docker-compose.yml` (variable passed to minka-web, empty by default), `docs/despliegue.md` («Brand subdomains»: owner steps and the local test), `env-beta.example` (commented out), OWNER_TODO #37, HANDOFF (contract and a note on custom domains), FEATURES and these notes. No backend change (the browser never calls the API, so CORS needs nothing).
+- **PRs:** jdanielarenasv/minka-web#50 and the platform PR with `@runkay/rules` `brand-hosts.ts`, `.env.example`, `docker-compose.yml` (variable passed to minka-web, empty by default), `docs/despliegue.md` («Brand subdomains»: owner steps and the local test), `env-beta.example` (commented out), OWNER_TODO #37, HANDOFF (contract and a note on custom domains), FEATURES and these notes. No backend change (the browser never calls the API, so CORS needs nothing).
 - **What:** `proxy.ts` resolves the host before the beta gate. With `MINKA_BRAND_ROOT_DOMAIN` set: `{slug}.<domain>/` serves the brand page (`/marcas/{slug}` there redirects to `/`); its events, results, podiums, share images, sponsor clicks and static files stay on the subdomain; sign-in, dashboard, registration, photos, passports, circuits, catalog, legal pages and other brands go to the root domain (307; session cookies live there); `www` → root (308); reserved, malformed and nested subdomains 404; another brand's or an unknown brand's content 404. Brand context only from proxy-set headers (client copies are stripped). Global links are absolute to the root; canonical and Open Graph of the brand page point to the subdomain; production refuses a variable that is not the host of `MINKA_SITE_URL`. Hosts outside the domain (`*.vercel.app`) behave as if the variable were unset.
 - **Verification:** turbo lint/typecheck/test/build 14/14 (rules 328, backend 709, web 390, mobile 777); stories 1023; `docker compose config --quiet` OK. Browser with `localhost` and `minka.localhost` as root (brand home, event, results, podiums on `timon.localhost`; unknown, `api`, `admin` and another brand's event 404; «Entrar» and `/eventos` go to the root; `www` to the root; beta gate on the subdomain), and with the variable off (unchanged). Screenshots in `docs/beta-launch/screenshots/events-brands/G/` (git-ignored).
 - **`/code-review` (high), one finding fixed with a test:** on a subdomain, a transient failure of the event lookup turned results and podiums pages into 404s; now only «not found» is a 404 there (`brandAwareLookup`).

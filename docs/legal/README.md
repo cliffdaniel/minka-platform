@@ -8,7 +8,7 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 
 ## Rename to Runkay (2026-12-20, version `2026-12-20`)
 
-- The product is now called **Runkay** (formerly Minka). The product name was replaced in these drafts, in the in-app texts that come from `@minka/rules` (`BRAND_NAME`) and in the legal pages of the web. Nothing else in the terms or the privacy policy changed.
+- The product is now called **Runkay** (formerly Minka). The product name was replaced in these drafts, in the in-app texts that come from `@runkay/rules` (`BRAND_NAME`) and in the legal pages of the web. Nothing else in the terms or the privacy policy changed.
 - `LEGAL_VERSION` went from `2026-12-16` to `2026-12-20`: every account (demo accounts included) accepts the terms and the privacy policy again before going on.
 - The company's legal name, RUC, address and privacy e-mail still come from the `MINKA_COMPANY_*` and `MINKA_PRIVACY_EMAIL` variables and say «POR COMPLETAR» until the owner sets them.
 - The guardian declaration and the health data consent name the product, so `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` also went to `2026-12-20` (the API refuses an older version: an old app build must be updated before adding a minor or saving health data). `PARTICIPATION_AUTHORIZATION_VERSION` did not change (its text does not name the product).

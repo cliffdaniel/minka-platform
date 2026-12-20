@@ -1,6 +1,6 @@
 /**
  * Documentos para firmar de un evento (deslinde, autorización del apoderado…) y su firma electrónica.
- * Minka guarda el PDF original, le agrega una hoja de firmas y anota la evidencia de cada firma.
+ * Runkay guarda el PDF original, le agrega una hoja de firmas y anota la evidencia de cada firma.
  * Los textos dicen siempre «firma electrónica» (Ley 27269 y su reglamento). Pendiente de revisión legal.
  */
 
@@ -121,10 +121,16 @@ export const limaDateTime = (at: string | Date) => {
 };
 
 /**
- * The user agent the Minka app sends when it signs (`MinkaApp (Android 14)`, `MinkaApp (iPhone; iOS 18.1)`),
+ * The user agent the Runkay app sends when it signs (`RunkayApp (Android 14)`, `RunkayApp (iPhone; iOS 18.1)`),
  * so the evidence says «App de Runkay en Android» instead of the HTTP library's name.
  */
-export const MINKA_APP_USER_AGENT = 'MinkaApp';
+export const RUNKAY_APP_USER_AGENT = 'RunkayApp';
+
+/**
+ * The user agent of app builds made before the internal rename (December 2026). Those builds stay
+ * installed next to the new app until testers remove them, so their signatures still read «App de …».
+ */
+export const PREVIOUS_APP_USER_AGENT = 'MinkaApp';
 
 /**
  * Navegador y sistema en pocas palabras para la evidencia («Chrome en Android»), sin guardar el
@@ -134,7 +140,7 @@ export const deviceSummary = (userAgent: string | null | undefined) => {
     const agent = userAgent ?? '';
     if (!agent) return 'Desconocido';
     const browser =
-        agent.startsWith(MINKA_APP_USER_AGENT) ? `App de ${BRAND_NAME}`
+        agent.startsWith(RUNKAY_APP_USER_AGENT) || agent.startsWith(PREVIOUS_APP_USER_AGENT) ? `App de ${BRAND_NAME}`
         : /Edg\//.test(agent) ? 'Edge'
             : /OPR\/|Opera/.test(agent) ? 'Opera'
                 : /SamsungBrowser/.test(agent) ? 'Samsung Internet'

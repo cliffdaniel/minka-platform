@@ -126,8 +126,8 @@ const parseCount = (value: unknown): number | null | 'invalid' => {
 };
 
 /**
- * The number of the first stage in Minka, when the series had earlier stages outside Minka (1 to
- * 20); `'invalid'` otherwise. Stage N in Minka is «Fecha» `first + N - 1`.
+ * The number of the first stage in Runkay, when the series had earlier stages outside Runkay (1 to
+ * 20); `'invalid'` otherwise. Stage N in Runkay is «Fecha» `first + N - 1`.
  */
 export const parseCircuitFirstStageNumber = (value: unknown): number | 'invalid' => {
     const number = parseCount(value);

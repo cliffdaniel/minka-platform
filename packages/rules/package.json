@@ -1,8 +1,8 @@
 {
-  "name": "@minka/rules",
+  "name": "@runkay/rules",
   "version": "0.1.0",
   "private": true,
-  "description": "Reglas compartidas de Minka (backend, web y mobile): RUC, WhatsApp, redes sociales y perfil incompleto.",
+  "description": "Reglas compartidas de Runkay (backend, web y mobile): RUC, WhatsApp, redes sociales y perfil incompleto.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [

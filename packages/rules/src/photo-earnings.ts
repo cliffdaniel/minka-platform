@@ -1,6 +1,6 @@
 /**
  * Libro de ganancias de los fotógrafos (Bloque E4). Cada pedido pagado deja un movimiento de venta
- * con la venta bruta, la comisión de Minka y el neto del fotógrafo, tal como se guardaron en el
+ * con la venta bruta, la comisión de Runkay y el neto del fotógrafo, tal como se guardaron en el
  * pedido. El super administrador registra a mano las liquidaciones (lo que se le transfirió al
  * fotógrafo); no hay pagos automáticos. El saldo es la suma de los netos: ventas en positivo,
  * liquidaciones en negativo. Los movimientos no se editan ni se borran.

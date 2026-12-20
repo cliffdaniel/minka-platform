@@ -1,4 +1,4 @@
-.minka-field-frame {
+.runkay-field-frame {
     --field-stroke: var(--border-strong, #7d8f83);
     display: flex;
     min-width: 0;
@@ -9,18 +9,18 @@
     color: var(--ink, #192d25);
 }
 
-.minka-field-frame:is(:focus-visible, :has(:focus-visible)) {
+.runkay-field-frame:is(:focus-visible, :has(:focus-visible)) {
     --field-stroke: var(--brand, #265846);
     box-shadow: inset 0 0 0 1px var(--field-stroke);
     outline: none;
 }
 
-.minka-field-frame:is([data-invalid="true"], [aria-invalid="true"]) {
+.runkay-field-frame:is([data-invalid="true"], [aria-invalid="true"]) {
     --field-stroke: var(--danger, #a82e31);
     background: var(--danger-bg, #fff4f4);
 }
 
-.minka-field-frame input {
+.runkay-field-frame input {
     appearance: none;
     width: 100%;
     min-width: 0;
@@ -32,36 +32,36 @@
     font-size: 0.875rem;
 }
 
-.minka-field-frame input::placeholder { color: var(--muted, #53675e); }
-.minka-field-frame:has(input:disabled), .minka-field-frame:disabled { opacity: .6; }
-.minka-field-frame button:focus-visible {
+.runkay-field-frame input::placeholder { color: var(--muted, #53675e); }
+.runkay-field-frame:has(input:disabled), .runkay-field-frame:disabled { opacity: .6; }
+.runkay-field-frame button:focus-visible {
     outline: none;
     background: #e9f1e9;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.minka-field-frame textarea, textarea.minka-field-frame { width: 100%; resize: vertical; }
+.runkay-field-frame textarea, textarea.runkay-field-frame { width: 100%; resize: vertical; }
 
-.minka-select {
+.runkay-select {
     position: relative;
     display: grid;
     min-width: 0;
     gap: 6px;
 }
 
-.minka-select > label {
+.runkay-select > label {
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--muted);
 }
 
-.minka-select-input:has(input[aria-expanded="true"]) {
+.runkay-select-input:has(input[aria-expanded="true"]) {
     --field-stroke: var(--brand);
     box-shadow: inset 0 0 0 1px var(--field-stroke);
 }
 
-.minka-select-input button {
+.runkay-select-input button {
     appearance: none;
     display: grid;
     width: 44px;
@@ -74,9 +74,9 @@
     color: var(--brand);
 }
 
-.minka-select-input button:hover { background: #edf4ee; }
+.runkay-select-input button:hover { background: #edf4ee; }
 
-.minka-chevron {
+.runkay-chevron {
     width: 7px;
     height: 7px;
     border-right: 1.8px solid currentColor;
@@ -84,11 +84,11 @@
     transform: translateY(-2px) rotate(45deg);
 }
 
-.minka-select-input:has(input[aria-expanded="true"]) .minka-chevron {
+.runkay-select-input:has(input[aria-expanded="true"]) .runkay-chevron {
     transform: translateY(2px) rotate(225deg);
 }
 
-.minka-select-popup {
+.runkay-select-popup {
     position: absolute;
     z-index: 6;
     inset: calc(100% + 7px) 0 auto;
@@ -101,9 +101,9 @@
     box-shadow: 0 10px 32px #192d2526;
 }
 
-.minka-select-popup ul { max-height: 16rem; overflow: auto; }
+.runkay-select-popup ul { max-height: 16rem; overflow: auto; }
 
-.minka-select-popup :is(li, button, p) {
+.runkay-select-popup :is(li, button, p) {
     display: flex;
     min-height: 44px;
     align-items: center;
@@ -116,10 +116,10 @@
     overflow-wrap: anywhere;
 }
 
-.minka-select-popup :is(li, button) { cursor: pointer; }
-.minka-select-popup li:is(:hover, .minka-select-active) { background: #f0f4ef; }
-.minka-select-popup li[aria-selected="true"] { background: #eaf3e9; color: var(--brand); font-weight: 650; }
-.minka-select-popup li[aria-selected="true"]::after {
+.runkay-select-popup :is(li, button) { cursor: pointer; }
+.runkay-select-popup li:is(:hover, .runkay-select-active) { background: #f0f4ef; }
+.runkay-select-popup li[aria-selected="true"] { background: #eaf3e9; color: var(--brand); font-weight: 650; }
+.runkay-select-popup li[aria-selected="true"]::after {
     content: "";
     width: 10px;
     height: 6px;
@@ -128,11 +128,11 @@
     border-left: 2px solid;
     transform: translateY(-2px) rotate(-45deg);
 }
-.minka-select-popup button { color: var(--brand); font-weight: 650; }
+.runkay-select-popup button { color: var(--brand); font-weight: 650; }
 
-.minka-schedule-field { min-width: 0; }
+.runkay-schedule-field { min-width: 0; }
 
-.minka-picker-trigger {
+.runkay-picker-trigger {
     display: grid;
     width: 44px;
     min-height: 44px;
@@ -143,16 +143,16 @@
     background: transparent;
     color: var(--brand);
 }
-.minka-picker-trigger:hover, .minka-picker-trigger[aria-expanded="true"] { background: #edf4ee; }
+.runkay-picker-trigger:hover, .runkay-picker-trigger[aria-expanded="true"] { background: #edf4ee; }
 
-.minka-calendar-icon, .minka-clock-icon { position: relative; width: 17px; height: 17px; border: 1.7px solid currentColor; }
-.minka-calendar-icon { border-radius: 4px; }
-.minka-calendar-icon::before { position: absolute; top: -3px; left: 3px; width: 1.5px; height: 4px; border-radius: 8px; background: currentColor; box-shadow: 6px 0; content: ''; }
-.minka-calendar-icon::after { position: absolute; top: 4px; right: 0; left: 0; border-top: 1.7px solid currentColor; content: ''; }
-.minka-clock-icon { border-radius: 50%; }
-.minka-clock-icon::after { position: absolute; top: 2px; left: 5.5px; width: 5px; height: 5.5px; border-bottom: 1.5px solid currentColor; border-left: 1.5px solid currentColor; content: ''; }
+.runkay-calendar-icon, .runkay-clock-icon { position: relative; width: 17px; height: 17px; border: 1.7px solid currentColor; }
+.runkay-calendar-icon { border-radius: 4px; }
+.runkay-calendar-icon::before { position: absolute; top: -3px; left: 3px; width: 1.5px; height: 4px; border-radius: 8px; background: currentColor; box-shadow: 6px 0; content: ''; }
+.runkay-calendar-icon::after { position: absolute; top: 4px; right: 0; left: 0; border-top: 1.7px solid currentColor; content: ''; }
+.runkay-clock-icon { border-radius: 50%; }
+.runkay-clock-icon::after { position: absolute; top: 2px; left: 5.5px; width: 5px; height: 5.5px; border-bottom: 1.5px solid currentColor; border-left: 1.5px solid currentColor; content: ''; }
 
-.minka-picker-dialog {
+.runkay-picker-dialog {
     position: fixed;
     inset: 0;
     width: min(25rem, calc(100vw - 1.25rem));
@@ -166,26 +166,26 @@
     color: var(--ink);
     box-shadow: 0 24px 72px #192d2538;
 }
-.minka-picker-dialog::backdrop { background: #192d254d; }
-.minka-picker-dialog button { min-height: 40px; min-width: 0; border: 0; border-radius: 10px; color: inherit; cursor: pointer; }
-.minka-picker-dialog button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
-.minka-picker-dialog button[aria-pressed="true"] { background: var(--brand); color: #fff; }
-.minka-picker-dialog button[aria-pressed="true"]:focus-visible { outline-color: #fff; outline-offset: -4px; }
-.minka-picker-heading, .minka-calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.minka-picker-heading { padding-bottom: 11px; border-bottom: 1px solid var(--border); }
-.minka-picker-heading h3 { font-size: 1.125rem; font-weight: 750; letter-spacing: -0.025em; }
-.minka-picker-heading button, .minka-calendar-toolbar button { width: 40px; background: #eff3eb; color: var(--brand); font-size: 1.375rem; }
-.minka-calendar, .minka-clock { display: grid; gap: 12px; margin-top: 12px; }
-.minka-calendar-toolbar { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; }
-.minka-calendar-toolbar strong { text-align: center; text-transform: capitalize; font-size: 1rem; }
-.minka-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
-.minka-week span { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
-.minka-week button { background: transparent; font-variant-numeric: tabular-nums; }
-.minka-week button:hover:not([aria-pressed="true"]) { background: #edf4ee; }
-.minka-week button[aria-current="date"]:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--brand); color: var(--brand); font-weight: 700; }
+.runkay-picker-dialog::backdrop { background: #192d254d; }
+.runkay-picker-dialog button { min-height: 40px; min-width: 0; border: 0; border-radius: 10px; color: inherit; cursor: pointer; }
+.runkay-picker-dialog button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.runkay-picker-dialog button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.runkay-picker-dialog button[aria-pressed="true"]:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.runkay-picker-heading, .runkay-calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.runkay-picker-heading { padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+.runkay-picker-heading h3 { font-size: 1.125rem; font-weight: 750; letter-spacing: -0.025em; }
+.runkay-picker-heading button, .runkay-calendar-toolbar button { width: 40px; background: #eff3eb; color: var(--brand); font-size: 1.375rem; }
+.runkay-calendar, .runkay-clock { display: grid; gap: 12px; margin-top: 12px; }
+.runkay-calendar-toolbar { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; }
+.runkay-calendar-toolbar strong { text-align: center; text-transform: capitalize; font-size: 1rem; }
+.runkay-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.runkay-week span { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+.runkay-week button { background: transparent; font-variant-numeric: tabular-nums; }
+.runkay-week button:hover:not([aria-pressed="true"]) { background: #edf4ee; }
+.runkay-week button[aria-current="date"]:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--brand); color: var(--brand); font-weight: 700; }
 
-.minka-clock-display { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 9px; border-radius: 16px; background: #eff3eb; color: var(--brand); }
-.minka-clock-display button {
+.runkay-clock-display { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 9px; border-radius: 16px; background: #eff3eb; color: var(--brand); }
+.runkay-clock-display button {
     display: grid;
     min-height: 66px;
     justify-items: center;
@@ -196,17 +196,17 @@
     font-weight: 750;
     font-variant-numeric: tabular-nums;
 }
-.minka-clock-display button small { font-size: .73rem; font-weight: 600; }
-.minka-clock-display button[aria-pressed="true"] { background: var(--brand); }
-.minka-time-group { display: grid; gap: 4px; }
-.minka-time-options { display: grid; height: 136px; grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: start; gap: 3px; overflow: auto; padding: 3px; }
-.minka-time-options button { background: #f4f7f2; font-variant-numeric: tabular-nums; }
-.minka-time-options button:hover:not([aria-pressed="true"]) { background: #eaf3e9; }
-.minka-picker-dialog .minka-picker-action { justify-self: end; padding: 0 16px; background: var(--brand); color: #fff; font-size: .875rem; font-weight: 700; }
-.minka-picker-dialog .minka-picker-action:focus-visible { outline-color: #fff; outline-offset: -4px; }
-.minka-picker-clear { padding: 0 10px; margin-top: 6px; color: var(--brand); font-size: .875rem; text-decoration: underline; }
+.runkay-clock-display button small { font-size: .73rem; font-weight: 600; }
+.runkay-clock-display button[aria-pressed="true"] { background: var(--brand); }
+.runkay-time-group { display: grid; gap: 4px; }
+.runkay-time-options { display: grid; height: 136px; grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: start; gap: 3px; overflow: auto; padding: 3px; }
+.runkay-time-options button { background: #f4f7f2; font-variant-numeric: tabular-nums; }
+.runkay-time-options button:hover:not([aria-pressed="true"]) { background: #eaf3e9; }
+.runkay-picker-dialog .runkay-picker-action { justify-self: end; padding: 0 16px; background: var(--brand); color: #fff; font-size: .875rem; font-weight: 700; }
+.runkay-picker-dialog .runkay-picker-action:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.runkay-picker-clear { padding: 0 10px; margin-top: 6px; color: var(--brand); font-size: .875rem; text-decoration: underline; }
 
-.minka-upload {
+.runkay-upload {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -216,32 +216,32 @@
     border-radius: 20px;
     background: var(--surface);
 }
-.minka-upload-tile { display: grid; width: 64px; height: 64px; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: #eff3eb; color: var(--brand); }
-.minka-upload-tile img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.minka-upload-icon { position: relative; width: 19px; height: 17px; margin-top: 3px; border: 1.7px solid currentColor; border-top: 0; border-radius: 0 0 4px 4px; }
-.minka-upload-icon::before { position: absolute; left: 7px; top: -6px; width: 1.7px; height: 13px; background: currentColor; content: ''; }
-.minka-upload-icon::after { position: absolute; left: 4px; top: -7px; width: 8px; height: 8px; border-top: 1.7px solid currentColor; border-left: 1.7px solid currentColor; transform: rotate(45deg); content: ''; }
-.minka-upload-title { color: var(--ink); font-size: .9375rem; font-weight: 650; line-height: 1.3; }
-.minka-upload-help, .minka-upload-filename, .minka-upload-error { margin-top: 2px; color: var(--muted); font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; }
-.minka-upload-filename { color: var(--brand); }
-.minka-upload-actions { display: flex; align-items: center; gap: 8px; }
-.minka-upload :is(.minka-upload-button, .minka-upload-remove) { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 20px; border: 1.5px solid transparent; border-radius: 999px; font-size: .875rem; font-weight: 650; cursor: pointer; white-space: nowrap; transition: background-color 140ms, border-color 140ms, color 140ms; }
-.minka-upload .minka-upload-button { border-color: var(--brand); color: var(--brand); background: transparent; }
-.minka-upload .minka-upload-button:hover { background: #eff3eb; }
-.minka-upload .minka-upload-remove { background: transparent; color: var(--muted); }
-.minka-upload .minka-upload-remove:hover { color: var(--danger); background: var(--danger-bg); }
-.minka-upload-button:has(input:focus-visible), .minka-upload-remove:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.minka-upload-button:has(input:disabled), .minka-upload-remove:disabled { opacity: .55; cursor: default; }
-.minka-upload-error { grid-column: 1 / -1; color: var(--danger); }
+.runkay-upload-tile { display: grid; width: 64px; height: 64px; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: #eff3eb; color: var(--brand); }
+.runkay-upload-tile img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.runkay-upload-icon { position: relative; width: 19px; height: 17px; margin-top: 3px; border: 1.7px solid currentColor; border-top: 0; border-radius: 0 0 4px 4px; }
+.runkay-upload-icon::before { position: absolute; left: 7px; top: -6px; width: 1.7px; height: 13px; background: currentColor; content: ''; }
+.runkay-upload-icon::after { position: absolute; left: 4px; top: -7px; width: 8px; height: 8px; border-top: 1.7px solid currentColor; border-left: 1.7px solid currentColor; transform: rotate(45deg); content: ''; }
+.runkay-upload-title { color: var(--ink); font-size: .9375rem; font-weight: 650; line-height: 1.3; }
+.runkay-upload-help, .runkay-upload-filename, .runkay-upload-error { margin-top: 2px; color: var(--muted); font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+.runkay-upload-filename { color: var(--brand); }
+.runkay-upload-actions { display: flex; align-items: center; gap: 8px; }
+.runkay-upload :is(.runkay-upload-button, .runkay-upload-remove) { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 20px; border: 1.5px solid transparent; border-radius: 999px; font-size: .875rem; font-weight: 650; cursor: pointer; white-space: nowrap; transition: background-color 140ms, border-color 140ms, color 140ms; }
+.runkay-upload .runkay-upload-button { border-color: var(--brand); color: var(--brand); background: transparent; }
+.runkay-upload .runkay-upload-button:hover { background: #eff3eb; }
+.runkay-upload .runkay-upload-remove { background: transparent; color: var(--muted); }
+.runkay-upload .runkay-upload-remove:hover { color: var(--danger); background: var(--danger-bg); }
+.runkay-upload-button:has(input:focus-visible), .runkay-upload-remove:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.runkay-upload-button:has(input:disabled), .runkay-upload-remove:disabled { opacity: .55; cursor: default; }
+.runkay-upload-error { grid-column: 1 / -1; color: var(--danger); }
 @media (width < 560px) {
-    .minka-upload { grid-template-columns: auto minmax(0, 1fr); }
-    .minka-upload-actions { grid-column: 1 / -1; }
-    .minka-upload :is(.minka-upload-button, .minka-upload-remove) { flex: 1; }
+    .runkay-upload { grid-template-columns: auto minmax(0, 1fr); }
+    .runkay-upload-actions { grid-column: 1 / -1; }
+    .runkay-upload :is(.runkay-upload-button, .runkay-upload-remove) { flex: 1; }
 }
 
-.minka-schedule-field { min-width: 0; }
+.runkay-schedule-field { min-width: 0; }
 
-.minka-picker-trigger {
+.runkay-picker-trigger {
     display: grid;
     width: 44px;
     min-height: 44px;
@@ -252,16 +252,16 @@
     background: transparent;
     color: var(--brand);
 }
-.minka-picker-trigger:hover, .minka-picker-trigger[aria-expanded="true"] { background: #edf4ee; }
+.runkay-picker-trigger:hover, .runkay-picker-trigger[aria-expanded="true"] { background: #edf4ee; }
 
-.minka-calendar-icon, .minka-clock-icon { position: relative; width: 17px; height: 17px; border: 1.7px solid currentColor; }
-.minka-calendar-icon { border-radius: 4px; }
-.minka-calendar-icon::before { position: absolute; top: -3px; left: 3px; width: 1.5px; height: 4px; border-radius: 8px; background: currentColor; box-shadow: 6px 0; content: ''; }
-.minka-calendar-icon::after { position: absolute; top: 4px; right: 0; left: 0; border-top: 1.7px solid currentColor; content: ''; }
-.minka-clock-icon { border-radius: 50%; }
-.minka-clock-icon::after { position: absolute; top: 2px; left: 5.5px; width: 5px; height: 5.5px; border-bottom: 1.5px solid currentColor; border-left: 1.5px solid currentColor; content: ''; }
+.runkay-calendar-icon, .runkay-clock-icon { position: relative; width: 17px; height: 17px; border: 1.7px solid currentColor; }
+.runkay-calendar-icon { border-radius: 4px; }
+.runkay-calendar-icon::before { position: absolute; top: -3px; left: 3px; width: 1.5px; height: 4px; border-radius: 8px; background: currentColor; box-shadow: 6px 0; content: ''; }
+.runkay-calendar-icon::after { position: absolute; top: 4px; right: 0; left: 0; border-top: 1.7px solid currentColor; content: ''; }
+.runkay-clock-icon { border-radius: 50%; }
+.runkay-clock-icon::after { position: absolute; top: 2px; left: 5.5px; width: 5px; height: 5.5px; border-bottom: 1.5px solid currentColor; border-left: 1.5px solid currentColor; content: ''; }
 
-.minka-picker-dialog {
+.runkay-picker-dialog {
     position: fixed;
     inset: 0;
     width: min(25rem, calc(100vw - 1.25rem));
@@ -275,26 +275,26 @@
     color: var(--ink);
     box-shadow: 0 24px 72px #192d2538;
 }
-.minka-picker-dialog::backdrop { background: #192d254d; }
-.minka-picker-dialog button { min-height: 40px; min-width: 0; border: 0; border-radius: 10px; color: inherit; cursor: pointer; }
-.minka-picker-dialog button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
-.minka-picker-dialog button[aria-pressed="true"] { background: var(--brand); color: #fff; }
-.minka-picker-dialog button[aria-pressed="true"]:focus-visible { outline-color: #fff; outline-offset: -4px; }
-.minka-picker-heading, .minka-calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.minka-picker-heading { padding-bottom: 11px; border-bottom: 1px solid var(--border); }
-.minka-picker-heading h3 { font-size: 1.125rem; font-weight: 750; letter-spacing: -0.025em; }
-.minka-picker-heading button, .minka-calendar-toolbar button { width: 40px; background: #eff3eb; color: var(--brand); font-size: 1.375rem; }
-.minka-calendar, .minka-clock { display: grid; gap: 12px; margin-top: 12px; }
-.minka-calendar-toolbar { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; }
-.minka-calendar-toolbar strong { text-align: center; text-transform: capitalize; font-size: 1rem; }
-.minka-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
-.minka-week span { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
-.minka-week button { background: transparent; font-variant-numeric: tabular-nums; }
-.minka-week button:hover:not([aria-pressed="true"]) { background: #edf4ee; }
-.minka-week button[aria-current="date"]:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--brand); color: var(--brand); font-weight: 700; }
+.runkay-picker-dialog::backdrop { background: #192d254d; }
+.runkay-picker-dialog button { min-height: 40px; min-width: 0; border: 0; border-radius: 10px; color: inherit; cursor: pointer; }
+.runkay-picker-dialog button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.runkay-picker-dialog button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.runkay-picker-dialog button[aria-pressed="true"]:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.runkay-picker-heading, .runkay-calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.runkay-picker-heading { padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+.runkay-picker-heading h3 { font-size: 1.125rem; font-weight: 750; letter-spacing: -0.025em; }
+.runkay-picker-heading button, .runkay-calendar-toolbar button { width: 40px; background: #eff3eb; color: var(--brand); font-size: 1.375rem; }
+.runkay-calendar, .runkay-clock { display: grid; gap: 12px; margin-top: 12px; }
+.runkay-calendar-toolbar { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; }
+.runkay-calendar-toolbar strong { text-align: center; text-transform: capitalize; font-size: 1rem; }
+.runkay-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.runkay-week span { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+.runkay-week button { background: transparent; font-variant-numeric: tabular-nums; }
+.runkay-week button:hover:not([aria-pressed="true"]) { background: #edf4ee; }
+.runkay-week button[aria-current="date"]:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--brand); color: var(--brand); font-weight: 700; }
 
-.minka-clock-display { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 9px; border-radius: 16px; background: #eff3eb; color: var(--brand); }
-.minka-clock-display button {
+.runkay-clock-display { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 9px; border-radius: 16px; background: #eff3eb; color: var(--brand); }
+.runkay-clock-display button {
     display: grid;
     min-height: 66px;
     justify-items: center;
@@ -305,17 +305,17 @@
     font-weight: 750;
     font-variant-numeric: tabular-nums;
 }
-.minka-clock-display button small { font-size: .73rem; font-weight: 600; }
-.minka-clock-display button[aria-pressed="true"] { background: var(--brand); }
-.minka-time-group { display: grid; gap: 4px; }
-.minka-time-options { display: grid; height: 136px; grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: start; gap: 3px; overflow: auto; padding: 3px; }
-.minka-time-options button { background: #f4f7f2; font-variant-numeric: tabular-nums; }
-.minka-time-options button:hover:not([aria-pressed="true"]) { background: #eaf3e9; }
-.minka-picker-dialog .minka-picker-action { justify-self: end; padding: 0 16px; background: var(--brand); color: #fff; font-size: .875rem; font-weight: 700; }
-.minka-picker-dialog .minka-picker-action:focus-visible { outline-color: #fff; outline-offset: -4px; }
-.minka-picker-clear { padding: 0 10px; margin-top: 6px; color: var(--brand); font-size: .875rem; text-decoration: underline; }
+.runkay-clock-display button small { font-size: .73rem; font-weight: 600; }
+.runkay-clock-display button[aria-pressed="true"] { background: var(--brand); }
+.runkay-time-group { display: grid; gap: 4px; }
+.runkay-time-options { display: grid; height: 136px; grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: start; gap: 3px; overflow: auto; padding: 3px; }
+.runkay-time-options button { background: #f4f7f2; font-variant-numeric: tabular-nums; }
+.runkay-time-options button:hover:not([aria-pressed="true"]) { background: #eaf3e9; }
+.runkay-picker-dialog .runkay-picker-action { justify-self: end; padding: 0 16px; background: var(--brand); color: #fff; font-size: .875rem; font-weight: 700; }
+.runkay-picker-dialog .runkay-picker-action:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.runkay-picker-clear { padding: 0 10px; margin-top: 6px; color: var(--brand); font-size: .875rem; text-decoration: underline; }
 
-.minka-upload {
+.runkay-upload {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -325,27 +325,27 @@
     border-radius: 16px;
     background: #f7faf6;
 }
-.minka-upload-tile { display: grid; width: 56px; height: 56px; place-items: center; overflow: hidden; border-radius: 12px; background: #e8f1e9; color: var(--brand); }
-.minka-upload-tile img { width: 56px; height: 56px; object-fit: contain; background: #fff; }
-.minka-upload-icon { position: relative; width: 19px; height: 17px; margin-top: 3px; border: 1.7px solid currentColor; border-top: 0; border-radius: 0 0 4px 4px; }
-.minka-upload-icon::before { position: absolute; left: 7px; top: -6px; width: 1.7px; height: 13px; background: currentColor; content: ''; }
-.minka-upload-icon::after { position: absolute; left: 4px; top: -7px; width: 8px; height: 8px; border-top: 1.7px solid currentColor; border-left: 1.7px solid currentColor; transform: rotate(45deg); content: ''; }
-.minka-upload-title { color: var(--ink); font-size: .875rem; font-weight: 700; }
-.minka-upload-help, .minka-upload-filename, .minka-upload-error { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
-.minka-upload-filename { margin-top: 2px; color: var(--brand); }
-.minka-upload-actions { display: flex; grid-column: 2; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.minka-upload :is(.minka-upload-button, .minka-upload-remove) { display: inline-flex; min-height: 44px; align-items: center; padding: 0 12px; border: 0; border-radius: 10px; color: var(--brand); font-size: .8rem; font-weight: 700; cursor: pointer; text-align: start; }
-.minka-upload .minka-upload-button { background: #e8f1e9; }
-.minka-upload .minka-upload-button:hover { background: #deebdf; }
-.minka-upload-button:has(input:focus-visible), .minka-upload-remove:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
-.minka-upload-button:has(input:disabled), .minka-upload-remove:disabled { opacity: .55; cursor: default; }
-.minka-upload .minka-upload-remove:hover { text-decoration: underline; }
-.minka-upload-error { grid-column: 2; color: var(--danger); }
+.runkay-upload-tile { display: grid; width: 56px; height: 56px; place-items: center; overflow: hidden; border-radius: 12px; background: #e8f1e9; color: var(--brand); }
+.runkay-upload-tile img { width: 56px; height: 56px; object-fit: contain; background: #fff; }
+.runkay-upload-icon { position: relative; width: 19px; height: 17px; margin-top: 3px; border: 1.7px solid currentColor; border-top: 0; border-radius: 0 0 4px 4px; }
+.runkay-upload-icon::before { position: absolute; left: 7px; top: -6px; width: 1.7px; height: 13px; background: currentColor; content: ''; }
+.runkay-upload-icon::after { position: absolute; left: 4px; top: -7px; width: 8px; height: 8px; border-top: 1.7px solid currentColor; border-left: 1.7px solid currentColor; transform: rotate(45deg); content: ''; }
+.runkay-upload-title { color: var(--ink); font-size: .875rem; font-weight: 700; }
+.runkay-upload-help, .runkay-upload-filename, .runkay-upload-error { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+.runkay-upload-filename { margin-top: 2px; color: var(--brand); }
+.runkay-upload-actions { display: flex; grid-column: 2; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.runkay-upload :is(.runkay-upload-button, .runkay-upload-remove) { display: inline-flex; min-height: 44px; align-items: center; padding: 0 12px; border: 0; border-radius: 10px; color: var(--brand); font-size: .8rem; font-weight: 700; cursor: pointer; text-align: start; }
+.runkay-upload .runkay-upload-button { background: #e8f1e9; }
+.runkay-upload .runkay-upload-button:hover { background: #deebdf; }
+.runkay-upload-button:has(input:focus-visible), .runkay-upload-remove:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.runkay-upload-button:has(input:disabled), .runkay-upload-remove:disabled { opacity: .55; cursor: default; }
+.runkay-upload .runkay-upload-remove:hover { text-decoration: underline; }
+.runkay-upload-error { grid-column: 2; color: var(--danger); }
 
-.minka-schedule-field { display: grid; gap: 6px; }
-.minka-select-popup ul { list-style: none; margin: 0; padding: 0; }
-.minka-picker-dialog button { font-family: inherit; }
-.minka-file-input {
+.runkay-schedule-field { display: grid; gap: 6px; }
+.runkay-select-popup ul { list-style: none; margin: 0; padding: 0; }
+.runkay-picker-dialog button { font-family: inherit; }
+.runkay-file-input {
     position: absolute;
     inset: 0 auto auto 0;
     width: 1px;
@@ -355,13 +355,13 @@
     overflow: hidden;
     clip-path: inset(50%);
 }
-.minka-upload .minka-upload-button { position: relative; }
+.runkay-upload .runkay-upload-button { position: relative; }
 
-.minka-field-frame input:focus-visible {
+.runkay-field-frame input:focus-visible {
     box-shadow: none;
     outline: none;
 }
-.minka-upload .minka-file-input {
+.runkay-upload .runkay-file-input {
     width: 1px;
     height: 1px;
 }

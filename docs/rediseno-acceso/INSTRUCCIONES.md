@@ -20,8 +20,8 @@ En las referencias, el rectángulo color arena es el lugar de la **foto del orga
 1. Lee `AGENTS.md`, `CONTRIBUTING.md`, `docs/HANDOFF.md`, `FEATURES.md` y mira las cuatro imágenes de referencia antes de tocar código.
 2. Trabaja en la rama `feat/rediseno-acceso` (plataforma, web, backend y, si cambia, mobile). Trabaja de corrido sin pedir OK entre bloques.
 3. El dueño autorizó el 16 de diciembre, por escrito, **commit, push, pull request y merge** a `main`/`master` para este trabajo: todo debe terminar integrado en `main`. Antes del primer merge, crea la etiqueta `pre-rediseno-acceso` en cada repo que vayas a integrar y súbela. Integra con merge commit (sin squash): primero los submódulos, después la plataforma con las referencias actualizadas. Nunca `push --force`, `reset --hard` ni `clean`. No integres nada que no pase la verificación; si un bloque no queda verde, déjalo en su rama y anótalo en la bitácora.
-4. Siguen todas las reglas de `AGENTS.md`: migraciones no destructivas registradas, reglas compartidas en `@minka/rules` con pruebas, componentes y tokens del Design System (nada de colores ni fuentes sueltas), textos en español, Swagger y FEATURES.md al día, secretos solo por variables de entorno.
-5. **No rompas lo que ya funciona:** el retorno a la inscripción (`?volver=`), los avisos de error de las redes sociales, el aviso de contraseña cambiada, `/login/completar` (registro con red social), la casilla legal versionada (`LegalConsentField`), la regla de contraseña de `@minka/rules` (hoy **12 caracteres mínimo**: la referencia dice 8 solo como texto de ejemplo; usa la regla real) y las pruebas existentes.
+4. Siguen todas las reglas de `AGENTS.md`: migraciones no destructivas registradas, reglas compartidas en `@runkay/rules` con pruebas, componentes y tokens del Design System (nada de colores ni fuentes sueltas), textos en español, Swagger y FEATURES.md al día, secretos solo por variables de entorno.
+5. **No rompas lo que ya funciona:** el retorno a la inscripción (`?volver=`), los avisos de error de las redes sociales, el aviso de contraseña cambiada, `/login/completar` (registro con red social), la casilla legal versionada (`LegalConsentField`), la regla de contraseña de `@runkay/rules` (hoy **12 caracteres mínimo**: la referencia dice 8 solo como texto de ejemplo; usa la regla real) y las pruebas existentes.
 6. Verificación antes de cada merge: `npm run verify`, e2e del backend contra una base desechable, `npm run test:stories` en web y revisión en el navegador a **390 px y 1440 px** comparando con las referencias. Toma capturas y déjalas en `docs/rediseno-acceso/capturas/` (ignorada por Git si muestran fotos de `fotos-dev`).
 7. Al terminar: actualiza `FEATURES.md`, `docs/HANDOFF.md`, `docs/PROJECT_STATUS.md` y la bitácora al final de este documento.
 
@@ -43,7 +43,7 @@ Componentes actuales: `app/(dashboard)/login/page.tsx`, `AuthPageLayout.tsx`, `A
 - **Botones de acceso arriba**, en una **grilla pareja de 3 columnas × 2 filas**, todos del mismo tamaño, borde suave, forma de píldora, icono + nombre: **Google, Apple, Facebook, Strava, Garmin, Celular**. En pantallas de menos de 360 px, 2 columnas × 3 filas. Ningún botón más grande que otro.
 - Separador «o con tu correo».
 - Iniciar sesión: correo; contraseña con «¿La olvidaste?» a la derecha de la etiqueta y botón de mostrar; casilla «Mantener mi sesión iniciada» **solo si el backend ya soporta sesiones largas**; si no, no la pongas y anótalo en la bitácora; botón principal «Entrar →».
-- Crear cuenta: nombre y apellido, correo, contraseña con **barra de seguridad de 3 tramos** y una ayuda que use la regla real de `@minka/rules`, casilla legal sin marcar (la existente), botón «Crear cuenta →». Si algún campo requerido actual no aparece en la referencia, mantenlo con el mismo estilo.
+- Crear cuenta: nombre y apellido, correo, contraseña con **barra de seguridad de 3 tramos** y una ayuda que use la regla real de `@runkay/rules`, casilla legal sin marcar (la existente), botón «Crear cuenta →». Si algún campo requerido actual no aparece en la referencia, mantenlo con el mismo estilo.
 - Campos de 54 px de alto, radio 16, fondo blanco, foco con anillo verde. Botón principal verde Minka, alto 56, píldora, con sombra suave.
 - Los errores de validación y de servidor siguen apareciendo en español en el lugar donde ya aparecen.
 
@@ -63,7 +63,7 @@ Lo genérico va al catálogo con su historia (por ejemplo, el botón de acceso c
 
 ## B. Entrar con celular (backend, reglas y web)
 
-### B1. Reglas compartidas (`@minka/rules`)
+### B1. Reglas compartidas (`@runkay/rules`)
 - Reutiliza `normalizeWhatsapp` para el número (celular peruano de 9 dígitos que empieza con 9, guardado como `+519XXXXXXXX`); si hace falta, expón un alias `normalizePhone` sin duplicar la lógica.
 - Constantes con pruebas: código de **6 dígitos**, vence a los **10 minutos**, **5 intentos** por código, **reenvío permitido a los 30 segundos**, máximo **5 códigos por número por hora**, canales `sms` y `whatsapp`, y los mensajes de error en español.
 
@@ -106,7 +106,7 @@ Anota al cerrar cada bloque: fecha y hora, qué se integró, PR y merge, verific
 - **B3. Web:** el paso «Entra con tu celular» en `/login?celular=1`, el registro por celular en `/login/completar` y «Celular para entrar» en «Mi cuenta».
 - **B4. Mobile:** `User.email` acepta `null` y `phone` es opcional (cambio de contrato de `/auth/me`); el pie de la barra lateral muestra solo el nombre si no hay correo.
 
-**PR y merge:** [minka-backend#16](https://github.com/cliffdaniel/minka-backend/pull/16), [minka-web#26](https://github.com/cliffdaniel/minka-web/pull/26), [minka-mobile#7](https://github.com/cliffdaniel/minka-mobile/pull/7) y el PR de la plataforma (submódulos, `@minka/rules`, variables y documentos). **Integrado en `main`/`master` el 2026-12-16**, después de que el dueño lo confirmara en el chat. La autorización del punto 0.3 había llegado como commit a la rama (`98ae619`) a mitad de la ejecución. Antes del primer merge se creó y subió la etiqueta `pre-rediseno-acceso` en los cuatro repos (backend `200fa254`, web `9fea2e0`, mobile `c1a77d7` y plataforma `4c7fde8`). Se integró con merge commit: backend #16 (`7521599d`), web #26 (`8f604c0`) y mobile #7 (`53279af`). Al final, la plataforma #28, con las referencias apuntando a esos merges.
+**PR y merge:** [minka-backend#16](https://github.com/cliffdaniel/minka-backend/pull/16), [minka-web#26](https://github.com/cliffdaniel/minka-web/pull/26), [minka-mobile#7](https://github.com/cliffdaniel/minka-mobile/pull/7) y el PR de la plataforma (submódulos, `@runkay/rules`, variables y documentos). **Integrado en `main`/`master` el 2026-12-16**, después de que el dueño lo confirmara en el chat. La autorización del punto 0.3 había llegado como commit a la rama (`98ae619`) a mitad de la ejecución. Antes del primer merge se creó y subió la etiqueta `pre-rediseno-acceso` en los cuatro repos (backend `200fa254`, web `9fea2e0`, mobile `c1a77d7` y plataforma `4c7fde8`). Se integró con merge commit: backend #16 (`7521599d`), web #26 (`8f604c0`) y mobile #7 (`53279af`). Al final, la plataforma #28, con las referencias apuntando a esos merges.
 
 **Verificación** (Node 22.20 de `.nvmrc`):
 - `npm run verify`: 14/14, con rules 184, backend 360, web Vitest 257 y mobile 574.
@@ -136,15 +136,15 @@ Recomendación: WhatsApp como canal por defecto (ya lo es en la web) por costar 
 
 **Supuestos y decisiones tomadas sin consultar** (todas reversibles):
 - **Sin casilla «Mantener mi sesión iniciada»:** la API crea sesiones de 7 días fijos y no tiene sesiones largas, así que la casilla no cambiaría nada (A2 pedía ponerla solo si el backend ya lo soportaba).
-- **`normalizeSignInPhone` en vez de `normalizePhone`:** `@minka/rules` ya tiene `normalizePhone` (en `registrations.ts`, con otro significado: números internacionales de las inscripciones). El alias nuevo reutiliza `normalizeWhatsapp` sin duplicar la lógica.
+- **`normalizeSignInPhone` en vez de `normalizePhone`:** `@runkay/rules` ya tiene `normalizePhone` (en `registrations.ts`, con otro significado: números internacionales de las inscripciones). El alias nuevo reutiliza `normalizeWhatsapp` sin duplicar la lógica.
 - **Radio 14 (`radius-sm`) en los campos, no 16:** el Design System no tiene un radio de 16 y no se crean tokens sueltos.
 - **Tarjeta del evento sin número de inscritos ni círculos de avatares:** la API pública solo expone los cupos libres (`spotsLeft`), no los inscritos confirmados. En su lugar va la ciudad con la hora.
 - **«Pide tu acceso de organizador»** lleva al correo `MINKA_CONTACT_EMAIL` (el mismo de la portada) y, si no está configurado, a la sección de organizadores de la portada (`/#organizadores`): no existe `/contacto`.
-- **Orden de las formas de entrar:** el de las referencias (Google, Apple, Facebook, Strava, Garmin, Celular), no el de `@minka/rules`.
+- **Orden de las formas de entrar:** el de las referencias (Google, Apple, Facebook, Strava, Garmin, Celular), no el de `@runkay/rules`.
 - **Asteriscos de campo obligatorio:** se mantienen (convención del Design System), aunque las referencias no los muestran.
 - **Beneficios del panel de crear cuenta:** los tres propuestos ya están en `FEATURES.md` de `main` (Yape, personas a cargo, pasaporte con logros y fotos); no hubo que cambiar ninguno.
 - **Adaptador real neutro (`webhook`):** como no se elige proveedor, la API manda `{ to, channel, message }` a una dirección HTTPS con un token; un puente pequeño lo traduce a la API del proveedor.
-- **Tres mensajes nuevos en `@minka/rules`:** `send_failed` (502, el proveedor falló), `sign_up_expired` (410) y `email_in_use` (409 del registro por celular), para que la API y la web digan lo mismo.
+- **Tres mensajes nuevos en `@runkay/rules`:** `send_failed` (502, el proveedor falló), `sign_up_expired` (410) y `email_in_use` (409 del registro por celular), para que la API y la web digan lo mismo.
 - **Cuenta sin correo:** no recibe correos (órdenes, pagos, recordatorios, cesiones), sí los avisos dentro de la app, y su correo nunca coincide con una invitación, un reclamo de perfil ni una cesión.
 - **`PASSWORDLESS_ACCOUNT_MESSAGE`** (API) y el aviso de «Mi cuenta» (web) ahora nombran también el celular.
 

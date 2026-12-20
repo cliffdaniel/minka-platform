@@ -1,5 +1,5 @@
 /**
- * Lectura automática de la captura de un pago por Yape. Minka no cobra: el deportista (o quien
+ * Lectura automática de la captura de un pago por Yape. Runkay no cobra: el deportista (o quien
  * compra fotos) yapea directo al organizador o al fotógrafo y sube la captura. Un OCR en el servidor
  * lee el texto; aquí se sacan los datos y se comparan con la orden. El resultado ayuda a revisar,
  * pero **nunca confirma un pago**: lo confirma siempre el organizador (o el fotógrafo) comparando el

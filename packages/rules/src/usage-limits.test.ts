@@ -24,7 +24,7 @@ import {
 } from './usage-limits';
 
 describe('phone code daily limit', () => {
-    it('allows 300 codes a day for all of Minka unless the environment says otherwise', () => {
+    it('allows 300 codes a day for all of Runkay unless the environment says otherwise', () => {
         assert.equal(DEFAULT_PHONE_CODE_DAILY_LIMIT, 300);
         assert.equal(phoneCodeDailyLimit({}), 300);
         assert.equal(phoneCodeDailyLimit({ MINKA_PHONE_CODE_DAILY_LIMIT: '50' }), 50);

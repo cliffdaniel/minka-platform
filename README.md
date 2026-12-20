@@ -77,12 +77,12 @@ npm ci         # instala las tres apps desde el único package-lock.json de la r
 
 ## Monorepo con Turborepo
 
-La plataforma es un workspace de npm con [Turborepo](https://turborepo.dev/): `runkay-backend`, `runkay-web` y `runkay-mobile` (paquete `MinkaApp`) se instalan juntos desde la raíz con un solo `package-lock.json`. Las apps ya no tienen lockfile propio.
+La plataforma es un workspace de npm con [Turborepo](https://turborepo.dev/): `runkay-backend`, `runkay-web` y `runkay-mobile` (paquete `RunkayApp`) se instalan juntos desde la raíz con un solo `package-lock.json`. Las apps ya no tienen lockfile propio.
 
 ```bash
 npm run verify                              # lint, typecheck, test y build de las tres apps
 npx turbo run test --filter=runkay-web       # una sola app
-npx turbo run lint test --filter=MinkaApp   # mobile
+npx turbo run lint test --filter=RunkayApp   # mobile
 npm run dev -w runkay-web                    # un script de una app
 ```
 

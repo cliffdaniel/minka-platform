@@ -15,7 +15,7 @@ export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
 QR="$ROOT/imports/peru-trail-series/demo-yape-qr.png"
 EXTRA=()
 [[ -f "$QR" ]] && EXTRA=(--yape-qr "$QR")
-npm run build -w @minka/rules >/dev/null
+npm run build -w @runkay/rules >/dev/null
 npm run build -w runkay-backend >/dev/null
 cd runkay-backend
 node dist/scripts/beta/seed-beta-demo.js "$@" "${EXTRA[@]}"

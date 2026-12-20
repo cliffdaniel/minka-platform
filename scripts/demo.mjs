@@ -6,7 +6,7 @@
  *   npm run demo -- --reset      recrea la base y los archivos de la demo y vuelve a sembrar
  *   npm run demo -- --prod       web compilada (`next build` + `next start`) en vez de `next dev`
  *
- * Pasos: PostgreSQL con Docker Compose → compila @minka/rules y el backend → migraciones → seed de
+ * Pasos: PostgreSQL con Docker Compose → compila @runkay/rules y el backend → migraciones → seed de
  * demo → backend (4000) y web (3000) escuchando en 0.0.0.0 → imprime las cuentas y la dirección
  * para abrirla desde un celular en la misma red Wi-Fi. Ctrl+C detiene backend y web (PostgreSQL
  * sigue corriendo; nunca se borra su volumen).
@@ -240,7 +240,7 @@ const main = async () => {
 
     await startPostgres();
 
-    say('▸ Compilo @minka/rules y el backend (turbo, con caché)');
+    say('▸ Compilo @runkay/rules y el backend (turbo, con caché)');
     run('npx', ['turbo', 'run', 'build', '--filter=runkay-backend', '--output-logs=errors-only']);
 
     const backendDir = join(root, 'runkay-backend');
@@ -310,10 +310,10 @@ const main = async () => {
     }
 
     const accounts = [
-        ['Deportista (perfil completo, pasaporte público)', 'lucia.quispe@minka.test'],
-        ['Apoderado de Mateo (9) y Valeria (15)', 'carlos.mendoza@minka.test'],
-        ['Deportista con perfil a medias', 'rosa.huaman@minka.test'],
-        ['Organizador demo (Corre Perú Eventos, Yape)', 'organizador.demo@minka.test'],
+        ['Deportista (perfil completo, pasaporte público)', 'lucia.quispe@runkay.test'],
+        ['Apoderado de Mateo (9) y Valeria (15)', 'carlos.mendoza@runkay.test'],
+        ['Deportista con perfil a medias', 'rosa.huaman@runkay.test'],
+        ['Organizador demo (Corre Perú Eventos, Yape)', 'organizador.demo@runkay.test'],
     ];
     say('\n────────────────────────────────────────────────────────────────────');
     say(' Demo del deportista lista');
@@ -324,7 +324,7 @@ const main = async () => {
     say('\n Cuentas demo (contraseña de todas):');
     say(`   ${MINKA_SEED_PASSWORD}`);
     accounts.forEach(([label, email]) => say(`   ${email.padEnd(30)} ${label}`));
-    say(`\n Super administrador: ${process.env.MINKA_ADMIN_EMAIL || 'admin@minka.test'}   contraseña: ${MINKA_ADMIN_PASSWORD}`);
+    say(`\n Super administrador: ${process.env.MINKA_ADMIN_EMAIL || 'admin@runkay.test'}   contraseña: ${MINKA_ADMIN_PASSWORD}`);
     say(`\n Correos (invitaciones, avisos de pago): se escriben en ${backendLog}`);
     say(` Logs: ${backendLog} y ${webLog}`);
     say(' Volver a empezar de cero: npm run demo -- --reset');

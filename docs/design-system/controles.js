@@ -10,9 +10,9 @@
     let nextControl = 0;
 
     function enhanceSelect(select) {
-        const wrap = element('div', '', { class: 'minka-select' });
-        const field = element('div', '', { class: 'minka-field-frame minka-select-input' });
-        const popup = element('div', '', { class: 'minka-select-popup', hidden: '' });
+        const wrap = element('div', '', { class: 'runkay-select' });
+        const field = element('div', '', { class: 'runkay-field-frame runkay-select-input' });
+        const popup = element('div', '', { class: 'runkay-select-popup', hidden: '' });
         const id = select.id || `demo-select-${++nextControl}`;
         const originalLabel = select.labels[0];
         const label = originalLabel
@@ -57,7 +57,7 @@
             search.setAttribute('aria-controls', list.id);
             refresh();
         };
-        toggle.append(element('span', '', { class: 'minka-chevron', 'aria-hidden': 'true' }));
+        toggle.append(element('span', '', { class: 'runkay-chevron', 'aria-hidden': 'true' }));
         toggle.addEventListener('mousedown', (event) => event.preventDefault());
         toggle.addEventListener('click', () => {
             search.focus();
@@ -85,10 +85,10 @@
                 open();
                 const options = list.children;
                 if (!options.length) return;
-                list.children[active]?.classList.remove('minka-select-active');
+                list.children[active]?.classList.remove('runkay-select-active');
                 const direction = event.key === 'ArrowDown' ? 1 : -1;
                 active = active < 0 ? (direction > 0 ? 0 : options.length - 1) : (active + direction + options.length) % options.length;
-                options[active].classList.add('minka-select-active');
+                options[active].classList.add('runkay-select-active');
                 options[active].scrollIntoView({ block: 'nearest' });
                 search.setAttribute('aria-activedescendant', options[active].id);
             }
@@ -128,10 +128,10 @@
     function renderCalendar(dialog, value, choose) {
         const day = /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(value) ? value : today();
         const month = new Date(`${day.slice(0, 7)}-01T00:00:00Z`);
-        const calendar = element('div', '', { class: 'minka-calendar' });
-        const bar = element('div', '', { class: 'minka-calendar-toolbar' });
+        const calendar = element('div', '', { class: 'runkay-calendar' });
+        const bar = element('div', '', { class: 'runkay-calendar-toolbar' });
         const title = element('strong', '', { 'aria-live': 'polite' });
-        const grid = element('div', '', { class: 'minka-week' });
+        const grid = element('div', '', { class: 'runkay-week' });
         const draw = () => {
             title.textContent = monthText.format(month);
             const start = (month.getUTCDay() + 6) % 7;
@@ -151,7 +151,7 @@
         const move = (amount) => { month.setUTCMonth(month.getUTCMonth() + amount); draw(); };
         bar.append(button('‹', () => move(-1), 'Mes anterior'), title, button('›', () => move(1), 'Mes siguiente'));
         const shortcut = button('Hoy', () => choose(today()));
-        shortcut.className = 'minka-picker-action';
+        shortcut.className = 'runkay-picker-action';
         calendar.append(bar, grid, shortcut);
         dialog.append(calendar);
         draw();
@@ -162,10 +162,10 @@
         const selected = initial.split(':');
         const labels = ['Hora', 'Minutos'];
         let active = 0;
-        const clock = element('div', '', { class: 'minka-clock' });
-        const display = element('div', '', { class: 'minka-clock-display' });
-        const group = element('div', '', { class: 'minka-time-group', role: 'group' });
-        const options = element('div', '', { class: 'minka-time-options' });
+        const clock = element('div', '', { class: 'runkay-clock' });
+        const display = element('div', '', { class: 'runkay-clock-display' });
+        const group = element('div', '', { class: 'runkay-time-group', role: 'group' });
+        const options = element('div', '', { class: 'runkay-time-options' });
         const parts = labels.map((label, index) => {
             const part = button('', () => { active = index; draw(); });
             return part;
@@ -194,7 +194,7 @@
         display.append(parts[0], element('span', ':', { 'aria-hidden': 'true' }), parts[1]);
         group.append(options);
         const apply = button('Aplicar hora', () => choose(selected.join(':')));
-        apply.className = 'minka-picker-action';
+        apply.className = 'runkay-picker-action';
         clock.append(display, group, apply);
         dialog.append(clock);
         draw();
@@ -209,11 +209,11 @@
         input.maxLength = date ? 10 : 5;
         input.placeholder = date ? 'AAAA-MM-DD' : 'HH:mm';
         input.pattern = date ? '[0-9]{4}-[0-9]{2}-[0-9]{2}' : '[0-9]{2}:[0-9]{2}';
-        const wrap = element('div', '', { class: 'minka-schedule-field' });
+        const wrap = element('div', '', { class: 'runkay-schedule-field' });
         const trigger = button('', () => {
-            const id = `minka-picker-${++nextControl}`;
-            const dialog = element('dialog', '', { class: 'minka-picker-dialog', 'aria-labelledby': id });
-            const heading = element('div', '', { class: 'minka-picker-heading' });
+            const id = `runkay-picker-${++nextControl}`;
+            const dialog = element('dialog', '', { class: 'runkay-picker-dialog', 'aria-labelledby': id });
+            const heading = element('div', '', { class: 'runkay-picker-heading' });
             heading.append(element('h3', labelText, { id }), button('×', () => dialog.close(), 'Cerrar selector'));
             dialog.append(heading);
             const choose = (value) => {
@@ -225,20 +225,20 @@
             else renderClock(dialog, input.value, choose);
             if (!input.required && input.value) {
                 const clear = button('Limpiar', () => choose(''));
-                clear.className = 'minka-picker-clear';
+                clear.className = 'runkay-picker-clear';
                 dialog.append(clear);
             }
             dialog.addEventListener('close', () => dialog.remove(), { once: true });
             document.body.append(dialog);
             dialog.showModal();
         }, `Elegir · ${labelText}`);
-        trigger.className = 'minka-picker-trigger';
+        trigger.className = 'runkay-picker-trigger';
         trigger.setAttribute('aria-haspopup', 'dialog');
-        trigger.append(element('span', '', { class: date ? 'minka-calendar-icon' : 'minka-clock-icon', 'aria-hidden': 'true' }));
-        if (!input.id) input.id = `minka-horario-${++nextControl}`;
+        trigger.append(element('span', '', { class: date ? 'runkay-calendar-icon' : 'runkay-clock-icon', 'aria-hidden': 'true' }));
+        if (!input.id) input.id = `runkay-horario-${++nextControl}`;
         label.htmlFor = input.id;
         label.replaceWith(wrap);
-        const field = element('div', '', { class: 'minka-field-frame' });
+        const field = element('div', '', { class: 'runkay-field-frame' });
         field.append(input, trigger);
         wrap.append(label, field);
     }

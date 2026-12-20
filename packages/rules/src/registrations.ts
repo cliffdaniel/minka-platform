@@ -62,7 +62,7 @@ export const spotsLeft = (capacity: number | null | undefined, taken: number) =>
 
 /**
  * Por qué no se puede inscribir en una modalidad. `external`: el evento se inscribe solo en la web
- * oficial del organizador (events-brands C1, eventos destacados importados): Minka no recibe
+ * oficial del organizador (events-brands C1, eventos destacados importados): Runkay no recibe
  * inscripciones ni pagos para él.
  */
 export type RegistrationClosedReason = 'external' | 'not_open' | 'no_price' | 'closed' | 'full';
@@ -84,7 +84,7 @@ export const registersExternally = (event: { externalRegistration?: boolean | nu
 
 /**
  * Motivo por el que no se puede inscribir en `modality`, o `null` si se puede. Un evento con
- * inscripción externa nunca se inscribe en Minka. El evento debe estar publicado; la modalidad, tener precio; la inscripción cierra en la fecha límite o, sin ella, al
+ * inscripción externa nunca se inscribe en Runkay. El evento debe estar publicado; la modalidad, tener precio; la inscripción cierra en la fecha límite o, sin ella, al
  * inicio de la modalidad; y `taken` (pendientes y confirmadas) no puede llegar al cupo.
  */
 export const registrationClosedReason = (

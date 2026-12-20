@@ -13,7 +13,7 @@ export DATABASE_URL="${BETA_DATABASE_URL:?Missing BETA_DATABASE_URL in .env.beta
 export TZ=UTC
 # Covers and logos go to the beta bucket, as the API stores them.
 export MINKA_STORAGE_PROVIDER="${MINKA_STORAGE_PROVIDER:-s3}"
-npm run build -w @minka/rules >/dev/null
+npm run build -w @runkay/rules >/dev/null
 npm run build -w runkay-backend >/dev/null
 cd runkay-backend
 node dist/scripts/beta/import-featured-events.js --dir "$ROOT/imports/featured-events" "$@"
