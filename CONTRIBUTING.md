@@ -13,7 +13,7 @@
 Clona la plataforma con sus submódulos. Para un clon existente, `git submodule update --init --recursive` prepara las revisiones que la plataforma tiene fijadas. Revisa los cambios locales antes de actualizar.
 
 ```sh
-git clone --recurse-submodules https://github.com/cliffdaniel/minka-platform.git
+git clone --recurse-submodules https://github.com/jdanielarenasv/minka-platform.git
 cd minka-platform
 nvm use   # Node de .nvmrc (22.20)
 npm ci    # instala las tres apps desde el lockfile de la raíz
