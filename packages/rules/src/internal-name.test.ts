@@ -18,6 +18,7 @@ const KEPT_WHOLE: { path: RegExp; why: string }[] = [
     { path: /^docs\/rename-internal-runkay\//, why: 'instructions of this rename: they name what changed' },
     { path: /^\.claude\/commands\/(rebrand-runkay|rename-internal-runkay)\.md$/, why: 'commands that launch those instructions' },
     { path: /^docs\/HANDOFF\.md$/, why: 'work log: past entries keep their history' },
+    { path: /^packages\/rules\/src\/internal-name\.test\.ts$/, why: 'this scan names what it looks for' },
 ];
 
 /** From this heading to the end of the file, a past instruction document is its agent's work log. */
