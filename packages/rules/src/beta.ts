@@ -55,7 +55,7 @@ export const betaMessages = {
     gatePrompt: `Beta privada de ${BRAND_NAME}. Ingresa el código que te compartimos.`,
     gateHint: 'Ingresa el código que te compartimos.',
     codeLabel: 'Código de acceso',
-    submit: 'Entrar',
+    submit: 'Ingresar',
     wrongCode: 'Ese código no es correcto. Revísalo e inténtalo de nuevo.',
     emptyCode: 'Escribe el código que te compartimos.',
     tooManyAttempts: 'Hiciste demasiados intentos. Espera 10 minutos y vuelve a intentarlo.',

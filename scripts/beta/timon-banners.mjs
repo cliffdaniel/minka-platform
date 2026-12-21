@@ -7,7 +7,7 @@
 // and credit cover the corners) and the square discipline tile all show it whole and readable.
 // Writes imports/timon/files/events/<id>/runkay-banner.jpg (git-ignored), which the Timón import uses
 // as the cover. Usage: node scripts/beta/timon-banners.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -101,6 +101,23 @@ const RACES = [
   },
 ];
 
+/**
+ * Optional real photos from timon.pe (imports/timon/files/photos/photos.json, git-ignored):
+ * `{ "<race id>": "<file under files/photos>" }`. A race with one gets the photo behind its text.
+ */
+const photosFile = join(dir, "files/photos/photos.json");
+const photos = existsSync(photosFile)
+  ? JSON.parse(readFileSync(photosFile, "utf8"))
+  : {};
+const photoData = (id) => {
+  const file = photos[String(id)];
+  if (!file) return undefined;
+  const type = file.endsWith(".png") ? "png" : "jpeg";
+  return `data:image/${type};base64,${readFileSync(
+    join(dir, "files/photos", file)
+  ).toString("base64")}`;
+};
+
 const timon = JSON.parse(readFileSync(join(dir, "timon.json"), "utf8"));
 const byId = new Map(timon.events.map((event) => [event.timonEventId, event]));
 const now = Date.now();
@@ -140,6 +157,7 @@ const scenes = {
 };
 
 const html = (race, event) => {
+  const photo = photoData(race.id);
   const day = dayLabel(event.date, event.startTime);
   const cta = day.past ? "Ver en Runkay" : "Inscríbete en Runkay";
   return `<!doctype html><html lang="es-PE"><head><meta charset="utf-8"><style>
@@ -150,6 +168,9 @@ const html = (race, event) => {
 body { width:1600px; height:900px; font-family:Geist, sans-serif; color:var(--ink); overflow:hidden;
   background: linear-gradient(180deg, #FFE7B8 0%, #FFA982 100%); position:relative; }
 svg.art { position:absolute; inset:0; }
+img.photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.scrim { position:absolute; inset:0; background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(20,35,28,.62) 0%, rgba(20,35,28,.38) 60%, rgba(20,35,28,.12) 100%); }
+body.has-photo h1 { color:var(--canvas); text-shadow:0 4px 24px rgba(0,0,0,.45); }
 .safe { position:absolute; left:400px; top:240px; width:800px; height:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; }
 .top { display:flex; align-items:center; gap:16px; }
 .logo { width:84px; height:84px; border-radius:50%; background:var(--canvas); padding:6px; box-shadow:0 10px 30px rgba(20,35,28,.2); }
@@ -165,13 +186,17 @@ h1 { white-space:nowrap; font-size:${Math.min(
 .price { background:var(--lime); color:var(--ink); font-weight:800; font-size:48px; padding:6px 24px; border-radius:18px; letter-spacing:-.02em; white-space:nowrap; }
 .cta { background:var(--brand); color:var(--canvas); font-weight:700; font-size:38px; padding:14px 32px; border-radius:999px; box-shadow:0 14px 34px rgba(20,35,28,.3); white-space:nowrap; }
 .cta::after { content:' →'; }
-</style></head><body>
-<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+</style></head><body class="${photo ? "has-photo" : ""}">
+${
+  photo
+    ? `<img class="photo" src="${photo}" alt=""><div class="scrim"></div>`
+    : `<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
   <circle cx="1300" cy="300" r="190" fill="#FFF6E4"/>
   ${scenes[race.scene]}
   <path d="M260 860 C 520 760 760 820 980 700 S 1300 640 1420 560" fill="none" stroke="#FFFBF2" stroke-width="7" stroke-dasharray="2 22" stroke-linecap="round"/>
   <circle cx="1420" cy="560" r="14" fill="#FFFBF2"/><circle cx="1420" cy="560" r="8" fill="var(--coral)"/>
-</svg>
+</svg>`
+}
 <div class="safe">
   <div class="top"><div class="logo"><img src="data:image/png;base64,${logo}" alt=""></div><span class="kicker"><b>●</b> ${[
     ...new Set(race.distances.map((d) => d.split(" ")[0])),
