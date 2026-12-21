@@ -2,13 +2,15 @@
 
 Everything in this folder except this README is ignored by Git. The platform repository is public:
 **never commit photos, logos, snapshots or anyone's personal data.** The owner fills this folder by
-hand; the agent never downloads photos or logos from social networks or websites.
+hand; the agent never downloads runner photos; it downloads only the event cover from the official
+site, with credit, and never logos or anything from social networks.
 
 ```text
 imports/peru-trail-series/
 ├── README.md                      ← this file (the only one in Git)
 ├── events.json                    ← written by the import script (snapshot of the public pages)
 ├── cache/                         ← HTML cache of perutrailseries.pe (one request every 2 s)
+│   └── covers/                    ← each race page's main image, downloaded by the import
 ├── logo.png                       ← optional: Perú Trail Series' logo, only if they gave it to you
 ├── demo-yape-qr.png               ← optional: the QR of YOUR test Yape (never Perú Trail Series' Yape)
 └── photos/
@@ -32,11 +34,19 @@ scripts/beta/import-peru-trail-series.sh --apply     # creates or updates; safe 
 scripts/beta/import-peru-trail-series.sh --offline   # only the cached pages, no request to the site
 ```
 
-It reads the public pages of perutrailseries.pe (home, the four race pages, the regulation and the
-waiver), caches them in `cache/` and writes the extracted facts to `events.json`. It never signs in,
-sends a form, or imports participants, results or payment data. If `logo.png` is here, it becomes the
-organizer's logo; otherwise the profile keeps its initials. Running it again updates only the fields
-the import owns: prices, categories, extra distances or a cancellation made in the app stay.
+It reads the public pages of perutrailseries.pe (home, the four race pages, the regulation, the
+waiver and the historic results page), caches them in `cache/` and writes the extracted facts to
+`events.json`. It never signs in, sends a form, or imports participants or payment data. If
+`logo.png` is here, it becomes the organizer's logo; otherwise the profile keeps its initials.
+Running it again updates only the fields the import owns: prices, categories, extra distances or a
+cancellation made in the app stay.
+
+- **Covers:** the main image of each race page (full size, from `perutrailseries.pe/wp-content/uploads/`)
+  goes to `cache/covers/` and becomes the event cover with the credit «Foto: Perú Trail Series», in the
+  beta bucket like the other imported covers (JPEG up to 512 KB, no metadata). Delete a file in
+  `cache/covers/` to download it again.
+- **Results:** the site publishes no per-race results (only championship points tables), so none are
+  imported; the dry run says so, and warns if per-race result pages appear.
 
 ## Photos
 
