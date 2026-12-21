@@ -611,7 +611,7 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 ## Private beta gate (Web and Backend, beta-launch block B)
 
 - **Switch:** `RUNKAY_BETA_MODE=true` with `RUNKAY_BETA_ACCESS_CODE` (8 to 64 characters; required with the beta on, or neither app starts in production). Rules and Spanish copy in `@runkay/rules` (`beta.ts`), including `BRAND_NAME`, the single place for the product name.
-- **Gate page** (`/beta`, `BetaGateView`): Runkay's logo, «Beta privada de Runkay. Ingresa el código que te compartimos.», the field «Código de acceso» and «Entrar». Every page, public ones included, redirects there once per browser (`runkay-web/proxy.ts`) and returns to where the person was going. The cookie `runkay_beta` is httpOnly, signed (HMAC-SHA256 with a key from `RUNKAY_PROXY_KEY` and the code) and lasts 30 days; changing the code signs everyone out. Wrong code, empty code and too many tries each have their message.
+- **Gate page** (`/beta`, `BetaGateView`): Runkay's logo with Wiku beside it, «Beta privada de Runkay. Ingresa el código que te compartimos.», the field «Código de acceso» and «Entrar». Every page, public ones included, redirects there once per browser (`runkay-web/proxy.ts`) and returns to where the person was going. The cookie `runkay_beta` is httpOnly, signed (HMAC-SHA256 with a key from `RUNKAY_PROXY_KEY` and the code) and lasts 30 days; changing the code signs everyone out. Wrong code, empty code and too many tries each have their message.
 - **Limits:** the API checks the code (`POST /api/beta-access`) in constant time, 10 tries per IP every 10 minutes.
 - **API closed to the outside:** with the beta on, the API answers only the web server (`X-Runkay-Proxy-Key`), except `GET /api/health`. The browser loads logos and watermarked photos through the web (`/media/...`).
 - **No indexing:** `robots.txt` disallows everything, every page has `noindex` (metadata and `X-Robots-Tag`).
@@ -771,6 +771,14 @@ Off until the owner buys the domain (decision J2): without `RUNKAY_BRAND_ROOT_DO
 - **E-mails:** signed «Runkay»; the sender name comes from `RUNKAY_MAIL_FROM`. Downloaded files are named `runkay-…` (`.ics`, photos, CSV exports).
 - **Versions:** `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` are `2026-12-20` (their texts name the product): every account accepts the terms again.
 - **Guards:** a test in web (`src/presentation/brand-name.test.ts`), mobile (`__tests__/brand-name.test.ts`) and backend (`src/shared/user-facing-brand.spec.ts`) fails if «Minka» appears in user-facing strings, and the same tests plus `packages/rules/src/internal-name.test.ts` (platform files) fail on any «minka», in any case, in code, config or docs outside an allow-list (file and pattern) that mirrors section 3 of `docs/rename-internal-runkay/INSTRUCTIONS.md`.
+
+## Wiku on product screens (Web and Mobile, approved on 2026-12-20)
+
+Wiku the vicuña (`Mascot`, Design System `Foundations/Illustrations`) appears only in these three places, always as a static decoration (`decorative`: hidden from screen readers, no animation) and small enough to keep the main action above the fold on a 390 px phone:
+
+- **Beta gate** (`/beta`, `BetaGateView`): Wiku (72 px tall) next to Runkay's logo, above the title and the «Código de acceso» field.
+- **404 page** (`runkay-web/app/not-found.tsx`): any unknown address and every page that is a 404 (an unpublished event, a hidden brand…) answer HTTP 404 inside the public site's header and footer, with Wiku slightly tilted «as if lost», «No encontramos esta página», «Puede que el enlace esté mal escrito o que la página ya no exista.» and the primary button «Volver al inicio» (`/`; on a brand subdomain, the root site's home, like the header and footer). `noindex`.
+- **End of registration:** there is no separate success screen; every sign-up (e-mail, social network, phone) lands on the welcome, the first screen that confirms the account. Wiku celebrates in its header next to «¡Bienvenido a Runkay!» and «Tres pasos y tus inscripciones se llenan solas.»: web `/dashboard/bienvenida`, mobile `WelcomeScreen`.
 
 ## Endpoints
 
