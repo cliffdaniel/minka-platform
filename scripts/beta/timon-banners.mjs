@@ -2,8 +2,9 @@
 // Draws Runkay's own banner for each published Timón race (owner, December 20, 2026: Timón takes
 // registrations in Runkay, and its flyers are redesigned for Runkay's pages). The facts are the ones
 // timon.pe publishes (imports/timon/timon.json); the art is Runkay's illustrated landscape with the
-// design system's colors and Geist. Everything that matters stays inside a central band (x 230–1370,
-// y 236–664), so both the event page's wide hero (about 3.4:1) and a 4:3 card keep it whole.
+// design system's colors and Geist. Everything that matters is centered in x 400–1200, y 240–660 and
+// set large: the event page's wide hero (about 3.4:1), the small event card (its date badge, discipline
+// and credit cover the corners) and the square discipline tile all show it whole and readable.
 // Writes imports/timon/files/events/<id>/runkay-banner.jpg (git-ignored), which the Timón import uses
 // as the cover. Usage: node scripts/beta/timon-banners.mjs
 import { readFileSync, writeFileSync } from "node:fs";
@@ -80,7 +81,7 @@ const RACES = [
   },
   {
     id: 32,
-    title: "Miculla Trail Internacional",
+    title: "Miculla Trail",
     tag: "Trail running",
     distances: ["8.8K"],
     price: "S/ 30",
@@ -149,24 +150,20 @@ const html = (race, event) => {
 body { width:1600px; height:900px; font-family:Geist, sans-serif; color:var(--ink); overflow:hidden;
   background: linear-gradient(180deg, #FFE7B8 0%, #FFA982 100%); position:relative; }
 svg.art { position:absolute; inset:0; }
-.safe { position:absolute; left:230px; top:236px; width:1140px; height:428px; display:flex; justify-content:space-between; gap:40px; }
-.info { display:flex; flex-direction:column; justify-content:center; gap:14px; max-width:830px; }
-.kicker { align-self:flex-start; display:inline-flex; gap:12px; align-items:center; background:rgba(255,251,242,.94); padding:10px 20px; border-radius:999px; font-weight:700; font-size:22px; letter-spacing:.04em; text-transform:uppercase; }
-.kicker b { color:var(--coral); }
-h1 { font-size:${
-    race.title.length > 20 ? 72 : 88
-  }px; line-height:.95; letter-spacing:-.035em; font-weight:800; }
-.meta { display:flex; flex-wrap:wrap; gap:12px; }
-.when { background:var(--ink); color:var(--canvas); padding:10px 18px; border-radius:14px; font-size:26px; font-weight:600; }
-.where { background:rgba(255,251,242,.94); padding:10px 18px; border-radius:14px; font-size:26px; font-weight:600; }
-.chips { display:flex; flex-wrap:wrap; gap:10px; }
-.chip { background:var(--canvas); border-radius:999px; padding:10px 22px; font-size:28px; font-weight:700; box-shadow:0 6px 18px rgba(20,35,28,.15); }
-.buy { display:flex; flex-direction:column; align-items:flex-end; justify-content:space-between; }
-.logo { width:112px; height:112px; border-radius:26px; background:var(--canvas); padding:10px; box-shadow:0 10px 30px rgba(20,35,28,.18); }
+.safe { position:absolute; left:400px; top:240px; width:800px; height:420px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; text-align:center; }
+.top { display:flex; align-items:center; gap:16px; }
+.logo { width:84px; height:84px; border-radius:50%; background:var(--canvas); padding:6px; box-shadow:0 10px 30px rgba(20,35,28,.2); }
 .logo img { width:100%; height:100%; object-fit:contain; }
-.deal { display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
-.price { background:var(--lime); color:var(--ink); font-weight:800; font-size:44px; padding:8px 24px; border-radius:18px; letter-spacing:-.02em; }
-.cta { background:var(--brand); color:var(--canvas); font-weight:700; font-size:32px; padding:18px 30px; border-radius:999px; box-shadow:0 14px 34px rgba(20,35,28,.3); white-space:nowrap; }
+.kicker { display:inline-flex; gap:10px; align-items:center; background:rgba(255,251,242,.95); padding:10px 22px; border-radius:999px; font-weight:700; font-size:26px; letter-spacing:.04em; text-transform:uppercase; }
+.kicker b { color:var(--coral); }
+h1 { white-space:nowrap; font-size:${Math.min(
+    116,
+    Math.floor(1560 / race.title.length)
+  )}px; line-height:.92; letter-spacing:-.04em; font-weight:800; text-shadow:0 2px 0 rgba(255,251,242,.6); }
+.when { background:var(--ink); color:var(--canvas); padding:10px 22px; border-radius:16px; font-size:34px; font-weight:700; }
+.deal { display:flex; align-items:center; gap:14px; }
+.price { background:var(--lime); color:var(--ink); font-weight:800; font-size:48px; padding:6px 24px; border-radius:18px; letter-spacing:-.02em; white-space:nowrap; }
+.cta { background:var(--brand); color:var(--canvas); font-weight:700; font-size:38px; padding:14px 32px; border-radius:999px; box-shadow:0 14px 34px rgba(20,35,28,.3); white-space:nowrap; }
 .cta::after { content:' →'; }
 </style></head><body>
 <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -176,22 +173,14 @@ h1 { font-size:${
   <circle cx="1420" cy="560" r="14" fill="#FFFBF2"/><circle cx="1420" cy="560" r="8" fill="var(--coral)"/>
 </svg>
 <div class="safe">
-  <div class="info">
-    <span class="kicker"><b>●</b> ${race.tag} · ${race.city}</span>
-    <h1>${race.title}</h1>
-    <div class="meta"><span class="when">${
-      day.text
-    }</span><span class="where">${race.place}</span></div>
-    <div class="chips">${race.distances
-      .map((d) => `<span class="chip">${d}</span>`)
-      .join("")}</div>
-  </div>
-  <div class="buy">
-    <div class="logo"><img src="data:image/png;base64,${logo}" alt=""></div>
-    <div class="deal">${
-      day.past ? "" : `<span class="price">${race.price}</span>`
-    }<span class="cta">${cta}</span></div>
-  </div>
+  <div class="top"><div class="logo"><img src="data:image/png;base64,${logo}" alt=""></div><span class="kicker"><b>●</b> ${[
+    ...new Set(race.distances.map((d) => d.split(" ")[0])),
+  ].join(" · ")} · ${race.city}</span></div>
+  <h1>${race.title}</h1>
+  <span class="when">${day.text}</span>
+  <div class="deal">${
+    day.past ? "" : `<span class="price">${race.price}</span>`
+  }<span class="cta">${cta}</span></div>
 </div></body></html>`;
 };
 
