@@ -30,7 +30,7 @@ try {
       await page.screenshot({ path: join(out, `gate-${label}.png`), fullPage: true });
       if (!code) throw new Error('RUNKAY_BETA_CODE is missing');
       await page.getByLabel('Código de acceso').fill(code);
-      await page.getByRole('button', { name: 'Entrar' }).click();
+      await page.getByRole('button', { name: 'Ingresar' }).click();
       await page.waitForURL((url) => !url.pathname.startsWith('/beta'));
     }
     const email = process.env.RUNKAY_SCREENSHOT_EMAIL;
@@ -38,7 +38,7 @@ try {
       await page.goto(`${web}/login`);
       await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
       await page.getByLabel('Contraseña', { exact: true }).fill(process.env.RUNKAY_SCREENSHOT_PASSWORD ?? '');
-      await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+      await page.getByRole('button', { name: 'Ingresar', exact: true }).click();
       await page.waitForURL((url) => !url.pathname.startsWith('/login'));
       await page.waitForLoadState('networkidle');
       if (await page.getByRole('heading', { name: 'Términos y privacidad', level: 1 }).count()) {
