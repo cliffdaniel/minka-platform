@@ -1,5 +1,5 @@
 ---
-description: After runkay-logo-mascot, remove «minka» from internal names too (GitHub repos, folders, packages, variables, Docker, code and docs), keeping data and the running beta intact
+description: After runkay-logo-mascot, remove the product's previous name from internal names too (GitHub repos, folders, packages, variables, Docker, code and docs), keeping data and the running beta intact
 ---
 
 Run the work in `docs/rename-internal-runkay/INSTRUCTIONS.md` from start to finish.

@@ -1,6 +1,6 @@
 # @runkay/rules
 
-Reglas compartidas de Runkay (antes Minka). Las importan la API (`runkay-backend`), web (`runkay-web`) y mobile (`runkay-mobile`), así validan y responden exactamente igual.
+Reglas compartidas de Runkay. Las importan la API (`runkay-backend`), web (`runkay-web`) y mobile (`runkay-mobile`), así validan y responden exactamente igual.
 
 - **Contacto del organizador:**
   - RUC (prefijo de SUNAT y dígito verificador);

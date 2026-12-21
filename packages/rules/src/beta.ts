@@ -12,11 +12,6 @@ export const BETA_ACCESS_CODE_ENV = 'RUNKAY_BETA_ACCESS_CODE';
 /** The gate's httpOnly cookie, signed by the web server. */
 export const BETA_ACCESS_COOKIE = 'runkay_beta';
 
-/**
- * The cookie's name before the internal rename. For one release the web still accepts it (and
- * replaces it with the new one), so nobody has to type the code again (docs/HANDOFF.md).
- */
-export const LEGACY_BETA_ACCESS_COOKIE = 'minka_beta';
 export const BETA_ACCESS_DAYS = 30;
 
 /** Wrong or right, each try counts: at most 10 per IP every 10 minutes. */

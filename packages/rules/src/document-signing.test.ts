@@ -59,7 +59,6 @@ describe('document signing', () => {
         );
         assert.equal(deviceSummary('RunkayApp (Android 14)'), 'App de Runkay en Android');
         assert.equal(deviceSummary('RunkayApp (iPhone; iOS 18.1)'), 'App de Runkay en iOS');
-        assert.equal(deviceSummary('MinkaApp (Android 14)'), 'App de Runkay en Android');
         assert.equal(deviceSummary(undefined), 'Desconocido');
     });
 });

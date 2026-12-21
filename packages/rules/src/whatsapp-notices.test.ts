@@ -35,16 +35,16 @@ import {
 const link = 'https://beta.example.com/dashboard/inscripciones';
 
 describe('WhatsApp notice templates', () => {
-    it('names each template <prefix>_<kind>, minka_ until Meta approves the runkay_ copies', () => {
+    it('names each template <prefix>_<kind>, runkay_ by default', () => {
         assert.deepEqual(
             WHATSAPP_NOTICE_KINDS.map((kind) => whatsappNoticeTemplate(kind)),
             [
-                'minka_registration_received',
-                'minka_payment_confirmed',
-                'minka_payment_rejected',
-                'minka_documents_pending',
-                'minka_event_reminder',
-                'minka_photos_ready',
+                'runkay_registration_received',
+                'runkay_payment_confirmed',
+                'runkay_payment_rejected',
+                'runkay_documents_pending',
+                'runkay_event_reminder',
+                'runkay_photos_ready',
             ],
         );
         assert.equal(isWhatsAppNoticeKind('photos_ready'), true);
@@ -55,15 +55,15 @@ describe('WhatsApp notice templates', () => {
 
     it('reads the template prefix from RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX', () => {
         assert.equal(WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV, 'RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX');
-        assert.equal(DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX, 'minka');
-        assert.equal(whatsappNoticeTemplatePrefix({}), 'minka');
-        assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: ' runkay ' }), 'runkay');
-        assert.equal(whatsappNoticeTemplate('photos_ready', whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'runkay' })), 'runkay_photos_ready');
+        assert.equal(DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX, 'runkay');
+        assert.equal(whatsappNoticeTemplatePrefix({}), 'runkay');
+        assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: ' aprobadas ' }), 'aprobadas');
+        assert.equal(whatsappNoticeTemplate('photos_ready', whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'aprobadas' })), 'aprobadas_photos_ready');
         assert.equal(whatsappNoticeTemplatePrefixProblem({}), null);
         assert.equal(whatsappNoticeTemplatePrefixProblem({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'runkay' }), null);
         for (const bad of ['Runkay', 'runkay_', 'run-kay', 'runkay__x', 'a'.repeat(41)]) {
             assert.match(whatsappNoticeTemplatePrefixProblem({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }) ?? '', /^RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: /);
-            assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }), 'minka');
+            assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }), 'runkay');
         }
     });
 

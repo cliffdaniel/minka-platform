@@ -1,24 +1,20 @@
 # WhatsApp notice templates (Meta)
 
-These are the six **utility** templates Runkay sends as WhatsApp notices (beta-launch block G). On 2026-12-18 the agent submitted them, with the sign-in code template `minka_codigo` (authentication, «Copiar código», 10 minutes), through the Graph API to the beta's WhatsApp account. To submit them again by hand, follow the steps below.
+These are the six **utility** templates Runkay sends as WhatsApp notices (beta-launch block G). On 2026-12-18 the agent submitted them, with the sign-in code template (authentication, «Copiar código», 10 minutes), through the Graph API to the beta's WhatsApp account. To submit them again by hand, follow the steps below.
 
 ## Rename to Runkay (2026-12-20)
 
-The product is now called **Runkay** (formerly Minka), so the bodies below say «Runkay», including the closing line «Gracias, el equipo de Runkay.».
+The product is now called **Runkay**, so the bodies below say «Runkay», including the closing line «Gracias, el equipo de Runkay.».
 
-- **Meta must approve the new texts again.** The six templates approved on 2026-12-18 still say «Minka». Edit each one in WhatsApp Manager (same name, same category, same variables and examples) and paste the new body; Meta reviews an edited template again. Meta limits how often an approved template can be edited, so edit each one once, with the final text.
-- **The code keeps the approved names** (`minka_registration_received`, `minka_payment_confirmed`, `minka_payment_rejected`, `minka_documents_pending`, `minka_event_reminder`, `minka_photos_ready` and `minka_codigo`). Names are internal and changing them would mean new templates and a code change. Until Meta approves the edited bodies, people keep receiving the approved «Minka» text.
-- `minka_codigo` is an **authentication** template: Meta writes its body («<código> es tu código de verificación…»), so it has no product name to change.
+- **Meta must approve new templates.** The templates approved on 2026-12-18 carry the product's previous name in their names and bodies, and an approved template cannot be renamed. So the beta moves to new `runkay_*` templates (next section).
+- `runkay_codigo` is an **authentication** template: Meta writes its body («<código> es tu código de verificación…»), so it has no product name.
 
-## Internal rename: `runkay_*` copies (2026-12-20)
+## Template names: `runkay_*` (2026-12-20)
 
-The internal rename removes «minka» from names too, but an approved template cannot be renamed. So:
-
-- **Create seven new templates** with the same category, language, body, variables and examples as below, named `runkay_registration_received`, `runkay_payment_confirmed`, `runkay_payment_rejected`, `runkay_documents_pending`, `runkay_event_reminder`, `runkay_photos_ready` (utility) and `runkay_codigo` (authentication, «Copiar código», 10 minutes, like `minka_codigo`). Use the «Runkay» bodies of this file.
-  - **Submitted on 2026-12-20** through the Graph API, copied from the approved `minka_*` templates with «Minka» replaced by «Runkay». Meta's automatic check rejected `runkay_payment_confirmed` as `INCORRECT_CATEGORY` twice, so it was resubmitted with this body, same variables in the same order: «Hola {{1}}, {{2}} confirmó tu pago de inscripción para {{3}}. Detalle de tu inscripción: {{4}}» plus the fixed closing line. The other six use the bodies below unchanged.
-- **The code reads the names from configuration:** the six notices use `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` (`<prefix>_<kind>`, default `minka`) and the sign-in code uses `RUNKAY_META_WA_TEMPLATE` (the beta has `minka_codigo`). Once Meta approves all seven, set `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX=runkay` and `RUNKAY_META_WA_TEMPLATE=runkay_codigo` on the API: no code change.
-- **Keep the `minka_*` templates** until then (they are what the beta sends today); delete them in WhatsApp Manager only after the switch, if at all.
-- The headings below keep the `minka_*` names that are approved and in use; for each copy replace `minka_` with `runkay_`.
+- **Seven templates** with the category, language, body, variables and examples below: `runkay_registration_received`, `runkay_payment_confirmed`, `runkay_payment_rejected`, `runkay_documents_pending`, `runkay_event_reminder`, `runkay_photos_ready` (utility) and `runkay_codigo` (authentication, «Copiar código», 10 minutes).
+  - **Submitted on 2026-12-20** through the Graph API, copied from the approved templates with the product name replaced by «Runkay». Meta's automatic check rejected `runkay_payment_confirmed` as `INCORRECT_CATEGORY` twice, so it was resubmitted with this body, same variables in the same order: «Hola {{1}}, {{2}} confirmó tu pago de inscripción para {{3}}. Detalle de tu inscripción: {{4}}» plus the fixed closing line. The other six use the bodies below unchanged.
+- **The code reads the names from configuration:** the six notices use `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` (`<prefix>_<kind>`, default `runkay`) and the sign-in code uses `RUNKAY_META_WA_TEMPLATE` (default `runkay_codigo`). Until Meta approves the `runkay_*` templates, the owner's local `.env.beta` sets `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` and `RUNKAY_META_WA_TEMPLATE` to the names of the templates Meta already approved, and `scripts/beta/api-env.py` passes both to the server. Once Meta approves, remove both lines from `.env.beta` and redeploy the API: no code change.
+- **Keep the templates Meta already approved** until then (they are what the beta sends today); delete them in WhatsApp Manager only after the switch, if at all.
 
 How to submit each one:
 
@@ -40,7 +36,7 @@ The variables must keep this order. The backend fills them in this order, and a 
 
 ## 1. Registration received, how to pay
 
-- **Name:** `minka_registration_received`
+- **Name:** `runkay_registration_received`
 - **When:** an order with a price is created and the organizer has a Yape. **To:** the account that paid.
 - **Body:**
 
@@ -56,7 +52,7 @@ The variables must keep this order. The backend fills them in this order, and a 
 
 ## 2. Payment confirmed, kit QR ready
 
-- **Name:** `minka_payment_confirmed`
+- **Name:** `runkay_payment_confirmed`
 - **When:** the organizer confirms the payment. **To:** the account that paid.
 - **Body:**
 
@@ -72,7 +68,7 @@ The variables must keep this order. The backend fills them in this order, and a 
 
 ## 3. Payment rejected, with reason
 
-- **Name:** `minka_payment_rejected`
+- **Name:** `runkay_payment_rejected`
 - **When:** the organizer rejects the payment. **To:** the account that paid.
 - **Body:**
 
@@ -89,7 +85,7 @@ The variables must keep this order. The backend fills them in this order, and a 
 
 ## 4. Documents pending
 
-- **Name:** `minka_documents_pending`
+- **Name:** `runkay_documents_pending`
 - **When:** 3 days before the event, if signatures are missing on a paid or in-review order. **To:** whoever has to sign (the adult participant with an account, or the guardian of a minor).
 - **Body:**
 
@@ -105,7 +101,7 @@ The variables must keep this order. The backend fills them in this order, and a 
 
 ## 5. Event reminder with kit pickup
 
-- **Name:** `minka_event_reminder`
+- **Name:** `runkay_event_reminder`
 - **When:** the day before the event (not on the same day: the text says «mañana»). **To:** the account that paid, and the accounts that claimed or received a spot.
 - **Body:**
 
@@ -123,7 +119,7 @@ When the organizer did not write kit pickup details, `{{3}}` reads «revisa los 
 
 ## 6. Your photos are ready
 
-- **Name:** `minka_photos_ready`
+- **Name:** `runkay_photos_ready`
 - **When:** an album of an event you ran is published. **To:** adults only, by their own confirmed registration. Never about minors.
 - **Body:**
 

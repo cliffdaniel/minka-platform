@@ -57,7 +57,7 @@ export const RESERVED_BRAND_SLUGS: readonly string[] = [
     'www', 'api', 'admin', 'app', 'beta', 'mail', 'email', 'smtp', 'static', 'media', 'img', 'images',
     'marcas', 'marca', 'eventos', 'evento', 'organizadores', 'circuitos', 'deportistas', 'fotografos',
     'dashboard', 'panel', 'cdn', 'assets', 'files', 'staging', 'stage', 'dev', 'test', 'demo', 'preview',
-    'help', 'ayuda', 'soporte', 'support', 'status', 'docs', 'blog', 'login', 'auth', 'cuenta', 'minka', 'runkay',
+    'help', 'ayuda', 'soporte', 'support', 'status', 'docs', 'blog', 'login', 'auth', 'cuenta', 'runkay',
     'manage', 'nueva', 'nuevo', 'health', 'ftp', 'ns1', 'ns2',
 ];
 

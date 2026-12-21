@@ -1,8 +1,7 @@
 # Verificación de cada pull request: lint, tipos, pruebas y build de backend, web y mobile (sin
 # emulador), más los e2e del backend contra un PostgreSQL propio. No despliega nada.
 #
-# Los submódulos son privados: el checkout usa el secreto RUNKAY_SUBMODULES_TOKEN (o, mientras no exista,
-# el anterior MINKA_SUBMODULES_TOKEN), un token de GitHub
+# Los submódulos son privados: el checkout usa el secreto RUNKAY_SUBMODULES_TOKEN, un token de GitHub
 # de solo lectura sobre runkay-backend, runkay-web y runkay-mobile (ver docs/despliegue.md).
 name: CI
 
@@ -31,7 +30,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
-          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN || secrets.MINKA_SUBMODULES_TOKEN }}
+          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN }}
           persist-credentials: false
 
       - uses: actions/setup-node@v5
@@ -87,7 +86,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           submodules: recursive
-          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN || secrets.MINKA_SUBMODULES_TOKEN }}
+          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN }}
           persist-credentials: false
 
       - uses: actions/setup-node@v5

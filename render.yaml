@@ -82,8 +82,9 @@ services:
         value: "200"
       - key: RUNKAY_WHATSAPP_NOTICE_COST_PEN
         value: "0.10"
-      # Empty means minka, the six notice templates Meta approved; set it to runkay in .env.beta once
-      # Meta approves the runkay_* copies (docs/beta-launch/whatsapp-templates.md), like RUNKAY_META_WA_TEMPLATE.
+      # Empty means runkay (runkay_registration_received…), like RUNKAY_META_WA_TEMPLATE's runkay_codigo.
+      # Until Meta approves the runkay_* templates (docs/beta-launch/whatsapp-templates.md), .env.beta
+      # sets both to the templates Meta already approved; scripts/beta/api-env.py passes them on.
       - key: RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX
         sync: false
       - key: RUNKAY_BIB_READER
@@ -99,8 +100,8 @@ services:
         sync: false
       - key: REKOGNITION_SECRET_ACCESS_KEY
         sync: false
-      # Names the Rekognition collections that already exist: it keeps «minka» (rename-internal-runkay section 3).
+      # Prefix of the Rekognition collections (runkay-beta-album-<id>). Face search is off in the beta.
       - key: RUNKAY_FACE_COLLECTION_PREFIX
-        value: minka-beta
+        value: runkay-beta
       - key: RUNKAY_PAYMENT_PROOF_READER
         value: tesseract

@@ -85,7 +85,7 @@ Write `docs/beta-launch/OWNER_SETUP.md` in English, with one short section per s
 
 | Piece | Default | Notes |
 | --- | --- | --- |
-| Web | **Vercel**, `minka-beta.vercel.app` or similar | The Hobby plan is for non-commercial use. Fine for a private demo; switch to Pro before any public or paid use. |
+| Web | **Vercel**, `runkay-beta.vercel.app` or similar | The Hobby plan is for non-commercial use. Fine for a private demo; switch to Pro before any public or paid use. |
 | API | **Render** web service from `runkay-backend/Dockerfile` (or Railway or Fly.io) | Free instances sleep and have little memory. The photo worker and OCR need a small paid instance. Document the plan and its monthly price. |
 | Database | **Neon** PostgreSQL 16, free plan | Separate `beta` database. Daily backup script as in `docs/despliegue.md`. |
 | Files and photos | **Cloudflare R2** (S3-compatible, `S3_ENDPOINT`), private bucket | Estimate size from the number of photos; R2 has no download fees. |
@@ -273,7 +273,7 @@ When closing each block, record:
 
 ### Block C, Perú Trail Series organizer and events (2026-12-17)
 
-- **What:** `scripts/beta/import-peru-trail-series.sh` (platform) runs `npm run beta:import-pts` (backend, `src/scripts/beta/`): dry run by default, `--apply`, `--offline`. It reads the public pages (home, the four race pages, regulation, waiver) with the user agent `MinkaBetaImporter/1.0` and 2 s between requests, caches them in `imports/peru-trail-series/cache/`, and writes the extracted facts to `events.json` (both ignored by Git). It creates the organizer «Perú Trail Series» (account from `BETA_PTS_ORGANIZER_EMAIL`, password from `BETA_DEMO_PASSWORD` only when the account is new; an existing account keeps its role check, password, legal name and contact email), its profile (description, city Lima, website, WhatsApp, Instagram, Facebook, TikTok; YouTube in the description because the profile has no YouTube field; logo only from `logo.png`; no Yape) and the four 2026 events, published and in the past, with «Evento realizado el …», place, distances, start times and kit pickup where the page lists them, age limits from the regulation (2K Kids 5 to 13 and marked as including minors; 6–9 km from 14 and 10–14 km from 17, also marked as including minors; 20 km and up from 18), summaries of the regulation and the waiver written for Minka (the waiver page names a person with an ID number: it is linked, never copied) and links to the original pages. Migration `AddEventSourceKey1795594000000` (nullable `events.sourceKey` with a unique index): re-runs match on it and only rewrite the fields the import owns; prices, categories, extra distances and a cancellation made in the app stay. `seed:demo` also refuses a database with imported events. Web: an event description with several paragraphs now shows the first one under the title and the rest in «Sobre el evento», with clickable links.
+- **What:** `scripts/beta/import-peru-trail-series.sh` (platform) runs `npm run beta:import-pts` (backend, `src/scripts/beta/`): dry run by default, `--apply`, `--offline`. It reads the public pages (home, the four race pages, regulation, waiver) with the user agent `RunkayBetaImporter/1.0` and 2 s between requests, caches them in `imports/peru-trail-series/cache/`, and writes the extracted facts to `events.json` (both ignored by Git). It creates the organizer «Perú Trail Series» (account from `BETA_PTS_ORGANIZER_EMAIL`, password from `BETA_DEMO_PASSWORD` only when the account is new; an existing account keeps its role check, password, legal name and contact email), its profile (description, city Lima, website, WhatsApp, Instagram, Facebook, TikTok; YouTube in the description because the profile has no YouTube field; logo only from `logo.png`; no Yape) and the four 2026 events, published and in the past, with «Evento realizado el …», place, distances, start times and kit pickup where the page lists them, age limits from the regulation (2K Kids 5 to 13 and marked as including minors; 6–9 km from 14 and 10–14 km from 17, also marked as including minors; 20 km and up from 18), summaries of the regulation and the waiver written for Runkay (the waiver page names a person with an ID number: it is linked, never copied) and links to the original pages. Migration `AddEventSourceKey1795594000000` (nullable `events.sourceKey` with a unique index): re-runs match on it and only rewrite the fields the import owns; prices, categories, extra distances and a cancellation made in the app stay. `seed:demo` also refuses a database with imported events. Web: an event description with several paragraphs now shows the first one under the title and the rest in «Sobre el evento», with clickable links.
 - **Verification:** importer specs (24: parsers, plan, cache and wait between requests, dry run, idempotency, merge of the organizer's edits, profile fields kept, distance without age band); three runs against a local beta database (dry run, apply, apply again → all `unchanged`); `npm run verify` 14/14; backend e2e 83/83; `db:check` OK; stories 899/899; screenshots `c-event`, `c-organizer`, `c-events` at 390 and 1440 px; `/code-review`: three findings fixed (profile save cleared the legal name and contact email; a re-run replaced the organizer's modalities and status; a distance without an age band counted as adults only).
 - **Gaps (for COVERAGE.md):** the site shows no prices, so the modalities have none («Consultar con el organizador»); the pages of the first three races already describe their 2027 editions, so their distances come from those pages and they have no start times or kit pickup; events have no image field; the organizer profile has no YouTube field; no participants or results (decision B3).
 - **Pending (owner):** `.env.beta` with `BETA_DATABASE_URL`, `BETA_PTS_ORGANIZER_EMAIL` and `BETA_DEMO_PASSWORD`, then `scripts/beta/import-peru-trail-series.sh --apply`; optionally `imports/peru-trail-series/logo.png` if Perú Trail Series hands it over.
@@ -288,15 +288,15 @@ When closing each block, record:
 - **Verification:** rules 234; `npm run verify` 14/14; backend e2e 84/84 (new: confirming only high-confidence suggestions); `db:check` OK; stories 899/899; local runs with generated test images (not photos of people): dry run, apply, re-run all skipped, failed photo retried, bulk confirm leaving a 0.6 suggestion for review; screenshots `d-album-panel`, `d-gallery` at 390 and 1440 px; `/code-review`: three findings fixed (failed photos never retried, the cap checked only once, an image given back after Rekognition had billed it).
 - **Photo counts per event:** 0 in all four (empty folder).
 
-### Block E, watermark per album and no more `minka.pe` (2026-12-17)
+### Block E, watermark per album and no more placeholder domain (2026-12-17)
 
-- **Merged:** [minka-backend#28](https://github.com/cliffdaniel/minka-backend/pull/28) (`26b777c0`), [minka-web#37](https://github.com/cliffdaniel/minka-web/pull/37) (`41803f0`), [minka-mobile#8](https://github.com/cliffdaniel/minka-mobile/pull/8) (`9e8affd`; tag `pre-beta-launch` on `53279af` before it), and the platform PR of this block. Nothing deployed.
+- **Merged:** [runkay-backend#28](https://github.com/jdanielarenasv/runkay-backend/pull/28) (`26b777c0`), [runkay-web#37](https://github.com/jdanielarenasv/runkay-web/pull/37) (`41803f0`), [runkay-mobile#8](https://github.com/jdanielarenasv/runkay-mobile/pull/8) (`9e8affd`; tag `pre-beta-launch` on `53279af` before it), and the platform PR of this block. Nothing deployed.
 - **What:**
   - **The watermark text per album.** It is optional, up to 80 characters, and set in «Texto de la marca de agua» on the album form, whose hint says what the watermark reads today. The default is «{organizer} · Foto: {photographer}», so the imported albums read «Perú Trail Series · Foto: Fotografía oficial Perú Trail Series» with nothing to set. It stays diagonal and repeated, as before. Previews and thumbnails carry it; originals never do.
-  - **Migration `AddAlbumWatermark1795596000000`.** It adds `photo_albums.watermarkText`, `photo_albums.watermarkApplied` and `album_photos.watermarkStale`, and marks every ready photo once so the old `minka.pe` previews are redone.
+  - **Migration `AddAlbumWatermark1795596000000`.** It adds `photo_albums.watermarkText`, `photo_albums.watermarkApplied` and `album_photos.watermarkStale`, and marks every ready photo once so the previews with the old placeholder domain are redone.
   - **Redoing the previews.** The queue redoes them from the stored original when the text changes, when the organizer or photographer is renamed (checked every 5 minutes) and for photos still in the queue at the change. It holds each photo with a lease, so a failed write is retried and two workers never write the same photo.
-  - **The super administrator's email.** It is `RUNKAY_ADMIN_EMAIL` (default `admin@runkay.test`; in the beta, the owner's `BETA_ADMIN_EMAIL`), and `render.yaml` has it with `sync: false`. On start, an old `admin@minka.pe` account moves to it.
-  - **`minka.pe` removed.** It is gone from the code, the examples and the docs, except the historical notes in HANDOFF and these instructions.
+  - **The super administrator's email.** It is `RUNKAY_ADMIN_EMAIL` (default `admin@runkay.test`; in the beta, the owner's `BETA_ADMIN_EMAIL`), and `render.yaml` has it with `sync: false`. On start, an account with the previous default admin address moved to it (that one-time move was removed in December 2026).
+  - **Placeholder domain removed.** The old placeholder domain is gone from the code, the examples and the docs.
 - **Verification:**
   - rules 236;
   - `npm run verify` 14/14 (backend 495, web 277, mobile 574);
@@ -305,12 +305,12 @@ When closing each block, record:
   - stories 899/899;
   - on the local beta, the migration and then the 5-minute check redid the 5 ready previews;
   - screenshots `e-gallery` and `e-album-settings` at 390 and 1440 px;
-  - `/code-review`: five findings fixed (a failed redo was lost, photos still in the queue kept the old text, renamed organizers or photographers were not redone, two workers could write the same photo, the old admin account could be taken over by whoever registers `minka.pe`).
+  - `/code-review`: five findings fixed (a failed redo was lost, photos still in the queue kept the old text, renamed organizers or photographers were not redone, two workers could write the same photo, the old admin account could be taken over by whoever registers the old placeholder domain).
 - **Photo counts per event:** still 0 in all four (empty folder).
 
 ### Block F, beta demo accounts and the demo event (2026-12-17)
 
-- **Merged:** [minka-backend#29](https://github.com/cliffdaniel/minka-backend/pull/29) (`b57a98df`), [minka-web#38](https://github.com/cliffdaniel/minka-web/pull/38) (`38d1405`) and the platform PR of this block. Nothing deployed.
+- **Merged:** [runkay-backend#29](https://github.com/jdanielarenasv/runkay-backend/pull/29) (`b57a98df`), [runkay-web#38](https://github.com/jdanielarenasv/runkay-web/pull/38) (`38d1405`) and the platform PR of this block. Nothing deployed.
 - **What:**
   - **`scripts/beta/seed-beta-demo.sh [--apply]`.** It is idempotent and a dry run by default. It reads the emails, phones, password and test Yape from `.env.beta`, creates the missing accounts (demo organizer, adult athlete, athlete-parent with two minors, parent who does not run with two minors), only checks the super admin, the Perú Trail Series organizer and the photographer, and never changes an existing account. Everyone is fictional, with `DEMO1001`–`DEMO1006` passports.
   - **«Evento de demostración».** It belongs to «Organizador de demostración», falls on the first Sunday at least 28 days ahead, and has 2K Kids (5 to 13), 5K (14 and up) and 10K (18 and up) with the owner's test Yape and a waiver to sign. An interrupted run adopts the untagged event, so a rerun never publishes a second one.
@@ -326,7 +326,7 @@ When closing each block, record:
 
 ### Block G, WhatsApp notices (2026-12-17)
 
-- **Merged:** [minka-backend#30](https://github.com/cliffdaniel/minka-backend/pull/30) (`cf3cc7dd`), [minka-web#39](https://github.com/cliffdaniel/minka-web/pull/39) (`81f9321`) and the platform PR of this block. Nothing deployed.
+- **Merged:** [runkay-backend#30](https://github.com/jdanielarenasv/runkay-backend/pull/30) (`cf3cc7dd`), [runkay-web#39](https://github.com/jdanielarenasv/runkay-web/pull/39) (`81f9321`) and the platform PR of this block. Nothing deployed.
 - **What:**
   - **Six utility notices** through the Meta adapter of the sign-in code:
     - registration received, only when the organizer has a Yape;
@@ -344,7 +344,7 @@ When closing each block, record:
     - logs carry the masked phone only;
     - it never blocks the action that caused it.
   - **Cap:** `RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT` (200), separate from the code cap. The rest wait for the next day, with one alert a day to the super admin.
-  - **Cost:** `RUNKAY_WHATSAPP_NOTICE_COST_PEN` (0.10). The super admin sees today's usage and the estimate in «Servicios que paga Minka».
+  - **Cost:** `RUNKAY_WHATSAPP_NOTICE_COST_PEN` (0.10). The super admin sees today's usage and the estimate in «Servicios que paga Runkay».
 - **Verification:**
   - `npm run verify` 14/14 (rules 248, backend 529, web 287, mobile 574);
   - backend e2e 94/94, with `test/whatsapp-notices.e2e-spec.ts`: opt-in on and off, the cap, idempotency, retries, no token or phone in logs, minors excluded, and the six triggers;
@@ -372,7 +372,7 @@ The agent uses the default until the owner answers in chat:
 | # | Decision | Default until answered |
 | --- | --- | --- |
 | B1 | Selfie search on Perú Trail Series events, which include a 2K kids race | Blocked, as the current rule says |
-| B2 | Use Rekognition to read bibs on imported photos (about US$0.001 per photo, paid by Minka, under the cap) | On, under the cap |
+| B2 | Use Rekognition to read bibs on imported photos (about US$0.001 per photo, paid by Runkay, under the cap) | On, under the cap |
 | B3 | Import real results or standings (real runners' names) | No |
 | B4 | Use a real upcoming Perú Trail Series event (Calango Infernal 2027) with their real Yape for the registration demo | No: a fictional demo event with the owner's test Yape |
 | B5 | Name the photographer (for example ProFocus) in the credit and the photographer profile | Generic «Fotografía oficial Perú Trail Series» |

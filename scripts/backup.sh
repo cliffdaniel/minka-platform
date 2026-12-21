@@ -2,7 +2,7 @@
 # Respaldo de Runkay: la base PostgreSQL (formato custom de pg_dump) y los archivos subidos (logos y fotos).
 #
 #   scripts/backup.sh [carpeta]          por defecto ./backups
-#   scripts/backup.sh --db-only [carpeta]  solo la base (por ejemplo, antes de scripts/rename-local-db.sh)
+#   scripts/backup.sh --db-only [carpeta]  solo la base
 #
 # De dónde lee:
 # - Base: el servicio «postgres» de Compose con POSTGRES_USER y POSTGRES_DB del .env. Con
@@ -13,8 +13,7 @@
 #   viven en el bucket y no se copian: el script lo avisa y el bucket se respalda aparte.
 #
 # Escribe runkay-db-<fecha>.dump, runkay-storage-<fecha>.tar.gz y sus sumas SHA-256, solo legibles por
-# quien los creó (los respaldos de antes del cambio de nombre interno se llaman minka-…: restore.sh
-# los acepta igual). No borra respaldos anteriores. Nunca imprime la URL ni contraseñas.
+# quien los creó. No borra respaldos anteriores. Nunca imprime la URL ni contraseñas.
 set -euo pipefail
 umask 077
 

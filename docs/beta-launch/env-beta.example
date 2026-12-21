@@ -4,7 +4,7 @@
 # The scripts load it with `source`: put a value with spaces between double quotes, e.g. KEY="Ana Pérez".
 
 # --- Hosting ---
-BETA_WEB_URL=https://minka-beta-cyan.vercel.app
+BETA_WEB_URL=https://runkay-beta.vercel.app
 BETA_API_URL=https://45-77-103-241.sslip.io
 # Optional: without it, the scripts use the Vercel CLI signed in on this computer.
 VERCEL_TOKEN=
@@ -23,7 +23,7 @@ RUNKAY_BETA_ACCESS_CODE=
 
 # --- Files and photos (Cloudflare R2) ---
 S3_ENDPOINT=https://<account id>.r2.cloudflarestorage.com
-S3_BUCKET=minka-beta
+S3_BUCKET=runkay-beta
 S3_REGION=auto
 S3_FORCE_PATH_STYLE=true
 S3_ACCESS_KEY_ID=
@@ -41,11 +41,15 @@ RUNKAY_MAIL_FROM=
 # --- WhatsApp (Meta Cloud API test number) ---
 RUNKAY_META_WA_TOKEN=
 RUNKAY_META_WA_PHONE_NUMBER_ID=
-# runkay_codigo once Meta approves that copy (whatsapp-templates.md, «Internal rename»).
-RUNKAY_META_WA_TEMPLATE=minka_codigo
+# Sign-in code template. Empty: runkay_codigo. Until Meta approves the runkay_* templates, set it to
+# the name of the sign-in template Meta already approved; remove the value once Meta approves.
+# scripts/beta/api-env.py passes it to the server.
+RUNKAY_META_WA_TEMPLATE=
 # Notices (block G) use the same token and number with the six templates in whatsapp-templates.md.
 RUNKAY_WHATSAPP_NOTICE_SENDER=meta
-# Prefix of the six notice templates: empty means minka (the approved ones); runkay after Meta approves the copies.
+# Prefix of the six notice templates. Empty: runkay. Until Meta approves the runkay_* templates, set it to
+# the prefix of the templates Meta already approved; remove the value once Meta approves.
+# scripts/beta/api-env.py passes it to the server.
 RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX=
 BETA_WHATSAPP_TEST_NUMBERS=
 

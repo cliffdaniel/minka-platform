@@ -95,6 +95,6 @@ describe('albums', () => {
     });
 
     it('never mentions a domain the product does not own', () => {
-        assert.doesNotMatch(watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }), /(minka|runkay)\.pe/);
+        assert.doesNotMatch(watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }), /runkay\.pe/);
     });
 });

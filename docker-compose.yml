@@ -198,15 +198,13 @@ services:
     networks:
       - runkay-network
 
-# The volumes keep the names they had before the internal rename (and before the folder is renamed,
-# which would change the compose project name): they hold the database and the uploaded files.
-# Before, a checkout's volumes were named after its folder: a clone in another folder sets
-# RUNKAY_VOLUME_PREFIX to that folder's name (docs/despliegue.md).
+# Fixed volume names, not derived from the checkout's folder: they hold the database and the uploaded
+# files. RUNKAY_VOLUME_PREFIX changes the prefix (docs/despliegue.md).
 volumes:
   postgres_data:
-    name: ${RUNKAY_VOLUME_PREFIX:-minka-platform}_postgres_data
+    name: ${RUNKAY_VOLUME_PREFIX:-runkay-platform}_postgres_data
   backend_storage:
-    name: ${RUNKAY_VOLUME_PREFIX:-minka-platform}_backend_storage
+    name: ${RUNKAY_VOLUME_PREFIX:-runkay-platform}_backend_storage
 
 networks:
   runkay-network:
