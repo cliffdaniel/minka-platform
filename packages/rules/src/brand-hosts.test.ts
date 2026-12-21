@@ -63,7 +63,7 @@ describe('brand hosts', () => {
     });
 
     it('leaves any other host alone (preview URLs, IPs, look-alike domains)', () => {
-        for (const host of ['minka-beta.vercel.app', '127.0.0.1:3000', 'notrunkay.pe', 'timon.runkay.pe.evil.com', '[::1]:3000', undefined]) {
+        for (const host of ['runkay-beta.vercel.app', '127.0.0.1:3000', 'notrunkay.pe', 'timon.runkay.pe.evil.com', '[::1]:3000', undefined]) {
             assert.deepEqual(brandHostOf(host, root), { kind: 'outside' }, String(host));
         }
     });

@@ -3,8 +3,6 @@
 #
 #   scripts/restore.sh <runkay-db-….dump> <base-nueva> [<runkay-storage-….tar.gz> <carpeta-nueva>]
 #
-# Acepta también los respaldos de antes del cambio de nombre interno (minka-db-….dump y minka-….sha256).
-#
 # - Crea <base-nueva> en el servicio «postgres» de Compose (falla si ya existe: nunca sobrescribe) y
 #   carga el respaldo. Con RUNKAY_RESTORE_DATABASE_URL apunta a otro servidor (la URL de su base
 #   «postgres» o de otra que permita CREATE DATABASE).
@@ -55,10 +53,9 @@ if [ -n "$storage" ]; then
     [ -z "$(ls -A "$storage_dir")" ] || fail "$storage_dir no está vacía: no se sobrescriben archivos."
 fi
 
-# runkay-db-<fecha>.dump → runkay-<fecha>.sha256 (minka-db-… → minka-…, los de antes del cambio de nombre).
+# runkay-db-<fecha>.dump → runkay-<fecha>.sha256.
 dump_name="$(basename "$dump" .dump)"
-prefix="${dump_name%%-db-*}"
-sums="$(dirname "$dump")/$prefix-${dump_name#*-db-}.sha256"
+sums="$(dirname "$dump")/runkay-${dump_name#runkay-db-}.sha256"
 check_sum() { # Verifica un archivo contra su línea del .sha256, esté en la carpeta que esté.
     local file="$1" line
     line="$(awk -v name="$(basename "$file")" '$2 == name { print; exit }' "$sums")"

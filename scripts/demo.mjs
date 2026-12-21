@@ -18,8 +18,7 @@
  *
  * Variables opcionales: RUNKAY_DEMO_HOST (IP a anunciar), RUNKAY_DEMO_API_PORT, RUNKAY_DEMO_WEB_PORT,
  * RUNKAY_DEMO_DB, RUNKAY_SEED_PASSWORD, RUNKAY_ADMIN_PASSWORD, RUNKAY_PROXY_KEY, POSTGRES_USER,
- * POSTGRES_PASSWORD, POSTGRES_PORT. Por una versión acepta también los nombres de antes del cambio de
- * nombre interno (MINKA_*, `.env.minka-demo`), como `readEnv` de @runkay/rules.
+ * POSTGRES_PASSWORD, POSTGRES_PORT.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -43,10 +42,8 @@ const fail = (message) => {
 
 // ── Configuración ─────────────────────────────────────────────────────────────────────────────
 
-/** El nombre de antes del cambio de nombre interno (RUNKAY_X → MINKA_X), que se acepta por una versión. */
-const legacyKey = (key) => key.replace(/^RUNKAY_/, 'MINKA_');
-/** Una variable del entorno con el nombre nuevo o, si falta, con el anterior. */
-const envOf = (key) => process.env[key] || process.env[legacyKey(key)] || undefined;
+/** Una variable del entorno, o `undefined` si está vacía. */
+const envOf = (key) => process.env[key] || undefined;
 
 /** KEY=VALUE por línea de un archivo `.env*` (vacío si no existe). No se imprime ninguna. */
 const readEnvFile = (path) => {
@@ -63,9 +60,8 @@ const readEnvFile = (path) => {
     );
 };
 
-/** Variables de `.env.runkay-demo` (o del `.env.minka-demo` de antes). */
-const fileEnv = () =>
-    readEnvFile([join(root, '.env.runkay-demo'), join(root, '.env.minka-demo')].find((file) => existsSync(file)));
+/** Variables de `.env.runkay-demo`. */
+const fileEnv = () => readEnvFile(join(root, '.env.runkay-demo'));
 
 /** Secretos de la demo: entorno → .env.runkay-demo → .demo/secrets.json (se generan una vez). */
 const secrets = () => {
@@ -76,14 +72,8 @@ const secrets = () => {
     // Solo se guarda lo que se generó aquí; lo que viene del entorno o del archivo no se copia.
     const generated = { ...saved };
     const pick = (key, generate) => {
-        const given = envOf(key) || file[key] || file[legacyKey(key)] || saved[key];
+        const given = envOf(key) || file[key] || saved[key];
         if (given) return given;
-        // Lo generado antes del cambio de nombre interno se guarda con el nombre nuevo.
-        if (saved[legacyKey(key)]) {
-            generated[key] = saved[legacyKey(key)];
-            delete generated[legacyKey(key)];
-            return generated[key];
-        }
         generated[key] = generate();
         return generated[key];
     };

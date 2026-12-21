@@ -1,4 +1,4 @@
-# Rename the product from Minka to Runkay: instructions for autonomous execution
+# Rename the product to Runkay: instructions for autonomous execution
 
 **Author:** the product owner (Daniel), December 19, 2026.
 **For:** the Claude Code agent in VS Code.
@@ -45,9 +45,9 @@ The owner should file the mark in 41, 42 and 9 soon and ask a trademark lawyer a
 ### 2.1 Change (everything a user, organizer or visitor can see)
 
 1. **One source for the name.**
-   - `BRAND_NAME` in `@minka/rules` (`packages/rules/src/beta.ts`) becomes `'Runkay'`; update its test.
-   - Find every user-facing «Minka» in web, mobile and backend (screens, emails, notifications, WhatsApp templates, errors, metadata, Open Graph, the PWA manifest, page titles, the beta gate and banner, `robots.txt`, legal texts, the demo seed) and make it use `BRAND_NAME`, or say «Runkay» where a constant cannot be used.
-   - Add a test in each app that fails if «Minka» appears in user-facing strings. Allow internal identifiers (section 2.2).
+   - `BRAND_NAME` in the rules package (`packages/rules/src/beta.ts`) becomes `'Runkay'`; update its test.
+   - Find every user-facing occurrence of the previous name in web, mobile and backend (screens, emails, notifications, WhatsApp templates, errors, metadata, Open Graph, the PWA manifest, page titles, the beta gate and banner, `robots.txt`, legal texts, the demo seed) and make it use `BRAND_NAME`, or say «Runkay» where a constant cannot be used.
+   - Add a test in each app that fails if the previous name appears in user-facing strings. Allow internal identifiers (section 2.2).
 2. **Logo and icons.**
    - A new wordmark «runkay» in Geist Bold with the existing tokens.
    - Replace the «M» mark with the logo option the owner chose (section 1), in the same colors.
@@ -60,18 +60,18 @@ The owner should file the mark in 41, 42 and 9 soon and ask a trademark lawyer a
    - Until they are approved, the code keeps using the approved template names.
 6. **Legal texts.** Replace the product name in `docs/legal/` and the in-app legal pages, and bump `LEGAL_VERSION`. The company's legal name stays «POR COMPLETAR» if it is still unknown.
 7. **Watermarks.** Any default watermark text that names the product says «Runkay».
-8. **Domain-dependent config.** Wherever a default or example uses a Minka host, use `runkay.pe` as the example. Real values come from environment variables.
-   - Prepare the brand subdomains (`events-brands` block G) for `MINKA_BRAND_ROOT_DOMAIN=runkay.pe`, so `timon.runkay.pe` works once the owner buys the domain and sets the DNS.
+8. **Domain-dependent config.** Wherever a default or example uses a host with the previous name, use `runkay.pe` as the example. Real values come from environment variables.
+   - Prepare the brand subdomains (`events-brands` block G) for `RUNKAY_BRAND_ROOT_DOMAIN=runkay.pe`, so `timon.runkay.pe` works once the owner buys the domain and sets the DNS.
    - Document those steps in `docs/despliegue.md`.
 9. **Docs.**
-   - `README.md` and `AGENTS.md` say the product is **Runkay (formerly Minka)**.
-   - `AGENTS.md` adds the rule «Internal names keep `minka` (section 2.2); the product name is Runkay».
+   - `README.md` and `AGENTS.md` say the product is **Runkay** and that it was renamed.
+   - `AGENTS.md` adds the rule that internal names keep the previous name (section 2.2) and the product name is Runkay (reversed later by [docs/rename-internal-runkay](../rename-internal-runkay/INSTRUCTIONS.md)).
    - Do not rewrite historical docs (old instructions, work logs, handoff history).
 
 ### 2.2 Keep as they are (internal; renaming them is risky and nobody sees them)
 
-- **Repository, package and workspace names:** `minka-platform`, `minka-backend`, `minka-web`, `minka-mobile`, `@minka/rules`, `MinkaApp`.
-- **Environment variables** (`MINKA_*`), database names, Docker service names, migrations, cookie and storage keys, API paths.
+- **Repository, package and workspace names:** the platform, backend, web and mobile repositories, the rules package and the native app name.
+- **Environment variables** (the product prefix), database names, Docker service names, migrations, cookie and storage keys, API paths.
 - **Bundle and application IDs.**
 
 Log in HANDOFF.md that renaming these is a possible later step (for example, renaming the GitHub repositories, which GitHub redirects). Only the owner decides it.
@@ -82,7 +82,7 @@ In chat:
 - the PRs;
 - verification results;
 - before and after screenshots (home, sign-in, event page, brand page, emails, mobile app);
-- the test that guards against «Minka» in user-facing text;
+- the test that guards against the previous name in user-facing text;
 - the owner's pending items:
   - buy the domains;
   - DNS and Vercel for `runkay.pe` and the subdomains;
@@ -98,30 +98,30 @@ In chat:
 ### Start (2026-12-20)
 
 - **Precondition:** `/events-brands` finished: blocks A–G merged (platform #59, #60, #62–#65) and its final summary merged (#66). The instructions arrived in platform PR #61 (branch `feat/rebrand-runki`, docs only), merged into `main` with a merge commit (`f7a6ced`) on the owner's instruction.
-- **Owner's authorization in chat (2026-12-20), verbatim:** «When /events-brands is fully finished (every block merged or logged, including block G), continue without waiting for me. I am traveling and will not answer, so never stop to ask; use the defaults and log every assumption. 1. git fetch origin, then merge pull request #61 (jdanielarenasv/minka-platform, branch feat/rebrand-runki, docs only; it now renames to Runkay) into main with a merge commit, and pull main. 2. Run /rebrand-runkay from start to finish. I authorize commit, push, pull requests and merge into main/master for that work: tag pre-rebrand-runkay first, then merge as soon as verification is green, submodules first, merge commits only. If something is not green, leave its PR open, log why, and continue. 3. Keep every rule: never push --force, reset --hard or clean; keep internal minka names (repos, packages, MINKA_* variables, bundle IDs); everything in the repo in English, only user-facing text in Spanish. Do not promote to the online beta. 4. When done, add a summary to the work log in docs/rebrand-runkay/INSTRUCTIONS.md and to docs/beta-launch/OWNER_TODO.md: what was merged, the PRs, before and after screenshots, and what I must do (domains, DNS, Meta templates, INDECOPI).»
-- **Tag `pre-rebrand-runkay`:** platform `f7a6ced`, minka-backend `2d98bc12`, minka-web `2f15feb`, minka-mobile `c478590`.
+- **Owner's authorization in chat (2026-12-20), verbatim:** «When /events-brands is fully finished (every block merged or logged, including block G), continue without waiting for me. I am traveling and will not answer, so never stop to ask; use the defaults and log every assumption. 1. git fetch origin, then merge pull request #61 (jdanielarenasv/runkay-platform, branch feat/rebrand-runki, docs only; it now renames to Runkay) into main with a merge commit, and pull main. 2. Run /rebrand-runkay from start to finish. I authorize commit, push, pull requests and merge into main/master for that work: tag pre-rebrand-runkay first, then merge as soon as verification is green, submodules first, merge commits only. If something is not green, leave its PR open, log why, and continue. 3. Keep every rule: never push --force, reset --hard or clean; keep internal names (repos, packages, variables, bundle IDs); everything in the repo in English, only user-facing text in Spanish. Do not promote to the online beta. 4. When done, add a summary to the work log in docs/rebrand-runkay/INSTRUCTIONS.md and to docs/beta-launch/OWNER_TODO.md: what was merged, the PRs, before and after screenshots, and what I must do (domains, DNS, Meta templates, INDECOPI).»
+- **Tag `pre-rebrand-runkay`:** platform `f7a6ced`, backend `2d98bc12`, web `2f15feb`, mobile `c478590`.
 - **Logo (default, section 1):** the owner had not named a logo option or mascot in chat, and the drawings are not in the repository. Built: the wordmark «runkay» and the mark as one swappable component, showing an «R» monogram in the badge the «M» used, same colors, until he chooses.
 
 ### Rename (2026-12-20)
 
-- **PRs:** jdanielarenasv/minka-backend#40, jdanielarenasv/minka-web#51, jdanielarenasv/minka-mobile#17 and the platform PR with `@minka/rules` (`BRAND_NAME = 'Runkay'`, every user-facing rule text, version bumps), `docs/legal/`, `docs/beta-launch/whatsapp-templates.md`, `docs/despliegue.md` («Runkay domains»), `docs/design-system/`, `README.md`, `AGENTS.md`, examples, FEATURES, HANDOFF, PROJECT_STATUS, OWNER_TODO #38–#43 and this log.
+- **PRs:** jdanielarenasv/runkay-backend#40, jdanielarenasv/runkay-web#51, jdanielarenasv/runkay-mobile#17 and the platform PR with the rules package (`BRAND_NAME = 'Runkay'`, every user-facing rule text, version bumps), `docs/legal/`, `docs/beta-launch/whatsapp-templates.md`, `docs/despliegue.md` («Runkay domains»), `docs/design-system/`, `README.md`, `AGENTS.md`, examples, FEATURES, HANDOFF, PROJECT_STATUS, OWNER_TODO #38–#43 and this log.
 - **What:** «Runkay» everywhere users see it, through `BRAND_NAME`: web screens, metadata, OG, beta gate, legal pages; API e-mails, messages, errors, PDFs, calendar files, Swagger, seeds; mobile screens and display name. Wordmark «runkay» (Geist Bold) with one swappable mark (`BrandMark` web, `LogoMark` mobile) showing an «R» until the owner picks a logo. Favicon, web icons, PWA manifest and Android/iOS launcher icons with the «R». Downloaded files `runkay-…`. Re-running the demo seed or the Perú Trail Series import renames old seed texts only when unchanged since seeding. `docs/despliegue.md` has the steps for `runkay.pe` and `timon.runkay.pe`.
-- **Kept `minka`:** repositories, packages, `MinkaApp`, `MINKA_*`, database and Docker names, migrations, cookie and storage keys, `x-minka-*` headers, API paths, bundle IDs `com.minkaapp`, WhatsApp template names `minka_*`, the importer user agent, `@minka.test` addresses. Renaming them is the owner's later decision (HANDOFF).
-- **Guards:** `runkay-web/src/presentation/brand-name.test.ts`, `runkay-mobile/__tests__/brand-name.test.ts`, `runkay-backend/src/shared/user-facing-brand.spec.ts` parse string literals, template parts and JSX text and fail on «Minka» outside a short allow-list of internal names; each plants a leak to prove it catches one.
+- **Kept the previous name (at the time):** repositories, packages, the native app name, environment variables, database and Docker names, migrations, cookie and storage keys, headers, API paths, bundle IDs, WhatsApp template names, the importer user agent, seed test addresses. Renaming them was the owner's later decision, done in [docs/rename-internal-runkay](../rename-internal-runkay/INSTRUCTIONS.md).
+- **Guards:** `runkay-web/src/presentation/brand-name.test.ts`, `runkay-mobile/__tests__/brand-name.test.ts`, `runkay-backend/src/shared/user-facing-brand.spec.ts` parse string literals, template parts and JSX text and fail on the previous name outside a short allow-list of internal names (now empty); each plants a leak to prove it catches one.
 - **Verification:** rules 328; backend unit 717, e2e 34 suites / 117 (throwaway DB); web Vitest 393, stories 1023, build; mobile 33 suites / 781, debug Android build on the emulator; `docker compose config --quiet`. No schema change.
 - **Screenshots (git-ignored)** in `docs/beta-launch/screenshots/rebrand-runkay/before/` and `after/`: `web-{home,login,register,event-demo,event-timon,brand-timon,events,beta-gate}-{390,1440}.png`; e-mails `email-{password-reset,passwordless-account,organizer-invitation,photo-order-ready}.png` (plus `email-registration-{pending-payment,confirmed}.png` after); mobile `mobile-{launcher,sign-in,home,events,icon}.png`; web icons `web-{favicon-32,apple-icon-180,icon-512}.png` after.
-- **`/code-review` (high):** (1) the new guardian and health consent versions make older mobile builds fail those steps: kept on purpose, since no mobile build is installed outside development (the beta is web only and the app is not in the stores) and the code's rule is a new version per text change; (2) already seeded records kept «Minka»: fixed (seeders rename exact old seed texts). The demo waiver PDF already stored is left as is (documents are versioned and may be signed).
-- **Assumptions:** logo default (see Start); `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` = `2026-12-20` (every account accepts the terms again); participation, selfie-search and photo-purchase versions unchanged (their texts don't name the product); `runkay` added to reserved brand slugs; the in-app «R» is white on green like the old «M», the launcher icons and favicon use lime; Swagger says «Runkay API (servicio minka-backend)».
+- **`/code-review` (high):** (1) the new guardian and health consent versions make older mobile builds fail those steps: kept on purpose, since no mobile build is installed outside development (the beta is web only and the app is not in the stores) and the code's rule is a new version per text change; (2) already seeded records kept the previous name: fixed (seeders renamed exact old seed texts; that one-time move was removed in December 2026). The demo waiver PDF already stored is left as is (documents are versioned and may be signed).
+- **Assumptions:** logo default (see Start); `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` = `2026-12-20` (every account accepts the terms again); participation, selfie-search and photo-purchase versions unchanged (their texts don't name the product); `runkay` added to reserved brand slugs; the in-app «R» is white on green like the old «M», the launcher icons and favicon use lime; Swagger says «Runkay API (servicio runkay-backend)».
 
 ### Summary for the owner (2026-12-20)
 
-- **Merged** (merge commits, submodules first, after green CI): jdanielarenasv/minka-backend#40 (`547a00f1`), jdanielarenasv/minka-web#51 (`a64fc89`), jdanielarenasv/minka-mobile#17 (`1d15515`), then jdanielarenasv/minka-platform#67 (`e29eb44`). Before that, platform #61 brought these instructions (`f7a6ced`). Tag `pre-rebrand-runkay` marks the start in all four repositories. Nothing failed and no PR was left open. Not promoted to the online beta.
+- **Merged** (merge commits, submodules first, after green CI): jdanielarenasv/runkay-backend#40 (`547a00f1`), jdanielarenasv/runkay-web#51 (`a64fc89`), jdanielarenasv/runkay-mobile#17 (`1d15515`), then jdanielarenasv/runkay-platform#67 (`e29eb44`). Before that, platform #61 brought these instructions (`f7a6ced`). Tag `pre-rebrand-runkay` marks the start in all four repositories. Nothing failed and no PR was left open. Not promoted to the online beta.
 - **Before and after screenshots** (local, git-ignored): `docs/beta-launch/screenshots/rebrand-runkay/before/` and `after/`. Home, sign-in, create account, event pages, Timón's brand page, events list and beta gate at 390 and 1440 px; e-mails; the mobile launcher, sign-in, home and events; the new icons.
 - **What you must do** (`docs/beta-launch/OWNER_TODO.md`):
   - #38: buy `runkay.pe`, `runkay.com` and `runkay.com.pe`, then DNS and Vercel for `runkay.pe` and `*.runkay.pe` (steps in `docs/despliegue.md`, «Runkay domains»);
-  - #39: sender name «Runkay» in `MINKA_MAIL_FROM`, and the `runkay.pe` sending domain once bought;
+  - #39: sender name «Runkay» in `RUNKAY_MAIL_FROM`, and the `runkay.pe` sending domain once bought;
   - #40: the six WhatsApp templates re-approved by Meta with the «Runkay» texts;
   - #41: file «RUNKAY» at INDECOPI in classes 41, 42 and 9, and ask a trademark lawyer about RUNA and the new legal versions;
   - #42: choose the logo and mascot (the «R» is a placeholder);
-  - #43: check the iOS name and icons on macOS; bundle IDs stay `com.minkaapp` unless you decide otherwise.
+  - #43: check the iOS name and icons on macOS; bundle IDs stay as they are unless you decide otherwise (later changed to `com.runkay.app`).
 - **Heads-up:** every account accepts the terms again (new legal version), and re-running the demo seed on the beta renames the old demo texts.

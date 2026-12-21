@@ -19,10 +19,10 @@ Prices are list prices as we understand them in December 2026. They change: chec
 
 ## 1. Vercel (web)
 
-- **Create:** a Vercel account (sign in with GitHub) and an empty project named `minka-beta`. You do **not** need to connect the Git repository: the web is deployed from this computer with the Vercel CLI, because the submodules are private and so that nothing deploys on its own.
+- **Create:** a Vercel account (sign in with GitHub) and an empty project named `runkay-beta`. You do **not** need to connect the Git repository: the web is deployed from this computer with the Vercel CLI, because the submodules are private and so that nothing deploys on its own.
 - **Project settings:** Framework Next.js, Root Directory `runkay-web`, Node.js 22.x.
 - **Plan:** Hobby (free). Vercel's terms allow Hobby only for non-commercial use: fine for a private demo. Move to Pro (US$ 20 per member per month) before any public or paid use.
-- **Domain:** the project gets `minka-beta.vercel.app` (or the closest free name). Write it down: it is `RUNKAY_SITE_URL`. The beta got `minka-beta-cyan.vercel.app`: `minka-beta.vercel.app` belongs to another organization, so never use it in `.env.beta` or Vercel.
+- **Domain:** the project gets `runkay-beta.vercel.app` (or the closest free name). Write it down: it is `RUNKAY_SITE_URL`. The beta runs at `https://runkay-beta.vercel.app`; never use the beta's previous domain in `.env.beta` or Vercel.
 - **Hand over in `.env.beta`:** `VERCEL_TOKEN` (Account settings → Tokens, scope: your account, expiry 30 days), `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` (Project → Settings → General), and `BETA_WEB_URL`.
 
 ## 2. Render (API)
@@ -41,14 +41,14 @@ Prices are list prices as we understand them in December 2026. They change: chec
 
 ## 4. Cloudflare R2 (files and photos)
 
-- **Create:** a Cloudflare account, enable R2 (it asks for a card even on the free tier), a **private** bucket `minka-beta` (no public access, no custom domain), and an **R2 API token** with *Object Read & Write* on that bucket only.
+- **Create:** a Cloudflare account, enable R2 (it asks for a card even on the free tier), a **private** bucket `runkay-beta` (no public access, no custom domain), and an **R2 API token** with *Object Read & Write* on that bucket only.
 - **Size:** each photo keeps its original (about 7 MB) plus preview and thumbnail (about 0.25 MB). For 4 events of about 2000 photos each that is about **58 GB**: about US$ 0.75 a month above the 10 GB free tier (US$ 0.015 per GB-month). R2 charges nothing for downloads.
-- **Hand over in `.env.beta`:** `S3_ENDPOINT` (`https://<account id>.r2.cloudflarestorage.com`), `S3_BUCKET=minka-beta`, `S3_REGION=auto`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. `S3_FORCE_PATH_STYLE=true`.
+- **Hand over in `.env.beta`:** `S3_ENDPOINT` (`https://<account id>.r2.cloudflarestorage.com`), `S3_BUCKET` (the bucket's name, e.g. `runkay-beta`), `S3_REGION=auto`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. `S3_FORCE_PATH_STYLE=true`.
 
 ## 5. Email: a dedicated Gmail account
 
 - **Why Gmail:** without our own domain, providers such as Resend only deliver to the account owner. A Gmail account sends to anyone.
-- **Create:** a new Gmail account only for the beta (for example `minka.beta.demo@gmail.com`). Turn on 2-Step Verification, then create an **app password** (Google Account → Security → App passwords).
+- **Create:** a new Gmail account only for the beta (any free name, `<name>@gmail.com`). Turn on 2-Step Verification, then create an **app password** (Google Account → Security → App passwords).
 - **Limit:** a regular Gmail account sends to about **500 recipients a day**; past that Google blocks sending for up to 24 hours. The demo sends a few dozen.
 - **Hand over in `.env.beta`:** `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER` (the address), `SMTP_PASSWORD` (the 16-letter app password), `RUNKAY_MAIL_FROM="Runkay beta <the address>"`.
 - **Later:** with our own domain, switch to Resend ([docs/despliegue.md](../despliegue.md#correo-smtp)): it is only these six variables.

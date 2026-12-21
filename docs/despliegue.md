@@ -1,6 +1,6 @@
 # Despliegue de Runkay
 
-Runkay is the product name (formerly Minka). Since the internal rename (December 20, 2026) variables are `RUNKAY_*`, services, containers and the network `runkay-*`, local databases `runkay*`, cookies `runkay_*` and headers `x-runkay-*`; for one release the old names still work: [Renamed variables, cookies and headers](#renamed-variables-cookies-and-headers-minka--runkay). Domains: [Runkay domains](#runkay-domains).
+Runkay is the product name. Since the internal rename (December 20, 2026) variables are `RUNKAY_*`, services, containers and the network `runkay-*`, local databases `runkay*`, cookies `runkay_*` and headers `x-runkay-*`; the names from before the rename no longer work: [Renamed variables, cookies and headers](#renamed-variables-cookies-and-headers-december-2026). Domains: [Runkay domains](#runkay-domains).
 
 Estado al 2026-12-06 (Bloque D2). El proyecto está listo para desplegarse en cualquier servicio que ejecute contenedores Docker y ofrezca PostgreSQL 16. Todavía no hay hosting, dominio ni proveedor de correo elegidos: ver [Pendientes que dependen del dueño](#pendientes-que-dependen-del-dueño).
 
@@ -39,14 +39,13 @@ Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose
 
 Los ejemplos son de forma, no valores reales. «Obligatoria» significa que la API o la web no arrancan en producción (`NODE_ENV=production`) sin ella.
 
-### Renamed variables, cookies and headers (minka → runkay)
+### Renamed variables, cookies and headers (December 2026)
 
-On 2026-12-20 every `MINKA_*` variable became `RUNKAY_*` with the same meaning and value (`NEXT_PUBLIC_*` did not change). For **one release** the old names still work so a server whose dashboard was not updated keeps running:
-- **Variables:** the API, its scripts (seeders, importers, migrations), the web server (pages, route handlers, `proxy.ts`), `next.config.ts` and the tests read every `RUNKAY_X` through `readEnv` (`@runkay/rules`, `packages/rules/src/env.ts`). When `RUNKAY_X` is missing or blank it uses `MINKA_X` and logs once per process «MINKA_X is deprecated: rename it to RUNKAY_X» (names only, never the value). `scripts/beta/load-env.sh`, `scripts/beta/api-env.py` and `scripts/demo.mjs` accept an old `.env.beta`, `.env.minka-demo` and `.demo/secrets.json` the same way.
-- **Headers between the web and the API:** the API reads `x-runkay-proxy-key`, `x-runkay-client-ip` and `x-runkay-client-agent`, or the `x-minka-*` ones when those are missing. The web sends both names, because the beta API may still run the previous version.
-- **Cookies:** the web writes only `runkay_session`, `runkay_beta`, `runkay_signup`, `runkay_oauth_<provider>` and `runkay_pedido_<id>`, and reads the `minka_*` ones when the new one is missing. The beta gate also accepts a cookie signed with the old `minka-beta:` salt and replaces it with `runkay_beta` (same expiry), so nobody types the code again.
-- **Mobile:** the session moves from the keychain service `pe.minka.mobile.session` to `pe.runkay.mobile.session` the first time it is read (the app's bundle ID changed too, so testers reinstall anyway).
-- **Removal:** one release after the owner renamed the variables in Vercel and on the Vultr server, delete these fallbacks (`readEnv`'s legacy branch, the `LEGACY_*` header and cookie names, the old salt, the keychain move); see docs/HANDOFF.md, «Old-name fallbacks».
+On 2026-12-20 every product variable moved to `RUNKAY_*` with the same meaning and value (`NEXT_PUBLIC_*` did not change). The temporary fallbacks to the names from before the rename were removed in December 2026, so only the current names work:
+- **Variables:** the API, its scripts (seeders, importers, migrations), the web server (pages, route handlers, `proxy.ts`), `next.config.ts` and the tests read every `RUNKAY_X` through `readEnv` (`@runkay/rules`, `packages/rules/src/env.ts`), which reads only `RUNKAY_X`. `scripts/beta/load-env.sh`, `scripts/beta/api-env.py` and `scripts/demo.mjs` read only the current names (`.env.beta`, `.env.runkay-demo` and the current `.demo/secrets.json` keys).
+- **Headers between the web and the API:** the web sends and the API accepts only `x-runkay-proxy-key`, `x-runkay-client-ip` and `x-runkay-client-agent`.
+- **Cookies:** the web writes and reads only `runkay_session`, `runkay_beta`, `runkay_signup`, `runkay_oauth_<provider>` and `runkay_pedido_<id>`. The cookies of before the rename are ignored: a beta guest with an old gate cookie types the access code again.
+- **Mobile:** the session lives in the keychain service `pe.runkay.mobile.session`. The app's bundle ID changed too, so testers reinstall the app and sign in again.
 
 ### API (backend)
 
@@ -54,7 +53,7 @@ On 2026-12-20 every `MINKA_*` variable became `RUNKAY_*` with the same meaning a
 | --- | --- | --- | --- |
 | `NODE_ENV` | `production` en todo despliegue. Con otro valor, Swagger y CORS quedan abiertos, los correos (con sus enlaces) se escriben en el log y las consultas SQL también | Sí (`production`) | `production` |
 | `PORT` | Puerto HTTP de la API | No (4000) | `4000` |
-| `DATABASE_URL` | Conexión a PostgreSQL. No puede usar la contraseña de ejemplo `runkay_secret` (ni la anterior, `minka_secret`) | Sí | `postgresql://runkay:<contraseña>@db.interna:5432/runkay` |
+| `DATABASE_URL` | Conexión a PostgreSQL. No puede usar la contraseña de ejemplo `runkay_secret` | Sí | `postgresql://runkay:<contraseña>@db.interna:5432/runkay` |
 | `DB_SYNC` | Sincronizar el esquema desde las entidades. Solo desarrollo | No (`false`) | `false` |
 | `DB_MIGRATIONS_RUN` | Correr las migraciones pendientes al arrancar. `false` las deja para `migrate.js` | No (`true`) | `true` |
 | `RUNKAY_SITE_URL` | Dirección pública de la web: enlaces de los correos, retorno de las redes sociales y origen permitido por CORS. Debe ser https | Sí | `https://runkay.pe` |
@@ -71,9 +70,9 @@ On 2026-12-20 every `MINKA_*` variable became `RUNKAY_*` with the same meaning a
 | `RUNKAY_DOWNLOAD_SECRET` | Firma los enlaces de descarga de las fotos compradas (vencen a los 7 días) y de los documentos firmados (15 minutos desde la web; 7 días en el correo con la copia). Al menos 32 caracteres: `openssl rand -hex 32`. Cambiarla anula los enlaces ya enviados | Sí | `<64 caracteres hex>` |
 | `RUNKAY_PHOTO_COMMISSION_PERCENT` | Comisión de Runkay por pedido de fotos, de 0 a 100; se descuenta de la parte del fotógrafo. El dueño decidió **0 %** el 2026-12-17: dejarla vacía. Cada pedido guarda la suya | No (0) | `0` |
 | `RUNKAY_BIB_READER` | Lectura automática de dorsales: `none` o `rekognition`. `filename` es un lector falso de desarrollo y la API no arranca con él en producción. Lo leído queda «sugerido» hasta que el fotógrafo lo confirma | No (`none`) | `rekognition` |
-| `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de Amazon Rekognition, compartidas por la lectura de dorsales y la búsqueda por selfie. El usuario solo debe poder llamar lo que se use: `rekognition:DetectText` (dorsales) y `CreateCollection`, `IndexFaces`, `SearchFacesByImage`, `DeleteFaces` y `DeleteCollection` sobre colecciones `minka-album-*` (selfie). La región decide dónde viven los datos faciales ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)) | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
+| `REKOGNITION_REGION`, `REKOGNITION_ACCESS_KEY_ID`, `REKOGNITION_SECRET_ACCESS_KEY` | Región y credenciales de Amazon Rekognition, compartidas por la lectura de dorsales y la búsqueda por selfie. El usuario solo debe poder llamar lo que se use: `rekognition:DetectText` (dorsales) y `CreateCollection`, `IndexFaces`, `SearchFacesByImage`, `DeleteFaces` y `DeleteCollection` sobre colecciones `<prefijo>-album-*` (selfie; `runkay-album-*` con el prefijo por defecto). La región decide dónde viven los datos faciales ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)) | Con `rekognition` | `us-east-1`, `<id>`, `<secreto>` |
 | `RUNKAY_FACE_SEARCH` | Búsqueda de fotos por selfie: `none` o `rekognition`. `filename` es un falso de desarrollo (lee «rostro-ana» del nombre del archivo) y la API no arranca con él en producción. Sin servicio, ningún álbum ofrece la selfie | No (`none`) | `rekognition` |
-| `RUNKAY_FACE_COLLECTION_PREFIX` | Prefijo de las colecciones de rostros (una por álbum: `<prefijo>-album-<id>`). Distinto por ambiente si comparten cuenta. El valor por defecto sigue siendo `minka` y la beta usa `minka-beta`: nombran colecciones que ya existen en AWS | No (`minka`) | `runkay-prod` |
+| `RUNKAY_FACE_COLLECTION_PREFIX` | Prefijo de las colecciones de rostros (una por álbum: `<prefijo>-album-<id>`). Distinto por ambiente si comparten cuenta. El valor por defecto es `runkay` y `render.yaml` usa `runkay-beta`; en la beta la búsqueda por selfie está apagada | No (`runkay`) | `runkay-prod` |
 | `RUNKAY_FACE_RETENTION_DAYS` | Días después del evento en que se borran los datos faciales de cada álbum. **Decisión pendiente del dueño** | No (90) | `90` |
 | `RUNKAY_FACE_SEARCH_HOURLY_LIMIT` | Búsquedas por selfie por hora desde una misma IP en un mismo álbum | No (5) | `5` |
 | `RUNKAY_FACE_MATCH_THRESHOLD` | Similitud mínima (80 a 100 %) para que una foto cuente como de la persona | No (90) | `90` |
@@ -90,7 +89,7 @@ On 2026-12-20 every `MINKA_*` variable became `RUNKAY_*` with the same meaning a
 | `SMTP_SECURE` | `true` para 465. Vacía: se deduce del puerto | No | `` |
 | `SMTP_USER` | Usuario SMTP del proveedor | Sí | `<usuario>` |
 | `SMTP_PASSWORD` | Contraseña o clave SMTP del proveedor | Sí | `<secreto>` |
-| `RUNKAY_ADMIN_EMAIL` | Correo del super administrador. Vacío: `admin@runkay.test`. En la beta, el `BETA_ADMIN_EMAIL` del dueño. Ese correo queda reservado: nadie puede registrarse con él. Al arrancar, una cuenta antigua `admin@minka.pe` pasa a este correo (o, si ya existe, a `retired-admin-<id>@runkay.invalid`). |
+| `RUNKAY_ADMIN_EMAIL` | Correo del super administrador. Vacío: `admin@runkay.test`. En la beta, el `BETA_ADMIN_EMAIL` del dueño. Ese correo queda reservado: nadie puede registrarse con él. |
 | `RUNKAY_ADMIN_PASSWORD` | Crea `RUNKAY_ADMIN_EMAIL` (por defecto `admin@runkay.test`) como super administrador si no existe, o reemplaza su contraseña antigua por defecto. De 12 caracteres a 72 bytes. Conviene quitarla después del primer arranque | No | `<contraseña larga>` |
 | `RUNKAY_COMPANY_LEGAL_NAME`, `RUNKAY_COMPANY_RUC`, `RUNKAY_COMPANY_ADDRESS`, `RUNKAY_PRIVACY_EMAIL` | Datos de la empresa en la constancia del Libro de Reclamaciones. Sin ellos, dice «POR COMPLETAR» y el arranque avisa | No (avisa) | `<razón social>` |
 | `RUNKAY_OAUTH_REDIRECT_ORIGINS` | Orígenes extra permitidos como retorno de las redes sociales | No | `https://staging.runkay.pe` |
@@ -105,7 +104,7 @@ On 2026-12-20 every `MINKA_*` variable became `RUNKAY_*` with the same meaning a
 | `RUNKAY_PHONE_CODE_CHANNELS` | Canales que ofrece el proveedor, separados por comas: `whatsapp`, `sms` | No (los dos) | `whatsapp,sms` |
 | `RUNKAY_META_WA_TOKEN` | Token del usuario del sistema de Meta con el permiso `whatsapp_business_messaging` ([WhatsApp con Meta](#whatsapp-con-meta-pasos-del-dueño)) | Con `meta` | `<secreto>` |
 | `RUNKAY_META_WA_PHONE_NUMBER_ID` | Identificador del número de WhatsApp de Runkay en Meta (no es el número) | Con `meta` | `123456789012345` |
-| `RUNKAY_META_WA_TEMPLATE` | Nombre de la plantilla de autenticación aprobada | Con `meta` | `minka_codigo` |
+| `RUNKAY_META_WA_TEMPLATE` | Nombre de la plantilla de autenticación aprobada. Vacío: `runkay_codigo`. Mientras Meta no apruebe `runkay_codigo`, el `.env.beta` local del dueño pone aquí el nombre de la plantilla ya aprobada | No (`runkay_codigo`) | `runkay_codigo` |
 | `RUNKAY_META_WA_TEMPLATE_LANG` | Idioma de la plantilla | No (`es`) | `es` |
 | `RUNKAY_META_GRAPH_VERSION` | Versión de la Graph API de Meta | No (`v27.0`) | `v27.0` |
 | `RUNKAY_PHONE_CODE_DAILY_LIMIT` | Códigos por día para todo Runkay (cada uno lo paga Runkay). Al llegar, «Por hoy no podemos enviar más códigos…» y un aviso al super administrador | No (300) | `300` |
@@ -113,7 +112,7 @@ On 2026-12-20 every `MINKA_*` variable became `RUNKAY_*` with the same meaning a
 | `RUNKAY_WHATSAPP_NOTICE_SENDER` | Avisos por WhatsApp (inscripción, pago, documentos, recordatorio, fotos): `log` o `meta`, con el mismo token y número de `RUNKAY_META_WA_*` y las seis plantillas de [whatsapp-templates.md](beta-launch/whatsapp-templates.md). Con `log` en producción los avisos quedan como omitidos | No (`log`) | `meta` |
 | `RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT` | Avisos por día para todo Runkay, aparte del tope de códigos. Al llegar, los que faltan pasan al día siguiente y el super administrador recibe un aviso una vez por día | No (200) | `200` |
 | `RUNKAY_WHATSAPP_NOTICE_COST_PEN` | Tarifa estimada por aviso (plantilla de utilidad) en soles, para las métricas del super administrador | No (0.10) | `0.10` |
-| `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` | Prefijo de los nombres de las seis plantillas (`<prefijo>_<tipo>`). `minka` mientras Meta no apruebe las copias `runkay_*`; luego `runkay`. Solo minúsculas, números y `_` sueltos | No (`minka`) | `runkay` |
+| `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` | Prefijo de los nombres de las seis plantillas (`<prefijo>_<tipo>`). Vacío: `runkay`. Mientras Meta no apruebe las plantillas `runkay_*`, el `.env.beta` local del dueño pone aquí el prefijo de las plantillas ya aprobadas. Solo minúsculas, números y `_` sueltos | No (`runkay`) | `runkay` |
 | `RUNKAY_WHATSAPP_NOTICE_WORKER_INTERVAL_MS` | Cada cuánto envía la API los avisos pendientes. `0` lo apaga | No (60000) | `60000` |
 | `RUNKAY_PAYMENT_PROOF_READER` | Lector de las capturas de Yape ([Capturas de Yape](#capturas-de-yape-y-qr)): `tesseract` (lee dentro de la API, sin servicios externos) o `none` (todas quedan «Revisar a mano»). Con otro valor la API usa `none` y avisa al arrancar; en producción no arranca | No (`tesseract`) | `tesseract` |
 | `RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS` | Cada cuántos milisegundos busca capturas sin leer (desde 1000; otro valor usa 5000). No apaga la lectura: para eso está `RUNKAY_PAYMENT_PROOF_READER=none` | No (5000) | `5000` |
@@ -140,12 +139,9 @@ On 2026-12-20 every `MINKA_*` variable became `RUNKAY_*` with the same meaning a
 | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` | El PostgreSQL del compose. En producción, una contraseña propia | `runkay` |
 | `BACKEND_PORT`, `WEB_PORT`, `METRO_PORT` | Puertos publicados en la máquina | `4000` |
 
-**Renamed services (December 2026):** the compose services and containers are now `runkay-backend`, `runkay-web` and `runkay-mobile-metro`. Containers made before the rename (`minka-backend`, `minka-web`, `minka-mobile-metro`) are orphans that may still hold ports 4000, 3000 and 8081: `make up` and `make down` pass `--remove-orphans`, or run `docker compose down --remove-orphans` once. That removes only the old containers, never the volumes, so the data stays.
+**Renamed services (December 2026):** the compose services and containers are now `runkay-backend`, `runkay-web` and `runkay-mobile-metro`. Containers from before December 2026, with the old names, are orphans that may still hold ports 4000, 3000 and 8081: `make up` and `make down` pass `--remove-orphans`, or run `docker compose down --remove-orphans` once. That removes only the old containers, never the volumes, so the data stays.
 
-**Renamed database container and network (internal rename, block C):** PostgreSQL runs in `runkay-postgres` on the network `runkay-network`. The two volumes keep their names on purpose, `minka-platform_postgres_data` and `minka-platform_backend_storage` (`name:` in `docker-compose.yml`): they hold the data, and the compose project name changes when the folder is renamed. The prefix is `RUNKAY_VOLUME_PREFIX` (default `minka-platform`). Before this change a checkout's volumes were named after its folder, so a clone in another folder (for example `runkay-platform`) must set `RUNKAY_VOLUME_PREFIX` to that folder's name in `.env`, or Docker creates a new, empty volume. A checkout in `minka-platform` needs nothing; when block E renames the folder, the pinned default keeps its volumes. New setups default to user `runkay`, database `runkay_db` and password `runkay_secret`. To move an existing machine:
-1. `docker stop minka-postgres && docker rm minka-postgres` (never `-v`: the volume stays), then `docker compose up -d postgres`.
-2. `scripts/rename-local-db.sh` (try `--dry-run` first): backs up each `minka*` database with `scripts/backup.sh --db-only`, renames it to `runkay*` and renames the role `minka` to `runkay` (a SCRAM password is kept; an MD5 one needs `RUNKAY_DB_PASSWORD`).
-3. In `.env`, set `POSTGRES_USER=runkay`, `POSTGRES_DB=runkay_db` and the same user and database in `DATABASE_URL` (the password does not change: if `.env` has no `POSTGRES_PASSWORD`, add `POSTGRES_PASSWORD=minka_secret`, the old default, because the new default `runkay_secret` would not match), then `docker compose up -d postgres` again. `npm run demo` reads `POSTGRES_*` from the root `.env` like Docker Compose.
+**Renamed database container, network and volumes (internal rename, December 2026):** PostgreSQL runs in `runkay-postgres` on the network `runkay-network`. The two volumes have fixed names, `runkay-platform_postgres_data` and `runkay-platform_backend_storage` (`name:` in `docker-compose.yml`, prefix `${RUNKAY_VOLUME_PREFIX:-runkay-platform}`), so they do not depend on the checkout's folder. New setups default to user `runkay`, database `runkay_db` and password `runkay_secret`. The move of this machine's databases, role and data to the new names was done in December 2026: its data was copied to the new volumes, the volumes from before December 2026 are kept until the owner decides to delete them, and `scripts/rename-local-db.sh`, which renamed the databases and the role, was removed. `npm run demo` reads `POSTGRES_*` from the root `.env` like Docker Compose.
 
 La app móvil no usa variables de entorno: su API y su sitio van en `runkay-mobile/app.json` (`apiUrl`, `siteUrl`) y deben ser https fuera de desarrollo.
 
@@ -273,7 +269,7 @@ La API ya trae el adaptador (`RUNKAY_FACE_SEARCH=rekognition`); falta la cuenta.
            "rekognition:DeleteFaces",
            "rekognition:DeleteCollection"
          ],
-         "Resource": "arn:aws:rekognition:<región>:<cuenta>:collection/minka-album-*"
+         "Resource": "arn:aws:rekognition:<región>:<cuenta>:collection/<prefijo>-album-*"
        },
        { "Effect": "Allow", "Action": "rekognition:DetectText", "Resource": "*" }
      ]
@@ -389,7 +385,7 @@ Nada de esto lo hace el agente: son cuentas y pagos de Runkay.
 
 1. **Empresa en Meta Business.** Crear (o usar) la cuenta comercial de Runkay en https://business.facebook.com y completar la verificación de la empresa (Configuración del negocio → Centro de seguridad → Verificación). Sin verificar, Meta limita cuántos mensajes se pueden enviar.
 2. **Número de Runkay.** En WhatsApp Manager, agregar un número de celular que no esté usando la app de WhatsApp (o darlo de baja ahí primero), verificarlo con un código y anotar su **Phone number ID** (no es el número): va en `RUNKAY_META_WA_PHONE_NUMBER_ID`.
-3. **Plantilla de autenticación.** WhatsApp Manager → Plantillas → Crear → categoría **Autenticación**, idioma **Español**, entrega «Copiar código». El cuerpo lo fija Meta; en español queda así: «Tu código de verificación es *{{1}}*. Por tu seguridad, no lo compartas.», con el pie «Este código caduca en 10 minutos.» (activar el aviso de seguridad y el vencimiento de 10 minutos, el mismo de Runkay) y el botón «Copiar código». Nombre sugerido: `runkay_codigo` (la beta usa `minka_codigo`, aprobada antes del cambio de nombre interno, hasta que Meta apruebe la copia). Esperar a que quede **Aprobada**; su nombre va en `RUNKAY_META_WA_TEMPLATE` y su idioma (`es`) en `RUNKAY_META_WA_TEMPLATE_LANG`.
+3. **Plantilla de autenticación.** WhatsApp Manager → Plantillas → Crear → categoría **Autenticación**, idioma **Español**, entrega «Copiar código». El cuerpo lo fija Meta; en español queda así: «Tu código de verificación es *{{1}}*. Por tu seguridad, no lo compartas.», con el pie «Este código caduca en 10 minutos.» (activar el aviso de seguridad y el vencimiento de 10 minutos, el mismo de Runkay) y el botón «Copiar código». Nombre: `runkay_codigo`, el valor por defecto (mientras Meta no apruebe las plantillas `runkay_*`, el `.env.beta` local del dueño pone en `RUNKAY_META_WA_TEMPLATE` el nombre de la plantilla que Meta ya aprobó). Esperar a que quede **Aprobada**; su nombre va en `RUNKAY_META_WA_TEMPLATE` y su idioma (`es`) en `RUNKAY_META_WA_TEMPLATE_LANG`.
 4. **Token.** Configuración del negocio → Usuarios del sistema → crear uno (rol Administrador), asignarle la app y la cuenta de WhatsApp con control total, y generar un token **sin vencimiento** con los permisos `whatsapp_business_messaging` y `whatsapp_business_management`. Va en `RUNKAY_META_WA_TOKEN`; guárdalo solo en las variables del hosting.
 5. **Medio de pago.** En WhatsApp Manager → Configuración de pagos, agregar una tarjeta: Meta cobra cada mensaje de autenticación (≈ S/ 0,10 en el Perú). Sin medio de pago, Meta rechaza los envíos después de los gratuitos.
 6. **Variables.** `RUNKAY_PHONE_CODE_SENDER=meta` y las de arriba. Opcionales: `RUNKAY_PHONE_CODE_DAILY_LIMIT` (300), `RUNKAY_PHONE_CODE_COST_PEN` (0.10) y `RUNKAY_META_GRAPH_VERSION`. Al arrancar, la API avisa en el log si falta alguna (sin mostrar valores) y, mientras falte, el botón «Celular» dice «Pronto podrás entrar con tu celular». Probar entrando con un celular propio.
@@ -415,7 +411,7 @@ Besides the sign-in code, the API sends six **utility** notices by WhatsApp with
 - A failure is retried twice (after 5 and 30 minutes) and never blocks the action that caused it.
 - Only Meta's error code is stored. Logs show the masked phone, never the token or the number.
 
-**Template names.** The API sends `<prefix>_<kind>`, with the prefix from `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` (default `minka`, the names Meta approved before the internal rename). Once Meta approves the `runkay_*` copies, set it to `runkay` (and `RUNKAY_META_WA_TEMPLATE=runkay_codigo` for the sign-in code); nothing else changes. Only lower-case letters, digits and single underscores: anything else stops the API in production.
+**Template names.** The API sends `<prefix>_<kind>`, with the prefix from `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` (default `runkay`; the sign-in code uses `RUNKAY_META_WA_TEMPLATE`, default `runkay_codigo`). Until Meta approves the `runkay_*` templates, the owner's local `.env.beta` sets `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` and `RUNKAY_META_WA_TEMPLATE` to the names of the templates Meta already approved, and `scripts/beta/api-env.py` passes both to the server; once Meta approves, remove both lines from `.env.beta` and the defaults apply. Nothing else changes. Only lower-case letters, digits and single underscores: anything else stops the API in production.
 
 **Owner's steps.**
 1. Submit the six templates in [whatsapp-templates.md](beta-launch/whatsapp-templates.md) in WhatsApp Manager (category Utility, Spanish) and wait for approval.
@@ -430,7 +426,7 @@ With the Meta test number, notices reach only the recipients verified in the Met
 - **verify:** instala con `npm ci`, revisa el compose y corre `turbo run lint typecheck test build` para backend, web y mobile (sin emulador), con caché de npm y de Turborepo.
 - **backend-e2e:** levanta un PostgreSQL 16 propio, corre las migraciones sobre la base vacía con `migrate.js` (que falla si el esquema no queda igual a las entidades) y después todos los e2e.
 
-No despliega ni publica imágenes. Los submódulos son privados, así que el checkout necesita el secreto `RUNKAY_SUBMODULES_TOKEN` en el repositorio `runkay-platform` (mientras no exista, el CI usa el anterior `MINKA_SUBMODULES_TOKEN`; renombrar los repositorios no invalida el token). Es un token de GitHub de solo lectura (contenido) sobre `runkay-backend`, `runkay-web` y `runkay-mobile`. Sin él, el CI falla al descargar los submódulos.
+No despliega ni publica imágenes. Los submódulos son privados, así que el checkout necesita el secreto `RUNKAY_SUBMODULES_TOKEN` en el repositorio `runkay-platform` (renombrar los repositorios no invalida el token). Es un token de GitHub de solo lectura (contenido) sobre `runkay-backend`, `runkay-web` y `runkay-mobile`. Sin él, el CI falla al descargar los submódulos.
 
 Las historias de Storybook (`npm run test:stories` en la web) no están en el CI: necesitan Playwright con navegador y se siguen corriendo localmente.
 
@@ -490,7 +486,7 @@ Written in English (owner's language rule of December 17). Built and tested, **o
 
 ## Runkay domains
 
-The product is called Runkay since 2026-12-20. `runkay.pe`, `runkay.com` and `runkay.com.pe` were free that day and none is bought yet: until then the beta keeps its `*.vercel.app` and Render addresses and nothing here applies. `runkay.pe` is the main domain; the other two only redirect to it. Variables are named `RUNKAY_*` (renamed from `MINKA_*` on 2026-12-20; see [Renamed variables](#renamed-variables-minka--runkay)).
+The product is called Runkay since 2026-12-20. `runkay.pe`, `runkay.com` and `runkay.com.pe` were free that day and none is bought yet: until then the beta keeps its `*.vercel.app` and Render addresses and nothing here applies. `runkay.pe` is the main domain; the other two only redirect to it. Variables are named `RUNKAY_*` (renamed on 2026-12-20; see [Renamed variables](#renamed-variables-cookies-and-headers-december-2026)).
 
 1. **Buy** `runkay.pe`, `runkay.com` and `runkay.com.pe`.
 2. **DNS for `runkay.pe`:** point its nameservers to Vercel (Vercel issues wildcard certificates only for domains on its nameservers). In Vercel's DNS keep the apex `runkay.pe` and the wildcard `*.runkay.pe` for the web, and add an explicit record for the API, for example `api.runkay.pe` → the Render service (an explicit record wins over the wildcard; `api` is a reserved brand slug, so no brand can take it). Add `api.runkay.pe` as a custom domain in Render too.
@@ -515,7 +511,7 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 6. **Opcional: proveedor de SMS o WhatsApp** para entrar con celular. Sin él, el botón «Celular» dice «Pronto podrás entrar con tu celular» y lo demás funciona igual ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)).
 7. **Secretos de producción:** generar `RUNKAY_PROXY_KEY`, la contraseña de PostgreSQL y, si se usa, `RUNKAY_ADMIN_PASSWORD`, y guardarlos en el gestor del hosting.
 8. **Destino de los respaldos y quién los programa:** dónde se copian (fuera del servidor) y el cron diario (ver [Frecuencia recomendada](#frecuencia-recomendada)).
-9. **GitHub:** crear el secreto `RUNKAY_SUBMODULES_TOKEN` (antes `MINKA_SUBMODULES_TOKEN`) para que corra el CI, y decidir si `main` exige que el CI pase antes de mergear. Hoy `runkay-platform` es público y los submódulos privados: confirmar que así lo quieres.
+9. **GitHub:** crear el secreto `RUNKAY_SUBMODULES_TOKEN` para que corra el CI, y decidir si `main` exige que el CI pase antes de mergear. Hoy `runkay-platform` es público y los submódulos privados: confirmar que así lo quieres.
 10. **Datos de la empresa** (del Bloque D1): razón social, RUC, domicilio y correo de privacidad.
 11. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
 12. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.

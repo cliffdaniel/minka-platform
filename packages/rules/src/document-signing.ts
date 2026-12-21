@@ -127,12 +127,6 @@ export const limaDateTime = (at: string | Date) => {
 export const RUNKAY_APP_USER_AGENT = 'RunkayApp';
 
 /**
- * The user agent of app builds made before the internal rename (December 2026). Those builds stay
- * installed next to the new app until testers remove them, so their signatures still read «App de …».
- */
-export const PREVIOUS_APP_USER_AGENT = 'MinkaApp';
-
-/**
  * Navegador y sistema en pocas palabras para la evidencia («Chrome en Android»), sin guardar el
  * user-agent completo.
  */
@@ -140,7 +134,7 @@ export const deviceSummary = (userAgent: string | null | undefined) => {
     const agent = userAgent ?? '';
     if (!agent) return 'Desconocido';
     const browser =
-        agent.startsWith(RUNKAY_APP_USER_AGENT) || agent.startsWith(PREVIOUS_APP_USER_AGENT) ? `App de ${BRAND_NAME}`
+        agent.startsWith(RUNKAY_APP_USER_AGENT) ? `App de ${BRAND_NAME}`
         : /Edg\//.test(agent) ? 'Edge'
             : /OPR\/|Opera/.test(agent) ? 'Opera'
                 : /SamsungBrowser/.test(agent) ? 'Samsung Internet'

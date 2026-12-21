@@ -42,7 +42,7 @@ describe('brand slugs', () => {
     });
 
     it('refuses reserved slugs, including the ones for future subdomains', () => {
-        for (const slug of ['www', 'api', 'admin', 'app', 'beta', 'mail', 'static', 'media', 'marcas', 'eventos', 'dashboard', 'cdn', 'assets', 'staging', 'dev', 'test', 'help', 'soporte', 'status', 'minka', 'manage']) {
+        for (const slug of ['www', 'api', 'admin', 'app', 'beta', 'mail', 'static', 'media', 'marcas', 'eventos', 'dashboard', 'cdn', 'assets', 'staging', 'dev', 'test', 'help', 'soporte', 'status', 'runkay', 'manage']) {
             assert.ok(RESERVED_BRAND_SLUGS.includes(slug), slug);
             assert.equal(brandSlugProblem(slug), brandMessages.slugReserved, slug);
         }
