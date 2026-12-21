@@ -48,7 +48,10 @@ export const normalizeBetaAccessCode = (value: unknown) =>
 
 /** User-facing copy of the gate and the banner (Spanish, shown in the app). */
 export const betaMessages = {
+    /** The browser tab title: carries the brand, since a tab shows no logo. */
     gateTitle: `Beta privada de ${BRAND_NAME}`,
+    /** The heading under the logo: the logo already says the brand, so it is not repeated. */
+    gateHeading: 'Beta privada',
     gatePrompt: `Beta privada de ${BRAND_NAME}. Ingresa el código que te compartimos.`,
     gateHint: 'Ingresa el código que te compartimos.',
     codeLabel: 'Código de acceso',
