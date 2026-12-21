@@ -34,7 +34,7 @@ scripts/beta/import-peru-trail-series.sh --apply     # creates or updates; safe 
 scripts/beta/import-peru-trail-series.sh --offline   # only the cached pages, no request to the site
 ```
 
-It reads the public pages of perutrailseries.pe (home, the four race pages, the regulation, the
+It reads the public pages of perutrailseries.pe (home, the race pages, the regulation, the
 waiver and the historic results page), caches them in `cache/` and writes the extracted facts to
 `events.json`. It never signs in, sends a form, or imports participants or payment data. If
 `logo.png` is here, it becomes the organizer's logo; otherwise the profile keeps its initials.

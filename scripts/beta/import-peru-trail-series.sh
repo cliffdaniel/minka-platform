@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Imports the Perú Trail Series organizer and its four 2026 events into the private beta database
-# (docs/beta-launch/INSTRUCTIONS.md, block C). Dry run unless `--apply` is passed.
+# Imports the Perú Trail Series organizer, its races (2026 and the 2026-2027 season) and its circuits
+# into the private beta database (docs/beta-launch/INSTRUCTIONS.md, block C). Dry run unless `--apply` is passed.
 # Usage: scripts/beta/import-peru-trail-series.sh [--apply] [--offline]
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
