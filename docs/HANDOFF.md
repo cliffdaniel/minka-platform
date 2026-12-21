@@ -1,6 +1,12 @@
 # Handoff entre agentes
 
-Last update: 2026-12-20, Claude Code (block F: the product's previous name removed everywhere).
+Last update: 2026-12-20, Claude Code (Perú Trail Series covers; no results to import).
+
+## Perú Trail Series covers and results (2026-12-20)
+**The PTS importer now stores each event's cover from perutrailseries.pe** (branch `feat/pts-covers-results` in the backend and the platform; PRs open, not merged, not applied to the beta).
+- **Covers:** `peru-trail-series/official-media.ts` reads the race page's main image (`og:image`, else the `wp-post-image` original size); `site.ts` `readPtsCovers` downloads it to `imports/peru-trail-series/cache/covers/` (2 s gap, `--offline`); the importer stores it with the featured-events `sharpImageFiles().cover` and `eventCoverKey`, credit «Foto: Perú Trail Series». `PtsImporter` now needs `storage` and the run option `images`. No API contract change.
+- **Results:** none. The site has no per-race result pages (sitemap `resultado-sitemap.xml` lists only the three championship tables), and the 2025-2026 points table does not fit circuits (no times or bibs; includes Pachacamac 2025). The dry run prints this (`PTS_RESULTS_NOTE`) and warns if per-race pages appear.
+- **Before `--apply` (main session):** the beta dry run also reports `date` changes on the four events (stored at 05:00 UTC, the plan writes 10:00 UTC = 05:00 Lima; written before the `TZ=UTC` fix) and creates the circuit «Perú Trail Series 2025-2026», which is not in the beta yet.
 
 ## rename-internal-runkay, block F: nothing keeps the previous name (2026-12-20)
 **The owner decided on 2026-12-20 that the product's previous name disappears completely** (a `feat/remove-…` branch in the platform, backend, web and mobile, named after the decision; PRs open, not merged). `git grep -i` for it returns nothing in the four repositories; section 3 of [docs/rename-internal-runkay/INSTRUCTIONS.md](rename-internal-runkay/INSTRUCTIONS.md) now says «Nothing keeps the previous name».
