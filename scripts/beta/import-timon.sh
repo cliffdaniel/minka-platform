@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Imports Timón's full space (docs/events-brands/INSTRUCTIONS.md, block D) from the timon.pe read in
+# Imports Timón's full space (.agents/tasks/archive/events-brands/INSTRUCTIONS.md, block D) from the timon.pe read in
 # the git-ignored imports/timon into the private beta database: the organizer, the brand «Timón», its
 # nine races and their official results. Dry run unless `--apply` is passed.
 # Usage: scripts/beta/import-timon.sh [--apply]

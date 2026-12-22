@@ -1,7 +1,7 @@
-# Render blueprint for the private beta API (docs/beta-launch/OWNER_SETUP.md).
+# Render blueprint for the private beta API (docs/operations/beta-owner-setup.md).
 # No secrets here: every `sync: false` value is typed in Render's dashboard by the owner or the agent.
 # Auto deploy is off: the API only changes when scripts/beta/promote.sh calls the deploy hook after
-# the smoke test (docs/beta-launch/INSTRUCTIONS.md, block I).
+# the smoke test (.agents/tasks/archive/beta-launch/INSTRUCTIONS.md, block I).
 services:
   - type: web
     name: runkay-beta-api
@@ -83,7 +83,7 @@ services:
       - key: RUNKAY_PHONE_CODE_CHANNELS
         value: whatsapp
       # WhatsApp notices (block G): sent only after Meta approves the six templates in
-      # docs/beta-launch/whatsapp-templates.md; the test number reaches only its verified recipients.
+      # docs/operations/whatsapp-templates.md; the test number reaches only its verified recipients.
       - key: RUNKAY_WHATSAPP_NOTICE_SENDER
         value: meta
       - key: RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT
@@ -91,7 +91,7 @@ services:
       - key: RUNKAY_WHATSAPP_NOTICE_COST_PEN
         value: "0.10"
       # Empty means runkay (runkay_registration_received…), like RUNKAY_META_WA_TEMPLATE's runkay_codigo.
-      # Until Meta approves the runkay_* templates (docs/beta-launch/whatsapp-templates.md), .env.beta
+      # Until Meta approves the runkay_* templates (docs/operations/whatsapp-templates.md), .env.beta
       # sets both to the templates Meta already approved; scripts/beta/api-env.py passes them on.
       - key: RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX
         sync: false

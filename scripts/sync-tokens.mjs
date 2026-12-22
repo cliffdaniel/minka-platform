@@ -1,7 +1,7 @@
-// Genera runkay-web/src/presentation/theme/tokens.css desde docs/design-system/tokens.json.
-// Si existe docs/design-system/tokens.experimental.json (valores en revisión), genera también
-// tokens.experimental.css con las mismas variables, para cargarlo después de tokens.css.
-// Uso: node scripts/sync-tokens.mjs
+// Generates runkay-web/src/presentation/theme/tokens.css from docs/design-system/tokens.json.
+// If docs/design-system/tokens.experimental.json exists (values under review), it also generates
+// tokens.experimental.css with the same variables, to load after tokens.css.
+// Usage: node scripts/sync-tokens.mjs
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

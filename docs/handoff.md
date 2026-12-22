@@ -1,0 +1,1110 @@
+# Handoff between agents
+
+Last update: 2026-12-22, Claude Code (web redesign, block 0: repository layout and English docs).
+
+## Web redesign, block 0, part 1: repository layout and English docs (2026-12-22)
+**`docs/` holds only the project's documentation and everything in the platform is in English** (branch `feat/web-redesign-0-layout` in the platform; sections 1e and 1f of [.agents/tasks/web-redesign/INSTRUCTIONS.md](../.agents/tasks/web-redesign/INSTRUCTIONS.md)).
+- **Layout (contract for every session):** agent work orders live in `.agents/tasks/` (in progress: `web-redesign`; finished ones in `.agents/tasks/archive/`, renamed: `payments-signing`, `athlete-demo`, `access-redesign`, `beta-launch`, `events-brands`, `kits-circuits-mobile`, `rebrand-runkay`, `rename-internal-runkay`, `runkay-logo-mascot`). Their commands in `.claude/commands/` are gone; only `/web-redesign` remains. `docs/` now has `README.md` (index, replaces `index.html` and `.nojekyll`), `architecture/` (was `diagramas/`), `operations/` (`deployment.md`, `dev-users.md`, and from the beta work order the live `owner-todo.md`, `beta-owner-setup.md`, `whatsapp-templates.md` and `env-beta.example`), `product/` (PDFs renamed `01-product-vision-v0.1.pdf` and `02-actors-and-roles-v0.1.pdf`, `athlete-role-plan.md`, `photos.md`), `legal/` (file names in English, content in Spanish), `brand/` (the logo, icon and Wiku sources, from `rebrand-runkay/assets`), `portfolio/`, `handoff.md` and `project-status.md`. `docs/design-system/` stays until block A replaces it with Storybook.
+- **Reference pack:** the screens, mockups and Wiku poses got English names (`1-public-web/01-home.jpg`, `p-registration-payment.html`, `wiku-idle.svg`, `wiku-run.svg`, `wiku-summit.svg`); the instructions and `reference/README.md` use them. Owner-only steps of the redesign go to `.agents/tasks/web-redesign/OWNER_TODO.md`.
+- **Translated:** AGENTS.md, CONTRIBUTING.md, CLAUDE.md, README.md, FEATURES.md, this file, project-status, deployment, the archived work orders, the product docs, the diagrams (pages, Mermaid sources and SVGs re-rendered with mermaid-cli 11), config comments (`.env.example`, Compose, Makefile, CI) and the platform scripts' comments and messages. Spanish stays only in what users read (UI text in «», WhatsApp templates, public URLs) and in `docs/legal/` and the product PDFs. Anchors into translated headings were updated (`deployment.md#amazon-rekognition-owner-steps` and others).
+- **Guards:** `packages/rules/src/repository-names.test.ts` fails on a platform folder or file name with a Spanish word (list in `repository-names.ts`) or a non-ASCII character (`docs/design-system/` is allowed until block A deletes it); `markdown-links.test.ts` fails on a broken relative link or `#anchor` in any platform Markdown file.
+- **Submodules:** comments in backend, web and mobile that name old platform paths (`docs/beta-launch/...`, `docs/rebrand-runkay/assets/...`, `docs/producto/...`) are updated in their own block 0 pull requests.
+
+## Public beta (2026-12-22)
+**The owner made the beta public:** no access code, the banner stays (branches `feat/public-beta` in the web and the platform).
+- **Switch:** `RUNKAY_BETA_GATE=false` (web only; `isBetaGateOn` in `@runkay/rules`) turns off the gate (`proxy.ts`, `betaGateDecision`, `betaCookieKey`, `/beta` returns to the page) and the `private` cache of `/media`. `RUNKAY_BETA_MODE=true` keeps the banner, `noindex`, `robots.txt` and the API answering only the web. `betaAccessCodeProblem` still requires the code whenever the beta is on (both apps), so the gate can come back.
+- **Vercel:** `RUNKAY_BETA_MODE=true` and `RUNKAY_BETA_GATE=false` are Config (not secret) so `vercel pull` gives the build the real values: a Secret comes as a placeholder and static pages would lose the banner.
+- **Smoke test:** `node scripts/beta/smoke.mjs <web> <api> --public` for the public beta; without the flag it checks the gate.
+- **API:** full `scripts/beta/deploy-api.sh` from backend `main` (0ab4bfea) through `promote.sh` (database backup first).
+- **Open now:** anyone can sign up and use server actions; costs are bounded by the API's caps (WhatsApp codes 300/day on the Meta test number, notices 200/day, Gmail, Rekognition 5000/month, selfie off). Closing again needs `npx vercel cache purge` after the redeploy (public `/media` copies on the CDN).
+
+## runkay.com live (2026-12-22)
+**The private beta answers at `https://runkay.com` and its API at `https://api.runkay.com`** (branch `chore/runkay-com-domain` in the platform; docs, `render.yaml` and the `.env.beta` example). The owner bought `runkay.com` in Vercel (team «cliffdaniel's projects», Vercel DNS). Full record in `docs/operations/deployment.md`, «Runkay domains» and «Hosts and promotion».
+- **Vercel project `runkay-beta`:** domains `runkay.com`, `www.runkay.com` (308 to `runkay.com`, set with `vercel domains add … --redirect`), `*.runkay.com`, and the old `runkay-beta.vercel.app`, now a 308 to `runkay.com` with path and query (set through `vercel api … -X PATCH`): serving on two hosts would split the gate cookie and break social sign-in started on the old host, because the web always sends the OAuth return to `RUNKAY_SITE_URL`. Production variables `RUNKAY_SITE_URL=https://runkay.com`, `RUNKAY_BRAND_ROOT_DOMAIN=runkay.com`, `NEXT_PUBLIC_API_URL` and `API_URL` = `https://api.runkay.com`, now stored as Config so `vercel pull` gives the build their real values (the three secrets still come as placeholders, as before).
+- **API:** `api.runkay.com` is an A record in Vercel DNS to the Vultr server; Caddy serves `api.runkay.com, 45-77-103-241.sslip.io` (backup `Caddyfile.bak-2026-12-22`). The API was only restarted with the new env (`deploy-api.sh --env-only`): `RUNKAY_SITE_URL=https://runkay.com` (e-mail links), `RUNKAY_ALLOWED_ORIGINS=https://runkay.com,https://www.runkay.com`; `RUNKAY_ALLOWED_ORIGINS` and `RUNKAY_OAUTH_REDIRECT_ORIGINS` (unset: OAuth returns only to `RUNKAY_SITE_URL`) are new `sync: false` keys in `render.yaml` read from `.env.beta`. The image on the server is still the backend of 2026-12-21 09:10 (a0ca47f1), one merge behind `main` (0ab4bfea, licensed photos for Timón's covers); not redeployed.
+- **Web:** rebuilt from the commit already live (web d0a079a) with the new variables and promoted (`dpl_2p6xWAzZutuo1fkme95GrpQSZ9PE`; the previous one, `runkay-beta-5akl25wbk-cliffdaniels-projects.vercel.app`, is the rollback target).
+- **Brand subdomains are on with the beta gate:** each subdomain asks for the code once. `timon.runkay.com` shows Timón's space; an unknown brand shows the gate before its 404.
+- **Staged deployments are behind Vercel's deployment protection:** `smoke.mjs` on a `--skip-domain` URL fails everything but the API; use `npx vercel curl <path> --deployment <url>` there, or the smoke test on `runkay.com` after promoting.
+- **Owner:** e-mail sending domain for `runkay.com` (OWNER_TODO #39) and social sign-in callbacks when a provider is turned on.
+
+## Perú Trail Series covers and results (2026-12-20)
+**The PTS importer now stores each event's cover from perutrailseries.pe** (branch `feat/pts-covers-results` in the backend and the platform; PRs open, not merged, not applied to the beta).
+- **Covers:** `peru-trail-series/official-media.ts` reads the race page's main image (`og:image`, else the `wp-post-image` original size); `site.ts` `readPtsCovers` downloads it to `imports/peru-trail-series/cache/covers/` (2 s gap, `--offline`); the importer stores it with the featured-events `sharpImageFiles().cover` and `eventCoverKey`, credit «Foto: Perú Trail Series». `PtsImporter` now needs `storage` and the run option `images`. No API contract change.
+- **Results:** none. The site has no per-race result pages (sitemap `resultado-sitemap.xml` lists only the three championship tables), and the 2025-2026 points table does not fit circuits (no times or bibs; includes Pachacamac 2025). The dry run prints this (`PTS_RESULTS_NOTE`) and warns if per-race pages appear.
+- **Before `--apply` (main session):** the beta dry run also reports `date` changes on the four events (stored at 05:00 UTC, the plan writes 10:00 UTC = 05:00 Lima; written before the `TZ=UTC` fix) and creates the circuit «Perú Trail Series 2025-2026», which is not in the beta yet.
+
+## rename-internal-runkay, block F: nothing keeps the previous name (2026-12-20)
+**The owner decided on 2026-12-20 that the product's previous name disappears completely** (a `feat/remove-…` branch in the platform, backend, web and mobile, named after the decision; PRs open, not merged). `git grep -i` for it returns nothing in the four repositories; section 3 of [.agents/tasks/archive/rename-internal-runkay/INSTRUCTIONS.md](../.agents/tasks/archive/rename-internal-runkay/INSTRUCTIONS.md) now says «Nothing keeps the previous name».
+- **Fallbacks removed (contract change for every session):** `readEnv` (`@runkay/rules`) returns only the `RUNKAY_*` value (no warning, no old name); `load-env.sh`, `api-env.py` and `demo.mjs` read only the current names (`.env.runkay-demo`, current `.demo/secrets.json` keys). Web ↔ API: only `x-runkay-proxy-key`, `x-runkay-client-ip`, `x-runkay-client-agent`. Web cookies: only `runkay_*` (`renamed-cookies.ts` deleted; the beta gate accepts only `runkay_beta` signed with the `runkay-beta` salt, so a guest with an older cookie types the code again). Signatures: only the `RunkayApp` user agent. Mobile: only the `pe.runkay.mobile.session` keychain service. `restore.sh`: only `runkay-db-*`. CI: only `RUNKAY_SUBMODULES_TOKEN`. Production refuses only `runkay_secret`. The tests of those fallbacks now prove the old names are no longer read.
+- **One-time moves removed:** the seed renamers (old seed e-mails, previous default admin, the old admin address retirement, old seed texts in the beta demo seeder and the Perú Trail Series importer, and their unit and e2e tests), `scripts/rename-local-db.sh`, and the first-run cleanup in `scripts/beta/deploy-api.sh`.
+- **Defaults:** WhatsApp notice prefix `runkay`; sign-in template `runkay_codigo` (`RUNKAY_META_WA_TEMPLATE` is no longer required with `RUNKAY_PHONE_CODE_SENDER=meta`); Rekognition prefix `runkay` (`render.yaml` `runkay-beta`); calendar UIDs `@runkay`; the previous name left `RESERVED_BRAND_SLUGS` (and the past brands migration's copy of the list).
+- **Before the next beta API deploy (owner):** the local `.env.beta` must set `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` to the prefix of the notice templates Meta already approved (it is not set today, so the API would ask for the pending `runkay_*` ones) and keep `RUNKAY_META_WA_TEMPLATE` on the approved sign-in template (set today). `scripts/beta/api-env.py` passes both. Remove both lines once Meta approves the `runkay_*` templates (OWNER_TODO #46).
+- **Docker volumes:** defaults are now `runkay-platform_postgres_data` and `runkay-platform_backend_storage`. This machine's data was copied to them (backups first in `backups/volume-move-20261220/`: every local database with `scripts/backup.sh --db-only` and the files volume as a tar; `docker compose stop`, copy with a throwaway alpine container, old volume mounted read-only; `docker compose up -d postgres`); the row counts of all 26 local databases (1145 tables) are identical before and after. The volumes from before December 2026 are kept: deleting them is the owner's decision.
+- **Migrations:** no migration class, file or stored name contained the previous name (checked in the code and in the `migrations` table of all 26 local databases), so nothing was renamed; only comments and the reserved-slug copy inside three past migrations changed.
+- **Guards:** the four scans (`packages/rules/src/internal-name.test.ts`, backend `src/shared/user-facing-brand.spec.ts`, web `src/presentation/brand-name.test.ts`, mobile `__tests__/brand-name.test.ts`) fail on any occurrence, file names included, with no allow-list; each builds the word from two halves so the guard file passes its own scan, and each was proven to fail on a planted word.
+
+## Wiku places (2026-12-20)
+**Wiku is on the three screens the owner approved** (branch `feat/wiku-places` in the platform, web and mobile; PRs open, not merged).
+- **Design System contract change:** `Mascot` (web and mobile) takes an optional `decorative` (web `aria-hidden` + `focusable="false"`; mobile `accessible={false}` and hidden descendants). Every product placement uses it; the inventory row and the Brand section of `docs/design-system/index.html` list where Wiku may appear. Anywhere else needs the owner's approval.
+- **Web beta gate:** `BetaGateView` puts Wiku (72 px) beside the logo (`.beta-gate__brand`). **Web 404:** new `app/not-found.tsx` inside `PublicShell` (HTTP 404, `noindex`, Wiku tilted −8°, static), styles `.pub-not-found*` in `public-pages.css`; it also serves every `notFound()` and the brand-subdomain not-found rewrite, where «Volver al inicio» and the header and footer go to the root site (`currentBrandHost()` → `rootUrl`). **End of registration:** no success screen exists; every sign-up lands on the welcome, so Wiku sits in its `PageHeader` `actions` (web `/dashboard/bienvenida`, mobile `WelcomeScreen`).
+- **Tests:** web `src/presentation/wiku-places.test.ts` (gate, 404 content, welcome), `brand-art.test.ts` (decorative), Playwright `tests/not-found.spec.ts` (HTTP 404; needs a running web), `BetaGateView` story play; mobile `__tests__/welcome-screen.test.tsx` and `brand-art.test.tsx`.
+- Screenshots (git-ignored): `.agents/tasks/archive/beta-launch/screenshots/wiku-places/`.
+
+## Beta promoted, block E done (2026-12-20)
+- **Local folder:** the checkout is now `~/Projects/runkay-platform` (block E). The volumes kept their names from before December 2026 through `RUNKAY_VOLUME_PREFIX`'s default (block F moved them to `runkay-platform_*`), and the 26 local databases kept the same tables and users.
+- **Beta promoted** from `main` (platform 438de8f, backend 1436bf32, web 51a94d6) with `scripts/beta/promote.sh`.
+  - The beta database was backed up first (`backups/beta/runkay-db-20261220T193451Z.dump`).
+  - Nine migrations ran, from `AddEventStaff` to `AddPodiums`, and the schema matches the entities.
+  - The API now runs as `runkay-api` with `/opt/runkay/api.env`.
+  - The smoke test passes 7/7 on the real domain, and the gate and events page work with the access code.
+- **The beta web address in `.env.beta` was wrong.** The `BETA_WEB_URL` it had belongs to another organization, so the API's `RUNKAY_SITE_URL`, and with it the links in emails and WhatsApp notices, pointed there. It is fixed in `.env.beta` and on the server (`deploy-api.sh --env-only`), and `env-beta.example` and `OWNER_SETUP.md` now say so. The beta web is `https://runkay-beta.vercel.app`: run `scripts/beta/smoke.mjs` against it.
+- **Vercel `RUNKAY_*` variables:** they are in Production with real values. `vercel pull` writes `[SENSITIVE]` for sensitive variables, so never copy values from `.vercel/.env.production.local`.
+- **WhatsApp `runkay_*` templates:** all seven were submitted to Meta and are pending (OWNER_TODO #46).
+
+
+## rename-internal-runkay, block D: docs and guards
+**The product's previous name is gone from the docs, and a scan in each repository fails on any new occurrence** (2026-12-20, branch `feat/rename-internal-docs` in the platform, backend, web and mobile). Instructions: [.agents/tasks/archive/rename-internal-runkay/INSTRUCTIONS.md](../.agents/tasks/archive/rename-internal-runkay/INSTRUCTIONS.md), section 2 D; its section 3 says nothing keeps the previous name.
+
+- **Guards (contract for every session):** `packages/rules/src/internal-name.test.ts` (platform files), `runkay-backend/src/shared/user-facing-brand.spec.ts`, `runkay-web/src/presentation/brand-name.test.ts` and `runkay-mobile/__tests__/brand-name.test.ts` read every file Git tracks and fail on any occurrence of the previous name, in any case, with an empty allow-list (section 3); they build the word without writing it. The literal scans for the previous name in user-facing strings stay.
+- **Turborepo:** `@runkay/rules#test` hashes the platform's own files (not the submodules), so a doc change reruns the platform scan in `npm run verify`.
+- **Docs:** product prose says Runkay (FEATURES, despliegue, design system source, diagrams and their SVG ids, the library pages, past instruction documents outside their work logs, `runkay-web/docs/design/home-v4.html`, the backend and mobile READMEs); stale names fixed (`runkay_db`, `runkay_demo`, `runkay_local`, `runkay-fotos`, `runkay-prod`, `runkay_beta` cookie in FEATURES). AGENTS.md says internal names were renamed to `runkay` and nothing keeps the previous name.
+- **GitHub Actions is paused** (PR #74): pull requests are validated locally and say so (also recorded in section 3 of the instructions).
+
+## rename-internal-runkay, block C: configuration and runtime
+**Variables moved to `RUNKAY_*`, Docker `runkay-*`, local databases `runkay*`, cookies `runkay_*`, headers `x-runkay-*`** (2026-12-20, branch `feat/rename-internal-config` in the platform, backend, web and mobile; committed locally). Instructions: [.agents/tasks/archive/rename-internal-runkay/INSTRUCTIONS.md](../.agents/tasks/archive/rename-internal-runkay/INSTRUCTIONS.md), section 2 C.
+
+- **Web ↔ API contract (for one release both names):** the API reads `x-runkay-proxy-key`, `x-runkay-client-ip`, `x-runkay-client-agent`, else the headers of before the rename (`LEGACY_*` constants in `client-ip.ts` and `client-device.ts`; removed later, see «Old-name fallbacks»). The web sends **both** names (`api-client.ts`, `client-ip.ts`, `document-actions.ts`) because the Vultr beta API still runs the previous version. Web-internal headers `x-runkay-brand-host` / `x-runkay-root-url` were renamed outright.
+- **Variables:** every `RUNKAY_X` is read through `readEnv` (`@runkay/rules` `env.ts`): backend `envValue`/`envList` and the former local `value` helpers, the rules readers (beta, brand hosts, face search, legal, limits, commission, bib confidence), web pages, route handlers, `proxy.ts`, `next.config.ts`, Playwright config and tests. Missing or blank → the old name, one warning per old name per process (removed later). A source scan in each app (`env-reads.spec.ts` in the backend, `env-reads.test.ts` in the web) fails on a direct `env.RUNKAY_X` read. Platform scripts: `scripts/beta/load-env.sh`, `scripts/beta/api-env.py`, `scripts/demo.mjs` (also the old demo env file and old `.demo/secrets.json` keys).
+- **Cookies:** written only as `runkay_session`, `runkay_beta`, `runkay_signup`, `runkay_oauth_<provider>`, `runkay_pedido_<id>`; read new, else the cookies of before the rename (`src/infrastructure/cookies/renamed-cookies.ts`). Beta gate: also a cookie signed with the old salt or under the old name; `proxy.ts` then wrote `runkay_beta` with the same expiry and expired the old cookie (removed later).
+- **Mobile:** the keychain session moved from the service of before the rename to `pe.runkay.mobile.session` on first read (`useSession.ts`; removed later).
+- **WhatsApp:** notice template names are `<RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX>_<kind>` (rules `whatsappNoticeTemplatePrefix`, default now `runkay`); the sign-in template is `RUNKAY_META_WA_TEMPLATE` (default `runkay_codigo`). Until Meta approves the `runkay_*` templates, the owner's local `.env.beta` sets both to the names Meta already approved and `scripts/beta/api-env.py` passes them to the server. `runkay_*` copies listed in `beta-launch/whatsapp-templates.md`; OWNER_TODO #46.
+- **Docker and local data:** `runkay-postgres`, `runkay-network`; volumes kept their names from before December 2026 (`name:`, prefix overridable with `RUNKAY_VOLUME_PREFIX`; block F moved them to `runkay-platform_*`). `scripts/rename-local-db.sh` renamed this machine's 24 databases and the role of before December 2026 to `runkay*` (row counts identical before and after); the move is done and the script was removed. Backups `runkay-db-*.dump` (`--db-only` added; `restore.sh` takes only `runkay-db-*`). New-setup defaults `runkay` / `runkay_db` / `runkay_secret`; production refuses the example password `runkay_secret`.
+- **Beta scripts:** `deploy-api.sh` uses `/opt/runkay`, `runkay-beta-api`, `runkay-api`, `~/.ssh/runkay-beta-vultr`, with first-run handling of the old names (OWNER_TODO #45; that handling was removed later). Not run.
+
+### Old-name fallbacks (removed)
+They were kept for one release so the running beta kept working until the owner renamed the variables in Vercel and on the Vultr server (OWNER_TODO #44 and #45). On 2026-12-20 the owner decided that the previous name disappears completely, so they were removed: `readEnv` reads only `RUNKAY_*`; the API accepts and the web sends only the `x-runkay-*` headers; the web reads only the `runkay_*` cookies and the old beta cookie salt is gone; the mobile keychain move is gone; `load-env.sh`, `api-env.py`, `demo.mjs` and `restore.sh` take only the current names.
+
+## Current task: runkay-logo-mascot
+**The chosen logo «La R veloz» replaces the placeholder «R», and Wiku the vicuña joins the Design System** (2026-12-20, branch `feat/runkay-logo-mascot` in the platform, web and mobile; committed locally, not pushed). Instructions in [.agents/tasks/archive/runkay-logo-mascot/INSTRUCTIONS.md](../.agents/tasks/archive/runkay-logo-mascot/INSTRUCTIONS.md); sources in `docs/brand/`.
+
+- **Mark:** one even-odd path (the source's three mask cuts are holes inside the stem; same look, no mask ids) in `runkay-web/src/presentation/components/ui/brand-mark.ts` and `runkay-mobile/src/presentation/components/ui/Logo/brand-mark.ts`; tests in both apps check it against `runkay-mark.svg`. `BrandMark` (web) and `LogoMark` (mobile) draw the bare R; **Design System contract change:** `Logo` (both apps) and `LogoMark` take an optional `surface` (`light` default: ink R; `dark`: cream R and wordmark; `brand`: lime R, cream wordmark). Every current call site sits on a light background (public header over the cream hero, auth, beta gate card, top bar, sidebar), so all use `light`.
+- **Icons:** web icons come from `BrandMark` with `paint` (`og/brand-icon-paint.ts`: ink R on lime, `runkay-app-icon-lime.svg`): `/icon/32|192|512` (tab and PWA manifest), `/apple-icon` (square); `app/favicon.ico` regenerated with `node scripts/brand-favicon.mjs <web-url>`. Mobile: `node runkay-mobile/scripts/brand-icons.mjs` (Node of `.nvmrc`, imports the TS modules; sharp from the workspace) rewrites the legacy `mipmap-*/ic_launcher(_round).png`, the iOS `AppIcon.appiconset` PNGs (square, opaque) and adds the **Android adaptive icon** (`mipmap-anydpi-v26/ic_launcher(_round).xml`, lime `values/ic_launcher_background.xml`, `drawable/ic_launcher_foreground.xml` with the skew baked in, inside the 66 dp safe zone, also used as the monochrome layer).
+- **Mascot:** `Mascot` (`size` = height, accessible name «Wiku») in web `ui/Mascot.tsx` and mobile `ui/Mascot/`, from `mascot-art.ts` (identical in both apps; a mobile test compares them); stories `Foundations/Illustrations` in both. Fur colors live in the new `illustration` group of `docs/design-system/tokens.json` (not generated into `tokens.css` or `tokens.ts`): illustration only. Placed on product screens only where the owner approved on 2026-12-20 (see «Wiku places» above).
+- **Docs:** «Brand» section in `docs/design-system/index.html` (`#marca`: allowed backgrounds, minimum size, clear space, app icons, Wiku and its colors); the placeholder «R» in the Design System pages' header is now the R; inventory rows `Logo` and `Foundations/Illustrations`. E-mails are plain text with no mark: nothing to change in the backend.
+
+## Previous task: rebrand-runkay
+**The product is called Runkay** (2026-12-20). Instructions, owner's merge authorization and work log in [.agents/tasks/archive/rebrand-runkay/INSTRUCTIONS.md](../.agents/tasks/archive/rebrand-runkay/INSTRUCTIONS.md).
+
+- **Contract:** `BRAND_NAME` (`@runkay/rules`) = «Runkay»; any new user-facing text uses it, and the guard tests in web, mobile and backend fail on the previous name in user-facing strings. `LEGAL_VERSION`, `GUARDIAN_CONSENT_VERSION` and `HEALTH_CONSENT_VERSION` = `2026-12-20` (clients send the constant: web and mobile pick them up when rebuilt; the API rejects older ones). The order e-mail moved to `events/domain/registration-order-mail.ts`.
+- **Logo:** replaced by «La R veloz» in runkay-logo-mascot (see above for how the mark and icons are regenerated now).
+- **Internal names kept the previous name** at the time; **reversed on 2026-12-20** by rename-internal-runkay (its section 3: nothing keeps the previous name). Then: (repositories, packages, the native app name, database and Docker names, migrations, cookie and storage keys, API paths, bundle IDs, WhatsApp template names). Renaming them (for example the GitHub repositories, which GitHub redirects) is a possible later step that only the owner decides.
+
+## Previous task: events-brands
+**Featured real events, Timón's space, brands, sponsors, podiums and brand subdomains** (2026-12-19, in progress, one branch per block). Instructions, owner's merge authorization and the work log in [.agents/tasks/archive/events-brands/INSTRUCTIONS.md](../.agents/tasks/archive/events-brands/INSTRUCTIONS.md).
+
+- **Block A, brands:** **API contract change.** New module `/api/brands`: `GET /api/brands/manage?organizerId=` (organizer: own brands; super admin: all or one organizer's), `POST /api/brands` (`{ name, slug?, description?, website?, instagram?, facebook?, tiktok?, strava?, accent?, organizerId? }`; 409 at 5 brands or taken address), `GET /api/brands/{id}/manage`, `PATCH /api/brands/{id}` (also `status: active|hidden`), `PUT|DELETE /api/brands/{id}/{logo|cover}` (multipart `image`, PNG/JPEG ≤ 512 KB), public `GET /api/brands/{id}/{logo|cover}` and `GET /api/brands/{slug}` (404 when hidden). `EventDto` gains optional `brandId` (the chosen brand, even if hidden) and `brand: { id, slug, name, accent, logoUrl? }` (only while active). `POST /api/events` and `PUT /api/events/{id}` accept `brandId` (same organizer; `null` removes it; omitted: the organizer's only visible brand on create, unchanged on edit); 400 «La marca elegida no existe.», 403 another organizer's brand. Circuits: `brandId` in `POST /api/circuits`, `PATCH /api/circuits/{id}`, the managed circuit and summaries. Migration `CreateBrands1795600000000` gives every existing organizer one brand. `EnsureOrganizerBrand` / `defaultBrandOf` give importers and seeds the same default. Rules in `@runkay/rules` `brands.ts`. Mobile ignores the new fields.
+
+- **Block B, sponsors per event:** **API contract change.** Public `GET /api/events/{id}/sponsors` → `[{ id, name, tier: 'principal'|'official'|'collaborator', url|null, logoUrl|null }]` by tier then order (404 unless the event is published or completed and its organizer active); `GET /api/sponsors?brand={slug}` (same shape, de-duplicated, max 30); `GET /api/sponsors/{id}/logo` (PNG, JPEG or sanitized SVG, sandbox CSP); `POST /api/sponsors/{id}/clicks` (204; 404 without link or non-public event; 30/min per IP; no IP or user stored). Management for the event's organizer or super admin under `/api/events/{id}/sponsors`: `GET manage`, `POST` (409 above 30), `PATCH|DELETE /{sponsorId}`, `PUT order` (`{ ids }`, every sponsor once, else 409), `PUT|DELETE /{sponsorId}/logo` (multipart `logo`; 413, 415, 422), `GET clicks` → `{ eventId, from, to, sponsors: [{ id, name, tier, hasLink, total, lastDays, daily: [{ day, count }] }] }`. Links are canonical `https://` of at most 300 characters (`normalizeSponsorUrl`; international hosts and `host:port` accepted); open them with `target="_blank" rel="sponsored noopener"`. Logos live at `sponsors/{eventId}/{sponsorId}/{16 hex}.{ext}`, one file per upload. Web reports clicks with `navigator.sendBeacon` to `/auspiciadores/{id}/clic`; mobile, if it shows sponsors later, calls `POST /api/sponsors/{id}/clicks`. Migration `CreateEventSponsors1795601000000`.
+
+- **Block C, featured real events:** **API contract change.** `EventDto` gains `externalRegistration`, `timeUnknown`, `coverUrl` and `coverCredit`. `POST /registrations` and `POST /orders` answer 409 «Las inscripciones de este evento se hacen en la web oficial del organizador, no en Runkay.» for flagged events (mobile hides «Inscribirme»). New public `GET /api/events/past?limit=&sport=&city=` (published or completed, most recent first, no demo events) and `GET /api/events/:id/cover` (only with credit; `max-age=3600`; 404 `no-store`); `GET /api/events/:id` also serves completed events. Events with `timeUnknown` count as upcoming until the end of their Lima day (`@runkay/rules` `eventEndsAt`). Migrations `AddEventExternalRegistration1795602000000` and `AddEventTimeUnknown1795603000000`. **Every backend entry point now runs with `TZ=UTC`** (`utc-process.ts`, first import of `main.ts` and every script; a test enforces it): `events.date` is `timestamp` without zone and node-postgres wrote it in the machine's zone, so data written by a host-run API or script in Lima reads 5 h early from now on (the container was already UTC). Importer: `scripts/beta/import-featured-events.sh` (dry run; `--apply` writes), data in the git-ignored `imports/featured-events/events.json`, format in `imports/featured-events/README.md`.
+
+- **Block D, Timón's space:** **API contract change.** `event_results.club` (nullable, migration `AddEventResultClub1795604000000`): the CSV upload accepts an optional «club» column (also «equipo»/«team», ≤ 80 characters, `@runkay/rules` `parseResultsCsv`); `GET /api/events/{id}/results` rows carry `club`, shown only next to a full name (a linked adult), never next to initials (minors and unlinked rows); `GET /api/events/{id}/results/manage` shows it to the organizer. `GET /api/brands/{slug}` adds `pastEventsWithResults` (ids of listed, published past events with official results). Importer: `scripts/beta/import-timon.sh` (`TZ=UTC`; dry run, `--apply`) = the featured-events importer with a Timón adapter (`src/scripts/beta/timon/source.ts`, owner defaults in `TIMON_RACES`) reading the git-ignored `imports/timon/timon.json`; results go through `EventResults.importOfficial` (`featured-events/results.ts`, tracked in `sourceSnapshot` under `results:<modalityId>`, app edits kept). Draft (political) races keep no results. **For block E:** podiums read official results of published events only; result sex and per-sex positions are not stored yet (still in `timon.json`; re-run the import once a column exists). Mobile: no change needed (club is optional and not shown).
+
+- **Block E, featured podiums:** **API contract change.** Public `GET /api/events/{id}/podiums` (published or completed events of an active organizer; 404 otherwise), organizer/super admin `GET /api/events/{id}/podiums/manage` (no cache; per person `photoChoice`, `candidates`, `photoNote`), `PUT /api/events/{id}/podiums/{modalityId}/hidden` `{ hidden }`, `PUT /api/events/{id}/podiums/photos/{registrationId}` `{ mode: auto|photo|none, photoId? }` (400 not a candidate, 404 not on a podium, 409 minor or initials), public `GET /api/brands/{slug}/podiums` (generals of the last 3 events, no photos) and `GET /api/athletes/{slug}/podiums` (only if the passport is public). `PATCH /api/athlete/profile` takes `podiumPhotoHidden`. `event_results` gains `sex` and `sexFromProfile` (the CSV's optional «sexo» column wins; otherwise the linked profile's, replaced or cleared on relink/unlink); migration `AddPodiums1795605000000` (also `athlete_profiles.podiumPhotoHidden`, tables `hidden_podiums`, `podium_photo_choices`). `@runkay/rules` `podiums.ts` builds the podiums: Damas/Varones only when every row of the modality has a sex, otherwise one «General»; then each category's top 3; same time = same position unless official positions differ. Photos: adults with their own account who did not hide it, watermarked preview of an album photo with their confirmed bib (published events), organizer override per registration. Web share image `/eventos/{id}/podios/imagen` (1200×630, no people). Mobile: not changed (out of scope).
+
+- **Block G, brand subdomains:** **no API contract change; web routing contract.** Off unless `RUNKAY_BRAND_ROOT_DOMAIN` is set (web, server only; unset in the beta). `runkay-web/proxy.ts` runs `brandHostRoute` (`src/infrastructure/brand-hosts/brand-host-routing.ts`) before the beta gate: `{slug}.<root>/` rewrites to `/marcas/{slug}`; `/eventos/{id}`, `/resultados`, `/podios`, `/podios/imagen`, share images, `/auspiciadores/{id}/clic`, `/media`, `/_next`, `/fonts`, `/beta`, `/health` and static files are served on the subdomain; any other path gets a 307 to the root domain; `www` a 308 to the root; reserved, malformed or nested subdomains a 404 (`@runkay/rules` `brandHostOf`). Pages learn the brand only from the request headers `x-runkay-brand-host` and `x-runkay-root-url`, which the proxy strips from incoming requests and sets itself (`currentBrandHost()`); the event, results, podiums and brand pages 404 when the content is not that brand's (`shownOnBrandHost`), so unknown subdomains 404 too. Views take an optional `rootUrl` (`PublicShell`, `EventDetailView`, `BrandPublicView`, `EventResultsView`, `EventPodiumsView`) and write global links with `siteHref(rootUrl, path)`; a new public page that should live on brand subdomains needs its path in `BRAND_SPACE_PATHS`, the `shownOnBrandHost` check and `rootUrl`. Sessions stay on the root domain (no shared cookie). Next quirk: Next's own request URL is the address the server listens on, so rewrites must keep `request.nextUrl`'s origin, and locally `next dev` must bind `-H localhost` (details in `docs/operations/deployment.md`). **Custom domains later (out of scope):** a brand's own domain (for example `timon.pe`) could map to its space the same way: store verified domains per brand (a TXT record proving ownership), add them to the Vercel project through its API, and in `proxy.ts` look the host up (a small cached `GET /api/brands/by-domain/{host}`) to get the slug, then route exactly like `{slug}.<root>`; links to global pages would still go to the root domain, and sign-in would stay there.
+
+## Previous task: kits-circuits-mobile
+**Kit pickup staff, circuits with standings, adult-only selfie search and the mobile app catch-up** (2026-12-19, **finished**: blocks A, B, C and D (steps 1–7) merged; branches `feat/kit-staff`, `feat/circuits`, `feat/adult-selfie`, `feat/mobile-catch-up-1` to `-7`). Instructions, scope and the per-block work log in [.agents/tasks/archive/kits-circuits-mobile/INSTRUCTIONS.md](../.agents/tasks/archive/kits-circuits-mobile/INSTRUCTIONS.md).
+
+- **Block A, kit pickup staff (ROL-12, ESC-09):** rules `@runkay/rules` `event-staff.ts` (permission `kit_delivery`, limit 50, invitation 7 days, access days 2 by default and up to 30, `eventStaffStatus`, «Deshacer» 5 minutes, `staffKitSearch`). Backend: entities `event_staff_members` and `kit_delivery_log`, column `events.staffAccessDays` (migration `AddEventStaff1795598000000`); use cases `EventStaff` (`application/event-staff.ts`) and `EventKits` with `access()` (organizer or staff); controllers `event-staff.controller.ts` (`/events/:id/staff`), `staff-invitation.controller.ts` (`/staff-invitations/:token`, `/staff/events`) and `kit.controller.ts` (`@Authenticated()`, `?q=` for staff, `DELETE …/kits/:code/delivery`, `GET …/kit-deliveries`). Web: `KitScanner` (BarcodeDetector or `jsqr`), `KitDesk` (organizer vs staff), `EventStaffPanel`, `StaffInvitationView` (`/staff/invitacion`), `StaffEventsView` (`/dashboard/entrega-de-kits`), delivery log CSV route `/dashboard/eventos/{id}/kits/entregas`, «Kits» in the dashboard navigation for staff (`DashboardExtras`). `next.config.ts` now sends `camera=(self)` (was `camera=()`), so the scanner can open the camera. Demo seed: «Voluntaria de demostración» (`BETA_DEMO_STAFF_EMAIL`, optional).
+- **Block C, adult-only selfie search:** rules `face-search.ts`: `RUNKAY_ADULT_SELFIE_MIN_AGE` (default 21, 18–99), `isAdultFace`, `faceImagesPerPhoto` (2 for adult-only albums), status `on` for events with minors when the album's adult-only option is on; consent version `2026-12-19` (the notice now mentions age estimation). Backend `modules/photos`: `photo_albums.faceSearchAdultsOnly` and `album_photos.facesSkippedAt` (migration `AddAlbumAdultSelfie1795599500000`); port `FaceSearch.detectFaces` and `indexWithAges` (Rekognition `DetectFaces`/`IndexFaces` with `AGE_RANGE`); `PhotoProcessor.maskFaces` paints over faces estimated under the minimum age before indexing, and a face that still comes back under it is deleted at once; photos with a confirmed bib of a modality with minors are skipped, and `cleanup()` re-checks bibs changed later; `saveFaces` is a conditional update (same album mode) and discarded results are deleted from Rekognition; a minor's selfie gets 422 `not_adult`; adult-only photos and searches count 2 images against the monthly cap (`GET /metrics/face-images` adds `pendingImages`). Web: «Búsqueda por selfie solo para adultos» in the album forms and detail (shown when the event has minors), notices in `SelfieSearchView` and the legal notice page, the double count in `ProviderCostsPanel`. Known small gap: `clear()` deletes the collection before our face rows, so a worker indexing in that window could leave orphan faces until the next clear.
+- **Block B, circuits with standings (ESC-05, ESC-07):** rules `@runkay/rules` `circuits.ts` (points table 100, 90, 80, 72, 65, 59, 54, 50, 46, 43 then −2 down to 1, double final, best N, minimum stages, tie-breaks, `CIRCUIT_MIN_STAGES_TO_PUBLISH`, `suggestCircuitGroup`, `circuitDocumentKey`). Backend module `src/modules/circuits` (tables `circuits` and `circuit_stages`, migration `CreateCircuits1795599000000`; groups, rules and mappings in jsonb); standings computed on read from official, not hidden results (`application/circuit-standings.ts`); endpoints `/circuits` (organizer), `GET /circuits/:id`, `/events/:id/circuits`, `/organizers/:id/circuits`, `/athletes/:slug/circuits`, `/athlete/circuits`, `/athlete/dependents/:id/circuits`. Web: `Circuits/` components (`CircuitEditor`, `CircuitsListView`, `CircuitPublicView`, `CircuitStandings`, `AthleteCircuitsPanel`), routes `/dashboard/circuitos`, `/dashboard/circuitos/[id]`, `/circuitos/[id]`; «Fecha N de <circuito>» on events, circuits on the organizer page and passports. Beta import creates «Perú Trail Series 2025-2026» (first stage number 2); demo seed adds «Circuito de demostración».
+- **Block D, mobile app catch-up (merged, one PR per step, runkay-mobile#9 to #15):** step 1, athlete profile and persons in care, reuses web's `/api/athlete/...` endpoints with no backend change (`src/infrastructure/api/athletes.api.ts`, `src/presentation/components/Athletes/`, screens `AthleteProfile`, `Dependent`, `NewDependent`, `Welcome`, `GuardianInvitation`; «Perfil» in the tab bar). `ApiError` now carries the API's per-field `errors` as `fields`. The app shows the welcome whenever an athlete's `onboardedAt` is empty. Step 2, registration: web's five-step wizard (`RegistrationWizard`, `CompanionForm`, `EventOrdersSummary`) on `POST /events/{id}/orders`; the old short form and `registerForEvent` are gone; `ApiError` also carries the response `body`; the `Wizard` organism has a `busy` prop. Step 3, Yape and «Mis inscripciones»: `MyRegistrationsScreen` («Inscripciones» tab), `YapePaymentStep`, `PaymentProofUpload`, `CancelRegistrationButton`, `TransferSlot` on web's endpoints; new native dependency `@react-native-clipboard/clipboard` (iOS needs `pod install`); multipart bodies in `api-client.ts` no longer get a JSON content type. Step 4, signing: `Documents/` (`DocumentSigningFlow`, `DocumentViewer`, `SignaturePad`, `SignedDocumentsList`), `DocumentSigningScreen`, `src/infrastructure/files/pdf-download.ts`; native `react-native-pdf` and `react-native-blob-util` (iOS `pod install`); the app sends `User-Agent: RunkayApp (…)`, read by `@runkay/rules` `deviceSummary`. Step 5, kits: `KitQr`, `KitDesk`, `KitScanner`, `EventStaffPanel`, `StaffEventsView`, `StaffInvitationView`, `kits.api.ts`, `staff.api.ts`, `camera-permission.ts`; native `react-native-camera-kit` (iOS `pod install`); Android declares `CAMERA`, so every camera use must ask first; the dashboard also calls `GET /api/staff/events`. Step 6, photos: `Photos/` (`EventPhotosView`, `AlbumGallery`, `SelfieSearchView`, `PhotoRemovalForm`) on web's public photo endpoints; **the app never shows prices or purchase links** (store rules; buying stays on web). Step 7, notices: `NotificationBell` in the dashboard `TopBar` (`notifications` slot), `useNotifications` (reloads on focus and foreground, ignores stale loads), `notification-links.ts` maps web paths to app screens (other hosts are never opened); the WhatsApp opt-in in «Tus datos». No push notifications. **The app has no deep links yet:** a guardian invitation is accepted in the app by pasting the email link («Abrir una invitación»); Android App Links and iOS Universal Links for `/apoderados/invitacion`, `/staff/invitacion` and the sign-in code are a later step.
+- **Beta gate and the mobile app (proposal for the owner, not built):** with `RUNKAY_BETA_MODE=true` the API answers only calls signed with `x-runkay-proxy-key` (`beta-gate.ts`), which the web server adds after the person types `RUNKAY_BETA_ACCESS_CODE`. The app calls the API directly, so **it cannot reach the beta API**, and the proxy key must never ship inside the app (anyone can extract it from the APK). Safe option: a new `POST /api/beta/app-session` (open path, rate-limited per IP like sign-in) that takes the same access code and returns a short-lived signed token (HMAC with a new `RUNKAY_BETA_APP_SECRET`, 7 days, `aud=app`); the gate accepts either the proxy key or a valid token in its own header; the app asks for the code once on its first screen, keeps the token in the secure store and asks again on 403. Rotating the access code or the secret closes every app session. Until the owner approves it, test the app against a local or non-beta API.
+- **API contract change for mobile (block D):** `GET /api/events/:id/kits` is open to any signed-in account with access (organizer, super admin or staff) and returns `access`, `byStaff`, and per kit `deliveredBy` and `canUndo`; for staff, `registrations` holds only the matches of `?q=`.
+
+## Previous task: private online beta (beta-launch)
+**Private beta with the Perú Trail Series 2026 events** (2026-12-17, in progress; branch `feat/beta-launch` in the platform, backend and web). Instructions, owner's decisions and the per-block work log in [.agents/tasks/archive/beta-launch/INSTRUCTIONS.md](../.agents/tasks/archive/beta-launch/INSTRUCTIONS.md); run with `/beta-launch`. Tag `pre-beta-launch` in each merged repo marks the state before the first merge. Written in English (owner's language rule of December 17).
+
+- **Block A:** [OWNER_SETUP.md](operations/beta-owner-setup.md) and `env-beta.example`. No `.env.beta` yet: nothing is deployed.
+- **Block B, beta gate:** `@runkay/rules` `beta.ts` (`isBetaMode`, `BRAND_NAME`, gate copy, limits). Web: `runkay-web/proxy.ts`, `/beta`, `src/infrastructure/beta/beta-access.ts` (signed cookie, `safeReturnPath`), `BetaBanner` in the root layout, `app/robots.ts`, `/media/...` for API images (`apiAssetUrl` now returns `/media/...`), `serverApiFetch` and `proxyKeyHeaders`: **every server call to the API carries `X-Runkay-Proxy-Key`; a new raw `fetch` to the API must use `serverApiFetch`.** API: `betaGate` middleware in `configureApp`, `BetaModule` with `POST /api/beta-access`. **Contract (for Mobile):** with the beta on, the API refuses the app (403); with it off, nothing changes.
+- **Block C, Perú Trail Series import:** backend `src/scripts/beta/` (`import-peru-trail-series.ts`, `beta-import.module.ts`, `peru-trail-series/` with `source.ts`, `page-text.ts`, `plan.ts`, `site.ts`, `importer.ts`), migration `AddEventSourceKey1795594000000` (`events.sourceKey`), platform `scripts/beta/import-peru-trail-series.sh`. Web: `EventDetailView` splits the description into the lead and «Sobre el evento» (`descriptionParagraphs`, `textWithLinks` in `public-events.ts`). **Contract:** `sourceKey` is not exposed by the API; Mobile shows the description as plain text (one block), which is fine.
+- **Block D, photo import:** backend `src/scripts/beta/import-album-photos.ts` and `album-photos/`; migration `AddPhotoImportFields1795595000000` (`album_photos.sourceHash`, `photo_bibs.confidence`); `BibReader.read` now returns `{ bib, confidence }[]` and has `paid` (Rekognition counts against the `face_image` cap); `PhotoBibs.confirmHighConfidence`; `PhotoUploads.upload` takes an optional `sourceHash`. Rules: `bib-autoconfirm.ts`, `faceSearchPanelMessages`. Web: the confirm button in `AlbumDetailView`. **Contract:** new endpoint `POST /api/albums/:id/bibs/confirm-high-confidence`; photo DTOs do not expose the confidence. Mobile has no album panel, so nothing changes there.
+- **Block E, watermark per album and no more placeholder domain:** rules `watermarkLabel`, `watermarkTextProblem`, `WATERMARK_TEXT_MAX_LENGTH` in `photos.ts` (`PHOTO_WATERMARK_TEXT` is gone). Migration `AddAlbumWatermark1795596000000` (`photo_albums.watermarkText` and `watermarkApplied`, `album_photos.watermarkStale`; every ready photo is marked once so the queue redoes the previews with the old placeholder domain from the originals). `PhotoProcessing.runOnce` uses leftover room for stale watermarks, holding each photo with a lease on `claimedAt` (a failed write is retried when the lease runs out), and every 5 minutes compares each album's label with `watermarkApplied`, so a renamed organizer or photographer also redoes the previews; originals are never rewritten. The super administrator's email is `RUNKAY_ADMIN_EMAIL` (default `admin@runkay.test`), and the old default password is refused by role, not by email. **Contract:** `AlbumDto` gains `watermarkText` and `watermark`; `POST`/`PATCH /api/albums` accept `watermarkText` (≤ 80, empty = default). Web: «Texto de la marca de agua» in the album form. Mobile: only a story link. On start the seed moved an account with the previous default admin address to `RUNKAY_ADMIN_EMAIL` (or, if that email was taken, to `retired-admin-<id>@runkay.invalid`), so nobody who registered that domain could reset its password; that one-time move was removed in December 2026.
+- **Block F, demo accounts:** backend `src/scripts/beta/seed-beta-demo.ts` and `demo/` (`beta-demo-plan.ts`, `beta-demo-seeder.ts`, `beta-demo-context.ts`); e2e `test/beta-demo.e2e-spec.ts` (one flow per profile). Web: `initialParticipants`/`participantsChosen` in `registration-wizard.ts`. Platform: `scripts/beta/seed-beta-demo.sh`, [DEMO_SCRIPT.md](../.agents/tasks/archive/beta-launch/DEMO_SCRIPT.md), [OWNER_TODO.md](operations/owner-todo.md) (everything that depends on the owner), `render.yaml` region Virginia, and Vercel scripts that use the signed-in CLI when there is no `VERCEL_TOKEN`. No API contract change. Merged: [runkay-backend#29](https://github.com/jdanielarenasv/runkay-backend/pull/29) (`b57a98df`), [runkay-web#38](https://github.com/jdanielarenasv/runkay-web/pull/38) (`38d1405`).
+- **Block G, WhatsApp notices:** backend `src/modules/whatsapp-notices/` (queue table `whatsapp_notices`, worker, Meta and log senders, `GET /metrics/whatsapp-notices`), hooks in `registration-orders.ts`, `event-reminders.ts` (documents pending and the day-before reminder) and `photo-albums.ts`; rules `whatsapp-notices.ts` and the notice cap in `usage-limits.ts`. **API contract change:** the own athlete profile gains `whatsappNotices` (PATCH accepts it, 400 in `errors.whatsappNotices` without a phone) and `whatsappNoticesAt`. Web: the checkbox in «Tus datos» and two cards in «Servicios que paga Runkay». Mobile has no opt-in yet. Templates for the owner: [whatsapp-templates.md](operations/whatsapp-templates.md). Merged: [runkay-backend#30](https://github.com/jdanielarenasv/runkay-backend/pull/30) (`cf3cc7dd`), [runkay-web#39](https://github.com/jdanielarenasv/runkay-web/pull/39) (`81f9321`).
+
+## Earlier task
+**Payments with Yape, document signing, WhatsApp code and photos without commission** (2026-12-17, in progress; branch `feat/cobros-firmas` in the platform, backend and web). Instructions, owner's decisions and the per-block work log in [.agents/tasks/archive/payments-signing/INSTRUCTIONS.md](../.agents/tasks/archive/payments-signing/INSTRUCTIONS.md). Run with `/cobros-firmas`. Tag `pre-cobros-firmas` in each repo marks the state before the first merge.
+
+- **Block A, photos without commission:** `DEFAULT_PHOTO_COMMISSION_PERCENT = 0` in `@runkay/rules` and `photoCommissionNotice(percent)` («Runkay no cobra comisión: recibes el 100 % de cada venta.»). `GET /api/metrics/photographer` and `GET /api/photo-earnings` add `commissionPercent` (the current one): the photographer's dashboard and earnings show the notice based on that value. Orders store their percentage; earlier ones keep theirs (e2e test changing the variable in the middle of the order). **Contract (for Mobile):** only one new field in those two responses.
+- **Block B, WhatsApp code with Meta and a spending cap:** `meta` adapter in `runkay-backend/src/modules/auth/infrastructure/meta-one-time-code-sender.ts` (Graph `v27.0`, authentication template; variables `RUNKAY_META_WA_*` and `RUNKAY_META_GRAPH_VERSION`). The wrapped port `LIMITED_ONE_TIME_CODE_SENDER` (`application/daily-code-limit.ts`) reserves each code in `provider_usage` (new table, key service + period) before sending it and gives it back if sending fails. At the cap it answers 429 with `dailyLimit: true` and warns once a day through `AdminAlerts` (`notifications/application/admin-alerts.ts`, `admin_alert` notices, reusable by other caps). The `log` adapter does not count. `GET /api/metrics/phone-codes` feeds `ProviderCostsPanel` on the super administrator's Home. **Contract (for Mobile):** `POST /api/auth/phone/start` can answer 429 with `dailyLimit: true` and the message of `phoneSignInMessages.daily_limit`; new `admin_alert` notice in the bell.
+- **Block C, Yape with QR and reading the screenshot:** Yape QR for the organizer and the photographer (port `YapeQrImage` with `sharp` + `jsqr`, `shared/application/yape-qr-codes.ts`, tokens `ORGANIZER_YAPE_QR` and `PHOTOGRAPHER_YAPE_QR` exported by `UsersModule` and `PhotosModule`; column `yapeQrKey`). Screenshot reading: port `PAYMENT_PROOF_READER` (exported by `EventsModule`; adapters `tesseract` and `none`, `RUNKAY_PAYMENT_PROOF_READER`), use case `PaymentProofReadings` and `PaymentProofWorker` (every 5 s and on upload). Rules in `@runkay/rules` (`payment-proofs.ts`, `yape-qr.ts`). Migration `AddYapePayments1795591000000` (only adds columns and indexes). Block E reuses the reader and the photographer's QR. **Contract (for Mobile):** `payment` (`PaymentInstructions`) adds `yapeQr: boolean`; the orders the organizer sees add `proofReading`; organizer and photographer profiles add `yapeQr` and their `PUT` accept and ignore it; `GET /api/metrics/organizer` adds `paymentProofs`; new endpoints `PUT/GET/DELETE /api/users/organizers/me/profile/yape-qr`, `PUT/GET/DELETE /api/photographers/me/yape-qr` and `GET /api/registration-orders/{id}/yape-qr`. Mobile does not show the QR or the reading yet (out of scope).
+- **Block D, electronic document signing:** `documents` module in the API (`runkay-backend/src/modules/documents`): entities `event_documents`, `event_document_versions`, `document_signatures` (evidence, append-only) and `document_signing_codes`; ports `DOCUMENT_STORE`, `PDF_DOCUMENTS` (pdf-lib: checks the PDF and adds the «Hoja de firmas») and `SIGNATURE_IMAGES` (sharp); use cases `EventDocuments` (organizer), `DocumentSigning` (athlete: code and signature), `SignedDocuments` (expiring links and verification) and `SignatureStatus` (exported: registrants and kits use it). The code goes by e-mail or, without e-mail, through `LIMITED_ONE_TIME_CODE_SENDER`. Rules in `@runkay/rules` (`document-signing.ts`). Migration `CreateEventDocuments1795592000000` (only creates). Web: `/dashboard/eventos/{id}/documentos`, `/dashboard/inscripciones/firmar`, `/verificar/{código}` and the viewer with `pdfjs-dist` (worker served by the web). **Contract (for Mobile):** the organizer's registrant list adds `signaturesPending?` and kit registrations add `signaturesPending`; new endpoints `/api/events/{id}/documents…`, `/api/document-signing…`, `/api/document-versions/{id}/pdf` and `/api/document-signatures…` (see FEATURES.md). Mobile does not sign yet: an athlete who only uses the app signs from the web.
+- **Block E, photos paid by Yape directly to the photographer:** `PaymentPort` becomes `PhotoPayments` (`yapeDirect` always and `simulated` only outside production with `RUNKAY_PAYMENT_PROVIDER=simulated`, for photographers without Yape); `paymentForAlbum` decides. The reader and the screenshot worker moved to `shared/` (`payment-proof-readings.ts`, `payment-proof-worker.ts`) with `payeeId` and `holderOf`; `PhotosModule` builds its own (`PHOTO_PROOF_READINGS`, `PHOTO_PROOF_WORKER`) and the repeated fingerprint is looked up in both tables (`shared/infrastructure/proof-images.typeorm.ts`). Rules in `@runkay/rules` (`photo-orders.ts`: statuses `in_review` and `rejected`, `PHOTO_SALES_SOON`, `photoOrderCommissionPercent`). Migration `AddPhotoYapePayments1795593000000` (only adds). Web: `PaymentProofReview` comes out of `OrderReviewPanel` and `PhotographerOrdersPanel` uses it too; `YapePaymentStep` and `PaymentProofUpload` accept who is paid and where it is uploaded. **Contract (for Mobile):** `PhotoOrderStatus` adds `in_review` and `rejected`; `paymentProvider` can be `yape-direct`; orders add `payment?`, `proofUploadedAt`, `operationNumber` and `rejectionReason`; the gallery's albums add `forSale`; `POST /api/photo-orders` answers 409 if the photographer does not sell; the totals of `GET /api/photo-earnings` add `paidDirect` and `GET /api/metrics/photos` adds `balance` (direct Yape sales stay `paidDirect` in `photo_ledger_entries` and do not add to the balance to be paid out); new endpoints `GET /api/photo-orders/{id}/yape-qr`, `POST/GET /api/photo-orders/{id}/payment-proof`, `POST /api/photo-orders/{id}/confirm`, `POST /api/photo-orders/{id}/reject` and `GET /api/photographers/me/photo-orders`. Mobile does not sell photos (no changes).
+- **Block F, monthly cap on selfie search:** `FaceImageQuota` (`photos/application/face-image-quota.ts`) reserves each image in `provider_usage` (service `face_image`, period `YYYY-MM`) before calling Rekognition, with `AdminAlerts` at 80 % and 100 % (keys `face-images-80:<month>` and `face-images-limit:<month>`). `FaceIndexing` takes only the photos that fit and reserves exactly those; if the reservation fails, it returns them to the queue (`FaceStore.unclaim`) without spending attempts. `SelfieSearch` reserves one image per search and gives it back if it does not reach the service. `PublicGallery` turns off `selfie.available` at the cap. Rules in `@runkay/rules` (`usage-limits.ts`: `RUNKAY_FACE_MONTHLY_IMAGE_LIMIT`, `RUNKAY_FACE_COST_USD`, thresholds and notices). No migration: the table already existed. **Contract (for Mobile):** new endpoint `GET /api/metrics/face-images`; new `faceSearch.paused` in `GET /api/albums/{id}` (on, but paused by the cap); `faceSearchMessages.unavailable` changed punctuation («…por ahora; busca por tu número de dorsal.»). Mobile does not search by selfie.
+
+### Earlier: Branch cleanup and portfolio screenshots** (2026-12-16, at the owner's request; [runkay-platform#31](https://github.com/jdanielarenasv/runkay-platform/pull/31) merge `8da4dbd0` and the platform PR with this note).
+
+- **Branches:** each repository keeps only its main branch (`main` in the platform, backend and mobile; `master` in web), locally and on GitHub. 75 were deleted: 74 already integrated (72 with their PR merged and two from mobile that only existed locally) and `portafolio-capturas` from runkay-web, which was never integrated. Before deleting each one, we checked that its last commit was in the main branch. The PRs stay on GitHub and the tag `pre-rediseno-acceso` stays in the four repos. **The branches this file names no longer exist:** look them up by their PR.
+- **`gh-pages` stays** (owner's decision): it publishes https://jdanielarenasv.github.io/runkay-platform/ with the design system and the diagrams. Do not delete it in a cleanup.
+- **Portfolio screenshots:** the 10 screenshots of the web, the mobile app and Storybook from December 12 only existed in `portafolio-capturas`. They now live in [docs/portfolio/](portfolio/README.md), with a README saying what each one shows. Because the platform is public and runkay-web is private, they were reviewed before uploading: illustrated covers, no photos of people, and fictitious seed data.
+- **Demo:** the test account «Prueba Celular» (`+51 900 000 999`) was deleted from the demo database, with its sessions, its terms acceptance, its profile and the codes of that number ([runkay-platform#30](https://github.com/jdanielarenasv/runkay-platform/pull/30) merge `14455a9f` records it in the work log). Lucía keeps her phone.
+- **Claude Code permissions:** personal ones go in `.claude/settings.local.json`, outside Git; `.claude/settings.json` would be shared with the whole repo. The Claude in Chrome permission for `localhost:3100` (the demo's web) was moved there.
+- **Verification:** platform CI green on #31 and on `main` after the merge.
+
+### Earlier: Development logs without sensitive data (2026-12-16; [runkay-backend#17](https://github.com/jdanielarenasv/runkay-backend/pull/17) merge `ca01645a` and [#18](https://github.com/jdanielarenasv/runkay-backend/pull/18) merge `3e11a8d3` (the test strips terminal colors: in CI TypeORM colors the SQL), [runkay-web#27](https://github.com/jdanielarenasv/runkay-web/pull/27) merge `1d622e14` and [runkay-platform#29](https://github.com/jdanielarenasv/runkay-platform/pull/29) merge `74cd01e7` with the references).
+
+When testing phone sign-in in the demo, the development logs stored full phone numbers, codes, hashes and tokens, against the redesign's rule.
+
+- **Backend:** `QueryLoggerWithoutParameters` (`src/shared/infrastructure/query-logger.ts`) writes TypeORM queries without their parameters and covers the value that Postgres quotes in an error (`invalid input syntax for type uuid: "…"`). `databaseConfig` uses it in every environment; queries are only shown in development, as before.
+- **Web:** `next.config.ts` turns off `logging.serverFunctions` (the arguments of the actions) and ignores visits with `token`, `clave`, `firma`, `code`, `state` or `codigo` in the URL, also encoded inside `volver`.
+- **Rule:** a new parameter with a secret in the web's URL is added to `secretQueryParams` in `next.config.ts` and to `src/next-config.test.ts`.
+- **Verification:** lint, types, tests and build of web and backend (8/8), backend e2e 68/68 on a throwaway database, and live in the demo: a phone sign-in leaves 0 full numbers, 0 parameters and 0 hashes in `backend.log`, and 0 actions or tokens in `web.log`. The line «[solo desarrollo] Código para +51 9•• ••• 101…» from the `log` adapter stays: it is intentional.
+
+### Earlier: Access redesign and phone sign-in (2026-12-16; branch `feat/rediseno-acceso` in the platform, backend, web and mobile; PRs: [runkay-backend#16](https://github.com/jdanielarenasv/runkay-backend/pull/16), [runkay-web#26](https://github.com/jdanielarenasv/runkay-web/pull/26), [runkay-mobile#7](https://github.com/jdanielarenasv/runkay-mobile/pull/7) and [runkay-platform#28](https://github.com/jdanielarenasv/runkay-platform/pull/28); integrated with a merge commit after the owner's confirmation, with the tag `pre-rediseno-acceso` in the four repos to go back). Instructions, assumptions, providers and pending items in the work log of [.agents/tasks/archive/access-redesign/INSTRUCTIONS.md](../.agents/tasks/archive/access-redesign/INSTRUCTIONS.md).
+
+- **Web, access:** `/login` and `/login?registro=1` following the four references (`AuthPageLayout`, `AuthForm`, `SignInOptions`, `auth.css`). Sign-in options on top (3 × 2 with «Celular»), e-mail below; panel with contour lines, disciplines, a photo and the card of the next event (login) or benefits (sign-up). On mobile, a 250 px header. No «Mantener sesión» checkbox (the session lasts a fixed 7 days).
+- **Web, phone:** `/login?celular=1` (`PhoneCodeForm`: number with +51 and channel; code in 6 boxes, resend with a countdown, change number), `/login/completar` with `PhoneSignUpForm` when the attempt comes from the phone (cookie `runkay_signup` with `provider: 'phone'` and the masked number) and «Celular para entrar» in «Mi cuenta» (`AccountPhonePanel`). Actions in `src/presentation/actions/phone-actions.ts` (they only show known messages from the API) and client in `src/infrastructure/api/phone.api.ts`.
+- **Design System:** atoms `SignInButton` and `ContourPattern`, molecules `CodeInput` and `PasswordStrength`; `Input` (`fieldSize="lg"`, `leading`, `labelAside`, `ref`), `PasswordInput` (eye in `lg`), `Button` (`trailingIcon`), `Chip` (`as="span"`), icons `arrow-right` and `smartphone`. All Web only for now, with a story and inventory.
+- **Rules:** `packages/rules/src/phone-sign-in.ts` (6 digits, 10 min, 5 attempts, resend at 30 s, 5 per hour, channels, messages) and `passwordStrength`. **Rule:** the phone messages live there; the API and the web import them.
+- **Backend:** `OneTimeCodeSender` with adapters `log` (only outside production) and `webhook` (`RUNKAY_PHONE_CODE_*`, in `docs/operations/deployment.md`), migration `AddPhoneSignIn1795589000000` (non-destructive: `users.email` optional, `users.phone` unique, `phoneVerifiedAt`, table `phone_sign_in_challenges`), seven endpoints with Swagger and e2e `test/phone-sign-in.e2e-spec.ts`. Seed: Lucía Quispe with `+51900000101`.
+- **Contract change for Mobile (noted here because of the multiple-sessions rule):** the account's `email` can be `null` and `/auth/me` adds `phone`. Mobile already accepts the types; it does not have phone sign-in.
+- **Test locally:** at `/login?celular=1` type `900000101` (Lucía) or any `9XXXXXXXX`; the code appears in the backend log (`[solo desarrollo] Código para +51 9•• ••• 101 por WhatsApp: 123456`).
+- **Verification:**
+  - `npm run verify` 14/14: rules 184, backend 360, web Vitest 257 and mobile 574.
+  - Stories 854/854.
+  - Backend e2e 68/68 (22 suites) against a throwaway database.
+  - `docker compose config` without errors.
+  - Screenshots at 390 and 1440 px (compiled web + the branch's API on separate ports) in `.agents/tasks/archive/access-redesign/screenshots/`, outside Git.
+  - `/code-review` of web and backend: five findings were fixed and three security risks were left for the owner (in the work log).
+- **Node:** use the one in `.nvmrc` (22.20). With 22.12, `test:stories` fails when loading `@tailwindcss/postcss` («require() of ES Module»).
+- **Pending:** real provider and its WhatsApp template (owner); add e-mail or password to an account created with the phone; Mobile without phone sign-in.
+
+### Earlier: Next 16.5.2 and Storybook 10.6/10.7 (2026-12-16; [runkay-web#25](https://github.com/jdanielarenasv/runkay-web/pull/25), [runkay-backend#15](https://github.com/jdanielarenasv/runkay-backend/pull/15), [runkay-mobile#6](https://github.com/jdanielarenasv/runkay-mobile/pull/6) and the platform PR with the lockfile).
+
+- **Web:** `next` and `eslint-config-next` 16.5.2; Storybook 10.6.10 (10.2 does not work with Next 16.5: 309 stories failed in `useRouter`). `react` and `react-dom` stay pinned at 19.2.3, the same as mobile: the workspace shares a single React and npm tried to raise `react-dom` to 19.3 without `react`.
+- **`HydrateWhenParsed` was removed:** Next 16.5.2 brings React 19.3 canary, which returns the hydration cursor when it resumes a suspended element. Without the component, 0/122 reloads with an error (with 16.1.6 it was 9/20); `/`, `/eventos` and `/creditos` 0/20 each; `next start` 0/48.
+- **Next config:** `turbopack.root` points to the platform (`next` now lives in the root's `node_modules`; without this Turbopack does not find it). `agentRules: false` and `experimental.agentUpgrade: false`: `next dev` 16.5 wrote its own `runkay-web/AGENTS.md`. The «⨯ agentUpgrade» at startup only says it is turned off.
+- **`instrumentation.ts`** imports the production variables check (`src/infrastructure/config/check-production-env.ts`) only in the Node runtime; this way the Edge bundle does not warn about `process.exit`. It still exits with 1 without the variables.
+- **New lint (react-hooks 7.1, `set-state-in-effect`):** `BibTagger` and `Select` adjust their state during render instead of in an effect.
+- **Demo script:** screenshots with `caret: 'initial'`. With the default value Playwright writes `caret-color` in the inputs and, if the page has not hydrated yet (`next dev` cold), React reports a hydration error that no user sees.
+- **Backend:** typescript-eslint 8.76 (brought by `eslint-config-next` and shared at the root) flags 22 unnecessary assertions; they were removed, and `photo-order.controller.ts` types the negatives by type without a cast. `sharp-photo-processor.spec.ts` has a 30 s timeout (with the machine loaded it went over 5 s).
+- **Mobile:** Storybook 10.6.10 (core shared with web) and `@storybook/react-native` 10.7.3; `.storybook/main.js` uses `deviceAddons`. `storybook.requires.ts` is regenerated (ignored in Git and in ESLint along with the `.js`). **Not tested on an emulator or device**: only the Android bundle with Metro (13 MB) and the tests.
+- **Root:** `ajv-keywords ^3.5.2` as a devDependency of the platform so that the root keeps ajv 6 and `ajv-keywords` 3 (backend) and version 5 nests with ajv 8 under `schema-utils`. Without this, the web build failed with «Cannot find module 'ajv/dist/compile/codegen'».
+- **Known warning:** `npm ls` flags the `eslint >=9` peer of `eslint-config-next` against the root's ESLint 8 (backend and mobile). Web uses its nested ESLint 9; it does not affect anything.
+- **Out:** majors of Storybook 11, ESLint 10, TypeScript 7 and Vitest 5.
+- **Verification:** web lint, `tsc`, Vitest 250, stories 811/811, script 11/11 cold (two runs), `next build` and the Docker image `healthy`; backend lint, build and 336 tests; mobile lint, typecheck and 574 tests.
+
+### Earlier: Athlete demo: hydration error on the home page when reloading** (2026-12-16, [runkay-web#24](https://github.com/jdanielarenasv/runkay-web/pull/24), merge `0f9be35`).
+
+- **Cause (`next dev` only):** with cached scripts, Next starts hydrating before the browser runs the `self.__next_f.push(...)` calls at the end of the HTML. In development, each server component's output goes in its own RSC row; `PublicHeader`'s is not there yet and React suspends inside `div.home` (or `div.site`). When it resumes, React 19.2.3 reclaims it again without returning the hydration cursor and reports «+ div.home / - a.site-skip». It happened on any reload with cache (≈1 in 4 on `/`, sometimes on `/eventos`), not only with `location.href`. It does not happen in production (0/90): the rows are not split.
+- **Fix (web):** `Navigation/HydrateWhenParsed.tsx` in `app/layout.tsx`. Outside production, if the document is still being read, it suspends until `DOMContentLoaded` (1 s cap); suspending in a component and not in an HTML element avoids the React error. **Rule:** do not remove it while Next brings React 19.2.3; when upgrading Next, test reloads with cache on `/` before removing it. Removed in runkay-web#25 with Next 16.5.2.
+- **Verification:** without the change 9/20 reloads with an error; with it 0/20, and 0/120 across all variants (including `location.href = '/'` from several pages). Production build 0/60. Vitest 254, stories 811/811, script 11/11.
+
+### Earlier: Athlete demo: breadcrumbs without reloading the page (2026-12-16, [runkay-web#23](https://github.com/jdanielarenasv/runkay-web/pull/23), merge `f973312`).
+
+- **Cause:** the 14 public views used `Breadcrumbs` without `linkAs`; «Inicio» reloaded the whole home page and, in `next dev`, that reload sometimes showed the hydration error above.
+- **Fix (web):** `Navigation/SiteBreadcrumbs.tsx`, a client adapter that passes `NextLink` to `Breadcrumbs`, like `AppPageHeader`. It is a client component because a server view cannot pass `NextLink` as a prop to a client module («Functions cannot be passed directly to Client Components»). **Rule:** product views use `SiteBreadcrumbs` (`breadcrumbs-links.test.ts` guards it).
+- **Correction:** the «404 at `/dashboard/reportes`» noted earlier was not an error. That address does not exist (only `/dashboard/reportes/[reporte]`, which downloads each CSV) and nothing links to it.
+
+### Earlier: Athlete demo: View Transition warning in the console (2026-12-16, [runkay-web#22](https://github.com/jdanielarenasv/runkay-web/pull/22), merge `97d16fc`).
+
+- **Cause:** `public-site.css` turned on `@view-transition` (cross-document transition) only on pages with `PublicShell`. On a full load to a page without it, such as `/eventos` → `/login`, Chrome aborted it and left «InvalidStateError: Transition was aborted… opt-in disabled» in the console.
+- **Fix:** it was removed. Moving it to `app/globals.css` was not enough: Chrome kept aborting it often even though both pages turned it on (4 times out of 5, with the rule already loaded). Next changes pages without reloading, so the effect was only seen on full reloads.
+- **Verification:** a walkthrough of four full navigations with Playwright, twice: no warning. `turbo run lint typecheck test build --filter=runkay-web` 5/5.
+- **Seen along the way:** a hydration error on the home page when reloading it whole. It was reached through the breadcrumbs; it was fixed in runkay-web#23 (above).
+
+### Earlier: Athlete demo: the «1 Issue» of `next dev` (2026-12-16, branch `fix/demo-dev-issues` in web and platform; [runkay-web#21](https://github.com/jdanielarenasv/runkay-web/pull/21), merge `24b90d4`).
+
+- **Cause:** two hydration errors from dates with a time. React reports them as «Recoverable Error» and Next shows them in the red bubble «1 Issue», even with `devIndicators` turned off.
+  - The deadline to transfer in `TransferSlot` and `/ceder-cupo` used `dateStyle: 'long'` + `timeStyle: 'short'`. Node writes «31 de diciembre de 2026, 8:00 a. m.» and Chrome 159 «… de 2026 a las 8:00 a. m.».
+  - The «Inscrito» column of the registrants table and «Entregado el…» in Kits: Node puts a non-breaking space in «a. m.» and the browser a normal one.
+  - The «Functions cannot be passed directly to Client Components» in the web's log came from an old run (the `.demo/web.log` log accumulates between starts) and does not reproduce.
+- **Fix (web):** `formatPeruDateAtTime` («31 de diciembre de 2026 a las 8:00 a. m.», with «a la 1:00») and `formatPeruShortDateTime` («4 dic., 05:27 a. m.») in `ui/Typography.tsx`, with normal spaces and tested. `TransferSlot`, `RegistrationTransferView`, the transfer-a-spot action, `RegistrationsTable` and `KitDesk` use them. **Rule:** a date with a time drawn in a client component uses the `formatPeru*` functions from `ui`; it is not built with `Intl` in the component.
+- **Script:** `capture()` fails if the Next bubble is visible (`expectNoDevIssues`).
+- **Verification:** `tsc`, lint, Vitest 249, stories 811/811 and demo script 11/11 after `npm run demo -- --reset`. Playwright walkthrough of 27 public and signed-in pages (athletes and organizer) at 390 and 1440: no bubble.
+- **Seen along the way:** the View Transition warning was fixed later, in runkay-web#22.
+
+### Earlier: Athlete demo, P2: transfer a spot
+Branch `feat/demo-deportista-transfer` in backend, web and platform. PR and merge: see the work log.
+
+- **Backend:** migration `AddRegistrationTransfers1795588000000` (new and non-destructive): `events.allowsTransfer` and `transferDeadline`, `registrations.transferredAt` and the table `registration_transfers` (link hash, e-mail, expires, accepted or voided). `RegistrationTransfers` (`events/application/registration-transfers.ts`) offers (sends the e-mail and only then saves; voids the previous one), voids, shows and accepts; `RegistrationTransferStoreTypeorm.accept` locks the registration, checks duplicates, changes the data to the profile of whoever accepts with a new kit code and saves their legal acceptance. Reminders (`ReminderSourceTypeorm`) now go to each account that owns the registrations of the order: whoever paid no longer receives the data of whoever claimed (phase 3b) or accepted a spot, and those people receive their own.
+- **API contract (for Mobile):** new endpoints `POST/DELETE /api/registrations/{id}/transfer`, `GET /api/registration-transfers/{token}` and `POST /api/registration-transfers/{token}/accept` (asks for `legalVersion`). Changes: the event accepts and returns `allowsTransfer` and `transferDeadline` (without the fields they are kept); `OrderRegistrationDto` adds `transferred` and `transferOffer`; `OrderEventDto` adds `allowsTransfer` and `transferDeadline`. Mobile did not change.
+- **`@runkay/rules`:** `transfers.ts` (deadline, link expiry, e-mail and messages).
+- **Web:** «El deportista puede ceder su cupo» and its deadline in the event form; `TransferSlot` («Ceder mi cupo», pending offer and «Anular») in «Mis inscripciones»; `/ceder-cupo` (`RegistrationTransferView`, with the terms checkbox); «Te cedieron este cupo» and «Cupo cedido». Privacy draft with transfer a spot. The script adds step 13 (Jorge transfers his walk to Lucía); the seed allows transfers in the Walk.
+- **Pending:** `tsc -p tsconfig.json` (with the tests) flags two old doubles in the photo tests (`face-search.spec.ts`, `photo-albums.spec.ts`); the build and Jest do not see them.
+
+### Earlier: Athlete demo, phase 5 (P1): bibs by CSV
+Branch `feat/demo-deportista-bibs-csv` in backend, web and platform. PR and merge: see the work log.
+
+- **Backend:** `POST /api/events/{id}/bibs/import` (multipart, field `file`, 1 MB; UTF-8 or Windows-1252) in `kit.controller`. `EventKits.importBibs` reads the CSV with `parseBibsCsv` and `KitStoreTypeorm.importBibs` applies the plan in a transaction with the event locked: it looks up each person by document (and modality if given), applies what it can and returns `{ assigned, problems[] }` with the line and the reason for what it did not apply. If two people swap bibs in the same file, the bib of the two is released first. `csv-upload.ts` shares the upload with the results upload. No schema changes.
+- **API contract (for Mobile):** new endpoint above; `RegistrationDto.bib` (new field) in `GET /api/events/{id}/registrations`, and the registrants CSV adds the column «Dorsal» (empty in cancelled ones). Mobile did not change.
+- **`@runkay/rules`:** `csv.ts` (`csvHeaderKey`, `csvSeparator`, `splitCsvLine`, previously inside `results.ts`) and in `kits.ts` `parseBibsCsv`, `planBibImport`, `csvDocumentNumber` and the messages `kitMessages.csv*`.
+- **Web:** in «Entrega de kits», `ImportBibsForm` inside `KitDesk`: «Descargar inscritos (CSV)», fill the «Dorsal» column and «Cargar dorsales»; it shows what was loaded and the list of problems by line. The script uses it in step 8 (Valeria, 314).
+- **Pending:** P2 (transfer a spot).
+
+### Earlier: Athlete demo, phase 3b (P1): another adult, and handover at 18
+Branch `feat/demo-deportista-companions` in backend, web and platform. PR and merge: see the work log.
+
+- **Backend:** table `profile_claims` (migration `CreateProfileClaims1795587000000`, new and non-destructive) with the link hash, the e-mail, the type (`registration` or `coming_of_age`) and who used it. `ProfileClaims` (`athletes/application/profile-claims.ts`) adds and corrects another adult, sends the link when registering them (each send voids the previous one), invites whoever turned 18 (replaces the pending invitation) and accepts the claim; `ProfileClaimStoreTypeorm.claim` does it in a transaction: replaces an empty profile of their own or merges into one with data, moves the registrations to the account (`registrations.userId`), revokes guardians and deletes the guardian's health data. Orders mark `claimed` (for whoever paid) and `paidByOther` (for the person).
+- **API contract (for Mobile):** new endpoints `GET/POST /api/athlete/companions`, `PATCH /api/athlete/companions/{id}`, `POST /api/athlete/companions/{id}/claim-link`, `POST /api/athlete/dependents/{id}/account-invitation`, `GET /api/profile-claims/{token}` and `POST /api/profile-claims/{token}/accept`. Changes: `OrderRegistrationDto.claimed` and `MyOrderDto.paidByOther` (new fields), `GET /registration-orders/mine` includes orders paid by another account, and the `data` of each participant accepts region, district, relationship, shoe size and club. Mobile did not change.
+- **`@runkay/rules`:** `claims.ts` (validation of the other person, claim and age-18 messages, `PROFILE_CLAIM_TTL_DAYS`, `PROFILE_CLAIM_PATH`).
+- **Web:** «Otra persona (adulta)» in the wizard (`CompanionForm`), `/reclamar` (`ProfileClaimView`; sign-up from that link does not go through the welcome), `CompanionsPanel` in «Mi perfil», `OwnAccountInvite` on the card of the minor who turned 18, «Tiene su cuenta» and «Te inscribió …» in «Mis inscripciones». Privacy draft with the data of another adult. The script covers step 12; the seed adds Diego (18, in Carlos's care).
+- **Pending:** bibs by CSV and P2 (transfer a spot).
+
+### Earlier: Athlete demo, phase 7 (P1): sports passport
+(2026-12-16, branch `feat/demo-deportista-passport` in backend, web and platform). PR and merge: see the work log.
+
+- **Backend:** `AthletePassports` (`athletes/application/athlete-passports.ts`) with `PassportSourceTypeorm` (read-only queries to registrations, results and photos) and `PassportController`. The public passport is built field by field (`PublicPassport`): no bib, category, registration or evidence links, only events of active organizers and never a minor's (without an account or under 18 according to `isMinorOn`). `slugFor` no longer leaves double hyphens or a leading one. No migration: `publicPassport` and `publicSlug` were already in `athlete_profiles`. The seed adds the Travesía a Nado Mollendo (swimming, with officials) and a demo album with generated images and a paid purchase by Lucía (`fotografo.demo@runkay.test`).
+- **API contract (for Mobile):** new endpoints `GET /api/athlete/passport`, `GET /api/athlete/dependents/{id}/passport` and `GET /api/athletes/{slug}/passport` (FEATURES.md and Swagger; the public one has its own DTOs, `PublicPassportEventDto` and `PublicPersonalBestDto`). Nothing existing changes. Mobile did not change.
+- **`@runkay/rules`:** `passport.ts` (distance of a modality, discipline of a sport, time that counts, best times, achievements and public slug). «21K» and «Media maratón» count as the same distance.
+- **Web:** `/dashboard/pasaporte` (and `/[id]` for each minor) and `/deportistas/[slug]` with `PassportView` (Product); «Pasaporte» in the athlete's menu. The text of the public passport in «Mi perfil» says what is shown. The Playwright script covers step 10.
+- **Afterwards (2026-12-16, runkay-web#17):** legal drafts of `/privacidad` and `/terminos` with public results, passport and photos; what a lawyer must review is in `docs/legal/README.md`. `LEGAL_VERSION` stays at `2026-12-16`.
+- **Pending then:** another adult (3b), handover at 18, bibs by CSV and P2.
+
+### Earlier: Athlete demo, phase 6 (P1): results
+(2026-12-16, branch `feat/demo-deportista-results` in backend, web and platform, integrated). PR and merge: see the work log.
+
+- **Backend:** `EventResults` (`events/application/event-results.ts`) with `ResultStoreTypeorm` and `ResultController`: official CSV per modality (replaces the official ones of that modality; links by bib and then by document), manual linking, hiding self-reported ones, self-reported time from whoever registered and a public page with initials for minors and unlinked rows. Migration `CreateEventResults1795586000000` (table `event_results`). The seed loads official results of the Media Maratón del Sur and Valeria's time in the Rodada (Carlos records his live).
+- **API contract (for Mobile):** new endpoints `GET /api/events/{id}/results`, `GET …/results/manage`, `POST …/results` (multipart), `PUT …/results/{resultId}/registration`, `PUT …/results/{resultId}/hidden`, `PUT /api/registrations/{id}/result` and `GET /api/event-results/mine` (`{ results, officialModalityIds }`) (table in FEATURES.md and Swagger). Nothing existing changes. Mobile did not change.
+- **`@runkay/rules`:** `results.ts` (CSV reading, times, initials, Strava or Garmin link, community ranking, «Oficial» / «No oficial» labels and messages).
+- **Web:** `/eventos/{id}/resultados` (`EventResultsView`, link on the event page) and `/dashboard/eventos/{id}/resultados` (`ResultsDesk`, «Resultados» button in Inscritos); «Mis inscripciones» shows the result with its source and `SelfReportButton`; actions in `result-actions.ts` with their Storybook fixture. `apiFetch` no longer sets `Content-Type: application/json` when the body is `FormData`. `next.config.ts` raises the server actions limit to 2 MB (the CSV reaches 1 MB). The Playwright script covers step 9.
+- **Pending:** GPX/FIT file as evidence.
+
+### Earlier: Athlete demo, P1: reminders and notice bell
+(2026-12-16, branch `feat/demo-deportista-reminders` in backend, web and platform, integrated). PR and merge: see the work log.
+
+- **Backend:** `notifications` module (table `notifications`, migration `CreateNotifications1795585000000`, `NOTIFICATION_STORE` exported for other modules) and in `events` the reminders: `EventReminders` with `ReminderSourceTypeorm` and the scheduled job `ReminderWorker` (like `PhotoWorker`; `RUNKAY_REMINDER_WORKER_INTERVAL_MS`, 10 minutes, 10 s in the demo, `0` turns it off). 7 days and 1 day before, to whoever paid each confirmed order: an e-mail with each participant and a notice in the bell, only once per order. `RegistrationOrders.review` also leaves a notice (payment confirmed or rejected).
+- **API contract (for Mobile):** new endpoints `GET /api/notifications/mine` and `POST /api/notifications/mine/read` (table in FEATURES.md and Swagger). Nothing existing changes. **Mobile did not change:** it could add the bell with those two endpoints.
+- **Web:** `NotificationBell` (Product, `DropdownMenu` with `Badge`) in `AppTopBar` before the account menu; the dashboard layout loads it with the notices (no bell if the API fails); `markNotificationsReadAction` with its Storybook fixture. The Playwright script checks the bell in step 7.
+- **Pending:** notices for the organizer and a real-time bell.
+
+### Earlier: Athlete demo, P1: cancel the registration
+(2026-12-16, branch `feat/demo-deportista-cancel` in the three repos, integrated). PR and merge: see the work log.
+
+- **API contract (for Mobile):** `POST/PUT /api/events` accept `allowsCancellation`, `cancellationDeadline` (before the start), `refundPolicy` (≤1500) and `guardianAuthorizationText` (≤3000); when editing without them they are kept (except a deadline that ends up after the new date, which is removed). `POST /api/registrations/{id}/cancel` is no longer only for the organizer: whoever registered cancels if the event allows it, the deadline has not passed, they did not pick up the kit and their payment is not under review (409 with the reason). Cancelling inside a pending or rejected order lowers its total. **Mobile did not change:** it does not show or send these fields and its event form keeps them.
+- **`@runkay/rules`:** `cancellations.ts` (permission and deadline, deadline validation, text limits and messages).
+- **Web:** section «Cancelación y devoluciones» in the event form (`EventCancellationFields`, `readCancellation`); «Cancelar inscripción» in Mis inscripciones (`CancelRegistrationButton`, `cancelMyRegistrationAction`), with the refund policy; the QR is hidden on cancelled registrations.
+- **Pending:** Mobile could add the cancellation section to its event form.
+
+### Earlier: Athlete demo, P1: kit pickup and bibs
+(2026-12-16, branch `feat/demo-deportista-p1` in the three repos, integrated). PR and merge: see the work log (section 12 of INSTRUCCIONES.md).
+
+- **Backend:** `EventKits` (`events/application/event-kits.ts`) with `KitStoreTypeorm` and `KitController`: search by the QR code, mark the pickup (once, confirmed only, with who, to whom and when), bib one by one and block numbering per modality (with the event locked). Migration `AddRegistrationBibUnique1795584000000`: unique index `(eventId, bib)` among active registrations and normalized old bibs.
+- **API contract:** new endpoints `GET /api/events/{id}/kits`, `GET …/kits/{code}`, `POST …/kits/{code}/delivery`, `PUT /api/events/{id}/registrations/{registrationId}/bib` and `POST /api/events/{id}/bibs` (table in FEATURES.md and Swagger). Bibs are stored normalized as in the photo search. Mobile does not change.
+- **`@runkay/rules`:** `kits.ts` (bib, starting number, next free bibs, kit code from the QR or its URL, «delivered to» and messages).
+- **Web:** `/dashboard/eventos/{id}/kits` (`KitDesk`, link «Kits y dorsales» in Inscritos), actions in `kit-actions.ts` with their Storybook fixture; «Mis inscripciones» shows the code under the QR, the bib and «Buscar mis fotos» on past events. The Playwright script covers step 8.
+- **Pending:** bib upload by CSV, pickup by name without a code, a «kit team» role, and the rest of P1 (cancel, reminders, another adult, editing cancellation/refunds/authorization, handover at 18), phases 6 and 7 and P2.
+
+### Earlier: Athlete demo, P0 of phases 1 to 5 and phase 8 (2026-12-15/16, branch `feat/demo-deportista` in the three repos). Scope and autonomy approved in [.agents/tasks/archive/athlete-demo/](../.agents/tasks/archive/athlete-demo/INSTRUCTIONS.md); assumptions in DECISIONES.md and progress in the work log (section 12 of INSTRUCCIONES.md). PR and merge: see the work log.
+
+- **Backend:** `athletes` module (profile, persons in care, guardians with e-mail invitation, health with versioned consent, log of emergency lookups) and in `events` the registration orders (`registration_orders`) with the Yape screenshot in private storage, organizer review with e-mails, `.ics` calendar, emergency view and saved events. Migration `CreateAthleteProfiles1795583000000` without destructive changes (creates the profile of each existing registrant). Demo seed in `src/seed/athlete-demo-*.ts` (loaded by `seed:demo` after the catalog).
+- **API contract that changes:**
+  - Registrations have `participantProfileId` (who participates); the column `userId` is still who registered and the API calls it `registeredByUserId`. `RegistrationDto` adds `orderId`.
+  - `POST /api/registrations/{id}/confirm` answers **409** if the registration belongs to an order: the order is confirmed (`POST /api/registration-orders/{id}/confirm`).
+  - Modalities accept `minAge` and `maxAge` (a number or `null` to remove them). `EventDto` adds `allowsCancellation`, `cancellationDeadline`, `refundPolicy` and `guardianAuthorizationText` (the organizer editing those fields is P1).
+  - New endpoints (`/api/athlete/*`, `/api/events/{id}/orders`, `/api/registration-orders/*`, `/api/saved-events`, emergency and calendar): table in FEATURES.md and Swagger.
+  - **Mobile did not change:** it keeps the short form (`POST /api/events/{id}/registrations`), which creates the participant's profile internally. It compiles the same.
+- **`@runkay/rules`:** `athletes.ts` (ages, regions, profile, health, guardians, eligibility by modality and category, consent texts and versions) and `registration-orders.ts` (statuses, screenshot, total). `LEGAL_VERSION` goes up to `2026-12-16`: every account accepts the new texts on sign-in.
+- **Web:** `/dashboard/perfil` (+ `menores/nuevo` and `menores/{id}`), `/dashboard/bienvenida`, `/dashboard/inscripciones` (+ upload and view of the screenshot and `.ics` through web routes that forward to the API with the session), `/dashboard/guardados`, `/apoderados/invitacion`, the emergency view and the family registration wizard at `/eventos/{id}/inscripcion` (the previous form `RegistrationView` is left unused in the web). «Para ti» in `/eventos` and the save star on the cards. New components in `src/presentation/components/Athletes/` with stories in `Product/` and the fixture `src/stories/fixtures/athlete-actions.ts`.
+- **Design System:** the `Stepper` shows only the label of the current step on mobile screens (under 600 px). Mobile does not have this change (it does not use the wizard).
+- **Demo:** `npm run demo` (and `-- --reset`) in `scripts/demo.mjs`; the web runs with `next dev`, with `allowedDevOrigins` for the network IP (variable `RUNKAY_DEV_ORIGINS`) and without the development indicator. Script test: `runkay-web/tests/demo-deportista.spec.ts` (390×844, screenshots at 390 and 1440 in `.agents/tasks/archive/athlete-demo/screenshots/`); it needs the freshly seeded database (`--reset`) because it registers Carlos's family.
+- **Pending (P1/P2, see INSTRUCCIONES):** kits page `/dashboard/eventos/{id}/kits` and bibs, cancel, reminders, register another adult, organizer editing of cancellation/refunds/authorization, handover at 18, results (phase 6), passport and photos (phase 7), transfer a spot (P2). The web's region (`peru-regions.ts`) and the one in `@runkay/rules` (`regionForCity`) are duplicated: unify them.
+
+### Earlier: Beta, block E4: sales, earnings and photo dashboards
+(2026-12-09). Same branch `feat/beta-fotografos`. E4 closes block E. Reviewed with `/code-review` and published as chained PRs on top of `feat/beta-legal-despliegue-metricas`. Mobile does not change in this block. **No merge:** nobody merges them without the owner's OK.
+
+| PR | Commit | Status as of 2026-12-09 |
+| --- | --- | --- |
+| [runkay-backend#5](https://github.com/jdanielarenasv/runkay-backend/pull/5) | `258dee5d` | Open, no conflicts. The repo has no CI of its own; runkay-platform#11's CI covers it with this commit. |
+| [runkay-web#10](https://github.com/jdanielarenasv/runkay-web/pull/10) | `48b3160` | Open, no conflicts. The repo has no CI of its own; runkay-platform#11's CI covers it with this commit. |
+| [runkay-platform#11](https://github.com/jdanielarenasv/runkay-platform/pull/11) | `dcf432b` | Open, no conflicts and CI green (`MERGEABLE`, `CLEAN`): «Lint, tipos, pruebas y build» and «E2E del backend (PostgreSQL)». `dcf432b` is the merge of `feat/beta-legal-despliegue-metricas` with the block D fixes. |
+
+- **Order to integrate:** first the block D chain (below); then runkay-backend#5 and runkay-web#10; last runkay-platform#11, with the references updated to the commits that remain in each submodule's base branch.
+- **Descriptions of the four PRs of the platform, backend and web updated on 2026-12-09** with the fixes, the commits and the CI.
+
+- **New tables** (`CreatePhotoEarnings1795582000000`, no destructive changes): `photo_ledger_entries` (earnings ledger: `sale` with gross sale, commission, percentage and net copied from the order, one entry per order with a unique index; `payout` with the net as a negative, reference and who recorded it) and `album_daily_stats` (views and bib searches per album and day; numbers only). The migration copies once the orders that were already paid.
+- **Sale in the ledger:** `PhotoOrdersTypeorm.markPaid` marks the payment and writes the sale in a single statement (CTE with `UPDATE … RETURNING` and `INSERT … ON CONFLICT DO NOTHING`): no paid order is left without an entry.
+- **Manual payouts:** `POST /api/photo-payouts` (super administrator) checks with `checkPayout` from `@runkay/rules` and checks again with the balance locked (`pg_advisory_xact_lock` per photographer). The e2e sends two at once for more than the balance and only one goes in. There is no editing or voiding.
+- **Counts:** `PublicGallery.photos` adds a view (and, with a bib, a search) when the first page of photos is requested; if the count fails, the gallery keeps working. Selfie searches come from `face_searches`.
+- **New API contract:** `GET /api/metrics/photographer`, `GET /api/photo-earnings` and `/entries` (`photographerId` for the super admin), `GET /api/events/{id}/photo-sales`, `GET /api/metrics/photos`, `GET` and `POST /api/photo-payouts`. None returns buyers' names or e-mails. Detail in FEATURES.md.
+- **`@runkay/rules`:** `photo-earnings.ts` (balance, `solesAmount`, `parseSolesAmount`, `checkPayout`, `payoutOccurredAt`, messages).
+- **Web:** «Ganancias» (`/dashboard/ganancias`, photographer) with CSV (`/dashboard/reportes/ganancias-fotos`); «Liquidaciones» (`/dashboard/liquidaciones` and each photographer's ledger at `/dashboard/liquidaciones/[id]`, super admin); photographer panel and photo totals on Home; «Fotos del evento» in the event summary. New components `PhotographerMetricsPanel`, `EarningsView`, `EventPhotoSalesPanel`, `PhotoPlatformPanel`, `PayoutsView` and `PayoutForm`, with stories. `recordPayoutAction` lives in `photo-actions.ts` (with its fixture for Storybook).
+- **Fix seen in the demo:** panels that pass columns (functions) to `DataTable` or `linkAs` to `Button` must be `'use client'`, like `PlatformMetricsPanel`; otherwise the server page gives a 500. The stories do not detect it because in Storybook everything is client.
+- **E2E tests that change:** `photo-orders` and `face-search` delete the ledger entries first (the foreign key from the ledger to the orders is `RESTRICT`).
+- **The athlete profile was not touched**, nor Mobile. No new environment variables.
+- **Pending owner decisions:** commission (10 % by default), payout frequency and method, minimum amount, how to correct a wrongly recorded payout and what happens with the sale of a photo removed after it was paid.
+- **Review before the push (2026-12-09).** `/code-review` on the platform, the backend and the web from `feat/beta-legal-despliegue-metricas`. Fixed in block E:
+  - **Rules:** «Sub-N», «U-N», «hasta N» and «menores de N» count as a category with minors up to N = 23 (a Sub-20 has athletes aged 16 and 17); «hasta 21 km» no longer counts. The deadline for deleting face data counts from the end of the event according to `eventEndsAt` (with the modalities' dates); an empty date does not break it.
+  - **Photo processing:** a photo that crashes the process ends up «Con error» when its last attempt expires, instead of being retried every 10 minutes forever. An error after `markReady` (deleting the uploaded file, suggesting bibs) no longer marks the photo as failed. If the photo was deleted while being processed, the generated files are deleted.
+  - **Faces:** when hiding a photo because of a removal request or when deleting it, its faces are deleted from the service (`FaceSearch.deleteFaces`, Rekognition `DeleteFaces`) and from `photo_faces` at that moment. Rekognition recreates the collection if another instance deleted it.
+  - **Selfie limit:** the search is reserved before calling the service (`FaceStore.reserveSearch` with `pg_advisory_xact_lock` per album and connection); several at once no longer get past the limit. An invalid image does not spend searches.
+  - **Deleting a photo that is being ordered at the same time:** the deletion does not go through if there is an order (`DELETE … WHERE NOT EXISTS` and the foreign key), with 409 instead of 500.
+  - **Earnings:** payouts are queried separately (`ledger(…, 'payout')`): old ones are no longer lost with more than 5000 entries. The super administrator's order list no longer brings download links.
+  - **Web:** «Paquete de búsqueda por selfie» instead of «Paquete null»; the album forms and the order's terms checkbox keep what was typed after an error; saving an album with the selfie «No disponible» does not turn it off; the 400s of a payout show the reason per field; `/pedidos/[id]/acceso` requires a UUID; uploads with a permanent error are not retried; an invalid bib in an album warns; texts without a particular sport.
+  - **Backup:** with `RUNKAY_STORAGE_PROVIDER=s3`, `scripts/backup.sh` backs up only the database and warns that the bucket goes separately; it also warns if the `.tar.gz` comes out empty.
+  - **The three findings in block D's code** (`isDocumentType` with `constructor` and two in `restore.sh`) were fixed in block D's branch (runkay-platform#10, `4f70fd7`), which was integrated here with a merge. See «Fixes of 2026-12-09» in the block D section.
+- **Next:** the owner reviews the PRs; nothing else without their OK.
+
+### Earlier: Beta, block E3: selfie search and photo removal requests
+Local commits: platform `44b0b5c`, backend `c9d53800`, web `3f6fc7b` (2026-12-08).
+
+- **New tables** (`CreateFaceSearch1795581000000`, no destructive changes): `photo_faces` (photo + the provider's face id; never vectors), `face_searches` (album, HMAC fingerprint of the IP, notice version, result and count), `face_data_deletions` (reason, photos and faces deleted) and `photo_removal_requests`. `album_photos` adds `hiddenAt`, `hiddenById`, `facesIndexedAt`, `faceCount` and `faceIndexAttempts`; `photo_albums`, `faceCollectionAt`.
+- **New `FaceSearch` port** (`RUNKAY_FACE_SEARCH`): `none`, `filename` (deterministic fake: reads `rostro-ana` from the name; ignored in production) and `rekognition` (collection per album, `IndexFaces` and `SearchFacesByImage`; never tested against AWS). Scheduled job `FaceWorker` inside the API: indexes and deletes (expired, turned off or with minors) and records each deletion.
+- **The selfie is not stored:** it streams from the web to the API, is processed in memory and discarded. The search signs the photos found (`matchToken`, 2 hours) to buy the package with `faceMatch`.
+- **Minors:** checkbox «Incluye participantes menores de 18 años» per modality (`includesMinors` in `POST/PUT /api/events`; when editing, omitting it keeps the value) and detection by the category's or the name's text (`@runkay/rules` `modalitiesIncludeMinors`). With minors, the selfie is turned off and blocked.
+- **Removed photos:** the super administrator hides a photo from «Reclamos de fotos»; it stops being seen, sold, searched and downloaded, also in paid orders (`removed` on each photo of the order; the download answers 410).
+- **API contract that changes:** the dashboard's album brings `faceSearch` and `photos.hidden`; each photo, `hiddenAt` and `facesIndexed`; the public album, `selfie`; `POST /api/photo-orders` accepts `faceMatch` and answers 410 if it expired. New endpoints: `POST /api/photo-albums/{id}/face-search`, `POST /api/photos/{id}/removal-requests` and `/api/photo-removal-requests` (list, `hide`, `dismiss`). Detail in FEATURES.md.
+- **`@runkay/rules`:** `face-search.ts` (settings per environment, status, messages, notice `2026-12-08`, minor detection) and `photo-removals.ts`. `eventFormValues` carries `includesMinors`.
+- **Web:** `/eventos/[id]/fotos/[albumId]/selfie` (notice with an unchecked box and, only on accepting, the selfie) with its route handler `…/selfie/buscar`; «Buscar con selfie» in the gallery; «Pedir que quiten esta foto» in the large view; `/busqueda-por-selfie` (legal notice); `/dashboard/reclamos-fotos` («Reclamos de fotos», super administrator); selfie status and block for minors in the dashboard's album; «Retirada» in the grid and in the order. New components `SelfieSearchView`, `PhotoRemovalForm` and `PhotoRemovalsTable`, with stories. `requestPhotoRemoval` lives in `photo-removals.api.ts` (server only): `photos.api.ts` is also used by client components and cannot import `next/headers`.
+- **Fix in the e2e:** `UPDATE … RETURNING` through `DataSource.query` returns `[rows, count]` in PostgreSQL; the pickup of photos to index wraps it in a CTE with `SELECT`, like the processing queue.
+- **Docker and variables:** `.env.example` brings `RUNKAY_FACE_SEARCH=filename` for development; `docker-compose.yml` passes the variables empty (the API and the web) and the container stays `healthy` without selfie. Table, where the face data lives and estimated cost in [despliegue.md](operations/deployment.md#selfie-search-and-facial-data).
+- **The athlete profile was not touched**, nor Mobile. **The privacy policy did not change** (it says facial recognition is not used: true while the selfie is turned off in production).
+- **Not verified:** real Rekognition (collections, region `sa-east-1`), real SMTP of the removal notices and Mobile.
+- **Known limits:** the fake keeps the collections in memory (lost when the API restarts); the vector of a removed photo stays in the collection until it is deleted; the log of searches and deletions is not deleted on its own.
+- **Pending owner decisions:** whether to use the selfie, provider and region (the data leaves the country), legal review of the notice and the privacy policy (raise `LEGAL_VERSION`), 90-day period, 90 % threshold, 5 searches per hour, 50 results, minors policy and retention of the logs.
+
+### Earlier: Beta, block E2: public gallery, bibs and photo orders
+**Beta, block E2** (2026-12-08). Local commits: platform `703a99a`, backend `06fcd82d`, web `409c507`.
+
+- **New tables** (`CreatePhotoOrders1795580000000`, no destructive changes): `photo_bibs` (photo + bib, `source` `suggested` or `confirmed`), `photo_orders` (frozen amounts, commission, terms version, hash of the buyer's key, payment and download expiry), `photo_order_items` and `photo_downloads` (each attempt with its result). The FKs to album and photo are `RESTRICT`: a photo in an order is not deleted (409). `album_photos.bibsCheckedAt`.
+- **New ports with a fake, deterministic adapter:**
+  - `BibReader` (`RUNKAY_BIB_READER`): `none`, `filename` (reads `dorsal-123` from the name; ignored in production) and `rekognition` (`@aws-sdk/client-rekognition`, never tested against real AWS).
+  - `PaymentPort` (`RUNKAY_PAYMENT_PROVIDER`): no charging (production) or `simulated` (development only, from the super administrator's «Pedidos de fotos»).
+  - Download links signed with HMAC (`RUNKAY_DOWNLOAD_SECRET`, required in a real deployment; in the local rehearsal `make up` a development one is used). 7 days and 10 downloads per photo, with `FOR UPDATE` on the order so two simultaneous downloads do not get past the limit.
+- **API contract that changes:**
+  - `GET /api/albums` and `/api/albums/{id}` bring `sales: { orders, total }`; each photo, `bibs` and `bibsCheckedAt`. `GET /api/albums/{id}/photos` accepts `review=pending`.
+  - `DELETE` of a photo in an order answers 409.
+  - New endpoints: public gallery (`/api/events/{id}/photo-albums`, `/api/photo-albums/{id}[/photos]`), bibs (`PUT …/photos/{photoId}/bibs`), dashboard preview and `/api/photo-orders` (create, view with `X-Order-Token`, list, simulated payment, download). Detail in FEATURES.md.
+- **`@runkay/rules`:** `photo-orders.ts` (bibs, commission and amounts to the cent, buyer, purchase terms `2026-12-08`, download limits and messages).
+- **Web:**
+  - Public: `/eventos/[id]/fotos`, `/eventos/[id]/fotos/[albumId]`, `/pedidos/[id]`, `/pedidos/descarga` and `/terminos-de-compra-de-fotos`. «Ver fotos» in the event detail only with published albums.
+  - Dashboard: `/dashboard/fotos/[id]/dorsales` (photographer) and `/dashboard/pedidos-fotos` (super administrator).
+  - Route handlers: `/pedidos/[id]/acceso` (`httpOnly` cookie per order), `/pedidos/[id]/fotos/[photoId]` (streamed download) and `/dashboard/fotos/[id]/vista-previa/[photoId]`.
+  - Product components in `Photos/`: `EventPhotosView`, `AlbumGallery`, `PhotoCheckoutForm`, `PhotoOrderView`, `DownloadProblemView`, `BibTagger` and `PhotoOrdersTable`, with stories.
+- **Shared fix:** `Input` imports its own `fields.css`. Before, only the dashboard layout loaded it, so on public pages (also the Libro de Reclamaciones of block D1) the fields came out without a border. Order dates use a 24-hour clock: «a. m.» is written differently in Node and in the browser and broke hydration.
+- **Docker and variables:** `.env.example` brings `RUNKAY_BIB_READER=filename` and `RUNKAY_PAYMENT_PROVIDER=simulated` for development; `docker-compose.yml` passes them empty by default (it runs with `NODE_ENV=production`). Table in [despliegue.md](operations/deployment.md).
+- **The athlete profile was not touched**, nor Mobile.
+- **Not verified:** Rekognition and a real charge (there is no provider), a real S3 bucket and sending e-mail through SMTP.
+- **Pending owner decisions:** commission (10 % by default), charging provider and payment methods, refunds, whether automatic bib reading is paid for, legal review of the purchase terms, retention of the originals and the bucket's provider and region.
+
+### Earlier: Beta, block E1: photographers, albums and photo upload
+(2026-12-07). Branch `feat/beta-fotografos` in the platform, `runkay-backend` and `runkay-web`, created from `feat/beta-legal-despliegue-metricas`. With local commits, no push or PR.
+
+- **New `photographer` role** (migration `AddPhotographerRole1795578000000`, `ALTER TYPE … ADD VALUE IF NOT EXISTS`). It is created only by invitation from the super administrator (`POST /api/users/photographers`), with the same 7-day link as organizers. `INVITED_ROLES` (backend) and `InvitedRole` (web) gather the two invited roles.
+- **API contract that changes for other clients:**
+  - `POST /api/auth/invitations/check` also answers `role`. The web uses it for the activation text.
+  - Resend, deactivate and reactivate accept photographers. The internal refusal `not_organizer` became `not_invited`; the HTTP status is still 409.
+  - **Mobile does not know the role:** a photographer who enters the app sees it as an athlete, and the API denies what is not theirs. It is left for when it is decided to bring photos to Mobile.
+- **New tables** (`CreatePhotoAlbums1795579000000`, no destructive changes): `photographer_profiles`, `photo_albums` and `album_photos`. The processing queue lives in `album_photos` (`status`, `attempts`, `claimedAt`) and is taken with `FOR UPDATE SKIP LOCKED`. The worker (`PhotoWorker`) runs inside the API every `RUNKAY_PHOTO_WORKER_INTERVAL_MS`; in tests it is off.
+- **Ports with a fake, deterministic adapter:**
+  - `FileStorage`: disk or S3 through `RUNKAY_STORAGE_PROVIDER`. The S3 adapter was tested with a fake client, never with a real bucket.
+  - `PhotoProcessor`: `sharp` in the app, fakes in unit tests.
+  - No test needs credentials.
+- **Web:**
+  - Screens: `/dashboard/fotos` (list per role), `/dashboard/fotos/nuevo`, `/dashboard/fotos/[id]` (upload, prices, publish, grid), `/dashboard/perfil-fotografo` and the public page `/fotografos/[id]`.
+  - Route handlers `…/subir` and `…/miniaturas/[photoId]`: they stream the photo through and request the thumbnail with the cookie's token.
+  - New catalog components (Web only): `Dropzone` and `UploadList`.
+  - «Nuevo evento» and the dashboard's event pages are now for the organizer and super administrator only (`publishesEvents`). Before, they were open to everything that was not an athlete.
+- **Docker:** the API image installs `fontconfig` and `font-dejavu` for the watermark text. Built on 2026-12-07.
+- **The athlete profile was not touched** (Mario Zárate is developing it).
+- **Pending owner decisions:**
+  - Runkay's commission (10 % by default, for E2);
+  - how long the originals are kept, and the bucket's region and provider;
+  - faces and minors (E3).
+
+### Earlier: Beta, block D: legal, deployment and metrics, under review
+**Under review** (2026-12-07). Published with the owner's OK, in chained PRs against `feat/beta-organizador-evento`. **No merge.**
+
+| PR | Commit | Status as of 2026-12-09 |
+| --- | --- | --- |
+| [runkay-backend#4](https://github.com/jdanielarenasv/runkay-backend/pull/4) | `34e366db` | Open, no conflicts. The repo has no CI of its own. |
+| [runkay-web#9](https://github.com/jdanielarenasv/runkay-web/pull/9) | `4550b0a` | Open, no conflicts. The repo has no CI of its own. |
+| [runkay-mobile#5](https://github.com/jdanielarenasv/runkay-mobile/pull/5) | `4543aca` | Open, no conflicts. The repo has no CI of its own. |
+| [runkay-platform#10](https://github.com/jdanielarenasv/runkay-platform/pull/10) | `4f70fd7` | Open, no conflicts and CI green (`MERGEABLE`, `CLEAN`): both jobs passed, «Lint, tipos, pruebas y build» and «E2E del backend (PostgreSQL)». `4f70fd7` brings the fixes of 2026-12-09 (see below); before it was at `e41e67d`. |
+
+- **Order to integrate:**
+  1. The previous chain: runkay-platform#9, runkay-backend#3, runkay-web#8 and runkay-mobile#4.
+  2. The three submodule PRs of this block.
+  3. The platform one, with the references updated to the commits that remain in each submodule's base branch.
+- **Platform CI:** the owner created the CI secret for the submodules (today `RUNKAY_SUBMODULES_TOKEN`) on 2026-12-07, with a read-only *fine-grained* content token on the three submodules. When it expires, the checkout fails again with `Input required and not supplied: token` and another one has to be created.
+- **CI change (`e41e67d`):** the first run failed because two mobile render tests (`App.test.tsx` and `profile-history.test.tsx`) went over their 5 s limit. They ran in parallel with `next build` on a 4-core runner; locally they take ~1.5 s without cache. Now the CI runs lint, typecheck and build first, and then the tests with `turbo run test --concurrency=1`. No test or its limit was touched.
+- **Contract change that breaks old builds of the app:** sign-up, social-network sign-up, invitation activation and registration answer 400 without `legalVersion`. See D1.
+- **Fixes of 2026-12-09** (findings from the `/code-review` of branch E on this block's code):
+  - `isDocumentType` (`@runkay/rules`) accepts only own keys: a `documentType` such as `constructor` gave a 500 in the Libro de Reclamaciones (`CreateComplaintDto` only validates that it is text); now it is a field error. Registration already answered 400 because of its DTO's `@IsIn`. Test in `legal.test.ts` and `registrations.test.ts`.
+  - `scripts/restore.sh` checks before creating the database the files folder (empty folder with write permission), the `.tar.gz`, the checksums (fails if a file has none), the URL (no `dbname=` in the options) and that the `.dump` can be read (`pg_restore --list`). It verifies only the files that are passed, takes relative paths from where it is called and builds the new database's URL even if the original has no database name. Tested with a fake `docker` (ten cases) and with a real restore, with relative paths, on a throwaway database: 35 accounts and 124 events, the same as the database in use.
+- **PRs that come out of this branch** (block E, photographers and photo sales, opened on 2026-12-09 against `feat/beta-legal-despliegue-metricas`): [runkay-backend#5](https://github.com/jdanielarenasv/runkay-backend/pull/5), [runkay-web#10](https://github.com/jdanielarenasv/runkay-web/pull/10) and [runkay-platform#11](https://github.com/jdanielarenasv/runkay-platform/pull/11), with CI green. Their status is above, in «Last task». If block D's branch moves forward, it is integrated into `feat/beta-fotografos` with a merge.
+- **Pending:** owner review and merge. `/steward` (PR follow-up) is started by the owner.
+
+### Earlier: Beta, block D3: metrics and reports
+(2026-12-06, same branch `feat/beta-legal-despliegue-metricas`, after the owner's OK on D2). This closed Block D.
+
+- **API contract (new, breaks nothing):** `GET /api/events/{id}/metrics` (the event's organizer or super admin), `GET /api/metrics/organizer` (organizer), `GET /api/metrics/platform` (super admin) and `GET /api/metrics/income?by=event|month` (an organizer gets their own, a super admin gets everything). Details in FEATURES.md and Swagger (tag `metrics`).
+- **Backend:** module `runkay-backend/src/modules/metrics` (port `MetricsStore`, adapter `MetricsTypeorm` with aggregate SQL, use case `OrganizerMetrics`, DTOs one per file). The day of a registration comes from `createdAt` (a timestamp without time zone written by `now()`) read in the PostgreSQL session's time zone and converted to Peru time; the month of an income comes from `statusChangedAt` (or `createdAt` if it was free).
+- **Database:** migration `AddMetricsIndexes1795577000000` (indexes `registrations_event_status_idx` and `events_organizer_idx`, with their `@Index` in the entities). `db:check` shows no differences.
+- **Rules:** `packages/rules/src/metrics.ts` (active statuses, six figures from one `GROUP BY status`, sum in cents, spot usage, total spots, daily series with zeros, Peru days and months).
+- **Web:** page `/dashboard/eventos/[id]` (summary; it did not exist before: `dashboardRoute` now treats every `/dashboard/eventos/…` as a detail), «Ver resumen» in the list menu and in Inscritos, panels in `/dashboard` for organizer and super admin, CSV routes (`/dashboard/reportes/[reporte]` and `/dashboard/eventos/[id]/inscritos/csv`, built on the server with `csvResponse` and `reportResponse`). New molecule `TrendChart` in the catalog (with story and inventory).
+- **Mobile:** cards in «Ver programa» of own events (`loadMetrics` in `EventsListView`) and on the organizer home (`useOrganizerMetrics`). The client rejects responses without the figures (`isRegistrationMetrics`). `App.test` adds `/metrics/organizer` to its side responses. **Not reviewed in an emulator.**
+- **No changes** to the athlete profile or the visual identity. No visit tracking and no cookies.
+- **Screenshots:** `.capturas-ds/beta-bloque-d3/` (outside Git), with demo data in a throwaway database.
+
+### Earlier: Beta, block D2: safe deployment
+(2026-12-06, same branch `feat/beta-legal-despliegue-metricas`, after the owner's OK on D1). Everything about deployment is in [docs/operations/deployment.md](operations/deployment.md).
+
+- **Schema (change for anyone working locally):** `DB_SYNC` is `false` by default (database.config and compose) and the API runs pending migrations on startup, in a transaction and with `pg_advisory_lock` (`runMigrationsLocked`, `schema-migrations.ts`). The migration list now lives in `runkay-backend/src/shared/infrastructure/migrations.ts`. New ones:
+  - `CreateBaseSchema1795559000000`: the schema from before the first migration, so an empty database can be deployed; everything with `IF NOT EXISTS`.
+  - `AlignSchemaWithEntities1795576000000`: adds `social_identities.email` and `email_verified` if they are missing and renames two foreign keys to TypeORM's name. It only adds or renames.
+  - Guards at the start of `DefineUserRoles`, `ExpandEvents`, `CreateOrganizerProfiles` and `AddEventSchedule`: they do nothing if a database created with `DB_SYNC` already has their change. In databases where they already ran, nothing changes.
+  - `events.modalities` uses `default: () => "'[]'"` in the entity: with `::jsonb`, TypeORM always saw a difference that did not exist.
+  - Tested on an empty database, a copy of the local database and a throwaway database created only by synchronization: no differences with the entities and the same accounts and roles. `test/migrations.e2e-spec.ts` covers the empty and the synchronized one (it creates and drops databases: the test database user must be able to run `CREATE DATABASE`).
+  - `npm run db:migrate` and `npm run db:check` (script `src/scripts/migrate.ts`).
+- **Production startup:** `productionEnvProblems` (backend) and `instrumentation.ts` (web) stop startup if required variables are missing. With `RUNKAY_SITE_URL` on localhost (`make up`) they only warn («Ensayo local»): the local stack still starts without real e-mail.
+- **HTTP:** `configureApp` (helmet, CORS, body, prefix and Swagger) is shared by `main.ts` and `test/security.e2e-spec.ts`. CORS in production: `RUNKAY_ALLOWED_ORIGINS` or the origin of `RUNKAY_SITE_URL`. Swagger: off in production unless `RUNKAY_ENABLE_DOCS=true`. The e2e test verifies the 429 on login, sign-up, recovery, invitation and claims.
+- **Health:** `/api/health` adds storage (`StorageHealthIndicator`: it saves and deletes a test file). The web has `GET /health`.
+- **Docker:** backend with a `prod-deps` stage (`npm ci --omit=dev`), read-only root code, `HEALTHCHECK` with Node and `enableShutdownHooks`. The web receives `NEXT_PUBLIC_API_URL` as a build argument (before, the image kept `127.0.0.1:4000` for the browser) and its only writable folder is `.next/cache`. Compose waits for the backend to be healthy before starting the web.
+- **CI:** `.github/workflows/ci.yml` (verify and backend-e2e with PostgreSQL). It needs the secret `RUNKAY_SUBMODULES_TOKEN`: the submodules are private. Green since 2026-12-07 (see «Last task»).
+- **Backups:** `scripts/backup.sh` and `scripts/restore.sh`, tested with the local database: the same rows per table and the same 19 files after restoring. `backups/` is in `.gitignore` and `.dockerignore`.
+- **History reviewed:** no secrets or `.env` files versioned in the four repos. Only README examples of `dotenv` inside the `node_modules` that the backend versioned until November.
+- **Owner's pending items:** the list is in docs/operations/deployment.md (domain, hosting with HTTPS, managed database, shared storage if there are several instances, e-mail with a Resend recommendation, secrets, backup destination, CI token, company data).
+
+### Earlier: Beta, block D1: legal texts
+(2026-12-06, the owner's `PROMPT_bloque_D_legal_despliegue_metricas.md`). New branch `feat/beta-legal-despliegue-metricas` in the three submodules and the platform, created from `feat/beta-organizador-evento`.
+
+- **API contract (change that breaks old clients):** `POST /api/auth/register`, `/auth/oauth/sign-up`, `/auth/invitations/accept` and `/events/{id}/registrations` require `legalVersion` (the current one, `LEGAL_VERSION` from `@runkay/rules`); without it they answer 400. Web and mobile on this branch already send it; an old app build cannot sign up or register. `GET /api/auth/me` adds `legalVersion`. New: `POST /api/legal/acceptance`, `POST /api/complaints` (public, 10 per hour per IP) and `GET /api/complaints` (super admin).
+- **Database:** migration `CreateLegalTables1795575000000` (columns `users.legalVersion` and `legalAcceptedAt`, tables `legal_acceptances` and `complaints`; it only adds). Tested on a throwaway copy of the local database: no new differences. The three from before remain (`social_identities.email`, `email_verified`, default value of `events.modalities`): Block D2 fixed them.
+- **Accounts created without a form** (Google or Apple with e-mail, accounts from before today): the web sends them to `/aceptar-terminos` before the dashboard (`needsLegalAcceptance`; not the super admin). Mobile does not have this step.
+- **No `/cookies`:** there are only necessary cookies; it is explained in the privacy policy.
+- **Company data:** variables `RUNKAY_COMPANY_*` and `RUNKAY_PRIVACY_EMAIL` in backend and web (compose and `.env.example`); when empty, «POR COMPLETAR» is shown. **No data was invented.**
+- **`Checkbox` atom (web):** `label` accepts `ReactNode` (for the links). `validationMessage` has its own message for a required checkbox.
+- **Text corrected:** the registration form (web and mobile) said «Tus datos solo los ve el organizador del evento»; the super admin also sees them.
+- **Mario:** the athlete profile was not touched. The checkbox was added to the registration `RegistrationForm`.
+- **Screenshots:** `.capturas-ds/beta-bloque-d1/` (outside Git).
+
+Earlier:
+**Beta, block C: public event and registration** (2026-12-04, same branch `feat/beta-organizador-evento`, no commit or push). This leaves the three blocks of the prompt done; payments, photos and metrics come later.
+
+- **Claude built the registration** with the owner's OK («sigue con el bloque C», "go on with block C"), although HANDOFF reserved it for Mario. The athlete profile was not touched: only `EventRegistrationPanel` (the entry point that had been left for him) and new pages. **Tell Mario** before he continues with the registration.
+- **API contract:** modalities with `price`, `capacity`, `registrationDeadline` (and `id` in the input, to keep them when editing); `GET /api/events/{id}` adds `spotsLeft`. New endpoints: `POST /api/events/{id}/registrations`, `GET /api/events/{id}/registrations/mine`, `GET /api/events/{id}/registrations`, `POST /api/registrations/{id}/confirm` and `/cancel`.
+- **Behavior change when editing:** before, every edit generated new IDs for the modalities; now they are kept if the client sends the `id` (web and mobile do). An old client that does not send it recreates the modalities, and the API rejects the edit if that would remove a modality that has registrants.
+- **Database:** migration `CreateRegistrations1795574000000` (table `registrations`, partial unique index by event, modality and active account). Price, spots and deadline live in the jsonb of `events.modalities`, with no column change. Tested on a throwaway copy with no new differences.
+- **One person per modality:** by account **and** by document (type and number), so a person cannot register twice with another account.
+- **Spots and concurrency:** registration locks the event row in a transaction. The e2e test sends 8 simultaneous registrations to an event with 3 spots and exactly 3 get in.
+- **Login with return:** `/login?volver=` (only site routes, `safeReturnPath`) for e-mail and password, when creating the account and with social networks (the destination travels in the attempt's cookie).
+- **Code review before the push** (`/code-review` in the three submodules): among others, these were fixed: an open redirect with a tab character in `volver`, formula injection in the CSVs, the race between editing an event and registering, the e-mail reported as «sent» without a provider in production and the link to localhost without `RUNKAY_SITE_URL`. Also fixed in `@runkay/rules`: prices such as S/ 19.99 were rejected because of floating point, and unpublishing an event that had already started allowed editing it. **Pending owner decisions:** unpublishing an event with registrants that has not started yet (today it is allowed and its registrants stop seeing the page) and a third party using up another person's limit of 3 e-mails per hour.
+- **Mobile:** event detail with prices and «Inscribirme», screen `EventRegistration`. The registrants panel is web only. Not reviewed in an emulator, at the owner's request.
+- **Screenshots:** `.capturas-ds/beta-bloque-c/` (outside Git), 7 screens at 390 and 1440 px with «(demo)» data in a throwaway database.
+
+Earlier:
+**Beta, block B: I forgot my password** (2026-12-04, same branch `feat/beta-organizador-evento`, no commit or push). Stopped when the block closed: C waits for the owner's OK.
+
+- **New API contract:** `POST /api/auth/password-reset` (always 202 with the same text, without waiting for the send), `/check` and `/confirm` (204; it closes all sessions, it does not open one). Tokens in `account_tokens` with `purpose = 'password_reset'`, 1 hour. No new migration.
+- **Accounts without a password** (social networks or organizer not yet activated) receive an e-mail that explains how to sign in, with no link: this flow does not set passwords for them (still pending from the owner).
+- **Attempt limit:** `ClientIpThrottlerGuard` replaces `ThrottlerGuard` on all access endpoints and limits by the client IP that the web sends, signed with `RUNKAY_PROXY_KEY` (headers `X-Runkay-Client-Ip` and `X-Runkay-Proxy-Key`; on the web, `authFetch` in `src/infrastructure/api/client-ip.ts`). It resolves the «known problem» of the shared IP. Without the key on both sides, everything stays as before. In addition, 3 e-mails per hour per address (`MemoryRequestLimiter`, in memory: with several instances it must move to a shared store).
+- **E-mail:** `SmtpMailSender` (nodemailer 8.0.2, added to the root lockfile without changing other versions) and `mailSenderFromEnv` according to `RUNKAY_MAIL_PROVIDER` (`log` or `smtp`) and `SMTP_*`/`RUNKAY_MAIL_FROM`; in compose and `.env.example`. **Provider not chosen.**
+- **Mobile:** «¿Olvidaste tu contraseña?» on the login and the `ForgotPassword` screen; the e-mail link opens the web page. **Pending:** deep links (App Links / Universal Links) to open the new password screen inside the app. Not reviewed in an emulator, at the owner's request.
+- **Screenshots:** `.capturas-ds/beta-bloque-b/` (outside Git), 6 screens at 390 and 1440 px, with the real flow.
+
+Earlier:
+**Beta, block A: organizer** (2026-12-04, the owner's `PROMPT_organizador_evento.md`). Branch `feat/beta-organizador-evento` in backend (comes from `social-sign-in`), web and mobile (come from `feat/design-system-v1-fase-5`) and the platform. **No commit, push or PR until the owner's OK.** Stopped when the block closed: B and C wait for their OK.
+
+- **New or changed API contract:** `POST /api/users/organizers` receives only `{ name, email }` (with `password` it answers 400) and returns `invitation: { expiresAt, sent }`; `POST /api/users/{id}/invitation`; `POST /api/auth/invitations/check` and `/accept`; `POST /api/events/{id}/publish` and `/unpublish`; the organizer profile adds `yape`, `yapeHolder` and `paymentNote`; `GET /api/dashboard` adds `invitationExpiresAt` in `users`; `PUT /api/events/{id}` edits drafts at any time.
+- **Database:** migrations `CreateAccountTokens1795572000000` (table `account_tokens`, hashes only; the password recovery of Block B reuses it with `purpose = 'password_reset'`) and `AddOrganizerPaymentFields1795573000000` (only adds columns). Tested on a throwaway copy of the local database with no differences from synchronization.
+- **Earlier finding, not fixed:** in that copy, synchronization would still add `social_identities.email` and `email_verified` and the default value of `events.modalities`. `CreateSocialIdentities1795571000000` uses `CREATE TABLE IF NOT EXISTS`, so it does not add the columns to a table created earlier by synchronization. A database with `DB_SYNC=false` would be left without those columns.
+- **E-mail:** port `MailSender` (`src/shared/domain/mail-sender.ts`) with `LogMailSender`; in production it does not write the body. The real provider goes in Block B.
+- **`@runkay/rules`:** `account-links.ts` (link messages), `accounts.ts` (account status), `payment.ts` (Yape) and in `events.ts`: `publish`/`unpublish` in `refuseEventChange`, `eventStage`, `canDuplicateEvent` and `duplicateEventValues`.
+- **Duplicate** saves nothing: it opens «Nuevo evento» filled in, without dates (`?copiar=` on web, route `CreateEvent` with `copyOf` on mobile). That is why `events.date` is still required.
+- **Throwaway databases** in the local Postgres: one for e2e, one copy for migrations and one for screenshots (accounts `…@runkay.test` with a password only in the session's scratchpad). They can be deleted.
+- **Screenshots:** `.capturas-ds/beta-bloque-a/` (outside Git), 9 screens at 390 and 1440 px.
+
+Earlier:
+**Owner's adjustments on phase 5** (2026-12-02, same branch `feat/design-system-v1-fase-5` in runkay-web and the platform).
+
+- **Social access:** `/login` shows all five networks again, always (`socialProviders` from `@runkay/rules`). `listSocialProviders` was removed from `oauth.api.ts` because it became unused.
+- **Header:** `Navbar` in `plain` or `floating` variant is fixed at the top (`sticky` and `fixed`) and adds `data-scrolled` when scrolling down (cream background and shadow). Access (`AuthPageLayout`) uses `PublicHeader` and receives `photo` (the hero from `fotos-dev`); without a photo the landscape stays.
+- **Autocomplete:** `SearchBar` accepts `suggestions` (ARIA combobox, `rankSuggestions` without accents). `PublicSite/search-suggestions.ts` builds them with cities, sports, organizers and events for the home and `/eventos`.
+- **Own select:** the `Select` atom is a `combobox` button with a DS list and a hidden `<select>` for forms and `onChange`; `onBlur` is now `() => void`. The city and date filters and «Filas por página» use it. The stories that used `selectOptions` click the option.
+- **Featured:** `splitHomeEvents` accepts `hasPhoto` and features events with a photo from their organizer first.
+- **More photos (2026-12-02, second round):** 7 new photos of Lima 42K, Media Maratón de Lima and Peru Trail Series in `fotos-dev` (recorded in `runkay-web/docs/producto/fotos.md`). andesrace.pe rejects automatic downloads, so Andes Race stays with 2. `SitePhotos` adds `blocks` (home blocks); `CoverBlock` accepts `photo`; the discipline cards take the photo of an event of that discipline.
+- **Demo events as drafts (local database):** the 103 events of the `…@runkay.test` accounts were set to draft at the owner's request; only the 6 real ones are visible. Their previous state is in `.capturas-ds/eventos-demo-estado-previo.csv` and `.capturas-ds/restaurar-eventos-demo.sh` restores it.
+- **Real local data (outside Git):** `.capturas-ds/seed-organizadores.cjs` loads, with the `DemoSeeder`, Andes Race, Lima 42K, Media Maratón de Lima and Peru Trail Series (accounts `…@organizadores.runkay.test` with a random password that was not saved) and 6 events taken from their sites (`.capturas-ds/sitios/eventos.json`). Run it with `TZ=UTC`. Real dates except two test assumptions: Lachay Trail on October 18, 2027 (the site gives no year) and the Media Maratón de Lima on August 22, 2027 (the 2026 one was on August 23).
+
+Earlier:
+**Design System v1, phase 5: mobile** (2026-12-02). Branch `feat/design-system-v1-fase-5` in runkay-mobile (comes from `feat/design-system-v1`), runkay-web and the platform (come from phase 4). **No push or PR until the owner's OK.** With this, the five phases are done.
+
+- **Components with the same names as web:** `Button` (`primary` in ink, `brand`, `secondary` with a thin border), `Chip` (`variant`, active in ink), `SearchBar`, `EventCover` (`react-native-svg`, palettes in `molecules/EventCover/cover-palettes.ts`, also `disciplineAccent`), `EventCard` (`components/Events/`, with `EventDate` and `event-dates.ts`) and `OrganizerEventCard` (before `Dashboard/EventCard`).
+- **Screens:** `LoginScreen` with `AuthBenefits` below the form (`AuthLayout` adds `aside`); `DashboardHome` with `accent` on each `StatCard` and colors per discipline in the donut; `EventsListView` shows `EventCard` to someone who only browses and `OrganizerEventCard` to someone who manages; `EventProgramDetails` accepts `withCover` (cover, date and modalities with categories) and the list dialog uses it.
+- **Tokens:** `tokens.ts` adds `shadowFloat`; the radii `field`, `panel` and `hero` were removed from `tokens.json`, from `tokens.css` (web and docs) and from `tokens.ts`. `Surface` on web accepts `compact`, `sm`, `md` and `lg`. `theme/mix.ts` mixes colors for the soft tones.
+- **Photos:** `paisaje-andes.png` replaces `running-arequipa.jpg` in the `Image` story.
+- **APK:** the debug APK that existed did not include `react-native-svg`; it was rebuilt with `./gradlew installDebug`.
+- **Screenshots:** Android emulator, with a test athlete account created in the local database (`capturas.ds.…@runkay.test`; the password is only in `.capturas-ds/cuenta-prueba.txt`, outside Git).
+
+Earlier:
+**Design System v1, phase 4: dashboard** (2026-12-02). Branch `feat/design-system-v1-fase-4` in runkay-web and in the platform (they come from `feat/design-system-v1-fase-3`). **No push or PR until the owner's OK.**
+
+- **Radii and shadow:** in `ui.css`, `account.css` and the stories, `radius.field` → `sm`, `panel` → `md`, `hero` → `lg` and `shadow.raised` → `shadow.card`. The old tokens stay in `tokens.json` because mobile uses them; they are cleaned up in phase 5. `compact` stays.
+- **Light sidebar:** current destination in `brand-soft`, text in ink and bold; hover in `chip-bg`.
+- **KPIs with a soft color:** `StatCard` accepts `tone`; `DashboardView` assigns one per type of indicator.
+- **Charts:** `ChartDatum.color` optional; the donut by discipline uses `disciplineAccent` (landscape tones with 3:1 or more). The monthly bar stays in brand green.
+- **Tables and panels:** table header in `chip-bg`; panels, indicators and cards with `shadow-card`.
+- **Forms:** `fields.css`, `select.css` and `schedule.css` move to direct tokens (no fallback colors or loose radii, except the geometry of the calendar icons). Submit in `brand`: `EventForm`, `OrganizerForm`, `OrganizerProfileForm` and the `Form` organism.
+- **Deletion:** the `.dashboard-photo` rule in `account.css`, unused. With the owner's OK, also the unregistered photo `running-arequipa` (web, docs and mobile): the catalog stories and `docs/design-system/index.html` use the own illustration `paisaje-andes.svg` (`paisaje-andes.png` on mobile).
+- **Screenshots:** from Storybook (frame, home, tables, forms), because the dashboard requires a session.
+
+Earlier:
+**Design System v1, phase 3: account** (2026-12-02). Branch `feat/design-system-v1-fase-3` in runkay-web and in the platform (they come from `feat/design-system-v1-fase-2`). **No push or PR until the owner's OK.**
+
+- **Access and sign-up** (`/login`, `/login?registro=1`, `/login/completar`): new `AuthPageLayout`, with the form in a white card and a light panel (Andes landscape and three benefits that the product delivers). Submit buttons in `brand` (`AuthForm`, `SocialSignUpForm`, `PasswordForm`).
+- **Networks: only the ones that work.** `/login` calls `listSocialProviders()` (`GET /api/auth/oauth/providers`) and passes only those to `SocialSignIn`. **Locally none appears**, because the API answers `[]` without credentials. This replaces the earlier decision to always show all five.
+- **Athlete profile:** it did not exist as a page. «Mi cuenta» (`/dashboard/cuenta`) adds `AccountProfile` («Tus datos»: name, account type, e-mail and sign-in method, read only) above the password. **Owner's pending item:** if they want to edit data or a profile with more information (sports, city), it is a new feature and needs backend.
+- **Deletion:** `docs/design-system/tokens.landing-conceptos.json` (poster colors), which nobody uses anymore.
+
+Earlier:
+**Design System v1, phase 2: public web** (2026-12-02). Branch `feat/design-system-v1-fase-2` in runkay-web and in the platform (they come from `feat/design-system-v1`). **No push or PR until the owner's OK.**
+
+- **`/eventos`:** light header with a compact `SearchBar`, `EventFilters` (chips with a figure, city and date), `EventCard` grid, 12 per page with `Pagination` in links mode (`?pagina=`) and `CoverBlock` to create an account. It no longer groups by month. The route reads the filters with `parseEventFilters`.
+- **`/eventos/[id]`:** date card, cover with `Foto` (the organizer's photo or landscape), modalities, program (only departure and closing times that were entered), categories, route and venue, `EventRegistrationPanel` (same props: Mario's entry point did not change) and related events in `EventCard`.
+- **`/organizadores/[id]`:** now inside `PublicShell`; `OrganizerPublicProfile` changed to a `brand-soft` band with contact and `EventCard` (it receives `photos`).
+- **`/creditos`:** moves to the classes of `public-pages.css`.
+- **Shared:** `PublicSite/event-filters.ts` (text, discipline, city, date, page; the home reuses it from `home-filters.ts`), `EventFilters`, `CoverBlock`, `event-photos.ts` (before `Landing/home-photos.ts`). `Pagination` accepts `hrefTemplate` and `PaginationButton` accepts `href`.
+- **Deleted for duplicating the system:** `EventTile` (`EventPhotoCard`, `EventGrid`, `DateBadge`), `EventSearch`, `Decor` and `artwork.ts`. With the owner's OK (2026-12-02) also `Countdown`, `CountUp` and `PeruMap`, which were no longer used; `peru-regions.ts` stays because `/eventos` accepts `?region=`. `public-site.css` is left with only the frame.
+- **Next:** phase 3 (create account, sign in, athlete profile) with the owner's OK.
+
+Earlier:
+**Design System v1, phase 1: shared base** (2026-12-02, the owner's `PROMPT_design_system_todas_las_paginas.md`). Branch `feat/design-system-v1` in runkay-web (comes from `feat/home-v4`, because `master` does not have home v4 or the public site yet) and in the platform (comes from `feat/home-v4`). **No push or PR until the owner's OK.** One PR per phase.
+
+- **Source:** `docs/design-system/fuente/` is the copy of the owner's Design System artifact (README, the system's `tokens.json`, and a guide and view for each component). It was not copied over `docs/design-system/` so as not to overwrite `tokens.json`, which is still the only source.
+- **Tokens under review:** `docs/design-system/tokens.experimental.json` (format of `tokens.json`; only what changes or is added, with `mapping` of names and `outsideTheSystem` for the cover variants that the system names but does not define). `scripts/sync-tokens.mjs` also generates `runkay-web/src/presentation/theme/tokens.experimental.css`, which `app/globals.css` loads after `tokens.css`. Approved and merged (see below).
+- **Components:** `Button` (new variant `brand`; `primary` becomes ink and `secondary` becomes surface with a border), `Chip` (`variant` `filter`, link mode with `aria-current`, active in ink), `SearchBar` (new molecule), `Navbar` (`variant` `plain` and `floating`; the dashboard bar stays `solid`), `Footer` (over the background), `EventCover` (tokens only; scenes according to its guide), `EventCard` (new organism in `PublicSite/`), `PublicHeader` and `PublicFooter` (product; `PublicShell` uses them and `SiteFooter` was deleted). The dashboard card `Dashboard/EventCard` was renamed `OrganizerEventCard`.
+- **Home:** recomposed with those components; `landing.css` only uses tokens. `docs/design/tokens.home-v4.json` and its test were deleted; now `theme/design-system-v1.test.ts` rejects loose colors, radii or shadows in the system's files and checks that every token used exists.
+- **Global effect:** the new tokens `canvas`, `ink`, `muted` and `border` and the primary `Button` in ink also change the dashboard and the access pages. Forms still use `primary` (ink); the system asks for `brand` in forms: it is adjusted in phases 3 and 4.
+- **Tokens approved (2026-12-02):** the owner approved the diff, the name mapping and the cover variants. They were merged into `tokens.json` (version 1.0), the experimental file was deleted, `tokens.css` was regenerated and `docs/design-system/tokens.css`, `og-theme.ts` and `runkay-mobile/src/theme/tokens.ts` were updated (branch `feat/design-system-v1` in mobile, from `tokens-display-hero`; its sync test now maps `mountain-1` to `mountain1`). Mobile changes colors and body text size (17), but its screens move to the system in phase 5.
+- **Next:** phase 2 on branch `feat/design-system-v1-fase-2` (comes from `feat/design-system-v1`).
+
+Earlier:
+**Real photos on home v4** (2026-12-02, the owner's request, branch `feat/home-v4`). 9 test photos in `runkay-web/public/fotos-dev/`, outside Git: the hero is from Peru Trail Series (Calango) and there are two per organizer for covers. They were downloaded only from andesrace.pe, lima42k.com.pe, perutrailseries.pe and mediamaratondelima.com.pe, with the permission of the organizers that the owner named. They are recorded in the «Fotos de desarrollo» table of `runkay-web/docs/producto/fotos.md`, with source URL and author if one appears.
+- **How they reach the home:** `public/fotos-dev/fotos.json` (local) lists the hero photo and those of each organizer. `src/infrastructure/photos/dev-photos.ts` reads it only outside production, and `Landing/home-photos.ts` assigns each event only photos from its own organizer. Types `SitePhoto` and `SitePhotos` and `organizerKey` in `domain/entities/site-photo.ts`.
+- **No event in the database belongs to those four organizers** (all 76 belong to the demo organizers), so today the covers still use the landscape and only the hero has a photo. If events from those organizers are loaded with the same name, their covers take the photos on their own.
+- **Protection verified:** `npm run build` fails with a file that names `fotos-dev/` and with a photo in `public/fotos/` without a row in the first table; the development table does not allow publishing. `next start` in production does not mention `fotos-dev` in the HTML.
+- **To publish them:** copy them to `public/fotos/` and add their row to the first table, with a real author or the owner's decision about «No figura».
+
+Earlier, on the same branch:
+**Home v4** (2026-12-02, the owner's `PROMPT_home_v4.md`). Branch `feat/home-v4` in runkay-web (comes from `public-site`, because `master` does not have `/eventos` or the detail page that the home links to yet) and in the platform (comes from `public-site-social`). **No push or PR: the owner asked for it this way until they review.** Scope: only the home (`app/(landing)/page.tsx` and `Landing/`); mobile, backend, access and the dashboard were not touched.
+
+- **Specification:** `runkay-web/docs/design/home-v4.html` is the «Home (v4)» artboard of the owner's canvas («Propuesta visual clara: portada y registro»), without the editor runtime; `home-v4-1/2/3.png` are screenshots of that specification at 1440 px (the owner did not attach theirs).
+- **Replaces** the «Cartel deportivo» cover (night and lime background). Access (`AuthPageLayout`, `auth.css`) stays with the poster because the prompt says not to touch sign-up; the `concept-1-cartel` tokens are still in use there.
+- **New components:** `PublicSite/EventCover.tsx` (SVG landscapes per discipline, palettes in `cover-palettes.ts`), `Landing/FeaturedEvents.tsx` (client, arrows), `Landing/HomeCards.tsx`, `Landing/home-filters.ts` (filters in the address). `Foto` changed contract: `src?`, `alt`, `credit?` and the discipline of the replacement landscape; it no longer receives a record. `PhotoCreditsView` builds its own figure.
+- **Photos:** registry that allows publishing in `runkay-web/docs/producto/fotos.md` (empty). `scripts/check-fotos.mjs` runs in `npm run build` (and therefore in `npm run verify`); it fails if a file in `public/fotos/` has no row with permission = yes or if the code names `fotos-dev/` outside `photo-source.ts`. `public/fotos-dev/` is in web's `.gitignore` and in the platform's `.dockerignore`. **There is no CI on GitHub** (`.github/workflows` does not exist): the check runs in the local build and in the Docker build.
+- **Data:** no prices in `Event`, so there is no «Solo gratis» filter. The figures, cities and disciplines come from `GET /api/events/upcoming`.
+- **Experimental tokens:** `runkay-web/docs/design/tokens.home-v4.json` (colors, radii, shadows and cover palettes). `Landing/home-tokens.test.ts` fails if `landing.css` or `cover-palettes.ts` go out of sync. **Owner's pending item:** approve moving them to `docs/design-system/tokens.json`.
+- **Owner's pending item:** review the screenshots at 1440 and 390 px, give the OK before taking the style to other screens and deliver the photos with permission.
+
+Earlier, **public site for athletes, second version** (2026-12-02). Under review, not merged: [runkay-web#1](https://github.com/jdanielarenasv/runkay-web/pull/1), [runkay-mobile#1](https://github.com/jdanielarenasv/runkay-mobile/pull/1) (tokens) and the platform PR (branch `public-site-social`). The owner asked for more impact: an animated dark banner, photos, search, countdown, carousel, a mosaic of disciplines, transitions between pages and a new footer. It comes with access through social networks (Google, Facebook, Apple and Strava). See «Public site for athletes» and «Social network sign-in» in FEATURES.md. Under the Prompt v4 rule («en una web que dice Perú, solo fotos de peruanos y de eventos hechos en el Perú», "on a website that says Peru, only photos of Peruvians and of events held in Peru"), the 21 CC0 photos of foreign athletes were removed the same day. The site uses color art per discipline until authorized photos arrive (registry and audit in [docs/product/photos.md](product/photos.md); `Foto` component and `photo-registry.ts`). The removed photos remain in the history of the `public-site` branch of runkay-web: «Squash and merge» is advisable.
+
+- **For Mario (registration):** the base is ready and registration does not exist. The entry point is `runkay-web/src/presentation/components/PublicSite/EventRegistrationPanel.tsx`. Without a session it invites the person to create an account; with a session it currently leads to the organizer, and the register action goes there. The API already returns `organizer` and `modalities` (with their `categories`) in `GET /api/events/:id`.
+- `eventsApi.findById` now returns `null` on a 404 or a 400.
+- `GetUpcomingEventsUseCase` receives only `findUpcoming`. There is a new use case, `GetPublicEventUseCase`.
+- Amber (`chart-amber`) is used as decoration on the public site, with the owner's approval. It is noted in the inventory.
+- New tokens in the Design System: `typeSize.display-hero` (88) and `motionMs.slow` (640), synchronized in web (`tokens.css`) and mobile (`tokens.ts`).
+- **Prompt v4** (cover and access, three concepts): the owner chose **concept 1 «Cartel deportivo»** and it was applied to the cover (`LandingView`) and to access (`AuthPageLayout`, `SocialSignIn` below the form) on 2026-12-02. Concepts 2 and 3 were deleted, and also the previous cover and its pieces (`DisciplineMosaic`, `Marquee`, the carousel). **Owner's pending item:** approve moving the concept's colors (`concept-1-cartel` in `tokens.landing-conceptos.json`) to `tokens.json` and to mobile; today they live as variables in `Landing/landing.css` and `Account/auth.css`.
+
+In parallel, **access with social networks** (2026-12-02), approved by the owner: Google, Facebook, Apple and Strava at `/login` for athletes (see «Social network sign-in» in FEATURES.md). Under review, not merged: [runkay-backend#2](https://github.com/jdanielarenasv/runkay-backend/pull/2) and [runkay-web#1](https://github.com/jdanielarenasv/runkay-web/pull/1), plus `@runkay/rules` (`social.ts`), compose and `.env.example` in the platform PR.
+
+- **New API contract:** `GET /api/auth/oauth/providers`, `GET /api/auth/oauth/{provider}/authorization-url`, `POST /api/auth/oauth/{provider}` (200 session or 202 pending sign-up) and `POST /api/auth/oauth/sign-up`. `GET /api/auth/me` adds `hasPassword`; `PUT /api/auth/password` answers 400 to an account without a password.
+- **Database:** tables `social_identities` and `social_sign_up_tickets` (migration `CreateSocialIdentities1795571000000`, it only creates tables; checked against synchronization with no differences).
+- **Web:** routes `app/auth/[provider]` and `app/auth/[provider]/callback` (GET and POST for Apple), page `/login/completar`, components `Account/SocialSignIn.tsx` and `Account/SocialSignUpForm.tsx`, stories `Product/SocialSignIn` and `Product/SocialSignUpForm` (**`npm run test:stories` still needs to be run**: it was not run so as not to clash with the public site session). The buttons use the `Button` classes (`ds-btn`) with the provider's brand, because `Button` only accepts icons from the catalog.
+- **For the container:** the backend container must be rebuilt to have the endpoints; without credentials no button appears.
+- **Security fix (code review, same day):** the automatic link by e-mail allowed taking over someone else's account. Someone would occupy another person's e-mail (password sign-up, the e-mail typed after Strava or the one from Facebook) and, when the real owner signed in with Google, their identity ended up on that account. Now `social_identities` stores `email` and `email_verified`, and a verified Google or Apple is only linked to an athlete account **without a password** whose e-mail was already proven by a provider on another linked identity. In any other case it answers 409 («Entra como la creaste…»). Accounts with a password are never linked on their own.
+- **The e-mail typed in «Completa tu registro» is not verified**, like the one in password sign-up: Runkay does not send e-mails. Those accounts are left with an unproven e-mail and cannot be the target of a link. **Owner's pending decision:** confirm the e-mail by message.
+- **`GET /api/auth/me`** loads the password hash in the same session query (before, it made a second query for `hasPassword`).
+- **Garmin Connect** (added the same day, at the owner's request): fifth provider, `garmin` in `@runkay/rules` («Garmin Connect»), `GarminProvider` in the backend with PKCE and variables `GARMIN_CLIENT_ID` and `GARMIN_CLIENT_SECRET` (compose and `.env.example`). It only gives `userId`, with no e-mail or name: it uses «Completa tu registro» and is never the target of a link. The addresses come from Garmin's official specification (`OAuth2PKCE.pdf` from the developer portal). The token URL is `https://connectapi.garmin.com/di-oauth2-service/oauth/token`, not `diauth.garmin.com`, which appears only in third-party guides. It requires applying to the Connect Developer Program; it was not tested with real credentials. **Web:** the button and the brand are put in by the session that redesigns the login (`Account/SocialSignIn.tsx`). The routes `app/auth/[provider]` already work for Garmin without changes.
+- **Known problem (earlier):** `ThrottlerGuard` limits by `req.ip`, and all requests from the web to the API (login, sign-up and social networks) leave the web server with the same IP. The 10 requests per minute are shared among all people. It needs to limit by the client's IP (for example, with a trusted header set by the web) or with another key.
+- **Pending:** Mobile (buttons and native flow with each provider's SDK or `AuthSession`); test each provider with real credentials (Apple needs an HTTPS tunnel); decide whether accounts without a password can set one.
+
+Earlier, the **large demo data catalog** (2026-12-02), requested by the owner: `npm run seed:demo` now adds 17 organizers with 5 to 7 events each (102 running, cycling, swimming and triathlon events), with several distances per event and categories by age and level (Novel, Máster, Ultramáster, Élite, relays). Data in `runkay-backend/src/seed/demo-catalog.ts`; accounts in [DEV_USERS.md](operations/dev-users.md). Loaded into the local Docker Compose database. Under review, not merged: [runkay-backend#1](https://github.com/jdanielarenasv/runkay-backend/pull/1) and the platform PR (branch `seed-demo-catalog`), which points to that backend branch.
+
+Earlier, **change password and deactivate organizers** (2026-12-02), approved by the owner, plus the missing tests for editing and canceling events and the on-screen review of web. It is integrated into `main` (backend, mobile and platform) and `master` (web) and published (see «Accounts: password and organizer access»).
+
+Earlier, **edit and cancel events** (2026-11-30) was integrated into `main` (backend, mobile and platform) and `master` (web) and published.
+
+Before that, PROMPT_v2 was finished and integrated: phases 0 to 4 are in `main` (backend, mobile and platform) and in `master` (web). On 2026-11-30 the `runner` compatibility was also removed from the clients and two details of the platform were fixed (see «Cleanup of 2026-11-30»).
+
+Earlier, Codex was fixing the form controls and stopped on 2026-11-26 because of the usage limit (it returns on December 1, 2026). That work was finished and published in the following sessions; the sections below tell it in order.
+
+## State of 2026-11-27 (already published)
+- Platform: `README.md` and `docs/design-system/{controles,design-system,reference}.css|js` modified. New files: AGENTS.md, CLAUDE.md, CONTRIBUTING.md, docs/handoff.md, docs/project-status.md.
+- runkay-web: `Input`, `PasswordInput`, `SearchSelect`, `ScheduleField`, `ClockPicker`, `OrganizerProfileForm`, dashboard layout and Storybook modified; new `Input/fields.css`, `Organizers/OrganizerLogoField.tsx` and `Organizers/upload.css`.
+- runkay-mobile: components `Input`, `PasswordInput`, `OrganizerLogoField`, `PickerSheet`, `CalendarPicker`, `ClockPicker`, `ScheduleField` and `SearchSelect` modified.
+- runkay-backend: `dist/` stopped being versioned (it was already in .gitignore). There are no code changes.
+
+## Decisions of this session
+- `runkay-mobile/__tests__/App.test.tsx`: the login test uses `findAllByType(Input)[0]`. `PasswordInput` now wraps `Input` and the test found two.
+- `runkay-mobile/.eslintrc.js`: `Input` is added to the exceptions of `react/jsx-props-no-spreading`, next to `TextInput` and `TouchableOpacity`, because `PasswordInput` forwards the props of `Input`.
+- AGENTS.md becomes the neutral source and CLAUDE.md imports it.
+
+## Web verification (2026-11-27)
+Storybook in Chrome (desktop) and the real app with Playwright at 390 px. A single border, visible focus, select, calendar and clock working. Fixed: «Noviembre De»; hour grid without internal scroll; date and time in one column below ~330 px; the first invalid field stays under the sticky header; `lang="es"` and a title with the product name (it was «Create Next App»). The profile test now waits for «Subir logo» in the empty state.
+
+Field errors: solved with `ValidatedForm` (`src/presentation/components/Form/ValidatedForm.tsx`), which intercepts the `invalid` event, translates the message and passes it to `Input` and `SearchSelect` through context. Covered by `tests/field-validation.spec.ts`.
+
+To run the e2e test: backend on :4000 with a throwaway database, built web (`npm run build` + `next start`; dev mode hangs the `load` event from 127.0.0.1) and variables `RUNKAY_{ORGANIZER,ATHLETE,ADMIN}_{EMAIL,PASSWORD}` and `RUNKAY_PROFILE_TEST_{EMAIL,PASSWORD}`. `account-access.spec.ts` also calls the API (`RUNKAY_API_URL`, default `http://127.0.0.1:4000`) to create its own organizer. The backend limits logins per minute: use `--workers=1` and wait between runs. The events test is not idempotent with prior data.
+
+The local database (in the volumes from before December 2026) was migrated on 2026-11-27 with `DB_SYNC=false` and `DB_MIGRATIONS_RUN=true`: the 5 migrations were applied and its only user, the default administrator of that time, went from `admin` to `super_admin`. It now starts with `DB_SYNC=true`. There are no organizers or events in that database. The previous backup was not versioned.
+
+## Story tests (2026-11-27)
+- Web: `npm run test:stories` (`tests/storybook/stories.spec.ts`, config `playwright.storybook.config.ts`) goes through the 101 stories of the static build: render, `play`, console and axe (serious and critical). It serves the build with `python3 -m http.server` on port 6007.
+- Mobile: `__tests__/stories.test.tsx` renders the 92 stories with a minimal composer (it applies `args`, `render` and `decorators`). It does not use `@storybook/react` because it is ESM only and Jest 29 does not transform it. It does not run the `play` functions.
+- Product defect fixed: in web `SearchSelect`, «Cargar más resultados» and «Reintentar» closed the popup and aborted the load because the button received focus and then became disabled. Now they avoid the focus change with `onMouseDown`.
+- Stories fixed: «Keyboard Dismissal» (the `userEvent` click does not focus a `<summary>`) and «Choose Date/Time» (race with the `<dialog>` that takes time to unmount). `asyncUtilTimeout` goes up to 5 s in `.storybook/preview.tsx`.
+- The Playwright e2e test was not run again after the change in `SearchSelect`.
+
+## Design system (HTML)
+Updated on 2026-11-27 to reflect what was done in the session: own field errors (`accesibilidad.html`, `patrones.html`), story tests and the focus rule in remote lists (`equipo.html`, `accesibilidad.html`) and the logo upload field with its empty state (`patrones.html`, `patrones.js`, `.sr-only` in `controles.css`). The logo prototype now uses `.runkay-upload*` instead of the native `<input type="file">`. Verified only with DOM checks in a browser; the visual look of the pages was not reviewed.
+
+## Complete design system (2026-11-28)
+The user asked for a real catalog: before there were 2 atoms and 7 molecules, with no visible palette or typography. Now, in Web and Mobile, with the names from [inventario.md](design-system/inventario.md):
+- 8 foundations (Colors with hex and WCAG contrast, Typography, Spacing, Radius, Elevation, Layout, Motion, Iconography).
+- 56 atoms, 22 molecules, 16 organisms and 3 templates. The Pages level was removed; its interactions moved to `Organisms/AuthForm`, `OrganizerForm` and `EventForm`.
+- Web: components in `runkay-web/src/presentation/components/ui/` with styles using only tokens (`ui.css`), stories in `src/stories/{foundations,atoms,molecules,organisms,templates}`. Mobile: `src/presentation/components/{ui,molecules,organisms}` and `src/theme/tokens.ts`.
+- Web has the generated token layer (`tokens.css`); before, it defined 10 variables and used loose hex values. `.account-theme` is now an alias of the tokens.
+- Tests: Web 360 stories in the browser (`npm run test:stories`), 31 unit tests (Vitest) and 5 e2e; Mobile 263 tests, including all the stories and the sync with `tokens.json`.
+- Defects that the tests found were fixed: Chip with a nested button, spinner with `role="status"` inside Button and `FormField` passing `invalid` to an `<input>`.
+
+Open decisions:
+- **Typography:** resolved on 2026-11-28, Geist is the official one. See the next section.
+- Mobile draws the icons with `View` because there is no `react-native-svg`; the discipline icons are monograms, not pictograms. The Mobile stories do not run `play` and were not seen in an emulator.
+- Web has no component that uses the new atoms outside Storybook except `Button`: the rest of the app keeps its own styles and will be migrated screen by screen.
+- The backup of the local database from before the roles, in the scratchpad, was lost in a cleanup of the directory. The migration had already been verified.
+
+## Official typography: Geist (2026-11-28)
+- `tokens.json` (v0.3) gains the group `font` (`sans`, `mono`). Web receives it in `tokens.css`; the app's stylesheet and `ui.css` use `var(--font-geist-sans, Geist)` so that Storybook and the app share the same fallback chain.
+- Web Storybook loads Geist with local files (`.storybook/fonts`, `preview-head.html`), without depending on the network. The documentation site and the diagrams do too (`docs/design-system/fonts`).
+- Mobile: six TTFs in `assets/fonts` linked to Android (`android/app/src/main/assets/fonts`) and iOS (`UIAppFonts` and the Xcode project) with `react-native-asset`. `applyGlobalFont()` replaces `Text` and `TextInput` from `react-native` to pick the file by weight. Verified with a test that renders both. **It was not tested in an emulator or on a device, and the iOS project was not built.**
+- Limitation: Geist has no static ExtraBold, so on Mobile the display weight uses Bold.
+
+## Generic organisms and Storybook padding (2026-11-28)
+- The user rejected the organisms for being specific to Runkay. Now there are 16 generic organisms in Web and Mobile (Navbar, Sidebar, TabBar, Footer, Hero, PageHeader, Form, FilterBar, DataTable, Dialog, Drawer, CollectionView, StatsGrid, Accordion, Wizard, Timeline) with neutral data in their stories. What was specific moved to `Product/` without changing its logic. New molecules: Card, DropdownMenu, AvatarGroup and a generic FileUpload that `OrganizerLogoField` composes.
+- Web `Dialog` was not centered because Tailwind's reset removes the `margin: auto` of `<dialog>`. Fixed, with a story that checks it.
+- Padding: the theme wrapper in `.storybook/preview.tsx` sets the background and 24 px of padding in Docs and in each story; `preview-head.html` overrides Storybook's own margins (including a transparent 8 px border from the zoom). 1,112 views were measured (all stories and Docs pages at 1000 and 390 px): none with content less than 24 px from the edge. Tabs, Stepper, Wizard, Pagination, FileUpload and Skeleton were fixed on narrow screens.
+- Resolved on 2026-11-28 (next section).
+
+## The whole product composes the catalog (2026-11-28)
+- **Dashboard navigation (Web and Mobile).** `DashboardShell` uses the generic template `DashboardLayout`:
+  - `AppSidebar` is `Sidebar` with `collapsed="auto"`, which becomes a rail on tablet;
+  - `AppTabBar` is `TabBar`;
+  - `AppTopBar` is `Navbar` with `IconButton` to go back and `Button` «Nuevo evento»;
+  - `AccountMenu` is `DropdownMenu` with `Avatar`;
+  - on Web, sign out goes in `SignOutAccountMenu`. `shell.css` is left with only product adjustments.
+- **Changes in generic components:**
+  - Web: `href` and `linkAs` in `Button`, `IconButton`, `MenuItem`, `DropdownMenu`, `Navbar`, `Sidebar` and `TabBar`, to use `next/link`. `Navbar.leading`, `DropdownMenu.header`, `Sidebar collapsed="auto"`.
+  - Generic templates `DashboardLayout` and `AuthLayout` (Web and Mobile). `Panel` moved to the molecule catalog.
+  - Mobile: `DropdownMenu` in `sheet` mode, and `Avatar`, `Card`, `Dialog`, `Navbar` and `TabBar` with new props. `PickerSheet` was removed; `Dialog` replaces it.
+- **Rest of the product.** Hero, dashboard, cards, lists, users, forms, access, organizer profile and cover were rebuilt with atoms, molecules and organisms from the catalog (see the Product table in the inventory). The web cover uses the green brand.
+- **Contract that changed on Web:**
+  - `DashboardShell` no longer receives `accountAction`; it accepts an optional `account` for Storybook.
+  - The account menu options are `menuitem`, and the e2e tests were updated.
+  - `Button` is no longer `'use client'`, so that it can receive `linkAs` from server pages.
+- **Minor pending item (Web):** `Hero` without `eyebrow`, `Grid` without auto-fit, `Inline` without `justify` and the lack of a fieldset/legend component are solved today with specific styles in product.
+
+## Organizer in the events and public page (2026-11-28)
+- **Backend:**
+  - Each event carries `organizer` (`id`, `name`, `city`, `logoUrl`): in `/api/events`, `/upcoming`, `/:id` and in `races` of `/api/dashboard`.
+  - `logoUrl` is relative to the API and versioned.
+  - New public endpoints: `GET /api/organizers/{id}` and `GET /api/organizers/{id}/logo`.
+  - Architecture:
+    - port `OrganizerDirectory` in `users/domain` and a TypeORM adapter, which computes the summary in one query and the logo version with `md5` in SQL;
+    - `EventPresenter` in `events`;
+    - use case `GetOrganizerPage` in the new module `organizers`.
+- **Web:**
+  - Public page at `/organizadores/{id}`.
+  - `EventCard` shows «Organiza …».
+  - `Link` accepts `linkAs`; `Avatar` accepts `decorative`. Mobile does not have `decorative`.
+- **Mobile:**
+  - `EventCard` with the organizer and `Organizer` screen.
+  - `ListItem.accessibilityLabel`.
+  - The logo in the stories uses `placehold.co`: without a network it is not visible in Storybook.
+- **Resolved the same day:** the logo moved to file storage (next section).
+
+## Organizer logo in file storage (2026-11-28)
+- **Storage:**
+  - Port `FileStorage` in `src/shared/domain` and adapter `LocalFileStorage`, which writes to `RUNKAY_STORAGE_DIR`.
+  - Compose mounts the volume `backend_storage` at `/app/storage`; the Dockerfile creates the folder with `nestjs` permissions.
+  - To move to S3 a new adapter is enough.
+- **Saving:**
+  - Use case `SaveOrganizerProfile`.
+  - Key `organizers/<id>/<sha256-16>.<ext>`; the hash is also the URL version.
+  - It writes the file, saves the profile and only then deletes the previous one, if the profile no longer uses it.
+  - If saving fails, it deletes the new file. If the cleanup fails, the save still answers fine and a warning is left in the log.
+- **Existing data:**
+  - Non-destructive migration `AddOrganizerLogoKey1795565000000`: adds `logoKey`.
+  - On startup, `CopyLegacyLogos` copies the base64 values to storage, one at a time, **without deleting them**.
+  - The logo endpoint uses the base64 as a fallback if the file is missing, and leaves a warning in the log.
+- **Contract that changed:**
+  - `GET`/`PUT /api/users/organizers/me/profile` answer `logoUrl` instead of `logoDataUrl`.
+  - The `PUT` still receives `logoDataUrl`.
+  - Web and Mobile are already updated. Mobile sends the logo only if it changed and its Storybook no longer uses external images.
+- **Emptying the base64 (2026-11-28):** command `npm run logos:clear-legacy` (`src/scripts`, use case `ClearLegacyLogos`).
+  - It simulates by default, with a minimal context that does not synchronize the schema or run startup tasks.
+  - `--apply` requires `RUNKAY_STORAGE_DIR` and empties only if the file already existed and is byte-for-byte identical. What was copied in the same run is emptied in the next one.
+  - It reports, without touching, the cases of a missing or different file, invalid base64 or error, and exits with code 2.
+  - **Local database (reviewed on 2026-11-28):** 0 organizer profiles, so there was nothing to empty. It does not have `logoKey` yet; it is created when the backend starts.
+  - **Server database:** pending: run the command inside the container, first without `--apply`.
+
+
+## The super admin sees and edits organizer profiles (2026-11-28)
+- **Backend:** `GET`/`PUT /api/users/{id}/organizer-profile`, only for the super admin.
+  - It uses the use cases `GetOrganizerProfile` (with `isOrganizer`) and `SaveOrganizerProfile`.
+  - It answers 404 if the account is not an organizer's.
+  - The route is separate from `/me/profile` so that `me` does not clash with the UUID.
+- **Web:** in Users, «Editar perfil» opens `/dashboard/usuarios/{id}/perfil-organizador`, which reuses the form with the action `submitOrganizerProfileAsAdmin`.
+- **Mobile:** screen `ManagedOrganizerProfile`.
+
+## Profile change audit (2026-11-28)
+- **Table `organizer_profile_changes`** (migration `CreateOrganizerProfileChanges1795566000000`):
+  - it stores who edited (`editorId`, and `editorName` and `editorRole` as they were);
+  - it stores which fields changed, in `changes` (jsonb), and `changedAt`.
+- **When saving:**
+  - the profile and the record go in the same transaction;
+  - it locks the organizer's account, so that simultaneous saves are chained;
+  - the first save is compared against the account's initial values.
+- **Who sees the history:** the organizer sees that of their profile, without the internal ID of other accounts; the super admin sees that of any organizer.
+
+## Profile history pagination (2026-11-28)
+- **Endpoints:** the two history endpoints accept `?cursor=&limit=` (20 by default, maximum 50) and answer `{ items, nextCursor }`.
+- **Cursor:** the `sequence` column (identity). Migration `AddOrganizerProfileChangeSequence1795567000000` numbers the existing records by date.
+- **Web and Mobile:** button «Ver cambios anteriores», with retry if it fails.
+
+## Turborepo: npm workspace with a single lockfile (2026-11-28)
+User's decision: a single `package-lock.json` at the root. Each app's lockfile was deleted, installation is always done from the platform and Docker builds from the root with `turbo prune`.
+
+- **Root:**
+  - `package.json`: workspaces `runkay-backend`, `runkay-web` and `runkay-mobile` (package `RunkayApp`); `turbo` 2.11.13; `packageManager` npm@10.9.3; scripts `lint`, `typecheck`, `test`, `build` and `verify`.
+  - `turbo.json`: `lint`, `typecheck`, `test` and `build`; outputs `dist/**` and `.next/**` without `.next/cache/**`; `NEXT_PUBLIC_API_URL` in `build`.
+  - `.npmrc` with `legacy-peer-deps`, `.nvmrc` 22.20.0 (the system's Node 22.12 does not work for mobile), `.dockerignore`; `.gitignore` adds `.turbo`.
+  - `make install` and `make verify`.
+- **Lockfile seeded with the earlier versions:**
+  - A normal `npm install` at the root would have changed 592 transitive versions. For example, axe-core 4.11.1 → 4.14.1 broke 29 web stories because of a new rule.
+  - The root lockfile was built by merging the three original lockfiles: all of mobile at the root, and web and backend share only the identical packages; the rest stays in `runkay-web/node_modules` and `runkay-backend/node_modules`. Then `npm install --package-lock-only` completed what was missing.
+  - Result: 0 changes in direct dependencies and 2 transitive development ones in web (`@adobe/css-tools` 4.4.4 → 4.5.0 and `react-docgen` 8.0.4 → 8.0.3 from Storybook). There is a single copy of React 19.2.3 and of React Native 0.84.1.
+- **Backend:** it stopped versioning `node_modules` (36,611 files tracked since the initial commit). `baseUrl` was removed from `tsconfig.json`, which TypeScript 6 deprecates.
+- **Web:**
+  - script `typecheck`;
+  - `.storybook/main.ts` resolves the framework and the addons with an absolute path (`getAbsolutePath`), because the `storybook` package became shared at the root and from there it did not see `@storybook/nextjs`;
+  - Dockerfile with `turbo prune`; the standalone server ends up at `runkay-web/server.js`.
+- **Mobile:**
+  - `android/settings.gradle` and `android/app/build.gradle` resolve `@react-native/gradle-plugin`, `react-native`, `@react-native/codegen` and `cli.js` with `node --print require.resolve(...)`, so they work in the workspace and with the app cloned alone;
+  - `metro.config.js` watches the root (`watchFolders`);
+  - the `Podfile` already resolved with `require.resolve`, but `pod install` was not tested (it requires macOS).
+- **Docker:** the three Dockerfiles build from the root (`docker build -f runkay-*/Dockerfile .`) with `turbo prune <package> --docker`. In `docker-compose.yml` and `docker-compose.dev.yml` the context becomes `.`, and the development mounts go to `/app/runkay-*`. Ports, volumes and variables did not change.
+- **Commands:**
+  - `npm ci` and `npm run verify` at the root;
+  - `npx turbo run test --filter=runkay-web`;
+  - new dependencies with `npm install <package> -w <package>`.
+
+## RUC, WhatsApp, social networks and incomplete profile notice (2026-11-28)
+- **Contract:**
+  - The profile (own and admin) adds `ruc`, `whatsapp`, `instagram`, `facebook`, `tiktok` and `strava` (`string | null`).
+  - Only in the response there is `missing: ('description' | 'city' | 'logo' | 'contact')[]`.
+  - The public page `GET /api/organizers/{id}` adds the six fields.
+  - The history can bring those six fields.
+  - If the `PUT` omits these fields, they are kept; `null` or empty deletes them.
+- **Backend:**
+  - Rules in `users/domain/organizer-contact.ts`; normalization goes in the DTO's `@Transform`.
+  - The 400 messages are in Spanish, per field.
+  - Migration `AddOrganizerContactFields1795568000000`, which only adds columns.
+  - The history's Swagger enum comes from `profileFields`.
+- **Web:**
+  - `contact-rules.ts` replicates the rules and validates with `setCustomValidity`.
+  - The form has the group «Redes sociales».
+  - The public page shows the WhatsApp button and the social networks.
+  - `ProfileCompletionNotice` appears on the organizer's home.
+  - `Button` accepts `target` and `rel` when it is a link.
+- **Mobile:** the same rules in `domain/entities/organizer-contact.ts`, the form, the public page with `wa.me` and `ProfileCompletionNotice` on Home, which refreshes when returning to the screen.
+- **If a rule changes,** it must be changed in all three places. Since this is now a workspace, a shared package would be the natural step.
+
+## Shared package `@runkay/rules` (2026-11-28)
+- **Location:** `packages/rules` in the platform, it is not a submodule. The root `workspaces` add `packages/*`.
+- **Format:** it compiles with `tsc` to CommonJS (`dist/`, ignored in git), so NestJS, Next, Vitest, Jest and Metro read it with no extra configuration.
+- **Content:**
+  - RUC, WhatsApp (`normalize*`, `whatsappLink`, `formatWhatsapp`) and social networks (`normalizeSocial`, without the `URL` API so that it works the same in React Native);
+  - `contactErrorMessages`, `contactFieldError` and `normalizeContactField`;
+  - incomplete profile: `missingProfileParts`, `missingPartLabels` and `listMissing`.
+- **Unified messages:** the API (DTO) and the forms use `contactErrorMessages`. The texts of the API and of mobile changed.
+- **Consumers:**
+  - backend `users/domain/organizer-contact.ts`, which re-exports from the package;
+  - web imports `@runkay/rules` directly; `contact-rules.ts` was deleted;
+  - mobile `domain/entities/organizer-contact.ts` re-exports and adds `checkOrganizerContact`.
+  - The rules tests moved to the package, without duplicating: 14 tests with 55 assertions.
+- **Package tooling:** tests with `node:test` and lint with the ESLint 8.57.1 and typescript-eslint 8.57.0 that were already at the root. With its own Vitest or ESLint 9, npm resolved transitive dependencies again (postcss, eslintrc, source-map-js…) and changed versions that web uses. This way, the lockfile only adds the package link, with no version change.
+- **Turborepo:** `lint`, `typecheck`, `test` and `build` of the apps depend on `^build`, so the package is compiled first. Since 2026-11-30, `runkay-web#typecheck` also waits for web's `build`. Web's `tsconfig` includes the types that `next build` generates in `.next/types`, and if the two tasks run together, `tsc` can read them half written. A `verify` failed this way once in web, although it could not be reproduced. Waiting for the build also prevents checking old types from a previous build.
+- **Automatic build:** `postinstall` at the root (`scripts/build-shared-packages.mjs`) compiles the package after `npm ci`, and it is skipped if the code is not there.
+- **Docker:** the `deps` stage of each Dockerfile copies and compiles `packages/`, so the development targets also have it. The backend image copies `packages/` because `node_modules/@runkay/rules` is a link. Next includes it only in `standalone`.
+- **To change a rule:** edit `packages/rules/src`, with its test, and run `npm run verify`.
+
+## Organization name in Users (2026-11-29)
+- **Contract:** in `GET /api/dashboard` (super admin), `users[]` is `DashboardAccountDto`: the account plus an optional `organizationName`. It comes on organizer accounts when the profile's public name differs from the account's. It comes from `OrganizerDirectory.summaries`, in a single query.
+- **Web and Mobile:** `UsersPanel` shows it between the name and the e-mail.
+- **Visual fixes of the same day (web):** the icon of `DisciplineBadge` was invisible (green on green) and now uses the text color; the action of `Alert` goes in `.ds-alert-action` and no longer stretches. Both have a Storybook story that guards them.
+
+## Open Graph of the organizer profile (2026-11-29)
+- **Web:**
+  - `generateMetadata` of `/organizadores/[id]` uses `organizerMetadata` (`src/presentation/og/`): title, description of up to 160 characters, canonical, Open Graph (`website`, `es_PE`) and Twitter `summary_large_image`.
+  - The image comes from `opengraph-image.tsx` with `next/og`. Next 16 publishes it on a route with a suffix (`opengraph-image-<hash>`): always take it from the `og:image`.
+  - Geist TTF fonts in `public/fonts/og` (OFL license), read from `process.cwd()`, which works in development and in the standalone image.
+  - The logo is requested through `API_URL` and, if it does not load in 3 s, the initials are used.
+  - The image colors are in `og-theme.ts`, and a test compares them with `tokens.json`.
+- **Configuration:** new variable `RUNKAY_SITE_URL` (Compose default `http://localhost:3000`). In production it must be the public domain, or the previews point to localhost.
+- **Pending:** the URL uses the ID; a readable URL (slug) would improve what gets shared.
+
+## Layout: cards, breakdowns and dashboard (2026-11-29)
+- **Generic components:**
+  - `Panel` has a fixed anatomy: header with a 16 px title and `action` on the right, separated by a line; `metrics`; content; `footer` (`{ label, href }` + `linkAs`). It changes the title size of all cards, from 24 to 16 px.
+  - New molecule `BreakdownList`.
+  - `Grid` gains `layout`: `quarters`, `thirds` and `main-aside`.
+  - `StatCard` accepts `detail` and a `value` of type `ReactNode`.
+  - `DataTable` gains `stackOn="mobile"` (rows as blocks below 640 px, CSS only).
+- **Backend:** `createdAt` in `EventDto` and in `DashboardAccountDto` (Swagger + e2e).
+- **Web `/dashboard`:**
+  - `DashboardView` (client) builds the 4 rows with data that is already loaded.
+  - The pure logic is in `Dashboard/dashboard-metrics.ts`, with tests.
+  - `PeriodSelect` in the `PageHeader` changes `?periodo=`.
+  - `DashboardHero` and `DashboardOverview` were removed from web; on mobile they remain.
+- **Pending:**
+  - The mobile dashboard did not change.
+  - `Panel` without `footer` stretches its content when the row has different heights; the rows use `stretch` on purpose, to equalize heights like the reference.
+
+## List pattern: Events and Users (2026-11-29)
+- **Generic components** (each with stories):
+  - `FilterBar.actions`: search on the left, filters and actions on the right; it stacks below 768 px.
+  - `DataTable`: columns with `kind: 'actions'` (on mobile they go at the foot of the card), and `emptyAction` and `emptyDescription`.
+  - `Pagination` with `pageSize` and `onPageSizeChange` (bar with «Filas por página» and the total).
+  - `ui/csv.ts`: `toCsv` and `downloadCsv`, with tests.
+  - `paginate` and `pageCountOf` in `logic.ts`.
+- **Product:**
+  - `EventsTable` and `UsersTable`, with filters tested in `Dashboard/list-filters.ts`.
+  - The side form of `/dashboard/eventos` was removed; «Nuevo evento» has its own page.
+  - Creating organizers moved to a `Dialog`; `OrganizerForm` accepts `onCreated`.
+  - The unused `UsersPanel` was deleted, and the product CSS that remained (`dashboard-columns`, `dashboard-inline-form`, `app-new-event-*`, `app-topbar-title`).
+- **No selection checkboxes:** as agreed, there are no bulk actions.
+- **e2e tests updated:** list and toolbar, program in the side panel, organizer from the table column, organizer creation in the dialog.
+  - The «Volver a usuarios» step after reloading retries the click until it navigates, because of a hydration race.
+
+## Form pattern and closing of the layout task (2026-11-29)
+- **Task complete:** the reference's layout (shell, header, dashboard, card, lists, forms and card lists) was replicated in the web screens with the catalog and the tokens, without copying components, colors or code. Guide in [patrones.html](design-system/patrones.html#dist-shell).
+- **New generic components in this step** (with stories):
+  - `Grid layout="fields"` (two by two → one below 768 px), `align="start"` and `GridItem span="full"`.
+  - Molecule `FormFooter` (`note` and `actions`; on mobile, «Descartar» on top and the main action at the end, full width).
+  - Required asterisk in the labels of `Input` and `SearchSelect` with CSS (`content: "*" / ""`): it does not change the accessible name or what the tests look for.
+  - `FileUpload` stacks on its own when its column is narrower than 420 px (container query).
+- **Product:**
+  - **New event:** sections «Datos generales», «Horarios» and «Modalidades», with the footer «* Campos obligatorios.», «Descartar» (goes back to the list) and «Publicar evento».
+    - When publishing it goes to `/dashboard/eventos?publicado=1`. `PublishedNotice` shows «Evento publicado.» and cleans the address with `history.replaceState`; `router.replace` requested the page again and deleted the notice.
+    - `EventForm` accepts `redirectTo` and `discardHref`; without them, the form is cleared and notifies, as in Storybook.
+  - **Organizer profile**, own and admin:
+    - on the left, «Identidad», «Contacto», «Redes sociales» and «Presentación»;
+    - on the right, the «Logo» card, at its natural height;
+    - the footer with «Descartar» (goes back to what was last saved) and «Guardar perfil»;
+    - the history below, full width.
+  - `.dashboard-detail` was removed; `shell.css` is left with only the account menu.
+- **Documentation:**
+  - `patrones.html` adds the chapter «Distribución de pantallas»: seven sections with an SVG diagram, what goes where, components and props, rules by width and do/don't.
+  - The table «Panel por rol» was fixed; it still had the previous shell.
+  - `inventario.md` updated.
+- **Verification:**
+  - `npm run verify` 14/14.
+  - Stories 522/522.
+  - web e2e 5/5: publishing goes back to the list with the notice and the address cleaned.
+  - No horizontal overflow at 1440 or at 390 px on any screen.
+  - Reference | Runkay screenshots of the seven patterns in the session's scratchpad (`layout/final/`).
+- **Pending:**
+  - Native Mobile adopted the patterns later (next section).
+  - Selection by checkboxes only when a bulk action exists.
+  - Notifications only when the feature exists.
+
+## Layout on Mobile (2026-11-29)
+- **Shared logic:** the dashboard calculation (periods, upcoming events, breakdowns, events per month, complete profile and recent activity) and the search without accents (`matchesQuery`) moved to `@runkay/rules` (`dashboard.ts`, `search.ts`, with `node:test` tests). Web re-exports them from `dashboard-metrics.ts` and `event-program.ts`; its Vitest test moved to the package. No changes in the lockfile.
+- **Mobile generic components (Design System change):** `Grid layout` (`quarters`, `thirds`, `main-aside`, `fields`, by window width) and `GridItem span="full"`; `Panel` with `metrics` and `footer`; new molecules `BreakdownList` and `FormFooter`; `Pagination` with `pageSize`, `total` and `onPageSizeChange` (plus `pageRange` and `pageSlice`); `FilterBar actions`; `Sidebar account`; `Navbar leading` and `brandOn`; `Button compact="mobile"`; `DashboardLayout header`; `required` in `Input`, `SearchSelect` and `ScheduleField`.
+- **Product:**
+  - shell: `TopBar` without a title; `AppSidebar` with sections «General», «Organización» and «Administración» and the account at the foot (tablet).
+  - `PageHeader` in Home (with `PeriodSelect`), Events, Users, New event and the profiles.
+  - `DashboardHome`: the four rows from web.
+  - lists `EventsListView` and `UsersListView`: cards, «Ver programa» in `Dialog`, «Nuevo organizador» in `Dialog`, «Limpiar filtros», rows per page and no CSV.
+  - forms in sections with `FormFooter`.
+- **Components removed:** `DashboardHero`, `DashboardOverview`, `EventPanel` and `UsersPanel` (and their stories). Their tests moved to `UsersListView`.
+- **Verification:** `npm run verify` 14/14 (rules 24, web 69, backend 40, mobile 509) before the user's instruction to run no more tests on mobile. After that, only `lint` and `typecheck`. Android built and installed (`BUILD SUCCESSFUL`), but **there was no visual review**: no screenshots on Android or iOS.
+- **Pending:**
+  - review on an emulator or device, on phone and tablet;
+  - update the `runkay-web` reference in the platform (the main session updates it after merging its branch).
+
+## Shell in a Next layout and navigation latency (2026-11-29)
+- **Latency:**
+  - Each dashboard navigation took about 830 ms, although the server answers in less than 40 ms.
+  - The cause was `dashboard/loading.tsx`: it replaced the whole screen, including the shell, and React keeps it visible for a minimum time.
+  - The file was deleted. Now each navigation takes between 90 and 270 ms. Do not add again a `loading.tsx` that hides the shell.
+- **Shell in the layout:**
+  - `app/(dashboard)/dashboard/layout.tsx` mounts `DashboardChrome` (client): sidebar, top bar and bottom bar. They are not unmounted when navigating.
+  - Each page only puts its `AppPageHeader` and its content.
+  - `dashboardRoute(pathname)` deduces from the URL the active destination, the detail mode (no bottom bar), the back route and whether «Nuevo evento» is shown.
+  - The user is loaded once per request with `getCurrentUser` (React `cache`).
+  - `DashboardShell` is left only for Storybook and tests.
+- **Hydration:** `formatPeruTime` normalizes the spaces. Node writes a no-break space in «p. m.» and Chrome does not, and React raised error #418 on the screens with a time.
+- **Autofilled fields:** they keep the background, the color and the rounded corners of the frame.
+
+## Integration of PROMPT_v2 (2026-11-29)
+The branches of the four phases were integrated in order and by fast-forward, without merge commits, into `main` (backend, mobile and platform) and into `master` (web). The order was `textos-inclusivos`, `dashboard-pulido`, `portada` (web and platform), `plan-rol-athlete` (platform) and `rol-athlete`. `npm run verify` and `docker compose config` passed on the integrated state. After that, those branches were deleted, locally and on the remote. Each repository is left with only its default branch (and `gh-pages` in the platform).
+
+## Edit and cancel events (2026-11-30, branches `editar-eventos`)
+- **New API contract:**
+  - `PUT /api/events/{id}` replaces the data with the body of `POST /api/events`.
+  - `POST /api/events/{id}/cancel` sets the status to `cancelled`.
+  - Both answer the event and accept the owning organizer or the super admin.
+  - Errors: 403 if the event belongs to another organizer, 404 if it does not exist and 409 if it is canceled, has already started (only when editing) or has already ended.
+  - Details in FEATURES.md and in Swagger.
+- **Shared rule:** `packages/rules/src/events.ts` has `refuseEventChange`, `eventEndsAt` and `isCancelledEvent`, plus `eventFormValues`, which fills the edit form in Peru time.
+  - The backend uses the rule in `EditEvent` and `CancelEvent` (`runkay-backend/src/modules/events/application/`).
+  - Web and mobile use it to show or hide the actions.
+- **Decisions:**
+  - Canceling does not delete.
+  - The canceled event stays in the list of the organizer and of the super admin, which already brought all statuses from `/dashboard`. It stops appearing for athletes and in the public lists, which already filtered `published`.
+  - `dashboardStats` and the charts and breakdowns on the home ignore canceled events.
+  - Editing keeps the description if it does not come in the body, because the forms do not have that field.
+  - When editing, the modalities get new IDs: nothing stores references to them.
+  - Editing and canceling write with `updateWhileStatus` (`UPDATE … WHERE id AND status`), so an edit does not overwrite a simultaneous cancellation or the other way around. That query was not tested against PostgreSQL: the pending e2e test covers it.
+- **Web:**
+  - «Más acciones» menu (`DropdownMenu`) in each row of `EventsTable`, with «Editar» and «Cancelar evento».
+  - Confirmation with `Dialog` and a notice in the list.
+  - Page `app/(dashboard)/dashboard/eventos/[id]/editar`, which reuses `EventForm` with `eventId` and `values`. If it can no longer be edited, it shows the reason.
+  - Server actions `saveEventChanges` and `cancelEventAction`.
+  - `PublishedNotice` accepts `param` and `message`.
+- **Mobile:**
+  - Buttons «Editar» and «Cancelar evento» at the foot of `EventCard`, with confirmation in `Dialog`.
+  - Screen `EditEventScreen` (stack route `EditEvent`).
+  - `EventForm` with `event` and `onSaved`, which used to be `onCreated`.
+  - The list notice comes from the navigator: «Evento publicado.» or «Cambios guardados.».
+- **Verified:**
+  - `npm run verify` 14 of 14.
+  - New tests: `@runkay/rules` 35 (change rules, statistics without canceled events and form values), backend 68 (use cases `EditEvent` and `CancelEvent`), web 78 (round trip event → form → program).
+  - Mobile: no new tests, at the owner's request.
+- **Verified on 2026-12-02:** `test/events.e2e-spec.ts` tests both routes against PostgreSQL, including an edit and a cancellation sent at the same time (the cancellation always stays). Web `test:stories` passes and the web screens were reviewed at 1440 and 390 px. Mobile still has no on-screen review.
+
+## Accounts: password and organizer access (2026-12-02, branches `cuentas`)
+- **New API contract** (details in FEATURES.md and Swagger):
+  - `PUT /api/auth/password` with `{ currentPassword, newPassword }`: 204, and it closes the other sessions. The session that makes the change continues.
+  - `POST /api/users/{id}/deactivate` and `/activate` (super admin, organizers only): they answer the account, with `deactivatedAt` if it is deactivated.
+  - `POST /api/auth/login` answers 403 to a deactivated account, only if the password is correct.
+  - Accounts (`/auth/me`, `/users`, `/dashboard`) bring `deactivatedAt` only when the account is deactivated.
+- **Database:** column `users."deactivatedAt"` (`timestamptz`, nullable). Migration `AddUserDeactivatedAt1795570000000` only adds it; with `DB_SYNC=true` synchronization creates it.
+- **Effects of deactivating:**
+  - `currentUser` rejects the account's sessions even if they are still in the table.
+  - `findPublished`, `findPublishedById` and `findUpcoming` exclude the events of deactivated organizers, and therefore the public lists, the athlete dashboard and its indicators.
+  - `publicProfile` and `logo` return nothing, and the page and the logo answer 404.
+  - The super admin still sees all the events (`findAll`).
+- **Decisions:**
+  - Deactivating and reactivating close the sessions. Reactivating too, so that a session created during the deactivation does not come back to life.
+  - Repeating «deactivate» keeps the first date.
+  - The password change locks the user's row (`FOR UPDATE`) while it compares and saves: two simultaneous changes do not start from the same current password.
+  - A 400 for an incorrect current password is not a 401, so that the clients do not close the session.
+- **Shared rule:** `packages/rules/src/password.ts` (`passwordProblem`, `PASSWORD_MIN_LENGTH`, `PASSWORD_MAX_BYTES`). It measures in characters and in UTF-8 bytes, like the API. The backend uses it in the password change and its constants in sign-up; web and mobile, in the form.
+- **`ApiError.detail`** (web and mobile): the API's message when it is text. The password form shows it on the 400s.
+- **Web:**
+  - Page `/dashboard/cuenta` («Mi cuenta», route `account` with no entry in the sidebar), linked from «Cambiar contraseña» in `AccountMenu` for all roles.
+  - `PasswordForm` submits with `onSubmit` + `startTransition`, like `EventForm`, so that React does not clear the fields when there is an error.
+  - `UsersTable`: Status column (`Badge`), «Desactivar cuenta» with confirmation and «Reactivar cuenta» in the `DropdownMenu` of each organizer, and status in the CSV.
+- **Mobile:**
+  - `ChangePasswordScreen` (route `ChangePassword`) with `PasswordForm`, opened from `AccountMenu`.
+  - `UsersListView`: status and buttons «Desactivar» or «Reactivar» at the foot of each organizer, with confirmation to deactivate.
+  - New stories: `Product/PasswordForm` and `UsersListView/WithDeactivatedOrganizer`. There are no new tests, at the owner's request.
+- **Verified:**
+  - Backend: 75 unit tests and 6 e2e against PostgreSQL (`accounts`, `events` and `roles`).
+  - `@runkay/rules`: 37 tests.
+  - Web: Vitest 79, `test:stories` 549 and e2e 6 of 6 with `account-access.spec.ts`.
+  - Mobile: lint, types and 531 tests.
+  - Web screens reviewed at 1440 and 390 px: Users, the deactivate dialog, My account, My events, edit event and the cancel dialog.
+  - `/code-review` with no serious errors. Its 9 minor observations were fixed, except one: the active organizer filter already uses a hash anti join in PostgreSQL (confirmed by `EXPLAIN`).
+- **Not verified:** the mobile screens in the emulator (the owner asked not to start it yet).
+
+## Cleanup of 2026-11-30
+- **Branches:** the integrated branches of PROMPT_v2 and `quitar-runner` were deleted, locally and on the remote. Each repository is left with its default branch, and the platform with `gh-pages`.
+- **No `runner` compatibility:** web and mobile no longer pass the responses through `withCurrentRoles`, and the function left `@runkay/rules`. No app stores the role: web stores only the token in a cookie, mobile the id and the token in the keychain, and both ask `/auth/me` for it. The backend keeps the migration and the step before synchronization.
+- **`@runkay/rules` with `node16`:** `module` and `moduleResolution` went from `CommonJS`/`node` to `node16`. TypeScript 6 (the one in VS Code) marks `node` as obsolete. The output is still CommonJS because `package.json` does not declare `"type"`.
+- **Race in `verify`:** `runkay-web#typecheck` waits for web's `build` (details in the Turborepo section).
+- **Push account:** the Runkay clones on this machine push with the `cliffdaniel` account. Each repository has a credential helper in its local `.git/config` that delivers that account's token even if `gh` has another one active. It is local configuration: a new clone does not have it.
+
+## Technical rename `runner` → `athlete`, Phase 4 of PROMPT_v2 (2026-11-29, branches `rol-athlete`)
+- **Plan approved and implemented:** see [PLAN_ROL_DEPORTISTA.md](product/athlete-role-plan.md).
+  - `UserRole.ATHLETE = 'athlete'` in backend; `UserRole` type in web and mobile.
+  - Migration `RenameRunnerRoleToAthlete1795569000000`, with an idempotent `ALTER TYPE … RENAME VALUE` and its `down`.
+  - Before starting TypeORM, `appDatabaseConfig` runs the same SQL when `DB_SYNC=true`.
+- **Compatibility (removed on 2026-11-30):** web and mobile passed every response through `withCurrentRoles` (`@runkay/rules`), which translated `runner` to `athlete`. It was removed in step 3 of the plan, on the `quitar-runner` branch. Since then a backend without the role migration is no longer compatible with the apps.
+- **Publishing order:** first web and mobile (they accept both values), then backend, and last the reference in the platform.
+- **Verified with a throwaway database:**
+  - the previous backend created a `runner` account and its session;
+  - the new backend started with `DB_SYNC=true`, the account became `athlete`, the session stayed valid and `/dashboard/stats` answered 200;
+  - a second startup and a new sign-up gave `athlete`;
+  - `down` and `up` work and can be repeated;
+  - the backend e2e tests passed 3 of 3.
+- **Web e2e:** the variables become `RUNKAY_ATHLETE_*`. `tests/field-validation.spec.ts` used the sign-up texts from before Phase 1 and is now fixed.
+- **Key risk:** with `DB_SYNC=true` the migrations do not run, and TypeORM's synchronization cannot convert the `runner` rows, so the backend would not start. That is why the plan proposes an idempotent step before synchronization (`ALTER TYPE … RENAME VALUE`).
+
+## One-page cover, Phase 3 of PROMPT_v2 (2026-11-29, branch `portada` in web and in the platform)
+- **Components:** `LandingView` and `DisciplineMosaic` in `src/presentation/components/Landing/`. The texts are in `landing-content.ts` and describe only features that exist. A test (`landing-metadata.test.ts`) and the story `Product/LandingView` fail if Arequipa, Strava, Garmin, «Grupos activos» or «Próximamente» appear.
+- **Owner's decisions:**
+  - There is no «Próximamente» section.
+  - «Nadie paga por aparecer primero» is published.
+  - Organizer accounts are requested from the team; the e-mail button appears only with `RUNKAY_CONTACT_EMAIL`, which is in `docker-compose.yml` and `.env.example`, empty by default.
+- **SEO and preview:** `landingMetadata()` and `app/(landing)/opengraph-image.tsx`, which reuses `OrganizerShareImage` without an organizer. The site declares `lang="es-PE"`.
+- **Pending:**
+  - Terms and privacy policy, required by Law 29733: the owner has not delivered the texts.
+  - The multi-sport photo.
+  - Review the cover on screen: a server was not started, at the owner's request; it is covered by the stories with axe at 1440, tablet and 390 px.
+
+## Dashboard polish, Phase 2 of PROMPT_v2 (2026-11-29, branches `dashboard-pulido`)
+- **New API contract:** `GET /api/dashboard/stats?period=` (see FEATURES.md). Web requests it in `app/(dashboard)/dashboard/page.tsx` and Mobile in `useDashboardStats`. If it fails, both use the local counts from `dashboardStats` (`@runkay/rules`) without variation.
+- **New rules in `@runkay/rules`:** `dashboardStats`, `periodWindows`, `trend`, `timeAgo` and `daysUntil`. The relative time texts are our own because Hermes does not guarantee `Intl.RelativeTimeFormat`.
+- **Design System:**
+  - Six series tokens `chart-green`, `chart-blue`, `chart-amber`, `chart-violet`, `chart-rose` and `chart-teal`, approved by the owner. All have a contrast of 3:1 or more over `surface` and `surface-subtle`.
+  - New molecules `BarChart` and `DonutChart`.
+  - `StatCard` adds `trend` and its icon goes in a box; on Web it replaces `delta` and `tone`.
+  - `BreakdownList` scales the bar against the largest.
+  - `Timeline` adds `dateTime` and `fullTime` on Web and `accessibilityLabel` on Mobile.
+- **Mobile:**
+  - `react-native-svg@15.16.1` was added, approved by the owner. **On iOS you must run `cd ios && bundle exec pod install`** after pulling the changes (it cannot be done from Linux).
+  - It was not reviewed in the emulator, at the owner's request.
+- **Home composition:** the «Por estado» panel was removed, along with the repeated numbers in the panel headers and the discipline badge of «Próximos eventos». The «Disciplinas» indicator was replaced by the indicators per role.
+- **Test data:** `npm run seed:demo` (backend) and [DEV_USERS.md](operations/dev-users.md).
+  - Docker Compose defines `NODE_ENV=production`, so inside the container the script is run with `-e NODE_ENV=development`, and the image must be rebuilt first.
+  - It was not run against a real database; it is covered with in-memory doubles.
+- **Not verified on screen:** the owner asked not to start servers, emulator or browser. The visual part is covered by the Web stories (interaction tests and axe) and by the render of all the stories on Mobile.
+
+## Inclusive texts, Phase 1 of PROMPT_v2 (2026-11-29, branches `textos-inclusivos`)
+- **`runner` role:** the interface shows it as «Deportista» on web and mobile, in `RoleBadge` and in `dashboardRoles`. The `runner` identifier, the API contract and the database do not change; the technical rename is Phase 4, which for now is only a plan.
+- **Sign-up:** it says «Crear cuenta». The link to switch mode says «Crear una cuenta» on web and «Regístrate» on mobile. «Crear cuenta de runner» and «Registrarme como runner» no longer appear.
+- **Organizer profile** (notice, contact panel and header): «los runners» becomes «los deportistas».
+- **Login and home phrase on mobile:** it says «Todos los eventos deportivos del Perú, en un solo lugar.» It no longer shows «Arequipa, Perú». It is one of the three options proposed to the owner; until they confirm, it is provisional.
+- **Backend:** the Swagger summary of sign-up and the API description use neutral language, and the README speaks of «athlete account (role `runner`)».
+- **Pending items that are not part of this phase:**
+  - The photo `running-arequipa.webp` (access on web; `running-arequipa.jpg` on mobile) stays the same. The owner needs to deliver a multi-sport image, because images are not downloaded from the internet.
+  - The cover (`app/(landing)/page.tsx`) still mentions running, swimming and cycling and Arequipa. It is redone in Phase 3.
+  - The examples in the forms (for example «Ej. Arequipa») and the fixtures with proper names («Club Misti Runners») stay: they are example data, not global texts.
+
+## Product definition in the repo (2026-11-29, branch `multiplataforma-v2`)
+- **Documents:** the owner's two product documents were added to `docs/product/`, `01_Vision_del_producto_v0.1.pdf` and `02_Actores_y_roles_v0.1.pdf`. They are drafts for discussion, not approved.
+- **Why:** they give the product context that was missing in the repo:
+  - national sports ecosystem for every sport and athlete;
+  - a single account type, the person as an athlete and roles that are added by scope;
+  - catalog of actors, roles and scenarios;
+  - pending decisions `DEC-01` to `DEC-10`.
+- **AGENTS.md:** it points to that folder with two rules: do not limit global texts to one sport, type of athlete or city, and do not build unapproved features (the MVP is not decided).
+- **The owner's intention, which is not in the PDFs:** a centralized, fair and even platform that promotes sport and inclusion. Use it as a criterion for design and writing.
+
+## Tests run
+
+See the table in [PROJECT_STATUS.md](project-status.md). Everything that was run passes. Visual verification is missing.
+
+## Pending, in order
+1. **From the owner:** texts of terms and privacy policy (Law 29733), a multi-sport photo for the cover (today it uses `running-arequipa.webp`) and the value of `RUNKAY_CONTACT_EMAIL`.
+2. **Mobile on-screen review:** web was reviewed on 2026-12-02; mobile was not, because the owner asked not to start the emulator yet. Before publishing a mobile version, review on Android and iOS (editing and canceling events, My account and Users included). Android builds and installs (`BUILD SUCCESSFUL`), but without visual review.
+3. **iOS:** run `cd ios && bundle exec pod install` on a Mac because of `react-native-svg`.
+4. **Catalog:** confirm that `docs/design-system/` matches the controls that were implemented.
+5. **`.next/types` race:** the fix is preventive; if `verify` fails again in web's typecheck, save the error.

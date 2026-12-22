@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
-# Restaura un respaldo de scripts/backup.sh en una base NUEVA, sin tocar la que está en uso.
+# Restores a backup from scripts/backup.sh into a NEW database, without touching the one in use.
 #
-#   scripts/restore.sh <runkay-db-….dump> <base-nueva> [<runkay-storage-….tar.gz> <carpeta-nueva>]
+#   scripts/restore.sh <runkay-db-….dump> <new-database> [<runkay-storage-….tar.gz> <new-folder>]
 #
-# - Crea <base-nueva> en el servicio «postgres» de Compose (falla si ya existe: nunca sobrescribe) y
-#   carga el respaldo. Con RUNKAY_RESTORE_DATABASE_URL apunta a otro servidor (la URL de su base
-#   «postgres» o de otra que permita CREATE DATABASE).
-# - Si se pasa el respaldo de archivos, lo extrae en <carpeta-nueva>, que debe no existir o estar
-#   vacía.
-# - Verifica las sumas SHA-256 de los archivos que se pasan si está el .sha256 junto al respaldo de la
-#   base (no hace falta copiar el de archivos para restaurar solo la base).
-# - Antes de crear la base revisa la carpeta, el .tar.gz, las sumas, la URL y que el .dump se pueda
-#   leer (pg_restore --list). Un .dump que pasa esa revisión y falla a la mitad de la carga (por
-#   ejemplo, sin espacio) deja la base nueva a medias: bórrala antes de reintentar.
-# - Las rutas relativas se toman desde la carpeta donde se llama al script.
+# - Creates <new-database> in the Compose «postgres» service (fails if it already exists: it never overwrites) and
+#   loads the backup. With RUNKAY_RESTORE_DATABASE_URL it points at another server (the URL of its
+#   «postgres» database or of another one that allows CREATE DATABASE).
+# - If the files backup is passed, it extracts it into <new-folder>, which must not exist or must be
+#   empty.
+# - Verifies the SHA-256 sums of the files passed if the .sha256 sits next to the database
+#   backup (the files' one need not be copied to restore only the database).
+# - Before creating the database it checks the folder, the .tar.gz, the sums, the URL and that the .dump can be
+#   read (pg_restore --list). A .dump that passes that check and fails halfway through the load (for
+#   example, out of space) leaves the new database half-loaded: delete it before retrying.
+# - Relative paths are taken from the folder the script is called from.
 #
-# Para pasar a usar lo restaurado: apunta DATABASE_URL a <base-nueva> y monta <carpeta-nueva> como
-# RUNKAY_STORAGE_DIR (ver docs/despliegue.md, «Restaurar»). La base anterior queda intacta.
+# To start using what was restored: point DATABASE_URL at <new-database> and mount <new-folder> as
+# RUNKAY_STORAGE_DIR (see docs/operations/deployment.md, «Restore»). The previous database stays intact.
 set -euo pipefail
 
-usage='Uso: scripts/restore.sh <respaldo.dump> <base-nueva> [<archivos.tar.gz> <carpeta-nueva>]'
-# Las rutas se toman desde la carpeta de quien llama, antes de pasar a la raíz del repositorio.
+usage='Usage: scripts/restore.sh <backup.dump> <new-database> [<files.tar.gz> <new-folder>]'
+# Paths are taken from the caller's folder, before moving to the repository root.
 dump="$(realpath -m -- "${1:?$usage}")"
-target="${2:?Falta el nombre de la base nueva}"
+target="${2:?Missing the name of the new database}"
 storage="${3:+$(realpath -m -- "$3")}"
 storage_dir="${4:+$(realpath -m -- "$4")}"
 cd "$(dirname "$0")/.."
@@ -40,28 +40,28 @@ env_value() {
     printf '%s' "$fallback"
 }
 
-# ─── Todo lo que puede fallar se revisa antes de crear la base ───────────────────────────────────
-[[ "$target" =~ ^[a-z_][a-z0-9_]{0,62}$ ]] || fail "Nombre de base inválido: usa minúsculas, números y _."
-[ -s "$dump" ] || fail "No existe o está vacío: $dump"
+# ─── Everything that can fail is checked before creating the database ───────────────────────────────────
+[[ "$target" =~ ^[a-z_][a-z0-9_]{0,62}$ ]] || fail "Invalid database name: use lowercase letters, numbers and _."
+[ -s "$dump" ] || fail "Does not exist or is empty: $dump"
 if [ -n "$storage" ]; then
-    [ -n "$storage_dir" ] || fail "Falta la carpeta donde extraer los archivos."
-    [ -s "$storage" ] || fail "No existe o está vacío: $storage"
-    tar -tzf "$storage" > /dev/null || fail "No se puede leer el respaldo de archivos: $storage"
-    [ ! -e "$storage_dir" ] || [ -d "$storage_dir" ] || fail "$storage_dir existe y no es una carpeta."
-    mkdir -p "$storage_dir" 2> /dev/null || fail "No se puede crear la carpeta $storage_dir."
-    [ -r "$storage_dir" ] && [ -w "$storage_dir" ] && [ -x "$storage_dir" ] || fail "No se puede escribir en $storage_dir."
-    [ -z "$(ls -A "$storage_dir")" ] || fail "$storage_dir no está vacía: no se sobrescriben archivos."
+    [ -n "$storage_dir" ] || fail "Missing the folder to extract the files into."
+    [ -s "$storage" ] || fail "Does not exist or is empty: $storage"
+    tar -tzf "$storage" > /dev/null || fail "Cannot read the files backup: $storage"
+    [ ! -e "$storage_dir" ] || [ -d "$storage_dir" ] || fail "$storage_dir exists and is not a folder."
+    mkdir -p "$storage_dir" 2> /dev/null || fail "Cannot create the folder $storage_dir."
+    [ -r "$storage_dir" ] && [ -w "$storage_dir" ] && [ -x "$storage_dir" ] || fail "Cannot write to $storage_dir."
+    [ -z "$(ls -A "$storage_dir")" ] || fail "$storage_dir is not empty: files are not overwritten."
 fi
 
 # runkay-db-<fecha>.dump → runkay-<fecha>.sha256.
 dump_name="$(basename "$dump" .dump)"
 sums="$(dirname "$dump")/runkay-${dump_name#runkay-db-}.sha256"
-check_sum() { # Verifica un archivo contra su línea del .sha256, esté en la carpeta que esté.
+check_sum() { # Verifies a file against its line in the .sha256, whichever folder it is in.
     local file="$1" line
     line="$(awk -v name="$(basename "$file")" '$2 == name { print; exit }' "$sums")"
-    # Sin su línea, el archivo no es de este respaldo (otro día, otro nombre).
-    [ -n "$line" ] || fail "$(basename "$sums") no tiene la suma de $(basename "$file"): ¿es de otro respaldo?"
-    (cd "$(dirname "$file")" && printf '%s\n' "$line" | sha256sum --check --quiet -) || fail "La suma de $(basename "$file") no coincide."
+    # Without its line, the file is not from this backup (another day, another name).
+    [ -n "$line" ] || fail "$(basename "$sums") does not have the sum of $(basename "$file"): is it from another backup?"
+    (cd "$(dirname "$file")" && printf '%s\n' "$line" | sha256sum --check --quiet -) || fail "The sum of $(basename "$file") does not match."
 }
 if [ -f "$sums" ]; then
     echo "→ Verificando sumas SHA-256"
@@ -71,25 +71,25 @@ fi
 
 target_url=""
 if [ -n "${RUNKAY_RESTORE_DATABASE_URL:-}" ]; then
-    # postgresql://usuario:clave@servidor:puerto[/base][?opciones] → la misma con /<base-nueva>.
+    # postgresql://user:password@server:port[/database][?options] → the same with /<new-database>.
     [[ "$RUNKAY_RESTORE_DATABASE_URL" =~ ^(postgres(ql)?://[^/?]+)(/[^?]*)?(\?.*)?$ ]] ||
-        fail "RUNKAY_RESTORE_DATABASE_URL no es una URL postgresql:// válida."
+        fail "RUNKAY_RESTORE_DATABASE_URL is not a valid postgresql:// URL."
     server="${BASH_REMATCH[1]}"
     options="${BASH_REMATCH[4]}"
-    # Un dbname en las opciones manda sobre la ruta: se restauraría en otra base.
-    [[ ! "$options" =~ [?\&]dbname= ]] || fail "Quita dbname= de las opciones de RUNKAY_RESTORE_DATABASE_URL."
+    # A dbname in the options takes precedence over the path: it would be restored into another database.
+    [[ ! "$options" =~ [?\&]dbname= ]] || fail "Remove dbname= from the options of RUNKAY_RESTORE_DATABASE_URL."
     target_url="$server/$target$options"
 fi
 
-echo "→ Revisando que el respaldo de la base se pueda leer"
+echo "→ Checking that the database backup can be read"
 if [ -n "$target_url" ]; then
     docker run --rm -i postgres:16-alpine pg_restore --list < "$dump" > /dev/null
 else
     docker compose exec -T postgres pg_restore --list < "$dump" > /dev/null
-fi || fail "El respaldo de la base está dañado o no es de pg_dump: $dump"
+fi || fail "The database backup is damaged or is not from pg_dump: $dump"
 
 # ─── Restaurar ───────────────────────────────────────────────────────────────────────────────────
-echo "→ Creando la base $target y cargando $(basename "$dump")"
+echo "→ Creating database $target and loading $(basename "$dump")"
 if [ -n "$target_url" ]; then
     docker run --rm -i -e PGURL="$RUNKAY_RESTORE_DATABASE_URL" -e TARGET="$target" -e TARGET_URL="$target_url" \
         postgres:16-alpine sh -c '
@@ -104,7 +104,7 @@ else
 fi
 
 if [ -n "$storage" ]; then
-    echo "→ Extrayendo los archivos en $storage_dir"
+    echo "→ Extracting the files into $storage_dir"
     tar -C "$storage_dir" -xzf "$storage"
 fi
-echo "✓ Restaurado en la base $target${storage:+ y la carpeta $storage_dir}. La base en uso no cambió."
+echo "✓ Restored into database $target${storage:+ and folder $storage_dir}. The database in use did not change."

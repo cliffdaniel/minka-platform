@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 /**
- * Demo del deportista con un solo comando, desde la raíz de runkay-platform:
+ * Athlete demo with a single command, from the root of runkay-platform:
  *
- *   npm run demo                 levanta todo sobre la base `runkay_demo` (la crea si falta)
- *   npm run demo -- --reset      recrea la base y los archivos de la demo y vuelve a sembrar
- *   npm run demo -- --prod       web compilada (`next build` + `next start`) en vez de `next dev`
+ *   npm run demo                 starts everything on the `runkay_demo` database (creates it if missing)
+ *   npm run demo -- --reset      recreates the demo database and files and seeds again
+ *   npm run demo -- --prod       compiled web (`next build` + `next start`) instead of `next dev`
  *
- * Pasos: PostgreSQL con Docker Compose → compila @runkay/rules y el backend → migraciones → seed de
- * demo → backend (4000) y web (3000) escuchando en 0.0.0.0 → imprime las cuentas y la dirección
- * para abrirla desde un celular en la misma red Wi-Fi. Ctrl+C detiene backend y web (PostgreSQL
- * sigue corriendo; nunca se borra su volumen).
+ * Steps: PostgreSQL with Docker Compose → builds @runkay/rules and the backend → migrations → demo
+ * seed → backend (4000) and web (3000) listening on 0.0.0.0 → prints the accounts and the address
+ * to open it from a phone on the same Wi-Fi network. Ctrl+C stops backend and web (PostgreSQL
+ * keeps running; its volume is never deleted).
  *
- * Secretos: solo por variables de entorno. Si no están en el entorno ni en `.env.runkay-demo`, se
- * generan una vez y se guardan en `.demo/secrets.json` (fuera de Git) para que la contraseña de
- * las cuentas demo sea la misma en cada ensayo. Por qué `next dev` por defecto: la web compilada
- * marca la cookie de sesión como `Secure`, y un celular que entra por http://<IP> no la guarda.
+ * Secrets: only through environment variables. If they are neither in the environment nor in `.env.runkay-demo`, they are
+ * generated once and saved in `.demo/secrets.json` (outside Git) so the password of
+ * the demo accounts is the same on every rehearsal. Why `next dev` by default: the compiled web
+ * marks the session cookie as `Secure`, and a phone that enters through http://<IP> does not keep it.
  *
- * Variables opcionales: RUNKAY_DEMO_HOST (IP a anunciar), RUNKAY_DEMO_API_PORT, RUNKAY_DEMO_WEB_PORT,
+ * Optional variables: RUNKAY_DEMO_HOST (IP to announce), RUNKAY_DEMO_API_PORT, RUNKAY_DEMO_WEB_PORT,
  * RUNKAY_DEMO_DB, RUNKAY_SEED_PASSWORD, RUNKAY_ADMIN_PASSWORD, RUNKAY_PROXY_KEY, POSTGRES_USER,
  * POSTGRES_PASSWORD, POSTGRES_PORT.
  */
@@ -40,12 +40,12 @@ const fail = (message) => {
     stop(1);
 };
 
-// ── Configuración ─────────────────────────────────────────────────────────────────────────────
+// ── Configuration ─────────────────────────────────────────────────────────────────────────────
 
-/** Una variable del entorno, o `undefined` si está vacía. */
+/** An environment variable, or `undefined` if it is empty. */
 const envOf = (key) => process.env[key] || undefined;
 
-/** KEY=VALUE por línea de un archivo `.env*` (vacío si no existe). No se imprime ninguna. */
+/** KEY=VALUE per line of an `.env*` file (empty if it does not exist). None is printed. */
 const readEnvFile = (path) => {
     if (!path || !existsSync(path)) return {};
     return Object.fromEntries(
@@ -60,16 +60,16 @@ const readEnvFile = (path) => {
     );
 };
 
-/** Variables de `.env.runkay-demo`. */
+/** Variables of `.env.runkay-demo`. */
 const fileEnv = () => readEnvFile(join(root, '.env.runkay-demo'));
 
-/** Secretos de la demo: entorno → .env.runkay-demo → .demo/secrets.json (se generan una vez). */
+/** Demo secrets: environment → .env.runkay-demo → .demo/secrets.json (generated once). */
 const secrets = () => {
     mkdirSync(stateDir, { recursive: true });
     const path = join(stateDir, 'secrets.json');
     const saved = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
     const file = fileEnv();
-    // Solo se guarda lo que se generó aquí; lo que viene del entorno o del archivo no se copia.
+    // Only what was generated here is saved; what comes from the environment or the file is not copied.
     const generated = { ...saved };
     const pick = (key, generate) => {
         const given = envOf(key) || file[key] || saved[key];
@@ -87,7 +87,7 @@ const secrets = () => {
     return values;
 };
 
-/** La IP del computador en la red local (Wi-Fi o cable), sin interfaces de Docker ni VPN. */
+/** The computer's IP on the local network (Wi-Fi or cable), without Docker or VPN interfaces. */
 const lanAddress = () => {
     if (envOf('RUNKAY_DEMO_HOST')) return envOf('RUNKAY_DEMO_HOST');
     const skip = /^(docker|br-|veth|virbr|lo|tun|tap|wg|utun|vmnet|vboxnet|zt)/i;
@@ -112,7 +112,7 @@ const portBusy = (port) =>
 
 const run = (command, commandArgs, options = {}) => {
     const result = spawnSync(command, commandArgs, { cwd: root, stdio: 'inherit', ...options });
-    if (result.status !== 0) fail(`Falló: ${command} ${commandArgs.join(' ')}`);
+    if (result.status !== 0) fail(`Failed: ${command} ${commandArgs.join(' ')}`);
     return result;
 };
 
@@ -127,7 +127,7 @@ const waitFor = async (label, check, seconds) => {
         if (await check()) return;
         await sleep(1000);
     }
-    fail(`${label} no respondió en ${seconds} s. Revisa los logs en .demo/.`);
+    fail(`${label} did not respond within ${seconds} s. Check the logs in .demo/.`);
 };
 
 const httpOk = (url) => async () => {
@@ -139,10 +139,10 @@ const httpOk = (url) => async () => {
     }
 };
 
-// ── Pasos ─────────────────────────────────────────────────────────────────────────────────────
+// ── Steps ─────────────────────────────────────────────────────────────────────────────────────
 
-// Como Docker Compose: entorno → `.env` de la raíz → valor por defecto. Una base creada antes del
-// cambio de nombre interno conserva su contraseña (la de su `.env`), aunque el valor por defecto cambió.
+// Like Docker Compose: environment → the root `.env` → default value. A database created before the
+// internal rename keeps its password (the one in its `.env`), even though the default value changed.
 const composeEnv = readEnvFile(join(root, '.env'));
 const pg = {
     user: process.env.POSTGRES_USER || composeEnv.POSTGRES_USER || 'runkay',
@@ -151,8 +151,8 @@ const pg = {
 };
 const database = envOf('RUNKAY_DEMO_DB') || 'runkay_demo';
 if (!/^runkay_demo[a-z0-9_]*$/.test(database)) {
-    // Todavía no hay procesos que detener: se sale directo.
-    console.error('\n✖ RUNKAY_DEMO_DB debe empezar con «runkay_demo»: la demo nunca toca otra base.');
+    // There are no processes to stop yet: exit right away.
+    console.error('\n✖ RUNKAY_DEMO_DB must start with «runkay_demo»: the demo never touches another database.');
     process.exit(1);
 }
 const psql = (sql) =>
@@ -180,16 +180,16 @@ const startPostgres = async () => {
         60,
     );
     if (reset) {
-        say(`▸ --reset: recreo la base ${database} y los archivos de la demo`);
+        say(`▸ --reset: recreating database ${database} and the demo files`);
         const dropped = psql(`DROP DATABASE IF EXISTS ${database} WITH (FORCE)`);
-        if (dropped.status !== 0) fail(`No se pudo borrar ${database}: ${dropped.stderr}`);
+        if (dropped.status !== 0) fail(`Could not drop ${database}: ${dropped.stderr}`);
         rmSync(join(stateDir, 'storage'), { recursive: true, force: true });
     }
     const exists = psql(`SELECT 1 FROM pg_database WHERE datname = '${database}'`);
     if (exists.stdout.trim() !== '1') {
         const created = psql(`CREATE DATABASE ${database}`);
-        if (created.status !== 0) fail(`No se pudo crear ${database}: ${created.stderr}`);
-        say(`  base ${database} creada`);
+        if (created.status !== 0) fail(`Could not create ${database}: ${created.stderr}`);
+        say(`  database ${database} created`);
     }
 };
 
@@ -204,7 +204,7 @@ const launch = (label, command, commandArgs, options) => {
     });
     child.on('exit', (code) => {
         if (!stopping) {
-            process.stderr.write(`\n✖ ${label} se detuvo (código ${code}). Revisa ${log}\n`);
+            process.stderr.write(`\n✖ ${label} stopped (code ${code}). Check ${log}\n`);
             stop(1);
         }
     });
@@ -220,7 +220,7 @@ const stop = (code = 0) => {
             if (process.platform === 'win32') child.kill();
             else process.kill(-child.pid, 'SIGTERM');
         } catch {
-            // Ya terminó.
+            // It already finished.
         }
     });
     process.exit(code);
@@ -234,7 +234,7 @@ const main = async () => {
         .filter(Boolean);
     if (busy.length) {
         fail(
-            `El puerto ${busy.join(' y ')} ya está en uso. Cierra lo que lo usa (o define RUNKAY_DEMO_API_PORT / RUNKAY_DEMO_WEB_PORT).`,
+            `Port ${busy.join(' and ')} is already in use. Close whatever is using it (or set RUNKAY_DEMO_API_PORT / RUNKAY_DEMO_WEB_PORT).`,
         );
     }
 
@@ -248,7 +248,7 @@ const main = async () => {
 
     await startPostgres();
 
-    say('▸ Compilo @runkay/rules y el backend (turbo, con caché)');
+    say('▸ Building @runkay/rules and the backend (turbo, with cache)');
     run('npx', ['turbo', 'run', 'build', '--filter=runkay-backend', '--output-logs=errors-only']);
 
     const backendDir = join(root, 'runkay-backend');
@@ -270,23 +270,23 @@ const main = async () => {
         RUNKAY_PAYMENT_PROVIDER: 'simulated',
         RUNKAY_BIB_READER: 'filename',
         RUNKAY_FACE_SEARCH: 'filename',
-        // Los recordatorios de evento salen al confirmar un pago en vivo, sin esperar 10 minutos.
+        // Event reminders go out when a payment is confirmed live, without waiting 10 minutes.
         RUNKAY_REMINDER_WORKER_INTERVAL_MS: envOf('RUNKAY_REMINDER_WORKER_INTERVAL_MS') ?? '10000',
     };
-    say('▸ Migraciones');
+    say('▸ Migrations');
     run('node', ['dist/scripts/migrate.js'], { cwd: backendDir, env: backendEnv });
-    say('▸ Seed de demo (catálogo + demo del deportista)');
+    say('▸ Demo seed (catalog + athlete demo)');
     const seeded = capture('node', ['dist/scripts/seed-demo.js'], { cwd: backendDir, env: backendEnv });
     writeFileSync(join(stateDir, 'seed.log'), `${seeded.stdout}\n${seeded.stderr}`);
-    if (seeded.status !== 0) fail(`El seed falló. Revisa .demo/seed.log\n${seeded.stderr}`);
+    if (seeded.status !== 0) fail(`The seed failed. Check .demo/seed.log\n${seeded.stderr}`);
     seeded.stdout
         .split('\n')
         .filter((line) => line.startsWith('Datos demo') || line.startsWith('Demo del deportista'))
         .forEach((line) => say(`  ${line}`));
 
-    say(`▸ Backend en 0.0.0.0:${apiPort}`);
+    say(`▸ Backend on 0.0.0.0:${apiPort}`);
     const backendLog = launch('backend', 'node', ['dist/main.js'], { cwd: backendDir, env: backendEnv });
-    await waitFor('El backend', httpOk(`http://127.0.0.1:${apiPort}/api/health`), 90);
+    await waitFor('The backend', httpOk(`http://127.0.0.1:${apiPort}/api/health`), 90);
 
     const webDir = join(root, 'runkay-web');
     const webEnv = {
@@ -294,49 +294,49 @@ const main = async () => {
         NEXT_PUBLIC_API_URL: publicApi,
         API_URL: `http://127.0.0.1:${apiPort}`,
         RUNKAY_PROXY_KEY,
-        // Con la web compilada, localhost es un «ensayo local»: solo avisa por las variables de producción.
+        // With the compiled web, localhost is a «local rehearsal»: it only warns about the production variables.
         RUNKAY_SITE_URL: prod ? `http://localhost:${webPort}` : site,
         NEXT_TELEMETRY_DISABLED: '1',
-        // `next dev` bloquea sus recursos (y la página no responde a los toques) si se abre desde otra
-        // dirección que no sea localhost: se permiten la IP de la red y 127.0.0.1.
+        // `next dev` blocks its resources (and the page does not respond to taps) if opened from an
+        // address other than localhost: the network IP and 127.0.0.1 are allowed.
         RUNKAY_DEV_ORIGINS: [host, '127.0.0.1', 'localhost'].join(','),
     };
     if (prod) {
-        say('▸ Compilo la web con la dirección de la API de esta red (next build)');
+        say('▸ Building the web with the API address of this network (next build)');
         run('npm', ['run', 'build', '-w', 'runkay-web'], { env: { ...webEnv, NODE_ENV: 'production' } });
     }
-    say(`▸ Web en 0.0.0.0:${webPort} (${prod ? 'next start' : 'next dev'})`);
+    say(`▸ Web on 0.0.0.0:${webPort} (${prod ? 'next start' : 'next dev'})`);
     const nextArgs = prod
         ? ['next', 'start', '-H', '0.0.0.0', '-p', String(webPort)]
         : ['next', 'dev', '-H', '0.0.0.0', '-p', String(webPort)];
     const webLog = launch('web', 'npx', nextArgs, { cwd: webDir, env: webEnv });
-    await waitFor('La web', httpOk(`http://127.0.0.1:${webPort}/`), 180);
+    await waitFor('The web', httpOk(`http://127.0.0.1:${webPort}/`), 180);
     if (!prod) {
-        say('  precalentando las páginas del guion (la primera visita compila cada una)…');
+        say('  warming up the pages of the script (the first visit compiles each one)…');
         const pages = ['/', '/eventos', '/login', '/dashboard', '/dashboard/perfil', '/dashboard/eventos'];
         await Promise.all(pages.map((page) => httpOk(`http://127.0.0.1:${webPort}${page}`)()));
     }
 
     const accounts = [
-        ['Deportista (perfil completo, pasaporte público)', 'lucia.quispe@runkay.test'],
-        ['Apoderado de Mateo (9) y Valeria (15)', 'carlos.mendoza@runkay.test'],
-        ['Deportista con perfil a medias', 'rosa.huaman@runkay.test'],
-        ['Organizador demo (Corre Perú Eventos, Yape)', 'organizador.demo@runkay.test'],
+        ['Athlete (complete profile, public passport)', 'lucia.quispe@runkay.test'],
+        ['Guardian of Mateo (9) and Valeria (15)', 'carlos.mendoza@runkay.test'],
+        ['Athlete with a half-complete profile', 'rosa.huaman@runkay.test'],
+        ['Demo organizer (Corre Perú Eventos, Yape)', 'organizador.demo@runkay.test'],
     ];
     say('\n────────────────────────────────────────────────────────────────────');
-    say(' Demo del deportista lista');
+    say(' Athlete demo ready');
     say('────────────────────────────────────────────────────────────────────');
-    say(` En este computador:  http://localhost:${webPort}`);
-    say(` En el celular:       ${site}   (misma red Wi-Fi)`);
-    if (host === '127.0.0.1') say(' ⚠ No encontré la IP de la red local: el celular no podrá entrar.');
-    say('\n Cuentas demo (contraseña de todas):');
+    say(` On this computer:    http://localhost:${webPort}`);
+    say(` On the phone:        ${site}   (same Wi-Fi network)`);
+    if (host === '127.0.0.1') say(' ⚠ Could not find the local network IP: the phone will not be able to connect.');
+    say('\n Demo accounts (same password for all):');
     say(`   ${RUNKAY_SEED_PASSWORD}`);
     accounts.forEach(([label, email]) => say(`   ${email.padEnd(30)} ${label}`));
-    say(`\n Super administrador: ${envOf('RUNKAY_ADMIN_EMAIL') || 'admin@runkay.test'}   contraseña: ${RUNKAY_ADMIN_PASSWORD}`);
-    say(`\n Correos (invitaciones, avisos de pago): se escriben en ${backendLog}`);
-    say(` Logs: ${backendLog} y ${webLog}`);
-    say(' Volver a empezar de cero: npm run demo -- --reset');
-    say(' Ctrl+C detiene backend y web.');
+    say(`\n Super administrator: ${envOf('RUNKAY_ADMIN_EMAIL') || 'admin@runkay.test'}   password: ${RUNKAY_ADMIN_PASSWORD}`);
+    say(`\n E-mails (invitations, payment notices): written to ${backendLog}`);
+    say(` Logs: ${backendLog} and ${webLog}`);
+    say(' Start over from scratch: npm run demo -- --reset');
+    say(' Ctrl+C stops backend and web.');
     say('────────────────────────────────────────────────────────────────────\n');
 };
 

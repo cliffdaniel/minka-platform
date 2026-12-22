@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Screenshots of the beta at 390 px and 1440 px with Playwright (block I and the per-block browser
- * check). They go to docs/beta-launch/screenshots/ (ignored by Git: they may show photos).
+ * check). They go to .agents/tasks/archive/beta-launch/screenshots/ (ignored by Git: they may show photos).
  *   RUNKAY_BETA_CODE=<code> node scripts/beta/screenshots.mjs <web url> <name>=<path> [<name>=<path> …]
  * The code is read from the environment and typed in the gate once per viewport; it is never printed.
  * To capture signed-in pages, also set RUNKAY_SCREENSHOT_EMAIL and RUNKAY_SCREENSHOT_PASSWORD (a demo
@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const { chromium } = createRequire(join(root, 'runkay-web/package.json'))('@playwright/test');
 const [web, ...pages] = process.argv.slice(2);
 const code = process.env.RUNKAY_BETA_CODE;
-const out = join(root, 'docs/beta-launch/screenshots');
+const out = join(root, '.agents/tasks/archive/beta-launch/screenshots');
 mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch();

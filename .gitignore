@@ -141,25 +141,21 @@ vite.config.ts.timestamp-*
 # Turborepo
 .turbo
 
-# Salida de build de los paquetes compartidos
+# Build output of the shared packages
 packages/*/dist
 packages/*/test-dist
 
-# Respaldos de la base y de los archivos (scripts/backup.sh): datos personales, nunca en Git
+# Database and file backups (scripts/backup.sh): personal data, never in Git
 backups/
 
-# Capturas de la demo del deportista (pueden contener fotos de fotos-dev)
-docs/demo-deportista/capturas/
+# Screenshots of the agent work orders (they may show development photos)
+.agents/tasks/**/screenshots/
 
-# Capturas del rediseño del acceso (muestran fotos de fotos-dev)
-docs/rediseno-acceso/capturas/
-
-# Estado local de `npm run demo`: contraseñas generadas, archivos subidos y logs (nunca en Git)
+# Local state of `npm run demo`: generated passwords, uploaded files and logs (never in Git)
 .demo/
 
-# Capturas reales de Yape para calibrar la lectura (solo local)
+# Real Yape screenshots used to tune the reading (local only)
 pagos-dev/
-docs/cobros-firmas/capturas/
 
 # Beta imports: event snapshots, logos and photos (local only, never committed)
 imports/*
@@ -167,7 +163,6 @@ imports/*
 imports/peru-trail-series/*
 !imports/peru-trail-series/README.md
 .env.beta
-docs/beta-launch/screenshots/
 
 # Beta deploys from this computer (scripts/beta): staged Vercel URL and Vercel link
 .vercel-staged-url
@@ -181,3 +176,6 @@ imports/featured-events/*
 
 # Timón import (local only)
 imports/timon/
+
+# Python bytecode
+__pycache__/
