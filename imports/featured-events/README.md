@@ -1,6 +1,6 @@
 # Featured real events (local only)
 
-Block C of [docs/events-brands/INSTRUCTIONS.md](../../docs/events-brands/INSTRUCTIONS.md). Everything
+Block C of [.agents/tasks/archive/events-brands/INSTRUCTIONS.md](../../.agents/tasks/archive/events-brands/INSTRUCTIONS.md). Everything
 in this folder except this README and `events.example.json` is ignored by Git. The platform repository
 is public: **never commit photos, logos or anyone's personal data.**
 

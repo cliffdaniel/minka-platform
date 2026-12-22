@@ -1,4 +1,4 @@
-# Instrucciones de Claude Code para Runkay
+# Claude Code instructions for Runkay
 
 @AGENTS.md
 @CONTRIBUTING.md

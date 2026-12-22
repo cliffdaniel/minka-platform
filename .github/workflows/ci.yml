@@ -1,8 +1,8 @@
-# Verificación de cada pull request: lint, tipos, pruebas y build de backend, web y mobile (sin
-# emulador), más los e2e del backend contra un PostgreSQL propio. No despliega nada.
+# Verification of each pull request: lint, types, tests and build of backend, web and mobile (no
+# emulator), plus the backend e2e tests against its own PostgreSQL. It deploys nothing.
 #
-# Los submódulos son privados: el checkout usa el secreto RUNKAY_SUBMODULES_TOKEN, un token de GitHub
-# de solo lectura sobre runkay-backend, runkay-web y runkay-mobile (ver docs/despliegue.md).
+# The submodules are private: the checkout uses the RUNKAY_SUBMODULES_TOKEN secret, a read-only GitHub
+# token on runkay-backend, runkay-web and runkay-mobile (see docs/operations/deployment.md).
 name: CI
 
 # Paused on 2026-12-20 by the owner to save GitHub Actions minutes: it only runs when started by hand
@@ -23,7 +23,7 @@ env:
 
 jobs:
   verify:
-    name: Lint, tipos, pruebas y build
+    name: Lint, types, tests and build
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -38,29 +38,29 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      # Caché de Turborepo: lo que no cambió entre corridas no se vuelve a verificar.
+      # Turborepo cache: what did not change between runs is not verified again.
       - uses: actions/cache@v4
         with:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-${{ runner.os }}-
 
-      - name: Instalar (lockfile de la raíz)
+      - name: Install (root lockfile)
         run: npm ci
 
-      - name: Compose válido
+      - name: Valid Compose
         run: docker compose config --quiet
 
-      - name: Lint, typecheck y build de las tres apps
+      - name: Lint, typecheck and build of the three apps
         run: npx turbo run lint typecheck build
 
-      # Las pruebas van aparte y de a una app: en paralelo con `next build`, el runner (4 núcleos) se
-      # satura y las pruebas de render de mobile pasan su límite de 5 s (en local tardan ~1,5 s en frío).
-      - name: Pruebas de las tres apps
+      # The tests run separately and one app at a time: in parallel with `next build`, the runner (4 cores)
+      # gets saturated and the mobile render tests exceed their 5 s limit (locally they take ~1.5 s cold).
+      - name: Tests of the three apps
         run: npx turbo run test --concurrency=1
 
   backend-e2e:
-    name: E2E del backend (PostgreSQL)
+    name: Backend E2E (PostgreSQL)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     services:
@@ -78,7 +78,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      # Base desechable del propio workflow: la crean las migraciones, como en un despliegue.
+      # Throwaway database of the workflow itself: the migrations create it, as in a deployment.
       DATABASE_URL: postgresql://runkay:runkay_ci@localhost:5432/runkay_ci
       RUNKAY_SITE_URL: http://localhost:3000
       NODE_ENV: test
@@ -94,11 +94,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Instalar (lockfile de la raíz)
+      - name: Install (root lockfile)
         run: npm ci
 
-      - name: Migraciones sobre la base vacía y esquema igual a las entidades
+      - name: Migrations on the empty database and schema equal to the entities
         run: npm run build -w runkay-backend && npm run db:migrate -w runkay-backend
 
-      - name: Pruebas e2e
+      - name: E2E tests
         run: npm run test:e2e -w runkay-backend -- --runInBand

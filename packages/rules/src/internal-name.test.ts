@@ -6,7 +6,7 @@ import { describe, it } from 'node:test';
 
 /**
  * The project uses `runkay` everywhere: nothing keeps the product's previous name (owner,
- * 2026-12-20; section 3 of docs/rename-internal-runkay/INSTRUCTIONS.md). This scan reads every file
+ * 2026-12-20; section 3 of .agents/tasks/archive/rename-internal-runkay/INSTRUCTIONS.md). This scan reads every file
  * Git tracks in the platform repository (code, config, scripts and docs, history included; the
  * submodules have their own scan) and fails on any occurrence of that name, in any case. There is no
  * allow-list, and this file builds the word instead of writing it, so it passes its own scan.
@@ -52,7 +52,7 @@ describe('the previous name', () => {
         const title = PREVIOUS_NAME[0].toUpperCase() + PREVIOUS_NAME.slice(1);
         assert.equal(leftoverNames('docs/nuevo.md', `Bienvenido a ${upper}`).length, 1);
         assert.equal(leftoverNames('docs/nuevo.md', `see https://github.com/jdanielarenasv/${PREVIOUS_NAME}-web/pull/3`).length, 1);
-        assert.equal(leftoverNames('docs/HANDOFF.md', `old entry\n${title} history\n${PREVIOUS_NAME}_db`).length, 2);
+        assert.equal(leftoverNames('docs/handoff.md', `old entry\n${title} history\n${PREVIOUS_NAME}_db`).length, 2);
         assert.equal(leftoverNames(`scripts/${PREVIOUS_NAME}.sh`, 'echo ok').length, 1);
         assert.deepEqual(leftoverNames('docs/nuevo.md', 'Runkay, runkay_db, RUNKAY_SITE_URL'), []);
     });

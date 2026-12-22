@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Creates the beta demo accounts, the fictional «Evento de demostración» and its waiver in the beta
-# database (docs/beta-launch/INSTRUCTIONS.md, block F). Dry run unless `--apply` is passed.
+# database (.agents/tasks/archive/beta-launch/INSTRUCTIONS.md, block F). Dry run unless `--apply` is passed.
 # Idempotent: what exists is left as it is. Uses imports/peru-trail-series/demo-yape-qr.png as the
 # demo organizer's Yape QR when that file exists (the owner's test Yape, never Perú Trail Series').
 # Usage: scripts/beta/seed-beta-demo.sh [--apply]

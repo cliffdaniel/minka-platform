@@ -37,7 +37,7 @@ Este sistema describe la apariencia de Runkay en web, móvil y panel. Nace del h
 ## Iconografía e imágenes
 - Íconos: trazo de 2 px, esquinas redondeadas, color `ink`. Nada de emojis.
 - Sin muñecos ni figuras humanas dibujadas.
-- Fotos: solo con permiso registrado en `docs/producto/fotos.md`. En desarrollo viven en `public/fotos-dev/` (fuera de git); en producción, en `public/fotos/` y verificadas por el build.
+- Fotos: solo con permiso registrado en `docs/product/photos.md`. En desarrollo viven en `public/fotos-dev/` (fuera de git); en producción, en `public/fotos/` y verificadas por el build.
 
 ## Componentes
 Button, Chip, SearchBar, EventCover y EventCard. Cada uno tiene su vista y su guía. Los componentes del código (átomos, moléculas, organismos y plantillas) deben usar estos tokens y estos nombres en web y móvil.

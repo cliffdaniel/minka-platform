@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Database · Runkay</title>
+    <link rel="stylesheet" href="diagrams.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="page header-row">
+            <a class="wordmark" href="index.html">Runkay</a>
+            <nav aria-label="Diagrams">
+                <a href="index.html">Library</a>
+                <a href="architecture.html">Architecture</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-heading">
+            <h1>Runkay database</h1>
+            <p>Application tables according to the backend's entities and migrations.</p>
+        </div>
+
+        <figure class="diagram-panel">
+            <div class="diagram-stage diagram-stage-erd" tabindex="0" role="region" aria-label="Tables diagram with horizontal scrolling">
+                <img src="assets/database.svg" alt="The users table has sessions in auth_sessions, may have an organizer profile in organizer_profiles and a change history of that profile in organizer_profile_changes, which also records the account that edited it. Events, gear and integrations reference users logically. Groups and sports are independent tables.">
+            </div>
+            <figcaption class="diagram-links">
+                <span><code>PK</code> primary · <code>FK</code> foreign · <code>UK</code> unique</span>
+                <a href="assets/database.svg">Open full size</a>
+                <a href="assets/database.mmd" download>Download Mermaid source</a>
+            </figcaption>
+        </figure>
+
+        <section class="notes" aria-labelledby="relations">
+            <h2 id="relations">Keys and relations</h2>
+            <ul>
+                <li><code>auth_sessions.user_id</code> is a foreign key to <code>users.id</code> with <code>ON DELETE CASCADE</code>.</li>
+                <li><code>organizer_profiles.organizerId</code> is the primary key and a foreign key to <code>users.id</code>. The logo is stored as a file in the <code>backend_storage</code> volume and the <code>logoKey</code> column keeps its path; <code>logoDataUrl</code> only remains as a fallback for old base64 logos. RUC, WhatsApp and social networks are stored already normalized.</li>
+                <li><code>organizer_profile_changes</code> records every save that changes the profile, in the same transaction: <code>organizerId</code> with <code>ON DELETE CASCADE</code>, <code>editorId</code> with <code>ON DELETE SET NULL</code> (the editor's name and role are kept), the changed fields in <code>changes</code> and <code>sequence</code> as the pagination cursor.</li>
+                <li>Events store the discipline, start and end and a list of modalities in <code>events.modalities</code>. Each modality includes its categories and may have its own schedule, places and Garmin link.</li>
+                <li><code>events.organizerId</code>, <code>gear.userId</code> and <code>integrations.userId</code> are logical references in <code>varchar</code> columns. <code>users.sports</code> keeps a text list independent of the <code>sports</code> catalog.</li>
+                <li><code>users.role</code> accepts <code>super_admin</code>, <code>organizer</code> and <code>athlete</code> (formerly <code>runner</code>). <code>events.status</code> accepts <code>draft</code>, <code>published</code>, <code>completed</code> and <code>cancelled</code>.</li>
+                <li>Tables with a UUID <code>id</code> also have <code>createdAt</code> and <code>updatedAt</code>. The operational <code>migrations</code> table records the migrations TypeORM applies.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+erDiagram
+    users ||..o{ auth_sessions : "has sessions"
+    users ||--o| organizer_profiles : "owns a profile"
+    users ||--o{ organizer_profile_changes : "history of its profile"
+    users |o--o{ organizer_profile_changes : "edited · SET NULL"
+    users |o..o{ events : "organizes · logical reference"
+    users |o..o{ gear : "owns · logical reference"
+    users |o..o{ integrations : "links · logical reference"
+
+    users {
+        uuid id PK
+        varchar email UK
+        varchar name
+        users_role_enum role
+        text sports "optional simple list"
+        varchar city "optional"
+        varchar avatarUrl "optional"
+        varchar stravaId "optional"
+        varchar garminId "optional"
+        varchar passwordHash "optional"
+    }
+
+    auth_sessions {
+        varchar token_hash PK
+        uuid user_id FK
+        timestamptz expires_at
+    }
+
+    organizer_profiles {
+        uuid organizerId PK,FK
+        varchar displayName
+        varchar legalName "optional"
+        varchar city "optional"
+        varchar contactEmail "optional"
+        varchar website "optional"
+        text description "optional"
+        varchar ruc "optional · 11 digits"
+        varchar whatsapp "optional · +519XXXXXXXX"
+        varchar instagram "optional · link"
+        varchar facebook "optional · link"
+        varchar tiktok "optional · link"
+        varchar strava "optional · link"
+        varchar logoKey "optional · path in backend_storage"
+        text logoDataUrl "old base64 fallback"
+    }
+
+    organizer_profile_changes {
+        uuid id PK
+        bigint sequence "identity · history cursor"
+        uuid organizerId FK
+        uuid editorId FK "optional"
+        varchar editorName
+        varchar editorRole
+        jsonb changes "field, before and after"
+        timestamptz changedAt "clock_timestamp()"
+    }
+
+    events {
+        uuid id PK
+        varchar title
+        varchar sport
+        varchar modality "compatibility"
+        jsonb modalities "schedules, places, categories and Garmin"
+        text description "optional"
+        timestamp date
+        timestamptz endDate "optional"
+        varchar location "optional"
+        varchar finishLocation "optional"
+        varchar city "optional"
+        events_status_enum status
+        varchar organizerId "optional"
+        varchar registrationUrl "optional"
+    }
+
+    gear {
+        uuid id PK
+        varchar name
+        varchar brand "optional"
+        varchar model "optional"
+        gear_type_enum type
+        varchar imageUrl "optional"
+        varchar userId
+    }
+
+    integrations {
+        uuid id PK
+        varchar userId
+        integrations_provider_enum provider
+        varchar providerUserId
+        text accessToken "optional"
+        text refreshToken "optional"
+        timestamp tokenExpiresAt "optional"
+        bool isActive
+    }
+
+    groups {
+        uuid id PK
+        varchar name UK
+        varchar description "optional"
+        varchar logoUrl "optional"
+        groups_sportfocus_enum sportFocus
+        varchar city "optional"
+        bool isPublic
+    }
+
+    sports {
+        uuid id PK
+        varchar name UK
+        varchar description "optional"
+        varchar iconUrl "optional"
+    }

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Architecture · Runkay</title>
+    <link rel="stylesheet" href="diagrams.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="page header-row">
+            <a class="wordmark" href="index.html">Runkay</a>
+            <nav aria-label="Diagrams">
+                <a href="index.html">Library</a>
+                <a href="database.html">Database</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-heading">
+            <h1>Runkay architecture</h1>
+            <p>Services and connections defined in Docker Compose, on the <code>runkay-network</code> network with the usual development ports, and how the code is organized in the workspace.</p>
+        </div>
+
+        <figure class="diagram-panel">
+            <div class="diagram-stage diagram-stage-flow" tabindex="0" role="region" aria-label="Services diagram">
+                <img src="assets/architecture.svg" alt="The browser connects to Next.js, which queries NestJS, and downloads organizer logos from NestJS. Mobile queries NestJS and receives the Metro bundle in development. NestJS reaches PostgreSQL through TypeORM, stores the logos in the backend_storage volume, and the database persists its data in postgres_data.">
+            </div>
+            <figcaption class="diagram-links">
+                <a href="assets/architecture.svg">Open full size</a>
+                <a href="assets/architecture.mmd" download>Download Mermaid source</a>
+            </figcaption>
+        </figure>
+
+        <section class="notes" aria-labelledby="workspace">
+            <h2 id="workspace">Workspace and build</h2>
+            <p>The platform is an npm workspace with Turborepo: a single <code>package-lock.json</code> at the root, Node from <code>.nvmrc</code> and the tasks defined in <code>turbo.json</code>.</p>
+        </section>
+
+        <figure class="diagram-panel">
+            <div class="diagram-stage diagram-stage-flow" tabindex="0" role="region" aria-label="Workspace diagram">
+                <img src="assets/workspace.svg" alt="The runkay-platform workspace has a single lockfile, turbo.json and .nvmrc. The @runkay/rules package in packages/rules builds first and runkay-backend, runkay-web and runkay-mobile use it. Backend and web build their Docker images with turbo prune.">
+            </div>
+            <figcaption class="diagram-links">
+                <a href="assets/workspace.svg">Open full size</a>
+                <a href="assets/workspace.mmd" download>Download Mermaid source</a>
+            </figcaption>
+        </figure>
+
+        <section class="notes" aria-labelledby="commands">
+            <h2 id="commands">Install and verify</h2>
+            <ul>
+                <li><strong>Install.</strong> <code>npm ci</code> at the root, never inside an app. The <code>postinstall</code> builds <code>@runkay/rules</code>.</li>
+                <li><strong>Verify.</strong> <code>npx turbo run lint typecheck test build</code>; one app with <code>--filter=runkay-backend</code>, <code>--filter=runkay-web</code> or <code>--filter=RunkayApp</code>.</li>
+                <li><strong>Shared rules.</strong> RUC, WhatsApp, social networks and what the profile is missing live only in <code>packages/rules</code>; backend, web and mobile import them from <code>@runkay/rules</code>.</li>
+                <li><strong>Docker.</strong> The images are built from the root: each Dockerfile uses <code>turbo prune --docker</code> and includes only what its app needs.</li>
+            </ul>
+        </section>
+
+        <section class="notes" aria-labelledby="session">
+            <h2 id="session">Session and authorization</h2>
+            <ul>
+                <li><strong>Web.</strong> Next.js sends the credentials to NestJS and keeps the token in an <code>HttpOnly</code> cookie.</li>
+                <li><strong>Mobile.</strong> The app calls NestJS, keeps the token in secure storage and sends it in <code>Authorization</code>. In development, Android uses <code>10.0.2.2:4000</code> and the iOS simulator uses <code>127.0.0.1:4000</code>.</li>
+                <li><strong>Backend.</strong> NestJS checks the session and the role before loading the dashboard, managing accounts, editing profiles or publishing events. An organizer's page and logo (<code>/api/organizers/:id</code>) are public. The local backend serves <a href="http://localhost:4000/api/docs">Swagger UI</a> and the <a href="http://localhost:4000/api/docs-json">OpenAPI JSON</a>.</li>
+            </ul>
+        </section>
+
+        <section class="notes" aria-labelledby="code">
+            <h2 id="code">Code organization</h2>
+            <p>In the backend, modules group the code by feature. The domain defines rules and contracts, the application layer holds use cases, the infrastructure connects TypeORM to PostgreSQL and the HTTP interfaces expose the endpoints. Web and Mobile have their own presentation layers and API adapters.</p>
+            <ul>
+                <li><strong>users.</strong> Accounts, the organizer profile (their own at <code>/api/users/organizers/me/profile</code> and the super admin's at <code>/api/users/:id/organizer-profile</code>), the change history paginated by cursor (<code>…/history?cursor=&amp;limit=</code>) and the <code>FileStorage</code> port with its <code>LocalFileStorage</code> adapter.</li>
+                <li><strong>organizers.</strong> The organizer's public page with their events and logo: <code>/api/organizers/:id</code> and <code>/api/organizers/:id/logo</code>.</li>
+                <li><strong>events.</strong> <code>EventPresenter</code> adds its organizer's summary to each event.</li>
+                <li><strong>Maintenance.</strong> <code>npm run logos:clear-legacy</code> empties the old base64 logos only when the file is already, identical, in storage; it simulates unless <code>--apply</code> is passed.</li>
+                <li><strong>Web.</strong> The public page <code>/organizadores/[id]</code> and the profile editing by the super admin at <code>/dashboard/usuarios/[id]/perfil-organizador</code>.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

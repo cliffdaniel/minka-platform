@@ -3,66 +3,66 @@
 # Default target
 help:
 	@echo ""
-	@echo "  Runkay Platform — Comandos disponibles"
+	@echo "  Runkay Platform — Available commands"
 	@echo "  ─────────────────────────────────────"
-	@echo "  make init          Inicializa/actualiza git submodules y copia .env"
-	@echo "  make install       Instala las tres apps desde el lockfile de la raíz (npm ci)"
-	@echo "  make verify        lint, typecheck, test y build de las tres apps con Turborepo"
-	@echo "  make up            Levanta todos los servicios en producción"
-	@echo "  make up-dev        Levanta todos los servicios en modo desarrollo (hot reload)"
-	@echo "  make down          Detiene y elimina los contenedores"
-	@echo "  make build         Reconstruye las imágenes Docker"
-	@echo "  make logs          Muestra logs de todos los servicios"
-	@echo "  make logs-backend  Muestra logs del backend"
-	@echo "  make logs-web      Muestra logs del web"
-	@echo "  make logs-mobile   Muestra logs del metro bundler"
-	@echo "  make ps            Lista el estado de los contenedores"
-	@echo "  make shell-backend Abre una shell en el contenedor del backend"
-	@echo "  make shell-web     Abre una shell en el contenedor del web"
-	@echo "  make clean         Elimina contenedores, imágenes y volúmenes"
+	@echo "  make init          Initializes/updates git submodules and copies .env"
+	@echo "  make install       Installs the three apps from the root lockfile (npm ci)"
+	@echo "  make verify        lint, typecheck, test and build of the three apps with Turborepo"
+	@echo "  make up            Starts all services in production"
+	@echo "  make up-dev        Starts all services in development mode (hot reload)"
+	@echo "  make down          Stops and removes the containers"
+	@echo "  make build         Rebuilds the Docker images"
+	@echo "  make logs          Shows the logs of all services"
+	@echo "  make logs-backend  Shows the backend logs"
+	@echo "  make logs-web      Shows the web logs"
+	@echo "  make logs-mobile   Shows the Metro bundler logs"
+	@echo "  make ps            Lists the state of the containers"
+	@echo "  make shell-backend Opens a shell in the backend container"
+	@echo "  make shell-web     Opens a shell in the web container"
+	@echo "  make clean         Removes containers, images and volumes"
 	@echo ""
 
-# Inicializa submodules y crea .env si no existe
+# Initializes submodules and creates .env if it does not exist
 init:
-	@echo "→ Inicializando git submodules..."
+	@echo "→ Initializing git submodules..."
 	git submodule update --init --recursive
-	@echo "→ Actualizando submodules a la última versión..."
+	@echo "→ Updating submodules to the latest version..."
 	git submodule update --remote
 	@if [ ! -f .env ]; then \
-		echo "→ Creando .env desde .env.example..."; \
+		echo "→ Creating .env from .env.example..."; \
 		cp .env.example .env; \
-		echo "  ✓ .env creado. Por favor revisa y actualiza los valores."; \
+		echo "  ✓ .env created. Please review and update the values."; \
 	else \
-		echo "  .env ya existe, omitiendo."; \
+		echo "  .env already exists, skipping."; \
 	fi
 
-# Instala las tres apps desde el único lockfile de la raíz
+# Installs the three apps from the single root lockfile
 install:
 	npm ci
 
-# Verifica las tres apps con Turborepo (usa la caché de lo que no cambió)
+# Verifies the three apps with Turborepo (reuses the cache of what did not change)
 verify:
 	npm run verify
 
-# Levanta todos los servicios (producción)
+# Starts all services (production)
 up:
 	@if [ ! -f .env ]; then cp .env.example .env; fi
 	docker compose up -d --remove-orphans
 
-# Levanta todos los servicios en modo desarrollo
+# Starts all services in development mode
 up-dev:
 	@if [ ! -f .env ]; then cp .env.example .env; fi
 	docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 
-# Detiene los servicios
+# Stops the services
 down:
 	docker compose down --remove-orphans
 
-# Reconstruye las imágenes
+# Rebuilds the images
 build:
 	docker compose build
 
-# Logs de todos los servicios
+# Logs of all services
 logs:
 	docker compose logs -f
 
@@ -75,18 +75,18 @@ logs-web:
 logs-mobile:
 	docker compose logs -f runkay-mobile-metro
 
-# Estado de los contenedores
+# State of the containers
 ps:
 	docker compose ps
 
-# Shell en backend
+# Shell in the backend
 shell-backend:
 	docker compose exec runkay-backend sh
 
-# Shell en web
+# Shell in the web
 shell-web:
 	docker compose exec runkay-web sh
 
-# Limpieza total
+# Full cleanup
 clean:
 	docker compose down --rmi all --volumes --remove-orphans

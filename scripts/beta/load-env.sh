@@ -4,7 +4,7 @@
 set -a
 BETA_ENV_FILE="${BETA_ENV_FILE:-$(git rev-parse --show-toplevel)/.env.beta}"
 if [[ ! -f "$BETA_ENV_FILE" ]]; then
-  echo "Missing $BETA_ENV_FILE: see docs/beta-launch/OWNER_SETUP.md" >&2
+  echo "Missing $BETA_ENV_FILE: see docs/operations/beta-owner-setup.md" >&2
   set +a
   return 1 2>/dev/null || exit 1
 fi

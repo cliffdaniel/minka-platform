@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Imports the owner's photos of one Perú Trail Series event into the private beta
-# (docs/beta-launch/INSTRUCTIONS.md, block D). Dry run unless `--apply` is passed.
+# (.agents/tasks/archive/beta-launch/INSTRUCTIONS.md, block D). Dry run unless `--apply` is passed.
 # Usage: scripts/beta/import-album-photos.sh <event-slug> [--apply] [--confirm-high-confidence] [--batch <n>]
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"

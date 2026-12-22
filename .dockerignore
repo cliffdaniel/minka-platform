@@ -1,4 +1,4 @@
-# Contexto de build = raíz de la plataforma. Solo entra el código fuente.
+# Build context = root of the platform. Only the source code goes in.
 **/node_modules
 **/.git
 .git
@@ -16,11 +16,11 @@ runkay-mobile/android/.gradle
 runkay-mobile/android/app/.cxx
 runkay-mobile/ios/Pods
 runkay-mobile/ios/build
-# Fotos de prueba locales de la web: nunca entran en la imagen (ver runkay-web/docs/producto/fotos.md).
+# Local test photos of the web: they never go into the image (see runkay-web/docs/producto/fotos.md).
 **/public/fotos-dev
 **/.env
 **/.env.*
 !**/.env.example
 docs
-# Respaldos locales (datos personales)
+# Local backups (personal data)
 backups

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Imports the featured real events per discipline (docs/events-brands/INSTRUCTIONS.md, block C) into
+# Imports the featured real events per discipline (.agents/tasks/archive/events-brands/INSTRUCTIONS.md, block C) into
 # the private beta database. Dry run unless `--apply` is passed.
 # Usage: scripts/beta/import-featured-events.sh [--apply]
 set -euo pipefail

@@ -17,14 +17,14 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 ## 1. Para que lo revise un abogado
 
 ### Términos de compra de fotos (Bloque E2)
-- [ ] Borrador en [terminos-compra-fotos.md](terminos-compra-fotos.md) y en `/terminos-de-compra-de-fotos` (versión `PHOTO_PURCHASE_TERMS_VERSION`). Revisar el alcance de «uso personal», devoluciones de contenido digital, si Runkay vende o intermedia y quién emite el comprobante. Medios de pago y devoluciones siguen «POR COMPLETAR».
+- [ ] Borrador en [terminos-compra-fotos.md](photo-purchase-terms.md) y en `/terminos-de-compra-de-fotos` (versión `PHOTO_PURCHASE_TERMS_VERSION`). Revisar el alcance de «uso personal», devoluciones de contenido digital, si Runkay vende o intermedia y quién emite el comprobante. Medios de pago y devoluciones siguen «POR COMPLETAR».
 
 ### Búsqueda por selfie y pedidos de retiro (Bloque E3)
-- [ ] Borrador en [busqueda-por-selfie.md](busqueda-por-selfie.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/despliegue.md](../despliegue.md#búsqueda-por-selfie-y-datos-faciales).
+- [ ] Borrador en [busqueda-por-selfie.md](selfie-search.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/operations/deployment.md](../operations/deployment.md#selfie-search-and-facial-data).
 - [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `RUNKAY_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
 
 ### Documentos firmados (cobros-firmas, bloque D, 2026-12-17)
-- [ ] Borrador en [documentos-firmados.md](documentos-firmados.md), **pendiente de revisión legal**: finalidad, quién firma (adulto o apoderado de un menor), evidencia de la hoja de firmas, versiones, quién ve cada PDF, verificación pública con iniciales y la propuesta de conservación (hoy no se borra nada). Los textos de la plataforma dicen siempre «firma electrónica», nunca «firma digital».
+- [ ] Borrador en [documentos-firmados.md](signed-documents.md), **pendiente de revisión legal**: finalidad, quién firma (adulto o apoderado de un menor), evidencia de la hoja de firmas, versiones, quién ve cada PDF, verificación pública con iniciales y la propuesta de conservación (hoy no se borra nada). Los textos de la plataforma dicen siempre «firma electrónica», nunca «firma digital».
 - [ ] Revisar si la evidencia (código de un solo uso por correo o WhatsApp, IP, dispositivo, huellas SHA-256) basta frente a la Ley 27269 y su reglamento y al Código Civil (artículos 141 y 141-A).
 - [ ] Decidir el plazo de conservación (propuesta: 2 años después del evento, o 10) y si al vencer se dejan solo la huella y el código.
 - [ ] `LEGAL_VERSION` **no se subió** con este bloque: los términos y la privacidad vigentes no cambiaron de texto (subirla obligaría a todas las cuentas, también las de la demo del 19, a aceptar otra vez). Cuando el abogado apruebe el texto, se agrega a `/privacidad` y se sube la versión con la fecha.
@@ -75,7 +75,7 @@ Ninguno está hecho. Cada uno es un pendiente del dueño.
 - [ ] Definir la empresa que opera Runkay y llenar las cuatro variables de entorno (razón social, RUC, domicilio, correo de privacidad).
 - [ ] Inscribir el **banco de datos personales** de usuarios (y, si corresponde, el de reclamos) ante la Autoridad Nacional de Protección de Datos Personales, y poner el número en la política de privacidad.
 - [ ] Crear y atender el buzón del correo de privacidad, con alguien responsable de responder los pedidos de datos y los reclamos dentro de plazo.
-- [ ] Elegir hosting y proveedor de correo, y revisar sus contratos de tratamiento de datos (ver [docs/despliegue.md](../despliegue.md), «Correo» y «Pendientes»).
+- [ ] Elegir hosting y proveedor de correo, y revisar sus contratos de tratamiento de datos (ver [docs/operations/deployment.md](../operations/deployment.md), «Correo» y «Pendientes»).
 - [ ] Decidir la política de conservación y, si hace falta, construir el borrado o la anonimización (es una función nueva: necesita aprobación).
 - [ ] Decidir si la app móvil necesita su propio enlace a los textos legales y al Libro de Reclamaciones en los ajustes (las tiendas de apps suelen pedir el enlace a la política de privacidad).
 - [ ] Revisar las condiciones de uso de cada red social de acceso (Google, Facebook, Apple, Strava, Garmin), que piden publicar una política de privacidad.

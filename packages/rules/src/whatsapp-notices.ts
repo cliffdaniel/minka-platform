@@ -2,7 +2,7 @@
  * WhatsApp notices (beta-launch, block G): six Meta utility templates that tell an adult athlete
  * about their own registration. The account opts in on its profile (off by default) with a phone
  * number; minors never receive anything. Template names, variables and their order follow
- * docs/beta-launch/whatsapp-templates.md exactly: Meta rejects a send whose variables differ.
+ * docs/operations/whatsapp-templates.md exactly: Meta rejects a send whose variables differ.
  */
 import { isMinorOn } from './athletes';
 import { readEnv } from './env';
@@ -30,7 +30,7 @@ export const isWhatsAppNoticeKind = (value: unknown): value is WhatsAppNoticeKin
 export const WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV = 'RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX';
 
 /**
- * The templates' prefix in WhatsApp Manager (docs/beta-launch/whatsapp-templates.md). Until Meta
+ * The templates' prefix in WhatsApp Manager (docs/operations/whatsapp-templates.md). Until Meta
  * approves the `runkay_*` templates, the beta's `.env.beta` sets the variable to the prefix of the
  * templates Meta already approved.
  */
@@ -98,7 +98,7 @@ export const whatsappNoticeVariable = (value: string) => {
 /** «Lucía» from «Lucía Quispe Mamani»; `deportista` if there is no name. */
 export const whatsappNoticeFirstName = (name: string | null | undefined) => name?.trim().split(/\s+/)[0] || WHATSAPP_NOTICE_NAME_FALLBACK;
 
-/** The template's variables in the order of docs/beta-launch/whatsapp-templates.md. */
+/** The template's variables in the order of docs/operations/whatsapp-templates.md. */
 export const whatsappNoticeVariables = (name: string | null, content: WhatsAppNoticeContent): string[] => {
     const values = ((): string[] => {
         switch (content.kind) {

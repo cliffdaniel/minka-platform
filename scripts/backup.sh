@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Respaldo de Runkay: la base PostgreSQL (formato custom de pg_dump) y los archivos subidos (logos y fotos).
+# Runkay backup: the PostgreSQL database (pg_dump custom format) and the uploaded files (logos and photos).
 #
-#   scripts/backup.sh [carpeta]          por defecto ./backups
-#   scripts/backup.sh --db-only [carpeta]  solo la base
+#   scripts/backup.sh [folder]          default ./backups
+#   scripts/backup.sh --db-only [folder]  database only
 #
-# De dónde lee:
-# - Base: el servicio «postgres» de Compose con POSTGRES_USER y POSTGRES_DB del .env. Con
-#   RUNKAY_BACKUP_DATABASE_URL (una base administrada, por ejemplo) usa esa URL con el pg_dump de la
-#   imagen postgres:16-alpine, sin instalar nada.
-# - Archivos: la carpeta /app/storage del contenedor «runkay-backend» (el volumen backend_storage).
-#   Con RUNKAY_BACKUP_STORAGE_DIR, esa carpeta del disco. Con RUNKAY_STORAGE_PROVIDER=s3 los archivos
-#   viven en el bucket y no se copian: el script lo avisa y el bucket se respalda aparte.
+# Where it reads from:
+# - Database: the Compose «postgres» service with POSTGRES_USER and POSTGRES_DB from the .env. With
+#   RUNKAY_BACKUP_DATABASE_URL (a managed database, for example) it uses that URL with the pg_dump of the
+#   postgres:16-alpine image, installing nothing.
+# - Files: the /app/storage folder of the «runkay-backend» container (the backend_storage volume).
+#   With RUNKAY_BACKUP_STORAGE_DIR, that folder on the disk. With RUNKAY_STORAGE_PROVIDER=s3 the files
+#   live in the bucket and are not copied: the script warns about it and the bucket is backed up separately.
 #
-# Escribe runkay-db-<fecha>.dump, runkay-storage-<fecha>.tar.gz y sus sumas SHA-256, solo legibles por
-# quien los creó. No borra respaldos anteriores. Nunca imprime la URL ni contraseñas.
+# Writes runkay-db-<date>.dump, runkay-storage-<date>.tar.gz and their SHA-256 sums, readable only by
+# whoever created them. It does not delete earlier backups. It never prints the URL or passwords.
 set -euo pipefail
 umask 077
 
@@ -26,7 +26,7 @@ stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 db_file="$out/runkay-db-$stamp.dump"
 storage_file="$out/runkay-storage-$stamp.tar.gz"
 
-env_value() { # Valor de una variable del .env si no está en el entorno.
+env_value() { # Value of a variable from the .env if it is not in the environment.
     local name="$1" fallback="$2"
     if [ -n "${!name:-}" ]; then printf '%s' "${!name}"; return; fi
     if [ -f .env ]; then
@@ -37,7 +37,7 @@ env_value() { # Valor de una variable del .env si no está en el entorno.
     printf '%s' "$fallback"
 }
 
-echo "→ Base de datos → $db_file"
+echo "→ Database → $db_file"
 if [ -n "${RUNKAY_BACKUP_DATABASE_URL:-}" ]; then
     docker run --rm -e PGURL="$RUNKAY_BACKUP_DATABASE_URL" postgres:16-alpine \
         sh -c 'pg_dump --format=custom --no-owner --no-privileges "$PGURL"' > "$db_file"
@@ -47,19 +47,19 @@ else
     docker compose exec -T postgres \
         pg_dump --format=custom --no-owner --no-privileges -U "$user" -d "$database" > "$db_file"
 fi
-[ -s "$db_file" ] || { echo "✗ El respaldo de la base quedó vacío." >&2; exit 1; }
+[ -s "$db_file" ] || { echo "✗ The database backup came out empty." >&2; exit 1; }
 
 if $db_only; then
     (cd "$out" && sha256sum "$(basename "$db_file")" > "runkay-$stamp.sha256")
-    echo "✓ Respaldo de la base listo (--db-only): $(du -h "$db_file" | cut -f1)."
+    echo "✓ Database backup ready (--db-only): $(du -h "$db_file" | cut -f1)."
     exit 0
 fi
 
 if [ "$(env_value RUNKAY_STORAGE_PROVIDER disk)" = "s3" ] && [ -z "${RUNKAY_BACKUP_STORAGE_DIR:-}" ]; then
     (cd "$out" && sha256sum "$(basename "$db_file")" > "runkay-$stamp.sha256")
-    echo "✓ Respaldo de la base listo: $(du -h "$db_file" | cut -f1)."
-    echo "⚠ Los archivos (logos y fotos) están en el bucket S3 y NO entran en este respaldo." >&2
-    echo "  Respáldalo aparte con versionado o réplica del bucket (ver docs/despliegue.md, «Respaldos»)." >&2
+    echo "✓ Database backup ready: $(du -h "$db_file" | cut -f1)."
+    echo "⚠ The files (logos and photos) are in the S3 bucket and are NOT part of this backup." >&2
+    echo "  Back it up separately with bucket versioning or replication (see docs/operations/deployment.md, «Backups»)." >&2
     exit 0
 fi
 
@@ -70,9 +70,9 @@ else
     docker compose exec -T runkay-backend tar -C /app/storage -czf - . > "$storage_file"
 fi
 if ! tar -tzf "$storage_file" | grep -qv '^\./$'; then
-    echo "⚠ El respaldo de archivos no tiene ningún archivo: revisa la carpeta o el proveedor de archivos." >&2
+    echo "⚠ The files backup contains no files: check the folder or the file provider." >&2
 fi
 
 (cd "$out" && sha256sum "$(basename "$db_file")" "$(basename "$storage_file")" > "runkay-$stamp.sha256")
-echo "✓ Respaldo listo: $(du -h "$db_file" | cut -f1) de base, $(du -h "$storage_file" | cut -f1) de archivos."
-echo "  Cópialo fuera de este servidor (ver docs/despliegue.md, «Respaldos»)."
+echo "✓ Backup ready: $(du -h "$db_file" | cut -f1) of database, $(du -h "$storage_file" | cut -f1) of files."
+echo "  Copy it off this server (see docs/operations/deployment.md, «Backups»)."

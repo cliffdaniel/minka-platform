@@ -1,76 +1,76 @@
-# Guía de contribución a Runkay
+# Contributing to Runkay
 
-## Dónde trabajar
+## Where to work
 
-| Repositorio | Responsabilidad | Puerto local habitual |
+| Repository | Responsibility | Usual local port |
 | --- | --- | --- |
-| `runkay-platform` | Docker Compose, revisiones de los submódulos y workspace de Turborepo (`package.json`, `package-lock.json`, `turbo.json`) | — |
-| [`packages/rules`](packages/rules/README.md) (`@runkay/rules`) | Reglas compartidas por backend, web y mobile: RUC, WhatsApp, redes sociales, mensajes de error de esos campos y perfil incompleto. Vive en la plataforma, no es submódulo | — |
-| [`runkay-mobile`](runkay-mobile/README.md) | App React Native para Android e iOS | `8081` para Metro |
-| [`runkay-backend`](runkay-backend/README.md) | API NestJS y PostgreSQL | `4000` para la API, `5432` para la base |
-| [`runkay-web`](runkay-web/README.md) | App web en Next.js | `3000` |
+| `runkay-platform` | Docker Compose, the submodules' revisions and the Turborepo workspace (`package.json`, `package-lock.json`, `turbo.json`) | — |
+| [`packages/rules`](packages/rules/README.md) (`@runkay/rules`) | Rules shared by backend, web and mobile: RUC, WhatsApp, social networks, the error messages of those fields and the incomplete profile, among others. It lives in the platform; it is not a submodule | — |
+| [`runkay-mobile`](runkay-mobile/README.md) | React Native app for Android and iOS | `8081` for Metro |
+| [`runkay-backend`](runkay-backend/README.md) | NestJS API and PostgreSQL | `4000` for the API, `5432` for the database |
+| [`runkay-web`](runkay-web/README.md) | Next.js web app | `3000` |
 
-Clona la plataforma con sus submódulos. Para un clon existente, `git submodule update --init --recursive` prepara las revisiones que la plataforma tiene fijadas. Revisa los cambios locales antes de actualizar.
+Clone the platform with its submodules. For an existing clone, `git submodule update --init --recursive` prepares the revisions the platform has pinned. Check your local changes before updating.
 
 ```sh
 git clone --recurse-submodules https://github.com/jdanielarenasv/runkay-platform.git
 cd runkay-platform
-nvm use   # Node de .nvmrc (22.20)
-npm ci    # instala las tres apps desde el lockfile de la raíz
+nvm use   # Node from .nvmrc (22.20)
+npm ci    # installs the three apps from the root lockfile
 ```
 
-La plataforma es un workspace de npm con Turborepo. Las dependencias se instalan **siempre desde la raíz**: los submódulos no tienen `package-lock.json` propio y `npm install` dentro de una app no se usa. Para agregar o cambiar una dependencia de una app, usa `npm install <paquete> -w runkay-web` (o `-w runkay-backend`, `-w RunkayApp`) desde la raíz e incluye el cambio de `package-lock.json` de la raíz en el commit de la plataforma.
+The platform is an npm workspace with Turborepo. Dependencies are **always installed from the root**: the submodules have no `package-lock.json` of their own and `npm install` inside an app is not used. To add or change an app's dependency, run `npm install <package> -w runkay-web` (or `-w runkay-backend`, `-w RunkayApp`) from the root and include the root `package-lock.json` change in the platform commit.
 
-Abre la raíz de `runkay-platform` como carpeta de trabajo en Claude Code o Codex para cargar las instrucciones compartidas. Si trabajas con un clon independiente de un submódulo, consulta esta guía desde la plataforma y el README del submódulo para sus comandos.
+Open the root of `runkay-platform` as the working folder in Claude Code or Codex to load the shared instructions. If you work with a standalone clone of a submodule, read this guide from the platform and the submodule's README for its commands.
 
-## Cómo hacer cambios
+## How to make changes
 
-- Revisa `git status --short --branch` en el repositorio que vas a editar. Conserva los cambios que ya estaban en el árbol de trabajo y mantén el diff enfocado en la tarea.
-- Si modificas un contrato de API o de autenticación, revisa los consumidores web y móvil afectados. Para cambios de esquema, verifica el camino de actualización de una base existente con datos de prueba.
-- Si cambias un token en `docs/design-system/tokens.json`, ejecuta `node scripts/sync-tokens.mjs` para regenerar el CSS de Web y actualiza `runkay-mobile/src/theme/tokens.ts`. Un componente nuevo se agrega al [inventario](docs/design-system/inventario.md) y a las dos plataformas con su historia.
-- Registra cada funcionalidad nueva o modificada en [FEATURES.md](FEATURES.md). Documenta en Swagger la entrada, respuesta, permisos y errores esperados de cada endpoint que agregues o cambies.
-- Mantén credenciales, tokens y datos personales fuera de Git y de los logs. Usa variables de entorno para secretos y valores de ejemplo en la documentación.
-- Usa `npm ci` en la raíz al preparar las dependencias (`.npmrc` ya activa `legacy-peer-deps`). Usa el Node de `.nvmrc`; mobile requiere 22.13 o posterior. Con `legacy-peer-deps` npm no instala los peers, así que la raíz fija `ajv-keywords` 3 (lo usa el backend con ajv 6) y web y mobile fijan `react` y `react-dom` en la misma versión: sin eso npm sube a la raíz versiones que no combinan. Incluye los cambios del `package-lock.json` de la raíz cuando cambien dependencias y deja fuera del commit los artefactos generados por las verificaciones (`.turbo/`, `dist/`, `.next/`).
+- Check `git status --short --branch` in the repository you are going to edit. Keep the changes that were already in the working tree and keep the diff focused on the task.
+- If you change an API or authentication contract, check the affected web and mobile consumers. For schema changes, verify the upgrade path of an existing database with test data.
+- If you change a token in `docs/design-system/tokens.json`, run `node scripts/sync-tokens.mjs` to regenerate the web CSS and update `runkay-mobile/src/theme/tokens.ts`. A new component is added to the [inventory](docs/design-system/inventario.md) and to both platforms with its story.
+- Record every new or changed feature in [FEATURES.md](FEATURES.md). Document in Swagger the input, response, permissions and expected errors of every endpoint you add or change.
+- Keep credentials, tokens and personal data out of Git and out of logs. Use environment variables for secrets and example values in the documentation.
+- Use `npm ci` at the root to prepare the dependencies (`.npmrc` already turns on `legacy-peer-deps`). Use the Node version in `.nvmrc`; mobile requires 22.13 or later. With `legacy-peer-deps` npm does not install peers, so the root pins `ajv-keywords` 3 (the backend uses it with ajv 6) and web and mobile pin `react` and `react-dom` to the same version: without that npm hoists versions that do not match. Include the root `package-lock.json` changes when dependencies change and leave the artifacts generated by the checks (`.turbo/`, `dist/`, `.next/`) out of the commit.
 
-## Estándar de código
+## Code standard
 
-- Usa TypeScript para código de aplicación y JavaScript moderno donde corresponda, como en scripts y archivos de configuración. Prefiere módulos ES, `const` y `let`, y `async` y `await`. Trata las entradas externas sin un tipo conocido como `unknown` y valídalas antes de usarlas. Usa `import type` para tipos que solo existen durante la compilación y conserva los imports de valor que requieren los decoradores o la inyección de dependencias.
-- Usa nombres que expliquen la intención y el vocabulario del dominio, como `useSession` o `GetUpcomingEventsUseCase`. Conserva las convenciones, nombres y ubicaciones de los archivos vecinos. Coloca el cambio en el módulo responsable y actualiza sus consumidores si necesitas mover un archivo o cambiar su contrato.
-- Mantén funciones y archivos enfocados en una responsabilidad. Separa una parte cuando tenga un propósito propio y la extracción facilite entenderla o probarla. Conserva juntas las partes que cambian juntas.
-- Busca primero componentes, estilos, casos de uso, validaciones y clientes de API existentes. Extrae lógica común cuando comparte el mismo comportamiento y significado. Elige la implementación más directa que cubra el caso y tenga un punto claro de extensión cuando haga falta.
-- Una regla de negocio que deben aplicar igual la API y los formularios va en `packages/rules` (`@runkay/rules`), no copiada en cada app. Cámbiala ahí, agrega su prueba en `packages/rules/src/*.test.ts` y corre `npm run verify`: Turborepo compila el paquete antes que las apps. `npm ci` lo compila solo (`postinstall`); si lo editas y corres una app directo, ejecuta `npm run build -w @runkay/rules`. Como el paquete no es un submódulo, su cambio se publica en la plataforma junto con la referencia de los submódulos que lo usan.
-- Ejecuta el lint de cada submódulo que cambies (`npx turbo run lint --filter=<paquete>` desde la raíz o `npm run lint` dentro de la app). Para aplicar las correcciones automáticas de ESLint, usa `npm run lint -- --fix` y revisa el diff resultante.
+- Use TypeScript for application code and modern JavaScript where it fits, such as scripts and configuration files. Prefer ES modules, `const` and `let`, and `async` and `await`. Treat external input without a known type as `unknown` and validate it before using it. Use `import type` for types that only exist at compile time and keep the value imports that decorators or dependency injection require.
+- Use names that explain the intent and the domain vocabulary, such as `useSession` or `GetUpcomingEventsUseCase`. Keep the conventions, names and locations of the neighboring files. Put the change in the module that owns it and update its consumers if you need to move a file or change its contract.
+- Keep functions and files focused on one responsibility. Split out a part when it has a purpose of its own and the extraction makes it easier to understand or test. Keep together the parts that change together.
+- Look first for existing components, styles, use cases, validations and API clients. Extract common logic when it shares the same behavior and meaning. Choose the most direct implementation that covers the case and has a clear extension point when one is needed.
+- A business rule that the API and the forms must apply the same way goes in `packages/rules` (`@runkay/rules`), not copied into each app. Change it there, add its test in `packages/rules/src/*.test.ts` and run `npm run verify`: Turborepo builds the package before the apps. `npm ci` builds it by itself (`postinstall`); if you edit it and run an app directly, run `npm run build -w @runkay/rules`. Since the package is not a submodule, its change is published in the platform together with the reference of the submodules that use it.
+- Run the lint of every submodule you change (`npx turbo run lint --filter=<package>` from the root or `npm run lint` inside the app). To apply ESLint's automatic fixes, run `npm run lint -- --fix` and review the resulting diff.
 
-## Arquitectura
+## Architecture
 
-Aplica DDD para organizar las funcionalidades por dominio y Clean Architecture para mantener las dependencias hacia adentro.
+Apply DDD to organize features by domain and Clean Architecture to keep dependencies pointing inward.
 
-| Capa | Responsabilidad |
+| Layer | Responsibility |
 | --- | --- |
-| `domain` | Entidades, reglas del negocio y contratos expresados con el vocabulario del dominio. |
-| `application` | Casos de uso que coordinan las reglas y dependen de los contratos que necesitan. |
-| `infrastructure` | Adaptadores de base de datos, HTTP, almacenamiento y servicios externos. |
-| `presentation` o `interfaces` | Pantallas, rutas y controladores que traducen entradas y respuestas. Los módulos, rutas o hooks de entrada pueden ensamblar el caso de uso con sus adaptadores. |
+| `domain` | Entities, business rules and contracts expressed in the domain vocabulary. |
+| `application` | Use cases that coordinate the rules and depend on the contracts they need. |
+| `infrastructure` | Adapters for the database, HTTP, storage and external services. |
+| `presentation` or `interfaces` | Screens, routes and controllers that translate input and responses. Entry modules, routes or hooks may assemble the use case with its adapters. |
 
-Ubica primero el comportamiento y el módulo que lo posee. Una operación sencilla puede tener un solo caso de uso o reutilizar el que ya existe. Introduce un contrato cuando proteja un límite real, como persistencia o un servicio externo. Mantén el formato de transporte y los detalles de frameworks fuera de las reglas nuevas del dominio. Conserva la estructura de un módulo existente cuando el cambio sea puntual y deja cualquier migración de arquitectura para el cambio que la necesite.
+Find the behavior and the module that owns it first. A simple operation may have a single use case or reuse an existing one. Introduce a contract when it protects a real boundary, such as persistence or an external service. Keep transport formats and framework details out of new domain rules. Keep an existing module's structure when the change is small and leave any architecture migration to the change that needs it.
 
-## Cómo verificar
+## How to verify
 
-Ejecuta los comandos desde el repositorio correspondiente. Cubre el comportamiento que cambió y agrega una prueba de regresión si las pruebas existentes dejan ese caso sin cubrir.
+Run the commands from the corresponding repository. Cover the behavior that changed and add a regression test if the existing tests leave that case uncovered.
 
-Desde la raíz, `npm run verify` ejecuta `lint`, `typecheck`, `test` y `build` de las tres apps con Turborepo y reutiliza la caché de lo que no cambió. Para una sola app, filtra por su nombre de paquete: `npx turbo run lint typecheck test --filter=runkay-web`, `--filter=runkay-backend` o `--filter=RunkayApp` (`--filter=@runkay/rules` para el paquete compartido). Los comandos de la tabla también funcionan dentro de cada app.
+From the root, `npm run verify` runs `lint`, `typecheck`, `test` and `build` for the three apps with Turborepo and reuses the cache for what did not change. For one app, filter by its package name: `npx turbo run lint typecheck test --filter=runkay-web`, `--filter=runkay-backend` or `--filter=RunkayApp` (`--filter=@runkay/rules` for the shared package). The commands in the table also work inside each app.
 
-| Cambios en | Verificación |
+| Changes in | Verification |
 | --- | --- |
-| Mobile | `npm run lint`, `npm run typecheck` y `npm test -- --runInBand` (incluye el render de todas las historias). Si cambia una pantalla o un flujo, pruébalo en el emulador o dispositivo correspondiente. Para un componente del catálogo, usa `npm run storybook` en lugar del Metro normal y recarga la app. |
-| Backend | `npm run lint`, `npm run build` y `npm test -- --runInBand`. Para API o persistencia, ejecuta `npm run test:e2e -- --runInBand` con `DATABASE_URL` configurada para una base local de pruebas (su usuario debe poder crear bases: la prueba de migraciones usa bases desechables). Si cambia una entidad, agrega su migración y comprueba con `npm run db:check` que el esquema queda igual. |
-| Web | `npm run lint`, `npm test` (Vitest) y `npm exec -- tsc --noEmit --incremental false`. Si tocas un componente o una historia, ejecuta también `npm run test:stories`. Para cambios de UI, abre la página afectada en el navegador. Para cambios de empaquetado, ejecuta `npm run build`. |
-| Plataforma | `npm run verify` y `docker compose config --quiet`. Si cambia un Dockerfile o cómo arranca un servicio, construye la imagen (`docker compose build <servicio>`), levántala y comprueba que su `HEALTHCHECK` quede `healthy`. Variables, despliegue y respaldos: [docs/despliegue.md](docs/despliegue.md). |
+| Mobile | `npm run lint`, `npm run typecheck` and `npm test -- --runInBand` (includes rendering every story). If a screen or a flow changes, try it on the corresponding emulator or device. For a catalog component, use `npm run storybook` instead of the normal Metro and reload the app. |
+| Backend | `npm run lint`, `npm run build` and `npm test -- --runInBand`. For API or persistence changes, run `npm run test:e2e -- --runInBand` with `DATABASE_URL` set to a local test database (its user must be able to create databases: the migrations test uses throwaway databases). If an entity changes, add its migration and check with `npm run db:check` that the schema stays the same. |
+| Web | `npm run lint`, `npm test` (Vitest) and `npm exec -- tsc --noEmit --incremental false`. If you touch a component or a story, also run `npm run test:stories`. For UI changes, open the affected page in the browser. For packaging changes, run `npm run build`. |
+| Platform | `npm run verify` and `docker compose config --quiet`. If a Dockerfile or the way a service starts changes, build the image (`docker compose build <service>`), start it and check that its `HEALTHCHECK` becomes `healthy`. Variables, deployment and backups: [docs/operations/deployment.md](docs/operations/deployment.md). |
 
-Para probar autenticación en móvil, inicia PostgreSQL y el backend desde la raíz con `docker compose up -d postgres runkay-backend`. Desde `runkay-mobile`, ejecuta `npm start` en una terminal y `npm run android` en otra. La compilación nativa de iOS se verifica desde macOS con Xcode siguiendo el README de Mobile.
+To test authentication on mobile, start PostgreSQL and the backend from the root with `docker compose up -d postgres runkay-backend`. From `runkay-mobile`, run `npm start` in one terminal and `npm run android` in another. The native iOS build is verified from macOS with Xcode following the Mobile README.
 
-## Cómo entregar cambios
+## How to deliver changes
 
-1. Revisa `git diff` y `git status` en los repositorios afectados. Agrupa los cambios en commits que describan un resultado concreto.
-2. Cuando corresponda publicar cambios de un submódulo, publica primero sus commits y después actualiza y publica su referencia en `runkay-platform`. Así el commit al que apunta la plataforma se puede descargar.
-3. En la entrega, indica qué cambió, qué comandos o flujos verificaste y qué queda pendiente por comprobar. Si una verificación falla, incluye el error relevante y el repositorio afectado.
+1. Review `git diff` and `git status` in the affected repositories. Group the changes into commits that describe a concrete result.
+2. When a submodule's changes are to be published, publish its commits first and then update and publish its reference in `runkay-platform`. That way the commit the platform points to can be downloaded.
+3. In the delivery, say what changed, which commands or flows you verified and what is still pending to check. If a check fails, include the relevant error and the affected repository.
