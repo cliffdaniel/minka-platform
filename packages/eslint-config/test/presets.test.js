@@ -40,6 +40,36 @@ describe('presets', () => {
         ]);
     });
 
+    it('keeps an aliased side-effect import first, ahead of the layer groups', async () => {
+        const messages = await lint(base(options), 'src/infrastructure/entry-point.ts');
+
+        assert.deepEqual(messages, []);
+    });
+
+    it('puts stylesheets last and keeps their order, which is the cascade order', async () => {
+        const path = 'src/presentation/components/EventCard';
+        const config = next(options);
+
+        assert.deepEqual(await lint(config, `${path}/event-card-styles.ts`), []);
+
+        assert.deepEqual(ruleIds(await lint(config, `${path}/styles-first.ts`)), [
+            'perfectionist/sort-imports',
+        ]);
+    });
+
+    it('accepts PascalCase components as parameters and local constants, only in components', async () => {
+        const config = next(options);
+
+        assert.deepEqual(
+            await lint(config, 'src/presentation/components/EventCard/FrameStory.tsx'),
+            [],
+        );
+
+        assert.deepEqual(ruleIds(await lint(config, 'src/application/pascal-parameter.ts')), [
+            '@typescript-eslint/naming-convention',
+        ]);
+    });
+
     it('next lints a component and an App Router page without problems', async () => {
         const config = next(options);
 
