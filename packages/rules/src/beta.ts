@@ -84,12 +84,17 @@ export const normalizeBetaAccessCode = (value: unknown): string =>
 export const betaMessages = {
     /** The browser tab title: carries the brand, since a tab shows no logo. */
     gateTitle: `Beta privada de ${BRAND_NAME}`,
-    /** The heading under the logo: the logo already says the brand, so it is not repeated. */
-    gateHeading: 'Beta privada',
+    /** The gate's `h1`, under the logo and the badge (screen 2-access/09). */
+    gateHeading: `Estamos probando ${BRAND_NAME}`,
+    /** The lime badge above the heading. */
+    gateBadge: 'Beta privada',
     gatePrompt: `Beta privada de ${BRAND_NAME}. Ingresa el código que te compartimos.`,
-    gateHint: 'Ingresa el código que te compartimos.',
+    gateHint:
+        'Ingresa el código de acceso que te compartimos para entrar a la versión de prueba.',
     codeLabel: 'Código de acceso',
-    submit: 'Ingresar',
+    submit: 'Entrar a la beta',
+    /** The small line under the button. */
+    noCode: '¿No tienes código? Pídeselo a quien te invitó.',
     wrongCode: 'Ese código no es correcto. Revísalo e inténtalo de nuevo.',
     emptyCode: 'Escribe el código que te compartimos.',
     tooManyAttempts: 'Hiciste demasiados intentos. Espera 10 minutos y vuelve a intentarlo.',
