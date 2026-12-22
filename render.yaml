@@ -25,7 +25,15 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
+      # https://runkay.com since 2026-12-22 (BETA_WEB_URL in .env.beta): e-mail links, OAuth return, CORS.
       - key: RUNKAY_SITE_URL
+        sync: false
+      # The site and www. The old *.vercel.app address redirects (308) to the site, so it is not listed.
+      - key: RUNKAY_ALLOWED_ORIGINS
+        sync: false
+      # Extra OAuth return origins besides RUNKAY_SITE_URL's. Empty in the beta: the web always starts
+      # sign-in from RUNKAY_SITE_URL, so only https://runkay.com is allowed.
+      - key: RUNKAY_OAUTH_REDIRECT_ORIGINS
         sync: false
       - key: RUNKAY_PROXY_KEY
         sync: false

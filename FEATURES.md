@@ -755,7 +755,7 @@ Rules and Spanish copy in `@runkay/rules` (`podiums.ts`, and `results.ts` for th
 
 ## Brand subdomains (Web, events-brands block G)
 
-Off until the owner buys the domain (decision J2): without `RUNKAY_BRAND_ROOT_DOMAIN` (the default, and the private beta) nothing changes and every brand lives at `/marcas/{slug}`. Rules in `@runkay/rules` (`brand-hosts.ts`); routing in `runkay-web/proxy.ts` and `src/infrastructure/brand-hosts/`. No API change.
+On in the private beta since 2026-12-22 with `RUNKAY_BRAND_ROOT_DOMAIN=runkay.com` (for example `https://timon.runkay.com/`); off by default: without the variable nothing changes and every brand lives at `/marcas/{slug}`. Rules in `@runkay/rules` (`brand-hosts.ts`); routing in `runkay-web/proxy.ts` and `src/infrastructure/brand-hosts/`. No API change.
 
 - **Address:** with `RUNKAY_BRAND_ROOT_DOMAIN=<domain>` each active brand is at `https://{slug}.<domain>/`, which shows its brand page; `/marcas/{slug}` on the subdomain goes to `/`. The brand page's canonical and share address become the subdomain.
 - **What stays on the subdomain:** the brand's events (`/eventos/{id}`), their results and podiums (`/resultados`, `/podios`, `/podios/imagen`), share images, the sponsor click beacon, images (`/media`), static files and the beta gate (`/beta`, so its cookie belongs to the subdomain). Those links keep plain paths.

@@ -4,6 +4,8 @@ Runkay is the product name. Since the internal rename (December 20, 2026) variab
 
 Estado al 2026-12-06 (Bloque D2). El proyecto está listo para desplegarse en cualquier servicio que ejecute contenedores Docker y ofrezca PostgreSQL 16. Todavía no hay hosting, dominio ni proveedor de correo elegidos: ver [Pendientes que dependen del dueño](#pendientes-que-dependen-del-dueño).
 
+Since 2026-12-22 the private beta answers at `https://runkay.com` (web on Vercel) and `https://api.runkay.com` (API on Vultr behind Caddy); the old addresses keep working (`runkay-beta.vercel.app` redirects to `runkay.com`, `45-77-103-241.sslip.io` still serves the API): [Hosts and promotion](#hosts-and-promotion) and [Runkay domains](#runkay-domains).
+
 ## Resumen
 
 | Pieza | Imagen o servicio | Puerto | Salud |
@@ -15,7 +17,7 @@ Estado al 2026-12-06 (Bloque D2). El proyecto está listo para desplegarse en cu
 
 Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose build`, o `docker build -f runkay-backend/Dockerfile .`). Corren con un usuario sin privilegios, con el código en solo lectura, sin devDependencies y con `HEALTHCHECK`.
 
-**La web se construye para cada entorno:** Next fija `NEXT_PUBLIC_API_URL` al compilar. Es la dirección de la API que usa el navegador, por ejemplo para los logos. Pásala al construir (`NEXT_PUBLIC_API_URL=https://api.runkay.pe docker compose build runkay-web`) y reconstruye la imagen si cambia. Si la imagen se construyó con localhost, la web no arranca en producción.
+**La web se construye para cada entorno:** Next fija `NEXT_PUBLIC_API_URL` al compilar. Es la dirección de la API que usa el navegador, por ejemplo para los logos. Pásala al construir (`NEXT_PUBLIC_API_URL=https://api.runkay.com docker compose build runkay-web`) y reconstruye la imagen si cambia. Si la imagen se construyó con localhost, la web no arranca en producción.
 
 ## Pasos de un despliegue
 
@@ -26,7 +28,7 @@ Las dos imágenes se construyen desde la raíz de la plataforma (`docker compose
    - revisa las variables obligatorias y, si falta alguna, se detiene con la lista de lo que falta, sin mostrar valores;
    - corre las migraciones pendientes en una sola transacción, con un candado de PostgreSQL (`pg_advisory_lock`): si arrancan varias instancias, una migra y las demás esperan.
 5. Arranca la web. También se detiene si le falta una variable obligatoria.
-6. Comprueba `GET https://api.runkay.pe/api/health` y `GET https://runkay.pe/health`.
+6. Comprueba `GET https://api.runkay.com/api/health` y `GET https://runkay.com/health`.
 
 ### Migraciones
 
@@ -56,8 +58,8 @@ On 2026-12-20 every product variable moved to `RUNKAY_*` with the same meaning a
 | `DATABASE_URL` | Conexión a PostgreSQL. No puede usar la contraseña de ejemplo `runkay_secret` | Sí | `postgresql://runkay:<contraseña>@db.interna:5432/runkay` |
 | `DB_SYNC` | Sincronizar el esquema desde las entidades. Solo desarrollo | No (`false`) | `false` |
 | `DB_MIGRATIONS_RUN` | Correr las migraciones pendientes al arrancar. `false` las deja para `migrate.js` | No (`true`) | `true` |
-| `RUNKAY_SITE_URL` | Dirección pública de la web: enlaces de los correos, retorno de las redes sociales y origen permitido por CORS. Debe ser https | Sí | `https://runkay.pe` |
-| `RUNKAY_ALLOWED_ORIGINS` | Orígenes del navegador que pueden llamar a la API, separados por comas. Vacía: solo el de `RUNKAY_SITE_URL` | No | `https://runkay.pe,https://www.runkay.pe` |
+| `RUNKAY_SITE_URL` | Dirección pública de la web: enlaces de los correos, retorno de las redes sociales y origen permitido por CORS. Debe ser https | Sí | `https://runkay.com` |
+| `RUNKAY_ALLOWED_ORIGINS` | Orígenes del navegador que pueden llamar a la API, separados por comas. Vacía: solo el de `RUNKAY_SITE_URL` | No | `https://runkay.com,https://www.runkay.com` |
 | `RUNKAY_ENABLE_DOCS` | `true` publica Swagger (`/api/docs`) en producción. Apagado por defecto | No | `true` |
 | `RUNKAY_PROXY_KEY` | Clave compartida con la web, de al menos 32 caracteres. La web firma con ella la IP de cada persona; sin ella, todos comparten la IP del servidor de la web y el límite de intentos sería uno solo para todos. Genera una con `openssl rand -hex 32` | Sí | `<64 caracteres hex>` |
 | `RUNKAY_STORAGE_PROVIDER` | Dónde se guardan los archivos subidos (logos y fotos): `disk` (la carpeta de `RUNKAY_STORAGE_DIR`) o `s3` (un bucket compatible con S3, con las variables `S3_*`). Ver [Almacenamiento de fotos](#almacenamiento-de-fotos) | No (`disk`) | `s3` |
@@ -83,7 +85,7 @@ On 2026-12-20 every product variable moved to `RUNKAY_*` with the same meaning a
 | `RUNKAY_FACE_WORKER_INTERVAL_MS` | Cada cuánto se indexan rostros de fotos nuevas y se borran los datos vencidos; `0` lo apaga (no se borra nada) | No (60000) | `60000` |
 | `RUNKAY_PAYMENT_PROVIDER` | Cobro de los pedidos de fotos. Siempre se paga por Yape directo al fotógrafo (`yape-direct`): sin valor o con `yape-direct`, un fotógrafo sin Yape no vende. `simulated` (solo desarrollo) además vende los álbumes de fotógrafos sin Yape con pago simulado, que el super administrador marca desde «Pedidos de fotos». En producción la API no arranca con `simulated` ni con otro valor | No | — |
 | `RUNKAY_MAIL_PROVIDER` | `smtp` en producción. `log` solo sirve para desarrollo | Sí (`smtp`) | `smtp` |
-| `RUNKAY_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Runkay <no-responder@runkay.pe>` |
+| `RUNKAY_MAIL_FROM` | Remitente, de un dominio verificado en el proveedor | Sí | `Runkay <no-responder@runkay.com>` |
 | `SMTP_HOST` | Servidor SMTP del proveedor ([Correo](#correo-smtp)) | Sí | `smtp.proveedor.example` |
 | `SMTP_PORT` | 587 (STARTTLS) o 465 (TLS directo) | Sí | `587` |
 | `SMTP_SECURE` | `true` para 465. Vacía: se deduce del puerto | No | `` |
@@ -92,14 +94,14 @@ On 2026-12-20 every product variable moved to `RUNKAY_*` with the same meaning a
 | `RUNKAY_ADMIN_EMAIL` | Correo del super administrador. Vacío: `admin@runkay.test`. En la beta, el `BETA_ADMIN_EMAIL` del dueño. Ese correo queda reservado: nadie puede registrarse con él. |
 | `RUNKAY_ADMIN_PASSWORD` | Crea `RUNKAY_ADMIN_EMAIL` (por defecto `admin@runkay.test`) como super administrador si no existe, o reemplaza su contraseña antigua por defecto. De 12 caracteres a 72 bytes. Conviene quitarla después del primer arranque | No | `<contraseña larga>` |
 | `RUNKAY_COMPANY_LEGAL_NAME`, `RUNKAY_COMPANY_RUC`, `RUNKAY_COMPANY_ADDRESS`, `RUNKAY_PRIVACY_EMAIL` | Datos de la empresa en la constancia del Libro de Reclamaciones. Sin ellos, dice «POR COMPLETAR» y el arranque avisa | No (avisa) | `<razón social>` |
-| `RUNKAY_OAUTH_REDIRECT_ORIGINS` | Orígenes extra permitidos como retorno de las redes sociales | No | `https://staging.runkay.pe` |
+| `RUNKAY_OAUTH_REDIRECT_ORIGINS` | Orígenes extra permitidos como retorno de las redes sociales | No | `https://staging.runkay.com` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Acceso con Google. Sin las dos, el botón no aparece | No | `<id>` |
 | `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` | Acceso con Facebook | No | `<id>` |
 | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Acceso con Apple. La llave `.p8` va en una línea con `\n` | No | `<id>` |
 | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | Acceso con Strava | No | `<id>` |
 | `GARMIN_CLIENT_ID`, `GARMIN_CLIENT_SECRET` | Acceso con Garmin (requiere aprobación de Garmin) | No | `<id>` |
 | `RUNKAY_PHONE_CODE_SENDER` | Entrar con celular: `log`, `meta` (WhatsApp Cloud API) o `webhook` ([Entrar con celular](#entrar-con-celular-sms-y-whatsapp)). Con `log` en producción no hay canales y el botón «Celular» dice «Pronto podrás entrar con tu celular» | No (`log`) | `webhook` |
-| `RUNKAY_PHONE_CODE_WEBHOOK_URL` | Dirección HTTPS que recibe cada código para enviarlo por SMS o WhatsApp | Con `webhook` | `https://mensajes.runkay.pe/otp` |
+| `RUNKAY_PHONE_CODE_WEBHOOK_URL` | Dirección HTTPS que recibe cada código para enviarlo por SMS o WhatsApp | Con `webhook` | `https://mensajes.runkay.com/otp` |
 | `RUNKAY_PHONE_CODE_WEBHOOK_TOKEN` | Secreto que la API manda como `Authorization: Bearer` | Con `webhook` | `<secreto>` |
 | `RUNKAY_PHONE_CODE_CHANNELS` | Canales que ofrece el proveedor, separados por comas: `whatsapp`, `sms` | No (los dos) | `whatsapp,sms` |
 | `RUNKAY_META_WA_TOKEN` | Token del usuario del sistema de Meta con el permiso `whatsapp_business_messaging` ([WhatsApp con Meta](#whatsapp-con-meta-pasos-del-dueño)) | Con `meta` | `<secreto>` |
@@ -122,14 +124,14 @@ On 2026-12-20 every product variable moved to `RUNKAY_*` with the same meaning a
 
 | Variable | Para qué sirve | Obligatoria | Ejemplo |
 | --- | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Dirección pública de la API, **fijada al construir la imagen** (argumento de build). No puede ser localhost en producción | Sí (al construir) | `https://api.runkay.pe` |
+| `NEXT_PUBLIC_API_URL` | Dirección pública de la API, **fijada al construir la imagen** (argumento de build). No puede ser localhost en producción | Sí (al construir) | `https://api.runkay.com` |
 | `API_URL` | Dirección interna de la API para el servidor de la web (red privada). Vacía: usa la pública | No | `http://runkay-backend:4000` |
-| `RUNKAY_SITE_URL` | Dirección pública de la web, con https | Sí | `https://runkay.pe` |
+| `RUNKAY_SITE_URL` | Dirección pública de la web, con https | Sí | `https://runkay.com` |
 | `RUNKAY_PROXY_KEY` | La misma clave de la API | Sí | `<la misma de la API>` |
-| `RUNKAY_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@runkay.pe` |
+| `RUNKAY_CONTACT_EMAIL` | Correo para que los organizadores pidan su cuenta. Sin él, la portada no muestra el botón | No | `organizadores@runkay.com` |
 | `RUNKAY_COMPANY_*`, `RUNKAY_PRIVACY_EMAIL` | Las mismas cuatro de la API, para `/terminos`, `/privacidad` y `/libro-de-reclamaciones`. Se leen en cada pedido | No (avisa) | — |
 | `RUNKAY_FACE_RETENTION_DAYS`, `RUNKAY_FACE_SEARCH_HOURLY_LIMIT`, `RUNKAY_ADULT_SELFIE_MIN_AGE` | Los mismos valores de la API, para que el aviso `/busqueda-por-selfie` diga los plazos vigentes (and the adult-only age) | No (90, 5 and 21) | `90` |
-| `RUNKAY_BRAND_ROOT_DOMAIN` | Brand subdomains (events-brands block G): the bare domain of the web, so each brand answers at `{slug}.<domain>`. Unset by default and in the beta: brands live at `/marcas/{slug}` only. Server only (no public twin: the browser does not need it). Must be the domain of `RUNKAY_SITE_URL`. See [Brand subdomains](#brand-subdomains-events-brands-block-g) | No | `runkay.pe` |
+| `RUNKAY_BRAND_ROOT_DOMAIN` | Brand subdomains (events-brands block G): the bare domain of the web, so each brand answers at `{slug}.<domain>`. Unset by default and in the beta: brands live at `/marcas/{slug}` only. Server only (no public twin: the browser does not need it). Must be the domain of `RUNKAY_SITE_URL`. See [Brand subdomains](#brand-subdomains-events-brands-block-g) | No | `runkay.com` |
 | `PORT` | Puerto del servidor de la web | No (3000) | `3000` |
 
 ### Solo para `docker-compose.yml`
@@ -449,9 +451,22 @@ Written in English (owner's language rule of December 17). The private beta runs
 
 ### Hosts and promotion
 
-- **API on Render:** blueprint [`render.yaml`](../render.yaml): Docker from `runkay-backend/Dockerfile`, health check `/api/health`, **auto deploy off**, plan Standard while photos are imported (Starter afterwards). Migrations run on start as always. Secrets are typed in Render's dashboard (`sync: false`), never in the blueprint.
-- **Web on Vercel:** deployed from this computer with the CLI, because the submodules are private and so that nothing deploys on its own (`runkay-web/vercel.json` turns Git deploys off). Project Root Directory `runkay-web`, Node 22. Variables in Vercel (Production): `NEXT_PUBLIC_API_URL` (Render URL), `RUNKAY_SITE_URL` (the `*.vercel.app` URL), `RUNKAY_PROXY_KEY` (same as the API), `RUNKAY_BETA_MODE=true`, `RUNKAY_BETA_ACCESS_CODE` and `RUNKAY_CONTACT_EMAIL` (optional).
-- **Manual promotion:** `scripts/beta/deploy-web.sh` builds and uploads a production deployment without the beta domain and prints its URL; `node scripts/beta/smoke.mjs <that url> <api url>` runs the automatic checks; `scripts/beta/promote.sh` backs up the database, calls Render's deploy hook, waits for `/api/health` and runs `vercel promote`. `scripts/beta/promotion-window.mjs` refuses from Friday, December 18 at 18:00 to Sunday the 20th (Lima) unless `RUNKAY_PROMOTE_OWNER_OK=1`, which only the owner's request in chat justifies.
+- **Addresses (since 2026-12-22):** web at `https://runkay.com` (`www.runkay.com` redirects to it with a 308, brands at `https://{slug}.runkay.com`), API at `https://api.runkay.com`. The old addresses keep working: `https://runkay-beta.vercel.app` redirects (308, path and query kept) to `https://runkay.com`, and `https://45-77-103-241.sslip.io` still serves the API. See [Runkay domains](#runkay-domains).
+- **API on Vultr:** Render refused the cards on 2026-12-18, so the API runs on a Vultr server (`vc2-1c-1gb`, New Jersey, Ubuntu 24.04) as the Docker container `runkay-api` on `127.0.0.1:4000`, behind Caddy, which issues and renews the Let's Encrypt certificates. `scripts/beta/deploy-api.sh` builds the image on this computer, writes `/opt/runkay/api.env` from [`render.yaml`](../render.yaml) (non-secret values; `sync: false` entries come from `.env.beta` through `scripts/beta/api-env.py`), runs the migrations and waits for `BETA_API_URL/api/health`; `--env-only` only rewrites the env file and restarts the container. `/etc/caddy/Caddyfile` on the server (a copy of the previous one is in `Caddyfile.bak-2026-12-22`):
+
+  ```caddyfile
+  api.runkay.com, 45-77-103-241.sslip.io {
+      encode gzip
+      request_body {
+          max_size 30MB
+      }
+      reverse_proxy 127.0.0.1:4000
+  }
+  ```
+
+  After changing it: `caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile` and `systemctl reload caddy`. Caddy gets the certificate of a new name on its first request; the `api` A record must already point to the server and ports 80 and 443 must be open in the Vultr firewall.
+- **Web on Vercel:** project `runkay-beta` in the team «cliffdaniel's projects», deployed from this computer with the CLI, because the submodules are private and so that nothing deploys on its own (`runkay-web/vercel.json` turns Git deploys off). Project Root Directory `runkay-web`, Node 22. Domains: `runkay.com`, `www.runkay.com` and `runkay-beta.vercel.app` (both 308 to `runkay.com`) and `*.runkay.com`. Variables in Vercel (Production): `RUNKAY_SITE_URL=https://runkay.com`, `RUNKAY_BRAND_ROOT_DOMAIN=runkay.com`, `NEXT_PUBLIC_API_URL` and `API_URL` (`https://api.runkay.com`), all four stored as Config (not secret) so `vercel pull` hands their real values to the build; `RUNKAY_PROXY_KEY` (same as the API), `RUNKAY_BETA_MODE=true`, `RUNKAY_BETA_ACCESS_CODE` and `RUNKAY_CONTACT_EMAIL` (optional).
+- **Manual promotion:** `scripts/beta/deploy-web.sh` builds and uploads a production deployment without the beta domains and prints its URL. That URL is behind Vercel's deployment protection, so `node scripts/beta/smoke.mjs <that url> <api url>` fails there on everything but the API: check it with `npx vercel curl <path> --deployment <that url>` (add `-- -H 'Accept: text/html'` for pages), or run the smoke test on `https://runkay.com` right after promoting. `scripts/beta/promote.sh` backs up the database, deploys the API with `scripts/beta/deploy-api.sh`, waits for `/api/health` and runs `vercel promote`, which moves every production domain to the new deployment. `scripts/beta/promotion-window.mjs` refuses from Friday, December 18 at 18:00 to Sunday the 20th (Lima) unless `RUNKAY_PROMOTE_OWNER_OK=1`, which only the owner's request in chat justifies.
 - **Production safety:** `NODE_ENV=production`, SMTP, Meta and R2 as in the blueprint, no `simulated` payments (the API refuses to start with it). `seed:demo` refuses to run with `RUNKAY_BETA_MODE=true`; the beta has its own idempotent seed (`seed:beta`, block F).
 
 ### Loading Perú Trail Series
@@ -468,42 +483,56 @@ After the first API deploy has run the migrations, from the owner's computer: `s
 
 ## Brand subdomains (events-brands block G)
 
-Written in English (owner's language rule of December 17). Built and tested, **off** until `runkay.pe` is bought and its DNS is set ([Runkay domains](#runkay-domains)). Keep it off in the private beta: `*.vercel.app` does not allow wildcard subdomains.
+Written in English (owner's language rule of December 17). **On in the private beta since 2026-12-22** with `RUNKAY_BRAND_ROOT_DOMAIN=runkay.com` (owner's decision, once `runkay.com` was bought): `https://timon.runkay.com/` shows Timón's brand space. Before that it stayed off because `*.vercel.app` does not allow wildcard subdomains. Any other web deployment keeps it off unless it sets the variable.
 
 - **On:** `RUNKAY_BRAND_ROOT_DOMAIN=<domain>` on the web. `https://timon.<domain>/` shows the brand page of `timon`; its events, results and podiums stay on the subdomain; sign in, the panel, registration, photos, passports, circuits, the catalog and legal pages go to `https://<domain>` (307), where the session cookie lives, so nothing about sessions or OAuth changes. `www.<domain>` goes to `<domain>` (308). Reserved subdomains (`api`, `admin`, `beta`… from `@runkay/rules` `RESERVED_BRAND_SLUGS`), malformed and deeper ones answer 404, and so does an unknown brand. Any other host (the `*.vercel.app` URL, an IP) behaves as if the variable were unset. The brand page's canonical and share address become `https://{slug}.<domain>/`.
 - **Off (default):** nothing changes, paths only (`/marcas/{slug}`).
 - **API:** nothing to configure. The browser never calls the API (images go through the web's `/media`), so CORS (`RUNKAY_ALLOWED_ORIGINS`) needs no subdomains; e-mails and OAuth keep using `RUNKAY_SITE_URL`.
-- **Beta gate:** if the beta and the subdomains are ever on together, each subdomain asks for the code once (its own `runkay_beta` cookie), because the gate page `/beta` is served on the subdomain.
+- **Beta gate:** the beta and the subdomains are on together, so each subdomain asks for the code once (its own `runkay_beta` cookie), because the gate page `/beta` is served on the subdomain. An unknown brand shows the gate first and its 404 after the code.
 - **Startup check:** in production the web does not start if the variable is not a bare domain (no `https://`, port, path or `*.`) or is not the host of `RUNKAY_SITE_URL`.
 - **Try it locally:** `RUNKAY_BRAND_ROOT_DOMAIN=runkay.localhost RUNKAY_SITE_URL=http://runkay.localhost:3200 npx next dev -H localhost -p 3200` and open `http://timon.runkay.localhost:3200/` (Chrome resolves `*.localhost` to this computer). With `RUNKAY_BRAND_ROOT_DOMAIN=localhost` the brand pages work at `http://timon.localhost:3200/` too, but Next sees every local request as `localhost`, so global paths are then served on the subdomain instead of redirected. Bind with `-H localhost`, not `-H 127.0.0.1`: with `127.0.0.1` Next fetches the brand home's internal rewrite as an external page and the brand is lost.
 
-### Owner's steps to turn it on
+### Turning it on for another domain
 
-1. **Buy the domain:** `runkay.pe` (the product is Runkay since 2026-12-20).
-2. **DNS:** the apex `<domain>` and a wildcard `*.<domain>` for the web. Vercel issues wildcard certificates only when the domain uses Vercel's nameservers, so the simplest path is to point the domain's nameservers to Vercel and keep any other record (for example `api.<domain>` for the API, which an explicit record keeps out of the wildcard) in Vercel's DNS.
-3. **Vercel:** add `<domain>` and `*.<domain>` to the web project (Settings → Domains). `*.vercel.app` does not allow wildcard subdomains, so this needs the own domain.
-4. **Variables:** set `RUNKAY_SITE_URL=https://<domain>` and `RUNKAY_BRAND_ROOT_DOMAIN=<domain>` on the web (Production), point the API's `RUNKAY_SITE_URL` to the same address, and redeploy the web. Check `https://<a brand slug>.<domain>/`, an event and its podiums, a reserved subdomain such as `https://admin.<domain>/` (404) and an unknown one (404).
+What was done for `runkay.com` on 2026-12-22 ([Runkay domains](#runkay-domains)), for any other deployment:
+
+1. **DNS:** the apex `<domain>` and a wildcard `*.<domain>` for the web. Vercel issues wildcard certificates only when the domain uses Vercel's nameservers, so keep every other record (for example `api.<domain>` for the API, which an explicit record keeps out of the wildcard) in Vercel's DNS.
+2. **Vercel:** add `<domain>`, `www.<domain>` (redirect 308 to `<domain>`) and `*.<domain>` to the web project. `*.vercel.app` does not allow wildcard subdomains, so this needs an own domain.
+3. **Variables:** set `RUNKAY_SITE_URL=https://<domain>` and `RUNKAY_BRAND_ROOT_DOMAIN=<domain>` on the web (Production), point the API's `RUNKAY_SITE_URL` to the same address, and rebuild the web. Check `https://<a brand slug>.<domain>/`, an event and its podiums, a reserved subdomain such as `https://admin.<domain>/` (404) and an unknown one (404).
 
 ## Runkay domains
 
-The product is called Runkay since 2026-12-20. `runkay.pe`, `runkay.com` and `runkay.com.pe` were free that day and none is bought yet: until then the beta keeps its `*.vercel.app` and Render addresses and nothing here applies. `runkay.pe` is the main domain; the other two only redirect to it. Variables are named `RUNKAY_*` (renamed on 2026-12-20; see [Renamed variables](#renamed-variables-cookies-and-headers-december-2026)).
+The product is called Runkay since 2026-12-20. The owner bought **`runkay.com`** on 2026-12-22 in Vercel (team «cliffdaniel's projects», registrar and DNS in Vercel, renewal 2027-12-22), and it is the main domain. `runkay.pe` and `runkay.com.pe` are not bought; if they ever are, add them to the same Vercel project with a 308 redirect to `https://runkay.com`. Variables are named `RUNKAY_*` (renamed on 2026-12-20; see [Renamed variables](#renamed-variables-cookies-and-headers-december-2026)).
 
-1. **Buy** `runkay.pe`, `runkay.com` and `runkay.com.pe`.
-2. **DNS for `runkay.pe`:** point its nameservers to Vercel (Vercel issues wildcard certificates only for domains on its nameservers). In Vercel's DNS keep the apex `runkay.pe` and the wildcard `*.runkay.pe` for the web, and add an explicit record for the API, for example `api.runkay.pe` → the Render service (an explicit record wins over the wildcard; `api` is a reserved brand slug, so no brand can take it). Add `api.runkay.pe` as a custom domain in Render too.
-3. **Vercel (web project → Settings → Domains):** add `runkay.pe`, `www.runkay.pe` and `*.runkay.pe`.
-4. **Variables, then redeploy both:**
-   - web (Production): `RUNKAY_SITE_URL=https://runkay.pe`, `RUNKAY_BRAND_ROOT_DOMAIN=runkay.pe` and, if the API moves to its own host, `NEXT_PUBLIC_API_URL=https://api.runkay.pe` (fixed at build time, so rebuild);
-   - API: `RUNKAY_SITE_URL=https://runkay.pe` (e-mail links, OAuth return, CORS) and, if it is set, `RUNKAY_ALLOWED_ORIGINS=https://runkay.pe,https://www.runkay.pe`.
-   - Check `https://runkay.pe/`, `https://timon.runkay.pe/` (Timón's brand page, see [Brand subdomains](#brand-subdomains-events-brands-block-g)), `https://admin.runkay.pe/` (404) and sign in.
-5. **E-mail sending domain:** add `runkay.pe` in the mail provider ([Correo (SMTP)](#correo-smtp)), copy its SPF, DKIM and DMARC records into Vercel's DNS and wait until it says verified. Then set `RUNKAY_MAIL_FROM=Runkay <no-responder@runkay.pe>` on the API. Until then keep the address that is verified today: only the sender name changes to «Runkay».
-6. **Redirects:** add `runkay.com`, `www.runkay.com`, `runkay.com.pe` and `www.runkay.com.pe` to the same Vercel project and set each one to redirect (308) to `https://runkay.pe` (Settings → Domains → Redirect to). They need no wildcard and no e-mail records. Doing it at the registrar instead also works.
-7. **Social sign-in:** in each console (Google, Facebook, Apple, Strava, Garmin) add `https://runkay.pe/auth/<proveedor>/callback` as a return address.
+| Name | Serves | Where it is set |
+| --- | --- | --- |
+| `runkay.com` | The web (private beta) | Vercel project `runkay-beta` → Domains; Vercel DNS keeps its default `ALIAS` |
+| `www.runkay.com` | 308 to `https://runkay.com` (path and query kept) | Vercel project domain with «Redirect to» `runkay.com` |
+| `*.runkay.com` | Brand spaces, such as `timon.runkay.com` ([Brand subdomains](#brand-subdomains-events-brands-block-g)) | Vercel project domain; Vercel DNS keeps its default wildcard `ALIAS` |
+| `api.runkay.com` | The API | Vercel DNS: `A` record → `45.77.103.241` (the Vultr server); Caddy on the server ([Hosts and promotion](#hosts-and-promotion)). An explicit record wins over the wildcard, and `api` is a reserved brand slug |
+| `runkay-beta.vercel.app` | 308 to `https://runkay.com` (path and query kept), so old links, e-mails already sent and WhatsApp buttons keep working | Vercel project domain with «Redirect to» `runkay.com` (set through the API: `vercel api /v9/projects/<project id>/domains/runkay-beta.vercel.app -X PATCH` with `{"redirect":"runkay.com","redirectStatusCode":308}`) |
+| `45-77-103-241.sslip.io` | The API, as before | Caddy; kept so old links keep working |
+
+What was done on 2026-12-22, so it can be repeated:
+
+1. **Vercel domains** (CLI, from the platform root with the project linked): `vercel domains add runkay.com runkay-beta`, `vercel domains add www.runkay.com runkay-beta --redirect runkay.com --redirect-status-code 308` and `vercel domains add '*.runkay.com' runkay-beta`.
+2. **API record:** `vercel dns add runkay.com api A 45.77.103.241`, then `api.runkay.com` added to the Caddyfile's site address.
+3. **API variables** (in `.env.beta`, written to the server with `scripts/beta/deploy-api.sh --env-only`): `BETA_WEB_URL=https://runkay.com` (it becomes the API's `RUNKAY_SITE_URL`: e-mail links, OAuth return and CORS), `BETA_API_URL=https://api.runkay.com`, and `RUNKAY_ALLOWED_ORIGINS=https://runkay.com,https://www.runkay.com`. `RUNKAY_OAUTH_REDIRECT_ORIGINS` stays unset: OAuth returns only to `RUNKAY_SITE_URL`'s origin, `https://runkay.com`.
+4. **Web variables** (Vercel, Production): `RUNKAY_SITE_URL=https://runkay.com`, `RUNKAY_BRAND_ROOT_DOMAIN=runkay.com`, `NEXT_PUBLIC_API_URL=https://api.runkay.com` and `API_URL=https://api.runkay.com`; then `scripts/beta/deploy-web.sh` and `vercel promote` (the web was rebuilt from the commit already live, so only the addresses changed).
+5. **Old web address:** `runkay-beta.vercel.app` set to redirect (308) to `runkay.com`. Serving the beta on two hosts would split it: the gate cookie and the social sign-in attempt cookie live on the host where they are set, and the web always sends the sign-in return to `RUNKAY_SITE_URL`, so a sign-in started on the old host would fail.
+6. **Checks:** `node scripts/beta/smoke.mjs https://runkay.com https://api.runkay.com` 7/7 (before the redirect, the old addresses passed too), `https://runkay-beta.vercel.app/<path>?<query>` and `https://www.runkay.com/<path>?<query>` → 308 to the same path on `runkay.com`, `https://45-77-103-241.sslip.io/api/health` → 200, `https://admin.runkay.com/` → 404, `https://timon.runkay.com/login` → 307 to `https://runkay.com/login`, and, with the access code, `https://timon.runkay.com/` showing «Timón · Runkay» with its races and logo.
+
+Still to do (owner):
+
+- **E-mail sending domain:** add `runkay.com` in a mail provider ([Correo (SMTP)](#correo-smtp)), copy its SPF, DKIM and DMARC records into Vercel's DNS (`vercel dns add runkay.com …`) and wait until it says verified. Then set `RUNKAY_MAIL_FROM=Runkay <no-responder@runkay.com>` on the API. Until then the beta keeps the Gmail address it uses today; only the links inside the e-mails moved to `runkay.com`.
+- **Social sign-in:** when a provider is turned on, add `https://runkay.com/auth/<proveedor>/callback` as its return address in its console (Google, Facebook, Apple, Strava, Garmin). The web always starts sign-in from `RUNKAY_SITE_URL`, and the old address redirects there, so no other callback is needed.
+- **Vercel plan:** the project is on Hobby (non-commercial use only); move to Pro before any public or paid use.
 
 ## Pendientes que dependen del dueño
 
 Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real, salvo los marcados como opcionales.
 
-1. **Dominio:** comprar `runkay.pe` (y `runkay.com` y `runkay.com.pe` para redirigir) y definir las direcciones, por ejemplo `runkay.pe` para la web y `api.runkay.pe` para la API ([Runkay domains](#runkay-domains)). Con eso se completan `RUNKAY_SITE_URL`, `NEXT_PUBLIC_API_URL` y `RUNKAY_MAIL_FROM`.
+1. **Domain:** done on 2026-12-22: `runkay.com` for the web and `api.runkay.com` for the API ([Runkay domains](#runkay-domains)). Left: the e-mail sending domain, which completes `RUNKAY_MAIL_FROM`.
 2. **Hosting de contenedores con HTTPS:** dónde corren la API y la web, quién emite y renueva los certificados, y dónde se guardan los secretos.
 3. **Base de datos administrada (PostgreSQL 16)** o, si es en el mismo servidor, un volumen con respaldos fuera de él. Definir si tiene recuperación a un punto en el tiempo.
 4. **Almacenamiento de archivos:** logos y fotos van al disco del backend (`disk`) o a un bucket compatible con S3 (`s3`, desde el Bloque E1). Elegir proveedor y región, crear el bucket privado y un usuario que solo acceda a él, y decidir **cuánto tiempo se guardan las originales** de las fotos: es lo que define el costo (ver [Volumen y costo estimado](#volumen-y-costo-estimado)).
@@ -515,8 +544,8 @@ Nada de esto está contratado ni decidido. Cada punto bloquea el despliegue real
 10. **Datos de la empresa** (del Bloque D1): razón social, RUC, domicilio y correo de privacidad.
 11. **Registro de imágenes** (opcional al principio): dónde se publican las imágenes construidas si el hosting no las construye desde el repositorio.
 12. **Monitoreo** (opcional): quién revisa `GET /api/health` desde fuera y cuánto tiempo se guardan los logs del hosting.
-13. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://runkay.pe/auth/<proveedor>/callback`.
+13. **Redes sociales** (opcional): registrar en cada consola (Google, Facebook, Apple, Strava, Garmin) la dirección de retorno con el dominio real, `https://runkay.com/auth/<proveedor>/callback`.
 14. **WhatsApp con Meta:** empresa verificada, número, plantilla de autenticación aprobada, token del usuario del sistema y medio de pago ([pasos](#whatsapp-con-meta-pasos-del-dueño)).
 15. **Venta de fotos (Bloque E2):** la comisión ya está decidida (0 % desde el 2026-12-17; `RUNKAY_PHOTO_COMMISSION_PERCENT` la cambia), el cobro (ya decidido: Yape directo al fotógrafo, sin comisión), si se leen dorsales automáticamente (Rekognition u otro; cuesta por imagen) y la revisión legal de los términos de compra de fotos (`docs/legal/terminos-compra-fotos.md`), incluidos medios de pago y devoluciones. Generar `RUNKAY_DOWNLOAD_SECRET`.
 16. **Búsqueda por selfie (Bloque E3):** si se usa, con qué región y la cuenta de AWS (pasos en [Amazon Rekognition](#amazon-rekognition-pasos-del-dueño); el tope mensual ya está en 5000 imágenes) ([Búsqueda por selfie](#búsqueda-por-selfie-y-datos-faciales)); la revisión legal del aviso, de la transferencia internacional y de la política de privacidad (al encenderla hay que cambiarla y subir `LEGAL_VERSION`); el plazo de conservación (`RUNKAY_FACE_RETENTION_DAYS`, hoy 90 días), el umbral (90 %), el límite por hora (5) y el máximo de resultados (50); qué hacer con los eventos con menores (blocked unless the album turns on adult-only search, decided on December 19; the lawyer still has to review it) y cuánto se guardan los registros de búsquedas y de borrados.
-17. **Brand subdomains (events-brands block G):** buy `runkay.pe`, wildcard DNS, the domain and `*.<domain>` in Vercel, then `RUNKAY_BRAND_ROOT_DOMAIN` and a redeploy ([steps](#owners-steps-to-turn-it-on)).
+17. **Brand subdomains (events-brands block G):** done on 2026-12-22 with `runkay.com` ([Brand subdomains](#brand-subdomains-events-brands-block-g)).
