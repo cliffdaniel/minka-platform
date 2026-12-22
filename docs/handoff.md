@@ -813,7 +813,7 @@ Updated on 2026-11-27 to reflect what was done in the session: own field errors 
 
 ## Complete design system (2026-11-28)
 
-The user asked for a real catalog: before there were 2 atoms and 7 molecules, with no visible palette or typography. Now, in Web and Mobile, with the names from [inventario.md](design-system/inventario.md):
+The user asked for a real catalog: before there were 2 atoms and 7 molecules, with no visible palette or typography. Now, in Web and Mobile, with the names from `docs/design-system/inventario.md` (retired in web redesign block A; Storybook's sidebar replaces it):
 
 - 8 foundations (Colors with hex and WCAG contrast, Typography, Spacing, Radius, Elevation, Layout, Motion, Iconography).
 - 56 atoms, 22 molecules, 16 organisms and 3 templates. The Pages level was removed; its interactions moved to `Organisms/AuthForm`, `OrganizerForm` and `EventForm`.
@@ -1058,7 +1058,7 @@ User's decision: a single `package-lock.json` at the root. Each app's lockfile w
 
 ## Form pattern and closing of the layout task (2026-11-29)
 
-- **Task complete:** the reference's layout (shell, header, dashboard, card, lists, forms and card lists) was replicated in the web screens with the catalog and the tokens, without copying components, colors or code. Guide in [patrones.html](design-system/patrones.html#dist-shell).
+- **Task complete:** the reference's layout (shell, header, dashboard, card, lists, forms and card lists) was replicated in the web screens with the catalog and the tokens, without copying components, colors or code. Guide in `docs/design-system/patrones.html` (retired in web redesign block A; its history is in Git).
 - **New generic components in this step** (with stories):
     - `Grid layout="fields"` (two by two → one below 768 px), `align="start"` and `GridItem span="full"`.
     - Molecule `FormFooter` (`note` and `actions`; on mobile, «Descartar» on top and the main action at the end, full width).
