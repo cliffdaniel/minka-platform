@@ -4,7 +4,10 @@
 import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 
-const packages = [{ name: '@runkay/rules', source: 'packages/rules/src' }];
+const packages = [
+    { name: '@runkay/rules', source: 'packages/rules/src' },
+    { name: '@runkay/design-tokens', source: 'packages/design-tokens/tokens' },
+];
 
 for (const { name, source } of packages) {
     if (!existsSync(source)) {

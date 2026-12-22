@@ -27,6 +27,10 @@
                 "!$TURBO_ROOT$/packages/rules/dist/**"
             ]
         },
+        "@runkay/design-tokens#test": {
+            "dependsOn": ["build"],
+            "outputs": []
+        },
         "build": {
             "outputs": ["dist/**", ".next/**", "!.next/cache/**"],
             "env": ["NEXT_PUBLIC_API_URL"],

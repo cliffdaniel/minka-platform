@@ -1,0 +1,47 @@
+{
+    "radius": {
+        "$type": "dimension",
+        "$description": "Corner radii. The numbered tokens are the redesign scale; pill is for fully rounded ends.",
+        "10": {
+            "$value": "10px"
+        },
+        "14": {
+            "$value": "14px"
+        },
+        "18": {
+            "$value": "18px"
+        },
+        "24": {
+            "$value": "24px"
+        },
+        "28": {
+            "$value": "28px"
+        },
+        "32": {
+            "$value": "32px"
+        },
+        "40": {
+            "$value": "40px"
+        },
+        "pill": {
+            "$value": "999px",
+            "$description": "Fully rounded ends (buttons, chips, status pills)."
+        },
+        "compact": {
+            "$value": "8px",
+            "$deprecated": "Use radius.10."
+        },
+        "sm": {
+            "$value": "14px",
+            "$deprecated": "Use radius.14."
+        },
+        "md": {
+            "$value": "22px",
+            "$deprecated": "Use radius.24."
+        },
+        "lg": {
+            "$value": "36px",
+            "$deprecated": "Use radius.32 or radius.40."
+        }
+    }
+}

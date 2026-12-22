@@ -1,0 +1,18 @@
+{
+    "illustration": {
+        "$type": "color",
+        "$description": "Illustration only (the Wiku drawing), never UI. Not emitted as CSS variables.",
+        "vicuna-fur": {
+            "$value": "#C8894F"
+        },
+        "vicuna-fur-shade": {
+            "$value": "#A56E3C"
+        },
+        "vicuna-fur-light": {
+            "$value": "#F4E6D3"
+        },
+        "vicuna-fur-dark": {
+            "$value": "#6B4426"
+        }
+    }
+}
