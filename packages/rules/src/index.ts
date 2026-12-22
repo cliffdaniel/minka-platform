@@ -14,6 +14,7 @@ export * from './search';
 export * from './social';
 export * from './time';
 export * from './legal';
+export * from './complaint-replies';
 export * from './metrics';
 export * from './photos';
 export * from './photo-orders';

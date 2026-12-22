@@ -1,0 +1,88 @@
+{
+    "shadow": {
+        "$type": "shadow",
+        "$description": "Elevation: three shadows, from cards to the hero ticket.",
+        "card": {
+            "$value": {
+                "color": "rgba(20, 35, 28, 0.07)",
+                "offsetX": "0px",
+                "offsetY": "6px",
+                "blur": "24px",
+                "spread": "0px"
+            },
+            "$description": "Cards and panels at rest."
+        },
+        "popover": {
+            "$value": {
+                "color": "rgba(20, 35, 28, 0.18)",
+                "offsetX": "0px",
+                "offsetY": "20px",
+                "blur": "50px",
+                "spread": "0px"
+            },
+            "$description": "Popovers, menus, the floating search box."
+        },
+        "ticket": {
+            "$value": {
+                "color": "rgba(20, 35, 28, 0.3)",
+                "offsetX": "0px",
+                "offsetY": "40px",
+                "blur": "90px",
+                "spread": "0px"
+            },
+            "$description": "The hero ticket: the one element that floats over a photo."
+        },
+        "raised": {
+            "$value": {
+                "color": "#192d2510",
+                "offsetX": "0px",
+                "offsetY": "12px",
+                "blur": "40px",
+                "spread": "0px"
+            },
+            "$deprecated": "Use shadow.card."
+        },
+        "float": {
+            "$value": {
+                "color": "rgba(20, 35, 28, 0.18)",
+                "offsetX": "0px",
+                "offsetY": "18px",
+                "blur": "40px",
+                "spread": "0px"
+            },
+            "$deprecated": "Use shadow.popover."
+        }
+    },
+    "z": {
+        "$type": "number",
+        "$description": "Stacking order.",
+        "base": {
+            "$value": 0
+        },
+        "sticky": {
+            "$value": 10
+        },
+        "header": {
+            "$value": 20
+        },
+        "popover": {
+            "$value": 30
+        },
+        "dialog": {
+            "$value": 40
+        },
+        "toast": {
+            "$value": 50
+        }
+    },
+    "layers": {
+        "$type": "number",
+        "$deprecated": "Use the z group.",
+        "topbar": {
+            "$value": 4
+        },
+        "popover": {
+            "$value": 6
+        }
+    }
+}

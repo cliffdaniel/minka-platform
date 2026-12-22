@@ -1,0 +1,390 @@
+{
+    "font": {
+        "$type": "fontFamily",
+        "$description": "Geist is the only typeface; Geist Mono for code and keys.",
+        "sans": {
+            "$value": ["Geist", "system-ui", "-apple-system", "Segoe UI", "Arial", "sans-serif"]
+        },
+        "mono": {
+            "$value": ["Geist Mono", "ui-monospace", "SF Mono", "Menlo", "monospace"]
+        }
+    },
+    "fontWeight": {
+        "$type": "fontWeight",
+        "regular": {
+            "$value": 400
+        },
+        "medium": {
+            "$value": 500
+        },
+        "semibold": {
+            "$value": 600
+        },
+        "bold": {
+            "$value": 700
+        },
+        "label": {
+            "$value": 600,
+            "$deprecated": "Use fontWeight.semibold."
+        },
+        "heading": {
+            "$value": 700,
+            "$deprecated": "Use fontWeight.bold."
+        },
+        "display": {
+            "$value": 700,
+            "$deprecated": "Use fontWeight.bold."
+        }
+    },
+    "text": {
+        "$description": "Text styles of the redesign. Sizes with a fluid minimum scale with clamp() between 390 and 1280 px wide. Numbers in dates, prices, times and KPIs use tabular figures.",
+        "display-xl": {
+            "size": {
+                "$value": "118px",
+                "$type": "dimension",
+                "$extensions": {
+                    "com.runkay.fluid": {
+                        "min": "56px"
+                    }
+                }
+            },
+            "line": {
+                "$value": 0.9,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "-0.065em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.bold}",
+                "$type": "fontWeight"
+            }
+        },
+        "display-l": {
+            "size": {
+                "$value": "92px",
+                "$type": "dimension",
+                "$extensions": {
+                    "com.runkay.fluid": {
+                        "min": "48px"
+                    }
+                }
+            },
+            "line": {
+                "$value": 0.92,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "-0.06em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.bold}",
+                "$type": "fontWeight"
+            }
+        },
+        "display-m": {
+            "size": {
+                "$value": "72px",
+                "$type": "dimension",
+                "$extensions": {
+                    "com.runkay.fluid": {
+                        "min": "40px"
+                    }
+                }
+            },
+            "line": {
+                "$value": 0.92,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "-0.06em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.bold}",
+                "$type": "fontWeight"
+            }
+        },
+        "h1": {
+            "size": {
+                "$value": "52px",
+                "$type": "dimension",
+                "$extensions": {
+                    "com.runkay.fluid": {
+                        "min": "34px"
+                    }
+                }
+            },
+            "line": {
+                "$value": 1,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "-0.055em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.bold}",
+                "$type": "fontWeight"
+            }
+        },
+        "h2": {
+            "size": {
+                "$value": "40px",
+                "$type": "dimension",
+                "$extensions": {
+                    "com.runkay.fluid": {
+                        "min": "28px"
+                    }
+                }
+            },
+            "line": {
+                "$value": 1,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "-0.05em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.bold}",
+                "$type": "fontWeight"
+            }
+        },
+        "h3": {
+            "size": {
+                "$value": "28px",
+                "$type": "dimension",
+                "$extensions": {
+                    "com.runkay.fluid": {
+                        "min": "22px"
+                    }
+                }
+            },
+            "line": {
+                "$value": 1.1,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "-0.045em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.bold}",
+                "$type": "fontWeight"
+            }
+        },
+        "h4": {
+            "size": {
+                "$value": "21px",
+                "$type": "dimension",
+                "$extensions": {
+                    "com.runkay.fluid": {
+                        "min": "18px"
+                    }
+                }
+            },
+            "line": {
+                "$value": 1.15,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "-0.035em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.semibold}",
+                "$type": "fontWeight"
+            }
+        },
+        "body-l": {
+            "size": {
+                "$value": "18px",
+                "$type": "dimension"
+            },
+            "line": {
+                "$value": 1.5,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "0em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.regular}",
+                "$type": "fontWeight"
+            }
+        },
+        "body": {
+            "size": {
+                "$value": "16px",
+                "$type": "dimension"
+            },
+            "line": {
+                "$value": 1.5,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "0em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.regular}",
+                "$type": "fontWeight"
+            }
+        },
+        "body-s": {
+            "size": {
+                "$value": "15px",
+                "$type": "dimension"
+            },
+            "line": {
+                "$value": 1.5,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "0em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.regular}",
+                "$type": "fontWeight"
+            }
+        },
+        "small": {
+            "size": {
+                "$value": "13px",
+                "$type": "dimension"
+            },
+            "line": {
+                "$value": 1.45,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "0em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.regular}",
+                "$type": "fontWeight"
+            }
+        },
+        "caption": {
+            "size": {
+                "$value": "12px",
+                "$type": "dimension"
+            },
+            "line": {
+                "$value": 1.4,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "0em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.medium}",
+                "$type": "fontWeight"
+            }
+        },
+        "eyebrow": {
+            "size": {
+                "$value": "12px",
+                "$type": "dimension"
+            },
+            "line": {
+                "$value": 1.4,
+                "$type": "number"
+            },
+            "tracking": {
+                "$value": "0.1em",
+                "$type": "dimension"
+            },
+            "weight": {
+                "$value": "{fontWeight.semibold}",
+                "$type": "fontWeight"
+            },
+            "$description": "Uppercase."
+        }
+    },
+    "typeSize": {
+        "$type": "dimension",
+        "$deprecated": "Use the text group.",
+        "caption": {
+            "$value": "12px"
+        },
+        "label": {
+            "$value": "14px"
+        },
+        "body": {
+            "$value": "17px"
+        },
+        "section": {
+            "$value": "24px"
+        },
+        "display-mobile": {
+            "$value": "32px"
+        },
+        "display-web": {
+            "$value": "48px"
+        },
+        "display-hero": {
+            "$value": "88px"
+        },
+        "h3": {
+            "$value": "22px"
+        },
+        "h2": {
+            "$value": "34px"
+        },
+        "h1": {
+            "$value": "56px"
+        },
+        "display": {
+            "$value": "80px"
+        }
+    },
+    "lineHeight": {
+        "$type": "number",
+        "$deprecated": "Use the text group.",
+        "tight": {
+            "$value": 1.08
+        },
+        "heading": {
+            "$value": 1.2
+        },
+        "body": {
+            "$value": 1.5
+        },
+        "display": {
+            "$value": 0.98
+        },
+        "h1": {
+            "$value": 1
+        },
+        "h2": {
+            "$value": 1.15
+        }
+    },
+    "letterSpacing": {
+        "$type": "dimension",
+        "$deprecated": "Use the text group.",
+        "display": {
+            "$value": "-0.045em"
+        },
+        "h1": {
+            "$value": "-0.04em"
+        },
+        "h2": {
+            "$value": "-0.03em"
+        },
+        "h3": {
+            "$value": "-0.01em"
+        },
+        "label": {
+            "$value": "0.06em"
+        }
+    }
+}
