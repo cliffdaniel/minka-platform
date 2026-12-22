@@ -76,6 +76,8 @@ services:
             # The API only hands codes to {RUNKAY_SITE_URL}/auth/{provider}/callback and to the extra origins.
             RUNKAY_SITE_URL: ${RUNKAY_SITE_URL:-http://localhost:3000}
             RUNKAY_OAUTH_REDIRECT_ORIGINS: ${RUNKAY_OAUTH_REDIRECT_ORIGINS:-}
+            # Expires the web's public cache after a change (POST {RUNKAY_SITE_URL}/revalidate). Empty: off.
+            RUNKAY_REVALIDATE_SECRET: ${RUNKAY_REVALIDATE_SECRET:-}
             GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
             GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
             FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
@@ -158,6 +160,8 @@ services:
             RUNKAY_CONTACT_EMAIL: ${RUNKAY_CONTACT_EMAIL:-}
             # Brand subdomains ({slug}.<domain>); empty keeps brands at /marcas/{slug} only.
             RUNKAY_BRAND_ROOT_DOMAIN: ${RUNKAY_BRAND_ROOT_DOMAIN:-}
+            # The API's secret for POST /revalidate; empty, the endpoint answers 404 and the cache expires by time.
+            RUNKAY_REVALIDATE_SECRET: ${RUNKAY_REVALIDATE_SECRET:-}
             # Deadlines of the selfie search notice: the same as the API's.
             RUNKAY_FACE_RETENTION_DAYS: ${RUNKAY_FACE_RETENTION_DAYS:-}
             RUNKAY_FACE_SEARCH_HOURLY_LIMIT: ${RUNKAY_FACE_SEARCH_HOURLY_LIMIT:-}
