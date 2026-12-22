@@ -1,6 +1,26 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, block A: Storybook as the design system).
+Last update: 2026-12-22, Claude Code (web redesign, lane I phase 1: athlete panel contracts).
+
+## Web redesign, lane I phase 1: athlete panel contracts (2026-12-22)
+
+**The athlete panel's API and web contracts are in: new event alerts (bell now, WhatsApp behind a switch), «Mis fotos», the order fields the countdowns need, the panel's queries and the settings actions; the pages come in phase 2** (branch `feat/web-redesign-i-pages` in the platform, backend and web; PRs [runkay-backend#62](https://github.com/jdanielarenasv/runkay-backend/pull/62) and [runkay-web#81](https://github.com/jdanielarenasv/runkay-web/pull/81), merged; platform PR after them).
+
+- **API (backend, Swagger):**
+    - `GET` and `PUT /api/athlete/event-alerts` (athlete): `{ enabled, disciplines, regions, consentAt, hasPhone, channel }`; table `event_alert_subscriptions` (migration `CreateEventAlertSubscriptions1795611000000`). Publishing an event that has not started (`PublishEvent`, `ChangeEventPublication` → `EVENT_PUBLISHED_LISTENER`) rings the bell (`kind` `new_event`, link `/eventos/{id}`) of the matching active adult athletes and, while `RUNKAY_EVENT_ALERTS_WHATSAPP=on`, queues the `new_event` WhatsApp notice. The worker sends `new_event` last, re-checks the switch and the alerts consent, and caps it at half the daily notice limit (`whatsapp_event_alert` in `provider_usage`).
+    - `GET /api/athlete/photos` (athlete): `{ purchased, found, eventsWithPhotos }` («Mis fotos»).
+    - `GET /api/registration-orders/mine`: the event adds `timeUnknown`, `organizerName`, `coverUrl?`, `coverCredit?`; each registration adds `startsAt`.
+    - `GET /api/auth/me` adds `providers` (`['apple', 'google']`, sorted).
+- **Rules (`@runkay/rules`):** `event-alerts.ts` (`EVENT_ALERT_DISCIPLINES`, `eventAlertDisciplineLabels`, `EVENT_ALERT_CONSENT_VERSION`/`_TEXT`, `EVENT_ALERT_MAX_REGIONS`, `checkEventAlertSettings`, `eventAlertMatches`, `eventAlertSummary`, `eventAlertNoticeTitle`, `eventAlertPlace`, `eventAlertsByWhatsApp`, `eventAlertDailyLimit`, `eventAlertBlock`); `new_event` in `WHATSAPP_NOTICE_KINDS` (5 variables); `passportKilometers` in `passport.ts`.
+- **Web contracts for G, H, J, K and phase 2:**
+    - Routes: `routes.panel.eventAlerts({ discipline, city })` → `/dashboard/cuenta?disciplina=…&ciudad=…#avisos` (survives `safeReturnPath` in `?volver=`; use it for «Avísame de eventos así» on public pages); `routes.panel.signDocuments({ order, returnTo })` → `?orden=&volver=`. `publicAnchors.eventAlerts = 'avisos'`; `publicQuery.pay = 'pagar'`, `publicQuery.view = 'vista'`, `publicChoices.registrationTab`.
+    - Queries (`queries/athletes.ts`, keys under `['session', 'athletes', …]`): `athleteQueries.profile`, `.dependents`, `.dependent(id)`, `.companions`, `.passport`, `.dependentPassport(id)`, `.circuits`, `.dependentCircuits(id)`, `.saved`, `.savedIds`, `.photos`, `.eventAlerts`; `signingQueries.overview()` (`queries/signing.ts`). Readers `athletes.*` and `signing.overview`.
+    - Actions (fixtures in `src/presentation/fixtures/`): `setPublicPassportAction`, `setWhatsappNoticesAction`, `setPodiumPhotoHiddenAction` (`athlete-settings-actions.ts`, the last one expires `podiums` with the new `expirePublicData.allPodiums()`); `saveEventAlertsAction` with `EventAlertFormState` (`event-alert-actions.ts`).
+    - Types: `OrderEvent.timeUnknown`, `.organizerName`, `.coverUrl?`, `.coverCredit?`; `OrderRegistration.startsAt?`; `User.providers?`; `AthletePhotos`; `EventAlertSettings`; `AppNotificationKind` adds `new_event`.
+    - Panel rules (`src/application/athlete/registration-overview.ts`): `flattenRegistrations`, `registrationStartsAt`, `registrationTab`, `nextRace`, `countdownTarget`, `isPayable`, `canCancel`, `canTransfer`, `raceChecklist`, `homeSummary`, `limaDaysUntil`.
+- **Decisions:** a `POST /api/events` with `draft: true` (lane J) alerts nobody until `POST /api/events/{id}/publish`; alerts follow regions (a chosen city becomes its region; an unknown event city only reaches «todo el Perú»); turning alerts on needs a profile phone even while the channel is the bell; import scripts and seeds alert nobody; `organizerName` is the organizer's public name, not the brand; the podium switch's cache is expired by the web action (mobile changes wait for the 5-minute TTL).
+- **Mobile:** nothing breaks (all fields are additive). Its `AppNotificationKind` does not list `new_event` yet; a `new_event` link (`/eventos/{id}`) opens the website.
+- **Left for phase 2 (lane I):** the pages; the web client and queries for lane K's `GET /api/complaints/mine`; `forbidden()` in `loadForAthlete`; `athleteShellData`, nav and layout; the sign page and «Mi cuenta» reading `returnTo`; `RegistrationPaySheet` waits for G0. **Owner:** `OWNER_TODO.md` I1 (Meta marketing template `runkay_new_event`, then `RUNKAY_EVENT_ALERTS_WHATSAPP=on`).
 
 ## Web redesign, block A: Storybook as the design system (2026-12-22)
 
