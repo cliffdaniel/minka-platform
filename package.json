@@ -29,12 +29,14 @@
         "demo": "node scripts/demo.mjs"
     },
     "devDependencies": {
+        "@aws-sdk/client-s3": "^3.1186.0",
         "@runkay/eslint-config": "*",
         "@runkay/prettier-config": "*",
         "ajv-keywords": "^3.5.2",
         "eslint": "9.39.5",
         "lint-staged": "17.7.1",
         "prettier": "3.10.3",
+        "sharp": "^0.34.5",
         "simple-git-hooks": "2.14.0",
         "turbo": "2.11.13"
     },
