@@ -1,27 +1,52 @@
 {
-  "name": "runkay-platform",
-  "private": true,
-  "packageManager": "npm@10.9.3",
-  "engines": {
-    "node": ">=22.13"
-  },
-  "workspaces": [
-    "packages/*",
-    "runkay-backend",
-    "runkay-web",
-    "runkay-mobile"
-  ],
-  "scripts": {
-    "postinstall": "node scripts/build-shared-packages.mjs",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
-    "build": "turbo run build",
-    "verify": "turbo run lint typecheck test build",
-    "demo": "node scripts/demo.mjs"
-  },
-  "devDependencies": {
-    "ajv-keywords": "^3.5.2",
-    "turbo": "2.11.13"
-  }
+    "name": "runkay-platform",
+    "private": true,
+    "packageManager": "npm@10.9.3",
+    "engines": {
+        "node": ">=22.13"
+    },
+    "workspaces": [
+        "packages/*",
+        "runkay-backend",
+        "runkay-web",
+        "runkay-mobile"
+    ],
+    "scripts": {
+        "postinstall": "node scripts/build-shared-packages.mjs",
+        "prepare": "simple-git-hooks || exit 0",
+        "lint": "turbo run lint lint:platform",
+        "lint:fix": "turbo run lint:fix lint:fix:platform",
+        "format": "turbo run format format:platform",
+        "format:check": "turbo run format:check format:check:platform",
+        "lint:platform": "eslint . --max-warnings=0",
+        "lint:fix:platform": "eslint . --fix --max-warnings=0",
+        "format:platform": "prettier --write .",
+        "format:check:platform": "prettier --check .",
+        "typecheck": "turbo run typecheck",
+        "test": "turbo run test",
+        "build": "turbo run build",
+        "verify": "turbo run lint lint:platform format:check format:check:platform typecheck test build",
+        "demo": "node scripts/demo.mjs"
+    },
+    "devDependencies": {
+        "@runkay/eslint-config": "*",
+        "@runkay/prettier-config": "*",
+        "ajv-keywords": "^3.5.2",
+        "eslint": "9.39.5",
+        "lint-staged": "17.7.1",
+        "prettier": "3.10.3",
+        "simple-git-hooks": "2.14.0",
+        "turbo": "2.11.13"
+    },
+    "prettier": "@runkay/prettier-config",
+    "simple-git-hooks": {
+        "pre-commit": "npx --no-install lint-staged"
+    },
+    "lint-staged": {
+        "*.{js,mjs,cjs}": [
+            "eslint --fix --max-warnings=0",
+            "prettier --write"
+        ],
+        "*.{json,md,yml,yaml,css,html}": "prettier --write"
+    }
 }

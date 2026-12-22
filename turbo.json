@@ -1,55 +1,91 @@
 {
-  "$schema": "https://turborepo.dev/schema.json",
-  "tasks": {
-    "lint": {
-      "dependsOn": [
-        "^build"
-      ]
-    },
-    "typecheck": {
-      "dependsOn": [
-        "^build"
-      ]
-    },
-    "runkay-web#typecheck": {
-      "dependsOn": [
-        "^build",
-        "build"
-      ]
-    },
-    "test": {
-      "dependsOn": [
-        "^build"
-      ],
-      "outputs": []
-    },
-    "@runkay/rules#test": {
-      "dependsOn": [
-        "^build"
-      ],
-      "outputs": [],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/**",
-        "!$TURBO_ROOT$/runkay-backend/**",
-        "!$TURBO_ROOT$/runkay-web/**",
-        "!$TURBO_ROOT$/runkay-mobile/**",
-        "!$TURBO_ROOT$/packages/rules/test-dist/**",
-        "!$TURBO_ROOT$/packages/rules/dist/**"
-      ]
-    },
-    "build": {
-      "outputs": [
-        "dist/**",
-        ".next/**",
-        "!.next/cache/**"
-      ],
-      "env": [
-        "NEXT_PUBLIC_API_URL"
-      ],
-      "dependsOn": [
-        "^build"
-      ]
+    "$schema": "https://turborepo.dev/schema.json",
+    "tasks": {
+        "lint": {
+            "dependsOn": [
+                "^build"
+            ]
+        },
+        "typecheck": {
+            "dependsOn": [
+                "^build"
+            ]
+        },
+        "runkay-web#typecheck": {
+            "dependsOn": [
+                "^build",
+                "build"
+            ]
+        },
+        "test": {
+            "dependsOn": [
+                "^build"
+            ],
+            "outputs": []
+        },
+        "@runkay/rules#test": {
+            "dependsOn": [
+                "^build"
+            ],
+            "outputs": [],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/**",
+                "!$TURBO_ROOT$/runkay-backend/**",
+                "!$TURBO_ROOT$/runkay-web/**",
+                "!$TURBO_ROOT$/runkay-mobile/**",
+                "!$TURBO_ROOT$/packages/rules/test-dist/**",
+                "!$TURBO_ROOT$/packages/rules/dist/**"
+            ]
+        },
+        "build": {
+            "outputs": [
+                "dist/**",
+                ".next/**",
+                "!.next/cache/**"
+            ],
+            "env": [
+                "NEXT_PUBLIC_API_URL"
+            ],
+            "dependsOn": [
+                "^build"
+            ]
+        },
+        "format:check": {
+            "outputs": []
+        },
+        "format": {
+            "cache": false
+        },
+        "lint:fix": {
+            "cache": false,
+            "dependsOn": [
+                "^build"
+            ]
+        },
+        "//#lint:platform": {
+            "inputs": [
+                "scripts/**",
+                "eslint.config.mjs",
+                "package.json"
+            ],
+            "outputs": []
+        },
+        "//#lint:fix:platform": {
+            "cache": false
+        },
+        "//#format:check:platform": {
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "!runkay-backend/**",
+                "!runkay-web/**",
+                "!runkay-mobile/**",
+                "!packages/**"
+            ],
+            "outputs": []
+        },
+        "//#format:platform": {
+            "cache": false
+        }
     }
-  }
 }

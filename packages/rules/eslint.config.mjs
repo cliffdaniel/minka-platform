@@ -1,18 +1,9 @@
-import js from '@eslint/js';
-import tsPlugin from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
+import { base } from '@runkay/eslint-config';
 
-export default [
-    { ignores: ['dist/**', 'test-dist/**'] },
-    js.configs.recommended,
-    {
-        files: ['**/*.ts'],
-        languageOptions: { parser: tsParser, sourceType: 'module' },
-        plugins: { '@typescript-eslint': tsPlugin },
-        rules: {
-            ...tsPlugin.configs.strict.rules,
-            'no-unused-vars': 'off',
-            'no-undef': 'off',
-        },
-    },
-];
+export default base({
+    tsconfigRootDir: import.meta.dirname,
+    // Every rule here is business logic: magic numbers are named constants.
+    businessLogic: ['src/**/*.ts'],
+    // The exported names are renamed with their consumers in block N of the web redesign.
+    englishIdentifiers: false,
+});
