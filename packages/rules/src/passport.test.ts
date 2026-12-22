@@ -8,6 +8,7 @@ import {
     isPublicPassportSlug,
     modalityDistanceKm,
     passportAchievements,
+    passportKilometers,
 } from './passport';
 import type { PassportEntry } from './passport';
 
@@ -155,5 +156,21 @@ describe('passport', () => {
         assert.ok(isPublicPassportSlug('lucia-quispe-mamani-1a2b'));
         assert.ok(!isPublicPassportSlug('Lucia'));
         assert.ok(!isPublicPassportSlug('../x'));
+    });
+});
+
+describe('passport kilometers', () => {
+    it('adds the distance of each finished modality and skips the ones without one', () => {
+        assert.equal(
+            passportKilometers([
+                { modalityName: '13K' },
+                { modalityName: 'Media maratón' },
+                { modalityName: 'Carrera infantil' },
+                { modalityName: '1500 m' },
+            ]),
+            35.6,
+        );
+
+        assert.equal(passportKilometers([]), 0);
     });
 });

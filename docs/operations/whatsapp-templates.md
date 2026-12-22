@@ -1,6 +1,6 @@
 # WhatsApp notice templates (Meta)
 
-These are the six **utility** templates Runkay sends as WhatsApp notices (beta-launch block G). On 2026-12-18 the agent submitted them, with the sign-in code template (authentication, «Copiar código», 10 minutes), through the Graph API to the beta's WhatsApp account. To submit them again by hand, follow the steps below.
+These are the six **utility** templates Runkay sends as WhatsApp notices (beta-launch block G). On 2026-12-18 the agent submitted them, with the sign-in code template (authentication, «Copiar código», 10 minutes), through the Graph API to the beta's WhatsApp account. To submit them again by hand, follow the steps below. A seventh, **marketing** template for the new event alerts (section 7, 2026-12-22) waits for the owner to submit it.
 
 ## Rename to Runkay (2026-12-20)
 
@@ -131,3 +131,24 @@ When the organizer did not write kit pickup details, `{{3}}` reads «revisa los 
     1. `Lucía`
     2. `Evento de demostración`
     3. `https://beta.example.com/eventos/evento-de-demostracion/fotos`
+
+## 7. New event alert (Marketing, web redesign lane I, 2026-12-22)
+
+- **Name:** `runkay_new_event` (with the same prefix rule: `<RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX>_new_event`).
+- **Category:** **Marketing**, not utility: it tells the person about an event they are not part of yet, which Meta does not accept as utility (see the rules above). Meta charges marketing conversations at a higher rate than utility ones.
+- **When:** an organizer or a super administrator publishes an event that has not started (created published, or a draft published). Importing events with a script does not alert anyone. **To:** active adult athlete accounts that turned on «Avisos de nuevos eventos» in «Mi cuenta» with the alerts consent (`EVENT_ALERT_CONSENT_VERSION`, separate from the notices' consent), follow the event's discipline, and chose its region or none (all of Peru), with a phone on their profile. Once per account and event: publishing again sends nothing.
+- **Sent only while `RUNKAY_EVENT_ALERTS_WHATSAPP=on`** (off by default). While it is off, the same accounts get the alert in the bell only, and alerts already queued are skipped. Alerts go after the other notices and use at most half of the daily cap (`RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT`); the rest wait for the next Lima day.
+- **Body:**
+
+    > Hola {{1}}, se publicó {{2}}: el {{3}} en {{4}}. Mira los detalles en Runkay: {{5}}
+    >
+    > Puedes desactivar estos avisos en tu cuenta de Runkay. Gracias, el equipo de Runkay.
+
+- **Examples:**
+    1. `Lucía`
+    2. `Trail Valle Sagrado`
+    3. `sábado 9 de enero`
+    4. `Pisac, Cusco`
+    5. `https://runkay.com/eventos/3f1c2a9e-0000-4000-8000-000000000000`
+
+`{{4}}` is the event's place and city; «por confirmar» when the event has neither.
