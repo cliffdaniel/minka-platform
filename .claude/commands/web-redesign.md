@@ -8,8 +8,18 @@ The reference pack (screens, mockups and photos) is in `docs/web-redesign/refere
 
 Everything in the repository is written in English. Only text that end users see stays in Spanish.
 
-Validate locally (GitHub Actions is paused). Commit, push and open a pull request per block. Merge only if I authorize it in chat or in this prompt. Never `push --force`, `reset --hard` or `clean`.
+Work fully on your own, from Block 0 to the end, without waiting for me:
 
-Tell me in chat right away whenever something needs me. When done, leave the report described in section 12.
+- **I authorize the merge of every block** into its default branch (`main`, or `master` in runkay-web), in every repository, as soon as the block's local verification is green. For each block:
+  1. validate locally (GitHub Actions is paused);
+  2. commit, push and open the pull request, with the commands and results in its description;
+  3. merge it;
+  4. update the submodule reference in the platform;
+  5. go on to the next block.
+- **Never merge a block that is not green.** Fix it first.
+- **Do not stop to ask me questions.** Take the most reasonable decision within the instruction, write it down in the report, and carry on.
+- **Things only I can do** (an account, a payment, a secret, a DNS or Vercel setting) go in `docs/web-redesign/OWNER_TODO.md`, with exact steps. Leave a working fallback and keep going.
+- **Stop only for something that cannot be undone:** dropping data, or breaking the running beta at runkay.com. Leave that block's PR unmerged, write why, and continue with the blocks that do not depend on it.
+- Never `push --force`, `reset --hard` or `clean`. Migrations are non-destructive. When done, leave the report described in section 12.
 
 $ARGUMENTS
