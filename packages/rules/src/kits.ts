@@ -1,7 +1,7 @@
 /**
- * Entrega de kits y dorsales: el organizador (o su equipo de kits) busca la inscripción por el
- * código del QR, ve solo los datos mínimos (nombre, modalidad, talla y dorsal) y marca «kit
- * entregado». Los dorsales se asignan uno por uno o numerando en bloque una modalidad.
+ * Kit pickup and bibs: the organizer (or their kit team) finds the registration by the QR code,
+ * sees only the minimum data (name, modality, size and bib) and marks «kit entregado». Bibs are
+ * assigned one by one or by numbering a whole modality in bulk.
  */
 import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
 import { normalizeBib } from './photo-orders';
@@ -11,11 +11,11 @@ import {
     RESULTS_DOCUMENT_MAX_LENGTH,
 } from './results';
 
-/** El dorsal escrito por el organizador, con la misma forma que la búsqueda de fotos por dorsal. */
+/** The bib the organizer typed, in the same shape as the photo search by bib. */
 export const normalizeRegistrationBib = (value: string | null | undefined): string | null =>
     normalizeBib(value ?? '');
 
-/** Número desde el que se numera en bloque; `null` si no es un entero de 1 a 99999. */
+/** The number bulk numbering starts from; `null` if it is not an integer from 1 to 99999. */
 export const parseBibStart = (value: string | number | null | undefined): number | null => {
     const text = String(value ?? '').trim();
 
@@ -32,7 +32,7 @@ export const parseBibStart = (value: string | number | null | undefined): number
     return start >= 1 ? start : null;
 };
 
-/** Los siguientes `count` dorsales numéricos desde `start`, sin repetir los que ya tiene el evento. */
+/** The next `count` numeric bibs from `start`, skipping the ones the event already has. */
 export const nextBibs = (used: ReadonlySet<string>, count: number, start: number): string[] => {
     const bibs: string[] = [];
     let candidate = start;
@@ -50,10 +50,10 @@ export const nextBibs = (used: ReadonlySet<string>, count: number, start: number
     return bibs;
 };
 
-/** El código del QR o el que se escribe a mano: sin espacios; `null` si no puede ser un código. */
+/** The QR code or the one typed by hand, without spaces; `null` if it cannot be a code. */
 export const normalizeKitCode = (value: string | null | undefined): string | null => {
     const text = (value ?? '').trim();
-    // Si se pega la dirección completa del QR, se toma su parámetro `codigo`.
+    // If the full QR address is pasted, its `codigo` parameter is taken.
     const fromUrl = /[?&]codigo=([^&#\s]+)/.exec(text)?.[1];
     let code: string;
 
@@ -69,7 +69,7 @@ export const normalizeKitCode = (value: string | null | undefined): string | nul
 /** Longest «entregado a» text. */
 const DELIVERED_TO_MAX_LENGTH = 120;
 
-/** A quién se entregó el kit: texto opcional de hasta 120 caracteres. */
+/** Who the kit was handed to: optional text of up to 120 characters. */
 export const normalizeDeliveredTo = (value: string | null | undefined): string | false | null => {
     const text = (value ?? '').trim().replaceAll(/\s+/g, ' ');
 
@@ -107,7 +107,7 @@ export const kitMessages = {
 export interface BibsCsvRow {
     line: number;
     documentNumber: string;
-    /** Nombre de la modalidad, si el archivo la trae. */
+    /** Name of the modality, if the file has it. */
     modality: string | null;
     bib: string;
 }
@@ -130,8 +130,8 @@ const BIB_HEADERS: Record<string, BibsCsvColumn> = {
 };
 
 /**
- * El documento como se compara con el de la inscripción: sin espacios, puntos ni guiones, en
- * mayúsculas y, si es solo de números, sin ceros a la izquierda (Excel los quita al abrir el CSV).
+ * The document as it is compared with the registration's: without spaces, dots or hyphens, in
+ * uppercase and, if it is only digits, without leading zeros (Excel drops them on opening the CSV).
  */
 export const csvDocumentNumber = (value: string | null | undefined): string => {
     const clean = (value ?? '').replaceAll(/[\s.-]/g, '').toUpperCase();
@@ -139,7 +139,7 @@ export const csvDocumentNumber = (value: string | null | undefined): string => {
     return /^\d+$/.test(clean) ? clean.replace(/^0+(?=\d)/, '') : clean;
 };
 
-/** La modalidad como se compara: sin tildes, mayúsculas ni espacios de más. */
+/** The modality as it is compared: without accents, capitals or extra spaces. */
 export const modalityKey = (value: string | null | undefined): string =>
     (value ?? '')
         .normalize('NFD')
@@ -184,7 +184,9 @@ const splitBibsCsv = (
     return { columns, separator, body };
 };
 
-/** One body row: the row, a problem on its line, or `null` when it has no bib (it changes nothing). */
+/**
+ * One body row: the row, a problem on its line, or `null` when it has no bib (it changes nothing).
+ */
 const parseBibRow = (
     { line, text }: BibsCsvLine,
     { columns, separator }: { columns: (BibsCsvColumn | undefined)[]; separator: string },
@@ -217,9 +219,9 @@ const parseBibRow = (
 };
 
 /**
- * Lee el CSV de dorsales: filas con documento, dorsal y (opcional) modalidad; las filas sin dorsal
- * se saltan (no cambian nada) y los problemas van por línea. Los dorsales repetidos los revisa
- * `planBibImport`, entre las filas que sí tienen inscripción.
+ * Reads the bibs CSV: rows with document, bib and (optionally) modality; rows without a bib are
+ * skipped (they change nothing) and problems go per line. `planBibImport` checks repeated bibs,
+ * among the rows that do have a registration.
  */
 export const parseBibsCsv = (
     text: string,
@@ -258,7 +260,7 @@ export const parseBibsCsv = (
     return { rows, problems };
 };
 
-/** Lo que el plan de dorsales necesita de cada inscripción activa del evento. */
+/** What the bib plan needs from each active registration of the event. */
 export interface BibImportRegistration {
     id: string;
     documentNumber: string | null;
@@ -318,7 +320,7 @@ const matchBibRows = (
             continue;
         }
 
-        // Un dorsal repetido en el archivo: vale la primera fila que tiene inscripción.
+        // A bib repeated in the file: the first row that has a registration wins.
         const bibLine = bibAt.get(row.bib);
 
         if (bibLine !== undefined) {
@@ -335,8 +337,8 @@ const matchBibRows = (
 };
 
 /**
- * Los dorsales de las inscripciones que el archivo no cambia siguen ocupados. Si una fila se
- * descarta, su inscripción conserva el dorsal que tenía: se repite hasta que nada cambie.
+ * The bibs of the registrations the file does not change stay taken. If a row is discarded, its
+ * registration keeps the bib it had: this repeats until nothing changes.
  */
 const dropTakenBibs = (
     matched: readonly BibAssignment[],
@@ -369,10 +371,10 @@ const dropTakenBibs = (
 };
 
 /**
- * Vincula cada fila del CSV con una inscripción activa por documento (y modalidad, si la trae) y
- * descarta los dorsales repetidos en el archivo y los que ya tiene otra inscripción que el archivo
- * no cambia. Un dorsal que pasa de una persona a otra dentro del mismo archivo sí vale. Devuelve
- * solo los cambios: quien ya tiene ese dorsal no aparece.
+ * Links each CSV row with an active registration by document (and modality, if the row has one)
+ * and discards bibs repeated in the file and bibs already held by another registration that the
+ * file does not change. A bib that moves from one person to another within the same file is valid.
+ * Returns only the changes: whoever already has that bib does not appear.
  */
 export const planBibImport = (
     rows: readonly BibsCsvRow[],
@@ -382,7 +384,8 @@ export const planBibImport = (
     const matched = matchBibRows(rows, registrations, problems);
     const assignments = dropTakenBibs(matched, registrations, problems);
 
-    // Quien ya tiene ese mismo dorsal no cambia (volver a subir la lista no cuenta como carga).
+    // Whoever already has that same bib does not change (uploading the list again does not count
+    // as an upload).
     const current = new Map(
         registrations.map((registration) => [registration.id, registration.bib]),
     );

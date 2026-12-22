@@ -107,7 +107,7 @@ describe('capacity', () => {
 
 describe('days and months in Peru time', () => {
     it('uses the Lima day, not the UTC one', () => {
-        // 2026-12-07 03:00 UTC es todavía el 6 de diciembre en Lima (UTC−5).
+        // 2026-12-07 03:00 UTC is still December 6 in Lima (UTC−5).
         assert.equal(limaDay('2026-12-07T03:00:00Z'), '2026-12-06');
         assert.equal(limaMonthKey('2027-01-01T04:59:00Z'), '2026-12');
         assert.match(monthLabel('2026-12'), /dic/);
@@ -127,7 +127,7 @@ describe('days and months in Peru time', () => {
         );
 
         assert.deepEqual(dailySeries([], '2027-03-03', '2027-03-01'), []);
-        // Cruza un fin de mes, y la serie no pasa de un año.
+        // It crosses a month end, and the series never goes past a year.
         assert.equal(dailySeries([], '2027-02-27', '2027-03-02').length, 4);
         assert.equal(dailySeries([], '2020-01-01', '2027-03-02').length, MAX_SERIES_DAYS);
     });

@@ -41,7 +41,7 @@ const randomId = (): string =>
         .toString(ALPHANUMERIC_RADIX)
         .slice(RANDOM_FRACTION_START, RANDOM_FRACTION_START + RANDOM_ID_LENGTH);
 
-/** One discipline of the list, or `null` when it is not valid (an «Other» needs its name). */
+/** One discipline of the list, or `null` when it is not valid (an «Otra» needs its name). */
 const parseDiscipline = (item: Untrusted<DisciplineInput>): DisciplineValue | null => {
     if (!item || !isAthleteDiscipline(item.discipline) || !isSportLevel(item.level)) {
         return null;
@@ -92,7 +92,7 @@ export const parseDisciplineList = (
     return parsed;
 };
 
-/** Enlace `http` o `https` sin espacios (hasta 500 caracteres); `null` si no lo es. */
+/** An `http` or `https` link without spaces (up to 500 characters); `null` if it is not one. */
 const httpUrl = (value: string): string | null => {
     const url = value.trim();
 

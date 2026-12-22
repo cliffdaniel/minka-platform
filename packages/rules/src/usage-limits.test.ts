@@ -59,7 +59,7 @@ describe('phone code daily limit', () => {
     });
 
     it('counts the day and the month in Lima time', () => {
-        // 03:00 UTC del 18 es todavía el 17 en Lima.
+        // 03:00 UTC on the 18th is still the 17th in Lima.
         assert.equal(usageDay(new Date('2026-12-18T03:00:00Z')), '2026-12-17');
         assert.equal(usageMonth(new Date('2027-01-01T04:59:00Z')), '2026-12');
     });

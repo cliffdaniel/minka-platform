@@ -1,4 +1,4 @@
-/** Estado de una cuenta en la lista del super administrador (web y mobile). */
+/** State of an account in the super administrator's list (web and mobile). */
 export type AccountState = 'active' | 'deactivated' | 'invited' | 'invitationExpired';
 
 export const accountStateLabels: Record<AccountState, string> = {
@@ -9,8 +9,8 @@ export const accountStateLabels: Record<AccountState, string> = {
 };
 
 /**
- * Desactivada pesa más que todo; un organizador que todavía no eligió su contraseña está invitado
- * hasta que vence su enlace (`invitationExpiresAt`, ISO).
+ * Deactivated outweighs everything; an organizer who has not chosen a password yet is invited until
+ * their link expires (`invitationExpiresAt`, ISO).
  */
 export const accountState = (
     account: { deactivatedAt?: string | null; invitationExpiresAt?: string | null },

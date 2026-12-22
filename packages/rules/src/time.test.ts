@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 
 import { daysUntil, timeAgo } from './time';
 
-// 15 de marzo de 2027, 10:00 en Lima.
+// March 15, 2027, 10:00 in Lima.
 const now = Date.parse('2027-03-15T15:00:00Z');
 
 describe('relative time', () => {
@@ -20,7 +20,7 @@ describe('relative time', () => {
     });
 
     it('counts calendar days in Lima, not 24-hour blocks', () => {
-        // 14 de marzo a las 23:30 en Lima: es «ayer» aunque falten menos de 24 h.
+        // March 14 at 23:30 in Lima: it is «ayer» even though less than 24 h have passed.
         assert.equal(timeAgo('2027-03-15T04:30:00Z', now), 'ayer');
         assert.equal(daysUntil('2027-03-16T04:30:00Z', now), 'Hoy');
         assert.equal(daysUntil('2027-03-16T05:30:00Z', now), 'Mañana');

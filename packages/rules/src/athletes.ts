@@ -2,16 +2,19 @@ import { limaDate } from './athlete-fields';
 import { BRAND_NAME } from './beta';
 
 /**
- * Perfil del deportista (ROL-01) y personas a cargo (ROL-02, DEC-06): quién es, qué practica, su
- * kit, su contacto de emergencia y, aparte y con consentimiento propio, su salud. Lo usan la API
- * para validar y la web para los formularios, con los mismos mensajes.
+ * Athlete profile (ROL-01) and dependents (ROL-02, DEC-06): who they are, what they practice, their
+ * kit, their emergency contact and, apart and with its own consent, their health. The API uses it
+ * to validate and the web for the forms, with the same messages.
  *
  * This module holds the vocabulary and the ages; the rest of the athlete rules live next to it:
  * `athlete-regions`, `athlete-sport`, `athlete-profile`, `athlete-profile-check`, `athlete-health`,
  * `athlete-requirements` and `athlete-eligibility`.
  */
 
-/** Desde esta edad una persona tiene cuenta propia; antes la gestiona un adulto apoderado (DEC-06). */
+/**
+ * From this age a person has their own account; before that, an adult guardian manages them
+ * (DEC-06).
+ */
 export const ADULT_AGE = 18;
 
 export type Sex = 'female' | 'male' | 'undisclosed';
@@ -25,7 +28,7 @@ export const sexLabels: Record<Sex, string> = {
 export const isSex = (value: unknown): value is Sex =>
     typeof value === 'string' && Object.hasOwn(sexLabels, value);
 
-/** Disciplinas de la visión del producto. La lista es abierta: «Otra» lleva su nombre. */
+/** Disciplines from the product vision. The list is open: «Otra» carries its own name. */
 export type AthleteDiscipline =
     | 'running'
     | 'trail'
@@ -62,7 +65,7 @@ export const sportLevelLabels: Record<SportLevel, string> = {
 export const isSportLevel = (value: unknown): value is SportLevel =>
     typeof value === 'string' && Object.hasOwn(sportLevelLabels, value);
 
-/** Tallas de polo: de niño (4 a 14) y de adulto (XS a XXL). */
+/** Shirt sizes: children's (4 to 14) and adults' (XS to XXL). */
 export const SHIRT_SIZES = [
     '4',
     '6',
@@ -85,7 +88,7 @@ export const shirtSizeLabel = (size: string): string =>
 export const isShirtSize = (value: unknown): value is ShirtSize =>
     typeof value === 'string' && (SHIRT_SIZES as readonly string[]).includes(value);
 
-/** Edad cumplida en una fecha (en Lima); `null` si la fecha de nacimiento no es válida. */
+/** Age reached on a date (in Lima); `null` if the birth date is not valid. */
 export const ageOn = (
     birthDate: string | null | undefined,
     at: Date | number | string,
@@ -100,7 +103,7 @@ export const ageOn = (
         return null;
     }
 
-    // La fecha del día en Lima (UTC−5 todo el año).
+    // The day's date in Lima (UTC−5 all year round).
     const lima = limaDate(time);
     const [by, bm, bd] = birthDate.split('-').map(Number);
     const [y, m, d] = lima.split('-').map(Number);
@@ -113,7 +116,7 @@ export const ageOn = (
     return age;
 };
 
-/** ¿Es menor de 18 en esa fecha? Una fecha inválida no cuenta como menor. */
+/** Whether the person is under 18 on that date. An invalid date does not count as a minor. */
 export const isMinorOn = (
     birthDate: string | null | undefined,
     at: Date | number | string,
@@ -124,7 +127,7 @@ export const isMinorOn = (
 };
 
 // ---------------------------------------------------------------------------------------------
-// Apoderados y consentimientos (texto versionado: si cambia, se sube la versión).
+// Guardians and consents (versioned text: if it changes, the version goes up).
 // ---------------------------------------------------------------------------------------------
 
 export type GuardianRelationship = 'mother' | 'father' | 'legal_guardian' | 'authorized';
@@ -149,7 +152,10 @@ export const healthConsentText = `Autorizo a ${BRAND_NAME} a guardar estos datos
 
 export const PARTICIPATION_AUTHORIZATION_VERSION = '2026-12-15';
 
-/** Autorización del apoderado para que un menor participe (texto por defecto si el organizador no tiene uno). */
+/**
+ * The guardian's authorization for a minor to take part (default text when the organizer has none
+ * of its own).
+ */
 export const participationAuthorizationText = (
     participantName: string,
     eventTitle: string,

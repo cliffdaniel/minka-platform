@@ -6,9 +6,10 @@ const require = createRequire(import.meta.url);
 const WORD_LIST = require('../spanish-words.json');
 
 /**
- * Spanish words that must not appear in names (owner, 2026-12-22: everything in the repository is in
- * English; only what users read stays in Spanish). Words that are also English (`demo`, `plan`,
- * `base`, `kit`, `selfie`, `logo`, `album`, `staff`, `total`, `general`) are left out on purpose.
+ * Spanish words that must not appear in names (owner, 2026-12-22: everything in the repository is
+ * in English; only what users read stays in Spanish). Words that are also English (`demo`,
+ * `plan`, `base`, `kit`, `selfie`, `logo`, `album`, `staff`, `total`, `general`) are left out on
+ * purpose.
  */
 export const SPANISH_WORDS = new Set(WORD_LIST);
 

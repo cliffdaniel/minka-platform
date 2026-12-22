@@ -1,21 +1,21 @@
 /**
- * Editar y cancelar eventos: quién puede y cuándo (la API lo aplica; web y mobile lo usan para
- * mostrar u ocultar «Editar» y «Cancelar»), y cómo se llena el formulario de edición.
+ * Editing and cancelling events: who can and when (the API enforces it; web and mobile use it to
+ * show or hide «Editar» and «Cancelar»), and how the edit form is filled.
  */
 
 import { LIMA_UTC_OFFSET_MS, MILLISECONDS_PER_DAY } from './units';
 
 /**
- * Por qué no se puede cambiar un evento. `published` y `draft` dicen que ya está en el estado
- * pedido (publicar un evento publicado o despublicar un borrador).
+ * Why an event cannot be changed. `published` and `draft` say it is already in the requested
+ * state (publishing a published event or unpublishing a draft).
  */
 export type EventChangeRefusal =
     'not_found' | 'forbidden' | 'cancelled' | 'started' | 'finished' | 'published' | 'draft';
 
-/** Cambio que se quiere hacer. */
+/** The change someone wants to make. */
 export type EventChange = 'edit' | 'cancel' | 'publish' | 'unpublish';
 
-/** Lo mínimo de un evento para decidirlo. Las fechas pueden venir como texto ISO o como `Date`. */
+/** The minimum of an event needed to decide. Dates may come as ISO text or as a `Date`. */
 export interface ManagedEvent {
     date: string | Date;
     endDate?: string | Date | null;
@@ -29,7 +29,7 @@ export interface ManagedEvent {
     timeUnknown?: boolean | null;
 }
 
-/** Cuenta que pide el cambio. */
+/** The account that asks for the change. */
 export interface EventManager {
     id: string;
     role: string;
@@ -53,9 +53,9 @@ export const endOfLimaDay = (time: number): number =>
     LIMA_UTC_OFFSET_MS;
 
 /**
- * Cuándo termina el evento: lo último entre su inicio, su fin y el inicio o fin de cada modalidad.
- * Sin horas publicadas (`timeUnknown`), al final de ese último día en Lima: un evento importado sin
- * hora no termina a las 00:00 del día de la carrera.
+ * When the event ends: the latest among its start, its end and each modality's start or end.
+ * Without published times (`timeUnknown`), at the end of that last day in Lima: an imported event
+ * without a time does not end at 00:00 on race day.
  */
 export const eventEndsAt = (
     event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities' | 'timeUnknown'>,
@@ -74,21 +74,21 @@ export const eventEndsAt = (
     return event.timeUnknown === true && Number.isFinite(last) ? endOfLimaDay(last) : last;
 };
 
-/** ¿El evento está cancelado? Un evento cancelado no cuenta en indicadores ni gráficos. */
+/** Whether the event is cancelled. A cancelled event does not count in stats or charts. */
 export const isCancelledEvent = (event: Pick<ManagedEvent, 'status'>): boolean =>
     event.status === 'cancelled';
 
-/** ¿El evento es un borrador? No lo ve el público y su organizador lo puede editar y publicar. */
+/** Whether the event is a draft: hidden from the public; its organizer can edit and publish it. */
 export const isDraftEvent = (event: Pick<ManagedEvent, 'status'>): boolean =>
     event.status === 'draft';
 
 /**
- * Motivo por el que `manager` no puede hacer `change` en `event`, o `null` si puede.
- * Solo el organizador dueño o un super administrador lo cambian. Un evento cancelado no se toca.
- * - Editar: un borrador siempre (al guardarlo se piden fechas futuras); uno publicado, hasta que empieza.
- * - Publicar: solo un borrador que todavía no empezó (si su fecha pasó, primero se edita).
- * - Despublicar: solo uno publicado que todavía no empezó; vuelve a borrador.
- * - Cancelar: uno publicado hasta que termina; un borrador, siempre.
+ * The reason `manager` cannot make `change` to `event`, or `null` if they can.
+ * Only the owning organizer or a super administrator changes it. A cancelled event is not touched.
+ * - Edit: a draft, always (saving it asks for future dates); a published one, until it starts.
+ * - Publish: only a draft that has not started yet (if its date has passed, it is edited first).
+ * - Unpublish: only a published one that has not started yet; it goes back to draft.
+ * - Cancel: a published one until it ends; a draft, always.
  */
 export const refuseEventChange = ({
     event,
@@ -134,7 +134,7 @@ const timeRefusal = (
     change: EventChange,
     now: number,
 ): EventChangeRefusal | null => {
-    // Un borrador se edita siempre y se cancela aunque su fecha haya pasado: nunca se publicó.
+    // A draft can always be edited, and cancelled even after its date: it was never published.
     if (isDraftEvent(event) && (change === 'edit' || change === 'cancel')) {
         return null;
     }
@@ -147,7 +147,7 @@ const timeRefusal = (
         return 'finished';
     }
 
-    // Ni se edita ni se despublica una vez empezado: despublicar lo volvería borrador y editable.
+    // Once started, no editing and no unpublishing: unpublishing would make it an editable draft.
     if ((change === 'edit' || change === 'unpublish') && toTime(event.date) <= now) {
         return 'started';
     }
@@ -156,8 +156,8 @@ const timeRefusal = (
 };
 
 /**
- * ¿`manager` puede duplicar el evento? Su organizador o un super administrador, en cualquier etapa
- * (también finalizado o cancelado): la copia es un evento nuevo, sin fechas.
+ * Whether `manager` can duplicate the event. Its organizer or a super administrator, at any stage
+ * (finished or cancelled too): the copy is a new event, without dates.
  */
 export const canDuplicateEvent = (
     event: Pick<ManagedEvent, 'organizerId'>,
@@ -166,10 +166,10 @@ export const canDuplicateEvent = (
     manager.role === 'super_admin' ||
     (manager.role === 'organizer' && event.organizerId === manager.id);
 
-/** En qué etapa está un evento para su organizador. */
+/** The stage an event is at, for its organizer. */
 export type EventStage = 'draft' | 'published' | 'finished' | 'cancelled';
 
-/** Nombre de cada etapa, como se muestra en el panel. */
+/** Name of each stage, as the dashboard shows it. */
 export const eventStageLabels: Record<EventStage, string> = {
     draft: 'Borrador',
     published: 'Publicado',
@@ -178,8 +178,8 @@ export const eventStageLabels: Record<EventStage, string> = {
 };
 
 /**
- * Etapa de un evento: cancelado, borrador, finalizado (publicado y ya terminó, o marcado como
- * completado) o publicado.
+ * An event's stage: cancelled, draft, finished (published and already over, or marked as
+ * completed) or published.
  */
 export const eventStage = (
     event: Pick<ManagedEvent, 'status' | 'date' | 'endDate' | 'modalities' | 'timeUnknown'>,
@@ -200,7 +200,7 @@ export const eventStage = (
     return 'published';
 };
 
-/** Día (`AAAA-MM-DD`) y hora (`HH:MM`) de un formulario, en hora de Perú. */
+/** Day (`YYYY-MM-DD`) and time (`HH:MM`) of a form, in Peru time. */
 export interface FormTimes {
     startDay: string;
     startTime: string;
@@ -208,7 +208,7 @@ export interface FormTimes {
     endTime: string;
 }
 
-/** Lo mínimo de un evento guardado para llenar el formulario de edición. */
+/** The minimum of a saved event needed to fill the edit form. */
 export interface EditableEvent<S extends string = string> {
     title: string;
     sport: S;
@@ -240,7 +240,7 @@ const ISO_DAY_END = 10;
 const ISO_TIME_START = 11;
 const ISO_TIME_END = 16;
 
-// Perú no cambia de hora en el año: siempre UTC−5, igual que las fechas que arman los formularios.
+// Peru does not change its clocks during the year: always UTC−5, like the dates the forms build.
 const peruDayAndTime = (iso?: string) => {
     const time = iso ? Date.parse(iso) : Number.NaN;
 
@@ -259,7 +259,7 @@ const formTimes = (start?: string, end?: string): FormTimes => {
     return { startDay: from.day, startTime: from.time, endDay: to.day, endTime: to.time };
 };
 
-/** Fecha límite de inscripción como día y hora del formulario, en hora de Perú. */
+/** Registration deadline as the form's day and time, in Peru time. */
 const deadlineFields = (iso?: string | null) => {
     const { day, time } = peruDayAndTime(iso ?? undefined);
 
@@ -298,7 +298,10 @@ export interface EventFormValues<S extends string> {
     modalities: EventFormModality[];
 }
 
-/** Un evento guardado, como valores del formulario para editarlo (fechas en hora de Perú; categorías separadas por comas). */
+/**
+ * A saved event as the values of the form that edits it (dates in Peru time; categories separated
+ * by commas).
+ */
 export const eventFormValues = <S extends string>(event: EditableEvent<S>): EventFormValues<S> => ({
     title: event.title,
     city: event.city ?? '',
@@ -316,7 +319,7 @@ export const eventFormValues = <S extends string>(event: EditableEvent<S>): Even
         includesMinors: modality.includesMinors === true,
         minAge: numberField(modality.minAge),
         maxAge: numberField(modality.maxAge),
-        // Al editar, el ID conserva la modalidad y sus inscripciones.
+        // When editing, the ID keeps the modality and its registrations.
         id: modality.id ?? '',
         price: numberField(modality.price),
         capacity: numberField(modality.capacity),
@@ -327,8 +330,8 @@ export const eventFormValues = <S extends string>(event: EditableEvent<S>): Even
 const noTimes: FormTimes = { startDay: '', startTime: '', endDay: '', endTime: '' };
 
 /**
- * Valores del formulario para duplicar un evento: los mismos datos, modalidades, categorías,
- * lugares y recorridos, sin ninguna fecha (ni del evento ni de sus modalidades).
+ * Form values to duplicate an event: the same data, modalities, categories, places and routes,
+ * without any date (neither the event's nor its modalities').
  */
 export const duplicateEventValues = <S extends string>(
     event: EditableEvent<S>,
@@ -338,7 +341,7 @@ export const duplicateEventValues = <S extends string>(
     return {
         ...values,
         times: noTimes,
-        // Sin fechas (tampoco la límite de inscripción) ni IDs: la copia es un evento nuevo.
+        // No dates (not even the registration deadline) and no IDs: the copy is a new event.
         modalities: values.modalities.map((modality) => ({
             ...modality,
             ...noTimes,

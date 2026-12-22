@@ -1,9 +1,10 @@
 /**
- * Lectura automática de la captura de un pago por Yape. Runkay no cobra: el deportista (o quien
- * compra fotos) yapea directo al organizador o al fotógrafo y sube la captura. Un OCR en el servidor
- * lee el texto; aquí se sacan los datos y se comparan con la orden. El resultado ayuda a revisar,
- * pero **nunca confirma un pago**: lo confirma siempre el organizador (o el fotógrafo) comparando el
- * código de seguridad con la notificación de su propio Yape. El texto completo no se guarda.
+ * Automatic reading of the screenshot of a Yape payment. Runkay does not collect payments: the
+ * athlete (or whoever buys photos) pays the organizer or the photographer directly with Yape and
+ * uploads the screenshot. An OCR on the server reads the text; this module extracts the data and
+ * compares it with the order. The result helps the review, but **never confirms a payment**: the
+ * organizer (or the photographer) always confirms it by comparing the security code with the
+ * notification in their own Yape. The full text is not stored.
  */
 import { fromCents, toCents } from './metrics';
 import { parseYapeDate } from './payment-proof-dates';
@@ -24,16 +25,16 @@ const MIN_CUT_WORD_LENGTH = 3;
 /** Words that must match when the holder's name has more than one. */
 const MIN_MATCHED_WORDS = 2;
 
-/** Lo que se pudo leer de la captura. Cada campo es `null` si no apareció. */
+/** What could be read from the screenshot. Each field is `null` if it did not appear. */
 export interface PaymentProofReading {
-    /** Monto en soles. */
+    /** Amount in soles. */
     amount: number | null;
-    /** Fecha y hora del pago (Yape muestra la hora de Lima, al minuto). */
+    /** Date and time of the payment (Yape shows Lima's time, to the minute). */
     paidAt: Date | null;
-    /** Destinatario tal como lo muestra Yape (suele venir recortado: «María L. Quispe»). */
+    /** Recipient as Yape shows it (it often comes cut short: «María L. Quispe»). */
     recipient: string | null;
     operationNumber: string | null;
-    /** Los 3 dígitos del código de seguridad. */
+    /** The 3 digits of the security code. */
     securityCode: string | null;
 }
 
@@ -50,7 +51,7 @@ export type PaymentProofReason =
     | 'image_reused'
     | 'security_code_missing';
 
-/** Lo que ve quien revisa, en el orden en que se muestran los motivos. */
+/** What the reviewer sees, in the order the reasons are shown. */
 export const paymentProofReasonLabels: Record<PaymentProofReason, string> = {
     amount_mismatch: 'El monto no es igual al total de la orden.',
     amount_unread: 'No se encontró el monto.',
@@ -74,13 +75,13 @@ export const paymentProofCheckLabels: Record<PaymentProofCheck, string> = {
     ilegible: 'No se pudo leer',
 };
 
-/** Sin lectura (el lector está apagado o falló): queda para revisar a mano. */
+/** No reading (the reader is off or failed): it is left for manual review. */
 export const PAYMENT_PROOF_MANUAL_LABEL = 'Revisar a mano';
 
-/** La captura se subió y la lectura todavía no termina. */
+/** The screenshot was uploaded and the reading has not finished yet. */
 export const PAYMENT_PROOF_READING_LABEL = 'Leyendo la captura…';
 
-/** La etiqueta de una orden con captura, según su lectura. */
+/** The label of an order with a screenshot, according to its reading. */
 export const paymentProofCheckLabel = (
     check: PaymentProofCheck | null,
     readAt: string | Date | null,
@@ -95,23 +96,32 @@ export const paymentProofCheckLabel = (
 export const isPaymentProofCheck = (value: unknown): value is PaymentProofCheck =>
     value === 'coincide' || value === 'revisar' || value === 'ilegible';
 
-/** Lo que se le recuerda siempre a quien confirma. */
+/** What the person who confirms is always reminded of. */
 export const SECURITY_CODE_HINT =
     'Compáralo con la notificación de tu Yape. Si es el mismo, el pago es real.';
 
-/** El paso de más que pide una orden que no coincide (o no se pudo leer) antes de confirmarla. */
+/**
+ * The extra step that an order that does not match (or could not be read) asks for before it is
+ * confirmed.
+ */
 export const PAYMENT_PROOF_DOUBLE_CHECK = 'Ya lo comprobé en mi Yape';
 
-/** Horas después de la orden en que todavía vale la fecha de la captura. */
+/** Hours after the order during which the screenshot's date is still valid. */
 export const PAYMENT_PROOF_MAX_DELAY_HOURS = 72;
 
-/** ¿Confirmar pide el paso de más? Sí si no coincide, si no se leyó o si la lectura no terminó. */
+/**
+ * Does confirming ask for the extra step? Yes if it does not match, if it was not read or if the
+ * reading has not finished.
+ */
 export const needsDoubleCheck = (check: PaymentProofCheck | null | undefined): boolean =>
     check !== 'coincide';
 
-// ── Lectura del texto ──────────────────────────────────────────────────────────────────────────
+// ── Reading the text ───────────────────────────────────────────────────────────────────────────
 
-/** Sin tildes, en minúsculas y con los espacios juntos: así se buscan las etiquetas que leyó el OCR. */
+/**
+ * Without accents, in lowercase and with runs of spaces collapsed: that is how the labels the OCR
+ * read are searched.
+ */
 const plain = (text: string) =>
     text
         .normalize('NFD')
@@ -120,7 +130,7 @@ const plain = (text: string) =>
         .replaceAll(/[ \t]+/g, ' ')
         .trim();
 
-/** «1,250.50», «1.250,50», «25,5» o «25» → soles; `null` si no es un monto. */
+/** «1,250.50», «1.250,50», «25,5» or «25» → soles; `null` if it is not an amount. */
 export const parseSolesText = (text: string): number | null => {
     const value = text.replaceAll(/\s+/g, '');
 
@@ -145,7 +155,7 @@ export const parseSolesText = (text: string): number | null => {
         : null;
 };
 
-/** Etiquetas de la pantalla de Yape que no son el nombre del destinatario. */
+/** Labels on the Yape screen that are not the recipient's name. */
 const labelWords = [
     'yapeaste',
     'yapeo',
@@ -178,11 +188,11 @@ const looksLikeName = (line: string) => {
         return false;
     }
 
-    // Un nombre: letras, espacios, puntos de las iniciales y el «…» de un recorte.
+    // A name: letters, spaces, the dots of initials and the «…» of a cut.
     return /^[a-zñ .'…-]{3,80}$/.test(value.replace(/\.{3}$/, ''));
 };
 
-// Monto: el primer «S/» con un número (a veces el OCR lee «S/.» o «S /»).
+// Amount: the first «S/» with a number (sometimes the OCR reads «S/.» or «S /»).
 const readAmount = (plainLines: readonly string[]): { amount: number | null; line: number } => {
     for (const [index, line] of plainLines.entries()) {
         const match = /s\s*\/\s*\.?\s*(\d[\d.,\s]*\d|\d)/.exec(line);
@@ -196,8 +206,8 @@ const readAmount = (plainLines: readonly string[]): { amount: number | null; lin
     return { amount: null, line: -1 };
 };
 
-// Código de seguridad: después de la etiqueta, en su línea o en una de las dos siguientes, una
-// línea con solo 3 dígitos («528», «5 2 8» o «| 5 | 2 | 8 |»). Un monto o una hora no cuentan.
+// Security code: after the label, on its line or on one of the next two, a line with only 3
+// digits («528», «5 2 8» or «| 5 | 2 | 8 |»). An amount or a time does not count.
 const readSecurityCode = (plainLines: readonly string[]): string | null => {
     const codeLabel = plainLines.findIndex((line) => /c[o0]digo\s+de\s+seguridad/.test(line));
 
@@ -224,7 +234,7 @@ const readSecurityCode = (plainLines: readonly string[]): string | null => {
     return null;
 };
 
-// Número de operación: en la línea de la etiqueta o en la siguiente.
+// Operation number: on the label's line or on the next one.
 const readOperationNumber = (plainLines: readonly string[]): string | null => {
     const operationLabel = plainLines.findIndex((line) => /operaci[o0]n/.test(line));
 
@@ -245,7 +255,7 @@ const readOperationNumber = (plainLines: readonly string[]): string | null => {
     return null;
 };
 
-// Fecha: la primera línea con un día, mes y año.
+// Date: the first line with a day, month and year.
 const readPaidAt = (plainLines: readonly string[]): Date | null => {
     for (const line of plainLines) {
         const paidAt = parseYapeDate(line);
@@ -258,7 +268,7 @@ const readPaidAt = (plainLines: readonly string[]): Date | null => {
     return null;
 };
 
-// Destinatario: la primera línea con forma de nombre después del monto (o antes, si no hay monto).
+// Recipient: the first name-like line after the amount (or before it, if there is no amount).
 const readRecipient = (lines: readonly string[], amountLine: number): string | null => {
     const start = amountLine >= 0 ? amountLine + 1 : 0;
     const recipientLine = lines.slice(start).find(looksLikeName);
@@ -272,8 +282,8 @@ const readRecipient = (lines: readonly string[], amountLine: number): string | n
 };
 
 /**
- * Saca los datos de la captura a partir del texto que leyó el OCR: la pantalla «¡Yapeaste!» de Yape
- * (y sus variantes de tema claro y oscuro, recortada o con zoom). Función pura: no guarda nada.
+ * Extracts the screenshot's data from the text the OCR read: Yape's «¡Yapeaste!» screen (and its
+ * light and dark theme variants, cropped or zoomed in). Pure function: it stores nothing.
  */
 export const parseYapeProof = (text: string): PaymentProofReading => {
     const lines = text
@@ -293,7 +303,7 @@ export const parseYapeProof = (text: string): PaymentProofReading => {
     };
 };
 
-// ── Comparación con la orden ───────────────────────────────────────────────────────────────────
+// ── Comparison with the order ──────────────────────────────────────────────────────────────────
 
 const nameTokens = (name: string) =>
     plain(name)
@@ -302,10 +312,10 @@ const nameTokens = (name: string) =>
         .filter(Boolean);
 
 /**
- * ¿El destinatario que muestra Yape es el titular? Tolerante a tildes, mayúsculas y recortes, en el
- * mismo orden que el titular: cada palabra leída es una palabra entera del titular, la inicial de una
- * («L.») o, solo la última, el comienzo de una de al menos 3 letras (el recorte: «Quisp»). Al menos
- * una palabra entera debe coincidir, y dos palabras si el titular tiene más de una.
+ * Is the recipient Yape shows the holder? Tolerant of accents, case and cuts, in the same order as
+ * the holder: each word read is a whole word of the holder, the initial of one («L.») or, for the
+ * last word only, the start of one with at least 3 letters (the cut: «Quisp»). At least one whole
+ * word must match, and two words if the holder has more than one.
  */
 export const recipientMatches = (read: string, holder: string): boolean => {
     const readTokens = nameTokens(read);
@@ -350,14 +360,14 @@ export const recipientMatches = (read: string, holder: string): boolean => {
 };
 
 export interface PaymentProofExpectation {
-    /** Total de la orden en soles. */
+    /** Total of the order in soles. */
     total: number;
-    /** Titular del Yape del perfil del organizador o del fotógrafo; `null` si no lo cargó. */
+    /** Yape holder in the organizer's or photographer's profile; `null` if not entered. */
     holder: string | null;
     orderCreatedAt: Date;
-    /** ¿Otra orden del mismo destinatario ya usó este número de operación? */
+    /** Did another order to the same recipient already use this operation number? */
     operationReused: boolean;
-    /** ¿Otra orden ya subió la misma imagen (mismo SHA-256)? */
+    /** Did another order already upload the same image (same SHA-256)? */
     imageReused: boolean;
 }
 
@@ -389,7 +399,8 @@ const dateReason = (paidAt: Date | null, orderCreatedAt: Date): PaymentProofReas
         return 'date_unread';
     }
 
-    // Yape muestra la hora al minuto: un pago en el mismo minuto de la orden no es «anterior».
+    // Yape shows the time to the minute: a payment in the same minute as the order is not
+    // "before" it.
     const created = orderCreatedAt.getTime();
     const paid = paidAt.getTime();
     const beforeOrder = paid + MILLISECONDS_PER_MINUTE <= created;
@@ -403,9 +414,9 @@ const nothingRead = (reading: PaymentProofReading): boolean =>
     reading.amount === null && reading.securityCode === null && reading.operationNumber === null;
 
 /**
- * El resultado de la lectura: `ilegible` si no se leyó ni el monto, ni el código ni la operación;
- * `coincide` solo si se comprobó todo (monto, destinatario, fecha y código) sin motivos; si no,
- * `revisar` con sus motivos.
+ * The result of the reading: `ilegible` if neither the amount, nor the code, nor the operation was
+ * read; `coincide` only if everything was checked (amount, recipient, date and code) with no
+ * reasons; otherwise `revisar` with its reasons.
  */
 export const checkPaymentProof = (
     reading: PaymentProofReading,

@@ -4,7 +4,7 @@ import { normalizeWhatsapp } from './contact';
 import type { FieldErrors, FormCheck } from './form-check';
 import { MILLISECONDS_PER_DAY } from './units';
 
-/** Tipo de documento del participante. */
+/** The participant's document type. */
 export type DocumentType = 'dni' | 'ce' | 'passport';
 
 export const documentTypeLabels: Record<DocumentType, string> = {
@@ -13,7 +13,7 @@ export const documentTypeLabels: Record<DocumentType, string> = {
     passport: 'Pasaporte',
 };
 
-/** Solo las claves propias: `in` también acepta las heredadas, como `constructor` o `toString`. */
+/** Own keys only: `in` also accepts inherited ones, such as `constructor` or `toString`. */
 export const isDocumentType = (value: unknown): value is DocumentType =>
     typeof value === 'string' && Object.hasOwn(documentTypeLabels, value);
 
@@ -23,7 +23,7 @@ const documentPatterns: Record<DocumentType, RegExp> = {
     passport: /^[A-Z0-9]{6,12}$/,
 };
 
-/** Documento sin espacios, puntos ni guiones, en mayúsculas; `null` si no cumple su formato. */
+/** The document in uppercase, without spaces, dots or hyphens; `null` if it fails its format. */
 export const normalizeDocument = (type: DocumentType, value: string): string | null => {
     const clean = value.replaceAll(/[\s.-]/g, '').toUpperCase();
 
@@ -31,8 +31,8 @@ export const normalizeDocument = (type: DocumentType, value: string): string | n
 };
 
 /**
- * Celular: peruano (9 dígitos que empiezan con 9, con o sin +51) o internacional con `+` y 8 a 15
- * dígitos. Se guarda como `+51…` o `+…`; `null` si no es válido.
+ * Mobile number: Peruvian (9 digits starting with 9, with or without +51) or international, with
+ * `+` and 8 to 15 digits. Stored as `+51…` or `+…`; `null` if it is not valid.
  */
 export const normalizePhone = (value: string): string | null => {
     const peruvian = normalizeWhatsapp(value);
@@ -46,13 +46,13 @@ export const normalizePhone = (value: string): string | null => {
     return /^\+[1-9]\d{7,14}$/.test(digits) && !digits.startsWith('+51') ? digits : null;
 };
 
-/** Datos mínimos del participante, tal como se escriben en el formulario. */
+/** The participant's minimum data, as typed in the form. */
 export interface ParticipantInput {
     fullName: string;
     documentType: string;
     documentNumber: string;
     phone: string;
-    /** `AAAA-MM-DD`. */
+    /** `YYYY-MM-DD`. */
     birthDate: string;
     emergencyContactName: string;
     emergencyContactPhone: string;
@@ -85,7 +85,7 @@ export const participantErrorMessages: Record<ParticipantField, string> = {
 const MIN_NAME_LENGTH = 2;
 const MAX_NAME_LENGTH = 120;
 
-/** `AAAA-MM-DD` is the first ten characters of an ISO date. */
+/** `YYYY-MM-DD` is the first ten characters of an ISO date. */
 const ISO_DAY_LENGTH = 10;
 
 /** Nobody registers past this age: an older birth date is a typo. */
@@ -123,7 +123,7 @@ export interface ParticipantValues {
     emergencyContactPhone: string;
 }
 
-/** Valores normalizados y errores por campo de los datos del participante. */
+/** The normalized values and the errors per field of the participant's data. */
 export const checkParticipant = (
     input: ParticipantInput,
     now: number,

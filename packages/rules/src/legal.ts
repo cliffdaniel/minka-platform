@@ -1,7 +1,8 @@
 /**
- * Textos legales y Libro de Reclamaciones: la versión vigente de los términos y la política de
- * privacidad (la aceptan el registro y la inscripción), los datos de la empresa (salen del entorno,
- * nunca del código) y la forma de un reclamo. Las aplican la API, web y mobile.
+ * Legal texts and the «Libro de Reclamaciones»: the current version of the terms and the privacy
+ * policy (accepted at sign-up and at registration), the company details (they come from the
+ * environment, never from the code) and the shape of a complaint. The API, web and mobile apply
+ * them.
  */
 import { BRAND_NAME } from './beta';
 import { isEmailAddress } from './email-address';
@@ -12,23 +13,23 @@ import type { DocumentType } from './participants';
 import { LIMA_UTC_OFFSET_MS } from './units';
 
 /**
- * Versión de los términos y condiciones y de la política de privacidad, que se aceptan juntos.
- * Cambia (con la fecha del cambio) cada vez que cambia cualquiera de los dos textos: quien aceptó
- * una versión anterior debe aceptar la nueva.
+ * Version of the terms and conditions and of the privacy policy, which are accepted together.
+ * It changes (to the date of the change) every time either text changes: whoever accepted an
+ * earlier version must accept the new one.
  */
 export const LEGAL_VERSION = '2026-12-20';
 
-/** Páginas públicas de los textos legales. */
+/** Public pages of the legal texts. */
 export const legalPaths = {
     terms: '/terminos',
     privacy: '/privacidad',
     complaints: '/libro-de-reclamaciones',
 } as const;
 
-/** Encabezado visible mientras ningún abogado haya revisado los textos. */
+/** Heading shown while no lawyer has reviewed the texts. */
 export const LEGAL_DRAFT_NOTICE = 'Borrador sujeto a revisión legal';
 
-/** Lo que dice la casilla de consentimiento; «términos» y «política» enlazan a sus páginas. */
+/** What the consent checkbox says; «términos» and «política» link to their pages. */
 export const legalConsentLabel = `Acepto los términos y condiciones y la política de privacidad de ${BRAND_NAME}.`;
 
 export const legalConsentMessages = {
@@ -37,7 +38,7 @@ export const legalConsentMessages = {
         'Los términos o la política de privacidad cambiaron. Vuelve a cargar la página y acéptalos de nuevo.',
 } as const;
 
-/** ¿La versión enviada es la vigente? `missing` si no se envió (casilla sin marcar). */
+/** Is the submitted version the current one? `missing` if none was sent (unchecked box). */
 export const legalConsentProblem = (version: unknown): keyof typeof legalConsentMessages | null => {
     if (version === undefined || version === null || version === '') {
         return 'missing';
@@ -46,22 +47,28 @@ export const legalConsentProblem = (version: unknown): keyof typeof legalConsent
     return version === LEGAL_VERSION ? null : 'outdated';
 };
 
-/** Dónde se aceptó: registro con contraseña, con red social o con el celular, activación de organizador, renovación o inscripción. */
+/**
+ * Where it was accepted: sign-up with a password, with a social network or with a mobile number,
+ * organizer activation, renewal or registration.
+ */
 export type LegalAcceptanceContext =
     'sign_up' | 'social_sign_up' | 'phone_sign_up' | 'invitation' | 'renewal' | 'registration';
 
-/** ¿La cuenta tiene que aceptar la versión vigente antes de usar el panel? El super administrador no. */
+/**
+ * Must the account accept the current version before using the panel? The super administrator
+ * does not.
+ */
 export const needsLegalAcceptance = (account: {
     role: string;
     legalVersion?: string | null;
 }): boolean => account.role !== 'super_admin' && account.legalVersion !== LEGAL_VERSION;
 
-// ── Datos de la empresa ────────────────────────────────────────────────────────────────────────
+// ── Company details ────────────────────────────────────────────────────────────────────────────
 
-/** Texto que se muestra en lugar de un dato de la empresa que falta. */
+/** Text shown in place of a missing company detail. */
 export const PENDING_LEGAL_DATA = 'POR COMPLETAR';
 
-/** Datos de la empresa que muestran los textos legales y la constancia de un reclamo. */
+/** Company details shown in the legal texts and in a complaint's receipt. */
 export interface CompanyInfo {
     legalName: string | null;
     ruc: string | null;
@@ -69,7 +76,7 @@ export interface CompanyInfo {
     privacyEmail: string | null;
 }
 
-/** Variable de entorno de cada dato. Las leen la API y la web. */
+/** Environment variable of each detail. The API and the web read them. */
 export const companyEnvNames: Record<keyof CompanyInfo, string> = {
     legalName: 'RUNKAY_COMPANY_LEGAL_NAME',
     ruc: 'RUNKAY_COMPANY_RUC',
@@ -86,7 +93,7 @@ export const companyFieldLabels: Record<keyof CompanyInfo, string> = {
 
 const companyKeys = Object.keys(companyEnvNames) as (keyof CompanyInfo)[];
 
-/** Los datos de la empresa desde el entorno; los vacíos quedan en `null`. */
+/** The company details from the environment; empty ones are left as `null`. */
 export const companyFromEnv = (env: Record<string, string | undefined>): CompanyInfo => {
     const read = (key: keyof CompanyInfo): string | null => {
         const value = readEnv(env, companyEnvNames[key])?.trim();
@@ -102,17 +109,20 @@ export const companyFromEnv = (env: Record<string, string | undefined>): Company
     };
 };
 
-/** Variables de entorno de los datos que faltan, para avisar al compilar o arrancar en producción. */
+/** Environment variables of the missing details, to warn on a production build or start. */
 export const missingCompanyEnv = (company: CompanyInfo): string[] =>
     companyKeys.filter((key) => !company[key]).map((key) => companyEnvNames[key]);
 
-/** Un dato para mostrar: el valor o «POR COMPLETAR». */
+/** A detail to show: the value or «POR COMPLETAR». */
 export const companyText = (value: string | null | undefined): string =>
     value === null || value === undefined || value === '' ? PENDING_LEGAL_DATA : value;
 
-// ── Libro de Reclamaciones ─────────────────────────────────────────────────────────────────────
+// ── «Libro de Reclamaciones» (complaints book) ─────────────────────────────────────────────────
 
-/** Reclamo: disconformidad con el servicio. Queja: malestar con la atención, sin relación con el servicio. */
+/**
+ * Claim («Reclamo»): dissatisfaction with the service. Grievance («Queja»): displeasure with the
+ * customer care, unrelated to the service.
+ */
 export type ComplaintKind = 'claim' | 'grievance';
 
 export const complaintKindLabels: Record<ComplaintKind, string> = {
@@ -133,7 +143,7 @@ export const COMPLAINT_REQUEST_MAX_LENGTH = 1000;
 export const COMPLAINT_SERVICE_MAX_LENGTH = 200;
 export const COMPLAINT_ADDRESS_MAX_LENGTH = 200;
 
-/** Datos del formulario del Libro de Reclamaciones, tal como se escriben. */
+/** The fields of the complaints book form, as they are typed. */
 export interface ComplaintInput {
     kind: string;
     fullName: string;
@@ -142,12 +152,12 @@ export interface ComplaintInput {
     address: string;
     phone: string;
     email: string;
-    /** `'1'` si quien reclama es menor de edad. */
+    /** `'1'` if the person filing the complaint is a minor. */
     minor: string;
     guardianName: string;
-    /** Qué servicio o evento motiva el reclamo. */
+    /** Which service or event the complaint is about. */
     service: string;
-    /** Monto reclamado en soles, opcional. */
+    /** Amount claimed in soles, optional. */
     amount: string;
     detail: string;
     request: string;
@@ -188,7 +198,7 @@ export const complaintErrorMessages: Record<ComplaintField, string> = {
     request: `Escribe qué pides que hagamos (de 5 a ${COMPLAINT_REQUEST_MAX_LENGTH} caracteres).`,
 };
 
-/** Un reclamo con sus datos normalizados. */
+/** A complaint with its normalized data. */
 export interface ComplaintValues {
     kind: ComplaintKind;
     fullName: string;
@@ -205,7 +215,7 @@ export interface ComplaintValues {
     request: string;
 }
 
-/** El correo en minúsculas, o `null` si no tiene la forma `nombre@dominio.algo`. */
+/** The email in lowercase, or `null` if it does not have the form `name@domain.tld`. */
 const complaintEmail = (value: string): string | null => {
     const email = value.trim().toLowerCase();
 
@@ -250,7 +260,7 @@ const parseAmount = (value: string): number | null | undefined => {
     return Number(text);
 };
 
-/** A complaint read from its form: each field normalized, `null` (or `undefined`) when not valid. */
+/** A complaint read from its form: each field normalized, `null` (or `undefined`) if not valid. */
 interface ComplaintFields {
     kind: ComplaintKind | null;
     fullName: string;
@@ -333,7 +343,7 @@ const complaintValues = (fields: ComplaintFields): ComplaintValues => ({
     request: fields.request,
 });
 
-/** Valores normalizados y errores por campo de un reclamo. */
+/** The normalized values and the errors per field of a complaint. */
 export const checkComplaint = (
     input: ComplaintInput,
 ): FormCheck<ComplaintInput, ComplaintValues> => {
@@ -342,7 +352,10 @@ export const checkComplaint = (
     return { errors: complaintErrors(fields), values: complaintValues(fields) };
 };
 
-/** Código visible de un reclamo: `LR-2026-000012` (año de registro en hora de Perú y correlativo). */
+/**
+ * Visible code of a complaint: `LR-2026-000012` (the year it was filed, in Peru time, and a
+ * sequence number).
+ */
 export const complaintCode = (number: number, createdAt: Date | string): string => {
     const time = (createdAt instanceof Date ? createdAt : new Date(createdAt)).getTime();
     const year = new Date(time + LIMA_UTC_OFFSET_MS).getUTCFullYear();

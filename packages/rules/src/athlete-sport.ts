@@ -8,18 +8,18 @@ import { MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units';
 export interface DisciplineInput {
     discipline: string;
     level: string;
-    /** Nombre de la disciplina si es «Otra». */
+    /** Name of the discipline when it is «Otra». */
     name?: string;
 }
 
 export interface PersonalBestInput {
     id?: string;
     discipline: string;
-    /** Por ejemplo «10K», «21 km», «1500 m». */
+    /** For example «10K», «21 km», «1500 m». */
     distance: string;
-    /** `h:mm:ss` o `mm:ss`. */
+    /** `h:mm:ss` or `mm:ss`. */
     time: string;
-    /** `AAAA-MM-DD`. */
+    /** `YYYY-MM-DD`. */
     date: string;
     eventName?: string;
     url?: string;
@@ -35,7 +35,7 @@ export interface PersonalBestValue {
     id: string;
     discipline: AthleteDiscipline;
     distance: string;
-    /** Segundos. */
+    /** Seconds. */
     seconds: number;
     date: string;
     eventName?: string;
@@ -53,7 +53,7 @@ const DURATION_PART_BASE = SECONDS_PER_MINUTE;
 /** Minutes and seconds are always written with two digits. */
 const CLOCK_DIGITS = 2;
 
-/** `h:mm:ss`, `mm:ss` o `ss` → segundos; `null` si no es un tiempo válido (menos de 100 horas). */
+/** `h:mm:ss`, `mm:ss` or `ss` → seconds; `null` if it is not a valid time (under 100 hours). */
 export const parseDuration = (value: string): number | null => {
     const parts = value.trim().split(':');
 
@@ -76,7 +76,7 @@ export const parseDuration = (value: string): number | null => {
     return seconds > 0 ? seconds : null;
 };
 
-/** Segundos → `h:mm:ss` (o `mm:ss` si es menos de una hora). */
+/** Seconds → `h:mm:ss` (or `mm:ss` when it is under an hour). */
 export const formatDuration = (seconds: number): string => {
     const total = Math.round(seconds);
     const h = Math.floor(total / SECONDS_PER_HOUR);

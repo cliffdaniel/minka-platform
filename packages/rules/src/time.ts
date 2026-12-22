@@ -1,6 +1,6 @@
 /**
- * Tiempo relativo en español, con textos propios: Hermes (React Native) no garantiza
- * `Intl.RelativeTimeFormat` en Android.
+ * Relative time in Spanish, with our own texts: Hermes (React Native) does not guarantee
+ * `Intl.RelativeTimeFormat` on Android.
  */
 import {
     DAYS_PER_WEEK,
@@ -10,16 +10,21 @@ import {
     MILLISECONDS_PER_MINUTE,
 } from './units';
 
-/** Approximate days in a month and a year for «hace 3 meses» and «hace 1 año» (not calendar ones). */
+/**
+ * Approximate days in a month and a year for «hace 3 meses» and «hace 1 año» (not calendar ones).
+ */
 const DAYS_PER_MONTH = 30;
 const DAYS_PER_YEAR = 365;
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
-/** Día calendario de Lima (UTC−5, sin horario de verano) como número de días desde 1970. */
+/** Lima calendar day (UTC−5, no daylight saving time) as a number of days since 1970. */
 const limaDay = (time: number) => Math.floor((time + LIMA_UTC_OFFSET_MS) / MILLISECONDS_PER_DAY);
 
-/** «hace un momento», «hace 5 min», «hace 3 h», «ayer», «hace 4 días», «hace 2 semanas», «hace 3 meses», «hace 1 año». */
+/**
+ * «hace un momento», «hace 5 min», «hace 3 h», «ayer», «hace 4 días», «hace 2 semanas»,
+ * «hace 3 meses», «hace 1 año».
+ */
 export const timeAgo = (at: string | number, now: number): string => {
     const time = typeof at === 'number' ? at : Date.parse(at);
 
@@ -62,7 +67,9 @@ export const timeAgo = (at: string | number, now: number): string => {
     return `hace ${plural(Math.floor(days / DAYS_PER_YEAR), 'año', 'años')}`;
 };
 
-/** Días calendario de Lima hasta una fecha: «Hoy», «Mañana», «En 12 días»; «Ya pasó» si es anterior. */
+/**
+ * Lima calendar days until a date: «Hoy», «Mañana», «En 12 días»; «Ya pasó» if it is in the past.
+ */
 export const daysUntil = (at: string | number, now: number): string => {
     const time = typeof at === 'number' ? at : Date.parse(at);
 

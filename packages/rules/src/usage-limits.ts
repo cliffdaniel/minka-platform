@@ -1,8 +1,8 @@
 /**
- * Topes de gasto de los servicios que paga Runkay: los códigos por WhatsApp (Meta cobra cada uno) y
- * las imágenes que analiza la búsqueda por selfie (Rekognition cobra cada una). La API los aplica y
- * avisa al super administrador; la web muestra lo usado en el mes y el costo estimado. Los costos
- * son una estimación con la tarifa que fija cada variable, no lo que factura el proveedor.
+ * Spending caps for the services Runkay pays for: the WhatsApp codes (Meta charges for each one)
+ * and the images the selfie search analyzes (Rekognition charges for each one). The API applies
+ * them and warns the super administrator; the web shows the month's usage and the estimated cost.
+ * The costs are an estimate at the rate each variable sets, not what the provider bills.
  */
 import { readEnv } from './env';
 import { fromCents, limaDay, limaMonthKey, toCents } from './metrics';
@@ -14,7 +14,7 @@ const COST_DECIMALS = 2;
 /** The super administrator is warned at 80 % of the selfie search cap. */
 const FACE_IMAGE_WARNING_PERCENT = 80;
 
-/** Un entero mayor que cero del entorno, o `fallback` si falta o no es válido. */
+/** An integer greater than zero from the environment, or `fallback` when missing or invalid. */
 export const positiveIntegerFromEnv = (
     env: Record<string, string | undefined>,
     key: string,
@@ -31,7 +31,10 @@ export const positiveIntegerFromEnv = (
     return value > 0 ? value : fallback;
 };
 
-/** Un monto de cero o más, con hasta cuatro decimales, del entorno; `fallback` si falta o no es válido. */
+/**
+ * An amount of zero or more, with up to four decimals, from the environment; `fallback` when
+ * missing or invalid.
+ */
 export const unitCostFromEnv = (
     env: Record<string, string | undefined>,
     key: string,
@@ -46,7 +49,10 @@ export const unitCostFromEnv = (
     return Number(text);
 };
 
-/** Por qué el valor del entorno no sirve como tope (para avisar al arrancar en producción); `null` si sirve o falta. */
+/**
+ * Why the environment value does not work as a cap (to warn at startup in production); `null` when
+ * it works or is missing.
+ */
 export const positiveIntegerProblem = (key: string, value: string | undefined): string | null => {
     const text = value?.trim();
 
@@ -59,7 +65,7 @@ export const positiveIntegerProblem = (key: string, value: string | undefined): 
         : `${key}: debe ser un número entero mayor que cero.`;
 };
 
-/** Por qué el valor del entorno no sirve como costo unitario; `null` si sirve o falta. */
+/** Why the environment value does not work as a unit cost; `null` when it works or is missing. */
 export const unitCostProblem = (key: string, value: string | undefined): string | null => {
     const text = value?.trim().replace(',', '.');
 
@@ -72,29 +78,31 @@ export const unitCostProblem = (key: string, value: string | undefined): string 
         : `${key}: debe ser un monto de cero o más, con punto decimal (por ejemplo 0.10).`;
 };
 
-/** Costo estimado de `count` unidades, redondeado al céntimo. */
+/** Estimated cost of `count` units, rounded to the cent. */
 export const estimatedCost = (count: number, unitCost: number): number =>
     fromCents(toCents(count * unitCost));
 
-/** «S/ 12,30» o «US$ 4,25»: un costo estimado con dos decimales y coma, como se escribe en el Perú. */
+/**
+ * «S/ 12,30» or «US$ 4,25»: an estimated cost with two decimals and a comma, as written in Peru.
+ */
 export const costLabel = (amount: number, currency: 'PEN' | 'USD'): string =>
     `${currency === 'PEN' ? 'S/' : 'US$'} ${amount.toFixed(COST_DECIMALS).replace('.', ',')}`;
 
-/** El día de Lima con el que se cuenta el tope diario. */
+/** The Lima day the daily cap is counted by. */
 export const usageDay = (at: Date | number | string): string => limaDay(at);
 
-/** El mes de Lima con el que se cuenta el tope mensual y las métricas. */
+/** The Lima month the monthly cap and the metrics are counted by. */
 export const usageMonth = (at: Date | number | string): string => limaMonthKey(at);
 
-// ── Códigos por WhatsApp ───────────────────────────────────────────────────────────────────────
+// ── WhatsApp codes ────────────────────────────────────────────────────────────────────────────
 
 export const PHONE_CODE_DAILY_LIMIT_ENV = 'RUNKAY_PHONE_CODE_DAILY_LIMIT';
 export const PHONE_CODE_COST_ENV = 'RUNKAY_PHONE_CODE_COST_PEN';
 
-/** Códigos por día, en total, para todo Runkay (decisión del dueño del 2026-12-17). */
+/** Codes per day, in total, for all of Runkay (owner's decision, 2026-12-17). */
 export const DEFAULT_PHONE_CODE_DAILY_LIMIT = 300;
 
-/** Tarifa de Meta por código de autenticación en el Perú desde el 1 de octubre de 2026, en soles (aproximada). */
+/** Meta's rate per authentication code in Peru since October 1, 2026, in soles (approximate). */
 export const DEFAULT_PHONE_CODE_COST_PEN = 0.1;
 
 export const phoneCodeDailyLimit = (env: Record<string, string | undefined>): number =>
@@ -103,10 +111,10 @@ export const phoneCodeDailyLimit = (env: Record<string, string | undefined>): nu
 export const phoneCodeCostPen = (env: Record<string, string | undefined>): number =>
     unitCostFromEnv(env, PHONE_CODE_COST_ENV, DEFAULT_PHONE_CODE_COST_PEN);
 
-/** ¿Se puede enviar otro código hoy? `sentToday` cuenta los que ya salieron. */
+/** Can another code be sent today? `sentToday` counts the ones already sent. */
 export const phoneCodeQuotaLeft = (sentToday: number, limit: number): boolean => sentToday < limit;
 
-/** El aviso al super administrador cuando se llega al tope (una vez por día). */
+/** The alert to the super administrator when the cap is reached (once a day). */
 export const phoneCodeLimitAlert = (
     limit: number,
     day: string,
@@ -115,18 +123,18 @@ export const phoneCodeLimitAlert = (
     body: `Hoy (${day}) ya se enviaron ${limit} códigos, el tope de ${PHONE_CODE_DAILY_LIMIT_ENV}. Hasta mañana, quien quiera entrar con su celular verá que debe usar su correo o Google.`,
 });
 
-// ── Imágenes de la búsqueda por selfie ────────────────────────────────────────────────────────
+// ── Selfie search images ──────────────────────────────────────────────────────────────────────
 
 export const FACE_IMAGE_MONTHLY_LIMIT_ENV = 'RUNKAY_FACE_MONTHLY_IMAGE_LIMIT';
 export const FACE_IMAGE_COST_ENV = 'RUNKAY_FACE_COST_USD';
 
 /**
- * Imágenes por mes calendario de Lima, en total para todo Runkay: cada foto analizada y cada selfie
- * buscada es una imagen para Rekognition (decisión del dueño del 2026-12-17).
+ * Images per Lima calendar month, in total for all of Runkay: each analyzed photo and each searched
+ * selfie is one image for Rekognition (owner's decision, 2026-12-17).
  */
 export const DEFAULT_FACE_IMAGE_MONTHLY_LIMIT = 5000;
 
-/** Tarifa de Rekognition por imagen (primer millón de imágenes del mes), en dólares (aproximada). */
+/** Rekognition's rate per image (first million images of the month), in dollars (approximate). */
 export const DEFAULT_FACE_IMAGE_COST_USD = 0.001;
 
 export const faceImageMonthlyLimit = (env: Record<string, string | undefined>): number =>
@@ -135,15 +143,15 @@ export const faceImageMonthlyLimit = (env: Record<string, string | undefined>): 
 export const faceImageCostUsd = (env: Record<string, string | undefined>): number =>
     unitCostFromEnv(env, FACE_IMAGE_COST_ENV, DEFAULT_FACE_IMAGE_COST_USD);
 
-/** ¿Quedan imágenes este mes? `usedThisMonth` cuenta las ya usadas. */
+/** Are there images left this month? `usedThisMonth` counts the ones already used. */
 export const faceImagesLeft = (usedThisMonth: number, limit: number): number =>
     Math.max(limit - usedThisMonth, 0);
 
-/** Avisos al super administrador: al 80 % del tope y al llegar a él, una vez por mes cada uno. */
+/** Alerts to the super administrator: at 80 % of the cap and on reaching it, each once a month. */
 export const FACE_IMAGE_ALERT_PERCENTS = [FACE_IMAGE_WARNING_PERCENT, PERCENT] as const;
 export type FaceImageAlertPercent = (typeof FACE_IMAGE_ALERT_PERCENTS)[number];
 
-/** Los avisos que se cruzan cuando el uso del mes pasa de `before` a `after` imágenes. */
+/** The alerts crossed when the month's usage goes from `before` to `after` images. */
 export const faceImageAlertsCrossed = (
     before: number,
     after: number,
@@ -153,7 +161,7 @@ export const faceImageAlertsCrossed = (
         (percent) => before * PERCENT < limit * percent && after * PERCENT >= limit * percent,
     );
 
-/** El aviso de un umbral; `key` lo hace único en el mes. */
+/** The alert for one threshold; `key` makes it unique within the month. */
 export const faceImageLimitAlert = (
     percent: FaceImageAlertPercent,
     limit: number,
@@ -176,7 +184,9 @@ export const faceImageLimitAlert = (
 export const WHATSAPP_NOTICE_DAILY_LIMIT_ENV = 'RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT';
 export const WHATSAPP_NOTICE_COST_ENV = 'RUNKAY_WHATSAPP_NOTICE_COST_PEN';
 
-/** Notices per Lima day for all of Runkay, separate from the sign-in code cap (owner, 2026-12-17). */
+/**
+ * Notices per Lima day for all of Runkay, separate from the sign-in code cap (owner, 2026-12-17).
+ */
 export const DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT = 200;
 
 /** Meta's approximate rate per utility message in Perú, in soles. */

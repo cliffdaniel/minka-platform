@@ -1,7 +1,7 @@
 /**
- * Resultados (demo del deportista, fase 6): oficiales por CSV del organizador, vinculados por
- * dorsal o documento, y autodeclarados por el deportista con evidencia (siempre «no oficial»).
- * En listas públicas, los menores aparecen con iniciales.
+ * Results (athlete demo, phase 6): official ones from the organizer's CSV, linked by bib or
+ * document, and self-reported ones from the athlete with evidence (always «no oficial»). In public
+ * lists, minors appear with their initials.
  */
 import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
 import { BYTES_PER_MEGABYTE } from './file-sizes';
@@ -30,11 +30,11 @@ export const resultSourceLabels: Record<ResultSource, string> = {
 };
 
 export const RESULTS_CSV_MAX_ROWS = 5000;
-/** Largo máximo del documento en una fila del CSV (la columna guarda 20). */
+/** Longest document in a CSV row (the column holds 20). */
 export const RESULTS_DOCUMENT_MAX_LENGTH = 20;
-/** Límite en caracteres (≈ bytes para un CSV de texto común). */
+/** Limit in characters (≈ bytes for a plain-text CSV). */
 export const RESULTS_CSV_MAX_BYTES = BYTES_PER_MEGABYTE;
-/** Largo máximo del club o equipo de una fila (la columna guarda 80). */
+/** Longest club or team in a row (the column holds 80). */
 export const RESULTS_CLUB_MAX_LENGTH = 80;
 /** Longest full name kept from a row; a longer one is cut. */
 export const RESULTS_FULL_NAME_MAX_LENGTH = 120;
@@ -59,11 +59,17 @@ const RESULT_SEX: Record<string, ResultSex> = {
     varones: 'male',
 };
 
-/** «F», «Femenino», «Damas» → `female`; «M», «Masculino», «Varones» → `male`; anything else → `null`. */
+/**
+ * «F», «Femenino», «Damas» → `female`; «M», «Masculino», «Varones» → `male`; anything else →
+ * `null`.
+ */
 export const parseResultSex = (value: string | null | undefined): ResultSex | null =>
     RESULT_SEX[csvHeaderKey(value ?? '')] ?? null;
 
-/** Tiempo escrito como `h:mm:ss` (hasta 99 h), `mm:ss` o con décimas (`1:02:03.4`); en milisegundos, o `null`. */
+/**
+ * A time written as `h:mm:ss` (up to 99 h), `mm:ss` or with tenths (`1:02:03.4`); in milliseconds,
+ * or `null`.
+ */
 export const parseRaceTime = (value: string | null | undefined): number | null => {
     const text = (value ?? '').trim().replace(',', '.');
     const match = /^(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(text);
@@ -86,7 +92,7 @@ export const parseRaceTime = (value: string | null | undefined): number | null =
 /** Minutes or seconds of a clock, with their leading zero: `5` → `05`. */
 const clockField = (value: number): string => String(value).padStart(CLOCK_FIELD_DIGITS, '0');
 
-/** `1:02:03` o `42:10` (con décimas si las tiene). */
+/** `1:02:03` or `42:10` (with tenths when it has them). */
 export const formatRaceTime = (ms: number): string => {
     const totalSeconds = Math.floor(ms / MILLISECONDS_PER_SECOND);
     const hours = Math.floor(totalSeconds / SECONDS_PER_HOUR);
@@ -101,7 +107,7 @@ export const formatRaceTime = (ms: number): string => {
     return tenths ? `${clock}.${tenths}` : clock;
 };
 
-/** Nombre de un menor en listas públicas: solo iniciales («Mateo Mendoza» → «M. M.»). */
+/** A minor's name in public lists: initials only («Mateo Mendoza» → «M. M.»). */
 export const publicInitials = (fullName: string): string =>
     fullName
         .trim()
@@ -195,7 +201,9 @@ interface ResultsHeader {
     columns: ResultsColumns;
 }
 
-/** The first non-blank line, read as the header: it must name the time and the bib or the document. */
+/**
+ * The first non-blank line, read as the header: it must name the time and the bib or the document.
+ */
 const readResultsHeader = (lines: readonly string[]): ResultsHeader | { error: string } => {
     const index = lines.findIndex((line) => line.trim());
 
@@ -307,7 +315,7 @@ const parseResultsRow = (
     };
 };
 
-/** Lee el CSV del organizador: filas válidas y, aparte, los problemas por línea. */
+/** Reads the organizer's CSV: valid rows and, separately, the problems by line. */
 export const parseResultsCsv = (
     text: string,
 ): { rows: ResultsCsvRow[]; problems: ResultsCsvProblem[] } | { error: string } => {
@@ -348,7 +356,7 @@ export const parseResultsCsv = (
     return { rows, problems };
 };
 
-/** Evidencia de un tiempo autodeclarado: enlace https a una actividad de Strava o Garmin Connect. */
+/** Evidence for a self-reported time: an https link to a Strava or Garmin Connect activity. */
 export const normalizeEvidenceUrl = (value: string | null | undefined): string | null => {
     const text = (value ?? '').trim();
 
@@ -370,7 +378,7 @@ export const normalizeEvidenceUrl = (value: string | null | undefined): string |
         : null;
 };
 
-/** Clasificación comunitaria: solo quienes aportaron tiempo, del más rápido al más lento. */
+/** Community standings: only those who submitted a time, from fastest to slowest. */
 export const communityRanking = <T extends { timeMs: number }>(
     results: readonly T[],
 ): (T & { position: number })[] =>

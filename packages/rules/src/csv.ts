@@ -1,9 +1,9 @@
 /**
- * Lectura de los CSV que sube el organizador (resultados, dorsales): separador `,` o `;` (el de
- * Excel en español), comillas dobles y encabezados sin tildes, mayúsculas ni espacios.
+ * Reading the CSV files the organizer uploads (results, bibs): `,` or `;` as separator (the one
+ * Excel uses in Spanish), double quotes, and headers read without accents, capitals or spaces.
  */
 
-/** El encabezado como clave: «Posición categoría» → `posicioncategoria`. */
+/** The header as a key: «Posición categoría» → `posicioncategoria`. */
 export const csvHeaderKey = (cell: string): string =>
     cell
         .normalize('NFD')
@@ -11,11 +11,11 @@ export const csvHeaderKey = (cell: string): string =>
         .toLowerCase()
         .replaceAll(/[^a-z]/g, '');
 
-/** `;` si la fila de encabezados tiene más puntos y comas que comas. */
+/** `;` if the header row has more semicolons than commas. */
 export const csvSeparator = (header: string): ';' | ',' =>
     (header.match(/;/g)?.length ?? 0) > (header.match(/,/g)?.length ?? 0) ? ';' : ',';
 
-/** Una línea de CSV con comillas dobles. */
+/** One CSV line, with double quotes. */
 export const splitCsvLine = (line: string, separator: string): string[] => {
     const cells: string[] = [];
     let current = '';

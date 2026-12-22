@@ -40,7 +40,9 @@ const categorySex = (text: string): CategoryRule['sex'] => {
     return undefined;
 };
 
-/** The ages of a category without a range: «60+», «Mayores de 40», «Sub-12», «Hasta 10», «Infantil». */
+/**
+ * The ages of a category without a range: «60+», «Mayores de 40», «Sub-12», «Hasta 10», «Infantil».
+ */
 const openAges = (text: string): Pick<CategoryRule, 'minAge' | 'maxAge'> => {
     const ages: Pick<CategoryRule, 'minAge' | 'maxAge'> = {};
     const plus = PLUS.exec(text) ?? OVER.exec(text);
@@ -68,7 +70,9 @@ const openAges = (text: string): Pick<CategoryRule, 'minAge' | 'maxAge'> => {
     return ages;
 };
 
-/** Edad y sexo que se leen del nombre de una categoría: «Juvenil 16-19», «Máster 60+», «Sub-12», «Damas». */
+/**
+ * Age and sex read from a category's name: «Juvenil 16-19», «Máster 60+», «Sub-12», «Damas».
+ */
 export const categoryRule = (category: string): CategoryRule => {
     const text = plain(category);
     const rule: CategoryRule = {};
@@ -104,7 +108,7 @@ export const categoryFits = (
         return false;
     }
 
-    // Con «prefiero no decir» no se le ofrece una categoría de un sexo: el organizador la ubica después.
+    // With «Prefiero no decir» no single-sex category is offered: the organizer places them later.
     if (rule.sex && person.sex !== rule.sex) {
         return false;
     }
@@ -124,7 +128,10 @@ export interface EligibilityModality {
 const isMinorAgeLimit = (age: number | null | undefined): boolean =>
     age !== undefined && age !== null && age < ADULT_AGE;
 
-/** ¿La modalidad admite menores de 18? Si lo declara, si su rango de edad lo incluye o si sus categorías lo parecen. */
+/**
+ * Whether the modality admits minors under 18: when it says so, when its age range includes them or
+ * when its categories look like it.
+ */
 export const modalityAdmitsMinors = (modality: EligibilityModality): boolean =>
     modality.includesMinors === true ||
     isMinorAgeLimit(modality.minAge) ||
@@ -173,8 +180,8 @@ const eligibilityDate = (modality: EligibilityModality, eventDate: string | Date
         : modality.date;
 
 /**
- * Si una persona puede inscribirse en una modalidad, con su edad **al día de la modalidad** (o del
- * evento) y las categorías que le corresponden. La API lo vuelve a revisar al inscribir.
+ * Whether a person can register for a modality, with their age **on the day of the modality** (or
+ * of the event) and the categories that fit them. The API checks it again at registration.
  */
 export const modalityEligibility = (
     modality: EligibilityModality,
@@ -204,7 +211,7 @@ export const modalityEligibility = (
     return { eligible: true, age, minor: age < ADULT_AGE, categories };
 };
 
-/** Edad mínima y máxima de una modalidad, como las escribe el organizador (vacías = sin límite). */
+/** A modality's minimum and maximum age, as the organizer writes them (empty = no limit). */
 export const modalityAgeProblem = (
     minAge: number | null | undefined,
     maxAge: number | null | undefined,
@@ -231,7 +238,7 @@ export const modalityAgeProblem = (
     return null;
 };
 
-/** Texto corto de la edad de una modalidad: «De 6 a 12 años», «Desde 18 años». */
+/** Short text for a modality's age: «De 6 a 12 años», «Desde 18 años». */
 export const modalityAgeLabel = (
     minAge: number | null | undefined,
     maxAge: number | null | undefined,

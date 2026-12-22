@@ -48,7 +48,7 @@ describe('modality sales', () => {
             /dos decimales/,
         );
 
-        // Precios comunes que en coma flotante no dan exacto por 100.
+        // Common prices that floating point does not multiply by 100 exactly.
         for (const price of [19.99, 4.35, 0.29, 0.07, 80.15, 1.13]) {
             assert.equal(modalitySalesProblem({ name: '10K', price }, event.date), null);
         }
@@ -113,7 +113,8 @@ describe('modality sales', () => {
             'not_open',
         );
 
-        // An event that registers on its official site is closed in Runkay whatever its modalities say.
+        // An event that registers on its official site is closed in Runkay whatever its
+        // modalities say.
         assert.equal(
             registrationClosedReason({
                 event: { ...event, externalRegistration: true },

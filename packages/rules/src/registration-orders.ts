@@ -1,7 +1,7 @@
 /**
- * Orden de inscripción: una o varias inscripciones (yo, mis hijos) que paga una cuenta, con un
- * total. En la demo se paga por Yape directo al organizador: quien paga sube la captura y el
- * organizador la confirma o la rechaza con un motivo.
+ * Registration order: one or more registrations (me, my children) paid by one account, with a
+ * total. In the demo, payment goes by Yape directly to the organizer: the payer uploads the Yape
+ * screenshot (payment proof) and the organizer confirms it or rejects it with a reason.
  */
 import { BYTES_PER_MEGABYTE } from './file-sizes';
 import { isJpeg, isWebp, looksLikePng } from './image-signatures';
@@ -25,15 +25,15 @@ export const registrationOrderStatusLabels: Record<RegistrationOrderStatus, stri
     cancelled: 'Cancelada',
 };
 
-/** Una orden gratis queda pagada al instante; con total, espera la captura del pago. */
+/** A free order is paid at once; with a total, it waits for the payment screenshot. */
 export const initialOrderStatus = (total: number): RegistrationOrderStatus =>
     total === 0 ? 'confirmed' : 'pending_payment';
 
-/** ¿Se puede subir (o volver a subir) la captura? */
+/** Can the screenshot be uploaded (or uploaded again)? */
 export const canUploadPaymentProof = (status: RegistrationOrderStatus): boolean =>
     status === 'pending_payment' || status === 'rejected';
 
-/** ¿El organizador puede revisar la orden? Solo con la captura subida. */
+/** Can the organizer review the order? Only once the screenshot is uploaded. */
 export const canReviewPayment = (status: RegistrationOrderStatus): boolean =>
     status === 'in_review';
 
@@ -44,7 +44,7 @@ export type PaymentProofType = (typeof PAYMENT_PROOF_TYPES)[number];
 export const isPaymentProofType = (value: unknown): value is PaymentProofType =>
     typeof value === 'string' && (PAYMENT_PROOF_TYPES as readonly string[]).includes(value);
 
-/** Tipo real por los primeros bytes (no por la extensión ni por lo que diga el navegador). */
+/** The real type from the first bytes (not from the extension or from what the browser says). */
 export const sniffPaymentProofType = (bytes: Uint8Array): PaymentProofType | null => {
     if (isJpeg(bytes)) {
         return 'image/jpeg';
@@ -71,7 +71,7 @@ export const paymentProofMessages = {
     review: 'Solo se revisa una orden con la captura subida.',
 } as const;
 
-/** Número de operación opcional del Yape: sin espacios; `null` si está vacío; `false` si no es válido. */
+/** Optional Yape operation number: without spaces; `null` if empty; `false` if it is not valid. */
 export const normalizeOperationNumber = (
     value: string | null | undefined,
 ): string | null | false => {
@@ -84,7 +84,7 @@ export const normalizeOperationNumber = (
     return /^[A-Za-z0-9-]{4,20}$/.test(text) ? text.toUpperCase() : false;
 };
 
-/** Motivo del rechazo: texto de 5 a 300 caracteres; `null` si no es válido. */
+/** Rejection reason: text of 5 to 300 characters; `null` if it is not valid. */
 export const normalizeRejectionReason = (value: string | null | undefined): string | null => {
     const text = (value ?? '').trim().replaceAll(/\s+/g, ' ');
 
@@ -93,13 +93,13 @@ export const normalizeRejectionReason = (value: string | null | undefined): stri
         : null;
 };
 
-/** Total de la orden en soles, sumado en céntimos para no arrastrar decimales. */
+/** The order total in soles, added in céntimos so no decimal errors carry over. */
 export const orderTotal = (amounts: readonly number[]): number => sumSoles(amounts);
 
 /**
- * Lo que se muestra de una inscripción según el estado de su orden: «Pago en revisión» manda sobre «Pendiente».
- * `registrationStatus` is the registration's `RegistrationStatus` (`pending`, `confirmed` or
- * `cancelled`); any other text counts as pending.
+ * What is shown for a registration based on its order's status: «Pago en revisión» takes
+ * precedence over «Pendiente». `registrationStatus` is the registration's `RegistrationStatus`
+ * (`pending`, `confirmed` or `cancelled`); any other text counts as pending.
  */
 export const registrationDisplayStatus = (
     registrationStatus: string,

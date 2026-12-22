@@ -1,7 +1,7 @@
 /**
- * Contraseña de una cuenta: las mismas reglas en el registro, el alta de organizadores y el cambio
- * de contraseña, en la API y en los formularios. Se mide en caracteres (no en unidades UTF-16) y en
- * bytes UTF-8, porque bcrypt solo usa los primeros 72 bytes.
+ * An account's password: the same rules at sign-up, when organizers are added and when the password
+ * changes, in the API and in the forms. It is measured in characters (not in UTF-16 units) and in
+ * UTF-8 bytes, because bcrypt only uses the first 72 bytes.
  */
 export const PASSWORD_MIN_LENGTH = 12;
 export const PASSWORD_MAX_BYTES = 72;
@@ -31,7 +31,7 @@ const utf8Bytes = (value: string): number => {
 /** Length in characters (code points), not in UTF-16 units. */
 const characterCount = (value: string): number => Array.from(value).length;
 
-/** Qué le falta a una contraseña nueva, o `null` si cumple. */
+/** What a new password is missing, or `null` if it meets the rule. */
 export const passwordProblem = (password: string): string | null => {
     if (characterCount(password) < PASSWORD_MIN_LENGTH) {
         return `La contraseña debe tener al menos ${PASSWORD_MIN_LENGTH} caracteres.`;
@@ -47,13 +47,13 @@ export const passwordProblem = (password: string): string | null => {
 /** The step of the strength bar for a password that has half the minimum length or more. */
 const ALMOST_READY_SHARE = 0.5;
 
-/** Tramos de la barra de seguridad de la contraseña en el registro (0 = vacía, 3 = cumple la regla). */
+/** Steps of the password strength bar at sign-up (0 = empty, 3 = meets the rule). */
 export type PasswordStrength = 0 | 1 | 2 | 3;
 
 /**
- * Cuánto le falta a una contraseña nueva para cumplir `passwordProblem`, para la barra de 3 tramos
- * y la ayuda debajo del campo. Solo mide la regla real (largo en caracteres y en bytes): no exige
- * símbolos ni mayúsculas que la API no pide.
+ * How far a new password is from passing `passwordProblem`, for the 3-step bar and the hint below
+ * the field. It only measures the real rule (length in characters and in bytes): it does not
+ * require symbols or uppercase letters that the API does not ask for.
  */
 export const passwordStrength = (password: string): { level: PasswordStrength; hint: string } => {
     const length = characterCount(password);

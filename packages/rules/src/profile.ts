@@ -1,4 +1,4 @@
-/** Lo que se recomienda completar para que el perfil se vea bien en la página pública. */
+/** What we recommend completing so the profile looks good on the public page. */
 export type MissingProfilePart = 'description' | 'city' | 'logo' | 'contact';
 
 export const missingProfileParts = (profile: {

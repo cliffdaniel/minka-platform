@@ -11,7 +11,8 @@ import {
     recipientMatches,
 } from './payment-proofs';
 
-// Textos como los que lee el OCR de la pantalla «¡Yapeaste!». Son inventados: nunca capturas reales.
+// Texts like the ones the OCR reads from the «¡Yapeaste!» screen. They are made up: never real
+// screenshots.
 const lightTheme = `
 ¡Yapeaste!
 S/ 120
@@ -60,7 +61,7 @@ describe('parseYapeProof', () => {
         assert.equal(reading.recipient, 'María L. Quispe H.');
         assert.equal(reading.securityCode, '528');
         assert.equal(reading.operationNumber, '03456789');
-        // 10:35 en Lima es 15:35 UTC.
+        // 10:35 in Lima is 15:35 UTC.
         assert.equal(reading.paidAt?.toISOString(), '2026-12-17T15:35:00.000Z');
     });
 
@@ -208,7 +209,7 @@ describe('checkPaymentProof', () => {
     it('checks the date: not before the order, not 72 hours after', () => {
         const reading = parseYapeProof(lightTheme);
 
-        // Pagado en el mismo minuto en que se creó la orden: vale.
+        // Paid in the same minute the order was created: it is valid.
         assert.equal(
             checkPaymentProof(reading, {
                 ...expected,

@@ -216,7 +216,7 @@ describe('bibs from a CSV', () => {
     });
 
     it('keeps the old bib of a discarded row occupied for the others', () => {
-        // A (5) pide el 7, que tiene C y no cambia: A conserva el 5, así que B no puede tomarlo.
+        // A (5) asks for 7, which C has and does not change: A keeps 5, so B cannot take it.
         const active = [
             registration({ id: 'a', documentNumber: '1', modalityName: '10K', bib: '5' }),
             registration({ id: 'b', documentNumber: '2', modalityName: '10K' }),

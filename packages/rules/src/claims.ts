@@ -1,7 +1,8 @@
 /**
- * Perfiles sin cuenta que pasan a una cuenta (demo del deportista, fase 3b y traspaso al cumplir
- * 18): la persona adulta que otro inscribió reclama su inscripción, y el menor que cumplió 18
- * recibe su perfil e historial. En los dos casos llega un enlace de un solo uso a su correo.
+ * Profiles without an account that move to an account (athlete demo, phase 3b, and the handover on
+ * turning 18): the adult someone else registered claims their registration, and the minor who
+ * turned 18 receives their profile and history. In both cases a single-use link arrives at their
+ * e-mail.
  */
 import { athleteProfileMessages } from './athlete-profile';
 import type { AthleteProfileInput, AthleteProfileValues } from './athlete-profile';
@@ -9,19 +10,19 @@ import { checkAthleteProfile } from './athlete-profile-check';
 import { EMAIL_MAX_LENGTH } from './email-address';
 import type { FieldErrors } from './form-check';
 
-/** Cuánto vale el enlace para reclamar un perfil: 30 días. */
+/** How long the link to claim a profile lasts: 30 days. */
 export const PROFILE_CLAIM_TTL_DAYS = 30;
 
-/** Página donde se reclama el perfil (`?token=`). */
+/** Page where the profile is claimed (`?token=`). */
 export const PROFILE_CLAIM_PATH = '/reclamar';
 
-/** `registration`: otra persona adulta inscrita por alguien; `coming_of_age`: un menor que cumplió 18. */
+/** `registration`: another adult registered by someone; `coming_of_age`: a minor who turned 18. */
 export type ProfileClaimKind = 'registration' | 'coming_of_age';
 
 export const isProfileClaimKind = (value: unknown): value is ProfileClaimKind =>
     value === 'registration' || value === 'coming_of_age';
 
-/** Lo que se escribe en «Otra persona» al inscribir a un adulto que no tiene cuenta. */
+/** What is typed in «Otra persona» when registering an adult who has no account. */
 export interface CompanionInput extends Pick<
     AthleteProfileInput,
     'firstName' | 'lastName' | 'documentType' | 'documentNumber' | 'birthDate' | 'phone'
@@ -41,7 +42,7 @@ export const companionMessages = {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Correo en minúsculas y sin espacios, o `null` si no parece un correo. */
+/** The e-mail in lowercase and without spaces, or `null` if it does not look like an e-mail. */
 export const normalizeEmail = (value: unknown): string | null => {
     const email = (typeof value === 'string' ? value : '').trim().toLowerCase();
 
@@ -111,8 +112,8 @@ const companionEmailProblem = (
 };
 
 /**
- * Valida a la otra persona adulta: nombres, documento, fecha de nacimiento (18 años o más hoy),
- * celular y correo, todos obligatorios. `minor` avisa que conviene agregarla como persona a cargo.
+ * Checks the other adult: names, document, birth date (18 or older today), phone and e-mail, all
+ * required. `minor` warns that the person is better added as a dependent.
  */
 export const checkCompanion = (
     input: Partial<CompanionInput>,
@@ -164,7 +165,9 @@ export const profileClaimMessages: Record<ProfileClaimRefusal, string> = {
         'Ya tienes una inscripción en la misma modalidad de uno de estos eventos. Escríbenos para unirlas.',
 };
 
-/** Aviso al apoderado de un menor que ya cumplió 18 y aún no tiene su cuenta. */
+/**
+ * Notice to the guardian of a minor who already turned 18 and still has no account of their own.
+ */
 export const comingOfAgeMessages = {
     stillMinor: 'Todavía tiene menos de 18 años: sigue a tu cargo.',
     email: 'Escribe su correo: ahí le llega el enlace para tener su propia cuenta.',

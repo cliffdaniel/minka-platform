@@ -1,6 +1,6 @@
 /**
- * Pasaporte deportivo (demo del deportista, fase 7): historial de eventos, mejores tiempos y logros
- * calculados. Lo usan la API (que arma el pasaporte) y la web (que lo muestra).
+ * Sports passport (athlete demo, phase 7): event history, best times and computed achievements.
+ * The API uses it (it builds the passport) and so does the web (it shows it).
  */
 import { ISO_DATE_LENGTH } from './athlete-fields';
 import type { AthleteDiscipline } from './athletes';
@@ -8,7 +8,7 @@ import { BRAND_NAME } from './beta';
 import type { ResultSource } from './results';
 import { MILLISECONDS_PER_SECOND } from './units';
 
-/** Disciplina del deportista que corresponde al deporte de un evento. */
+/** The athlete discipline that matches an event's sport. */
 export const eventSportDiscipline = (sport: string): AthleteDiscipline => {
     const map: Record<string, AthleteDiscipline> = {
         running: 'running',
@@ -51,8 +51,8 @@ const EVENTS_GOAL = 5;
 const PUBLIC_PASSPORT_SLUG_MAX_LENGTH = 80;
 
 /**
- * Distancia en kilómetros que dice el nombre de una modalidad o de una marca («21K», «10 km»,
- * «1500 m», «Media maratón»); `null` si no la dice («Carrera infantil»).
+ * Distance in kilometers stated by the name of a modality or of a mark («21K», «10 km», «1500 m»,
+ * «Media maratón»); `null` if the name does not state one («Carrera infantil»).
  */
 export const modalityDistanceKm = (name: string): number | null => {
     const text = name.toLowerCase().normalize('NFD').replaceAll(/[̀-ͯ]/g, '');
@@ -86,7 +86,7 @@ export const isHalfMarathon = (km: number | null): boolean =>
 export const isMarathon = (km: number | null): boolean =>
     km !== null && km >= MARATHON_MIN_KM && km <= MARATHON_MAX_KM;
 
-/** «Media maratón», «Maratón», «10K» o «1500 m». */
+/** «Media maratón», «Maratón», «10K» or «1500 m». */
 export const distanceLabel = (km: number): string => {
     if (isHalfMarathon(km)) {
         return 'Media maratón';
@@ -96,7 +96,7 @@ export const distanceLabel = (km: number): string => {
         return 'Maratón';
     }
 
-    // Por debajo de 5 km, una distancia sin kilómetros enteros se dice en metros (natación, pista).
+    // Below 5 km, a distance without whole kilometers is said in meters (swimming, track).
     if (km < 1 || (km < METERS_LABEL_MAX_KM && !Number.isInteger(km))) {
         return `${Math.round(km * METERS_PER_KILOMETER)} m`;
     }
@@ -107,11 +107,11 @@ export const distanceLabel = (km: number): string => {
 export interface PassportResult {
     source: ResultSource;
     timeMs: number;
-    /** Un autodeclarado oculto por el organizador no cuenta. */
+    /** A self-reported time hidden by the organizer does not count. */
     hidden?: boolean;
 }
 
-/** Una participación confirmada en un evento ya pasado. */
+/** A confirmed participation in an event that already took place. */
 export interface PassportEntry {
     eventId: string;
     eventTitle: string;
@@ -122,16 +122,19 @@ export interface PassportEntry {
     results: readonly PassportResult[];
 }
 
-/** Marca declarada en el perfil (en segundos). */
+/** A mark declared in the profile (in seconds). */
 export interface DeclaredBest {
     discipline: string;
     distance: string;
     seconds: number;
-    /** `AAAA-MM-DD`. */
+    /** `YYYY-MM-DD`. */
     date: string;
 }
 
-/** El tiempo que vale de una participación: prima el oficial; un autodeclarado oculto no cuenta. */
+/**
+ * The time that counts in a participation: the official one prevails; a hidden self-reported one
+ * does not count.
+ */
 export const entryTime = (entry: Pick<PassportEntry, 'results'>): PassportResult | null =>
     entry.results.find((result) => result.source === 'official') ??
     entry.results.find((result) => result.source === 'self_reported' && !result.hidden) ??
@@ -140,7 +143,7 @@ export const entryTime = (entry: Pick<PassportEntry, 'results'>): PassportResult
 const byDate = <T extends { date: string }>(items: readonly T[]) =>
     [...items].sort((a, b) => a.date.localeCompare(b.date));
 
-/** «21K», «21,1 km» y «Media maratón» son la misma distancia (igual la maratón). */
+/** «21K», «21,1 km» and «Media maratón» are the same distance (the marathon too). */
 const normalizedKm = (km: number) => {
     if (isHalfMarathon(km)) {
         return HALF_MARATHON_KM;
@@ -167,7 +170,10 @@ export interface BestTime {
     date: string;
 }
 
-/** El mejor tiempo en Runkay por disciplina y distancia (solo modalidades que dicen su distancia). */
+/**
+ * The best time in Runkay per discipline and distance (only modalities that state their
+ * distance).
+ */
 export const bestTimes = (entries: readonly PassportEntry[]): BestTime[] => {
     const best = new Map<string, BestTime>();
 
@@ -216,9 +222,9 @@ export interface Achievement {
     key: AchievementKey;
     title: string;
     description: string;
-    /** Fecha del evento con que se ganó (ISO), o `null` si todavía no. */
+    /** Date of the event that earned it (ISO), or `null` if not earned yet. */
     earnedAt: string | null;
-    /** Avance de los logros que se cuentan (por ejemplo 2 de 5 eventos). */
+    /** Progress of the achievements that are counted (for example 2 of 5 events). */
     progress?: { current: number; goal: number };
 }
 
@@ -243,7 +249,7 @@ const achievementTexts: Record<AchievementKey, { title: string; description: str
     },
 };
 
-/** La fecha de la participación número `goal` contando lo que devuelve `key` (sin repetir). */
+/** The date of participation number `goal`, counting what `key` returns (without repeats). */
 const nthDistinct = (
     entries: readonly PassportEntry[],
     goal: number,
@@ -261,8 +267,9 @@ const nthDistinct = (
 };
 
 /**
- * Mejora de marca: un tiempo que baja el mejor anterior en la misma disciplina y distancia, sea de
- * otro evento en Runkay o una marca declarada en el perfil con fecha anterior.
+ * Personal best: a time that beats the previous best in the same discipline and distance, whether
+ * that came from another event in Runkay or from a mark declared in the profile with an earlier
+ * date.
  */
 const firstPersonalBest = (
     entries: readonly PassportEntry[],
@@ -305,7 +312,7 @@ const firstPersonalBest = (
     return improved?.date ?? null;
 };
 
-/** Los logros del pasaporte, ganados o no, en un orden fijo. */
+/** The passport's achievements, earned or not, in a fixed order. */
 export const passportAchievements = (
     entries: readonly PassportEntry[],
     declared: readonly DeclaredBest[] = [],
@@ -344,6 +351,6 @@ export const passportAchievements = (
     }));
 };
 
-/** Enlace del pasaporte público: minúsculas, números y guiones. */
+/** Link of the public passport: lowercase letters, numbers and hyphens. */
 export const isPublicPassportSlug = (value: string): boolean =>
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= PUBLIC_PASSPORT_SLUG_MAX_LENGTH;

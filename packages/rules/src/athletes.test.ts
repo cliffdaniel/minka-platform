@@ -18,7 +18,7 @@ describe('ages', () => {
     it('counts the age in Lima on a given day', () => {
         assert.equal(ageOn('2000-12-15', now), 26);
         assert.equal(ageOn('2000-12-16', now), 25);
-        // 00:30 UTC del 16 todavía es el 15 en Lima.
+        // 00:30 UTC on the 16th is still the 15th in Lima.
         assert.equal(ageOn('2000-12-16', '2026-12-16T00:30:00Z'), 25);
         assert.equal(ageOn('no-es-fecha', now), null);
         assert.equal(ageOn(null, now), null);

@@ -15,21 +15,21 @@ const eventDate = '2026-12-20T07:00:00-05:00';
 const start = Date.parse(eventDate);
 const day = 24 * 60 * 60 * 1000;
 
-test('sin permiso del organizador no se cede', () => {
+test('the spot cannot be transferred without permission from the organizer', () => {
     assert.equal(
         transferClosed({ allowsTransfer: false, transferDeadline: null, eventDate }, start - day),
         'not_allowed',
     );
 });
 
-test('sin plazo se cede hasta que empieza el evento', () => {
+test('without a deadline the spot can be transferred until the event starts', () => {
     const policy = { allowsTransfer: true, transferDeadline: null, eventDate };
 
     assert.equal(transferClosed(policy, start - 1), null);
     assert.equal(transferClosed(policy, start), 'deadline_passed');
 });
 
-test('con plazo vale el plazo, nunca después del inicio', () => {
+test('with a deadline the deadline applies, never after the start', () => {
     const policy = { allowsTransfer: true, transferDeadline: new Date(start - 2 * day), eventDate };
 
     assert.equal(transferClosed(policy, start - 3 * day), null);
@@ -37,7 +37,7 @@ test('con plazo vale el plazo, nunca después del inicio', () => {
     assert.equal(transferLimit({ ...policy, transferDeadline: new Date(start + day) }), start);
 });
 
-test('el enlace dura una semana o hasta el plazo, lo que llegue primero', () => {
+test('the link lasts a week or until the deadline, whichever comes first', () => {
     const policy = { allowsTransfer: true, transferDeadline: null, eventDate };
     const now = start - 30 * day;
 
@@ -45,7 +45,7 @@ test('el enlace dura una semana o hasta el plazo, lo que llegue primero', () => 
     assert.equal(transferLinkExpiry(policy, start - day), start);
 });
 
-test('el plazo que escribe el organizador cae antes del inicio', () => {
+test('the deadline the organizer types falls before the start', () => {
     assert.equal(transferDeadlineProblem(null, eventDate), null);
     assert.equal(transferDeadlineProblem(new Date(start - day), eventDate), null);
 
@@ -57,7 +57,7 @@ test('el plazo que escribe el organizador cae antes del inicio', () => {
     assert.equal(transferDeadlineProblem('nada', eventDate), transferMessages.deadlineInvalid);
 });
 
-test('el correo es de otra persona', () => {
+test('the e-mail belongs to another person', () => {
     assert.deepEqual(checkTransferEmail(' Ana@Correo.pe ', 'yo@correo.pe'), {
         email: 'ana@correo.pe',
     });

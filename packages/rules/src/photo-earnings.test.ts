@@ -44,7 +44,7 @@ describe('photo earnings', () => {
 });
 
 describe('payouts', () => {
-    // 9 de diciembre de 2026, 23:30 en Lima (ya es 10 en UTC).
+    // December 9, 2026, 23:30 in Lima (already the 10th in UTC).
     const now = new Date('2026-12-10T04:30:00Z');
 
     const valid = {

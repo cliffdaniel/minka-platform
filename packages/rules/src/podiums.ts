@@ -6,7 +6,7 @@
  */
 import type { ResultSex } from './results';
 
-/** Places on a podium. With ties there can be more people than places (two 1.º and a 3.º). */
+/** Places on a podium. With ties there can be more people than places (two 1sts and a 3rd). */
 export const PODIUM_PLACES = 3;
 
 export type PodiumKind = 'female' | 'male' | 'overall' | 'category';
