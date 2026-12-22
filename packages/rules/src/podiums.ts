@@ -39,6 +39,22 @@ export interface Podium<T> {
     places: PodiumPlace<T>[];
 }
 
+/**
+ * Featured podiums on the home page (web redesign, block J): the organizer features up to this many
+ * podiums per event; the public list shows the newest ones.
+ */
+export const FEATURED_PODIUMS_MAX_PER_EVENT = 3;
+/** Featured podiums the public list returns when it is not told how many. */
+export const FEATURED_PODIUMS_LIMIT_DEFAULT = 3;
+/** The most featured podiums the public list returns at once. */
+export const FEATURED_PODIUMS_LIMIT_MAX = 6;
+
+export const featuredPodiumMessages = {
+    limit: `Puedes destacar hasta ${FEATURED_PODIUMS_MAX_PER_EVENT} podios por evento.`,
+    noResults: 'Este podio todavía no tiene resultados oficiales.',
+    hidden: 'Muestra el podio antes de destacarlo.',
+} as const;
+
 export const podiumMessages = {
     hidden: 'El organizador todavía no publica este podio.',
     notCandidate: 'Elige una foto publicada donde aparezca el dorsal de esta persona.',
