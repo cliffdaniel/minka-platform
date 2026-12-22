@@ -76,6 +76,8 @@ describe('brand slugs', () => {
             'status',
             'runkay',
             'manage',
+            'design',
+            'storybook',
         ]) {
             assert.ok(RESERVED_BRAND_SLUGS.includes(slug), slug);
             assert.equal(brandSlugProblem(slug), brandMessages.slugReserved, slug);
