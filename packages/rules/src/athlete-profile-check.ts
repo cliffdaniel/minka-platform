@@ -335,8 +335,8 @@ const profileChecks: readonly ((check: ProfileCheck) => void)[] = [
 ];
 
 /**
- * Valida y normaliza solo los campos enviados. Un campo opcional vacío se guarda como `null`
- * (para poder borrarlo); nombres, apellidos y fecha de nacimiento no se pueden vaciar.
+ * Validates and normalizes only the fields sent. An empty optional field is saved as `null` (so
+ * it can be cleared); first names, last names and birth date cannot be emptied.
  */
 export const checkAthleteProfile = (
     input: Partial<AthleteProfileInput>,
