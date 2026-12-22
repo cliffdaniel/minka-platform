@@ -181,3 +181,6 @@ imports/featured-events/*
 
 # Timón import (local only)
 imports/timon/
+
+# Web redesign reference pack (photos of real people; never commit)
+.design-ref/
