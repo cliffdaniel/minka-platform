@@ -3,7 +3,7 @@
  * document, and self-reported ones from the athlete with evidence (always «no oficial»). In public
  * lists, minors appear with their initials.
  */
-import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
+import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv';
 import { BYTES_PER_MEGABYTE } from './file-sizes';
 import { normalizeBib } from './photo-orders';
 import { MILLISECONDS_PER_SECOND, MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units';
@@ -44,27 +44,18 @@ export const RESULTS_CATEGORY_MAX_LENGTH = 60;
 /** The sex of an official result, for the «General Damas» and «General Varones» podiums. */
 export type ResultSex = 'female' | 'male';
 
-const RESULT_SEX: Record<string, ResultSex> = {
-    f: 'female',
-    femenino: 'female',
-    female: 'female',
-    mujer: 'female',
-    dama: 'female',
-    damas: 'female',
-    m: 'male',
-    masculino: 'male',
-    male: 'male',
-    hombre: 'male',
-    varon: 'male',
-    varones: 'male',
-};
+/** The words of each sex, Spanish and English. */
+const RESULT_SEX = keysByWord<ResultSex>({
+    female: ['f', 'femenino', 'female', 'mujer', 'dama', 'damas'],
+    male: ['m', 'masculino', 'male', 'hombre', 'varon', 'varones'],
+});
 
 /**
  * «F», «Femenino», «Damas» → `female`; «M», «Masculino», «Varones» → `male`; anything else →
  * `null`.
  */
 export const parseResultSex = (value: string | null | undefined): ResultSex | null =>
-    RESULT_SEX[csvHeaderKey(value ?? '')] ?? null;
+    RESULT_SEX.get(csvHeaderKey(value ?? '')) ?? null;
 
 /**
  * A time written as `h:mm:ss` (up to 99 h), `mm:ss` or with tenths (`1:02:03.4`); in milliseconds,
@@ -142,31 +133,18 @@ type ResultsColumn = keyof Omit<ResultsCsvRow, 'line' | 'timeMs'> | 'time';
 /** The columns the header names, in order (`undefined` for a column the reader ignores). */
 type ResultsColumns = readonly (ResultsColumn | undefined)[];
 
-const HEADERS: Record<string, ResultsColumn> = {
-    dorsal: 'bib',
-    bib: 'bib',
-    documento: 'documentNumber',
-    dni: 'documentNumber',
-    document: 'documentNumber',
-    nombre: 'fullName',
-    name: 'fullName',
-    tiempo: 'time',
-    time: 'time',
-    posicion: 'overallPosition',
-    general: 'overallPosition',
-    puesto: 'overallPosition',
-    posicioncategoria: 'categoryPosition',
-    puestocategoria: 'categoryPosition',
-    categoria: 'category',
-    category: 'category',
-    club: 'club',
-    equipo: 'club',
-    team: 'club',
-    sexo: 'sex',
-    sex: 'sex',
-    genero: 'sex',
-    rama: 'sex',
-};
+/** The header words of each column, Spanish and English. */
+const HEADERS = keysByWord<ResultsColumn>({
+    bib: ['dorsal', 'bib'],
+    documentNumber: ['documento', 'dni', 'document'],
+    fullName: ['nombre', 'name'],
+    time: ['tiempo', 'time'],
+    overallPosition: ['posicion', 'general', 'puesto'],
+    categoryPosition: ['posicioncategoria', 'puestocategoria'],
+    category: ['categoria', 'category'],
+    club: ['club', 'equipo', 'team'],
+    sex: ['sexo', 'sex', 'genero', 'rama'],
+});
 
 const position = (value: string | undefined) => {
     const text = (value ?? '').trim();
@@ -213,8 +191,8 @@ const readResultsHeader = (lines: readonly string[]): ResultsHeader | { error: s
 
     const separator = csvSeparator(lines[index]);
 
-    const columns: ResultsColumns = splitCsvLine(lines[index], separator).map(
-        (cell) => HEADERS[csvHeaderKey(cell)],
+    const columns: ResultsColumns = splitCsvLine(lines[index], separator).map((cell) =>
+        HEADERS.get(csvHeaderKey(cell)),
     );
 
     const identifiesAthlete = columns.includes('bib') || columns.includes('documentNumber');

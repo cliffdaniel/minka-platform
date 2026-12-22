@@ -1,9 +1,21 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
+import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv';
 
 describe('csv', () => {
+    it('maps each word to its English key, and nothing else', () => {
+        const columns = keysByWord<'bib' | 'documentNumber'>({
+            bib: ['dorsal', 'bib'],
+            documentNumber: ['documento', 'dni'],
+        });
+
+        assert.equal(columns.get(csvHeaderKey('Dorsal')), 'bib');
+        assert.equal(columns.get(csvHeaderKey('DNI')), 'documentNumber');
+        assert.equal(columns.get('constructor'), undefined);
+        assert.equal(columns.get('nombre'), undefined);
+    });
+
     it('picks the separator Excel used in the header', () => {
         assert.equal(csvSeparator('Documento;Modalidad;Dorsal'), ';');
         assert.equal(csvSeparator('documento,dorsal'), ',');
