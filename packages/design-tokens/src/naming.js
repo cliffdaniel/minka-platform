@@ -22,6 +22,7 @@ export const CSS_PREFIXES = Object.freeze({
     layout: 'layout',
     breakpoint: 'breakpoint',
     focus: 'focus',
+    border: 'border',
 });
 
 /**

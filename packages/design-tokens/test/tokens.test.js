@@ -62,6 +62,8 @@ const REDESIGN = {
     '--runkay-z-toast': '50',
     '--runkay-breakpoint-mobile': '390px',
     '--runkay-breakpoint-max': '1440px',
+    '--runkay-border-hairline': '1px',
+    '--runkay-border-strong': '2px',
 };
 
 /** Variables the web used before the redesign: they stay until blocks B and C stop using them. */

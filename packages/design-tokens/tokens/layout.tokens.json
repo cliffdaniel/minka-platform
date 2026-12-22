@@ -79,5 +79,16 @@
             "$value": "2px",
             "$deprecated": "Use focus.ring."
         }
+    },
+    "border": {
+        "$type": "dimension",
+        "hairline": {
+            "$value": "1px",
+            "$description": "Default border width: cards, fields, dividers and tables."
+        },
+        "strong": {
+            "$value": "2px",
+            "$description": "Emphasized and selected borders."
+        }
     }
 }
