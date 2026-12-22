@@ -8,6 +8,8 @@ import {
     complaintCode,
     complaintErrorMessages,
     LEGAL_VERSION,
+    legalChanges,
+    legalChangesSince,
     legalConsentProblem,
     missingCompanyEnv,
     needsLegalAcceptance,
@@ -45,6 +47,38 @@ describe('legal consent', () => {
         assert.equal(needsLegalAcceptance({ role: 'organizer', legalVersion: '2020-01-01' }), true);
         assert.equal(needsLegalAcceptance({ role: 'athlete', legalVersion: LEGAL_VERSION }), false);
         assert.equal(needsLegalAcceptance({ role: 'super_admin' }), false);
+    });
+});
+
+describe('what changed in the legal texts', () => {
+    it('lists every version, the current one last, with points for all but the first', () => {
+        const versions = Object.keys(legalChanges);
+
+        assert.equal(versions.at(-1), LEGAL_VERSION);
+        assert.deepEqual(versions, [...versions].sort());
+        assert.deepEqual(legalChanges[versions[0] ?? ''], []);
+
+        for (const version of versions.slice(1)) {
+            assert.ok((legalChanges[version] ?? []).length > 0, version);
+        }
+    });
+
+    it('lists the points newer than the accepted version, the newest first', () => {
+        assert.deepEqual(legalChangesSince('2026-12-16'), legalChanges[LEGAL_VERSION]);
+
+        assert.deepEqual(legalChangesSince('2026-12-06'), [
+            ...(legalChanges[LEGAL_VERSION] ?? []),
+            ...(legalChanges['2026-12-16'] ?? []),
+        ]);
+    });
+
+    it('lists nothing for the current version, no version or a version it does not know', () => {
+        assert.deepEqual(legalChangesSince(LEGAL_VERSION), []);
+        assert.deepEqual(legalChangesSince(null), []);
+        assert.deepEqual(legalChangesSince(undefined), []);
+        assert.deepEqual(legalChangesSince(''), []);
+        assert.deepEqual(legalChangesSince('2026-12-10'), []);
+        assert.deepEqual(legalChangesSince('toString'), []);
     });
 });
 
