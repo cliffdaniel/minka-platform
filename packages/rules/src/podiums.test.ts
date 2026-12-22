@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { buildPodiums, PODIUM_PLACES, podiumPlaces } from './podiums';
+import {
+    buildPodiums,
+    FEATURED_PODIUMS_LIMIT_DEFAULT,
+    FEATURED_PODIUMS_LIMIT_MAX,
+    FEATURED_PODIUMS_MAX_PER_EVENT,
+    featuredPodiumMessages,
+    PODIUM_PLACES,
+    podiumPlaces,
+} from './podiums';
 import type { PodiumCandidate } from './podiums';
 
 type Row = PodiumCandidate & { id: string };
@@ -204,5 +212,19 @@ describe('podiums', () => {
         ]).map((podium) => podium.key);
 
         assert.deepEqual(keys, ['general', 'categoria-senior', 'categoria-senior-2']);
+    });
+
+    it('features up to 3 podiums per event and lists 3 by default, 6 at most', () => {
+        assert.equal(FEATURED_PODIUMS_MAX_PER_EVENT, 3);
+        assert.equal(FEATURED_PODIUMS_LIMIT_DEFAULT, 3);
+        assert.equal(FEATURED_PODIUMS_LIMIT_MAX, 6);
+    });
+
+    it('explains why a podium cannot be featured', () => {
+        assert.deepEqual(featuredPodiumMessages, {
+            limit: 'Puedes destacar hasta 3 podios por evento.',
+            noResults: 'Este podio todavía no tiene resultados oficiales.',
+            hidden: 'Muestra el podio antes de destacarlo.',
+        });
     });
 });
