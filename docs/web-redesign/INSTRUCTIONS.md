@@ -374,6 +374,52 @@ Keep the meaning exactly; do not drop rules while translating.
 
 **Blocks.** This work is **Block 0**, together with sections 1b and 1c. Storybook (section 1d) is part of Block A, before any component work.
 
+## 1f. Repository layout: what goes in `docs/` and what does not (owner, December 22)
+
+`docs/` is only the **project's documentation**, next to the code, as is usual in a monorepo. DDD and Clean Architecture apply to application code inside each app; they do not organize `docs/`.
+
+Today `docs/` mixes four different things:
+- agent work orders (`beta-launch`, `cobros-firmas`, `demo-deportista`, `events-brands`, `kits-circuits-mobile`, `rebrand-runkay`, `rediseno-acceso`, `rename-internal-runkay`, `runkay-logo-mascot`, `web-redesign`);
+- the old design-system HTML site;
+- real documentation;
+- a small HTML site (`index.html`, `.nojekyll`).
+
+They are separated as follows (this replaces the table in section 1e where they differ).
+
+**Target layout:**
+
+```
+.agents/
+  tasks/
+    web-redesign/                 the work in progress: INSTRUCTIONS.md, reference/, mascot/
+    archive/                      finished work orders, renamed in English:
+      beta-launch/  payments-signing/  athlete-demo/  events-brands/
+      kits-circuits-mobile/  rebrand-runkay/  access-redesign/
+      rename-internal-runkay/  runkay-logo-mascot/
+.claude/
+  commands/                       one command per task in progress; each points to .agents/tasks/<task>/INSTRUCTIONS.md
+docs/
+  README.md                       index of the documentation (replaces index.html and .nojekyll)
+  architecture/                   architecture and database diagrams (from diagramas/), decision records (ADRs)
+  operations/                     deployment.md (from despliegue.md), dev-users.md (from DEV_USERS.md)
+  product/                        vision and actors PDFs (from producto/), athlete-role-plan.md (from PLAN_ROL_DEPORTISTA.md)
+  legal/                          user-facing legal texts (content stays in Spanish, file names in English)
+  portfolio/                      screenshots (from portafolio/)
+  handoff.md                      from HANDOFF.md
+  project-status.md               from PROJECT_STATUS.md
+packages/design-tokens/           the tokens (section 1d)
+runkay-web (Storybook)            the design system, published at design.runkay.com (section 1d)
+```
+
+**Moves and clean-up:**
+- `.agents/` is shared by Claude Code and Codex, like `AGENTS.md`.
+- A work order is "finished" when `docs/HANDOFF.md` says so. Its command in `.claude/commands/` is deleted and its folder moves to `.agents/tasks/archive/`; nothing is lost.
+- `docs/design-system/` disappears once Storybook covers it (section 1d).
+- Move this file and its `reference/` and `mascot/` folders to `.agents/tasks/web-redesign/` in Block 0, and update `.claude/commands/web-redesign.md` in the same commit.
+- Use `git mv` for every move so history is kept.
+- Update every link, including `AGENTS.md`, `CONTRIBUTING.md`, the READMEs and the instructions themselves.
+- A test fails on a broken relative link in any Markdown file.
+
 ## 2. Architecture (performance first)
 
 Stack: Next.js 16 App Router, React 19, Tailwind CSS 4, all already in `runkay-web`.
@@ -848,7 +894,7 @@ Main flows end to end (Playwright, against a local API and a throwaway database)
 
 | Block | What it delivers |
 | --- | --- |
-| 0 | Start here. Section 1e (English names and translated docs in every repository), then section 1c in every repository: the shared Prettier (4 spaces) and ESLint configs, the pre-commit hook, the one-time reformat and the lint fixes. Then section 1b in `runkay-web`: English route folders, rewrites, the typed routes map, English identifiers, the lint rule and the tests |
+| 0 | Start here. Section 1f (repository layout: `docs/` only for documentation, work orders in `.agents/tasks/`), section 1e (English names and translated docs in every repository), then section 1c in every repository: the shared Prettier (4 spaces) and ESLint configs, the pre-commit hook, the one-time reformat and the lint fixes. Then section 1b in `runkay-web`: English route folders, rewrites, the typed routes map, English identifiers, the lint rule and the tests |
 | A | Storybook as the design system (section 1d): upgrade, colocated CSF 3 stories, MDX docs and Foundations pages, addons (a11y, Vitest), theme, `design.runkay.com`; `@runkay/design-tokens` with Style Dictionary. Then tokens, foundations, ESLint rules (native controls, hard-coded values, a11y), token contrast test, `inventario.md`, `docs/design-system/index.html` |
 | B | Atoms and form components on React Aria, with stories (all states, long and short content) |
 | C | Molecules and organisms, `DashboardShell` and templates, with stories |
