@@ -4,8 +4,12 @@
 # The scripts load it with `source`: put a value with spaces between double quotes, e.g. KEY="Ana Pérez".
 
 # --- Hosting ---
-BETA_WEB_URL=https://runkay-beta.vercel.app
-BETA_API_URL=https://45-77-103-241.sslip.io
+# runkay.com since 2026-12-22 (docs/despliegue.md, «Runkay domains»). The old web address
+# https://runkay-beta.vercel.app redirects (308) to runkay.com; https://45-77-103-241.sslip.io still serves the API.
+BETA_WEB_URL=https://runkay.com
+BETA_API_URL=https://api.runkay.com
+# Browser origins the API accepts. OAuth returns only to BETA_WEB_URL: leave RUNKAY_OAUTH_REDIRECT_ORIGINS unset.
+RUNKAY_ALLOWED_ORIGINS=https://runkay.com,https://www.runkay.com
 # Optional: without it, the scripts use the Vercel CLI signed in on this computer.
 VERCEL_TOKEN=
 VERCEL_ORG_ID=
@@ -17,9 +21,8 @@ BETA_DATABASE_URL=postgresql://<user>:<password>@<host>/beta?sslmode=require
 
 # --- Private beta gate (you choose it; share it only with demo guests) ---
 RUNKAY_BETA_ACCESS_CODE=
-# Brand subdomains (events-brands block G) stay OFF in the beta: *.vercel.app has no wildcard
-# subdomains and there is no domain yet. Do not set it on the beta's Vercel project.
-# RUNKAY_BRAND_ROOT_DOMAIN=
+# Brand subdomains (events-brands block G) are ON in the beta since 2026-12-22: the beta's Vercel
+# project sets RUNKAY_BRAND_ROOT_DOMAIN=runkay.com (Production). Nothing here reads it.
 
 # --- Files and photos (Cloudflare R2) ---
 S3_ENDPOINT=https://<account id>.r2.cloudflarestorage.com

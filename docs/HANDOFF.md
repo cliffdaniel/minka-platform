@@ -1,6 +1,15 @@
 # Handoff entre agentes
 
-Last update: 2026-12-20, Claude Code (Perú Trail Series covers; no results to import).
+Last update: 2026-12-22, Claude Code (runkay.com live for the private beta).
+
+## runkay.com live (2026-12-22)
+**The private beta answers at `https://runkay.com` and its API at `https://api.runkay.com`** (branch `chore/runkay-com-domain` in the platform; docs, `render.yaml` and the `.env.beta` example). The owner bought `runkay.com` in Vercel (team «cliffdaniel's projects», Vercel DNS). Full record in `docs/despliegue.md`, «Runkay domains» and «Hosts and promotion».
+- **Vercel project `runkay-beta`:** domains `runkay.com`, `www.runkay.com` (308 to `runkay.com`, set with `vercel domains add … --redirect`), `*.runkay.com`, and the old `runkay-beta.vercel.app`, now a 308 to `runkay.com` with path and query (set through `vercel api … -X PATCH`): serving on two hosts would split the gate cookie and break social sign-in started on the old host, because the web always sends the OAuth return to `RUNKAY_SITE_URL`. Production variables `RUNKAY_SITE_URL=https://runkay.com`, `RUNKAY_BRAND_ROOT_DOMAIN=runkay.com`, `NEXT_PUBLIC_API_URL` and `API_URL` = `https://api.runkay.com`, now stored as Config so `vercel pull` gives the build their real values (the three secrets still come as placeholders, as before).
+- **API:** `api.runkay.com` is an A record in Vercel DNS to the Vultr server; Caddy serves `api.runkay.com, 45-77-103-241.sslip.io` (backup `Caddyfile.bak-2026-12-22`). The API was only restarted with the new env (`deploy-api.sh --env-only`): `RUNKAY_SITE_URL=https://runkay.com` (e-mail links), `RUNKAY_ALLOWED_ORIGINS=https://runkay.com,https://www.runkay.com`; `RUNKAY_ALLOWED_ORIGINS` and `RUNKAY_OAUTH_REDIRECT_ORIGINS` (unset: OAuth returns only to `RUNKAY_SITE_URL`) are new `sync: false` keys in `render.yaml` read from `.env.beta`. The image on the server is still the backend of 2026-12-21 09:10 (a0ca47f1), one merge behind `main` (0ab4bfea, licensed photos for Timón's covers); not redeployed.
+- **Web:** rebuilt from the commit already live (web d0a079a) with the new variables and promoted (`dpl_2p6xWAzZutuo1fkme95GrpQSZ9PE`; the previous one, `runkay-beta-5akl25wbk-cliffdaniels-projects.vercel.app`, is the rollback target).
+- **Brand subdomains are on with the beta gate:** each subdomain asks for the code once. `timon.runkay.com` shows Timón's space; an unknown brand shows the gate before its 404.
+- **Staged deployments are behind Vercel's deployment protection:** `smoke.mjs` on a `--skip-domain` URL fails everything but the API; use `npx vercel curl <path> --deployment <url>` there, or the smoke test on `runkay.com` after promoting.
+- **Owner:** e-mail sending domain for `runkay.com` (OWNER_TODO #39) and social sign-in callbacks when a provider is turned on.
 
 ## Perú Trail Series covers and results (2026-12-20)
 **The PTS importer now stores each event's cover from perutrailseries.pe** (branch `feat/pts-covers-results` in the backend and the platform; PRs open, not merged, not applied to the beta).
