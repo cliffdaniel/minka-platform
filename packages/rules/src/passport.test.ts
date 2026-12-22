@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { distanceLabel, modalityDistanceKm } from './distances';
 import {
     bestTimes,
-    distanceLabel,
     entryTime,
     isPublicPassportSlug,
-    modalityDistanceKm,
     passportAchievements,
     passportKilometers,
 } from './passport';

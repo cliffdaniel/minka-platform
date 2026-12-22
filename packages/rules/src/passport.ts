@@ -5,6 +5,14 @@
 import { ISO_DATE_LENGTH } from './athlete-fields';
 import type { AthleteDiscipline } from './athletes';
 import { BRAND_NAME } from './beta';
+import {
+    distanceLabel,
+    HALF_MARATHON_KM,
+    isHalfMarathon,
+    isMarathon,
+    MARATHON_KM,
+    modalityDistanceKm,
+} from './distances';
 import type { ResultSource } from './results';
 import { MILLISECONDS_PER_SECOND } from './units';
 
@@ -24,85 +32,17 @@ export const eventSportDiscipline = (sport: string): AthleteDiscipline => {
     return map[sport] ?? 'other';
 };
 
-const HALF_MARATHON_KM = 21.0975;
-const MARATHON_KM = 42.195;
-
-/** What counts as a half marathon or a marathon: «21K» to «21,2 km», «42K» to «42,3 km». */
-const HALF_MARATHON_MIN_KM = 21;
-const HALF_MARATHON_MAX_KM = 21.2;
-const MARATHON_MIN_KM = 42;
-const MARATHON_MAX_KM = 42.3;
-
-const METERS_PER_KILOMETER = 1000;
-
-/** Below this distance, a distance without whole kilometers is said in meters (swimming, track). */
-const METERS_LABEL_MAX_KM = 5;
-
-/** Kilometer labels keep one decimal: «10,5K». */
-const KM_LABEL_TENTHS = 10;
-
 /** Distances are compared to the hundredth of a kilometer (10 m). */
 const DISTANCE_KEY_STEPS_PER_KM = 100;
+
+/** The passport's kilometers keep one decimal. */
+const KM_TENTHS = 10;
 
 /** Achievements that count: events of three disciplines and five events. */
 const DISCIPLINES_GOAL = 3;
 const EVENTS_GOAL = 5;
 
 const PUBLIC_PASSPORT_SLUG_MAX_LENGTH = 80;
-
-/**
- * Distance in kilometers stated by the name of a modality or of a mark («21K», «10 km», «1500 m»,
- * «Media maratón»); `null` if the name does not state one («Carrera infantil»).
- */
-export const modalityDistanceKm = (name: string): number | null => {
-    const text = name.toLowerCase().normalize('NFD').replaceAll(/[̀-ͯ]/g, '');
-
-    if (/media\s*marat/.test(text)) {
-        return HALF_MARATHON_KM;
-    }
-
-    if (text.includes('marat')) {
-        return MARATHON_KM;
-    }
-
-    const km = /(\d+(?:[.,]\d+)?)\s*(?:k|km)\b/.exec(text);
-
-    if (km) {
-        return Number(km[1].replace(',', '.'));
-    }
-
-    const meters = /(\d+(?:[.,]\d+)?)\s*m\b/.exec(text);
-
-    if (meters) {
-        return Number(meters[1].replace(',', '.')) / METERS_PER_KILOMETER;
-    }
-
-    return null;
-};
-
-export const isHalfMarathon = (km: number | null): boolean =>
-    km !== null && km >= HALF_MARATHON_MIN_KM && km <= HALF_MARATHON_MAX_KM;
-
-export const isMarathon = (km: number | null): boolean =>
-    km !== null && km >= MARATHON_MIN_KM && km <= MARATHON_MAX_KM;
-
-/** «Media maratón», «Maratón», «10K» or «1500 m». */
-export const distanceLabel = (km: number): string => {
-    if (isHalfMarathon(km)) {
-        return 'Media maratón';
-    }
-
-    if (isMarathon(km)) {
-        return 'Maratón';
-    }
-
-    // Below 5 km, a distance without whole kilometers is said in meters (swimming, track).
-    if (km < 1 || (km < METERS_LABEL_MAX_KM && !Number.isInteger(km))) {
-        return `${Math.round(km * METERS_PER_KILOMETER)} m`;
-    }
-
-    return `${String(Math.round(km * KM_LABEL_TENTHS) / KM_LABEL_TENTHS).replace('.', ',')}K`;
-};
 
 export interface PassportResult {
     source: ResultSource;
@@ -360,8 +300,8 @@ export const passportKilometers = (
 ): number =>
     Math.round(
         events.reduce((total, entry) => total + (modalityDistanceKm(entry.modalityName) ?? 0), 0) *
-            KM_LABEL_TENTHS,
-    ) / KM_LABEL_TENTHS;
+            KM_TENTHS,
+    ) / KM_TENTHS;
 
 /** Link of the public passport: lowercase letters, numbers and hyphens. */
 export const isPublicPassportSlug = (value: string): boolean =>
