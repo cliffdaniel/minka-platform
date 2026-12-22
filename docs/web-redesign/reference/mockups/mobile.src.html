@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="site.css">
+<style>
+body{background:#ECE6D6}
+.board{padding:70px 60px 80px}
+.board h1{font-size:64px;letter-spacing:-.06em;line-height:.95}
+.board p.s{font-size:17px;color:var(--muted);margin-top:10px}
+.phones{display:flex;gap:44px;justify-content:center;margin-top:50px;align-items:flex-start}
+.ph{width:390px;height:844px;border-radius:58px;background:#0B1510;padding:11px;box-shadow:0 40px 90px rgba(20,35,28,.3);position:relative}
+.scr{width:100%;height:100%;border-radius:48px;overflow:hidden;background:var(--cream);position:relative}
+.island{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#0B1510;z-index:30}
+.sb{height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:15px;font-weight:600;position:relative;z-index:20}
+.lbl{text-align:center;font-size:14px;font-weight:700;color:var(--muted);margin-top:18px;letter-spacing:.04em;text-transform:uppercase}
+/* m-home */
+.mh{position:relative;height:520px;color:#fff;margin-top:-50px}
+.mh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);object-position:40% 40%}
+.mh:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.8))}
+.mh .tb{position:absolute;top:58px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.mh .in{position:absolute;left:20px;right:20px;bottom:22px;z-index:2}
+.mh h2{font-size:44px;letter-spacing:-.06em;line-height:.92}
+.mh h2 em{font-style:normal;color:var(--lime)}
+.msearch{background:#fff;color:var(--muted);border-radius:99px;padding:14px 18px;font-size:14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+.msearch b{background:var(--lime);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px}
+.hs{display:flex;gap:8px;padding:18px 18px 0;overflow:hidden}
+.hs span{white-space:nowrap}
+.mcard{margin:14px 18px 0;background:#fff;border-radius:24px;overflow:hidden;display:flex;gap:12px;padding:10px;align-items:center}
+.mcard img{width:84px;height:84px;border-radius:16px;object-fit:cover}
+.mcard h4{font-size:16px;letter-spacing:-.02em;line-height:1.15}
+.mcard p{font-size:12px;color:var(--muted);margin-top:4px}
+.tabbar{position:absolute;left:14px;right:14px;bottom:16px;height:68px;border-radius:26px;background:rgba(20,35,28,.92);backdrop-filter:blur(14px);display:flex;justify-content:space-around;align-items:center;color:#8FA197;font-size:11px;font-weight:600;z-index:25}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabbar .on{color:var(--lime)}
+/* m-event */
+.me{position:relative;height:430px;color:#fff;margin-top:-50px}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.me:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 30%,rgba(0,0,0,.85))}
+.me .in{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.me h2{font-size:34px;letter-spacing:-.055em;line-height:.95;margin:10px 0 8px}
+.circ{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:18px}
+.sec{padding:18px 18px 0}
+.sec h3{font-size:22px;letter-spacing:-.04em;margin-bottom:10px}
+.dists{display:flex;gap:10px}
+.dist{flex:1;background:#fff;border-radius:20px;padding:12px;border:2px solid transparent}
+.dist.on{border-color:var(--ink)}
+.dist small{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--green)}
+.dist b{display:block;font-size:30px;letter-spacing:-.05em;line-height:1;margin:6px 0 4px}
+.dist span{font-size:12px;color:var(--muted)}
+.agebar{display:flex;gap:3px;height:30px;margin-top:4px}
+.agebar div{border-radius:7px}
+.bbar{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 18px 30px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 -10px 30px rgba(0,0,0,.08);z-index:25}
+.bbar small{font-size:12px;color:var(--muted)}
+.bbar b{display:block;font-size:22px;letter-spacing:-.04em}
+/* m-pay */
+.pay{padding:8px 20px}
+.steps{display:flex;gap:6px;margin:8px 0 18px}
+.steps i{flex:1;height:5px;border-radius:9px;background:var(--sand)}
+.steps i.on{background:var(--ink)}
+.pay h2{font-size:30px;letter-spacing:-.05em;line-height:1}
+.pay .sub{font-size:14px;color:var(--muted);margin-top:6px}
+.qrbox{background:#fff;border-radius:28px;padding:20px;margin-top:16px;text-align:center}
+.yape{display:inline-flex;align-items:center;gap:8px;background:#742284;color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:6px 14px 6px 6px;margin-bottom:14px}
+.yape i{width:24px;height:24px;border-radius:50%;background:#fff;display:inline-block}
+.amt{font-size:40px;font-weight:700;letter-spacing:-.05em;margin-top:12px}
+.qrbox p{font-size:13px;color:var(--muted)}
+.up{margin-top:14px;border:2px dashed var(--green);background:#F1F7E8;border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center}
+.up .ic{width:46px;height:46px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font-size:22px;font-weight:700;flex:none}
+.up b{font-size:15px}
+.up span{font-size:12px;color:var(--muted)}
+.ok{margin-top:12px;background:var(--ink);color:#fff;border-radius:22px;padding:14px 16px;display:flex;gap:10px;align-items:center;font-size:13px}
+.ok i{width:26px;height:26px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--ink);font-style:normal;font-weight:700;flex:none}
+</style></head><body>
+<div class="board">
+<div class="eyebrow">Runkay en el celular</div>
+<h1>Pensado primero para el celular</h1>
+<p class="s">Portada, evento y pago con Yape en pocos toques, con el botón de inscribirse siempre a mano.</p>
+<div class="phones">
+
+<div><div class="ph"><div class="island"></div><div class="scr">
+  <div class="sb" style="color:#fff"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="mh"><img src="img/hero-trail.jpg">
+    <div class="tb"><div class="brand" style="color:#fff;font-size:19px">{{LOGO_W}}runkay</div><div class="circ">☰</div></div>
+    <div class="in"><h2>Todo el deporte del Perú, en <em>un solo lugar.</em></h2><div class="msearch">¿Qué quieres correr? <b>Buscar</b></div></div>
+  </div>
+  <div class="hs"><span class="chip" style="background:var(--ink);color:#fff">Todos</span><span class="chip" style="background:#fff">Running</span><span class="chip" style="background:#fff">Trail</span><span class="chip" style="background:#fff">Ciclismo</span><span class="chip" style="background:#fff">Triatlón</span></div>
+  <div style="padding:16px 18px 0;font-size:20px;font-weight:700;letter-spacing:-.04em">Próximos eventos</div>
+  <div class="mcard"><img src="img/event-cyclists.jpg"><div><h4>Corre frente al mar 13k ciclismo y running</h4><p>Tacna · Dom 27 dic · desde S/ 25</p></div></div>
+  <div class="mcard"><img src="img/marathon-feet.jpg"><div><h4>Reyes Run 8k</h4><p>Arequipa · Dom 3 ene · desde S/ 30</p></div></div>
+  <div class="tabbar"><div class="on">⌂<span>Inicio</span></div><div>⌕<span>Eventos</span></div><div>▣<span>Fotos</span></div><div>◎<span>Mi panel</span></div></div>
+</div></div><div class="lbl">Portada</div></div>
+
+<div><div class="ph"><div class="island"></div><div class="scr">
+  <div class="sb" style="color:#fff"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="me"><img src="img/event-cyclists.jpg">
+    <div style="position:absolute;top:58px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:2"><div class="circ">‹</div><div style="display:flex;gap:8px"><div class="circ">♡</div><div class="circ">↗</div></div></div>
+    <div class="in"><span class="chip l">Faltan 5 días</span><h2>Corre frente al mar 13k ciclismo y running</h2><div style="font-size:13px;opacity:.9">Dom 27 dic · La Yarada Los Palos, Tacna</div></div>
+  </div>
+  <div class="sec"><h3>Elige tu distancia</h3><div class="dists"><div class="dist on"><small>RUNNING</small><b>13K</b><span>S/ 30</span></div><div class="dist"><small>CICLISMO</small><b>13K</b><span>S/ 30</span></div><div class="dist"><small>NIÑOS</small><b>1K</b><span>S/ 25</span></div></div></div>
+  <div class="sec"><h3>Categorías · 13K running</h3><div class="agebar"><div style="flex:5;background:#E9F7B8"></div><div style="flex:12;background:#C6F135"></div><div style="flex:10;background:#A9D88C"></div><div style="flex:10;background:#7FB89A"></div><div style="flex:10;background:#4F8D72"></div><div style="flex:10;background:#265846"></div><div style="flex:7;background:#14231C"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-weight:600"><span>13</span><span>18</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70+</span></div></div>
+  <div class="bbar"><div><small>13K running</small><b>S/ 30</b></div><a class="btn ink">Inscribirme</a></div>
+</div></div><div class="lbl">Evento</div></div>
+
+<div><div class="ph"><div class="island"></div><div class="scr">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="pay">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><div class="circ" style="background:#fff">‹</div><span style="font-size:13px;font-weight:600;color:var(--muted)">Paso 3 de 3</span></div>
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <h2>Paga con Yape</h2><p class="sub">13K running · Corre frente al mar</p>
+    <div class="qrbox"><span class="yape"><i></i>Yape</span><br>{{QR}}<div class="amt">S/ 30.00</div><p>Escanea el QR o yapea al número del organizador</p></div>
+    <div class="up"><div class="ic">↑</div><div><b>Sube la captura del pago</b><br><span>La leemos sola; el organizador lo confirma</span></div></div>
+    <div class="ok"><i>✓</i><div><b>Captura leída: S/ 30.00</b><br>Esperando la confirmación del organizador</div></div>
+  </div>
+</div></div><div class="lbl">Pago con Yape</div></div>
+
+</div></div></body></html>

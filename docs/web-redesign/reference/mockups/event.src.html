@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;src:url(../Geist-Regular.woff2);font-weight:400}
+@font-face{font-family:Geist;src:url(../Geist-Medium.woff2);font-weight:500}
+@font-face{font-family:Geist;src:url(../Geist-SemiBold.woff2);font-weight:600}
+@font-face{font-family:Geist;src:url(../Geist-Bold.woff2);font-weight:700}
+:root{--cream:#FFFBF2;--ink:#14231C;--green:#265846;--lime:#C6F135;--sand:#E7E2D3;--muted:#5E6B64;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Geist,sans-serif;background:var(--cream);color:var(--ink);width:1440px}
+.wrap{width:1200px;margin:0 auto}
+.beta{background:#EAF1F6;color:#33506A;font-size:12px;font-weight:500;text-align:center;padding:6px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.03em}
+nav{display:flex;gap:4px;background:#fff;border-radius:99px;padding:4px}
+nav a{font-size:14px;font-weight:600;padding:8px 16px;border-radius:99px}
+nav a.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;border-radius:99px;padding:13px 22px;border:0}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--sand);color:var(--ink)}
+.crumbs{font-size:13px;color:var(--muted);padding:6px 0 18px}
+.crumbs b{color:var(--ink);font-weight:500}
+/* hero */
+.hero{position:relative;height:540px;border-radius:32px;overflow:hidden;background:#123}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,16,.88) 0%,rgba(10,22,16,.55) 45%,rgba(10,22,16,0) 75%),linear-gradient(0deg,rgba(10,22,16,.6),rgba(10,22,16,0) 45%)}
+.hero .in{position:absolute;left:48px;bottom:48px;right:440px;z-index:2;color:#fff}
+.org{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);padding:6px 14px 6px 6px;border-radius:99px;font-size:13px;font-weight:600}
+.org i{width:28px;height:28px;border-radius:50%;background:#1E7A3C;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.hero h1{font-size:64px;line-height:1;letter-spacing:-.045em;font-weight:700;margin:20px 0 16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.tag.l{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.credit{position:absolute;right:452px;bottom:18px;z-index:2;font-size:11px;color:rgba(255,255,255,.7)}
+/* layout */
+.grid{display:grid;grid-template-columns:1fr 380px;gap:40px;margin-top:-470px;position:relative;z-index:3}
+.main{padding-top:510px}
+aside{display:flex;flex-direction:column;gap:16px}
+.ticket{position:relative;background:#fff;border-radius:28px;padding:26px;box-shadow:0 20px 50px rgba(20,35,28,.18)}
+.date{display:flex;gap:16px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--sand)}
+.cal{width:72px;height:78px;border-radius:18px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cal small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--lime)}
+.cal b{font-size:34px;letter-spacing:-.04em;line-height:1}
+.date h3{font-size:20px;letter-spacing:-.02em}
+.date p{font-size:14px;color:var(--muted);margin-top:2px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--lime);color:var(--ink);margin-top:8px}
+.facts{padding:18px 0;display:grid;gap:14px}
+.fact{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.fact svg{flex:none;margin-top:1px}
+.fact b{display:block;font-weight:600}
+.fact span{color:var(--muted)}
+.price{display:flex;align-items:baseline;justify-content:space-between;padding:16px 0 18px;border-top:1px solid var(--sand)}
+.price small{font-size:13px;color:var(--muted)}
+.price b{font-size:30px;letter-spacing:-.04em}
+.ticket .btn{width:100%}
+.ticket .btn+.btn{margin-top:10px}
+.mine{display:flex;align-items:center;gap:10px;background:#F3F8E2;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:13px}
+.mine b{font-weight:600}
+.orgcard{background:#fff;border-radius:24px;padding:20px;display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:50%;background:#1E7A3C;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.orgcard h4{font-size:16px}
+.orgcard p{font-size:13px;color:var(--muted)}
+.orgcard a{margin-left:auto;font-size:13px;font-weight:600;border:1.5px solid var(--sand);border-radius:99px;padding:8px 14px;white-space:nowrap}
+/* sections */
+section{margin-bottom:56px}
+.h2{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}
+.h2 h2{font-size:34px;letter-spacing:-.04em;font-weight:700}
+.h2 p{font-size:14px;color:var(--muted)}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{background:#fff;border-radius:24px;padding:20px;border:2px solid transparent;display:flex;flex-direction:column}
+.mod.sel{border-color:var(--ink)}
+.disc{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.disc i{width:28px;height:28px;border-radius:9px;background:#EEF3E6;display:grid;place-items:center}
+.km{font-size:64px;font-weight:700;letter-spacing:-.06em;line-height:.9;margin:16px 0 6px}
+.km small{font-size:22px;letter-spacing:-.03em}
+.meta{font-size:14px;color:var(--muted);line-height:1.6}
+.modfoot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:16px;border-top:1px solid var(--sand)}
+.modfoot b{font-size:22px;letter-spacing:-.03em}
+.modfoot .btn{padding:10px 16px;font-size:14px}
+.status{font-size:12px;font-weight:700;background:var(--lime);border-radius:99px;padding:4px 10px;align-self:flex-start;margin-top:10px}
+/* categories */
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{font-size:14px;font-weight:600;padding:10px 16px;border-radius:99px;background:#fff;border:1.5px solid var(--sand)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab span{opacity:.55;margin-left:4px}
+.catbox{background:#fff;border-radius:28px;padding:26px}
+.scale{margin-bottom:24px}
+.scale .bar{display:flex;gap:4px;height:44px}
+.seg{border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ink)}
+.ticks{display:flex;margin-top:8px;font-size:11px;color:var(--muted);font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{border:1.5px solid var(--sand);border-radius:18px;padding:14px 16px}
+.cat .n{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px}
+.cat .n i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cat .a{font-size:28px;font-weight:700;letter-spacing:-.04em;margin-top:6px}
+.cat .a small{font-size:14px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:4px}
+.special{margin-top:18px;padding-top:18px;border-top:1px solid var(--sand)}
+.special h5{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sp{display:flex;gap:10px}
+.sp div{flex:1;background:var(--cream);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
+.sp div span{font-size:13px;color:var(--muted);font-weight:500}
+.hint{font-size:13px;color:var(--muted);margin-top:16px}
+/* program */
+.prog{background:#fff;border-radius:28px;padding:30px 30px 26px;position:relative}
+.line{position:absolute;left:60px;right:60px;top:52px;height:3px;background:var(--sand)}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.stop{text-align:center}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--ink);border:5px solid var(--lime);margin:12px auto 16px}
+.stop b{font-size:26px;letter-spacing:-.04em;display:block}
+.stop p{font-size:14px;color:var(--muted);margin-top:4px}
+.stop span{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;background:var(--cream);border-radius:99px;padding:6px 12px}
+/* place */
+.place{display:grid;grid-template-columns:1.3fr 1fr;background:#fff;border-radius:28px;overflow:hidden}
+.map{height:280px;position:relative;background:#E4EEDC}
+.pinfo{padding:28px;display:flex;flex-direction:column;gap:14px}
+.pinfo h3{font-size:22px;letter-spacing:-.03em}
+.pinfo p{font-size:14px;color:var(--muted);line-height:1.5}
+.about{background:#fff;border-radius:28px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:15px;line-height:1.6}
+.about h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.about a{color:var(--green);font-weight:600;text-decoration:underline}
+/* more */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ev{background:#fff;border-radius:24px;overflow:hidden}
+.ev .ph{height:190px;position:relative}
+.ev .d{position:absolute;left:14px;top:14px;background:#fff;border-radius:12px;width:48px;text-align:center;padding:6px 0;font-weight:700;font-size:20px;line-height:1}
+.ev .d small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.ev .b{padding:16px 18px 18px}
+.ev h4{font-size:18px;letter-spacing:-.02em}
+.ev p{font-size:13px;color:var(--muted);margin-top:4px}
+.chip{display:inline-block;font-size:12px;font-weight:600;background:var(--cream);border-radius:99px;padding:5px 10px;margin:12px 6px 0 0}
+footer{margin-top:24px;border-top:1px solid var(--sand);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+
+.hero{position:relative;height:820px;border-radius:0;overflow:hidden;width:1440px;margin-left:-80px}
+.hero img{object-position:50% 45%}
+.hero:after{background:linear-gradient(180deg,rgba(8,20,14,.5) 0%,rgba(8,20,14,0) 28%,rgba(8,20,14,0) 45%,rgba(8,20,14,.85) 100%)}
+.hero .in{left:80px;bottom:150px;right:520px}
+.hero h1{font-size:92px;letter-spacing:-.06em;line-height:.92}
+.credit{right:540px;bottom:120px}
+.grid{margin-top:-300px}
+.main{padding-top:340px}
+.wrap{width:1280px}
+.navf{position:absolute;left:80px;right:80px;top:20px;height:64px;padding:0 10px 0 22px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);color:#fff;z-index:10;display:flex;align-items:center;justify-content:space-between}
+.navf .links{display:flex;gap:28px;font-size:14px;font-weight:600}
+.crumb2{position:absolute;left:80px;top:112px;z-index:3;color:rgba(255,255,255,.8);font-size:13px}
+.logo{background:url(img/timon-logo.jpg) center/cover;color:transparent}
+.org i{background:url(img/timon-logo.jpg) center/cover;color:transparent}
+.motion{position:absolute;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#FF5C35;color:#fff;border-radius:99px;padding:5px 10px;z-index:20}
+.stickybar{position:absolute;left:0;right:0;}
+</style></head><body>
+<div class="beta" style="background:#14231C;color:#DDE5DF"><b style="color:#C6F135">Beta</b> · Versión de demostración. Los datos pueden cambiar.</div>
+<div class="wrap">
+<div class="hero"><img src="img/event-cyclists.jpg"><div class="navf"><div class="brand" style="color:#fff">{{LOGO_W}}runkay</div><div class="links"><a style="text-decoration:underline;text-decoration-color:#C6F135;text-decoration-thickness:3px;text-underline-offset:8px">Eventos</a><a>Disciplinas</a><a>Ciudades</a><a>Organizadores</a><a>Fotos</a></div><div style="display:flex;gap:10px"><a class="btn" style="background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;padding:9px 16px;font-size:14px">Compartir</a><a class="btn lime" style="padding:9px 16px;font-size:14px">Ir a mi panel</a></div></div><div class="crumb2">Inicio  ›  Eventos  ›  Tacna</div><div class="motion" style="left:80px;top:150px">Animación · la tarjeta de la portada se abre hasta esta foto</div>
+  <div class="in">
+    <span class="org"><i></i>Timón Eventos Running</span>
+    <h1>Corre frente al mar 13k ciclismo y running</h1>
+    <div class="tags"><span class="tag l">Faltan 5 días</span><span class="tag">Running</span><span class="tag">Ciclismo</span><span class="tag">Niños</span><span class="tag">Tacna</span></div>
+  </div>
+  <div class="credit">Foto: Cs-wolves · CC BY-SA 4.0</div>
+</div>
+
+<div class="grid">
+<div class="main">
+
+<section>
+  <div class="h2"><h2>Elige tu distancia</h2><p>3 modalidades · mismo día</p></div>
+  <div class="mods">
+    <div class="mod sel">
+      <div class="disc"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v5M6 12l3-4 4 1 2 4 3 1"/></svg></i>Running</div>
+      <div class="km">13<small>K</small></div>
+      <div class="meta">Salida 8:30 a. m.<br>9 categorías · 13 a 70+ años</div>
+      <span class="status">Inscrito · Falta pagar</span>
+      <div class="modfoot"><b>S/ 30</b><a class="btn lime">Pagar ahora</a></div>
+    </div>
+    <div class="mod">
+      <div class="disc"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="M6 17l4-8h5l3 8M10 9l2 8M14 5h3"/></svg></i>Ciclismo</div>
+      <div class="km">13<small>K</small></div>
+      <div class="meta">Salida 8:00 a. m.<br>2 categorías · 18 a 40+ años</div>
+      <div class="modfoot"><b>S/ 30</b><a class="btn ink">Inscribirme</a></div>
+    </div>
+    <div class="mod">
+      <div class="disc"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M8 11h8M9 21l3-7 3 7"/></svg></i>Niños</div>
+      <div class="km">1<small>K</small></div>
+      <div class="meta">Salida 8:10 a. m.<br>2 categorías · 8 a 12 años</div>
+      <div class="modfoot"><b>S/ 25</b><a class="btn ink">Inscribirme</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="h2"><h2>Categorías</h2><p>Tu categoría depende de tu edad el día de la carrera</p></div>
+  <div class="tabs"><span class="tab on">13K Running<span>9</span></span><span class="tab">13K Ciclismo<span>2</span></span><span class="tab">1K Niños<span>2</span></span></div>
+  <div class="catbox">
+    <div class="scale">
+      <div class="bar">
+        <div class="seg" style="flex:5;background:#E9F7B8">Juveniles</div>
+        <div class="seg" style="flex:12;background:#C6F135">Libre</div>
+        <div class="seg" style="flex:10;background:#A9D88C">Senior</div>
+        <div class="seg" style="flex:10;background:#7FB89A">Máster A</div>
+        <div class="seg" style="flex:10;background:#4F8D72;color:#fff">Máster B</div>
+        <div class="seg" style="flex:10;background:#265846;color:#fff">Máster C</div>
+        <div class="seg" style="flex:7;background:#14231C;color:#fff">Máster D</div>
+      </div>
+      <div class="ticks"><span style="flex:5">13</span><span style="flex:12">18</span><span style="flex:10">30</span><span style="flex:10">40</span><span style="flex:10">50</span><span style="flex:10">60</span><span style="flex:7">70+</span></div>
+    </div>
+    <div class="cats">
+      <div class="cat"><div class="n"><i style="background:#E9F7B8"></i>Juveniles</div><div class="a">13–17<small>años</small></div></div>
+      <div class="cat"><div class="n"><i style="background:#C6F135"></i>Libre</div><div class="a">18–29<small>años</small></div></div>
+      <div class="cat"><div class="n"><i style="background:#A9D88C"></i>Senior</div><div class="a">30–39<small>años</small></div></div>
+      <div class="cat"><div class="n"><i style="background:#7FB89A"></i>Máster A</div><div class="a">40–49<small>años</small></div></div>
+      <div class="cat"><div class="n"><i style="background:#4F8D72"></i>Máster B</div><div class="a">50–59<small>años</small></div></div>
+      <div class="cat"><div class="n"><i style="background:#265846"></i>Máster C</div><div class="a">60–69<small>años</small></div></div>
+      <div class="cat"><div class="n"><i style="background:#14231C"></i>Máster D</div><div class="a">70+<small>años</small></div></div>
+    </div>
+    <div class="special"><h5>Categorías especiales</h5>
+      <div class="sp"><div>Fuerzas Armadas<span>Categoría especial</span></div><div>Turismo<span>13 años a más</span></div></div>
+    </div>
+  </div>
+  <div class="hint">Categorías ordenadas por edad, con los rangos que publica el organizador.</div>
+</section>
+
+<section>
+  <div class="h2"><h2>Programa</h2><p>Domingo 27 de diciembre</p></div>
+  <div class="prog"><div class="line"></div>
+    <div class="stops">
+      <div class="stop"><div class="dot"></div><b>8:00 a. m.</b><p>Salida 13K ciclismo</p><span>Ciclismo</span></div>
+      <div class="stop"><div class="dot"></div><b>8:10 a. m.</b><p>Salida 1K niños</p><span>Niños</span></div>
+      <div class="stop"><div class="dot"></div><b>8:30 a. m.</b><p>Salida 13K running</p><span>Running</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="h2"><h2>Lugar</h2></div>
+  <div class="place">
+    <div class="map"><svg width="100%" height="100%" viewBox="0 0 520 280" preserveAspectRatio="xMidYMid slice">
+      <rect width="520" height="280" fill="#E4EEDC"/>
+      <path d="M0 210 C90 190 150 230 240 200 C330 170 400 210 520 180 V280 H0Z" fill="#BFDCEB"/>
+      <path d="M0 230 C110 215 170 250 260 225 C340 205 420 235 520 210" fill="none" stroke="#A3CCE0" stroke-width="2"/>
+      <path d="M40 40 L200 120 L360 90 L480 150" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+      <path d="M120 0 L170 200" fill="none" stroke="#fff" stroke-width="6"/>
+      <path d="M330 20 L300 190" fill="none" stroke="#fff" stroke-width="6"/>
+      <g transform="translate(250,118)"><circle r="34" fill="#C6F135" opacity=".35"/><path d="M0 -30 C-14 -30 -22 -20 -22 -9 C-22 6 0 22 0 22 C0 22 22 6 22 -9 C22 -20 14 -30 0 -30Z" fill="#14231C"/><circle cy="-10" r="7" fill="#C6F135"/></g>
+    </svg></div>
+    <div class="pinfo">
+      <span class="disc">Salida y llegada</span>
+      <h3>Distrito La Yarada Los Palos</h3>
+      <p>Tacna, Perú. El punto exacto lo confirma el organizador.</p>
+      <a class="btn ghost" style="align-self:flex-start">Abrir en Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="h2"><h2>Sobre el evento</h2></div>
+  <div class="about">
+    <div><h4>Formato</h4>Presencial y virtual.<h4 style="margin-top:18px">Precios</h4>S/ 30 · S/ 35 con biviri<br>1K niños (8 a 12 años): S/ 25</div>
+    <div><h4>Organiza</h4>Timón Eventos Running<h4 style="margin-top:18px">Web oficial</h4><a>timon.pe/evento.php?id=37</a></div>
+  </div>
+</section>
+</div>
+
+<aside>
+  <div class="ticket">
+    <div class="motion" style="right:24px;top:-14px">Fija al bajar</div><div class="date"><div class="cal"><small>DIC</small><b>27</b></div><div><h3>Domingo 27 dic</h3><p>Primera salida 8:00 a. m.</p><span class="pill">Faltan 5 días</span></div></div>
+    <div class="facts">
+      <div class="fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>La Yarada Los Palos</b><span>Tacna</span></div></div>
+      <div class="fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><div><b>13K running · 13K ciclismo · 1K niños</b><span>Presencial y virtual</span></div></div>
+    </div>
+    <div class="mine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Estás inscrito en 13K running</b><br>Falta tu pago de S/ 30</div></div>
+    <div class="price"><small>Inscripción desde</small><b>S/ 25</b></div>
+    <a class="btn ink">Inscribirme</a>
+    <a class="btn ghost">Ver cómo pagar</a>
+  </div>
+  <div class="orgcard"><div class="logo"></div><div><h4>Timón Eventos Running</h4><p>Tacna y Arequipa</p></div><a>Ver página</a></div>
+</aside>
+</div>
+
+<section>
+  <div class="h2"><h2>Más eventos de running</h2><a class="btn ghost" style="padding:9px 16px;font-size:14px">Ver todos →</a></div>
+  <div class="more">
+    <div class="ev"><div class="ph" style="background:url(img/marathon-feet.jpg) center/cover"><div class="d">03<small>ENE</small></div></div><div class="b"><h4>Reyes Run 8k</h4><p>Arequipa · Dom 3 ene · 8:10 a. m.</p><span class="chip">8K</span><span class="chip">Timón</span></div></div>
+    <div class="ev"><div class="ph" style="background:url(img/lima-costa.jpg) center/cover"><div class="d">17<small>ENE</small></div></div><div class="b"><h4>Corre A TODA COSTA 7.7KM</h4><p>Tacna · Dom 17 ene · 8:27 a. m.</p><span class="chip">7.7K</span><span class="chip">Timón</span></div></div>
+    <div class="ev"><div class="ph" style="background:url(img/kids-run.jpg) 50% 75%/cover"><div class="d">17<small>ENE</small></div></div><div class="b"><h4>Evento de demostración</h4><p>Lima · Dom 17 ene · 2:00 a. m.</p><span class="chip">2K Kids</span><span class="chip">5K</span><span class="chip">10K</span></div></div>
+  </div>
+</section>
+<footer><b style="color:var(--ink)">Runkay</b> · Todo el deporte del Perú, en un solo lugar.</footer>
+</div>
+</body></html>
