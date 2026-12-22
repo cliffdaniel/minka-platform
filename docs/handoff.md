@@ -1,6 +1,34 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, lane J phase 1: organizer panel contracts).
+Last update: 2026-12-22, Claude Code (web redesign, lane K phase 1: photographer, admin and complaint contracts).
+
+## Web redesign, lane K phase 1: photographer, admin and complaint contracts (2026-12-22)
+
+**The API, `@runkay/rules` and the web data layer now carry what the photographer, admin and complaints pages need; the pages come in K's phase 2** (branch `feat/web-redesign-k-pages` in the platform, backend and web; PRs listed in `docs/project-status.md`).
+
+- **Complaints book (backend + rules):**
+    - Migration `AddComplaintAnswers1795630000000`: `complaints.answeredAt` (timestamptz), `answeredById` (uuid, no FK, like `userId`) and the index `complaints_user_idx`. Additive only.
+    - Rules `packages/rules/src/complaint-replies.ts`: `COMPLAINT_REPLY_BUSINESS_DAYS` (15), `complaintReplyDueAt(createdAt)` (end of the 15th business day after the Lima filing day; Monday–Friday, holidays not modeled), `complaintStatus({ createdAt, answeredAt, dueAt? }, now)` → `pending` \| `overdue` \| `answered`, `complaintStatusLabels`, `complaintReplyDaysLeft`, `complaintDueLabel` («en 3 días hábiles», «vence hoy», «venció hace 2 días»).
+    - `POST /api/complaints` takes an optional Bearer: a valid session links the sheet to the account; an invalid one is ignored (the sheet is still filed).
+    - `GET /api/complaints?status=pending|answered` (overdue counts as pending) returns `{ items, total, pending }`; each sheet adds `dueAt`, `answeredAt`, `answeredByName`, `status`.
+    - `GET /api/complaints/mine` (signed in): `{ items: [{ id, code, createdAt, kind, service, detail, dueAt, answeredAt, status }] }`, up to 50, no personal data.
+    - `POST /api/complaints/:id/answered` (super admin): 200 with the sheet, 404, 409 when already answered.
+- **Photos (backend + rules):**
+    - `AlbumDto`: `previewPhotoIds` (up to 3, cover order); `event.sport`, `event.coverUrl`, `event.coverCredit` (both `null` without a cover).
+    - `GET /api/albums/:id/photos?bibs=with|without` (400 otherwise); each photo adds `sold`, each bib `confidence` (`null` when typed); the page adds `confidenceThreshold`.
+    - `GET /api/metrics/photographer`: `totals.bibsRead`, per-album `bibsRead`, top-level `autoBibReading`. `GET /api/photo-earnings`: `months[].photos`. `GET /api/photo-payouts`: `photographers[].photos` and `commissionPercent`.
+    - New `GET /api/photographers/me/photo-removal-requests` (photographer, `no-store`): `{ items, total, pending }` without `email` or `resolvedByName`. `POST /api/photo-removal-requests/:id/hide` now also accepts the album's photographer (403 for another one); dismiss stays super admin only. Admin and photographer items carry `album.photographerId`.
+    - Rules `photo-removals.ts`: `photoRemovalCode(id)` (`R-` + 6 hex, uppercase) and `photoRemovalStatusLabelsFor('photographer' | 'admin')`; `photoRemovalStatusLabels` is unchanged.
+- **Web data layer (for K/L phase 2 and anyone reusing it):**
+    - `queries/panel-albums.ts`: `panelAlbumQueries.list()`, `.detail(id)` (polls 5 s while `photos.processing > 0`), `.photos(id, { bibs })` (infinite by offset, 60 per page), `.bibQueue(id, offset)`; keys `panelAlbumKeys` (`allPhotos(id)` invalidates every filter).
+    - `queries/photographer.ts`: `photographerQueries.panel()`, `.earnings()`, `.removals(status?)`, `.profile()`, `.navCounts()` (`{ photoOrders, photoRemovals }`, polls 30 s). Orders stay in E's `paymentQueries.photographerOrders()`.
+    - `queries/admin.ts`: `adminQueries.users()`, `.organizerProfile(id)`, `.organizerProfileHistory(id)` (infinite by `nextCursor`), `.payouts()`, `.earnings(photographerId)`, `.complaints({ status, page })` (20 per page; `adminKeys.allComplaints()` invalidates all), `.removals(status?)`, `.photoOrders(status?)`, `.stats(period)`, `.photoPlatform()`, `.providerUsage()` (each provider `null` when it fails), `.navCounts()` (`{ complaints, photoRemovals }`). Platform registration figures stay in E's `metricQueries.platform()`.
+    - Readers `panelAlbums.*`, `photographer.*`, `admin.*` (registered in `readers/index.ts`); shared helper `readers/choice-input.ts` (`optionalChoice`).
+    - Action `markComplaintAnsweredAction(id)` (`src/presentation/actions/complaint-actions.ts`, fixture in `src/stories/fixtures/complaint-actions.ts`; complaint fixtures in `src/stories/fixtures/complaints.ts`).
+    - `publicQuery`: `photo` (`foto`), `status` (`estado`), `view` (`vista`); `publicChoices`: `albumPhotoBibs` (`con`/`sin`), `albumStatus` (`publicados`/`borradores`/`ocultos`), `complaintsView` (`por-responder`/`respondidos`/`todos`), `usersView` (`organizadores`/`fotografos`/`deportistas`/`invitaciones`).
+- **For lane I:** the web `listMyComplaints` client, `complaintQueries.mine()` and the «Mis reclamos» UI are yours, on top of `GET /api/complaints/mine`. **For G12:** `fileComplaint` still sends no token; pass the session token to use the optional Bearer.
+- **For mobile:** all changes are additive; mobile does not read these fields yet. `GET /api/complaints` adds `pending` to its envelope.
+- **Left for K's phase 2:** every page, layout and component (album cards and cover, status badges, removal and complaints tables, the P0 nav split with the sidebar counts); the removal e-mail to the photographer does not link to their requests page yet.
 
 ## Web redesign, lane J phase 1: organizer panel contracts (2026-12-22)
 

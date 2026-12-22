@@ -1,7 +1,8 @@
 /**
  * «Pedir que quiten esta foto» (Block E3): anyone can ask for a public photo to be removed. The
- * super administrator hides it or dismisses the request; a hidden photo can no longer be seen,
- * sold, searched or downloaded, also in orders that were already paid.
+ * super administrator or the album's photographer hides it; only the super administrator dismisses
+ * the request. A hidden photo can no longer be seen, sold, searched or downloaded, also in orders
+ * that were already paid.
  */
 
 import { BRAND_NAME } from './beta';
@@ -19,6 +20,40 @@ export const photoRemovalStatusLabels: Record<PhotoRemovalStatus, string> = {
     hidden: 'Foto oculta',
     dismissed: 'Descartado',
 };
+
+/** Who reads a removal request's status: the super administrator or the album's photographer. */
+export type PhotoRemovalAudience = 'photographer' | 'admin';
+
+const removalStatusLabelsByAudience: Record<
+    PhotoRemovalAudience,
+    Record<PhotoRemovalStatus, string>
+> = {
+    admin: {
+        pending: 'Esperando al fotógrafo',
+        hidden: 'Foto retirada',
+        dismissed: 'Descartado',
+    },
+    photographer: {
+        pending: 'Por responder',
+        hidden: 'Foto retirada',
+        dismissed: 'Descartado',
+    },
+};
+
+/**
+ * The status labels each audience reads: a pending request waits for the photographer, so the
+ * super administrator sees «Esperando al fotógrafo» and the photographer «Por responder».
+ */
+export const photoRemovalStatusLabelsFor = (
+    audience: PhotoRemovalAudience,
+): Record<PhotoRemovalStatus, string> => removalStatusLabelsByAudience[audience];
+
+/** Hex characters of the id that make a request's visible code. */
+const PHOTO_REMOVAL_CODE_LENGTH = 6;
+
+/** The short visible code of a removal request, from its id: `R-1A2B3C`. */
+export const photoRemovalCode = (requestId: string): string =>
+    `R-${requestId.replaceAll('-', '').slice(0, PHOTO_REMOVAL_CODE_LENGTH).toUpperCase()}`;
 
 export const photoRemovalMessages = {
     email: 'Escribe un correo válido: ahí te avisamos qué pasó con tu pedido.',
