@@ -326,6 +326,19 @@ The source of truth stays `docs/design-system/` (`tokens.json` → `tokens.css`)
 
 Rewrite `docs/design-system/index.html` and `inventario.md` for the new system. Every value below goes into tokens; no hard-coded colors, sizes or durations in components (a lint rule checks hex colors and px literals in `src/presentation`).
 
+**Starting point.** A design system already exists, and this work rebuilds it rather than starting from zero:
+- `docs/design-system/`: `tokens.json`, `tokens.css`, `inventario.md` and the documentation site;
+- 237 Storybook stories in `runkay-web/src/stories/`;
+- the components in `runkay-web/src/presentation/components/ui/`.
+
+The fonts in `runkay-web/.storybook/fonts/` are how Storybook loads Geist offline; keep them.
+
+Two things change on the way:
+- **English file names** in `docs/design-system/`: `catalogo.html` → `catalog.html`, `fundamentos.html` → `foundations.html`, `patrones` → `patterns`, `accesibilidad` → `accessibility`, `equipo` → `team`, `controles` → `controls`, `fuente` → `font`, `paisaje-andes.svg` → `andes-landscape.svg`, `inventario.md` → `inventory.md`. Update every link to them, including `AGENTS.md` and `CONTRIBUTING.md`.
+- **One component per file.** The grouped files in `components/ui/` (`Actions.tsx`, `Forms.tsx`, `Molecules.tsx`, `Organisms.tsx`, `Templates.tsx` and the rest) are split into one folder per component, each with its component, story, test and `index.ts`, under `atoms/`, `molecules/`, `organisms/` and `templates/`.
+
+Blocks A to C finish the whole system, with its stories, before any page is rebuilt.
+
 ### 3.1 Tokens
 
 **Color.**
