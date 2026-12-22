@@ -39,6 +39,9 @@ services:
             sync: false
           - key: RUNKAY_DOWNLOAD_SECRET
             sync: false
+          # Same value as the web's (Vercel): expires the web's public cache after a change. Optional.
+          - key: RUNKAY_REVALIDATE_SECRET
+            sync: false
           # The super administrator's email: the owner's BETA_ADMIN_EMAIL.
           - key: RUNKAY_ADMIN_EMAIL
             sync: false
