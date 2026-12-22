@@ -28,13 +28,15 @@ export const BETA_ACCESS_CODE_MAX_LENGTH = 64;
 import { readEnv } from './env';
 import type { Env } from './env';
 
-export const isBetaMode = (env: Env) => readEnv(env, BETA_MODE_ENV)?.trim().toLowerCase() === 'true';
+export const isBetaMode = (env: Env) =>
+    readEnv(env, BETA_MODE_ENV)?.trim().toLowerCase() === 'true';
 
 /**
  * Whether the beta asks for the access code: on with the beta unless `RUNKAY_BETA_GATE=false` (the
  * public beta, decided by the owner on 2026-12-22). Off whenever the beta is off.
  */
-export const isBetaGateOn = (env: Env) => isBetaMode(env) && readEnv(env, BETA_GATE_ENV)?.trim().toLowerCase() !== 'false';
+export const isBetaGateOn = (env: Env) =>
+    isBetaMode(env) && readEnv(env, BETA_GATE_ENV)?.trim().toLowerCase() !== 'false';
 
 /** The configured code, or `undefined` when it is missing. */
 export const betaAccessCode = (env: Env) => readEnv(env, BETA_ACCESS_CODE_ENV)?.trim() || undefined;
@@ -47,8 +49,10 @@ export const betaAccessCode = (env: Env) => readEnv(env, BETA_ACCESS_CODE_ENV)?.
 export const betaAccessCodeProblem = (env: Env) => {
     if (!isBetaMode(env)) return null;
     const code = betaAccessCode(env);
-    if (!code) return `${BETA_ACCESS_CODE_ENV}: falta el código de la beta privada (obligatorio con ${BETA_MODE_ENV}=true).`;
-    if (/\s/.test(code)) return `${BETA_ACCESS_CODE_ENV}: no puede tener espacios (quien lo escribe los pierde).`;
+    if (!code)
+        return `${BETA_ACCESS_CODE_ENV}: falta el código de la beta privada (obligatorio con ${BETA_MODE_ENV}=true).`;
+    if (/\s/.test(code))
+        return `${BETA_ACCESS_CODE_ENV}: no puede tener espacios (quien lo escribe los pierde).`;
     if (code.length < BETA_ACCESS_CODE_MIN_LENGTH || code.length > BETA_ACCESS_CODE_MAX_LENGTH) {
         return `${BETA_ACCESS_CODE_ENV}: debe tener entre ${BETA_ACCESS_CODE_MIN_LENGTH} y ${BETA_ACCESS_CODE_MAX_LENGTH} caracteres.`;
     }
@@ -57,7 +61,9 @@ export const betaAccessCodeProblem = (env: Env) => {
 
 /** What a person types: trimmed, spaces inside removed, case kept (the code is case sensitive). */
 export const normalizeBetaAccessCode = (value: unknown) =>
-    typeof value === 'string' ? value.replace(/\s+/g, '').slice(0, BETA_ACCESS_CODE_MAX_LENGTH) : '';
+    typeof value === 'string'
+        ? value.replace(/\s+/g, '').slice(0, BETA_ACCESS_CODE_MAX_LENGTH)
+        : '';
 
 /** User-facing copy of the gate and the banner (Spanish, shown in the app). */
 export const betaMessages = {

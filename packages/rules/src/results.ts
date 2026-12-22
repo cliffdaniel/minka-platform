@@ -140,11 +140,14 @@ export const resultsMessages = {
     evidence: 'Pega el enlace de la actividad en Strava o Garmin Connect (https://…).',
     selfTooEarly: 'Podrás registrar tu tiempo cuando empiece el evento.',
     selfHasOfficial: 'Este evento ya tiene resultados oficiales para tu modalidad.',
-    officialMissing: 'El organizador ya cargó los resultados oficiales de esta modalidad. Si no apareces, escríbele para que te ubique.',
+    officialMissing:
+        'El organizador ya cargó los resultados oficiales de esta modalidad. Si no apareces, escríbele para que te ubique.',
 } as const;
 
 /** Lee el CSV del organizador: filas válidas y, aparte, los problemas por línea. */
-export const parseResultsCsv = (text: string): { rows: ResultsCsvRow[]; problems: ResultsCsvProblem[] } | { error: string } => {
+export const parseResultsCsv = (
+    text: string,
+): { rows: ResultsCsvRow[]; problems: ResultsCsvProblem[] } | { error: string } => {
     if (text.length > RESULTS_CSV_MAX_BYTES) return { error: resultsMessages.tooBig };
     const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
     const headerIndex = lines.findIndex((line) => line.trim());
@@ -152,9 +155,16 @@ export const parseResultsCsv = (text: string): { rows: ResultsCsvRow[]; problems
     const header = lines[headerIndex];
     const separator = csvSeparator(header);
     const columns = splitCsvLine(header, separator).map((cell) => HEADERS[csvHeaderKey(cell)]);
-    if (!columns.includes('time') || !(columns.includes('bib') || columns.includes('documentNumber'))) return { error: resultsMessages.header };
+    if (
+        !columns.includes('time') ||
+        !(columns.includes('bib') || columns.includes('documentNumber'))
+    )
+        return { error: resultsMessages.header };
 
-    const body = lines.slice(headerIndex + 1).map((line, offset) => ({ line: headerIndex + offset + 2, text: line })).filter(({ text: row }) => row.trim());
+    const body = lines
+        .slice(headerIndex + 1)
+        .map((line, offset) => ({ line: headerIndex + offset + 2, text: line }))
+        .filter(({ text: row }) => row.trim());
     if (!body.length) return { error: resultsMessages.empty };
     if (body.length > RESULTS_CSV_MAX_ROWS) return { error: resultsMessages.tooMany };
 
@@ -211,9 +221,13 @@ export const normalizeEvidenceUrl = (value: string | null | undefined): string |
     if (!match) return null;
     const host = match[1].toLowerCase();
     const allowed = ['strava.com', 'www.strava.com', 'strava.app.link', 'connect.garmin.com'];
-    return allowed.includes(host) ? `https://${host}${text.slice(match[0].length - (/[/?#]$/.test(match[0]) ? 1 : 0))}` : null;
+    return allowed.includes(host)
+        ? `https://${host}${text.slice(match[0].length - (/[/?#]$/.test(match[0]) ? 1 : 0))}`
+        : null;
 };
 
 /** Clasificación comunitaria: solo quienes aportaron tiempo, del más rápido al más lento. */
 export const communityRanking = <T extends { timeMs: number }>(results: readonly T[]) =>
-    [...results].sort((a, b) => a.timeMs - b.timeMs).map((result, index) => ({ ...result, position: index + 1 }));
+    [...results]
+        .sort((a, b) => a.timeMs - b.timeMs)
+        .map((result, index) => ({ ...result, position: index + 1 }));

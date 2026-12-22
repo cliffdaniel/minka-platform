@@ -12,7 +12,8 @@ export const csvHeaderKey = (cell: string) =>
         .replace(/[^a-z]/g, '');
 
 /** `;` si la fila de encabezados tiene más puntos y comas que comas. */
-export const csvSeparator = (header: string) => ((header.match(/;/g)?.length ?? 0) > (header.match(/,/g)?.length ?? 0) ? ';' : ',');
+export const csvSeparator = (header: string) =>
+    (header.match(/;/g)?.length ?? 0) > (header.match(/,/g)?.length ?? 0) ? ';' : ',';
 
 /** Una línea de CSV con comillas dobles. */
 export const splitCsvLine = (line: string, separator: string) => {

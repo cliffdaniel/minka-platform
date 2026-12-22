@@ -42,8 +42,10 @@ export const passwordStrength = (password: string): { level: PasswordStrength; h
     const rule = `usa al menos ${PASSWORD_MIN_LENGTH} caracteres.`;
     if (!length) return { level: 0, hint: `Usa al menos ${PASSWORD_MIN_LENGTH} caracteres.` };
     const problem = passwordProblem(password);
-    if (!problem) return { level: 3, hint: `Lista: tiene ${PASSWORD_MIN_LENGTH} caracteres o más.` };
+    if (!problem)
+        return { level: 3, hint: `Lista: tiene ${PASSWORD_MIN_LENGTH} caracteres o más.` };
     if (length >= PASSWORD_MIN_LENGTH) return { level: 1, hint: problem };
-    if (length >= Math.ceil(PASSWORD_MIN_LENGTH / 2)) return { level: 2, hint: `Casi lista: ${rule}` };
+    if (length >= Math.ceil(PASSWORD_MIN_LENGTH / 2))
+        return { level: 2, hint: `Casi lista: ${rule}` };
     return { level: 1, hint: `Muy corta: ${rule}` };
 };

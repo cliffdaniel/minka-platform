@@ -32,10 +32,13 @@ export const checkPhotoRemoval = (input: PhotoRemovalInput) => {
     const email = input.email.trim().toLowerCase();
     const reason = input.reason.trim().replace(/[ \t]+/g, ' ');
     const errors: Partial<Record<keyof PhotoRemovalInput, string>> = {};
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = photoRemovalMessages.email;
-    if (reason.length < 10 || reason.length > PHOTO_REMOVAL_REASON_MAX) errors.reason = photoRemovalMessages.reason;
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        errors.email = photoRemovalMessages.email;
+    if (reason.length < 10 || reason.length > PHOTO_REMOVAL_REASON_MAX)
+        errors.reason = photoRemovalMessages.reason;
     return { errors, values: { email, reason } };
 };
 
 /** Lo que ve el comprador de una foto que se retiró después de su pedido. */
-export const removedPhotoLabel = 'Esta foto se retiró a pedido de una persona y ya no se puede descargar.';
+export const removedPhotoLabel =
+    'Esta foto se retiró a pedido de una persona y ya no se puede descargar.';

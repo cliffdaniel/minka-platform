@@ -18,7 +18,8 @@ const readThreshold = (value: string | undefined) => {
 
 /** The threshold from the environment, or the default when it is missing or not valid. */
 export const bibAutoconfirmConfidence = (env: Record<string, string | undefined>) =>
-    readThreshold(readEnv(env, BIB_AUTOCONFIRM_CONFIDENCE_ENV)) ?? DEFAULT_BIB_AUTOCONFIRM_CONFIDENCE;
+    readThreshold(readEnv(env, BIB_AUTOCONFIRM_CONFIDENCE_ENV)) ??
+    DEFAULT_BIB_AUTOCONFIRM_CONFIDENCE;
 
 /** A message when the configured threshold is not a number above 0 and up to 1; `null` when fine. */
 export const bibAutoconfirmProblem = (env: Record<string, string | undefined>) =>

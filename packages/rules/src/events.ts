@@ -8,13 +8,7 @@
  * pedido (publicar un evento publicado o despublicar un borrador).
  */
 export type EventChangeRefusal =
-    | 'not_found'
-    | 'forbidden'
-    | 'cancelled'
-    | 'started'
-    | 'finished'
-    | 'published'
-    | 'draft';
+    'not_found' | 'forbidden' | 'cancelled' | 'started' | 'finished' | 'published' | 'draft';
 
 /** Cambio que se quiere hacer. */
 export type EventChange = 'edit' | 'cancel' | 'publish' | 'unpublish';
@@ -39,7 +33,8 @@ export interface EventManager {
     role: string;
 }
 
-const toTime = (value: string | Date) => (value instanceof Date ? value.getTime() : Date.parse(value));
+const toTime = (value: string | Date) =>
+    value instanceof Date ? value.getTime() : Date.parse(value);
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Perú stays at UTC−5 all year (no daylight saving time). */
@@ -54,9 +49,15 @@ export const endOfLimaDay = (time: number) =>
  * Sin horas publicadas (`timeUnknown`), al final de ese último día en Lima: un evento importado sin
  * hora no termina a las 00:00 del día de la carrera.
  */
-export const eventEndsAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities' | 'timeUnknown'>): number => {
+export const eventEndsAt = (
+    event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities' | 'timeUnknown'>,
+): number => {
     const last = Math.max(
-        ...[event.date, event.endDate, ...(event.modalities ?? []).flatMap((item) => [item.date, item.endDate])]
+        ...[
+            event.date,
+            event.endDate,
+            ...(event.modalities ?? []).flatMap((item) => [item.date, item.endDate]),
+        ]
             .filter((value): value is string | Date => Boolean(value))
             .map(toTime)
             .filter((time) => Number.isFinite(time)),
@@ -65,7 +66,8 @@ export const eventEndsAt = (event: Pick<ManagedEvent, 'date' | 'endDate' | 'moda
 };
 
 /** ¿El evento está cancelado? Un evento cancelado no cuenta en indicadores ni gráficos. */
-export const isCancelledEvent = (event: Pick<ManagedEvent, 'status'>) => event.status === 'cancelled';
+export const isCancelledEvent = (event: Pick<ManagedEvent, 'status'>) =>
+    event.status === 'cancelled';
 
 /** ¿El evento es un borrador? No lo ve el público y su organizador lo puede editar y publicar. */
 export const isDraftEvent = (event: Pick<ManagedEvent, 'status'>) => event.status === 'draft';
@@ -95,7 +97,8 @@ export const refuseEventChange = (
     if (change === 'publish') return toTime(event.date) <= now ? 'started' : null;
     if (eventEndsAt(event) <= now) return 'finished';
     // Ni se edita ni se despublica una vez empezado: despublicar lo volvería borrador y editable.
-    if ((change === 'edit' || change === 'unpublish') && toTime(event.date) <= now) return 'started';
+    if ((change === 'edit' || change === 'unpublish') && toTime(event.date) <= now)
+        return 'started';
     return null;
 };
 
@@ -103,8 +106,12 @@ export const refuseEventChange = (
  * ¿`manager` puede duplicar el evento? Su organizador o un super administrador, en cualquier etapa
  * (también finalizado o cancelado): la copia es un evento nuevo, sin fechas.
  */
-export const canDuplicateEvent = (event: Pick<ManagedEvent, 'organizerId'>, manager: EventManager) =>
-    manager.role === 'super_admin' || (manager.role === 'organizer' && event.organizerId === manager.id);
+export const canDuplicateEvent = (
+    event: Pick<ManagedEvent, 'organizerId'>,
+    manager: EventManager,
+) =>
+    manager.role === 'super_admin' ||
+    (manager.role === 'organizer' && event.organizerId === manager.id);
 
 /** En qué etapa está un evento para su organizador. */
 export type EventStage = 'draft' | 'published' | 'finished' | 'cancelled';
@@ -121,7 +128,10 @@ export const eventStageLabels: Record<EventStage, string> = {
  * Etapa de un evento: cancelado, borrador, finalizado (publicado y ya terminó, o marcado como
  * completado) o publicado.
  */
-export const eventStage = (event: Pick<ManagedEvent, 'status' | 'date' | 'endDate' | 'modalities' | 'timeUnknown'>, now: number): EventStage => {
+export const eventStage = (
+    event: Pick<ManagedEvent, 'status' | 'date' | 'endDate' | 'modalities' | 'timeUnknown'>,
+    now: number,
+): EventStage => {
     if (isCancelledEvent(event)) return 'cancelled';
     if (isDraftEvent(event)) return 'draft';
     if (event.status === 'completed' || eventEndsAt(event) <= now) return 'finished';
@@ -198,12 +208,22 @@ export const eventFormValues = <S extends string>(event: EditableEvent<S>) => ({
         finishLocation: modality.finishLocation ?? '',
         garminUrl: modality.garminUrl ?? '',
         includesMinors: modality.includesMinors === true,
-        minAge: modality.minAge === null || modality.minAge === undefined ? '' : String(modality.minAge),
-        maxAge: modality.maxAge === null || modality.maxAge === undefined ? '' : String(modality.maxAge),
+        minAge:
+            modality.minAge === null || modality.minAge === undefined
+                ? ''
+                : String(modality.minAge),
+        maxAge:
+            modality.maxAge === null || modality.maxAge === undefined
+                ? ''
+                : String(modality.maxAge),
         // Al editar, el ID conserva la modalidad y sus inscripciones.
         id: modality.id ?? '',
-        price: modality.price === null || modality.price === undefined ? '' : String(modality.price),
-        capacity: modality.capacity === null || modality.capacity === undefined ? '' : String(modality.capacity),
+        price:
+            modality.price === null || modality.price === undefined ? '' : String(modality.price),
+        capacity:
+            modality.capacity === null || modality.capacity === undefined
+                ? ''
+                : String(modality.capacity),
         ...deadlineFields(modality.registrationDeadline),
     })),
 });
@@ -220,6 +240,12 @@ export const duplicateEventValues = <S extends string>(event: EditableEvent<S>) 
         ...values,
         times: noTimes,
         // Sin fechas (tampoco la límite de inscripción) ni IDs: la copia es un evento nuevo.
-        modalities: values.modalities.map((modality) => ({ ...modality, ...noTimes, id: '', deadlineDay: '', deadlineTime: '' })),
+        modalities: values.modalities.map((modality) => ({
+            ...modality,
+            ...noTimes,
+            id: '',
+            deadlineDay: '',
+            deadlineTime: '',
+        })),
     };
 };

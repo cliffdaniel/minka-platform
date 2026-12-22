@@ -1,97 +1,114 @@
 {
-  "organizers": [
-    {
-      "key": "club-ficticio",
-      "name": "Club Deportivo Ficticio",
-      "city": "Arequipa",
-      "website": "https://club.example.test",
-      "description": "Club ficticio que solo existe en este ejemplo.",
-      "brand": { "name": "Carrera Ficticia", "description": "Marca ficticia del ejemplo." },
-      "logo": {
-        "file": "images/club-ficticio/logo.png",
-        "sourceUrl": "https://club.example.test/logo.png",
-        "downloadedOn": "2026-12-19",
-        "credit": "Logo: Club Deportivo Ficticio"
-      }
-    }
-  ],
-  "events": [
-    {
-      "key": "carrera-ficticia-2027",
-      "organizer": "club-ficticio",
-      "name": "Carrera Ficticia",
-      "edition": "2027",
-      "discipline": "running",
-      "city": "Arequipa",
-      "region": "Arequipa",
-      "venue": "Plaza Ficticia",
-      "confirmedDate": "2027-05-09",
-      "startTime": "07:00",
-      "modalities": [
+    "organizers": [
         {
-          "name": "10K",
-          "detail": "Circuito urbano ficticio",
-          "distanceKm": 10,
-          "elevationGainM": 80,
-          "startTime": "07:00",
-          "minAge": 18,
-          "prices": [{ "amount": 50, "currency": "PEN", "label": "Preventa" }],
-          "categories": ["Libre", "Máster"]
+            "key": "club-ficticio",
+            "name": "Club Deportivo Ficticio",
+            "city": "Arequipa",
+            "website": "https://club.example.test",
+            "description": "Club ficticio que solo existe en este ejemplo.",
+            "brand": { "name": "Carrera Ficticia", "description": "Marca ficticia del ejemplo." },
+            "logo": {
+                "file": "images/club-ficticio/logo.png",
+                "sourceUrl": "https://club.example.test/logo.png",
+                "downloadedOn": "2026-12-19",
+                "credit": "Logo: Club Deportivo Ficticio"
+            }
+        }
+    ],
+    "events": [
+        {
+            "key": "carrera-ficticia-2027",
+            "organizer": "club-ficticio",
+            "name": "Carrera Ficticia",
+            "edition": "2027",
+            "discipline": "running",
+            "city": "Arequipa",
+            "region": "Arequipa",
+            "venue": "Plaza Ficticia",
+            "confirmedDate": "2027-05-09",
+            "startTime": "07:00",
+            "modalities": [
+                {
+                    "name": "10K",
+                    "detail": "Circuito urbano ficticio",
+                    "distanceKm": 10,
+                    "elevationGainM": 80,
+                    "startTime": "07:00",
+                    "minAge": 18,
+                    "prices": [{ "amount": 50, "currency": "PEN", "label": "Preventa" }],
+                    "categories": ["Libre", "Máster"]
+                },
+                { "name": "3K", "distanceKm": 3, "prices": [], "categories": [] }
+            ],
+            "extraFees": [],
+            "officialUrl": "https://club.example.test/carrera",
+            "sourceUrls": [
+                {
+                    "url": "https://club.example.test/carrera",
+                    "readOn": "2026-12-19",
+                    "what": "Date, distances and prices of the 2027 edition"
+                }
+            ],
+            "permission": { "status": "granted", "by": "owner", "on": "2026-12-19" },
+            "cover": {
+                "file": "images/carrera-ficticia-2027/cover.jpg",
+                "sourceUrl": "https://club.example.test/portada.jpg",
+                "downloadedOn": "2026-12-19",
+                "credit": "Foto: Fotógrafa Ficticia"
+            },
+            "notes": "Upcoming: published with «Ver en la web oficial»."
         },
-        { "name": "3K", "distanceKm": 3, "prices": [], "categories": [] }
-      ],
-      "extraFees": [],
-      "officialUrl": "https://club.example.test/carrera",
-      "sourceUrls": [
-        { "url": "https://club.example.test/carrera", "readOn": "2026-12-19", "what": "Date, distances and prices of the 2027 edition" }
-      ],
-      "permission": { "status": "granted", "by": "owner", "on": "2026-12-19" },
-      "cover": {
-        "file": "images/carrera-ficticia-2027/cover.jpg",
-        "sourceUrl": "https://club.example.test/portada.jpg",
-        "downloadedOn": "2026-12-19",
-        "credit": "Foto: Fotógrafa Ficticia"
-      },
-      "notes": "Upcoming: published with «Ver en la web oficial»."
-    },
-    {
-      "key": "travesia-ficticia-2026",
-      "organizer": "club-ficticio",
-      "name": "Travesía Ficticia",
-      "edition": "2026",
-      "discipline": "swimming",
-      "city": "Máncora",
-      "region": "Piura",
-      "confirmedDate": "2026-09-26",
-      "startTime": "06:00",
-      "modalities": [
-        { "name": "6K", "distanceKm": 6, "prices": [{ "amount": 120, "currency": "USD" }], "categories": [] }
-      ],
-      "extraFees": [{ "amount": 30, "currency": "PEN", "label": "Boya" }],
-      "officialUrl": "https://club.example.test/travesia",
-      "sourceUrls": [
-        { "url": "https://club.example.test/travesia", "readOn": "2026-12-19", "what": "Date and fee of the 2026 edition" }
-      ],
-      "permission": { "status": "granted", "by": "owner", "on": "2026-12-19" },
-      "notes": "Past: published with «Evento realizado el …» and the next-edition line; no cover, so it keeps the discipline artwork."
-    },
-    {
-      "key": "duatlon-ficticio",
-      "organizer": "club-ficticio",
-      "name": "Duatlón Ficticio",
-      "discipline": "duathlon",
-      "city": "Arequipa",
-      "region": "Arequipa",
-      "confirmedDate": null,
-      "lastKnownDate": "2022-10-23",
-      "modalities": [],
-      "extraFees": [],
-      "officialUrl": null,
-      "sourceUrls": [
-        { "url": "https://prensa.example.test/duatlon", "readOn": "2026-12-19", "what": "Last edition found (2022)" }
-      ],
-      "permission": { "status": "granted", "by": "owner", "on": "2026-12-19" },
-      "notes": "No confirmed date: kept as a draft, never published."
-    }
-  ]
+        {
+            "key": "travesia-ficticia-2026",
+            "organizer": "club-ficticio",
+            "name": "Travesía Ficticia",
+            "edition": "2026",
+            "discipline": "swimming",
+            "city": "Máncora",
+            "region": "Piura",
+            "confirmedDate": "2026-09-26",
+            "startTime": "06:00",
+            "modalities": [
+                {
+                    "name": "6K",
+                    "distanceKm": 6,
+                    "prices": [{ "amount": 120, "currency": "USD" }],
+                    "categories": []
+                }
+            ],
+            "extraFees": [{ "amount": 30, "currency": "PEN", "label": "Boya" }],
+            "officialUrl": "https://club.example.test/travesia",
+            "sourceUrls": [
+                {
+                    "url": "https://club.example.test/travesia",
+                    "readOn": "2026-12-19",
+                    "what": "Date and fee of the 2026 edition"
+                }
+            ],
+            "permission": { "status": "granted", "by": "owner", "on": "2026-12-19" },
+            "notes": "Past: published with «Evento realizado el …» and the next-edition line; no cover, so it keeps the discipline artwork."
+        },
+        {
+            "key": "duatlon-ficticio",
+            "organizer": "club-ficticio",
+            "name": "Duatlón Ficticio",
+            "discipline": "duathlon",
+            "city": "Arequipa",
+            "region": "Arequipa",
+            "confirmedDate": null,
+            "lastKnownDate": "2022-10-23",
+            "modalities": [],
+            "extraFees": [],
+            "officialUrl": null,
+            "sourceUrls": [
+                {
+                    "url": "https://prensa.example.test/duatlon",
+                    "readOn": "2026-12-19",
+                    "what": "Last edition found (2022)"
+                }
+            ],
+            "permission": { "status": "granted", "by": "owner", "on": "2026-12-19" },
+            "notes": "No confirmed date: kept as a draft, never published."
+        }
+    ]
 }

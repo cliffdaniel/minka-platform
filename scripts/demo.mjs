@@ -55,7 +55,13 @@ const readEnvFile = (path) => {
             .filter((line) => line && !line.startsWith('#') && line.includes('='))
             .map((line) => {
                 const index = line.indexOf('=');
-                return [line.slice(0, index).trim(), line.slice(index + 1).trim().replace(/^["']|["']$/g, '')];
+                return [
+                    line.slice(0, index).trim(),
+                    line
+                        .slice(index + 1)
+                        .trim()
+                        .replace(/^["']|["']$/g, ''),
+                ];
             }),
     );
 };
@@ -152,7 +158,9 @@ const pg = {
 const database = envOf('RUNKAY_DEMO_DB') || 'runkay_demo';
 if (!/^runkay_demo[a-z0-9_]*$/.test(database)) {
     // There are no processes to stop yet: exit right away.
-    console.error('\n✖ RUNKAY_DEMO_DB must start with «runkay_demo»: the demo never touches another database.');
+    console.error(
+        '\n✖ RUNKAY_DEMO_DB must start with «runkay_demo»: the demo never touches another database.',
+    );
     process.exit(1);
 }
 const psql = (sql) =>
@@ -176,7 +184,8 @@ const startPostgres = async () => {
     await waitFor(
         'PostgreSQL',
         async () =>
-            capture('docker', ['compose', 'exec', '-T', 'postgres', 'pg_isready', '-U', pg.user]).status === 0,
+            capture('docker', ['compose', 'exec', '-T', 'postgres', 'pg_isready', '-U', pg.user])
+                .status === 0,
         60,
     );
     if (reset) {
@@ -276,7 +285,10 @@ const main = async () => {
     say('▸ Migrations');
     run('node', ['dist/scripts/migrate.js'], { cwd: backendDir, env: backendEnv });
     say('▸ Demo seed (catalog + athlete demo)');
-    const seeded = capture('node', ['dist/scripts/seed-demo.js'], { cwd: backendDir, env: backendEnv });
+    const seeded = capture('node', ['dist/scripts/seed-demo.js'], {
+        cwd: backendDir,
+        env: backendEnv,
+    });
     writeFileSync(join(stateDir, 'seed.log'), `${seeded.stdout}\n${seeded.stderr}`);
     if (seeded.status !== 0) fail(`The seed failed. Check .demo/seed.log\n${seeded.stderr}`);
     seeded.stdout
@@ -285,7 +297,10 @@ const main = async () => {
         .forEach((line) => say(`  ${line}`));
 
     say(`▸ Backend on 0.0.0.0:${apiPort}`);
-    const backendLog = launch('backend', 'node', ['dist/main.js'], { cwd: backendDir, env: backendEnv });
+    const backendLog = launch('backend', 'node', ['dist/main.js'], {
+        cwd: backendDir,
+        env: backendEnv,
+    });
     await waitFor('The backend', httpOk(`http://127.0.0.1:${apiPort}/api/health`), 90);
 
     const webDir = join(root, 'runkay-web');
@@ -303,7 +318,9 @@ const main = async () => {
     };
     if (prod) {
         say('▸ Building the web with the API address of this network (next build)');
-        run('npm', ['run', 'build', '-w', 'runkay-web'], { env: { ...webEnv, NODE_ENV: 'production' } });
+        run('npm', ['run', 'build', '-w', 'runkay-web'], {
+            env: { ...webEnv, NODE_ENV: 'production' },
+        });
     }
     say(`▸ Web on 0.0.0.0:${webPort} (${prod ? 'next start' : 'next dev'})`);
     const nextArgs = prod
@@ -313,7 +330,14 @@ const main = async () => {
     await waitFor('The web', httpOk(`http://127.0.0.1:${webPort}/`), 180);
     if (!prod) {
         say('  warming up the pages of the script (the first visit compiles each one)…');
-        const pages = ['/', '/eventos', '/login', '/dashboard', '/dashboard/perfil', '/dashboard/eventos'];
+        const pages = [
+            '/',
+            '/eventos',
+            '/login',
+            '/dashboard',
+            '/dashboard/perfil',
+            '/dashboard/eventos',
+        ];
         await Promise.all(pages.map((page) => httpOk(`http://127.0.0.1:${webPort}${page}`)()));
     }
 
@@ -328,11 +352,14 @@ const main = async () => {
     say('────────────────────────────────────────────────────────────────────');
     say(` On this computer:    http://localhost:${webPort}`);
     say(` On the phone:        ${site}   (same Wi-Fi network)`);
-    if (host === '127.0.0.1') say(' ⚠ Could not find the local network IP: the phone will not be able to connect.');
+    if (host === '127.0.0.1')
+        say(' ⚠ Could not find the local network IP: the phone will not be able to connect.');
     say('\n Demo accounts (same password for all):');
     say(`   ${RUNKAY_SEED_PASSWORD}`);
     accounts.forEach(([label, email]) => say(`   ${email.padEnd(30)} ${label}`));
-    say(`\n Super administrator: ${envOf('RUNKAY_ADMIN_EMAIL') || 'admin@runkay.test'}   password: ${RUNKAY_ADMIN_PASSWORD}`);
+    say(
+        `\n Super administrator: ${envOf('RUNKAY_ADMIN_EMAIL') || 'admin@runkay.test'}   password: ${RUNKAY_ADMIN_PASSWORD}`,
+    );
     say(`\n E-mails (invitations, payment notices): written to ${backendLog}`);
     say(` Logs: ${backendLog} and ${webLog}`);
     say(' Start over from scratch: npm run demo -- --reset');

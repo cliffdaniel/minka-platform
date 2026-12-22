@@ -14,12 +14,12 @@ This document **is the owner's approval** for everything it lists. The `AGENTS.m
 2. **Do not ask unless it is irreversible and doubtful.** If a decision is not here or in DECISIONS.md, take the simplest and safest option, write it down in the «Agent assumptions» section of DECISIONS.md and keep going.
 3. **Priorities.** Do the phases in order. Everything **P0** must be integrated into `main`/`master` before **Thursday, December 17 at night (Lima time)**. **P1** after that. **P2** only if time is left. Never leave `main`/`master` broken: if a phase does not end up green, do not integrate it and continue with the next one from the branch.
 4. **All the rules** of `AGENTS.md` and `CONTRIBUTING.md` **remain in force**, with these clarifications:
-   - Push and merge **are** authorized for this work. **Never** `push --force`, `reset --hard`, `clean`, or rewrite published history.
-   - Versioned, non-destructive migrations, registered in `migrations.ts`; `test/migrations.e2e-spec.ts` and `npm run db:check` must pass.
-   - Shared rules (ages, sizes, statuses, money) in `@runkay/rules` with tests.
-   - Home v4 design and the Design System: catalog components, tokens, nothing dark, no giant capital letters. New components come with their Storybook story.
-   - Texts in Spanish and inclusive: no global text is limited to one sport or one city.
-   - No secrets in Git. No real personal data in the seed.
+    - Push and merge **are** authorized for this work. **Never** `push --force`, `reset --hard`, `clean`, or rewrite published history.
+    - Versioned, non-destructive migrations, registered in `migrations.ts`; `test/migrations.e2e-spec.ts` and `npm run db:check` must pass.
+    - Shared rules (ages, sizes, statuses, money) in `@runkay/rules` with tests.
+    - Home v4 design and the Design System: catalog components, tokens, nothing dark, no giant capital letters. New components come with their Storybook story.
+    - Texts in Spanish and inclusive: no global text is limited to one sport or one city.
+    - No secrets in Git. No real personal data in the seed.
 5. **Verify before every merge:** `npm run verify` from the root, backend e2e against a throwaway database, `npm run test:stories` in web, and the Playwright e2e of the demo flow (phase 8). Check every new screen in the browser at **390 px and 1440 px**.
 6. **When closing each phase:** update `FEATURES.md`, `docs/handoff.md`, `docs/project-status.md` and the work log at the end of this document (section 12) with: what you did, what you verified, what is pending, links to the PRs.
 7. **Mobile (React Native) is not part of this demo.** Do not modify it except what is essential for it to keep compiling and passing its tests if an API contract changes.
@@ -29,10 +29,10 @@ This document **is the owner's approval** for everything it lists. The `AGENTS.m
 Today nothing from the beta is in `main`/`master`: there are open, stacked pull requests. The demo must start from an integrated base.
 
 1. In each repo, run `git fetch` for all branches. Top branches of each stack:
-   - `runkay-backend`: `feat/beta-fotografos`
-   - `runkay-web`: `feat/beta-fotografos`
-   - `runkay-mobile`: `feat/beta-legal-despliegue-metricas`
-   - `runkay-platform`: `feat/demo-deportista` (this branch; it starts from `feat/beta-fotografos` and adds these instructions)
+    - `runkay-backend`: `feat/beta-fotografos`
+    - `runkay-web`: `feat/beta-fotografos`
+    - `runkay-mobile`: `feat/beta-legal-despliegue-metricas`
+    - `runkay-platform`: `feat/demo-deportista` (this branch; it starts from `feat/beta-fotografos` and adds these instructions)
 2. Check with `git merge-base --is-ancestor` that every open PR branch (Design System, home v4, social networks, demo catalog, organizer, legal, photographers) is contained in the top branch. If any is not, integrate it into the top one first and resolve conflicts. If an open PR became obsolete or contradicts what is integrated, do not force it: write it down in the work log.
 3. Before the first merge, create the tag `pre-demo-deportista` in each repo on the current `main`/`master` and push it (it lets you go back).
 4. Run the full verification on the top branch. If it passes, integrate it into `main`/`master` with a **merge commit** (no squash) so GitHub closes the PRs as merged. Order: backend, web, mobile and finally the platform with the submodule references updated.
@@ -43,12 +43,12 @@ Today nothing from the beta is in `main`/`master`: there are open, stacked pull 
 Today the athlete only has «Mi cuenta» with name, email and password. Build their full profile.
 
 1. **`AthleteProfile` entity** (one per athlete person, whether account holder or minor in care; see phase 2), with sections:
-   - **Basics and document:** first names, last names, document type and number (DNI, CE, passport; rules in `@runkay/rules`), date of birth, sex (female, male, prefer not to say; for categories), mobile phone, region, province and district of Peru (fixed list in `@runkay/rules`), country if not resident in Peru.
-   - **Sports:** disciplines they practice (the vision's catalog: running and track and field, trail, cycling, swimming, multisport, competitive fitness, recreation; open list), level per discipline (beginner, intermediate, advanced, elite), club or team (free text for now: clubs as an entity are not part of the demo), personal bests (discipline, distance, time, date, optional event, optional link).
-   - **Kit:** shirt size (XS to XXL, plus children's sizes 4, 6, 8, 10, 12, 14), optional shoe size.
-   - **Emergency:** name, relationship and mobile phone of the emergency contact (required to register).
-   - **Health (optional and sensitive):** blood type, allergies, relevant medical conditions, medications, health insurance. See the privacy rules in section 10.
-   - **Privacy:** public passport yes or no (adults only; see phase 7).
+    - **Basics and document:** first names, last names, document type and number (DNI, CE, passport; rules in `@runkay/rules`), date of birth, sex (female, male, prefer not to say; for categories), mobile phone, region, province and district of Peru (fixed list in `@runkay/rules`), country if not resident in Peru.
+    - **Sports:** disciplines they practice (the vision's catalog: running and track and field, trail, cycling, swimming, multisport, competitive fitness, recreation; open list), level per discipline (beginner, intermediate, advanced, elite), club or team (free text for now: clubs as an entity are not part of the demo), personal bests (discipline, distance, time, date, optional event, optional link).
+    - **Kit:** shirt size (XS to XXL, plus children's sizes 4, 6, 8, 10, 12, 14), optional shoe size.
+    - **Emergency:** name, relationship and mobile phone of the emergency contact (required to register).
+    - **Health (optional and sensitive):** blood type, allergies, relevant medical conditions, medications, health insurance. See the privacy rules in section 10.
+    - **Privacy:** public passport yes or no (adults only; see phase 7).
 2. **Welcome after sign-up:** after creating the account as an athlete, a short 3-step wizard (you, your sports, your emergency contact), with «complete later». At the end it offers «Do you register your children? Add the people in your care».
 3. **«Mi perfil» screen** (`/dashboard/perfil`) with the editable sections, a profile-completeness indicator and notices about what is missing to register.
 4. **The profile prefills the registration** (phase 3). What the person changes while registering can be saved to their profile with a checkbox.
@@ -62,10 +62,10 @@ Owner's decision: **a person under 18 has no account of their own.** An adult gu
 1. In «Mi perfil», section **«Personas a mi cargo»**: add, edit and remove minors. Each minor has their `AthleteProfile` (same fields as an adult, no email or password).
 2. **Guardian–minor relationship** with: type (mother, father, legal guardian, other authorized guardian), date and version of the consent. When adding a minor, the adult checks a required statement: that they are the minor's father, mother or legal guardian, or have their authorization, and that they accept the processing of the minor's data under the privacy policy (versioned text, like the consent of Block D1).
 3. **Rules** (in `@runkay/rules`, with tests):
-   - Only someone under 18 according to their date of birth can be added as a minor.
-   - A minor can have more than one guardian: the main guardian invites another adult by email (reuse the invitation pattern). Each guardian sees and manages the minor; only the main guardian can remove another guardian.
-   - The same document cannot be registered twice as a minor: if it already exists, the current guardian is asked to invite.
-   - When the minor turns 18, the guardian sees a notice «ya puede tener su cuenta» and a button to send them an invitation that transfers their profile and history to them. The guardian stops seeing their private data once it is accepted. (P1)
+    - Only someone under 18 according to their date of birth can be added as a minor.
+    - A minor can have more than one guardian: the main guardian invites another adult by email (reuse the invitation pattern). Each guardian sees and manages the minor; only the main guardian can remove another guardian.
+    - The same document cannot be registered twice as a minor: if it already exists, the current guardian is asked to invite.
+    - When the minor turns 18, the guardian sees a notice «ya puede tener su cuenta» and a button to send them an invitation that transfers their profile and history to them. The guardian stops seeing their private data once it is accepted. (P1)
 4. **What never happens with a minor:** a public profile or passport, appearing with their full name in public lists (results or registrants), photo search by selfie (already blocked on events with minors; keep it), receiving direct emails.
 5. E2e test: a guardian with two children (9 and 15 years old) adds them, registers them and sees their registrations; another adult sees nothing about those minors.
 
@@ -74,15 +74,15 @@ Owner's decision: **a person under 18 has no account of their own.** An adult gu
 Today registration is for one person, with hand-typed data and a `userId` equal to the account.
 
 1. **Who takes part vs. who pays.** Change the model to separate:
-   - `participantProfileId`: the `AthleteProfile` of whoever runs, swims or cycles;
-   - `registeredByUserId`: the account that made the registration and pays.
-   Non-destructive migration: existing registrations are converted by creating the holder's profile from the stored data. Keep the «one active registration per person and modality» index, now per participant.
+    - `participantProfileId`: the `AthleteProfile` of whoever runs, swims or cycles;
+    - `registeredByUserId`: the account that made the registration and pays.
+      Non-destructive migration: existing registrations are converted by creating the holder's profile from the stored data. Keep the «one active registration per person and modality» index, now per participant.
 2. **New flow** from `/eventos/{id}` → «Inscribirme»:
-   1. Choose participants, with checkboxes: «Yo», each minor in care, and «Otra persona» (adult; see phase 3b).
-   2. Per participant, choose a modality. Show only the modalities and categories that admit their age and sex **on the day of the event**.
-   3. Review the data prefilled from the profile (editable) and fill in what is missing.
-   4. Accept the event's conditions and, for each minor, the **guardian's authorization** for them to take part (the organizer's text or a default one, versioned).
-   5. Summary with total in soles and payment (phase 4).
+    1. Choose participants, with checkboxes: «Yo», each minor in care, and «Otra persona» (adult; see phase 3b).
+    2. Per participant, choose a modality. Show only the modalities and categories that admit their age and sex **on the day of the event**.
+    3. Review the data prefilled from the profile (editable) and fill in what is missing.
+    4. Accept the event's conditions and, for each minor, the **guardian's authorization** for them to take part (the organizer's text or a default one, versioned).
+    5. Summary with total in soles and payment (phase 4).
 3. **Age restrictions on the event:** add to each modality (and to each category if the event has them) an optional minimum and maximum age, calculated on the day of the event, and the «admits minors» flag. The organizer edits them in their form. Validate in the backend and in the web with the same rule from `@runkay/rules`.
 4. Everything in a single **registration order** (`RegistrationOrder`) with several registrations and one total. Spots are deducted with the same concurrency protection that already exists; if a spot runs out in the middle of the flow, the person is told and that participant can be removed.
 5. Free: confirmed instantly. With a price: pending until the payment is confirmed.
@@ -134,12 +134,12 @@ Owner's decision: in the demo, payment is made by Yape directly to the organizer
 ## 9. Phase 8 (P0): demo data, script and flow test
 
 1. **Demo seed** (extend the existing one; everything marked as demo, no real people's data):
-   - **Lucía Quispe**, 29, Arequipa, running and swimming, complete profile with health, public passport.
-   - **Carlos Mendoza**, guardian, Lima, cycling, with **two children in care**: Mateo (9) and Valeria (15).
-   - **Rosa Huamán**, 52, Cusco, hiking and trail, half-completed profile (to show the wizard).
-   - Events from the demo organizers: one upcoming with adult modalities and a **children's race** with age categories, one free, one with spots almost full, and one **past** with official results loaded and another past one **without** timing (with self-reported results).
-   - Registrations in every status (pending with screenshot under review, confirmed, cancelled), assigned bibs and one kit picked up.
-   - If a demo album with allowed photos exists in `public/fotos-dev/` (local only), link it to the past event. Respect the repo's photo rule: no unregistered photos outside localhost.
+    - **Lucía Quispe**, 29, Arequipa, running and swimming, complete profile with health, public passport.
+    - **Carlos Mendoza**, guardian, Lima, cycling, with **two children in care**: Mateo (9) and Valeria (15).
+    - **Rosa Huamán**, 52, Cusco, hiking and trail, half-completed profile (to show the wizard).
+    - Events from the demo organizers: one upcoming with adult modalities and a **children's race** with age categories, one free, one with spots almost full, and one **past** with official results loaded and another past one **without** timing (with self-reported results).
+    - Registrations in every status (pending with screenshot under review, confirmed, cancelled), assigned bibs and one kit picked up.
+    - If a demo album with allowed photos exists in `public/fotos-dev/` (local only), link it to the past event. Respect the repo's photo rule: no unregistered photos outside localhost.
 2. **Single command `npm run demo`** from the root: starts PostgreSQL, backend and web, runs migrations and the demo seed, and prints the demo accounts and passwords in the console. Document in DEMO_SCRIPT.md how to open it **from a phone on the same Wi-Fi network** (web listening on `0.0.0.0`, URL with the computer's IP). Do not hire hosting or tunnels; if you recommend one to show it outside the local network, explain it in the work log without setting it up.
 3. **Playwright E2E `demo-deportista.spec.ts`** that walks the whole script in a phone viewport (390 × 844): sign-up with the wizard, add two children, register the three in an event, upload a screenshot, the organizer confirms, view the QR and `.ics`, save an event, view results and passport. It must pass before the final merge.
 4. **Screenshots** of every step at 390 and 1440 px in `.agents/tasks/archive/athlete-demo/screenshots/` (folder ignored by Git if they contain photos from `fotos-dev`).
@@ -254,7 +254,6 @@ Write here, when closing each phase: date and time, what was integrated, PR and 
 - **Pending in this phase:** the person who claims gets no notice in the bell; an old link cannot be resent as is (a new one is sent).
 - **Assumptions:** in DECISIONS.md (2026-12-16, another adult and age 18).
 
-
 ### Phase 5 (P1): bibs by CSV (2026-12-16, closed)
 
 - **Integrated** with a merge commit: [runkay-backend#13](https://github.com/jdanielarenasv/runkay-backend/pull/13) (merge `fd5ae784`), [runkay-web#19](https://github.com/jdanielarenasv/runkay-web/pull/19) (merge `3af5b19`) and [runkay-platform#21](https://github.com/jdanielarenasv/runkay-platform/pull/21) (`csv.ts` and `kits.ts` rules, documentation and references). Mobile unchanged.
@@ -270,13 +269,13 @@ Write here, when closing each phase: date and time, what was integrated, PR and 
 - **Fix along the way:** the 7-day and 1-day reminders go to each account that owns its registrations. Before, whoever paid received the data of someone who had already claimed their profile (phase 3b).
 - **Verification:** `npm run verify` 14/14; rules 175/175; backend 336/336 and e2e 58/58 (21 suites, including migrations) on a throwaway database; Vitest 246; stories 811/811; demo script 11/11 (steps 1 to 13, screenshots 13-* at 390 and 1440) after `npm run demo -- --reset`.
 - **Review:** `/code-review` found these problems, all fixed:
-  - An email that did not go out left no live link and the web said it had been sent.
-  - Whoever accepted received no reminders.
-  - Sending offers had no limit.
-  - The legal acceptance by whoever accepts was missing.
-  - The message for a minor was misleading.
-  - A cancelled offer was reported as «already accepted».
-  - Offering and accepting at the same time could cross.
+    - An email that did not go out left no live link and the web said it had been sent.
+    - Whoever accepted received no reminders.
+    - Sending offers had no limit.
+    - The legal acceptance by whoever accepts was missing.
+    - The message for a minor was misleading.
+    - A cancelled offer was reported as «already accepted».
+    - Offering and accepting at the same time could cross.
 - **Pending in this phase:** whoever accepts gets no notice in the bell (emails only). In development, Next showed «1 Issue» on pages with a session. It was said here that this phase did not cause it, and that was wrong: it was the `TransferSlot` deadline (see «Fix before the demo: the «1 Issue»»).
 - **Assumptions:** in DECISIONS.md (2026-12-16, transfer the spot).
 

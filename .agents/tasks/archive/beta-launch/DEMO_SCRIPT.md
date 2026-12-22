@@ -11,15 +11,15 @@ About 15 minutes, on a phone (390 px wide) and repeated quickly on a laptop. Hea
 - **Phones and email:** the demo accounts use your Gmail aliases and your verified WhatsApp numbers, so codes and notices arrive on your own devices.
 - **WhatsApp notices:** they are off by default. Before the demo, sign in as each athlete and turn on «Recibir avisos por WhatsApp» in «Mi perfil» → «Tus datos», next to the phone. They arrive only after Meta approves the templates in [whatsapp-templates.md](../../../../docs/operations/whatsapp-templates.md), only to the verified test numbers, and within a minute of the action.
 
-| Profile | Account (from `.env.beta`) | What it has |
-| --- | --- | --- |
-| Organizer «Perú Trail Series» | `BETA_PTS_ORGANIZER_EMAIL` | Its four 2026 events (past), profile, photos per event |
-| Photographer | `BETA_PTS_PHOTOGRAPHER_EMAIL` | «Fotos oficiales» albums of the imported events, earnings at 0 % |
-| Organizer «Organizador de demostración» | `BETA_DEMO_ORGANIZER_EMAIL` | «Evento de demostración» (upcoming, 2K Kids, 5K, 10K), your test Yape, the demo waiver |
-| Adult athlete «Lucía Paredes Ríos» | `BETA_DEMO_ATHLETE_EMAIL` | A complete profile |
-| Athlete who is also a parent «Martín Salazar Torres» | `BETA_DEMO_PARENT_RUNNER_EMAIL` | His profile and two minors: Mateo (9) and Valeria (12) |
-| Parent who does not run «Rosa Chávez Medina» | `BETA_DEMO_PARENT_EMAIL` | A minimal profile and two minors: Diego (7) and Camila (11) |
-| Super administrator | `BETA_ADMIN_EMAIL` | Platform metrics, WhatsApp and Rekognition use and cost |
+| Profile                                              | Account (from `.env.beta`)      | What it has                                                                            |
+| ---------------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------- |
+| Organizer «Perú Trail Series»                        | `BETA_PTS_ORGANIZER_EMAIL`      | Its four 2026 events (past), profile, photos per event                                 |
+| Photographer                                         | `BETA_PTS_PHOTOGRAPHER_EMAIL`   | «Fotos oficiales» albums of the imported events, earnings at 0 %                       |
+| Organizer «Organizador de demostración»              | `BETA_DEMO_ORGANIZER_EMAIL`     | «Evento de demostración» (upcoming, 2K Kids, 5K, 10K), your test Yape, the demo waiver |
+| Adult athlete «Lucía Paredes Ríos»                   | `BETA_DEMO_ATHLETE_EMAIL`       | A complete profile                                                                     |
+| Athlete who is also a parent «Martín Salazar Torres» | `BETA_DEMO_PARENT_RUNNER_EMAIL` | His profile and two minors: Mateo (9) and Valeria (12)                                 |
+| Parent who does not run «Rosa Chávez Medina»         | `BETA_DEMO_PARENT_EMAIL`        | A minimal profile and two minors: Diego (7) and Camila (11)                            |
+| Super administrator                                  | `BETA_ADMIN_EMAIL`              | Platform metrics, WhatsApp and Rekognition use and cost                                |
 
 ## 1. Discover (1 minute, signed out, phone)
 
@@ -78,5 +78,5 @@ About 15 minutes, on a phone (390 px wide) and repeated quickly on a laptop. Hea
 
 - **«Código de acceso» rejected:** check the code in `.env.beta` (it is case sensitive). Changing it signs every browser out.
 - **No email:** check the Gmail account's «Enviados». Gmail sends about 500 a day.
-- **No WhatsApp:** the number must be one of the verified test numbers in Meta, and the template must be *Approved*.
+- **No WhatsApp:** the number must be one of the verified test numbers in Meta, and the template must be _Approved_.
 - **Event date passed:** the seed never moves the event. Change its date in **«Editar»** as the demo organizer.

@@ -5,10 +5,15 @@
  */
 import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
 import { normalizeBib } from './photo-orders';
-import { RESULTS_CSV_MAX_BYTES, RESULTS_CSV_MAX_ROWS, RESULTS_DOCUMENT_MAX_LENGTH } from './results';
+import {
+    RESULTS_CSV_MAX_BYTES,
+    RESULTS_CSV_MAX_ROWS,
+    RESULTS_DOCUMENT_MAX_LENGTH,
+} from './results';
 
 /** El dorsal escrito por el organizador, con la misma forma que la búsqueda de fotos por dorsal. */
-export const normalizeRegistrationBib = (value: string | null | undefined) => normalizeBib(value ?? '');
+export const normalizeRegistrationBib = (value: string | null | undefined) =>
+    normalizeBib(value ?? '');
 
 /** Número desde el que se numera en bloque; `null` si no es un entero de 1 a 99999. */
 export const parseBibStart = (value: string | number | null | undefined): number | null => {
@@ -55,21 +60,25 @@ export const normalizeDeliveredTo = (value: string | null | undefined) => {
 export const kitMessages = {
     code: 'Escribe el código del QR (o pega la dirección que abre el QR).',
     notFound: 'No encontramos una inscripción de este evento con ese código.',
-    notConfirmed: 'La inscripción no está confirmada: el kit se entrega cuando el pago está confirmado.',
+    notConfirmed:
+        'La inscripción no está confirmada: el kit se entrega cuando el pago está confirmado.',
     delivered: 'Este kit ya se entregó.',
     deliveredTo: 'Escribe a quién se entregó (hasta 120 caracteres).',
     bib: 'Escribe un dorsal de hasta 10 números o letras, con al menos un número.',
     bibTaken: 'Ese dorsal ya lo tiene otra persona en este evento.',
     bibStart: 'Escribe el número desde el que se numera (de 1 a 99999).',
-    csvHeader: 'La primera fila debe tener los encabezados «documento» y «dorsal» y, si alguien tiene más de una inscripción, «modalidad». Sirve la lista de inscritos que descargas, con la columna «Dorsal» llena.',
+    csvHeader:
+        'La primera fila debe tener los encabezados «documento» y «dorsal» y, si alguien tiene más de una inscripción, «modalidad». Sirve la lista de inscritos que descargas, con la columna «Dorsal» llena.',
     csvEmpty: 'El archivo no tiene dorsales: llena la columna «Dorsal».',
     csvTooMany: `El archivo tiene más de ${RESULTS_CSV_MAX_ROWS} filas.`,
     csvTooBig: 'El archivo pesa más de 1 MB.',
     csvDocument: `Falta el documento, o tiene más de ${RESULTS_DOCUMENT_MAX_LENGTH} letras o números.`,
     csvRepeated: (line: number) => `Ese dorsal ya está en la línea ${line} del archivo.`,
     csvNoMatch: 'No hay una inscripción activa con ese documento (y modalidad) en este evento.',
-    csvAmbiguous: 'Esa persona tiene más de una inscripción en el evento: agrega la columna «modalidad».',
-    csvSameRegistration: (line: number) => `Esa inscripción ya recibe un dorsal en la línea ${line} del archivo.`,
+    csvAmbiguous:
+        'Esa persona tiene más de una inscripción en el evento: agrega la columna «modalidad».',
+    csvSameRegistration: (line: number) =>
+        `Esa inscripción ya recibe un dorsal en la línea ${line} del archivo.`,
 } as const;
 
 export interface BibsCsvRow {
@@ -106,26 +115,26 @@ export const csvDocumentNumber = (value: string | null | undefined) => {
 
 /** La modalidad como se compara: sin tildes, mayúsculas ni espacios de más. */
 export const modalityKey = (value: string | null | undefined) =>
-    (value ?? '')
-        .normalize('NFD')
-        .replace(/\p{M}/gu, '')
-        .toLowerCase()
-        .replace(/\s+/g, ' ')
-        .trim();
+    (value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
 /**
  * Lee el CSV de dorsales: filas con documento, dorsal y (opcional) modalidad; las filas sin dorsal
  * se saltan (no cambian nada) y los problemas van por línea. Los dorsales repetidos los revisa
  * `planBibImport`, entre las filas que sí tienen inscripción.
  */
-export const parseBibsCsv = (text: string): { rows: BibsCsvRow[]; problems: BibsCsvProblem[] } | { error: string } => {
+export const parseBibsCsv = (
+    text: string,
+): { rows: BibsCsvRow[]; problems: BibsCsvProblem[] } | { error: string } => {
     if (text.length > RESULTS_CSV_MAX_BYTES) return { error: kitMessages.csvTooBig };
     const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
     const headerIndex = lines.findIndex((line) => line.trim());
     if (headerIndex === -1) return { error: kitMessages.csvEmpty };
     const separator = csvSeparator(lines[headerIndex]);
-    const columns = splitCsvLine(lines[headerIndex], separator).map((cell) => BIB_HEADERS[csvHeaderKey(cell)]);
-    if (!columns.includes('documentNumber') || !columns.includes('bib')) return { error: kitMessages.csvHeader };
+    const columns = splitCsvLine(lines[headerIndex], separator).map(
+        (cell) => BIB_HEADERS[csvHeaderKey(cell)],
+    );
+    if (!columns.includes('documentNumber') || !columns.includes('bib'))
+        return { error: kitMessages.csvHeader };
     const body = lines
         .slice(headerIndex + 1)
         .map((line, offset) => ({ line: headerIndex + offset + 2, text: line }))
@@ -189,7 +198,8 @@ export const planBibImport = (
         const candidates = registrations.filter(
             (registration) =>
                 csvDocumentNumber(registration.documentNumber) === row.documentNumber &&
-                (row.modality === null || modalityKey(registration.modalityName) === modalityKey(row.modality)),
+                (row.modality === null ||
+                    modalityKey(registration.modalityName) === modalityKey(row.modality)),
         );
         if (!candidates.length) {
             problems.push({ line: row.line, message: kitMessages.csvNoMatch });
@@ -227,13 +237,19 @@ export const planBibImport = (
         );
         const clashing = assignments.filter((assignment) => kept.has(assignment.bib));
         if (!clashing.length) break;
-        clashing.forEach((assignment) => problems.push({ line: assignment.line, message: kitMessages.bibTaken }));
+        clashing.forEach((assignment) =>
+            problems.push({ line: assignment.line, message: kitMessages.bibTaken }),
+        );
         assignments = assignments.filter((assignment) => !kept.has(assignment.bib));
     }
     // Quien ya tiene ese mismo dorsal no cambia (volver a subir la lista no cuenta como carga).
-    const current = new Map(registrations.map((registration) => [registration.id, registration.bib]));
+    const current = new Map(
+        registrations.map((registration) => [registration.id, registration.bib]),
+    );
     return {
-        assignments: assignments.filter((assignment) => current.get(assignment.registrationId) !== assignment.bib),
+        assignments: assignments.filter(
+            (assignment) => current.get(assignment.registrationId) !== assignment.bib,
+        ),
         problems: problems.sort((a, b) => a.line - b.line),
     };
 };

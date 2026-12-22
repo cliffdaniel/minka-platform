@@ -43,7 +43,9 @@ describe('bibs', () => {
     });
 
     it('limits how many bibs a photo can have', () => {
-        const many = Array.from({ length: BIBS_PER_PHOTO_MAX + 1 }, (_, index) => String(index + 1)).join(' ');
+        const many = Array.from({ length: BIBS_PER_PHOTO_MAX + 1 }, (_, index) =>
+            String(index + 1),
+        ).join(' ');
         assert.ok('error' in parseBibs(many));
     });
 });
@@ -56,19 +58,40 @@ describe('commission and amounts', () => {
         assert.equal(photoCommissionPercent({ RUNKAY_PHOTO_COMMISSION_PERCENT: '0' }), 0);
         assert.equal(photoCommissionPercent({ RUNKAY_PHOTO_COMMISSION_PERCENT: '150' }), 0);
         assert.equal(photoCommissionPercent({ RUNKAY_PHOTO_COMMISSION_PERCENT: 'diez' }), 0);
-        assert.equal(photoCommissionProblem('diez')?.includes('RUNKAY_PHOTO_COMMISSION_PERCENT'), true);
+        assert.equal(
+            photoCommissionProblem('diez')?.includes('RUNKAY_PHOTO_COMMISSION_PERCENT'),
+            true,
+        );
         assert.equal(photoCommissionProblem(undefined), null);
     });
 
     it('tells the photographer what Runkay keeps', () => {
-        assert.equal(photoCommissionNotice(0), 'Runkay no cobra comisión: recibes el 100 % de cada venta.');
-        assert.equal(photoCommissionNotice(12.5), 'Runkay cobra una comisión del 12,5 % de cada venta; recibes el resto.');
+        assert.equal(
+            photoCommissionNotice(0),
+            'Runkay no cobra comisión: recibes el 100 % de cada venta.',
+        );
+        assert.equal(
+            photoCommissionNotice(12.5),
+            'Runkay cobra una comisión del 12,5 % de cada venta; recibes el resto.',
+        );
     });
 
     it('splits the total to the cent and both parts add up', () => {
-        assert.deepEqual(photoOrderAmounts(45, 10), { total: 45, commission: 4.5, photographer: 40.5 });
-        assert.deepEqual(photoOrderAmounts(15.55, 10), { total: 15.55, commission: 1.56, photographer: 13.99 });
-        assert.deepEqual(photoOrderAmounts(33.33, 12.5), { total: 33.33, commission: 4.17, photographer: 29.16 });
+        assert.deepEqual(photoOrderAmounts(45, 10), {
+            total: 45,
+            commission: 4.5,
+            photographer: 40.5,
+        });
+        assert.deepEqual(photoOrderAmounts(15.55, 10), {
+            total: 15.55,
+            commission: 1.56,
+            photographer: 13.99,
+        });
+        assert.deepEqual(photoOrderAmounts(33.33, 12.5), {
+            total: 33.33,
+            commission: 4.17,
+            photographer: 29.16,
+        });
         assert.deepEqual(photoOrderAmounts(20, 0), { total: 20, commission: 0, photographer: 20 });
     });
 
@@ -94,7 +117,10 @@ describe('orders and buyers', () => {
             errors: {},
             values: { name: 'Ana Pérez', email: 'ana@example.com' },
         });
-        assert.deepEqual(Object.keys(checkPhotoBuyer({ name: 'A', email: 'ana@' }).errors), ['name', 'email']);
+        assert.deepEqual(Object.keys(checkPhotoBuyer({ name: 'A', email: 'ana@' }).errors), [
+            'name',
+            'email',
+        ]);
     });
 
     it('requires the current purchase terms', () => {
@@ -106,7 +132,10 @@ describe('orders and buyers', () => {
 
 describe('paying a photographer by Yape', () => {
     it('takes a capture while pending or after a rejection, and reviews it only once uploaded', () => {
-        assert.deepEqual(PHOTO_ORDER_STATUSES.filter(canUploadPhotoPaymentProof), ['pending', 'rejected']);
+        assert.deepEqual(PHOTO_ORDER_STATUSES.filter(canUploadPhotoPaymentProof), [
+            'pending',
+            'rejected',
+        ]);
         assert.deepEqual(PHOTO_ORDER_STATUSES.filter(canReviewPhotoPayment), ['in_review']);
     });
 

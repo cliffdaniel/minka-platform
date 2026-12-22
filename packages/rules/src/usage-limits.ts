@@ -8,7 +8,11 @@ import { readEnv } from './env';
 import { limaDay, limaMonthKey } from './metrics';
 
 /** Un entero mayor que cero del entorno, o `fallback` si falta o no es válido. */
-export const positiveIntegerFromEnv = (env: Record<string, string | undefined>, key: string, fallback: number) => {
+export const positiveIntegerFromEnv = (
+    env: Record<string, string | undefined>,
+    key: string,
+    fallback: number,
+) => {
     const text = readEnv(env, key)?.trim();
     if (!text || !/^\d{1,9}$/.test(text)) return fallback;
     const value = Number(text);
@@ -16,7 +20,11 @@ export const positiveIntegerFromEnv = (env: Record<string, string | undefined>, 
 };
 
 /** Un monto de cero o más, con hasta cuatro decimales, del entorno; `fallback` si falta o no es válido. */
-export const unitCostFromEnv = (env: Record<string, string | undefined>, key: string, fallback: number) => {
+export const unitCostFromEnv = (
+    env: Record<string, string | undefined>,
+    key: string,
+    fallback: number,
+) => {
     const text = readEnv(env, key)?.trim().replace(',', '.');
     if (!text || !/^\d{1,6}(\.\d{1,4})?$/.test(text)) return fallback;
     return Number(text);
@@ -26,18 +34,23 @@ export const unitCostFromEnv = (env: Record<string, string | undefined>, key: st
 export const positiveIntegerProblem = (key: string, value: string | undefined) => {
     const text = value?.trim();
     if (!text) return null;
-    return /^\d{1,9}$/.test(text) && Number(text) > 0 ? null : `${key}: debe ser un número entero mayor que cero.`;
+    return /^\d{1,9}$/.test(text) && Number(text) > 0
+        ? null
+        : `${key}: debe ser un número entero mayor que cero.`;
 };
 
 /** Por qué el valor del entorno no sirve como costo unitario; `null` si sirve o falta. */
 export const unitCostProblem = (key: string, value: string | undefined) => {
     const text = value?.trim().replace(',', '.');
     if (!text) return null;
-    return /^\d{1,6}(\.\d{1,4})?$/.test(text) ? null : `${key}: debe ser un monto de cero o más, con punto decimal (por ejemplo 0.10).`;
+    return /^\d{1,6}(\.\d{1,4})?$/.test(text)
+        ? null
+        : `${key}: debe ser un monto de cero o más, con punto decimal (por ejemplo 0.10).`;
 };
 
 /** Costo estimado de `count` unidades, redondeado al céntimo. */
-export const estimatedCost = (count: number, unitCost: number) => Math.round(count * unitCost * 100) / 100;
+export const estimatedCost = (count: number, unitCost: number) =>
+    Math.round(count * unitCost * 100) / 100;
 
 /** «S/ 12,30» o «US$ 4,25»: un costo estimado con dos decimales y coma, como se escribe en el Perú. */
 export const costLabel = (amount: number, currency: 'PEN' | 'USD') =>
@@ -96,18 +109,29 @@ export const faceImageCostUsd = (env: Record<string, string | undefined>) =>
     unitCostFromEnv(env, FACE_IMAGE_COST_ENV, DEFAULT_FACE_IMAGE_COST_USD);
 
 /** ¿Quedan imágenes este mes? `usedThisMonth` cuenta las ya usadas. */
-export const faceImagesLeft = (usedThisMonth: number, limit: number) => Math.max(limit - usedThisMonth, 0);
+export const faceImagesLeft = (usedThisMonth: number, limit: number) =>
+    Math.max(limit - usedThisMonth, 0);
 
 /** Avisos al super administrador: al 80 % del tope y al llegar a él, una vez por mes cada uno. */
 export const FACE_IMAGE_ALERT_PERCENTS = [80, 100] as const;
 export type FaceImageAlertPercent = (typeof FACE_IMAGE_ALERT_PERCENTS)[number];
 
 /** Los avisos que se cruzan cuando el uso del mes pasa de `before` a `after` imágenes. */
-export const faceImageAlertsCrossed = (before: number, after: number, limit: number): FaceImageAlertPercent[] =>
-    FACE_IMAGE_ALERT_PERCENTS.filter((percent) => before * 100 < limit * percent && after * 100 >= limit * percent);
+export const faceImageAlertsCrossed = (
+    before: number,
+    after: number,
+    limit: number,
+): FaceImageAlertPercent[] =>
+    FACE_IMAGE_ALERT_PERCENTS.filter(
+        (percent) => before * 100 < limit * percent && after * 100 >= limit * percent,
+    );
 
 /** El aviso de un umbral; `key` lo hace único en el mes. */
-export const faceImageLimitAlert = (percent: FaceImageAlertPercent, limit: number, month: string) =>
+export const faceImageLimitAlert = (
+    percent: FaceImageAlertPercent,
+    limit: number,
+    month: string,
+) =>
     percent === 100
         ? {
               key: `face-images-limit:${month}`,
@@ -132,7 +156,11 @@ export const DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT = 200;
 export const DEFAULT_WHATSAPP_NOTICE_COST_PEN = 0.1;
 
 export const whatsappNoticeDailyLimit = (env: Record<string, string | undefined>) =>
-    positiveIntegerFromEnv(env, WHATSAPP_NOTICE_DAILY_LIMIT_ENV, DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT);
+    positiveIntegerFromEnv(
+        env,
+        WHATSAPP_NOTICE_DAILY_LIMIT_ENV,
+        DEFAULT_WHATSAPP_NOTICE_DAILY_LIMIT,
+    );
 
 export const whatsappNoticeCostPen = (env: Record<string, string | undefined>) =>
     unitCostFromEnv(env, WHATSAPP_NOTICE_COST_ENV, DEFAULT_WHATSAPP_NOTICE_COST_PEN);

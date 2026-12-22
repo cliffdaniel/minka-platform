@@ -3,113 +3,113 @@
 # Auto deploy is off: the API only changes when scripts/beta/promote.sh calls the deploy hook after
 # the smoke test (.agents/tasks/archive/beta-launch/INSTRUCTIONS.md, block I).
 services:
-  - type: web
-    name: runkay-beta-api
-    runtime: docker
-    plan: standard
-    # Next to the Neon database (AWS us-east-1).
-    region: virginia
-    dockerfilePath: ./runkay-backend/Dockerfile
-    dockerContext: .
-    autoDeploy: false
-    branch: main
-    healthCheckPath: /api/health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: PORT
-        value: "4000"
-      - key: RUNKAY_BETA_MODE
-        value: "true"
-      - key: RUNKAY_BETA_ACCESS_CODE
-        sync: false
-      - key: DATABASE_URL
-        sync: false
-      # https://runkay.com since 2026-12-22 (BETA_WEB_URL in .env.beta): e-mail links, OAuth return, CORS.
-      - key: RUNKAY_SITE_URL
-        sync: false
-      # The site and www. The old *.vercel.app address redirects (308) to the site, so it is not listed.
-      - key: RUNKAY_ALLOWED_ORIGINS
-        sync: false
-      # Extra OAuth return origins besides RUNKAY_SITE_URL's. Empty in the beta: the web always starts
-      # sign-in from RUNKAY_SITE_URL, so only https://runkay.com is allowed.
-      - key: RUNKAY_OAUTH_REDIRECT_ORIGINS
-        sync: false
-      - key: RUNKAY_PROXY_KEY
-        sync: false
-      - key: RUNKAY_DOWNLOAD_SECRET
-        sync: false
-      # The super administrator's email: the owner's BETA_ADMIN_EMAIL.
-      - key: RUNKAY_ADMIN_EMAIL
-        sync: false
-      - key: RUNKAY_ADMIN_PASSWORD
-        sync: false
-      - key: RUNKAY_STORAGE_PROVIDER
-        value: s3
-      - key: S3_ENDPOINT
-        sync: false
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_REGION
-        value: auto
-      - key: S3_FORCE_PATH_STYLE
-        value: "true"
-      - key: S3_ACCESS_KEY_ID
-        sync: false
-      - key: S3_SECRET_ACCESS_KEY
-        sync: false
-      - key: RUNKAY_MAIL_PROVIDER
-        value: smtp
-      - key: RUNKAY_MAIL_FROM
-        sync: false
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "465"
-      - key: SMTP_SECURE
-        value: "true"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASSWORD
-        sync: false
-      - key: RUNKAY_PHONE_CODE_SENDER
-        value: meta
-      - key: RUNKAY_META_WA_TOKEN
-        sync: false
-      - key: RUNKAY_META_WA_PHONE_NUMBER_ID
-        sync: false
-      - key: RUNKAY_META_WA_TEMPLATE
-        sync: false
-      - key: RUNKAY_PHONE_CODE_CHANNELS
-        value: whatsapp
-      # WhatsApp notices (block G): sent only after Meta approves the six templates in
-      # docs/operations/whatsapp-templates.md; the test number reaches only its verified recipients.
-      - key: RUNKAY_WHATSAPP_NOTICE_SENDER
-        value: meta
-      - key: RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT
-        value: "200"
-      - key: RUNKAY_WHATSAPP_NOTICE_COST_PEN
-        value: "0.10"
-      # Empty means runkay (runkay_registration_received…), like RUNKAY_META_WA_TEMPLATE's runkay_codigo.
-      # Until Meta approves the runkay_* templates (docs/operations/whatsapp-templates.md), .env.beta
-      # sets both to the templates Meta already approved; scripts/beta/api-env.py passes them on.
-      - key: RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX
-        sync: false
-      - key: RUNKAY_BIB_READER
-        value: rekognition
-      # «Confirmar sugerencias con confianza alta» confirms bibs read at 0.95 or more (block D).
-      - key: RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE
-        value: "0.95"
-      - key: RUNKAY_FACE_SEARCH
-        value: none
-      - key: REKOGNITION_REGION
-        sync: false
-      - key: REKOGNITION_ACCESS_KEY_ID
-        sync: false
-      - key: REKOGNITION_SECRET_ACCESS_KEY
-        sync: false
-      # Prefix of the Rekognition collections (runkay-beta-album-<id>). Face search is off in the beta.
-      - key: RUNKAY_FACE_COLLECTION_PREFIX
-        value: runkay-beta
-      - key: RUNKAY_PAYMENT_PROOF_READER
-        value: tesseract
+    - type: web
+      name: runkay-beta-api
+      runtime: docker
+      plan: standard
+      # Next to the Neon database (AWS us-east-1).
+      region: virginia
+      dockerfilePath: ./runkay-backend/Dockerfile
+      dockerContext: .
+      autoDeploy: false
+      branch: main
+      healthCheckPath: /api/health
+      envVars:
+          - key: NODE_ENV
+            value: production
+          - key: PORT
+            value: '4000'
+          - key: RUNKAY_BETA_MODE
+            value: 'true'
+          - key: RUNKAY_BETA_ACCESS_CODE
+            sync: false
+          - key: DATABASE_URL
+            sync: false
+          # https://runkay.com since 2026-12-22 (BETA_WEB_URL in .env.beta): e-mail links, OAuth return, CORS.
+          - key: RUNKAY_SITE_URL
+            sync: false
+          # The site and www. The old *.vercel.app address redirects (308) to the site, so it is not listed.
+          - key: RUNKAY_ALLOWED_ORIGINS
+            sync: false
+          # Extra OAuth return origins besides RUNKAY_SITE_URL's. Empty in the beta: the web always starts
+          # sign-in from RUNKAY_SITE_URL, so only https://runkay.com is allowed.
+          - key: RUNKAY_OAUTH_REDIRECT_ORIGINS
+            sync: false
+          - key: RUNKAY_PROXY_KEY
+            sync: false
+          - key: RUNKAY_DOWNLOAD_SECRET
+            sync: false
+          # The super administrator's email: the owner's BETA_ADMIN_EMAIL.
+          - key: RUNKAY_ADMIN_EMAIL
+            sync: false
+          - key: RUNKAY_ADMIN_PASSWORD
+            sync: false
+          - key: RUNKAY_STORAGE_PROVIDER
+            value: s3
+          - key: S3_ENDPOINT
+            sync: false
+          - key: S3_BUCKET
+            sync: false
+          - key: S3_REGION
+            value: auto
+          - key: S3_FORCE_PATH_STYLE
+            value: 'true'
+          - key: S3_ACCESS_KEY_ID
+            sync: false
+          - key: S3_SECRET_ACCESS_KEY
+            sync: false
+          - key: RUNKAY_MAIL_PROVIDER
+            value: smtp
+          - key: RUNKAY_MAIL_FROM
+            sync: false
+          - key: SMTP_HOST
+            value: smtp.gmail.com
+          - key: SMTP_PORT
+            value: '465'
+          - key: SMTP_SECURE
+            value: 'true'
+          - key: SMTP_USER
+            sync: false
+          - key: SMTP_PASSWORD
+            sync: false
+          - key: RUNKAY_PHONE_CODE_SENDER
+            value: meta
+          - key: RUNKAY_META_WA_TOKEN
+            sync: false
+          - key: RUNKAY_META_WA_PHONE_NUMBER_ID
+            sync: false
+          - key: RUNKAY_META_WA_TEMPLATE
+            sync: false
+          - key: RUNKAY_PHONE_CODE_CHANNELS
+            value: whatsapp
+          # WhatsApp notices (block G): sent only after Meta approves the six templates in
+          # docs/operations/whatsapp-templates.md; the test number reaches only its verified recipients.
+          - key: RUNKAY_WHATSAPP_NOTICE_SENDER
+            value: meta
+          - key: RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT
+            value: '200'
+          - key: RUNKAY_WHATSAPP_NOTICE_COST_PEN
+            value: '0.10'
+          # Empty means runkay (runkay_registration_received…), like RUNKAY_META_WA_TEMPLATE's runkay_codigo.
+          # Until Meta approves the runkay_* templates (docs/operations/whatsapp-templates.md), .env.beta
+          # sets both to the templates Meta already approved; scripts/beta/api-env.py passes them on.
+          - key: RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX
+            sync: false
+          - key: RUNKAY_BIB_READER
+            value: rekognition
+          # «Confirmar sugerencias con confianza alta» confirms bibs read at 0.95 or more (block D).
+          - key: RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE
+            value: '0.95'
+          - key: RUNKAY_FACE_SEARCH
+            value: none
+          - key: REKOGNITION_REGION
+            sync: false
+          - key: REKOGNITION_ACCESS_KEY_ID
+            sync: false
+          - key: REKOGNITION_SECRET_ACCESS_KEY
+            sync: false
+          # Prefix of the Rekognition collections (runkay-beta-album-<id>). Face search is off in the beta.
+          - key: RUNKAY_FACE_COLLECTION_PREFIX
+            value: runkay-beta
+          - key: RUNKAY_PAYMENT_PROOF_READER
+            value: tesseract

@@ -26,5 +26,7 @@ export const missingPartLabels: Record<MissingProfilePart, string> = {
 /** «la descripción, la ciudad y el logo». */
 export const listMissing = (missing: readonly MissingProfilePart[]) => {
     const labels = missing.map((part) => missingPartLabels[part]);
-    return labels.length > 1 ? `${labels.slice(0, -1).join(', ')} y ${labels[labels.length - 1]}` : labels[0] ?? '';
+    return labels.length > 1
+        ? `${labels.slice(0, -1).join(', ')} y ${labels[labels.length - 1]}`
+        : (labels[0] ?? '');
 };

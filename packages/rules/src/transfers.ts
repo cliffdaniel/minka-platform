@@ -21,11 +21,14 @@ export const REGISTRATION_TRANSFER_PATH = '/ceder-cupo';
 /** Cuánto vale el enlace como máximo (nunca después del plazo del organizador). */
 export const REGISTRATION_TRANSFER_TTL_DAYS = 7;
 
-const time = (value: string | Date) => (value instanceof Date ? value.getTime() : Date.parse(value));
+const time = (value: string | Date) =>
+    value instanceof Date ? value.getTime() : Date.parse(value);
 
 /** Último momento para ceder y para aceptar: la fecha del organizador o, sin ella, el inicio del evento. */
 export const transferLimit = (policy: TransferPolicy): number =>
-    policy.transferDeadline ? Math.min(time(policy.transferDeadline), time(policy.eventDate)) : time(policy.eventDate);
+    policy.transferDeadline
+        ? Math.min(time(policy.transferDeadline), time(policy.eventDate))
+        : time(policy.eventDate);
 
 /** Por qué ya no se puede ceder (ni aceptar) el cupo, o `null` si todavía se puede. */
 export const transferClosed = (policy: TransferPolicy, now: number): TransferClosed | null => {
@@ -51,7 +54,10 @@ export const transferMessages = {
 } as const;
 
 /** Lo que escribe el organizador: el plazo debe caer antes del inicio del evento. */
-export const transferDeadlineProblem = (deadline: string | Date | null | undefined, eventDate: string | Date): string | null => {
+export const transferDeadlineProblem = (
+    deadline: string | Date | null | undefined,
+    eventDate: string | Date,
+): string | null => {
     if (!deadline) return null;
     const limit = time(deadline);
     if (Number.isNaN(limit)) return transferMessages.deadlineInvalid;
@@ -68,7 +74,10 @@ export const transferOfferMessages: Record<Exclude<TransferOfferRefusal, 'not_fo
 };
 
 /** El correo de la otra persona: válido y distinto del de la cuenta. */
-export const checkTransferEmail = (value: unknown, accountEmail: string): { email: string } | { error: string } => {
+export const checkTransferEmail = (
+    value: unknown,
+    accountEmail: string,
+): { email: string } | { error: string } => {
     const email = normalizeEmail(value);
     if (!email) return { error: transferMessages.email };
     if (email === accountEmail.trim().toLowerCase()) return { error: transferMessages.ownEmail };
@@ -88,12 +97,14 @@ export type TransferAcceptRefusal =
     | TransferClosed;
 
 export const transferAcceptMessages: Record<TransferAcceptRefusal, string> = {
-    invalid: 'Este enlace no es válido: quizás te llegó uno más reciente o quien te cedió el cupo lo anuló.',
+    invalid:
+        'Este enlace no es válido: quizás te llegó uno más reciente o quien te cedió el cupo lo anuló.',
     used: 'Este cupo ya se aceptó.',
     expired: 'Este enlace venció. Pide a quien te cedió el cupo que te envíe uno nuevo.',
     other_email: 'Este enlace es para otro correo: entra con la cuenta del correo al que llegó.',
     own_registration: 'Este cupo ya es tuyo.',
-    not_available: 'Este cupo ya no se puede ceder: se canceló, cambió de dueño o ya se entregó el kit.',
+    not_available:
+        'Este cupo ya no se puede ceder: se canceló, cambió de dueño o ya se entregó el kit.',
     incomplete_profile: 'Completa tu perfil de deportista para aceptar el cupo.',
     not_eligible: 'No cumples las condiciones de esta modalidad.',
     already_registered: 'Ya tienes una inscripción en esta modalidad (o una con tu documento).',

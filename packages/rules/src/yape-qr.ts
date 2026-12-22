@@ -12,8 +12,16 @@ export type YapeQrType = (typeof YAPE_QR_TYPES)[number];
 
 /** Tipo real por los primeros bytes; `null` si no es PNG ni JPEG. */
 export const sniffYapeQrType = (bytes: Uint8Array): YapeQrType | null => {
-    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
-    if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
+    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff)
+        return 'image/jpeg';
+    if (
+        bytes.length >= 8 &&
+        bytes[0] === 0x89 &&
+        bytes[1] === 0x50 &&
+        bytes[2] === 0x4e &&
+        bytes[3] === 0x47
+    )
+        return 'image/png';
     return null;
 };
 

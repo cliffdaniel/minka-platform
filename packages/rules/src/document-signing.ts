@@ -34,7 +34,8 @@ export const registrationNeedsDocument = (signers: DocumentSignerKind, minor: bo
 
 /** Firma la persona misma (adulto) o su apoderado (menor). */
 export type DocumentSignerRole = 'participant' | 'guardian';
-export const signerRoleFor = (minor: boolean): DocumentSignerRole => (minor ? 'guardian' : 'participant');
+export const signerRoleFor = (minor: boolean): DocumentSignerRole =>
+    minor ? 'guardian' : 'participant';
 
 /** Cómo firmó: con el dedo o el mouse, o escribiendo su nombre. */
 export const SIGNATURE_METHODS = ['drawn', 'typed'] as const;
@@ -46,8 +47,7 @@ export type SigningCodeChannel = 'email' | 'whatsapp';
 export const SIGNATURES_PENDING_LABEL = 'Falta firmar';
 export const SIGNING_STEP_TITLE = 'Firma los documentos';
 export const DOCUMENT_READ_CONFIRMATION = 'Leí el documento completo';
-export const ELECTRONIC_SIGNATURE_NOTICE =
-    `Firmas con una firma electrónica (Ley 27269 y su reglamento). ${BRAND_NAME} agrega al documento una hoja de firmas con un código para verificarlo.`;
+export const ELECTRONIC_SIGNATURE_NOTICE = `Firmas con una firma electrónica (Ley 27269 y su reglamento). ${BRAND_NAME} agrega al documento una hoja de firmas con un código para verificarlo.`;
 
 /** «Firmo como apoderado de Mateo Mendoza Torres». */
 export const guardianSignatureLabel = (minorName: string) => `Firmo como apoderado de ${minorName}`;
@@ -69,7 +69,8 @@ export const documentMessages = {
     nothingToSign: 'No tienes este documento por firmar.',
     noChannel: 'Tu cuenta no tiene correo ni celular para enviarte el código.',
     outdated: 'El organizador subió una versión nueva del documento. Léela antes de firmar.',
-    zipTooLarge: 'Son demasiados documentos firmados para un solo ZIP. Descárgalos de a uno desde la lista.',
+    zipTooLarge:
+        'Son demasiados documentos firmados para un solo ZIP. Descárgalos de a uno desde la lista.',
     dailyLimit:
         'Por hoy no podemos enviar más códigos por WhatsApp. Vuelve a intentarlo mañana o agrega un correo en «Mi cuenta».',
     hourlyLimit: 'Pediste demasiados códigos. Vuelve a intentarlo en una hora.',
@@ -133,22 +134,32 @@ export const RUNKAY_APP_USER_AGENT = 'RunkayApp';
 export const deviceSummary = (userAgent: string | null | undefined) => {
     const agent = userAgent ?? '';
     if (!agent) return 'Desconocido';
-    const browser =
-        agent.startsWith(RUNKAY_APP_USER_AGENT) ? `App de ${BRAND_NAME}`
-        : /Edg\//.test(agent) ? 'Edge'
-            : /OPR\/|Opera/.test(agent) ? 'Opera'
-                : /SamsungBrowser/.test(agent) ? 'Samsung Internet'
-                    : /Firefox\//.test(agent) ? 'Firefox'
-                        : /Chrome\/|CriOS/.test(agent) ? 'Chrome'
-                            : /Safari\//.test(agent) ? 'Safari'
-                                : 'Otro navegador';
-    const system =
-        /Android/.test(agent) ? 'Android'
-            : /iPhone|iPad|iPod/.test(agent) ? 'iOS'
-                : /Windows/.test(agent) ? 'Windows'
-                    : /Mac OS X|Macintosh/.test(agent) ? 'macOS'
-                        : /Linux/.test(agent) ? 'Linux'
-                            : 'otro sistema';
+    const browser = agent.startsWith(RUNKAY_APP_USER_AGENT)
+        ? `App de ${BRAND_NAME}`
+        : /Edg\//.test(agent)
+          ? 'Edge'
+          : /OPR\/|Opera/.test(agent)
+            ? 'Opera'
+            : /SamsungBrowser/.test(agent)
+              ? 'Samsung Internet'
+              : /Firefox\//.test(agent)
+                ? 'Firefox'
+                : /Chrome\/|CriOS/.test(agent)
+                  ? 'Chrome'
+                  : /Safari\//.test(agent)
+                    ? 'Safari'
+                    : 'Otro navegador';
+    const system = /Android/.test(agent)
+        ? 'Android'
+        : /iPhone|iPad|iPod/.test(agent)
+          ? 'iOS'
+          : /Windows/.test(agent)
+            ? 'Windows'
+            : /Mac OS X|Macintosh/.test(agent)
+              ? 'macOS'
+              : /Linux/.test(agent)
+                ? 'Linux'
+                : 'otro sistema';
     return `${browser} en ${system}`;
 };
 

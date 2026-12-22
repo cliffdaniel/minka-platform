@@ -6,8 +6,8 @@ Local development only. These accounts and this data are not loaded in productio
 
 With a new database, **none**, unless you set `RUNKAY_ADMIN_PASSWORD`:
 
-| Email | Role | When it exists |
-| --- | --- | --- |
+| Email                                        | Role          | When it exists                                                                                                                |
+| -------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `admin@runkay.test` (o `RUNKAY_ADMIN_EMAIL`) | `super_admin` | Only if `RUNKAY_ADMIN_PASSWORD` is set when the backend starts. Its password is that value (12 characters to 72 UTF-8 bytes). |
 
 - The backend creates that account on startup (`runkay-backend/src/seed/seed.service.ts`). If the variable is empty, which is the default in `docker-compose.yml`, it creates nothing.
@@ -50,31 +50,31 @@ When it finishes, the script shows how many accounts, profiles and events it cre
 
 The password of all of them is the value of `RUNKAY_SEED_PASSWORD` you used when running the script.
 
-| Email | Role | Organization | Region | Profile |
-| --- | --- | --- | --- | --- |
-| `lucia.organizadora@runkay.test` | `organizer` | Lima Corre Club | Lima | Complete |
-| `mateo.organizador@runkay.test` | `organizer` | Andes Trail Cusco | Cusco | Complete |
-| `rosa.organizadora@runkay.test` | `organizer` | Piura Tri Team | Piura | Incomplete: no description or logo |
-| `diego.organizador@runkay.test` | `organizer` | Misti Multideporte | Arequipa | Incomplete: no contact |
-| `carla.organizadora@runkay.test` | `organizer` | Trujillo Runners | Trujillo | Complete |
-| `renzo.organizador@runkay.test` | `organizer` | Pedal Sur Arequipa | Arequipa | Complete |
-| `milagros.organizadora@runkay.test` | `organizer` | Club Aguas Abiertas Pacífico | Lima | Complete |
-| `gonzalo.organizador@runkay.test` | `organizer` | TriNorte Chiclayo | Chiclayo | Complete |
-| `patricia.organizadora@runkay.test` | `organizer` | Huancayo Corre | Huancayo | Incomplete: no logo |
-| `andres.organizador@runkay.test` | `organizer` | Selva Bike Tarapoto | Tarapoto | Complete |
-| `fiorella.organizadora@runkay.test` | `organizer` | Ica Desert Sports | Ica | Complete |
-| `julio.organizador@runkay.test` | `organizer` | Altiplano Running Puno | Puno | Incomplete: no contact |
-| `daniela.organizadora@runkay.test` | `organizer` | Costa Verde Triatlón | Lima | Complete |
-| `miguel.organizador@runkay.test` | `organizer` | Ciclismo Cajamarca | Cajamarca | Complete |
-| `sofia.organizadora@runkay.test` | `organizer` | Nado Libre Tacna | Tacna | Complete |
-| `hector.organizador@runkay.test` | `organizer` | Amazonía Multisport | Iquitos | Complete |
-| `karina.organizadora@runkay.test` | `organizer` | Ayacucho Runners | Ayacucho | Complete |
-| `luis.organizador@runkay.test` | `organizer` | Chimbote Tri & Bike | Chimbote | Incomplete: no description |
-| `veronica.organizadora@runkay.test` | `organizer` | Moquegua Endurance | Moquegua | Complete |
-| `oscar.organizador@runkay.test` | `organizer` | Tumbes Playa Sport | Tumbes | Complete |
-| `natalia.organizadora@runkay.test` | `organizer` | Huánuco Sport Events | Huánuco | Complete |
-| `ana.deportista@runkay.test` | `athlete` (Athlete) | — | Lima | — |
-| `jorge.deportista@runkay.test` | `athlete` (Athlete) | — | Cusco | — |
-| `valeria.deportista@runkay.test` | `athlete` (Athlete) | — | Chiclayo | — |
+| Email                               | Role                | Organization                 | Region    | Profile                            |
+| ----------------------------------- | ------------------- | ---------------------------- | --------- | ---------------------------------- |
+| `lucia.organizadora@runkay.test`    | `organizer`         | Lima Corre Club              | Lima      | Complete                           |
+| `mateo.organizador@runkay.test`     | `organizer`         | Andes Trail Cusco            | Cusco     | Complete                           |
+| `rosa.organizadora@runkay.test`     | `organizer`         | Piura Tri Team               | Piura     | Incomplete: no description or logo |
+| `diego.organizador@runkay.test`     | `organizer`         | Misti Multideporte           | Arequipa  | Incomplete: no contact             |
+| `carla.organizadora@runkay.test`    | `organizer`         | Trujillo Runners             | Trujillo  | Complete                           |
+| `renzo.organizador@runkay.test`     | `organizer`         | Pedal Sur Arequipa           | Arequipa  | Complete                           |
+| `milagros.organizadora@runkay.test` | `organizer`         | Club Aguas Abiertas Pacífico | Lima      | Complete                           |
+| `gonzalo.organizador@runkay.test`   | `organizer`         | TriNorte Chiclayo            | Chiclayo  | Complete                           |
+| `patricia.organizadora@runkay.test` | `organizer`         | Huancayo Corre               | Huancayo  | Incomplete: no logo                |
+| `andres.organizador@runkay.test`    | `organizer`         | Selva Bike Tarapoto          | Tarapoto  | Complete                           |
+| `fiorella.organizadora@runkay.test` | `organizer`         | Ica Desert Sports            | Ica       | Complete                           |
+| `julio.organizador@runkay.test`     | `organizer`         | Altiplano Running Puno       | Puno      | Incomplete: no contact             |
+| `daniela.organizadora@runkay.test`  | `organizer`         | Costa Verde Triatlón         | Lima      | Complete                           |
+| `miguel.organizador@runkay.test`    | `organizer`         | Ciclismo Cajamarca           | Cajamarca | Complete                           |
+| `sofia.organizadora@runkay.test`    | `organizer`         | Nado Libre Tacna             | Tacna     | Complete                           |
+| `hector.organizador@runkay.test`    | `organizer`         | Amazonía Multisport          | Iquitos   | Complete                           |
+| `karina.organizadora@runkay.test`   | `organizer`         | Ayacucho Runners             | Ayacucho  | Complete                           |
+| `luis.organizador@runkay.test`      | `organizer`         | Chimbote Tri & Bike          | Chimbote  | Incomplete: no description         |
+| `veronica.organizadora@runkay.test` | `organizer`         | Moquegua Endurance           | Moquegua  | Complete                           |
+| `oscar.organizador@runkay.test`     | `organizer`         | Tumbes Playa Sport           | Tumbes    | Complete                           |
+| `natalia.organizadora@runkay.test`  | `organizer`         | Huánuco Sport Events         | Huánuco   | Complete                           |
+| `ana.deportista@runkay.test`        | `athlete` (Athlete) | —                            | Lima      | —                                  |
+| `jorge.deportista@runkay.test`      | `athlete` (Athlete) | —                            | Cusco     | —                                  |
+| `valeria.deportista@runkay.test`    | `athlete` (Athlete) | —                            | Chiclayo  | —                                  |
 
 The first four organizers have events in running, track and field, trail, cycling, triathlon, duathlon, swimming and fitness. The other 17 (`runkay-backend/src/seed/demo-catalog.ts`) have 5 to 7 events each in running, cycling, swimming and triathlon in more than 40 cities. Each event has several distances (5K to 42K, time trial to gran fondo, 500 m to 10 km, super sprint to long distance) and each distance has its categories: by age (Juvenil 16-19, Máster 40-49, Ultramáster 60+…), Novel, Élite, Adaptada, children's, relays and, in some, split into men and women. The script does not create super admins: to see the super admin dashboard, use `admin@runkay.test` (or the email in `RUNKAY_ADMIN_EMAIL`).

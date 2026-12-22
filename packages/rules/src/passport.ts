@@ -29,10 +29,7 @@ const MARATHON_KM = 42.195;
  * «1500 m», «Media maratón»); `null` si no la dice («Carrera infantil»).
  */
 export const modalityDistanceKm = (name: string): number | null => {
-    const text = name
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '');
+    const text = name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     if (/media\s*marat/.test(text)) return HALF_MARATHON_KM;
     if (/marat/.test(text)) return MARATHON_KM;
     const km = /(\d+(?:[.,]\d+)?)\s*(?:k|km)\b/.exec(text);
@@ -133,7 +130,9 @@ export const bestTimes = (entries: readonly PassportEntry[]): BestTime[] => {
             date: entry.date,
         });
     });
-    return [...best.values()].sort((a, b) => a.discipline.localeCompare(b.discipline) || a.distanceKm - b.distanceKm);
+    return [...best.values()].sort(
+        (a, b) => a.discipline.localeCompare(b.discipline) || a.distanceKm - b.distanceKm,
+    );
 };
 
 export type AchievementKey =
@@ -155,16 +154,32 @@ export interface Achievement {
 }
 
 const achievementTexts: Record<AchievementKey, { title: string; description: string }> = {
-    first_event: { title: 'Primer evento', description: `Participó en su primer evento en ${BRAND_NAME}.` },
-    three_disciplines: { title: 'Tres disciplinas', description: 'Participó en eventos de tres disciplinas distintas.' },
+    first_event: {
+        title: 'Primer evento',
+        description: `Participó en su primer evento en ${BRAND_NAME}.`,
+    },
+    three_disciplines: {
+        title: 'Tres disciplinas',
+        description: 'Participó en eventos de tres disciplinas distintas.',
+    },
     five_events: { title: 'Cinco eventos', description: 'Participó en cinco eventos.' },
-    first_half_marathon: { title: 'Primera media maratón', description: 'Terminó su primera media maratón.' },
+    first_half_marathon: {
+        title: 'Primera media maratón',
+        description: 'Terminó su primera media maratón.',
+    },
     first_marathon: { title: 'Primera maratón', description: 'Terminó su primera maratón.' },
-    personal_best: { title: 'Mejor marca personal', description: 'Mejoró su mejor tiempo en una distancia.' },
+    personal_best: {
+        title: 'Mejor marca personal',
+        description: 'Mejoró su mejor tiempo en una distancia.',
+    },
 };
 
 /** La fecha de la participación número `goal` contando lo que devuelve `key` (sin repetir). */
-const nthDistinct = (entries: readonly PassportEntry[], goal: number, key: (entry: PassportEntry) => string) => {
+const nthDistinct = (
+    entries: readonly PassportEntry[],
+    goal: number,
+    key: (entry: PassportEntry) => string,
+) => {
     const seen = new Set<string>();
     const reached = entries.find((entry) => {
         seen.add(key(entry));
@@ -177,9 +192,13 @@ const nthDistinct = (entries: readonly PassportEntry[], goal: number, key: (entr
  * Mejora de marca: un tiempo que baja el mejor anterior en la misma disciplina y distancia, sea de
  * otro evento en Runkay o una marca declarada en el perfil con fecha anterior.
  */
-const firstPersonalBest = (entries: readonly PassportEntry[], declared: readonly DeclaredBest[]) => {
+const firstPersonalBest = (
+    entries: readonly PassportEntry[],
+    declared: readonly DeclaredBest[],
+) => {
     const best = new Map<string, { ms: number; date: string }[]>();
-    const add = (key: string, ms: number, date: string) => best.set(key, [...(best.get(key) ?? []), { ms, date }]);
+    const add = (key: string, ms: number, date: string) =>
+        best.set(key, [...(best.get(key) ?? []), { ms, date }]);
     declared.forEach((mark) => {
         const km = modalityDistanceKm(mark.distance);
         if (km !== null) add(distanceKey(mark.discipline, km), mark.seconds * 1000, mark.date);
@@ -206,17 +225,26 @@ export const passportAchievements = (
     const disciplines = nthDistinct(sorted, 3, (entry) => eventSportDiscipline(entry.sport));
     const events = nthDistinct(sorted, 5, (entry) => entry.eventId);
     const finished = (test: (km: number | null) => boolean) =>
-        sorted.find((entry) => test(modalityDistanceKm(entry.modalityName)) && entryTime(entry))?.date ?? null;
+        sorted.find((entry) => test(modalityDistanceKm(entry.modalityName)) && entryTime(entry))
+            ?.date ?? null;
     const earned: Record<AchievementKey, Omit<Achievement, 'key' | 'title' | 'description'>> = {
         first_event: { earnedAt: sorted[0]?.date ?? null },
-        three_disciplines: { earnedAt: disciplines.earnedAt, progress: { current: disciplines.current, goal: 3 } },
+        three_disciplines: {
+            earnedAt: disciplines.earnedAt,
+            progress: { current: disciplines.current, goal: 3 },
+        },
         five_events: { earnedAt: events.earnedAt, progress: { current: events.current, goal: 5 } },
         first_half_marathon: { earnedAt: finished(isHalfMarathon) },
         first_marathon: { earnedAt: finished(isMarathon) },
         personal_best: { earnedAt: firstPersonalBest(sorted, declared) },
     };
-    return (Object.keys(achievementTexts) as AchievementKey[]).map((key) => ({ key, ...achievementTexts[key], ...earned[key] }));
+    return (Object.keys(achievementTexts) as AchievementKey[]).map((key) => ({
+        key,
+        ...achievementTexts[key],
+        ...earned[key],
+    }));
 };
 
 /** Enlace del pasaporte público: minúsculas, números y guiones. */
-export const isPublicPassportSlug = (value: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 80;
+export const isPublicPassportSlug = (value: string) =>
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 80;

@@ -21,10 +21,12 @@ export const solesAmount = (amount: number | string) => {
 };
 
 /** El saldo por liquidar: la suma de los netos de los movimientos. */
-export const ledgerBalance = (entries: readonly { net: number | string }[]) => sumSoles(entries.map((entry) => entry.net));
+export const ledgerBalance = (entries: readonly { net: number | string }[]) =>
+    sumSoles(entries.map((entry) => entry.net));
 
 /** Resta en céntimos, sin errores de redondeo. */
-export const subtractSoles = (from: number | string, amount: number | string) => fromCents(toCents(from) - toCents(amount));
+export const subtractSoles = (from: number | string, amount: number | string) =>
+    fromCents(toCents(from) - toCents(amount));
 
 // ── Liquidaciones ──────────────────────────────────────────────────────────────────────────────
 
@@ -35,7 +37,8 @@ export const PAYOUT_MAX_AMOUNT = 9_999_999.99;
 
 export const payoutMessages = {
     amount: 'Escribe un monto mayor que cero, con hasta dos decimales (por ejemplo 150.50).',
-    overBalance: (balance: number) => `El monto no puede pasar del saldo por liquidar (${solesAmount(balance)}).`,
+    overBalance: (balance: number) =>
+        `El monto no puede pasar del saldo por liquidar (${solesAmount(balance)}).`,
     noBalance: 'Este fotógrafo no tiene saldo por liquidar.',
     paidOn: 'Elige el día en que se hizo la transferencia: no puede ser una fecha futura.',
     reference: `Escribe la referencia de la transferencia (de 2 a ${PAYOUT_REFERENCE_MAX_LENGTH} caracteres).`,
@@ -70,16 +73,21 @@ const isDay = (value: string) => {
  * Revisa una liquidación antes de guardarla: monto positivo y no mayor que el saldo, día de la
  * transferencia que no sea futuro (en hora de Perú) y la referencia. `balance` es el saldo actual.
  */
-export const checkPayout = (input: PayoutInput, context: { balance: number; now: Date | number }) => {
+export const checkPayout = (
+    input: PayoutInput,
+    context: { balance: number; now: Date | number },
+) => {
     const errors: Partial<Record<PayoutField, string>> = {};
     const amount = parseSolesAmount(input.amount);
     const paidOn = String(input.paidOn).trim();
     const reference = String(input.reference).trim().replace(/\s+/g, ' ');
     if (amount === null) errors.amount = payoutMessages.amount;
     else if (toCents(context.balance) <= 0) errors.amount = payoutMessages.noBalance;
-    else if (toCents(amount) > toCents(context.balance)) errors.amount = payoutMessages.overBalance(context.balance);
+    else if (toCents(amount) > toCents(context.balance))
+        errors.amount = payoutMessages.overBalance(context.balance);
     if (!isDay(paidOn) || paidOn > limaDay(context.now)) errors.paidOn = payoutMessages.paidOn;
-    if (reference.length < 2 || reference.length > PAYOUT_REFERENCE_MAX_LENGTH) errors.reference = payoutMessages.reference;
+    if (reference.length < 2 || reference.length > PAYOUT_REFERENCE_MAX_LENGTH)
+        errors.reference = payoutMessages.reference;
     return { errors, values: { amount: amount ?? 0, paidOn, reference } };
 };
 

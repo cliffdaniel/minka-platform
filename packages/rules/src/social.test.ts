@@ -13,9 +13,12 @@ describe('social sign-in providers', () => {
     });
 
     it('names each provider for its button', () => {
-        assert.deepEqual(
-            socialProviders.map(socialProviderName),
-            ['Google', 'Facebook', 'Apple', 'Strava', 'Garmin Connect'],
-        );
+        assert.deepEqual(socialProviders.map(socialProviderName), [
+            'Google',
+            'Facebook',
+            'Apple',
+            'Strava',
+            'Garmin Connect',
+        ]);
     });
 });

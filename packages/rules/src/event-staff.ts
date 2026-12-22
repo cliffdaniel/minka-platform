@@ -47,7 +47,10 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * When staff access ends: at the end of the event's last day in Lima (the end date if it has one),
  * plus `days` whole days. With 0, access ends at midnight after the event.
  */
-export const staffAccessEndsAt = (event: { date: Date | string; endDate?: Date | string | null }, days: number): Date => {
+export const staffAccessEndsAt = (
+    event: { date: Date | string; endDate?: Date | string | null },
+    days: number,
+): Date => {
     const last = new Date(event.endDate ?? event.date).getTime();
     const limaDayStart = Math.floor((last - LIMA_OFFSET_MS) / DAY_MS) * DAY_MS + LIMA_OFFSET_MS;
     return new Date(limaDayStart + (days + 1) * DAY_MS - 1);
@@ -65,12 +68,17 @@ export const eventStaffStatusLabels: Record<EventStaffStatus, string> = {
 
 /** The state of a staff member: invitation, access, revoked by the organizer or ended after the event. */
 export const eventStaffStatus = (
-    member: { acceptedAt: Date | string | null; revokedAt: Date | string | null; expiresAt: Date | string },
+    member: {
+        acceptedAt: Date | string | null;
+        revokedAt: Date | string | null;
+        expiresAt: Date | string;
+    },
     accessEndsAt: Date,
     now: Date,
 ): EventStaffStatus => {
     if (member.revokedAt) return 'revoked';
-    if (!member.acceptedAt) return new Date(member.expiresAt).getTime() <= now.getTime() ? 'expired' : 'pending';
+    if (!member.acceptedAt)
+        return new Date(member.expiresAt).getTime() <= now.getTime() ? 'expired' : 'pending';
     return accessEndsAt.getTime() < now.getTime() ? 'ended' : 'active';
 };
 
@@ -107,7 +115,8 @@ export const eventStaffMessages = {
 } as const;
 
 /** Subject and link text of the invitation email. */
-export const staffInvitationLinkText = (eventTitle: string) => `Ayudar en la entrega de kits de ${eventTitle}`;
+export const staffInvitationLinkText = (eventTitle: string) =>
+    `Ayudar en la entrega de kits de ${eventTitle}`;
 
 /** Staff finds kits by name or bib; it never browses the whole list of registrations. */
 export const STAFF_KIT_SEARCH_MIN_LENGTH = 2;
@@ -126,6 +135,9 @@ export const staffKitSearch = <T extends { fullName: string; bib: string | null 
     const bib = normalizeRegistrationBib(text);
     const byName = normalizeText(text).length >= STAFF_KIT_SEARCH_MIN_LENGTH;
     return items
-        .filter((item) => (bib !== null && item.bib === bib) || (byName && matchesQuery(text, item.fullName)))
+        .filter(
+            (item) =>
+                (bib !== null && item.bib === bib) || (byName && matchesQuery(text, item.fullName)),
+        )
         .slice(0, STAFF_KIT_SEARCH_LIMIT);
 };

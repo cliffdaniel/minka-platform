@@ -36,13 +36,44 @@ describe('brand slugs', () => {
         assert.equal(brandSlugProblem('timon'), null);
         assert.equal(brandSlugProblem('peru-trail-series'), null);
         assert.equal(brandSlugProblem('x10'), null);
-        for (const bad of ['ab', 'Timon', '-timon', 'timon-', 'tim on', 'timón', 'a--b', 'a'.repeat(BRAND_SLUG_MAX + 1)]) {
+        for (const bad of [
+            'ab',
+            'Timon',
+            '-timon',
+            'timon-',
+            'tim on',
+            'timón',
+            'a--b',
+            'a'.repeat(BRAND_SLUG_MAX + 1),
+        ]) {
             assert.equal(brandSlugProblem(bad), brandMessages.slugFormat, bad);
         }
     });
 
     it('refuses reserved slugs, including the ones for future subdomains', () => {
-        for (const slug of ['www', 'api', 'admin', 'app', 'beta', 'mail', 'static', 'media', 'marcas', 'eventos', 'dashboard', 'cdn', 'assets', 'staging', 'dev', 'test', 'help', 'soporte', 'status', 'runkay', 'manage']) {
+        for (const slug of [
+            'www',
+            'api',
+            'admin',
+            'app',
+            'beta',
+            'mail',
+            'static',
+            'media',
+            'marcas',
+            'eventos',
+            'dashboard',
+            'cdn',
+            'assets',
+            'staging',
+            'dev',
+            'test',
+            'help',
+            'soporte',
+            'status',
+            'runkay',
+            'manage',
+        ]) {
             assert.ok(RESERVED_BRAND_SLUGS.includes(slug), slug);
             assert.equal(brandSlugProblem(slug), brandMessages.slugReserved, slug);
         }
@@ -87,12 +118,23 @@ describe('brand limits and choices', () => {
 describe('normalizeWebsite', () => {
     it('adds https:// and lowers the host', () => {
         assert.equal(normalizeWebsite('Timon.pe'), 'https://timon.pe');
-        assert.equal(normalizeWebsite('https://WWW.Timon.pe/eventos?x=1'), 'https://www.timon.pe/eventos?x=1');
+        assert.equal(
+            normalizeWebsite('https://WWW.Timon.pe/eventos?x=1'),
+            'https://www.timon.pe/eventos?x=1',
+        );
         assert.equal(normalizeWebsite('http://club.org.pe'), 'http://club.org.pe');
     });
 
     it('refuses what is not a web address', () => {
-        for (const bad of ['', 'timon', 'javascript:alert(1)', 'ftp://timon.pe', 'https://timon .pe', 'https://user@timon.pe', 'mailto:a@b.pe']) {
+        for (const bad of [
+            '',
+            'timon',
+            'javascript:alert(1)',
+            'ftp://timon.pe',
+            'https://timon .pe',
+            'https://user@timon.pe',
+            'mailto:a@b.pe',
+        ]) {
             assert.equal(normalizeWebsite(bad), null, bad);
         }
     });

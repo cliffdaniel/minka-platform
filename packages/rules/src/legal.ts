@@ -30,7 +30,8 @@ export const legalConsentLabel = `Acepto los términos y condiciones y la polít
 
 export const legalConsentMessages = {
     missing: 'Para continuar, acepta los términos y condiciones y la política de privacidad.',
-    outdated: 'Los términos o la política de privacidad cambiaron. Vuelve a cargar la página y acéptalos de nuevo.',
+    outdated:
+        'Los términos o la política de privacidad cambiaron. Vuelve a cargar la página y acéptalos de nuevo.',
 } as const;
 
 /** ¿La versión enviada es la vigente? `missing` si no se envió (casilla sin marcar). */
@@ -40,7 +41,8 @@ export const legalConsentProblem = (version: unknown): keyof typeof legalConsent
 };
 
 /** Dónde se aceptó: registro con contraseña, con red social o con el celular, activación de organizador, renovación o inscripción. */
-export type LegalAcceptanceContext = 'sign_up' | 'social_sign_up' | 'phone_sign_up' | 'invitation' | 'renewal' | 'registration';
+export type LegalAcceptanceContext =
+    'sign_up' | 'social_sign_up' | 'phone_sign_up' | 'invitation' | 'renewal' | 'registration';
 
 /** ¿La cuenta tiene que aceptar la versión vigente antes de usar el panel? El super administrador no. */
 export const needsLegalAcceptance = (account: { role: string; legalVersion?: string | null }) =>
@@ -79,7 +81,12 @@ const companyKeys = Object.keys(companyEnvNames) as (keyof CompanyInfo)[];
 /** Los datos de la empresa desde el entorno; los vacíos quedan en `null`. */
 export const companyFromEnv = (env: Record<string, string | undefined>): CompanyInfo => {
     const read = (key: keyof CompanyInfo) => readEnv(env, companyEnvNames[key])?.trim() || null;
-    return { legalName: read('legalName'), ruc: read('ruc'), address: read('address'), privacyEmail: read('privacyEmail') };
+    return {
+        legalName: read('legalName'),
+        ruc: read('ruc'),
+        address: read('address'),
+        privacyEmail: read('privacyEmail'),
+    };
 };
 
 /** Variables de entorno de los datos que faltan, para avisar al compilar o arrancar en producción. */
@@ -104,7 +111,8 @@ export const complaintKindHints: Record<ComplaintKind, string> = {
     grievance: 'No estás conforme con la atención, aunque no tenga que ver con el servicio.',
 };
 
-export const isComplaintKind = (value: unknown): value is ComplaintKind => value === 'claim' || value === 'grievance';
+export const isComplaintKind = (value: unknown): value is ComplaintKind =>
+    value === 'claim' || value === 'grievance';
 
 export const COMPLAINT_DETAIL_MAX_LENGTH = 2000;
 export const COMPLAINT_REQUEST_MAX_LENGTH = 1000;
@@ -153,7 +161,8 @@ export const complaintErrorMessages: Record<ComplaintField, string> = {
     kind: 'Elige si es un reclamo o una queja.',
     fullName: 'Escribe tu nombre y apellidos (de 2 a 120 caracteres).',
     documentType: 'Elige el tipo de documento.',
-    documentNumber: 'Revisa el número: el DNI tiene 8 dígitos; el carné de extranjería, de 8 a 12 caracteres; el pasaporte, de 6 a 12.',
+    documentNumber:
+        'Revisa el número: el DNI tiene 8 dígitos; el carné de extranjería, de 8 a 12 caracteres; el pasaporte, de 6 a 12.',
     address: `Escribe tu domicilio (de 5 a ${COMPLAINT_ADDRESS_MAX_LENGTH} caracteres).`,
     phone: 'Ingresa un celular peruano de 9 dígitos o uno internacional con +.',
     email: 'Ingresa un correo válido: ahí te enviamos la constancia.',
@@ -189,7 +198,8 @@ const complaintEmail = (value: string) => {
 };
 
 const clean = (value: string) => value.trim().replace(/\s+/g, ' ');
-const within = (value: string, min: number, max: number) => value.length >= min && value.length <= max;
+const within = (value: string, min: number, max: number) =>
+    value.length >= min && value.length <= max;
 
 const parseAmount = (value: string): number | null | undefined => {
     const text = value.trim().replace(',', '.');
@@ -207,25 +217,33 @@ export const checkComplaint = (input: ComplaintInput) => {
     if (!within(fullName, 2, 120)) errors.fullName = complaintErrorMessages.fullName;
     const documentType = isDocumentType(input.documentType) ? input.documentType : null;
     if (!documentType) errors.documentType = complaintErrorMessages.documentType;
-    const documentNumber = documentType ? normalizeDocument(documentType, input.documentNumber) : null;
-    if (documentType && !documentNumber) errors.documentNumber = complaintErrorMessages.documentNumber;
+    const documentNumber = documentType
+        ? normalizeDocument(documentType, input.documentNumber)
+        : null;
+    if (documentType && !documentNumber)
+        errors.documentNumber = complaintErrorMessages.documentNumber;
     const address = clean(input.address);
-    if (!within(address, 5, COMPLAINT_ADDRESS_MAX_LENGTH)) errors.address = complaintErrorMessages.address;
+    if (!within(address, 5, COMPLAINT_ADDRESS_MAX_LENGTH))
+        errors.address = complaintErrorMessages.address;
     const phone = normalizePhone(input.phone);
     if (!phone) errors.phone = complaintErrorMessages.phone;
     const email = complaintEmail(input.email);
     if (!email) errors.email = complaintErrorMessages.email;
     const minor = input.minor === '1' || input.minor === 'true' || input.minor === 'on';
     const guardianName = clean(input.guardianName);
-    if (minor && !within(guardianName, 2, 120)) errors.guardianName = complaintErrorMessages.guardianName;
+    if (minor && !within(guardianName, 2, 120))
+        errors.guardianName = complaintErrorMessages.guardianName;
     const service = clean(input.service);
-    if (!within(service, 2, COMPLAINT_SERVICE_MAX_LENGTH)) errors.service = complaintErrorMessages.service;
+    if (!within(service, 2, COMPLAINT_SERVICE_MAX_LENGTH))
+        errors.service = complaintErrorMessages.service;
     const amount = parseAmount(input.amount);
     if (amount === undefined) errors.amount = complaintErrorMessages.amount;
     const detail = input.detail.trim();
-    if (!within(detail, 10, COMPLAINT_DETAIL_MAX_LENGTH)) errors.detail = complaintErrorMessages.detail;
+    if (!within(detail, 10, COMPLAINT_DETAIL_MAX_LENGTH))
+        errors.detail = complaintErrorMessages.detail;
     const request = input.request.trim();
-    if (!within(request, 5, COMPLAINT_REQUEST_MAX_LENGTH)) errors.request = complaintErrorMessages.request;
+    if (!within(request, 5, COMPLAINT_REQUEST_MAX_LENGTH))
+        errors.request = complaintErrorMessages.request;
     const values: ComplaintValues = {
         kind: kind ?? 'claim',
         fullName,

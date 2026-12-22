@@ -7,74 +7,79 @@
 // x 400–1200, y 250–650, so the wide hero, the small card and the square tile show them whole.
 // Writes imports/timon/files/events/<id>/runkay-banner.jpg (git-ignored), which the Timón import uses
 // as the cover. Usage: node scripts/beta/timon-banners.mjs
-import { readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const { chromium } = createRequire(join(root, "runkay-web/package.json"))(
-  "@playwright/test"
-);
-const dir = join(root, "imports/timon");
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const { chromium } = createRequire(join(root, 'runkay-web/package.json'))('@playwright/test');
+const dir = join(root, 'imports/timon');
 const font = readFileSync(
-  join(
-    root,
-    "node_modules/next/dist/next-devtools/server/font/geist-latin.woff2"
-  )
-).toString("base64");
-const logo = readFileSync(join(dir, "files/logo/timon-logo.png")).toString(
-  "base64"
-);
+    join(root, 'node_modules/next/dist/next-devtools/server/font/geist-latin.woff2'),
+).toString('base64');
+const logo = readFileSync(join(dir, 'files/logo/timon-logo.png')).toString('base64');
 
 /** Shown names, shortened from timon.pe's titles; `scene` picks the landscape and its palette. */
 const RACES = [
-  { id: 39, title: "Corre a Toda Costa", scene: "sea" },
-  { id: 38, title: "Reyes Run", scene: "mountains" },
-  { id: 37, title: "Corre frente al mar", scene: "sea" },
-  { id: 34, title: "Miau Run", scene: "hills" },
-  { id: 36, title: "Fun Run Arequipa", scene: "mountains" },
-  { id: 32, title: "Miculla Trail", scene: "hills" },
-  { id: 33, title: "Tierra Bendita", scene: "sea" },
+    { id: 39, title: 'Corre a Toda Costa', scene: 'sea' },
+    { id: 38, title: 'Reyes Run', scene: 'mountains' },
+    { id: 37, title: 'Corre frente al mar', scene: 'sea' },
+    { id: 34, title: 'Miau Run', scene: 'hills' },
+    { id: 36, title: 'Fun Run Arequipa', scene: 'mountains' },
+    { id: 32, title: 'Miculla Trail', scene: 'hills' },
+    { id: 33, title: 'Tierra Bendita', scene: 'sea' },
 ];
 
-const timon = JSON.parse(readFileSync(join(dir, "timon.json"), "utf8"));
+const timon = JSON.parse(readFileSync(join(dir, 'timon.json'), 'utf8'));
 const ids = new Set(timon.events.map((event) => event.timonEventId));
 
 /** Sky, sun and four layers from far to near, per scene. */
 const palettes = {
-  sea: { sky: ["#FFE7B8", "#FF9E7A"], sun: "#FFF3D6", layers: ["#F2A285", "#7CC4E8", "#3D8BFF", "#F4E3BE"] },
-  mountains: { sky: ["#D9DEFF", "#FFC2A6"], sun: "#FFF1DC", layers: ["#A9A6E0", "#7672C4", "#4B4894", "#265846"] },
-  hills: { sky: ["#F1FAD2", "#FFD98A"], sun: "#FFFBF2", layers: ["#B9DDA0", "#6FAA84", "#3F7F62", "#265846"] },
+    sea: {
+        sky: ['#FFE7B8', '#FF9E7A'],
+        sun: '#FFF3D6',
+        layers: ['#F2A285', '#7CC4E8', '#3D8BFF', '#F4E3BE'],
+    },
+    mountains: {
+        sky: ['#D9DEFF', '#FFC2A6'],
+        sun: '#FFF1DC',
+        layers: ['#A9A6E0', '#7672C4', '#4B4894', '#265846'],
+    },
+    hills: {
+        sky: ['#F1FAD2', '#FFD98A'],
+        sun: '#FFFBF2',
+        layers: ['#B9DDA0', '#6FAA84', '#3F7F62', '#265846'],
+    },
 };
 
 const shapes = {
-  sea: [
-    "M0 600 C 260 520 470 560 700 520 S 1180 480 1600 540 L1600 900 L0 900Z",
-    "M0 680 C 300 640 520 690 820 650 S 1300 620 1600 660 L1600 900 L0 900Z",
-    "M0 750 C 320 720 620 770 900 735 S 1340 720 1600 745 L1600 900 L0 900Z",
-    "M0 820 C 400 800 760 840 1100 815 S 1460 810 1600 820 L1600 900 L0 900Z",
-  ],
-  mountains: [
-    "M0 620 L200 420 L380 540 L600 340 L860 580 L1100 380 L1340 560 L1600 400 L1600 900 L0 900Z",
-    "M0 700 L280 520 L540 660 L800 500 L1060 680 L1320 540 L1600 660 L1600 900 L0 900Z",
-    "M0 770 C 300 720 600 790 900 745 S 1400 735 1600 770 L1600 900 L0 900Z",
-    "M0 845 C 400 815 800 865 1200 835 S 1500 835 1600 845 L1600 900 L0 900Z",
-  ],
-  hills: [
-    "M0 600 C 200 480 420 510 620 560 S 1000 440 1240 510 S 1500 470 1600 500 L1600 900 L0 900Z",
-    "M0 680 C 260 590 520 630 760 670 S 1200 590 1600 650 L1600 900 L0 900Z",
-    "M0 760 C 300 710 640 780 960 740 S 1400 720 1600 750 L1600 900 L0 900Z",
-    "M0 840 C 360 810 760 860 1140 830 S 1480 825 1600 840 L1600 900 L0 900Z",
-  ],
+    sea: [
+        'M0 600 C 260 520 470 560 700 520 S 1180 480 1600 540 L1600 900 L0 900Z',
+        'M0 680 C 300 640 520 690 820 650 S 1300 620 1600 660 L1600 900 L0 900Z',
+        'M0 750 C 320 720 620 770 900 735 S 1340 720 1600 745 L1600 900 L0 900Z',
+        'M0 820 C 400 800 760 840 1100 815 S 1460 810 1600 820 L1600 900 L0 900Z',
+    ],
+    mountains: [
+        'M0 620 L200 420 L380 540 L600 340 L860 580 L1100 380 L1340 560 L1600 400 L1600 900 L0 900Z',
+        'M0 700 L280 520 L540 660 L800 500 L1060 680 L1320 540 L1600 660 L1600 900 L0 900Z',
+        'M0 770 C 300 720 600 790 900 745 S 1400 735 1600 770 L1600 900 L0 900Z',
+        'M0 845 C 400 815 800 865 1200 835 S 1500 835 1600 845 L1600 900 L0 900Z',
+    ],
+    hills: [
+        'M0 600 C 200 480 420 510 620 560 S 1000 440 1240 510 S 1500 470 1600 500 L1600 900 L0 900Z',
+        'M0 680 C 260 590 520 630 760 670 S 1200 590 1600 650 L1600 900 L0 900Z',
+        'M0 760 C 300 710 640 780 960 740 S 1400 720 1600 750 L1600 900 L0 900Z',
+        'M0 840 C 360 810 760 860 1140 830 S 1480 825 1600 840 L1600 900 L0 900Z',
+    ],
 };
 
 const html = (race) => {
-  const palette = palettes[race.scene];
-  const layers = shapes[race.scene]
-    .map((d, i) => `<path d="${d}" fill="${palette.layers[i]}"/>`)
-    .join("");
-  return `<!doctype html><html lang="es-PE"><head><meta charset="utf-8"><style>
+    const palette = palettes[race.scene];
+    const layers = shapes[race.scene]
+        .map((d, i) => `<path d="${d}" fill="${palette.layers[i]}"/>`)
+        .join('');
+    return `<!doctype html><html lang="es-PE"><head><meta charset="utf-8"><style>
 @font-face { font-family: Geist; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 100 900; }
 * { margin:0; box-sizing:border-box; }
 body { width:1600px; height:900px; font-family:Geist, sans-serif; color:#14231C; overflow:hidden; position:relative;
@@ -104,10 +109,10 @@ h1 { white-space:nowrap; font-size:${Math.min(150, Math.floor(1700 / race.title.
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 for (const race of RACES) {
-  if (!ids.has(race.id)) throw new Error(`Race ${race.id} is not in timon.json`);
-  await page.setContent(html(race), { waitUntil: "load" });
-  const file = join(dir, `files/events/${race.id}/runkay-banner.jpg`);
-  writeFileSync(file, await page.screenshot({ type: "jpeg", quality: 88 }));
-  console.log(`${race.id} ${race.title} → ${file}`);
+    if (!ids.has(race.id)) throw new Error(`Race ${race.id} is not in timon.json`);
+    await page.setContent(html(race), { waitUntil: 'load' });
+    const file = join(dir, `files/events/${race.id}/runkay-banner.jpg`);
+    writeFileSync(file, await page.screenshot({ type: 'jpeg', quality: 88 }));
+    console.log(`${race.id} ${race.title} → ${file}`);
 }
 await browser.close();

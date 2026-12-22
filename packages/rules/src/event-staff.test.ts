@@ -44,10 +44,16 @@ describe('event staff', () => {
         assert.equal(staffAccessEndsAt(event, 0).toISOString(), '2027-03-15T04:59:59.999Z');
         assert.equal(staffAccessEndsAt(event, 2).toISOString(), '2027-03-17T04:59:59.999Z');
         // 22:00 in Lima is still the same Lima day, although UTC is the next day.
-        assert.equal(staffAccessEndsAt({ date: '2027-03-15T03:00:00.000Z' }, 0).toISOString(), '2027-03-15T04:59:59.999Z');
+        assert.equal(
+            staffAccessEndsAt({ date: '2027-03-15T03:00:00.000Z' }, 0).toISOString(),
+            '2027-03-15T04:59:59.999Z',
+        );
         // The end date counts when there is one.
         assert.equal(
-            staffAccessEndsAt({ date: event.date, endDate: '2027-03-16T12:00:00.000Z' }, 1).toISOString(),
+            staffAccessEndsAt(
+                { date: event.date, endDate: '2027-03-16T12:00:00.000Z' },
+                1,
+            ).toISOString(),
             '2027-03-18T04:59:59.999Z',
         );
     });
@@ -61,7 +67,10 @@ describe('event staff', () => {
         assert.equal(eventStaffStatus({ ...base, expiresAt: before }, later, now), 'expired');
         assert.equal(eventStaffStatus({ ...base, acceptedAt: before }, later, now), 'active');
         assert.equal(eventStaffStatus({ ...base, acceptedAt: before }, before, now), 'ended');
-        assert.equal(eventStaffStatus({ ...base, acceptedAt: before, revokedAt: now }, later, now), 'revoked');
+        assert.equal(
+            eventStaffStatus({ ...base, acceptedAt: before, revokedAt: now }, later, now),
+            'revoked',
+        );
     });
 
     it('lets only whoever delivered, or the organizer, undo within 5 minutes', () => {
@@ -69,12 +78,34 @@ describe('event staff', () => {
         const delivery = { deliveredAt, deliveredBy: 'staff-1' };
         const in4 = new Date(deliveredAt.getTime() + 4 * 60_000);
         const in6 = new Date(deliveredAt.getTime() + 6 * 60_000);
-        assert.equal(canUndoKitDelivery(delivery, { id: 'staff-1', managesEvent: false }, in4), true);
-        assert.equal(canUndoKitDelivery(delivery, { id: 'staff-2', managesEvent: false }, in4), false);
-        assert.equal(canUndoKitDelivery(delivery, { id: 'organizer', managesEvent: true }, in4), true);
-        assert.equal(canUndoKitDelivery(delivery, { id: 'staff-1', managesEvent: false }, in6), false);
-        assert.equal(canUndoKitDelivery(delivery, { id: 'organizer', managesEvent: true }, in6), false);
-        assert.equal(canUndoKitDelivery({ deliveredAt: null, deliveredBy: null }, { id: 'organizer', managesEvent: true }, in4), false);
+        assert.equal(
+            canUndoKitDelivery(delivery, { id: 'staff-1', managesEvent: false }, in4),
+            true,
+        );
+        assert.equal(
+            canUndoKitDelivery(delivery, { id: 'staff-2', managesEvent: false }, in4),
+            false,
+        );
+        assert.equal(
+            canUndoKitDelivery(delivery, { id: 'organizer', managesEvent: true }, in4),
+            true,
+        );
+        assert.equal(
+            canUndoKitDelivery(delivery, { id: 'staff-1', managesEvent: false }, in6),
+            false,
+        );
+        assert.equal(
+            canUndoKitDelivery(delivery, { id: 'organizer', managesEvent: true }, in6),
+            false,
+        );
+        assert.equal(
+            canUndoKitDelivery(
+                { deliveredAt: null, deliveredBy: null },
+                { id: 'organizer', managesEvent: true },
+                in4,
+            ),
+            false,
+        );
     });
 });
 
@@ -93,14 +124,29 @@ describe('staffKitSearch', () => {
     });
 
     it('finds names without accents and the exact bib', () => {
-        assert.deepEqual(staffKitSearch(people, 'rios').map(({ bib }) => bib), ['8', '18']);
-        assert.deepEqual(staffKitSearch(people, 'LUCIA').map(({ bib }) => bib), ['8']);
-        assert.deepEqual(staffKitSearch(people, '#008').map(({ bib }) => bib), ['8']);
-        assert.deepEqual(staffKitSearch(people, '18').map(({ bib }) => bib), ['18']);
+        assert.deepEqual(
+            staffKitSearch(people, 'rios').map(({ bib }) => bib),
+            ['8', '18'],
+        );
+        assert.deepEqual(
+            staffKitSearch(people, 'LUCIA').map(({ bib }) => bib),
+            ['8'],
+        );
+        assert.deepEqual(
+            staffKitSearch(people, '#008').map(({ bib }) => bib),
+            ['8'],
+        );
+        assert.deepEqual(
+            staffKitSearch(people, '18').map(({ bib }) => bib),
+            ['18'],
+        );
     });
 
     it('returns at most the limit', () => {
-        const many = Array.from({ length: 30 }, (_, index) => ({ fullName: `Ana ${index}`, bib: null }));
+        const many = Array.from({ length: 30 }, (_, index) => ({
+            fullName: `Ana ${index}`,
+            bib: null,
+        }));
         assert.equal(staffKitSearch(many, 'ana').length, STAFF_KIT_SEARCH_LIMIT);
     });
 });

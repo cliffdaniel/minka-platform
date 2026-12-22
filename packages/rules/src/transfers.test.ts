@@ -15,7 +15,10 @@ const start = Date.parse(eventDate);
 const day = 24 * 60 * 60 * 1000;
 
 test('sin permiso del organizador no se cede', () => {
-    assert.equal(transferClosed({ allowsTransfer: false, transferDeadline: null, eventDate }, start - day), 'not_allowed');
+    assert.equal(
+        transferClosed({ allowsTransfer: false, transferDeadline: null, eventDate }, start - day),
+        'not_allowed',
+    );
 });
 
 test('sin plazo se cede hasta que empieza el evento', () => {
@@ -41,12 +44,21 @@ test('el enlace dura una semana o hasta el plazo, lo que llegue primero', () => 
 test('el plazo que escribe el organizador cae antes del inicio', () => {
     assert.equal(transferDeadlineProblem(null, eventDate), null);
     assert.equal(transferDeadlineProblem(new Date(start - day), eventDate), null);
-    assert.equal(transferDeadlineProblem(new Date(start), eventDate), transferMessages.deadlineAfterStart);
+    assert.equal(
+        transferDeadlineProblem(new Date(start), eventDate),
+        transferMessages.deadlineAfterStart,
+    );
     assert.equal(transferDeadlineProblem('nada', eventDate), transferMessages.deadlineInvalid);
 });
 
 test('el correo es de otra persona', () => {
-    assert.deepEqual(checkTransferEmail(' Ana@Correo.pe ', 'yo@correo.pe'), { email: 'ana@correo.pe' });
-    assert.deepEqual(checkTransferEmail('YO@correo.pe', 'yo@correo.pe'), { error: transferMessages.ownEmail });
-    assert.deepEqual(checkTransferEmail('no es correo', 'yo@correo.pe'), { error: transferMessages.email });
+    assert.deepEqual(checkTransferEmail(' Ana@Correo.pe ', 'yo@correo.pe'), {
+        email: 'ana@correo.pe',
+    });
+    assert.deepEqual(checkTransferEmail('YO@correo.pe', 'yo@correo.pe'), {
+        error: transferMessages.ownEmail,
+    });
+    assert.deepEqual(checkTransferEmail('no es correo', 'yo@correo.pe'), {
+        error: transferMessages.email,
+    });
 });

@@ -9,8 +9,31 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const theme = join(root, 'runkay-web/src/presentation/theme');
 
-const unit = { space: 'px', radius: 'px', typeSize: 'px', layout: 'px', motionMs: 'ms', breakpoint: 'px', focus: 'px' };
-const prefix = { color: 'color', space: 'space', radius: 'radius', typeSize: 'type', layout: 'layout', motionMs: 'motion', layers: 'layer', lineHeight: 'line', letterSpacing: 'tracking', fontWeight: 'weight', breakpoint: 'breakpoint', shadow: 'shadow', focus: 'focus', font: 'font' };
+const unit = {
+    space: 'px',
+    radius: 'px',
+    typeSize: 'px',
+    layout: 'px',
+    motionMs: 'ms',
+    breakpoint: 'px',
+    focus: 'px',
+};
+const prefix = {
+    color: 'color',
+    space: 'space',
+    radius: 'radius',
+    typeSize: 'type',
+    layout: 'layout',
+    motionMs: 'motion',
+    layers: 'layer',
+    lineHeight: 'line',
+    letterSpacing: 'tracking',
+    fontWeight: 'weight',
+    breakpoint: 'breakpoint',
+    shadow: 'shadow',
+    focus: 'focus',
+    font: 'font',
+};
 
 const declarations = (tokens) => {
     const lines = [];
@@ -18,7 +41,9 @@ const declarations = (tokens) => {
         if (!prefix[group]) continue;
         lines.push(`    /* ${group} */`);
         for (const [name, value] of Object.entries(values)) {
-            lines.push(`    --runkay-${prefix[group]}-${name}: ${value}${typeof value === 'number' ? (unit[group] ?? '') : ''};`);
+            lines.push(
+                `    --runkay-${prefix[group]}-${name}: ${value}${typeof value === 'number' ? (unit[group] ?? '') : ''};`,
+            );
         }
     }
     return lines;
@@ -30,11 +55,19 @@ const write = (source, target, header) => {
     console.log(`${target}: ${lines.filter((line) => line.includes('--runkay-')).length} tokens`);
 };
 
-write('docs/design-system/tokens.json', 'tokens.css', '/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.json. No editar a mano. */');
+write(
+    'docs/design-system/tokens.json',
+    'tokens.css',
+    '/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.json. No editar a mano. */',
+);
 
 const experimental = 'docs/design-system/tokens.experimental.json';
 if (existsSync(join(root, experimental))) {
-    write(experimental, 'tokens.experimental.css', '/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.experimental.json (en revisión). No editar a mano. Se borra al fusionarlo en tokens.json. */');
+    write(
+        experimental,
+        'tokens.experimental.css',
+        '/* Generado por scripts/sync-tokens.mjs desde docs/design-system/tokens.experimental.json (en revisión). No editar a mano. Se borra al fusionarlo en tokens.json. */',
+    );
 } else {
     rmSync(join(theme, 'tokens.experimental.css'), { force: true });
 }

@@ -89,7 +89,10 @@ describe('parseYapeProof', () => {
     });
 
     it('takes the security code only from a line of 3 digits after its label', () => {
-        assert.equal(parseYapeProof('S/ 150\nCódigo de seguridad\nS/ 150\n10:35 a. m.').securityCode, null);
+        assert.equal(
+            parseYapeProof('S/ 150\nCódigo de seguridad\nS/ 150\n10:35 a. m.').securityCode,
+            null,
+        );
         assert.equal(parseYapeProof('Código de seguridad: 7 4 1').securityCode, '741');
         assert.equal(parseYapeProof('Código de seguridad\n\n0 0 9').securityCode, '009');
     });
@@ -150,12 +153,20 @@ describe('checkPaymentProof', () => {
     };
 
     it('says «coincide» when everything matches', () => {
-        assert.deepEqual(checkPaymentProof(parseYapeProof(lightTheme), expected), { check: 'coincide', reasons: [] });
+        assert.deepEqual(checkPaymentProof(parseYapeProof(lightTheme), expected), {
+            check: 'coincide',
+            reasons: [],
+        });
     });
 
     it('gives the reasons to review', () => {
         const result = checkPaymentProof(
-            { ...parseYapeProof(lightTheme), amount: 100, recipient: 'Juan Pérez', securityCode: null },
+            {
+                ...parseYapeProof(lightTheme),
+                amount: 100,
+                recipient: 'Juan Pérez',
+                securityCode: null,
+            },
             { ...expected, operationReused: true, imageReused: true },
         );
         assert.equal(result.check, 'revisar');
@@ -167,25 +178,52 @@ describe('checkPaymentProof', () => {
             'security_code_missing',
         ]);
         assert.deepEqual(
-            checkPaymentProof({ ...parseYapeProof(lightTheme), recipient: null, paidAt: null }, expected).reasons,
+            checkPaymentProof(
+                { ...parseYapeProof(lightTheme), recipient: null, paidAt: null },
+                expected,
+            ).reasons,
             ['recipient_unread', 'date_unread'],
         );
-        assert.deepEqual(checkPaymentProof(parseYapeProof(lightTheme), { ...expected, holder: null }).reasons, ['recipient_unread']);
+        assert.deepEqual(
+            checkPaymentProof(parseYapeProof(lightTheme), { ...expected, holder: null }).reasons,
+            ['recipient_unread'],
+        );
         result.reasons.forEach((reason) => assert.ok(paymentProofReasonLabels[reason]));
     });
 
     it('checks the date: not before the order, not 72 hours after', () => {
         const reading = parseYapeProof(lightTheme);
         // Pagado en el mismo minuto en que se creó la orden: vale.
-        assert.equal(checkPaymentProof(reading, { ...expected, orderCreatedAt: new Date('2026-12-17T15:35:40Z') }).check, 'coincide');
-        assert.deepEqual(checkPaymentProof(reading, { ...expected, orderCreatedAt: new Date('2026-12-17T16:00:00Z') }).reasons, ['date_out_of_range']);
-        assert.deepEqual(checkPaymentProof(reading, { ...expected, orderCreatedAt: new Date('2026-12-14T15:00:00Z') }).reasons, ['date_out_of_range']);
+        assert.equal(
+            checkPaymentProof(reading, {
+                ...expected,
+                orderCreatedAt: new Date('2026-12-17T15:35:40Z'),
+            }).check,
+            'coincide',
+        );
+        assert.deepEqual(
+            checkPaymentProof(reading, {
+                ...expected,
+                orderCreatedAt: new Date('2026-12-17T16:00:00Z'),
+            }).reasons,
+            ['date_out_of_range'],
+        );
+        assert.deepEqual(
+            checkPaymentProof(reading, {
+                ...expected,
+                orderCreatedAt: new Date('2026-12-14T15:00:00Z'),
+            }).reasons,
+            ['date_out_of_range'],
+        );
     });
 
     it('says «ilegible» when nothing was read, keeping a repeated image', () => {
         const nothing = parseYapeProof('');
         assert.deepEqual(checkPaymentProof(nothing, expected), { check: 'ilegible', reasons: [] });
-        assert.deepEqual(checkPaymentProof(nothing, { ...expected, imageReused: true }), { check: 'ilegible', reasons: ['image_reused'] });
+        assert.deepEqual(checkPaymentProof(nothing, { ...expected, imageReused: true }), {
+            check: 'ilegible',
+            reasons: ['image_reused'],
+        });
     });
 
     it('asks for the extra tap unless it matches', () => {

@@ -1,211 +1,212 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: runkay-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-runkay}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-runkay_secret}
-      POSTGRES_DB: ${POSTGRES_DB:-runkay_db}
-    ports:
-      - "${POSTGRES_PORT:-5432}:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-runkay} -d ${POSTGRES_DB:-runkay_db}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - runkay-network
+    postgres:
+        image: postgres:16-alpine
+        container_name: runkay-postgres
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: ${POSTGRES_USER:-runkay}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-runkay_secret}
+            POSTGRES_DB: ${POSTGRES_DB:-runkay_db}
+        ports:
+            - '${POSTGRES_PORT:-5432}:5432'
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        healthcheck:
+            test:
+                ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-runkay} -d ${POSTGRES_DB:-runkay_db}']
+            interval: 10s
+            timeout: 5s
+            retries: 5
+        networks:
+            - runkay-network
 
-  runkay-backend:
-    build:
-      # Context = root of the Turborepo workspace; the Dockerfile trims it with turbo prune.
-      context: .
-      dockerfile: runkay-backend/Dockerfile
-    container_name: runkay-backend
-    restart: unless-stopped
-    environment:
-      NODE_ENV: production
-      PORT: ${BACKEND_PORT:-4000}
-      # The schema comes from the migrations, which run on startup (with a lock if there are several
-      # instances). DB_SYNC=true is for development only; DB_MIGRATIONS_RUN=false leaves them for
-      # «node dist/scripts/migrate.js» as a separate deployment step.
-      DB_SYNC: ${DB_SYNC:-false}
-      DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
-      RUNKAY_ADMIN_EMAIL: ${RUNKAY_ADMIN_EMAIL:-}
-      RUNKAY_ADMIN_PASSWORD: ${RUNKAY_ADMIN_PASSWORD:-}
-      # Uploaded files (logos and photos). With «disk» they live in a volume to survive
-      # rebuilds; with «s3», in the bucket of the S3_* variables.
-      RUNKAY_STORAGE_DIR: /app/storage
-      RUNKAY_STORAGE_PROVIDER: ${RUNKAY_STORAGE_PROVIDER:-disk}
-      S3_BUCKET: ${S3_BUCKET:-}
-      S3_REGION: ${S3_REGION:-}
-      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
-      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
-      S3_ENDPOINT: ${S3_ENDPOINT:-}
-      S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
-      RUNKAY_PHOTO_WORKER_INTERVAL_MS: ${RUNKAY_PHOTO_WORKER_INTERVAL_MS:-3000}
-      RUNKAY_REMINDER_WORKER_INTERVAL_MS: ${RUNKAY_REMINDER_WORKER_INTERVAL_MS:-600000}
-      # Photo sales (E2). «filename» and «simulated» (from .env.example) only take effect with
-      # docker-compose.dev.yml; with NODE_ENV=production they are ignored and a real deployment forbids them.
-      RUNKAY_DOWNLOAD_SECRET: ${RUNKAY_DOWNLOAD_SECRET:-}
-      RUNKAY_PHOTO_COMMISSION_PERCENT: ${RUNKAY_PHOTO_COMMISSION_PERCENT:-}
-      RUNKAY_BIB_READER: ${RUNKAY_BIB_READER:-}
-      REKOGNITION_REGION: ${REKOGNITION_REGION:-}
-      REKOGNITION_ACCESS_KEY_ID: ${REKOGNITION_ACCESS_KEY_ID:-}
-      REKOGNITION_SECRET_ACCESS_KEY: ${REKOGNITION_SECRET_ACCESS_KEY:-}
-      RUNKAY_PAYMENT_PROVIDER: ${RUNKAY_PAYMENT_PROVIDER:-}
-      # Selfie search (E3). «filename» only takes effect with docker-compose.dev.yml.
-      RUNKAY_FACE_SEARCH: ${RUNKAY_FACE_SEARCH:-}
-      RUNKAY_FACE_COLLECTION_PREFIX: ${RUNKAY_FACE_COLLECTION_PREFIX:-}
-      RUNKAY_FACE_RETENTION_DAYS: ${RUNKAY_FACE_RETENTION_DAYS:-}
-      RUNKAY_FACE_SEARCH_HOURLY_LIMIT: ${RUNKAY_FACE_SEARCH_HOURLY_LIMIT:-}
-      RUNKAY_FACE_MATCH_THRESHOLD: ${RUNKAY_FACE_MATCH_THRESHOLD:-}
-      RUNKAY_FACE_SEARCH_MAX_RESULTS: ${RUNKAY_FACE_SEARCH_MAX_RESULTS:-}
-      # Adult-only selfie search: minimum estimated age of an indexed or searched face (default 21).
-      RUNKAY_ADULT_SELFIE_MIN_AGE: ${RUNKAY_ADULT_SELFIE_MIN_AGE:-}
-      RUNKAY_FACE_WORKER_INTERVAL_MS: ${RUNKAY_FACE_WORKER_INTERVAL_MS:-60000}
-      # Selfie spending cap. See docs/operations/deployment.md, «Amazon Rekognition (owner steps)».
-      RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: ${RUNKAY_FACE_MONTHLY_IMAGE_LIMIT:-}
-      RUNKAY_FACE_COST_USD: ${RUNKAY_FACE_COST_USD:-}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-runkay}:${POSTGRES_PASSWORD:-runkay_secret}@postgres:5432/${POSTGRES_DB:-runkay_db}
-      # Social sign-in (optional): each provider is enabled only with all of its variables.
-      # The API only hands codes to {RUNKAY_SITE_URL}/auth/{provider}/callback and to the extra origins.
-      RUNKAY_SITE_URL: ${RUNKAY_SITE_URL:-http://localhost:3000}
-      RUNKAY_OAUTH_REDIRECT_ORIGINS: ${RUNKAY_OAUTH_REDIRECT_ORIGINS:-}
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
-      FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
-      FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
-      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
-      APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
-      APPLE_KEY_ID: ${APPLE_KEY_ID:-}
-      APPLE_PRIVATE_KEY: ${APPLE_PRIVATE_KEY:-}
-      STRAVA_CLIENT_ID: ${STRAVA_CLIENT_ID:-}
-      STRAVA_CLIENT_SECRET: ${STRAVA_CLIENT_SECRET:-}
-      GARMIN_CLIENT_ID: ${GARMIN_CLIENT_ID:-}
-      GARMIN_CLIENT_SECRET: ${GARMIN_CLIENT_SECRET:-}
-      # E-mail (invitations and «Olvidé mi contraseña»). «log» writes the e-mails to the log (in
-      # production, without the body); «smtp» sends them with the SMTP_* variables and RUNKAY_MAIL_FROM.
-      RUNKAY_MAIL_PROVIDER: ${RUNKAY_MAIL_PROVIDER:-log}
-      RUNKAY_MAIL_FROM: ${RUNKAY_MAIL_FROM:-}
-      SMTP_HOST: ${SMTP_HOST:-}
-      SMTP_PORT: ${SMTP_PORT:-}
-      SMTP_SECURE: ${SMTP_SECURE:-}
-      SMTP_USER: ${SMTP_USER:-}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      # Phone sign-in. «log» writes the code to the log outside production (in production there
-      # are no channels: «Pronto podrás entrar con tu celular»); «webhook» sends it with the
-      # RUNKAY_PHONE_CODE_* variables. See docs/operations/deployment.md, «Phone sign-in».
-      RUNKAY_PHONE_CODE_SENDER: ${RUNKAY_PHONE_CODE_SENDER:-log}
-      RUNKAY_PHONE_CODE_WEBHOOK_URL: ${RUNKAY_PHONE_CODE_WEBHOOK_URL:-}
-      RUNKAY_PHONE_CODE_WEBHOOK_TOKEN: ${RUNKAY_PHONE_CODE_WEBHOOK_TOKEN:-}
-      RUNKAY_PHONE_CODE_CHANNELS: ${RUNKAY_PHONE_CODE_CHANNELS:-}
-      # WhatsApp with Meta (RUNKAY_PHONE_CODE_SENDER=meta). See docs/operations/deployment.md, «WhatsApp with Meta».
-      RUNKAY_META_WA_TOKEN: ${RUNKAY_META_WA_TOKEN:-}
-      RUNKAY_META_WA_PHONE_NUMBER_ID: ${RUNKAY_META_WA_PHONE_NUMBER_ID:-}
-      RUNKAY_META_WA_TEMPLATE: ${RUNKAY_META_WA_TEMPLATE:-}
-      RUNKAY_META_WA_TEMPLATE_LANG: ${RUNKAY_META_WA_TEMPLATE_LANG:-}
-      RUNKAY_META_GRAPH_VERSION: ${RUNKAY_META_GRAPH_VERSION:-}
-      # Spending cap for the codes (Runkay pays for them) and their estimated rate.
-      RUNKAY_PHONE_CODE_DAILY_LIMIT: ${RUNKAY_PHONE_CODE_DAILY_LIMIT:-}
-      RUNKAY_PHONE_CODE_COST_PEN: ${RUNKAY_PHONE_CODE_COST_PEN:-}
-      RUNKAY_PAYMENT_PROOF_READER: ${RUNKAY_PAYMENT_PROOF_READER:-}
-      RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS: ${RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS:-}
-      # Key shared with the web to trust the client IP it sends (attempt limit per
-      # person). Without a key, the limit is by the connection's IP.
-      RUNKAY_PROXY_KEY: ${RUNKAY_PROXY_KEY:-}
-      # Browser origins that can call the API in production (comma-separated). Empty:
-      # only the one in RUNKAY_SITE_URL. Outside production, any origin.
-      RUNKAY_ALLOWED_ORIGINS: ${RUNKAY_ALLOWED_ORIGINS:-}
-      # Swagger (/api/docs) in production: off unless «true».
-      RUNKAY_ENABLE_DOCS: ${RUNKAY_ENABLE_DOCS:-}
-      # Company details for the Libro de Reclamaciones receipt (without them it says «POR COMPLETAR»).
-      RUNKAY_COMPANY_LEGAL_NAME: ${RUNKAY_COMPANY_LEGAL_NAME:-}
-      RUNKAY_COMPANY_RUC: ${RUNKAY_COMPANY_RUC:-}
-      RUNKAY_COMPANY_ADDRESS: ${RUNKAY_COMPANY_ADDRESS:-}
-      RUNKAY_PRIVACY_EMAIL: ${RUNKAY_PRIVACY_EMAIL:-}
-    ports:
-      - "${BACKEND_PORT:-4000}:4000"
-    volumes:
-      - backend_storage:/app/storage
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks:
-      - runkay-network
+    runkay-backend:
+        build:
+            # Context = root of the Turborepo workspace; the Dockerfile trims it with turbo prune.
+            context: .
+            dockerfile: runkay-backend/Dockerfile
+        container_name: runkay-backend
+        restart: unless-stopped
+        environment:
+            NODE_ENV: production
+            PORT: ${BACKEND_PORT:-4000}
+            # The schema comes from the migrations, which run on startup (with a lock if there are several
+            # instances). DB_SYNC=true is for development only; DB_MIGRATIONS_RUN=false leaves them for
+            # «node dist/scripts/migrate.js» as a separate deployment step.
+            DB_SYNC: ${DB_SYNC:-false}
+            DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
+            RUNKAY_ADMIN_EMAIL: ${RUNKAY_ADMIN_EMAIL:-}
+            RUNKAY_ADMIN_PASSWORD: ${RUNKAY_ADMIN_PASSWORD:-}
+            # Uploaded files (logos and photos). With «disk» they live in a volume to survive
+            # rebuilds; with «s3», in the bucket of the S3_* variables.
+            RUNKAY_STORAGE_DIR: /app/storage
+            RUNKAY_STORAGE_PROVIDER: ${RUNKAY_STORAGE_PROVIDER:-disk}
+            S3_BUCKET: ${S3_BUCKET:-}
+            S3_REGION: ${S3_REGION:-}
+            S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+            S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+            S3_ENDPOINT: ${S3_ENDPOINT:-}
+            S3_FORCE_PATH_STYLE: ${S3_FORCE_PATH_STYLE:-}
+            RUNKAY_PHOTO_WORKER_INTERVAL_MS: ${RUNKAY_PHOTO_WORKER_INTERVAL_MS:-3000}
+            RUNKAY_REMINDER_WORKER_INTERVAL_MS: ${RUNKAY_REMINDER_WORKER_INTERVAL_MS:-600000}
+            # Photo sales (E2). «filename» and «simulated» (from .env.example) only take effect with
+            # docker-compose.dev.yml; with NODE_ENV=production they are ignored and a real deployment forbids them.
+            RUNKAY_DOWNLOAD_SECRET: ${RUNKAY_DOWNLOAD_SECRET:-}
+            RUNKAY_PHOTO_COMMISSION_PERCENT: ${RUNKAY_PHOTO_COMMISSION_PERCENT:-}
+            RUNKAY_BIB_READER: ${RUNKAY_BIB_READER:-}
+            REKOGNITION_REGION: ${REKOGNITION_REGION:-}
+            REKOGNITION_ACCESS_KEY_ID: ${REKOGNITION_ACCESS_KEY_ID:-}
+            REKOGNITION_SECRET_ACCESS_KEY: ${REKOGNITION_SECRET_ACCESS_KEY:-}
+            RUNKAY_PAYMENT_PROVIDER: ${RUNKAY_PAYMENT_PROVIDER:-}
+            # Selfie search (E3). «filename» only takes effect with docker-compose.dev.yml.
+            RUNKAY_FACE_SEARCH: ${RUNKAY_FACE_SEARCH:-}
+            RUNKAY_FACE_COLLECTION_PREFIX: ${RUNKAY_FACE_COLLECTION_PREFIX:-}
+            RUNKAY_FACE_RETENTION_DAYS: ${RUNKAY_FACE_RETENTION_DAYS:-}
+            RUNKAY_FACE_SEARCH_HOURLY_LIMIT: ${RUNKAY_FACE_SEARCH_HOURLY_LIMIT:-}
+            RUNKAY_FACE_MATCH_THRESHOLD: ${RUNKAY_FACE_MATCH_THRESHOLD:-}
+            RUNKAY_FACE_SEARCH_MAX_RESULTS: ${RUNKAY_FACE_SEARCH_MAX_RESULTS:-}
+            # Adult-only selfie search: minimum estimated age of an indexed or searched face (default 21).
+            RUNKAY_ADULT_SELFIE_MIN_AGE: ${RUNKAY_ADULT_SELFIE_MIN_AGE:-}
+            RUNKAY_FACE_WORKER_INTERVAL_MS: ${RUNKAY_FACE_WORKER_INTERVAL_MS:-60000}
+            # Selfie spending cap. See docs/operations/deployment.md, «Amazon Rekognition (owner steps)».
+            RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: ${RUNKAY_FACE_MONTHLY_IMAGE_LIMIT:-}
+            RUNKAY_FACE_COST_USD: ${RUNKAY_FACE_COST_USD:-}
+            DATABASE_URL: postgresql://${POSTGRES_USER:-runkay}:${POSTGRES_PASSWORD:-runkay_secret}@postgres:5432/${POSTGRES_DB:-runkay_db}
+            # Social sign-in (optional): each provider is enabled only with all of its variables.
+            # The API only hands codes to {RUNKAY_SITE_URL}/auth/{provider}/callback and to the extra origins.
+            RUNKAY_SITE_URL: ${RUNKAY_SITE_URL:-http://localhost:3000}
+            RUNKAY_OAUTH_REDIRECT_ORIGINS: ${RUNKAY_OAUTH_REDIRECT_ORIGINS:-}
+            GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+            GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+            FACEBOOK_APP_ID: ${FACEBOOK_APP_ID:-}
+            FACEBOOK_APP_SECRET: ${FACEBOOK_APP_SECRET:-}
+            APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-}
+            APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+            APPLE_KEY_ID: ${APPLE_KEY_ID:-}
+            APPLE_PRIVATE_KEY: ${APPLE_PRIVATE_KEY:-}
+            STRAVA_CLIENT_ID: ${STRAVA_CLIENT_ID:-}
+            STRAVA_CLIENT_SECRET: ${STRAVA_CLIENT_SECRET:-}
+            GARMIN_CLIENT_ID: ${GARMIN_CLIENT_ID:-}
+            GARMIN_CLIENT_SECRET: ${GARMIN_CLIENT_SECRET:-}
+            # E-mail (invitations and «Olvidé mi contraseña»). «log» writes the e-mails to the log (in
+            # production, without the body); «smtp» sends them with the SMTP_* variables and RUNKAY_MAIL_FROM.
+            RUNKAY_MAIL_PROVIDER: ${RUNKAY_MAIL_PROVIDER:-log}
+            RUNKAY_MAIL_FROM: ${RUNKAY_MAIL_FROM:-}
+            SMTP_HOST: ${SMTP_HOST:-}
+            SMTP_PORT: ${SMTP_PORT:-}
+            SMTP_SECURE: ${SMTP_SECURE:-}
+            SMTP_USER: ${SMTP_USER:-}
+            SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+            # Phone sign-in. «log» writes the code to the log outside production (in production there
+            # are no channels: «Pronto podrás entrar con tu celular»); «webhook» sends it with the
+            # RUNKAY_PHONE_CODE_* variables. See docs/operations/deployment.md, «Phone sign-in».
+            RUNKAY_PHONE_CODE_SENDER: ${RUNKAY_PHONE_CODE_SENDER:-log}
+            RUNKAY_PHONE_CODE_WEBHOOK_URL: ${RUNKAY_PHONE_CODE_WEBHOOK_URL:-}
+            RUNKAY_PHONE_CODE_WEBHOOK_TOKEN: ${RUNKAY_PHONE_CODE_WEBHOOK_TOKEN:-}
+            RUNKAY_PHONE_CODE_CHANNELS: ${RUNKAY_PHONE_CODE_CHANNELS:-}
+            # WhatsApp with Meta (RUNKAY_PHONE_CODE_SENDER=meta). See docs/operations/deployment.md, «WhatsApp with Meta».
+            RUNKAY_META_WA_TOKEN: ${RUNKAY_META_WA_TOKEN:-}
+            RUNKAY_META_WA_PHONE_NUMBER_ID: ${RUNKAY_META_WA_PHONE_NUMBER_ID:-}
+            RUNKAY_META_WA_TEMPLATE: ${RUNKAY_META_WA_TEMPLATE:-}
+            RUNKAY_META_WA_TEMPLATE_LANG: ${RUNKAY_META_WA_TEMPLATE_LANG:-}
+            RUNKAY_META_GRAPH_VERSION: ${RUNKAY_META_GRAPH_VERSION:-}
+            # Spending cap for the codes (Runkay pays for them) and their estimated rate.
+            RUNKAY_PHONE_CODE_DAILY_LIMIT: ${RUNKAY_PHONE_CODE_DAILY_LIMIT:-}
+            RUNKAY_PHONE_CODE_COST_PEN: ${RUNKAY_PHONE_CODE_COST_PEN:-}
+            RUNKAY_PAYMENT_PROOF_READER: ${RUNKAY_PAYMENT_PROOF_READER:-}
+            RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS: ${RUNKAY_PAYMENT_PROOF_WORKER_INTERVAL_MS:-}
+            # Key shared with the web to trust the client IP it sends (attempt limit per
+            # person). Without a key, the limit is by the connection's IP.
+            RUNKAY_PROXY_KEY: ${RUNKAY_PROXY_KEY:-}
+            # Browser origins that can call the API in production (comma-separated). Empty:
+            # only the one in RUNKAY_SITE_URL. Outside production, any origin.
+            RUNKAY_ALLOWED_ORIGINS: ${RUNKAY_ALLOWED_ORIGINS:-}
+            # Swagger (/api/docs) in production: off unless «true».
+            RUNKAY_ENABLE_DOCS: ${RUNKAY_ENABLE_DOCS:-}
+            # Company details for the Libro de Reclamaciones receipt (without them it says «POR COMPLETAR»).
+            RUNKAY_COMPANY_LEGAL_NAME: ${RUNKAY_COMPANY_LEGAL_NAME:-}
+            RUNKAY_COMPANY_RUC: ${RUNKAY_COMPANY_RUC:-}
+            RUNKAY_COMPANY_ADDRESS: ${RUNKAY_COMPANY_ADDRESS:-}
+            RUNKAY_PRIVACY_EMAIL: ${RUNKAY_PRIVACY_EMAIL:-}
+        ports:
+            - '${BACKEND_PORT:-4000}:4000'
+        volumes:
+            - backend_storage:/app/storage
+        depends_on:
+            postgres:
+                condition: service_healthy
+        networks:
+            - runkay-network
 
-  runkay-web:
-    build:
-      # Context = root of the Turborepo workspace; the Dockerfile trims it with turbo prune.
-      context: .
-      dockerfile: runkay-web/Dockerfile
-      args:
-        # It is fixed in the image (Next compiles it): rebuild the web if it changes.
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-    container_name: runkay-web
-    restart: unless-stopped
-    environment:
-      NODE_ENV: production
-      PORT: ${WEB_PORT:-3000}
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
-      # Public address of the site: makes links and images absolute when sharing (Open Graph).
-      RUNKAY_SITE_URL: ${RUNKAY_SITE_URL:-http://localhost:3000}
-      # E-mail for organizers to request their account; without it, the home page does not show the button.
-      RUNKAY_CONTACT_EMAIL: ${RUNKAY_CONTACT_EMAIL:-}
-      # Brand subdomains ({slug}.<domain>); empty keeps brands at /marcas/{slug} only.
-      RUNKAY_BRAND_ROOT_DOMAIN: ${RUNKAY_BRAND_ROOT_DOMAIN:-}
-      # Deadlines of the selfie search notice: the same as the API's.
-      RUNKAY_FACE_RETENTION_DAYS: ${RUNKAY_FACE_RETENTION_DAYS:-}
-      RUNKAY_FACE_SEARCH_HOURLY_LIMIT: ${RUNKAY_FACE_SEARCH_HOURLY_LIMIT:-}
-      RUNKAY_ADULT_SELFIE_MIN_AGE: ${RUNKAY_ADULT_SELFIE_MIN_AGE:-}
-      # Same key as the backend: the web sends it the IP of whoever uses it, signed with it.
-      RUNKAY_PROXY_KEY: ${RUNKAY_PROXY_KEY:-}
-      # Company details in /terminos, /privacidad and /libro-de-reclamaciones (read on every request).
-      RUNKAY_COMPANY_LEGAL_NAME: ${RUNKAY_COMPANY_LEGAL_NAME:-}
-      RUNKAY_COMPANY_RUC: ${RUNKAY_COMPANY_RUC:-}
-      RUNKAY_COMPANY_ADDRESS: ${RUNKAY_COMPANY_ADDRESS:-}
-      RUNKAY_PRIVACY_EMAIL: ${RUNKAY_PRIVACY_EMAIL:-}
-      # Internal API URL used server-side (container-to-container)
-      API_URL: http://runkay-backend:4000
-    ports:
-      - "${WEB_PORT:-3000}:3000"
-    depends_on:
-      runkay-backend:
-        condition: service_healthy
-    networks:
-      - runkay-network
+    runkay-web:
+        build:
+            # Context = root of the Turborepo workspace; the Dockerfile trims it with turbo prune.
+            context: .
+            dockerfile: runkay-web/Dockerfile
+            args:
+                # It is fixed in the image (Next compiles it): rebuild the web if it changes.
+                NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+        container_name: runkay-web
+        restart: unless-stopped
+        environment:
+            NODE_ENV: production
+            PORT: ${WEB_PORT:-3000}
+            NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+            # Public address of the site: makes links and images absolute when sharing (Open Graph).
+            RUNKAY_SITE_URL: ${RUNKAY_SITE_URL:-http://localhost:3000}
+            # E-mail for organizers to request their account; without it, the home page does not show the button.
+            RUNKAY_CONTACT_EMAIL: ${RUNKAY_CONTACT_EMAIL:-}
+            # Brand subdomains ({slug}.<domain>); empty keeps brands at /marcas/{slug} only.
+            RUNKAY_BRAND_ROOT_DOMAIN: ${RUNKAY_BRAND_ROOT_DOMAIN:-}
+            # Deadlines of the selfie search notice: the same as the API's.
+            RUNKAY_FACE_RETENTION_DAYS: ${RUNKAY_FACE_RETENTION_DAYS:-}
+            RUNKAY_FACE_SEARCH_HOURLY_LIMIT: ${RUNKAY_FACE_SEARCH_HOURLY_LIMIT:-}
+            RUNKAY_ADULT_SELFIE_MIN_AGE: ${RUNKAY_ADULT_SELFIE_MIN_AGE:-}
+            # Same key as the backend: the web sends it the IP of whoever uses it, signed with it.
+            RUNKAY_PROXY_KEY: ${RUNKAY_PROXY_KEY:-}
+            # Company details in /terminos, /privacidad and /libro-de-reclamaciones (read on every request).
+            RUNKAY_COMPANY_LEGAL_NAME: ${RUNKAY_COMPANY_LEGAL_NAME:-}
+            RUNKAY_COMPANY_RUC: ${RUNKAY_COMPANY_RUC:-}
+            RUNKAY_COMPANY_ADDRESS: ${RUNKAY_COMPANY_ADDRESS:-}
+            RUNKAY_PRIVACY_EMAIL: ${RUNKAY_PRIVACY_EMAIL:-}
+            # Internal API URL used server-side (container-to-container)
+            API_URL: http://runkay-backend:4000
+        ports:
+            - '${WEB_PORT:-3000}:3000'
+        depends_on:
+            runkay-backend:
+                condition: service_healthy
+        networks:
+            - runkay-network
 
-  runkay-mobile-metro:
-    build:
-      # Context = root of the Turborepo workspace; the Dockerfile trims it with turbo prune.
-      context: .
-      dockerfile: runkay-mobile/Dockerfile
-    container_name: runkay-mobile-metro
-    restart: unless-stopped
-    environment:
-      API_URL: http://runkay-backend:4000
-    ports:
-      - "${METRO_PORT:-8081}:8081"
-    volumes:
-      # Hot reload: mount source for development
-      - ./runkay-mobile:/app/runkay-mobile
-      - /app/runkay-mobile/node_modules
-    depends_on:
-      - runkay-backend
-    networks:
-      - runkay-network
+    runkay-mobile-metro:
+        build:
+            # Context = root of the Turborepo workspace; the Dockerfile trims it with turbo prune.
+            context: .
+            dockerfile: runkay-mobile/Dockerfile
+        container_name: runkay-mobile-metro
+        restart: unless-stopped
+        environment:
+            API_URL: http://runkay-backend:4000
+        ports:
+            - '${METRO_PORT:-8081}:8081'
+        volumes:
+            # Hot reload: mount source for development
+            - ./runkay-mobile:/app/runkay-mobile
+            - /app/runkay-mobile/node_modules
+        depends_on:
+            - runkay-backend
+        networks:
+            - runkay-network
 
 # Fixed volume names, not derived from the checkout's folder: they hold the database and the uploaded
 # files. RUNKAY_VOLUME_PREFIX changes the prefix (docs/operations/deployment.md).
 volumes:
-  postgres_data:
-    name: ${RUNKAY_VOLUME_PREFIX:-runkay-platform}_postgres_data
-  backend_storage:
-    name: ${RUNKAY_VOLUME_PREFIX:-runkay-platform}_backend_storage
+    postgres_data:
+        name: ${RUNKAY_VOLUME_PREFIX:-runkay-platform}_postgres_data
+    backend_storage:
+        name: ${RUNKAY_VOLUME_PREFIX:-runkay-platform}_backend_storage
 
 networks:
-  runkay-network:
-    driver: bridge
+    runkay-network:
+        driver: bridge

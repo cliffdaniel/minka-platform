@@ -40,7 +40,15 @@ describe('ages', () => {
 describe('athlete profile', () => {
     it('normalizes only the fields sent', () => {
         const { errors, values } = checkAthleteProfile(
-            { firstName: '  Lucía  ', lastName: 'Quispe  Mamani', documentType: 'dni', documentNumber: '12.345.678', phone: '987 654 321', region: 'Arequipa', shirtSize: 'm' },
+            {
+                firstName: '  Lucía  ',
+                lastName: 'Quispe  Mamani',
+                documentType: 'dni',
+                documentNumber: '12.345.678',
+                phone: '987 654 321',
+                region: 'Arequipa',
+                shirtSize: 'm',
+            },
             { now, kind: 'adult' },
         );
         assert.deepEqual(errors, {});
@@ -57,15 +65,32 @@ describe('athlete profile', () => {
 
     it('rejects invalid fields with the shared messages', () => {
         const { errors } = checkAthleteProfile(
-            { firstName: 'L', documentType: 'dni', documentNumber: '123', sex: 'otro', region: 'Narnia', shirtSize: 'XXXL', phone: '123' },
+            {
+                firstName: 'L',
+                documentType: 'dni',
+                documentNumber: '123',
+                sex: 'otro',
+                region: 'Narnia',
+                shirtSize: 'XXXL',
+                phone: '123',
+            },
             { now, kind: 'adult' },
         );
-        assert.deepEqual(Object.keys(errors).sort(), ['documentNumber', 'firstName', 'phone', 'region', 'sex', 'shirtSize']);
+        assert.deepEqual(Object.keys(errors).sort(), [
+            'documentNumber',
+            'firstName',
+            'phone',
+            'region',
+            'sex',
+            'shirtSize',
+        ]);
     });
 
     it('does not save a null name or birth date as text', () => {
         const { errors, values } = checkAthleteProfile(
-            { firstName: null, lastName: null, birthDate: null } as unknown as Parameters<typeof checkAthleteProfile>[0],
+            { firstName: null, lastName: null, birthDate: null } as unknown as Parameters<
+                typeof checkAthleteProfile
+            >[0],
             { now, kind: 'adult' },
         );
         assert.deepEqual(Object.keys(errors).sort(), ['birthDate', 'firstName', 'lastName']);
@@ -73,15 +98,38 @@ describe('athlete profile', () => {
     });
 
     it('keeps account holders adult and people in care minor', () => {
-        assert.match(checkAthleteProfile({ birthDate: '2015-03-02' }, { now, kind: 'adult' }).errors.birthDate ?? '', /18 años o más/);
-        assert.match(checkAthleteProfile({ birthDate: '1990-03-02' }, { now, kind: 'minor' }).errors.birthDate ?? '', /menor de 18/);
-        assert.equal(checkAthleteProfile({ birthDate: '2015-03-02' }, { now, kind: 'minor' }).values.birthDate, '2015-03-02');
-        assert.ok(checkAthleteProfile({ birthDate: '2030-01-01' }, { now, kind: 'minor' }).errors.birthDate);
+        assert.match(
+            checkAthleteProfile({ birthDate: '2015-03-02' }, { now, kind: 'adult' }).errors
+                .birthDate ?? '',
+            /18 años o más/,
+        );
+        assert.match(
+            checkAthleteProfile({ birthDate: '1990-03-02' }, { now, kind: 'minor' }).errors
+                .birthDate ?? '',
+            /menor de 18/,
+        );
+        assert.equal(
+            checkAthleteProfile({ birthDate: '2015-03-02' }, { now, kind: 'minor' }).values
+                .birthDate,
+            '2015-03-02',
+        );
+        assert.ok(
+            checkAthleteProfile({ birthDate: '2030-01-01' }, { now, kind: 'minor' }).errors
+                .birthDate,
+        );
     });
 
     it('clears optional fields sent empty', () => {
-        const { values } = checkAthleteProfile({ phone: '', club: ' ', documentType: '', documentNumber: '' }, { now, kind: 'adult' });
-        assert.deepEqual(values, { phone: null, club: null, documentType: null, documentNumber: null });
+        const { values } = checkAthleteProfile(
+            { phone: '', club: ' ', documentType: '', documentNumber: '' },
+            { now, kind: 'adult' },
+        );
+        assert.deepEqual(values, {
+            phone: null,
+            club: null,
+            documentType: null,
+            documentNumber: null,
+        });
     });
 
     it('checks disciplines, levels and personal bests', () => {
@@ -91,7 +139,16 @@ describe('athlete profile', () => {
                     { discipline: 'running', level: 'advanced' },
                     { discipline: 'other', level: 'beginner', name: 'Remo' },
                 ],
-                personalBests: [{ discipline: 'running', distance: '10K', time: '42:10', date: '2026-10-04', eventName: 'Carrera de prueba', url: 'https://www.strava.com/activities/1' }],
+                personalBests: [
+                    {
+                        discipline: 'running',
+                        distance: '10K',
+                        time: '42:10',
+                        date: '2026-10-04',
+                        eventName: 'Carrera de prueba',
+                        url: 'https://www.strava.com/activities/1',
+                    },
+                ],
             },
             { now, kind: 'adult', newId: () => 'marca-1' },
         );
@@ -103,7 +160,9 @@ describe('athlete profile', () => {
         const bad = checkAthleteProfile(
             {
                 disciplines: [{ discipline: 'other', level: 'beginner' }],
-                personalBests: [{ discipline: 'running', distance: '10K', time: '42:10', date: '2027-01-01' }],
+                personalBests: [
+                    { discipline: 'running', distance: '10K', time: '42:10', date: '2027-01-01' },
+                ],
             },
             { now, kind: 'adult' },
         );
@@ -130,13 +189,44 @@ describe('athlete profile', () => {
     });
 
     it('lists what is missing to register and how complete it is', () => {
-        const partial = { firstName: 'Rosa', lastName: 'Huamán', birthDate: '1974-05-02', sex: 'female', region: 'Cusco' };
-        assert.deepEqual(missingForRegistration(partial, { minor: false }), ['document', 'phone', 'emergency']);
-        assert.deepEqual(missingForRegistration({ ...partial, documentType: 'dni', documentNumber: '1' }, { minor: true }), ['emergency']);
-        assert.equal(listRequirements(['document', 'phone', 'emergency']), 'documento de identidad, celular y contacto de emergencia');
+        const partial = {
+            firstName: 'Rosa',
+            lastName: 'Huamán',
+            birthDate: '1974-05-02',
+            sex: 'female',
+            region: 'Cusco',
+        };
+        assert.deepEqual(missingForRegistration(partial, { minor: false }), [
+            'document',
+            'phone',
+            'emergency',
+        ]);
+        assert.deepEqual(
+            missingForRegistration(
+                { ...partial, documentType: 'dni', documentNumber: '1' },
+                { minor: true },
+            ),
+            ['emergency'],
+        );
+        assert.equal(
+            listRequirements(['document', 'phone', 'emergency']),
+            'documento de identidad, celular y contacto de emergencia',
+        );
         assert.equal(profileCompletion(partial, { minor: false }), 44);
         assert.equal(
-            profileCompletion({ ...partial, documentType: 'dni', documentNumber: '1', phone: '+51', disciplines: [1], shirtSize: 'M', emergencyName: 'A', emergencyPhone: '+51' }, { minor: false }),
+            profileCompletion(
+                {
+                    ...partial,
+                    documentType: 'dni',
+                    documentNumber: '1',
+                    phone: '+51',
+                    disciplines: [1],
+                    shirtSize: 'M',
+                    emergencyName: 'A',
+                    emergencyPhone: '+51',
+                },
+                { minor: false },
+            ),
             100,
         );
     });
@@ -165,25 +255,70 @@ describe('modality eligibility', () => {
     });
 
     it('offers only what fits the age on the day of the event', () => {
-        const kids = { name: 'Carrera infantil 1K', categories: ['Niños 6-9', 'Niños 10-12'], includesMinors: true, minAge: 6, maxAge: 12 };
+        const kids = {
+            name: 'Carrera infantil 1K',
+            categories: ['Niños 6-9', 'Niños 10-12'],
+            includesMinors: true,
+            minAge: 6,
+            maxAge: 12,
+        };
         const tenK = { name: '10K', categories: ['General damas', 'General varones'] };
         const fiveK = { name: '5K', includesMinors: true, minAge: 14 };
 
-        assert.deepEqual(modalityEligibility(kids, eventDate, kid), { eligible: true, age: 9, minor: true, categories: ['Niños 6-9'] });
-        assert.deepEqual(modalityEligibility(kids, eventDate, adult), { eligible: false, reason: 'too_old', age: 37 });
-        assert.deepEqual(modalityEligibility(tenK, eventDate, teen), { eligible: false, reason: 'minors_not_allowed', age: 15 });
-        assert.deepEqual(modalityEligibility(tenK, eventDate, adult), { eligible: true, age: 37, minor: false, categories: ['General damas'] });
-        assert.deepEqual(modalityEligibility(fiveK, eventDate, teen), { eligible: true, age: 15, minor: true, categories: [] });
-        assert.deepEqual(modalityEligibility(fiveK, eventDate, kid), { eligible: false, reason: 'too_young', age: 9 });
-        assert.deepEqual(modalityEligibility(tenK, eventDate, { ...adult, sex: 'undisclosed' }), { eligible: false, reason: 'no_category', age: 37 });
-        assert.deepEqual(modalityEligibility(tenK, eventDate, { birthDate: null, sex: 'female' }), { eligible: false, reason: 'missing_birth_date', age: null });
+        assert.deepEqual(modalityEligibility(kids, eventDate, kid), {
+            eligible: true,
+            age: 9,
+            minor: true,
+            categories: ['Niños 6-9'],
+        });
+        assert.deepEqual(modalityEligibility(kids, eventDate, adult), {
+            eligible: false,
+            reason: 'too_old',
+            age: 37,
+        });
+        assert.deepEqual(modalityEligibility(tenK, eventDate, teen), {
+            eligible: false,
+            reason: 'minors_not_allowed',
+            age: 15,
+        });
+        assert.deepEqual(modalityEligibility(tenK, eventDate, adult), {
+            eligible: true,
+            age: 37,
+            minor: false,
+            categories: ['General damas'],
+        });
+        assert.deepEqual(modalityEligibility(fiveK, eventDate, teen), {
+            eligible: true,
+            age: 15,
+            minor: true,
+            categories: [],
+        });
+        assert.deepEqual(modalityEligibility(fiveK, eventDate, kid), {
+            eligible: false,
+            reason: 'too_young',
+            age: 9,
+        });
+        assert.deepEqual(modalityEligibility(tenK, eventDate, { ...adult, sex: 'undisclosed' }), {
+            eligible: false,
+            reason: 'no_category',
+            age: 37,
+        });
+        assert.deepEqual(modalityEligibility(tenK, eventDate, { birthDate: null, sex: 'female' }), {
+            eligible: false,
+            reason: 'missing_birth_date',
+            age: null,
+        });
     });
 
     it('uses the modality date when it has its own', () => {
         // Cumple 18 el 2027-01-05: el evento del 10 lo encuentra adulto, una modalidad del 3, no.
         const person = { birthDate: '2009-01-05', sex: 'male' };
         assert.equal(modalityEligibility({ name: '10K' }, eventDate, person).eligible, true);
-        assert.equal(modalityEligibility({ name: '10K', date: '2027-01-03T12:00:00Z' }, eventDate, person).eligible, false);
+        assert.equal(
+            modalityEligibility({ name: '10K', date: '2027-01-03T12:00:00Z' }, eventDate, person)
+                .eligible,
+            false,
+        );
     });
 
     it('checks and labels modality ages', () => {

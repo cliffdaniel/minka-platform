@@ -13,12 +13,20 @@ const PREVIOUS_PREFIX = `${['MIN', 'KA'].join('')}_`;
 
 /** The same settings under the previous prefix. */
 const previousNames = (env: Record<string, string>) =>
-    Object.fromEntries(Object.entries(env).map(([key, value]) => [key.replace(ENV_PREFIX, PREVIOUS_PREFIX), value]));
+    Object.fromEntries(
+        Object.entries(env).map(([key, value]) => [
+            key.replace(ENV_PREFIX, PREVIOUS_PREFIX),
+            value,
+        ]),
+    );
 
 describe('readEnv', () => {
     it('reads the RUNKAY_ name as it is', () => {
         assert.equal(ENV_PREFIX, 'RUNKAY_');
-        assert.equal(readEnv({ RUNKAY_SITE_URL: 'https://nuevo.pe' }, 'RUNKAY_SITE_URL'), 'https://nuevo.pe');
+        assert.equal(
+            readEnv({ RUNKAY_SITE_URL: 'https://nuevo.pe' }, 'RUNKAY_SITE_URL'),
+            'https://nuevo.pe',
+        );
         assert.equal(readEnv({ RUNKAY_SITE_URL: '' }, 'RUNKAY_SITE_URL'), '');
         assert.equal(readEnv({}, 'RUNKAY_SITE_URL'), undefined);
         assert.equal(readEnv({ DATABASE_URL: 'postgres://x' }, 'DATABASE_URL'), 'postgres://x');
@@ -29,7 +37,10 @@ describe('readEnv', () => {
         const warnings: unknown[] = [];
         console.warn = (message: unknown) => warnings.push(message);
         try {
-            const old = previousNames({ RUNKAY_PROXY_KEY: 'k', RUNKAY_SITE_URL: 'https://viejo.pe' });
+            const old = previousNames({
+                RUNKAY_PROXY_KEY: 'k',
+                RUNKAY_SITE_URL: 'https://viejo.pe',
+            });
             assert.equal(readEnv(old, 'RUNKAY_PROXY_KEY'), undefined);
             assert.equal(readEnv({ ...old, RUNKAY_SITE_URL: ' ' }, 'RUNKAY_SITE_URL'), ' ');
             assert.deepEqual(warnings, []);

@@ -22,38 +22,45 @@ mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch();
 try {
-  for (const [label, viewport] of [['390', { width: 390, height: 844 }], ['1440', { width: 1440, height: 900 }]]) {
-    const context = await browser.newContext({ viewport, locale: 'es-PE' });
-    const page = await context.newPage();
-    await page.goto(`${web}/`);
-    if (page.url().includes('/beta')) {
-      await page.screenshot({ path: join(out, `gate-${label}.png`), fullPage: true });
-      if (!code) throw new Error('RUNKAY_BETA_CODE is missing');
-      await page.getByLabel('Código de acceso').fill(code);
-      await page.getByRole('button', { name: 'Ingresar' }).click();
-      await page.waitForURL((url) => !url.pathname.startsWith('/beta'));
+    for (const [label, viewport] of [
+        ['390', { width: 390, height: 844 }],
+        ['1440', { width: 1440, height: 900 }],
+    ]) {
+        const context = await browser.newContext({ viewport, locale: 'es-PE' });
+        const page = await context.newPage();
+        await page.goto(`${web}/`);
+        if (page.url().includes('/beta')) {
+            await page.screenshot({ path: join(out, `gate-${label}.png`), fullPage: true });
+            if (!code) throw new Error('RUNKAY_BETA_CODE is missing');
+            await page.getByLabel('Código de acceso').fill(code);
+            await page.getByRole('button', { name: 'Ingresar' }).click();
+            await page.waitForURL((url) => !url.pathname.startsWith('/beta'));
+        }
+        const email = process.env.RUNKAY_SCREENSHOT_EMAIL;
+        if (email) {
+            await page.goto(`${web}/login`);
+            await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+            await page
+                .getByLabel('Contraseña', { exact: true })
+                .fill(process.env.RUNKAY_SCREENSHOT_PASSWORD ?? '');
+            await page.getByRole('button', { name: 'Ingresar', exact: true }).click();
+            await page.waitForURL((url) => !url.pathname.startsWith('/login'));
+            await page.waitForLoadState('networkidle');
+            if (
+                await page.getByRole('heading', { name: 'Términos y privacidad', level: 1 }).count()
+            ) {
+                throw new Error('The screenshot account has to accept the terms itself first.');
+            }
+        }
+        for (const entry of pages) {
+            const [name, path] = entry.split('=');
+            await page.goto(`${web}${path}`);
+            await page.waitForLoadState('networkidle');
+            await page.screenshot({ path: join(out, `${name}-${label}.png`), fullPage: true });
+        }
+        await context.close();
     }
-    const email = process.env.RUNKAY_SCREENSHOT_EMAIL;
-    if (email) {
-      await page.goto(`${web}/login`);
-      await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
-      await page.getByLabel('Contraseña', { exact: true }).fill(process.env.RUNKAY_SCREENSHOT_PASSWORD ?? '');
-      await page.getByRole('button', { name: 'Ingresar', exact: true }).click();
-      await page.waitForURL((url) => !url.pathname.startsWith('/login'));
-      await page.waitForLoadState('networkidle');
-      if (await page.getByRole('heading', { name: 'Términos y privacidad', level: 1 }).count()) {
-        throw new Error('The screenshot account has to accept the terms itself first.');
-      }
-    }
-    for (const entry of pages) {
-      const [name, path] = entry.split('=');
-      await page.goto(`${web}${path}`);
-      await page.waitForLoadState('networkidle');
-      await page.screenshot({ path: join(out, `${name}-${label}.png`), fullPage: true });
-    }
-    await context.close();
-  }
 } finally {
-  await browser.close();
+    await browser.close();
 }
 console.log(`Screenshots in ${out}`);

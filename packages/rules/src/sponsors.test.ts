@@ -42,12 +42,21 @@ describe('sponsor tiers', () => {
             sponsor('A1', 'principal', 0),
             sponsor('B0', 'official', 0),
         ]);
-        assert.deepEqual(sorted.map((item) => item.name), ['A1', 'A2', 'B0', 'B', 'C']);
+        assert.deepEqual(
+            sorted.map((item) => item.name),
+            ['A1', 'A2', 'B0', 'B', 'C'],
+        );
     });
 
     it('groups by tier and leaves empty tiers out', () => {
-        const groups = sponsorsByTier([sponsor('C', 'collaborator', 1), sponsor('A', 'principal', 0)]);
-        assert.deepEqual(groups.map((group) => group.tier), ['principal', 'collaborator']);
+        const groups = sponsorsByTier([
+            sponsor('C', 'collaborator', 1),
+            sponsor('A', 'principal', 0),
+        ]);
+        assert.deepEqual(
+            groups.map((group) => group.tier),
+            ['principal', 'collaborator'],
+        );
     });
 });
 
@@ -86,15 +95,27 @@ describe('sponsor limits', () => {
 
 describe('sponsor links', () => {
     it('keeps https addresses and adds https:// when the protocol is missing', () => {
-        assert.equal(normalizeSponsorUrl('https://Agua-Andina.pe/promo?x=1'), 'https://agua-andina.pe/promo?x=1');
+        assert.equal(
+            normalizeSponsorUrl('https://Agua-Andina.pe/promo?x=1'),
+            'https://agua-andina.pe/promo?x=1',
+        );
         assert.equal(normalizeSponsorUrl('aguaandina.pe'), 'https://aguaandina.pe');
-        assert.equal(normalizeSponsorUrl(' https://www.ejemplo.com.pe:8443/a#b '), 'https://www.ejemplo.com.pe:8443/a#b');
+        assert.equal(
+            normalizeSponsorUrl(' https://www.ejemplo.com.pe:8443/a#b '),
+            'https://www.ejemplo.com.pe:8443/a#b',
+        );
     });
 
     it('reads host:port without a protocol as an address, not as a protocol', () => {
-        assert.equal(normalizeSponsorUrl('auspiciador.pe:8443/promo'), 'https://auspiciador.pe:8443/promo');
+        assert.equal(
+            normalizeSponsorUrl('auspiciador.pe:8443/promo'),
+            'https://auspiciador.pe:8443/promo',
+        );
         assert.equal(normalizeSponsorUrl('auspiciador.pe:8443'), 'https://auspiciador.pe:8443');
-        assert.equal(normalizeSponsorUrl('Auspiciador.pe:443?x=1'), 'https://auspiciador.pe:443?x=1');
+        assert.equal(
+            normalizeSponsorUrl('Auspiciador.pe:443?x=1'),
+            'https://auspiciador.pe:443?x=1',
+        );
         // Still refused: a real protocol, or a "host" without a domain.
         assert.equal(normalizeSponsorUrl('javascript:1'), null);
         assert.equal(normalizeSponsorUrl('mailto:hola@auspiciador.pe'), null);
@@ -171,12 +192,15 @@ describe('sponsors across events', () => {
             sponsor('中国茶', 'collaborator', 3),
             sponsor('★★★', 'principal', 4),
         ]);
-        assert.deepEqual(list.map((item) => [item.name, item.tier]), [
-            ['★★★', 'principal'],
-            ['♥♥', 'official'],
-            ['日本茶', 'collaborator'],
-            ['中国茶', 'collaborator'],
-        ]);
+        assert.deepEqual(
+            list.map((item) => [item.name, item.tier]),
+            [
+                ['★★★', 'principal'],
+                ['♥♥', 'official'],
+                ['日本茶', 'collaborator'],
+                ['中国茶', 'collaborator'],
+            ],
+        );
     });
 
     it('removes repeats keeping the highest tier and the most recent event', () => {
@@ -199,7 +223,9 @@ describe('sponsors across events', () => {
     });
 
     it('stops at the limit', () => {
-        const many = Array.from({ length: 40 }, (_, index) => sponsor(`S${index}`, 'official', index));
+        const many = Array.from({ length: 40 }, (_, index) =>
+            sponsor(`S${index}`, 'official', index),
+        );
         assert.equal(uniqueSponsors(many).length, SPONSOR_MAX_PER_EVENT);
         assert.equal(uniqueSponsors(many, 5).length, 5);
     });

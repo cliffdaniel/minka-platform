@@ -40,9 +40,11 @@ export const DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX = 'runkay';
 const TEMPLATE_PREFIX_PATTERN = /^[a-z0-9]+(_[a-z0-9]+)*$/;
 const TEMPLATE_PREFIX_MAX = 40;
 
-const configuredPrefix = (env: Env) => readEnv(env, WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV)?.trim() || undefined;
+const configuredPrefix = (env: Env) =>
+    readEnv(env, WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV)?.trim() || undefined;
 
-const validPrefix = (prefix: string) => prefix.length <= TEMPLATE_PREFIX_MAX && TEMPLATE_PREFIX_PATTERN.test(prefix);
+const validPrefix = (prefix: string) =>
+    prefix.length <= TEMPLATE_PREFIX_MAX && TEMPLATE_PREFIX_PATTERN.test(prefix);
 
 /** Why the configured prefix cannot name a template; `null` when it can (or it is unset). */
 export const whatsappNoticeTemplatePrefixProblem = (env: Env) => {
@@ -65,7 +67,8 @@ export const whatsappNoticeTemplate = <K extends WhatsAppNoticeKind>(
 ) => `${prefix}_${kind}`;
 
 /** Shown when the account turns the notices on without a phone number on its profile. */
-export const WHATSAPP_NOTICE_PHONE_REQUIRED = 'Para recibir avisos por WhatsApp, escribe tu celular.';
+export const WHATSAPP_NOTICE_PHONE_REQUIRED =
+    'Para recibir avisos por WhatsApp, escribe tu celular.';
 
 /** `{{3}}` of the event reminder when the organizer wrote no kit pickup details. */
 export const WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK = 'revisa los detalles en la página del evento';
@@ -77,7 +80,13 @@ export const WHATSAPP_NOTICE_NAME_FALLBACK = 'deportista';
 export type WhatsAppNoticeContent =
     | { kind: 'registration_received'; eventTitle: string; amount: number; link: string }
     | { kind: 'payment_confirmed'; organizerName: string; eventTitle: string; link: string }
-    | { kind: 'payment_rejected'; organizerName: string; eventTitle: string; reason: string; link: string }
+    | {
+          kind: 'payment_rejected';
+          organizerName: string;
+          eventTitle: string;
+          reason: string;
+          link: string;
+      }
     | { kind: 'documents_pending'; eventTitle: string; eventDay: string; link: string }
     | { kind: 'event_reminder'; eventTitle: string; kitPickup: string | null; link: string }
     | { kind: 'photos_ready'; eventTitle: string; link: string };
@@ -92,14 +101,20 @@ export const WHATSAPP_NOTICE_VARIABLE_MAX = 300;
 export const whatsappNoticeVariable = (value: string) => {
     const text = value.replace(/\s+/g, ' ').trim();
     if (!text) return '-';
-    return text.length > WHATSAPP_NOTICE_VARIABLE_MAX ? `${text.slice(0, WHATSAPP_NOTICE_VARIABLE_MAX - 1).trimEnd()}…` : text;
+    return text.length > WHATSAPP_NOTICE_VARIABLE_MAX
+        ? `${text.slice(0, WHATSAPP_NOTICE_VARIABLE_MAX - 1).trimEnd()}…`
+        : text;
 };
 
 /** «Lucía» from «Lucía Quispe Mamani»; `deportista` if there is no name. */
-export const whatsappNoticeFirstName = (name: string | null | undefined) => name?.trim().split(/\s+/)[0] || WHATSAPP_NOTICE_NAME_FALLBACK;
+export const whatsappNoticeFirstName = (name: string | null | undefined) =>
+    name?.trim().split(/\s+/)[0] || WHATSAPP_NOTICE_NAME_FALLBACK;
 
 /** The template's variables in the order of docs/operations/whatsapp-templates.md. */
-export const whatsappNoticeVariables = (name: string | null, content: WhatsAppNoticeContent): string[] => {
+export const whatsappNoticeVariables = (
+    name: string | null,
+    content: WhatsAppNoticeContent,
+): string[] => {
     const values = ((): string[] => {
         switch (content.kind) {
             case 'registration_received':
@@ -107,11 +122,20 @@ export const whatsappNoticeVariables = (name: string | null, content: WhatsAppNo
             case 'payment_confirmed':
                 return [content.organizerName, content.eventTitle, content.link];
             case 'payment_rejected':
-                return [content.organizerName, content.eventTitle, content.reason.replace(/[.\s]+$/, ''), content.link];
+                return [
+                    content.organizerName,
+                    content.eventTitle,
+                    content.reason.replace(/[.\s]+$/, ''),
+                    content.link,
+                ];
             case 'documents_pending':
                 return [content.eventTitle, content.eventDay, content.link];
             case 'event_reminder':
-                return [content.eventTitle, content.kitPickup?.trim() || WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK, content.link];
+                return [
+                    content.eventTitle,
+                    content.kitPickup?.trim() || WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK,
+                    content.link,
+                ];
             case 'photos_ready':
                 return [content.eventTitle, content.link];
         }
@@ -131,7 +155,12 @@ export const whatsappNoticeVariableCount: Record<WhatsAppNoticeKind, number> = {
 
 /** «domingo 17 de enero», the event's day in Lima, for the documents notice. */
 export const whatsappNoticeEventDay = (date: Date | number | string) =>
-    new Intl.DateTimeFormat('es-PE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Lima' })
+    new Intl.DateTimeFormat('es-PE', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: 'America/Lima',
+    })
         .format(new Date(date))
         .replace(/,/g, '');
 
@@ -166,7 +195,10 @@ export type WhatsAppNoticeBlock = 'no_consent' | 'no_phone' | 'minor' | 'deactiv
  * Why the account must not receive a notice, or `null` if it may: the consent must be on in the
  * current version, the profile needs a phone, and a minor (by birth date) never receives anything.
  */
-export const whatsappNoticeBlock = (recipient: WhatsAppNoticeRecipient, now: Date | number | string): WhatsAppNoticeBlock | null => {
+export const whatsappNoticeBlock = (
+    recipient: WhatsAppNoticeRecipient,
+    now: Date | number | string,
+): WhatsAppNoticeBlock | null => {
     if (recipient.deactivated) return 'deactivated';
     if (recipient.consentVersion !== WHATSAPP_NOTICE_CONSENT_VERSION) return 'no_consent';
     if (!recipient.phone?.trim()) return 'no_phone';

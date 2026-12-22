@@ -40,7 +40,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Correo en minúsculas y sin espacios, o `null` si no parece un correo. */
 export const normalizeEmail = (value: unknown) => {
-    const email = String(value ?? '').trim().toLowerCase();
+    const email = String(value ?? '')
+        .trim()
+        .toLowerCase();
     return email.length <= 254 && EMAIL.test(email) ? email : null;
 };
 
@@ -48,7 +50,10 @@ export const normalizeEmail = (value: unknown) => {
  * Valida a la otra persona adulta: nombres, documento, fecha de nacimiento (18 años o más hoy),
  * celular y correo, todos obligatorios. `minor` avisa que conviene agregarla como persona a cargo.
  */
-export const checkCompanion = (input: Partial<CompanionInput>, options: { now: number; accountEmail?: string }) => {
+export const checkCompanion = (
+    input: Partial<CompanionInput>,
+    options: { now: number; accountEmail?: string },
+) => {
     const { errors: profileErrors, values } = checkAthleteProfile(
         {
             firstName: input.firstName ?? '',
@@ -61,29 +66,36 @@ export const checkCompanion = (input: Partial<CompanionInput>, options: { now: n
         { now: options.now, kind: 'adult' },
     );
     const errors: Partial<Record<CompanionField, string>> = {};
-    (['firstName', 'lastName', 'documentType', 'documentNumber', 'birthDate', 'phone'] as const).forEach((field) => {
+    (
+        ['firstName', 'lastName', 'documentType', 'documentNumber', 'birthDate', 'phone'] as const
+    ).forEach((field) => {
         if (profileErrors[field]) errors[field] = profileErrors[field];
     });
     const minor = errors.birthDate === athleteProfileMessages.adultOnly;
     if (minor) errors.birthDate = companionMessages.minor;
-    if (!errors.documentType && !errors.documentNumber && !values.documentNumber) errors.documentNumber = companionMessages.document;
+    if (!errors.documentType && !errors.documentNumber && !values.documentNumber)
+        errors.documentNumber = companionMessages.document;
     if (!errors.phone && !values.phone) errors.phone = companionMessages.phone;
     const email = normalizeEmail(input.email);
     if (!email) errors.email = companionMessages.email;
-    else if (options.accountEmail && email === options.accountEmail.trim().toLowerCase()) errors.email = companionMessages.ownEmail;
+    else if (options.accountEmail && email === options.accountEmail.trim().toLowerCase())
+        errors.email = companionMessages.ownEmail;
     return { errors, minor, values: { ...values, email } };
 };
 
-export type ProfileClaimRefusal = 'invalid' | 'expired' | 'used' | 'other_email' | 'own_profile' | 'conflict';
+export type ProfileClaimRefusal =
+    'invalid' | 'expired' | 'used' | 'other_email' | 'own_profile' | 'conflict';
 
 export const profileClaimMessages: Record<ProfileClaimRefusal, string> = {
     invalid:
         'Este enlace no es válido: quizás te llegó uno más reciente (usa el último correo) o está incompleto. Si no lo encuentras, pide uno nuevo a quien te lo envió.',
     expired: 'Este enlace venció. Pide a quien te lo envió que te mande uno nuevo.',
     used: 'Este enlace ya se usó.',
-    other_email: 'Este enlace es para otro correo. Entra con la cuenta de ese correo o créala con él.',
+    other_email:
+        'Este enlace es para otro correo. Entra con la cuenta de ese correo o créala con él.',
     own_profile: 'No puedes reclamar un perfil desde la cuenta que lo creó.',
-    conflict: 'Ya tienes una inscripción en la misma modalidad de uno de estos eventos. Escríbenos para unirlas.',
+    conflict:
+        'Ya tienes una inscripción en la misma modalidad de uno de estos eventos. Escríbenos para unirlas.',
 };
 
 /** Aviso al apoderado de un menor que ya cumplió 18 y aún no tiene su cuenta. */

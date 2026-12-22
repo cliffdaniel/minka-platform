@@ -30,13 +30,22 @@ describe('claims', () => {
 
     it('requires document, phone and an email that is not the payer’s', () => {
         const { errors } = checkCompanion(
-            { ...andrea, documentType: '', documentNumber: '', phone: '', email: 'carlos@example.com' },
+            {
+                ...andrea,
+                documentType: '',
+                documentNumber: '',
+                phone: '',
+                email: 'carlos@example.com',
+            },
             { now, accountEmail: 'Carlos@example.com' },
         );
         assert.equal(errors.documentNumber, companionMessages.document);
         assert.equal(errors.phone, companionMessages.phone);
         assert.equal(errors.email, companionMessages.ownEmail);
-        assert.equal(checkCompanion({ ...andrea, email: 'sin-arroba' }, { now }).errors.email, companionMessages.email);
+        assert.equal(
+            checkCompanion({ ...andrea, email: 'sin-arroba' }, { now }).errors.email,
+            companionMessages.email,
+        );
     });
 
     it('normalizes emails', () => {

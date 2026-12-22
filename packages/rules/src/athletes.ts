@@ -20,10 +20,19 @@ export const sexLabels: Record<Sex, string> = {
     undisclosed: 'Prefiero no decir',
 };
 
-export const isSex = (value: unknown): value is Sex => typeof value === 'string' && Object.hasOwn(sexLabels, value);
+export const isSex = (value: unknown): value is Sex =>
+    typeof value === 'string' && Object.hasOwn(sexLabels, value);
 
 /** Disciplinas de la visión del producto. La lista es abierta: «Otra» lleva su nombre. */
-export type AthleteDiscipline = 'running' | 'trail' | 'cycling' | 'swimming' | 'multisport' | 'fitness' | 'recreation' | 'other';
+export type AthleteDiscipline =
+    | 'running'
+    | 'trail'
+    | 'cycling'
+    | 'swimming'
+    | 'multisport'
+    | 'fitness'
+    | 'recreation'
+    | 'other';
 
 export const athleteDisciplineLabels: Record<AthleteDiscipline, string> = {
     running: 'Running y atletismo',
@@ -48,15 +57,30 @@ export const sportLevelLabels: Record<SportLevel, string> = {
     elite: 'Élite',
 };
 
-export const isSportLevel = (value: unknown): value is SportLevel => typeof value === 'string' && Object.hasOwn(sportLevelLabels, value);
+export const isSportLevel = (value: unknown): value is SportLevel =>
+    typeof value === 'string' && Object.hasOwn(sportLevelLabels, value);
 
 /** Tallas de polo: de niño (4 a 14) y de adulto (XS a XXL). */
-export const SHIRT_SIZES = ['4', '6', '8', '10', '12', '14', 'XS', 'S', 'M', 'L', 'XL', 'XXL'] as const;
+export const SHIRT_SIZES = [
+    '4',
+    '6',
+    '8',
+    '10',
+    '12',
+    '14',
+    'XS',
+    'S',
+    'M',
+    'L',
+    'XL',
+    'XXL',
+] as const;
 export type ShirtSize = (typeof SHIRT_SIZES)[number];
 
 export const shirtSizeLabel = (size: string) => (/^\d+$/.test(size) ? `Niño ${size}` : size);
 
-export const isShirtSize = (value: unknown): value is ShirtSize => typeof value === 'string' && (SHIRT_SIZES as readonly string[]).includes(value);
+export const isShirtSize = (value: unknown): value is ShirtSize =>
+    typeof value === 'string' && (SHIRT_SIZES as readonly string[]).includes(value);
 
 /** Regiones del Perú (24 departamentos y la Provincia Constitucional del Callao). */
 export const PERU_REGIONS = [
@@ -172,7 +196,10 @@ export const regionForCity = (city: string | null | undefined): PeruRegion | nul
     const direct = REGION_KEYS.get(key) ?? CITY_REGIONS[key];
     if (direct) return direct;
     // «Miraflores, Lima» o «Playa Asia - Cañete»: la primera parte reconocida, de más larga a más corta.
-    const pieces = city.split(/[,\-–/()]/).map(regionKey).filter(Boolean);
+    const pieces = city
+        .split(/[,\-–/()]/)
+        .map(regionKey)
+        .filter(Boolean);
     const found = [...pieces, ...parts]
         .map((piece) => REGION_KEYS.get(piece) ?? CITY_REGIONS[piece])
         .find((region) => region !== undefined);
@@ -182,7 +209,10 @@ export const regionForCity = (city: string | null | undefined): PeruRegion | nul
 export const BLOOD_TYPES = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'] as const;
 
 /** Edad cumplida en una fecha (en Lima); `null` si la fecha de nacimiento no es válida. */
-export const ageOn = (birthDate: string | null | undefined, at: Date | number | string): number | null => {
+export const ageOn = (
+    birthDate: string | null | undefined,
+    at: Date | number | string,
+): number | null => {
     if (!birthDate || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return null;
     const time = typeof at === 'number' ? at : new Date(at).getTime();
     if (!Number.isFinite(time)) return null;
@@ -219,13 +249,11 @@ export const isGuardianRelationship = (value: unknown): value is GuardianRelatio
 
 export const GUARDIAN_CONSENT_VERSION = '2026-12-20';
 
-export const guardianDeclarationText =
-    `Declaro que soy su madre, padre o tutor legal, o que tengo la autorización de ellos para registrarlo, y acepto que ${BRAND_NAME} trate los datos de esta persona menor de edad según la política de privacidad.`;
+export const guardianDeclarationText = `Declaro que soy su madre, padre o tutor legal, o que tengo la autorización de ellos para registrarlo, y acepto que ${BRAND_NAME} trate los datos de esta persona menor de edad según la política de privacidad.`;
 
 export const HEALTH_CONSENT_VERSION = '2026-12-20';
 
-export const healthConsentText =
-    `Autorizo a ${BRAND_NAME} a guardar estos datos de salud, que son sensibles, solo para que el organizador de un evento en el que esté inscrito los consulte en caso de emergencia. Puedo retirar esta autorización cuando quiera y los datos se borran.`;
+export const healthConsentText = `Autorizo a ${BRAND_NAME} a guardar estos datos de salud, que son sensibles, solo para que el organizador de un evento en el que esté inscrito los consulte en caso de emergencia. Puedo retirar esta autorización cuando quiera y los datos se borran.`;
 
 export const PARTICIPATION_AUTHORIZATION_VERSION = '2026-12-15';
 
@@ -236,8 +264,10 @@ export const participationAuthorizationText = (participantName: string, eventTit
 export const guardianMessages = {
     declaration: 'Marca la declaración del apoderado para agregar a esta persona.',
     relationship: 'Elige tu relación con esta persona.',
-    notMinor: 'Solo puedes agregar como persona a tu cargo a alguien menor de 18 años. Si ya es mayor de edad, puede crear su propia cuenta.',
-    documentTaken: 'Esa persona ya está registrada por otro apoderado. Pídele que te invite como apoderado.',
+    notMinor:
+        'Solo puedes agregar como persona a tu cargo a alguien menor de 18 años. Si ya es mayor de edad, puede crear su propia cuenta.',
+    documentTaken:
+        'Esa persona ya está registrada por otro apoderado. Pídele que te invite como apoderado.',
     onlyPrimaryRemoves: 'Solo el apoderado principal puede quitar a otro apoderado.',
     turnedAdult: 'Ya cumplió 18 años: puede tener su propia cuenta.',
 } as const;
@@ -318,7 +348,8 @@ export const athleteProfileMessages: Record<AthleteProfileField, string> & { adu
     firstName: 'Escribe los nombres (de 2 a 80 caracteres).',
     lastName: 'Escribe los apellidos (de 2 a 80 caracteres).',
     documentType: 'Elige el tipo de documento.',
-    documentNumber: 'Revisa el número: el DNI tiene 8 dígitos; el carné de extranjería, de 8 a 12 caracteres; el pasaporte, de 6 a 12.',
+    documentNumber:
+        'Revisa el número: el DNI tiene 8 dígitos; el carné de extranjería, de 8 a 12 caracteres; el pasaporte, de 6 a 12.',
     birthDate: 'Ingresa una fecha de nacimiento válida.',
     sex: 'Elige una opción: femenino, masculino o prefiero no decir.',
     phone: 'Ingresa un celular peruano de 9 dígitos o uno internacional con +.',
@@ -330,11 +361,15 @@ export const athleteProfileMessages: Record<AthleteProfileField, string> & { adu
     shirtSize: 'Elige una talla de polo de la lista.',
     shoeSize: 'Escribe la talla de zapatilla, por ejemplo 40 o 8.5.',
     emergencyName: 'Escribe el nombre del contacto de emergencia (de 2 a 120 caracteres).',
-    emergencyRelationship: 'Escribe el parentesco (hasta 40 caracteres), por ejemplo «madre» o «pareja».',
-    emergencyPhone: 'Ingresa el celular del contacto de emergencia: peruano de 9 dígitos o internacional con +.',
+    emergencyRelationship:
+        'Escribe el parentesco (hasta 40 caracteres), por ejemplo «madre» o «pareja».',
+    emergencyPhone:
+        'Ingresa el celular del contacto de emergencia: peruano de 9 dígitos o internacional con +.',
     disciplines: 'Elige cada disciplina y su nivel (hasta 8).',
-    personalBests: 'Revisa tus marcas: disciplina, distancia, tiempo (h:mm:ss) y una fecha pasada (hasta 20).',
-    adultOnly: 'Para tener tu propia cuenta necesitas 18 años o más. Un adulto puede agregarte como persona a su cargo.',
+    personalBests:
+        'Revisa tus marcas: disciplina, distancia, tiempo (h:mm:ss) y una fecha pasada (hasta 20).',
+    adultOnly:
+        'Para tener tu propia cuenta necesitas 18 años o más. Un adulto puede agregarte como persona a su cargo.',
 };
 
 export interface DisciplineValue {
@@ -392,7 +427,8 @@ const validDate = (value: string) => {
 /** `h:mm:ss`, `mm:ss` o `ss` → segundos; `null` si no es un tiempo válido (menos de 100 horas). */
 export const parseDuration = (value: string): number | null => {
     const parts = value.trim().split(':');
-    if (!parts.length || parts.length > 3 || parts.some((part) => !/^\d{1,2}$/.test(part))) return null;
+    if (!parts.length || parts.length > 3 || parts.some((part) => !/^\d{1,2}$/.test(part)))
+        return null;
     const numbers = parts.map(Number);
     if (numbers.slice(1).some((part) => part > 59)) return null;
     const seconds = numbers.reduce((total, part) => total * 60 + part, 0);
@@ -429,11 +465,17 @@ const randomId = () => Math.random().toString(36).slice(2, 12);
  * Valida y normaliza solo los campos enviados. Un campo opcional vacío se guarda como `null`
  * (para poder borrarlo); nombres, apellidos y fecha de nacimiento no se pueden vaciar.
  */
-export const checkAthleteProfile = (input: Partial<AthleteProfileInput>, options: CheckProfileOptions) => {
+export const checkAthleteProfile = (
+    input: Partial<AthleteProfileInput>,
+    options: CheckProfileOptions,
+) => {
     const errors: Partial<Record<AthleteProfileField, string>> = {};
     const values: AthleteProfileValues = {};
     const has = (field: AthleteProfileField) => input[field] !== undefined;
-    const optionalText = (field: 'province' | 'district' | 'club' | 'emergencyRelationship', max: number) => {
+    const optionalText = (
+        field: 'province' | 'district' | 'club' | 'emergencyRelationship',
+        max: number,
+    ) => {
         if (!has(field)) return;
         const raw = String(input[field] ?? '');
         if (!raw.trim()) values[field] = null;
@@ -469,12 +511,17 @@ export const checkAthleteProfile = (input: Partial<AthleteProfileInput>, options
     if (has('birthDate')) {
         const value = String(input.birthDate ?? '').trim();
         const time = Date.parse(`${value}T00:00:00Z`);
-        if (!validDate(value) || time >= options.now || time < options.now - 110 * 365.25 * 86_400_000) {
+        if (
+            !validDate(value) ||
+            time >= options.now ||
+            time < options.now - 110 * 365.25 * 86_400_000
+        ) {
             errors.birthDate = athleteProfileMessages.birthDate;
         } else {
             const minor = isMinorOn(value, options.now);
             if (options.kind === 'minor' && !minor) errors.birthDate = guardianMessages.notMinor;
-            else if (options.kind === 'adult' && minor) errors.birthDate = athleteProfileMessages.adultOnly;
+            else if (options.kind === 'adult' && minor)
+                errors.birthDate = athleteProfileMessages.adultOnly;
             else values.birthDate = value;
         }
     }
@@ -498,7 +545,10 @@ export const checkAthleteProfile = (input: Partial<AthleteProfileInput>, options
     }
 
     if (has('country')) {
-        const value = String(input.country ?? '').trim().toUpperCase() || 'PE';
+        const value =
+            String(input.country ?? '')
+                .trim()
+                .toUpperCase() || 'PE';
         if (/^[A-Z]{2}$/.test(value)) values.country = value;
         else errors.country = athleteProfileMessages.country;
     }
@@ -525,14 +575,18 @@ export const checkAthleteProfile = (input: Partial<AthleteProfileInput>, options
     }
 
     if (has('shirtSize')) {
-        const value = String(input.shirtSize ?? '').trim().toUpperCase();
+        const value = String(input.shirtSize ?? '')
+            .trim()
+            .toUpperCase();
         if (!value) values.shirtSize = null;
         else if (isShirtSize(value)) values.shirtSize = value;
         else errors.shirtSize = athleteProfileMessages.shirtSize;
     }
 
     if (has('shoeSize')) {
-        const value = String(input.shoeSize ?? '').trim().replace(',', '.');
+        const value = String(input.shoeSize ?? '')
+            .trim()
+            .replace(',', '.');
         if (!value) values.shoeSize = null;
         else if (/^\d{1,2}(\.5)?$/.test(value)) values.shoeSize = value;
         else errors.shoeSize = athleteProfileMessages.shoeSize;
@@ -545,11 +599,26 @@ export const checkAthleteProfile = (input: Partial<AthleteProfileInput>, options
             list !== null &&
             list.length <= 8 &&
             list.every((item) => {
-                if (!item || !isAthleteDiscipline(item.discipline) || !isSportLevel(item.level)) return false;
-                const name = item.discipline === 'other' ? textBetween(String(item.name ?? ''), 2, 40) : null;
+                if (!item || !isAthleteDiscipline(item.discipline) || !isSportLevel(item.level))
+                    return false;
+                const name =
+                    item.discipline === 'other'
+                        ? textBetween(String(item.name ?? ''), 2, 40)
+                        : null;
                 if (item.discipline === 'other' && !name) return false;
-                if (parsed.some((existing) => existing.discipline === item.discipline && existing.name === (name ?? undefined))) return false;
-                parsed.push({ discipline: item.discipline, level: item.level, ...(name ? { name } : {}) });
+                if (
+                    parsed.some(
+                        (existing) =>
+                            existing.discipline === item.discipline &&
+                            existing.name === (name ?? undefined),
+                    )
+                )
+                    return false;
+                parsed.push({
+                    discipline: item.discipline,
+                    level: item.level,
+                    ...(name ? { name } : {}),
+                });
                 return true;
             });
         if (ok) values.disciplines = parsed;
@@ -570,12 +639,25 @@ export const checkAthleteProfile = (input: Partial<AthleteProfileInput>, options
                 const seconds = parseDuration(String(item.time ?? ''));
                 const date = String(item.date ?? '').trim();
                 if (!distance || !seconds || !validDate(date) || date > today) return false;
-                const eventName = item.eventName?.trim() ? textBetween(item.eventName, 2, 120) : undefined;
+                const eventName = item.eventName?.trim()
+                    ? textBetween(item.eventName, 2, 120)
+                    : undefined;
                 if (eventName === null) return false;
                 const url = item.url?.trim() ? httpUrl(item.url) : undefined;
                 if (url === null) return false;
-                const id = typeof item.id === 'string' && /^[a-z0-9-]{4,40}$/i.test(item.id) ? item.id : newId();
-                parsed.push({ id, discipline: item.discipline, distance, seconds, date, ...(eventName ? { eventName } : {}), ...(url ? { url } : {}) });
+                const id =
+                    typeof item.id === 'string' && /^[a-z0-9-]{4,40}$/i.test(item.id)
+                        ? item.id
+                        : newId();
+                parsed.push({
+                    id,
+                    discipline: item.discipline,
+                    distance,
+                    seconds,
+                    date,
+                    ...(eventName ? { eventName } : {}),
+                    ...(url ? { url } : {}),
+                });
                 return true;
             });
         if (ok) values.personalBests = parsed;
@@ -620,7 +702,9 @@ export type HealthValues = Partial<Record<HealthField, string>>;
 export const checkHealth = (input: Partial<HealthInput>) => {
     const errors: Partial<Record<HealthField, string>> = {};
     const values: HealthValues = {};
-    const blood = String(input.bloodType ?? '').trim().toUpperCase();
+    const blood = String(input.bloodType ?? '')
+        .trim()
+        .toUpperCase();
     if (blood) {
         if ((BLOOD_TYPES as readonly string[]).includes(blood)) values.bloodType = blood;
         else errors.bloodType = healthMessages.bloodType;
@@ -654,7 +738,8 @@ export interface ProfileSnapshot {
     emergencyPhone?: string | null;
 }
 
-export type RegistrationRequirement = 'names' | 'document' | 'birthDate' | 'sex' | 'phone' | 'emergency';
+export type RegistrationRequirement =
+    'names' | 'document' | 'birthDate' | 'sex' | 'phone' | 'emergency';
 
 export const registrationRequirementLabels: Record<RegistrationRequirement, string> = {
     names: 'nombres y apellidos',
@@ -666,7 +751,10 @@ export const registrationRequirementLabels: Record<RegistrationRequirement, stri
 };
 
 /** Lo que falta en el perfil para poder inscribir a esa persona. El celular no se pide a un menor. */
-export const missingForRegistration = (profile: ProfileSnapshot, options: { minor: boolean }): RegistrationRequirement[] => {
+export const missingForRegistration = (
+    profile: ProfileSnapshot,
+    options: { minor: boolean },
+): RegistrationRequirement[] => {
     const missing: RegistrationRequirement[] = [];
     if (!profile.firstName || !profile.lastName) missing.push('names');
     if (!profile.documentType || !profile.documentNumber) missing.push('document');
@@ -716,11 +804,7 @@ export const publicParticipantName = (fullName: string, minor: boolean) => {
 // Quién puede participar en cada modalidad: edad y sexo al día del evento.
 // ---------------------------------------------------------------------------------------------
 
-const plain = (text: string) =>
-    text
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '');
+const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 const FEMALE = /\b(damas?|mujer(es)?|femenin[oa]s?|women|female|chicas)\b/;
 const MALE = /\b(varon(es)?|hombres?|masculin[oa]s?|caballeros?|men|male|chicos)\b/;
@@ -756,7 +840,8 @@ export const categoryRule = (category: string): CategoryRule => {
     if (under) rule.maxAge = Number(under[1]) - 1;
     const upTo = text.match(UP_TO);
     if (upTo) rule.maxAge = Number(upTo[1]);
-    if (rule.maxAge === undefined && rule.minAge === undefined && KIDS.test(text)) rule.maxAge = ADULT_AGE - 1;
+    if (rule.maxAge === undefined && rule.minAge === undefined && KIDS.test(text))
+        rule.maxAge = ADULT_AGE - 1;
     return rule;
 };
 
@@ -786,7 +871,8 @@ export const modalityAdmitsMinors = (modality: EligibilityModality) =>
     (modality.categories ?? []).some(categoryLooksMinor) ||
     (modality.name ? categoryLooksMinor(modality.name) : false);
 
-export type EligibilityRefusal = 'missing_birth_date' | 'too_young' | 'too_old' | 'minors_not_allowed' | 'no_category';
+export type EligibilityRefusal =
+    'missing_birth_date' | 'too_young' | 'too_old' | 'minors_not_allowed' | 'no_category';
 
 export const eligibilityMessages: Record<EligibilityRefusal, string> = {
     missing_birth_date: 'Falta la fecha de nacimiento para saber qué modalidades le corresponden.',
@@ -813,10 +899,13 @@ export const modalityEligibility = (
     const age = ageOn(person.birthDate, at);
     if (age === null) return { eligible: false, reason: 'missing_birth_date', age: null };
     const { minAge, maxAge } = modality;
-    if (minAge !== undefined && minAge !== null && age < minAge) return { eligible: false, reason: 'too_young', age };
-    if (maxAge !== undefined && maxAge !== null && age > maxAge) return { eligible: false, reason: 'too_old', age };
+    if (minAge !== undefined && minAge !== null && age < minAge)
+        return { eligible: false, reason: 'too_young', age };
+    if (maxAge !== undefined && maxAge !== null && age > maxAge)
+        return { eligible: false, reason: 'too_old', age };
     const minor = age < ADULT_AGE;
-    if (minor && !modalityAdmitsMinors(modality)) return { eligible: false, reason: 'minors_not_allowed', age };
+    if (minor && !modalityAdmitsMinors(modality))
+        return { eligible: false, reason: 'minors_not_allowed', age };
     const sex = isSex(person.sex) ? person.sex : null;
     const all = modality.categories ?? [];
     const categories = all.filter((category) => categoryFits(category, { age, sex }));
@@ -825,17 +914,33 @@ export const modalityEligibility = (
 };
 
 /** Edad mínima y máxima de una modalidad, como las escribe el organizador (vacías = sin límite). */
-export const modalityAgeProblem = (minAge: number | null | undefined, maxAge: number | null | undefined): string | null => {
-    const valid = (value: number | null | undefined) => value === undefined || value === null || (Number.isInteger(value) && value >= 0 && value <= 99);
-    if (!valid(minAge) || !valid(maxAge)) return 'La edad mínima y la máxima son números enteros de 0 a 99.';
-    if (minAge !== undefined && minAge !== null && maxAge !== undefined && maxAge !== null && minAge > maxAge) {
+export const modalityAgeProblem = (
+    minAge: number | null | undefined,
+    maxAge: number | null | undefined,
+): string | null => {
+    const valid = (value: number | null | undefined) =>
+        value === undefined ||
+        value === null ||
+        (Number.isInteger(value) && value >= 0 && value <= 99);
+    if (!valid(minAge) || !valid(maxAge))
+        return 'La edad mínima y la máxima son números enteros de 0 a 99.';
+    if (
+        minAge !== undefined &&
+        minAge !== null &&
+        maxAge !== undefined &&
+        maxAge !== null &&
+        minAge > maxAge
+    ) {
         return 'La edad mínima no puede ser mayor que la máxima.';
     }
     return null;
 };
 
 /** Texto corto de la edad de una modalidad: «De 6 a 12 años», «Desde 18 años». */
-export const modalityAgeLabel = (minAge: number | null | undefined, maxAge: number | null | undefined) => {
+export const modalityAgeLabel = (
+    minAge: number | null | undefined,
+    maxAge: number | null | undefined,
+) => {
     const min = minAge ?? null;
     const max = maxAge ?? null;
     if (min !== null && max !== null) return `De ${min} a ${max} años`;

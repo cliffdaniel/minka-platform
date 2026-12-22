@@ -50,7 +50,8 @@ export const sponsorMessages = {
     order: 'El orden debe incluir a todos los auspiciadores del evento, una vez cada uno.',
     notFound: 'Auspiciador no encontrado.',
     eventNotFound: 'Evento no encontrado.',
-    forbidden: 'Solo el organizador del evento o un super administrador gestionan sus auspiciadores.',
+    forbidden:
+        'Solo el organizador del evento o un super administrador gestionan sus auspiciadores.',
 } as const;
 
 /** The Spanish message of what is wrong with a sponsor name, or `null`. */
@@ -115,9 +116,10 @@ export const sortSponsors = <T extends SponsorLike>(sponsors: readonly T[]): T[]
 
 /** Sponsors grouped by tier in show order; tiers without sponsors are left out. */
 export const sponsorsByTier = <T extends SponsorLike>(sponsors: readonly T[]) =>
-    SPONSOR_TIERS.map((tier) => ({ tier, sponsors: sortSponsors(sponsors.filter((sponsor) => sponsor.tier === tier)) })).filter(
-        (group) => group.sponsors.length > 0,
-    );
+    SPONSOR_TIERS.map((tier) => ({
+        tier,
+        sponsors: sortSponsors(sponsors.filter((sponsor) => sponsor.tier === tier)),
+    })).filter((group) => group.sponsors.length > 0);
 
 /**
  * The key that tells two sponsors of different events apart: the name's letters and digits (any
@@ -134,12 +136,16 @@ export const sponsorKey = (name: string) => {
  * event first; a sponsor that appears in several keeps its highest tier and the entry of the most
  * recent event with that tier. The result is in show order.
  */
-export const uniqueSponsors = <T extends SponsorLike>(sponsors: readonly T[], limit = SPONSOR_MAX_PER_EVENT): T[] => {
+export const uniqueSponsors = <T extends SponsorLike>(
+    sponsors: readonly T[],
+    limit = SPONSOR_MAX_PER_EVENT,
+): T[] => {
     const best = new Map<string, { sponsor: T; seen: number }>();
     sponsors.forEach((sponsor, seen) => {
         const key = sponsorKey(sponsor.name);
         const kept = best.get(key);
-        if (!kept || tierRank(sponsor.tier) < tierRank(kept.sponsor.tier)) best.set(key, { sponsor, seen });
+        if (!kept || tierRank(sponsor.tier) < tierRank(kept.sponsor.tier))
+            best.set(key, { sponsor, seen });
     });
     return [...best.values()]
         .sort((a, b) => tierRank(a.sponsor.tier) - tierRank(b.sponsor.tier) || a.seen - b.seen)
@@ -148,4 +154,5 @@ export const uniqueSponsors = <T extends SponsorLike>(sponsors: readonly T[], li
 };
 
 /** The link text of a sponsor for screen readers: it opens in a new tab. */
-export const sponsorLinkLabel = (name: string) => `${name} (auspiciador, se abre en una pestaña nueva)`;
+export const sponsorLinkLabel = (name: string) =>
+    `${name} (auspiciador, se abre en una pestaña nueva)`;

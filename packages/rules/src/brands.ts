@@ -54,16 +54,63 @@ export const isBrandAccent = (value: unknown): value is BrandAccent =>
  * subdomains (block G) use the same list, so a brand can never shadow `api.<domain>` or similar.
  */
 export const RESERVED_BRAND_SLUGS: readonly string[] = [
-    'www', 'api', 'admin', 'app', 'beta', 'mail', 'email', 'smtp', 'static', 'media', 'img', 'images',
-    'marcas', 'marca', 'eventos', 'evento', 'organizadores', 'circuitos', 'deportistas', 'fotografos',
-    'dashboard', 'panel', 'cdn', 'assets', 'files', 'staging', 'stage', 'dev', 'test', 'demo', 'preview',
-    'help', 'ayuda', 'soporte', 'support', 'status', 'docs', 'blog', 'login', 'auth', 'cuenta', 'runkay',
-    'manage', 'nueva', 'nuevo', 'health', 'ftp', 'ns1', 'ns2',
+    'www',
+    'api',
+    'admin',
+    'app',
+    'beta',
+    'mail',
+    'email',
+    'smtp',
+    'static',
+    'media',
+    'img',
+    'images',
+    'marcas',
+    'marca',
+    'eventos',
+    'evento',
+    'organizadores',
+    'circuitos',
+    'deportistas',
+    'fotografos',
+    'dashboard',
+    'panel',
+    'cdn',
+    'assets',
+    'files',
+    'staging',
+    'stage',
+    'dev',
+    'test',
+    'demo',
+    'preview',
+    'help',
+    'ayuda',
+    'soporte',
+    'support',
+    'status',
+    'docs',
+    'blog',
+    'login',
+    'auth',
+    'cuenta',
+    'runkay',
+    'manage',
+    'nueva',
+    'nuevo',
+    'health',
+    'ftp',
+    'ns1',
+    'ns2',
 ];
 
-export const isReservedBrandSlug = (slug: string) => RESERVED_BRAND_SLUGS.includes(slug.toLowerCase());
+export const isReservedBrandSlug = (slug: string) =>
+    RESERVED_BRAND_SLUGS.includes(slug.toLowerCase());
 
-const SLUG_PATTERN = new RegExp(`^[a-z0-9](?:[a-z0-9-]{${BRAND_SLUG_MIN - 2},${BRAND_SLUG_MAX - 2}})[a-z0-9]$`);
+const SLUG_PATTERN = new RegExp(
+    `^[a-z0-9](?:[a-z0-9-]{${BRAND_SLUG_MIN - 2},${BRAND_SLUG_MAX - 2}})[a-z0-9]$`,
+);
 
 export const brandMessages = {
     name: `Escribe el nombre de la marca (hasta ${BRAND_NAME_MAX} caracteres).`,
@@ -123,7 +170,9 @@ const BRAND_SLUG_SUFFIX_ROOM = 4;
  * for a «-N» suffix), to look up the slugs already taken in one query.
  */
 export const brandSlugPrefix = (name: string) =>
-    brandSlugBase(name).slice(0, BRAND_SLUG_MAX - BRAND_SLUG_SUFFIX_ROOM).replace(/-+$/g, '');
+    brandSlugBase(name)
+        .slice(0, BRAND_SLUG_MAX - BRAND_SLUG_SUFFIX_ROOM)
+        .replace(/-+$/g, '');
 
 export const uniqueBrandSlug = (name: string, taken: ReadonlySet<string>) => {
     const base = brandSlugBase(name);

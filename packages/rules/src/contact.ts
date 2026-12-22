@@ -11,7 +11,10 @@ const rucPrefixes = ['10', '15', '16', '17', '20'];
 /** RUC de SUNAT: exactamente 11 dígitos, prefijo válido y dígito verificador (módulo 11). */
 export const isValidRuc = (value: string) => {
     if (!/^\d{11}$/.test(value) || !rucPrefixes.includes(value.slice(0, 2))) return false;
-    const sum = rucWeights.reduce((total, weight, index) => total + weight * Number(value[index]), 0);
+    const sum = rucWeights.reduce(
+        (total, weight, index) => total + weight * Number(value[index]),
+        0,
+    );
     return (11 - (sum % 11)) % 10 === Number(value[10]);
 };
 
@@ -88,7 +91,9 @@ const withoutPrefix = (host: string) => host.toLowerCase().replace(/^(www|m)\./,
 
 /** Lo escrito es un enlace si trae protocolo, una barra o empieza con el dominio de una red. */
 const looksLikeLink = (input: string) =>
-    /^https?:\/\//i.test(input) || input.includes('/') || allHosts.includes(withoutPrefix(input.split(/[?#]/)[0]));
+    /^https?:\/\//i.test(input) ||
+    input.includes('/') ||
+    allHosts.includes(withoutPrefix(input.split(/[?#]/)[0]));
 
 /** `decodeURIComponent` sin excepciones: un escape mal formado da `null`. */
 const decode = (text: string) => {
@@ -147,4 +152,6 @@ export const normalizeContactField = (field: ContactField, value: string) => {
 
 /** Mensaje de error del campo, o cadena vacía si está bien o vacío (todos son opcionales). */
 export const contactFieldError = (field: ContactField, value: string) =>
-    !value.trim() || normalizeContactField(field, value) !== null ? '' : contactErrorMessages[field];
+    !value.trim() || normalizeContactField(field, value) !== null
+        ? ''
+        : contactErrorMessages[field];

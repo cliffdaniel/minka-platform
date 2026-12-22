@@ -41,12 +41,22 @@ export interface DashboardAccount {
 
 const day = 86_400_000;
 const limaYear = (time: number) =>
-    Number(new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'America/Lima' }).format(time));
+    Number(
+        new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'America/Lima' }).format(time),
+    );
 const limaMonth = (time: number) =>
-    new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', timeZone: 'America/Lima' }).format(time);
+    new Intl.DateTimeFormat('en-CA', {
+        year: 'numeric',
+        month: '2-digit',
+        timeZone: 'America/Lima',
+    }).format(time);
 
 /** ¿El evento cae en el periodo? «30» = empieza entre hoy y dentro de 30 días; «ano» = este año (hora de Perú). */
-export const inPeriod = (event: Pick<DashboardEvent, 'date'>, period: DashboardPeriod, now: number) => {
+export const inPeriod = (
+    event: Pick<DashboardEvent, 'date'>,
+    period: DashboardPeriod,
+    now: number,
+) => {
     const start = Date.parse(event.date);
     if (period === '30') return start >= now - day && start <= now + 30 * day;
     if (period === 'ano') return limaYear(start) === limaYear(now);
@@ -54,8 +64,14 @@ export const inPeriod = (event: Pick<DashboardEvent, 'date'>, period: DashboardP
 };
 
 /** Primer inicio por delante entre el del evento y los de sus modalidades; `Infinity` si no queda ninguno. */
-export const nextScheduledStart = (event: Pick<DashboardEvent, 'date' | 'modalities'>, now: number) => {
-    const dates = [event.date, ...(event.modalities ?? []).map((modality) => modality.date ?? event.date)];
+export const nextScheduledStart = (
+    event: Pick<DashboardEvent, 'date' | 'modalities'>,
+    now: number,
+) => {
+    const dates = [
+        event.date,
+        ...(event.modalities ?? []).map((modality) => modality.date ?? event.date),
+    ];
     const upcoming = dates.map(Date.parse).filter((date) => date >= now);
     return Math.min(...upcoming);
 };
@@ -90,14 +106,26 @@ export const breakdown = <T>(
     const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
     const sorted = [...counts.entries()]
         .sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0], 'es'))
-        .map(([id, count]) => ({ id, label: labelOf(id), count, percent: total ? (count / total) * 100 : 0 }));
+        .map(([id, count]) => ({
+            id,
+            label: labelOf(id),
+            count,
+            percent: total ? (count / total) * 100 : 0,
+        }));
     if (!limit || sorted.length <= limit) return sorted;
     const rest = sorted.slice(limit - 1).reduce((sum, item) => sum + item.count, 0);
-    return [...sorted.slice(0, limit - 1), { id: 'otros', label: 'Otros', count: rest, percent: total ? (rest / total) * 100 : 0 }];
+    return [
+        ...sorted.slice(0, limit - 1),
+        { id: 'otros', label: 'Otros', count: rest, percent: total ? (rest / total) * 100 : 0 },
+    ];
 };
 
 /** Eventos por mes en los próximos `months` meses (incluido el actual), con todos los meses aunque estén vacíos. */
-export const eventsByMonth = (events: readonly Pick<DashboardEvent, 'date'>[], now: number, months = 3): Breakdown[] => {
+export const eventsByMonth = (
+    events: readonly Pick<DashboardEvent, 'date'>[],
+    now: number,
+    months = 3,
+): Breakdown[] => {
     // Los meses salen del mes de Lima de `now`, no del mes UTC: de 19:00 a 24:00 en Lima ya es el día siguiente en UTC.
     const [year, month] = limaMonth(now).split('-').map(Number);
     const keys = Array.from({ length: months }, (_, index) => {
@@ -105,9 +133,15 @@ export const eventsByMonth = (events: readonly Pick<DashboardEvent, 'date'>[], n
         const keyYear = year + Math.floor(offset / 12);
         return `${keyYear}-${String((offset % 12) + 1).padStart(2, '0')}`;
     });
-    const counts = keys.map((key) => events.filter((event) => limaMonth(Date.parse(event.date)) === key).length);
+    const counts = keys.map(
+        (key) => events.filter((event) => limaMonth(Date.parse(event.date)) === key).length,
+    );
     const total = counts.reduce((sum, count) => sum + count, 0);
-    const monthName = new Intl.DateTimeFormat('es-PE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const monthName = new Intl.DateTimeFormat('es-PE', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+    });
     return keys.map((key, index) => {
         const label = monthName.format(new Date(`${key}-15T12:00:00Z`));
         return {
@@ -145,11 +179,15 @@ export const eventActivity = (events: readonly DashboardEvent[], verb: string): 
             id: `event-${event.id}`,
             at: event.createdAt as string,
             title: `${verb} «${event.title}»`,
-            description: [event.city, event.organizer?.name].filter(Boolean).join(' · ') || undefined,
+            description:
+                [event.city, event.organizer?.name].filter(Boolean).join(' · ') || undefined,
             kind: 'event' as const,
         }));
 
-export const accountActivity = <A extends DashboardAccount>(users: readonly A[], roleLabel: (role: A['role']) => string): ActivityEntry[] =>
+export const accountActivity = <A extends DashboardAccount>(
+    users: readonly A[],
+    roleLabel: (role: A['role']) => string,
+): ActivityEntry[] =>
     users
         .filter((user) => user.createdAt)
         .map((user) => ({
@@ -161,7 +199,10 @@ export const accountActivity = <A extends DashboardAccount>(users: readonly A[],
         }));
 
 /** Ventana de un periodo en milisegundos: `[from, to)`. */
-interface Window { from: number; to: number }
+interface Window {
+    from: number;
+    to: number;
+}
 
 const limaYearWindow = (year: number): Window => ({
     // Lima es UTC−5 todo el año (sin horario de verano).
@@ -174,8 +215,15 @@ const limaYearWindow = (year: number): Window => ({
  * 30 días (como `inPeriod`) contra los 31 días previos; «ano» = este año contra el pasado; «todo»
  * no tiene periodo anterior.
  */
-export const periodWindows = (period: DashboardPeriod, now: number): { current: Window | null; previous: Window | null } => {
-    if (period === '30') return { current: { from: now - day, to: now + 30 * day + 1 }, previous: { from: now - 32 * day, to: now - day } };
+export const periodWindows = (
+    period: DashboardPeriod,
+    now: number,
+): { current: Window | null; previous: Window | null } => {
+    if (period === '30')
+        return {
+            current: { from: now - day, to: now + 30 * day + 1 },
+            previous: { from: now - 32 * day, to: now - day },
+        };
     if (period === 'ano') {
         const year = limaYear(now);
         return { current: limaYearWindow(year), previous: limaYearWindow(year - 1) };
@@ -201,19 +249,32 @@ export interface DashboardStats {
     cities: StatValue;
 }
 
-const organizerKey = (event: Pick<DashboardEvent, 'organizerId' | 'organizer'>) => event.organizer?.id ?? event.organizerId ?? event.organizer?.name;
-const distinct = (values: (string | undefined)[]) => new Set(values.map((value) => value?.trim().toLocaleLowerCase('es')).filter(Boolean)).size;
+const organizerKey = (event: Pick<DashboardEvent, 'organizerId' | 'organizer'>) =>
+    event.organizer?.id ?? event.organizerId ?? event.organizer?.name;
+const distinct = (values: (string | undefined)[]) =>
+    new Set(values.map((value) => value?.trim().toLocaleLowerCase('es')).filter(Boolean)).size;
 
 /** Eventos, organizadores con eventos y ciudades con eventos en el periodo y en el anterior. Los cancelados no cuentan. */
-export const dashboardStats = (events: readonly DashboardEvent[], period: DashboardPeriod, now: number): DashboardStats => {
+export const dashboardStats = (
+    events: readonly DashboardEvent[],
+    period: DashboardPeriod,
+    now: number,
+): DashboardStats => {
     const windows = periodWindows(period, now);
     const measure = (window: Window | null) => {
         const scoped = events.filter((event) => !isCancelledEvent(event)).filter(within(window));
-        return { events: scoped.length, organizers: distinct(scoped.map(organizerKey)), cities: distinct(scoped.map((event) => event.city)) };
+        return {
+            events: scoped.length,
+            organizers: distinct(scoped.map(organizerKey)),
+            cities: distinct(scoped.map((event) => event.city)),
+        };
     };
     const current = measure(windows.current);
     const previous = windows.previous ? measure(windows.previous) : null;
-    const value = (key: keyof typeof current): StatValue => ({ current: current[key], previous: previous ? previous[key] : null });
+    const value = (key: keyof typeof current): StatValue => ({
+        current: current[key],
+        previous: previous ? previous[key] : null,
+    });
     return { events: value('events'), organizers: value('organizers'), cities: value('cities') };
 };
 

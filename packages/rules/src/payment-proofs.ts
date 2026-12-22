@@ -63,7 +63,10 @@ export const PAYMENT_PROOF_MANUAL_LABEL = 'Revisar a mano';
 export const PAYMENT_PROOF_READING_LABEL = 'Leyendo la captura…';
 
 /** La etiqueta de una orden con captura, según su lectura. */
-export const paymentProofCheckLabel = (check: PaymentProofCheck | null, readAt: string | Date | null) => {
+export const paymentProofCheckLabel = (
+    check: PaymentProofCheck | null,
+    readAt: string | Date | null,
+) => {
     if (check) return paymentProofCheckLabels[check];
     return readAt ? PAYMENT_PROOF_MANUAL_LABEL : PAYMENT_PROOF_READING_LABEL;
 };
@@ -72,7 +75,8 @@ export const isPaymentProofCheck = (value: unknown): value is PaymentProofCheck 
     value === 'coincide' || value === 'revisar' || value === 'ilegible';
 
 /** Lo que se le recuerda siempre a quien confirma. */
-export const SECURITY_CODE_HINT = 'Compáralo con la notificación de tu Yape. Si es el mismo, el pago es real.';
+export const SECURITY_CODE_HINT =
+    'Compáralo con la notificación de tu Yape. Si es el mismo, el pago es real.';
 
 /** El paso de más que pide una orden que no coincide (o no se pudo leer) antes de confirmarla. */
 export const PAYMENT_PROOF_DOUBLE_CHECK = 'Ya lo comprobé en mi Yape';
@@ -81,7 +85,8 @@ export const PAYMENT_PROOF_DOUBLE_CHECK = 'Ya lo comprobé en mi Yape';
 export const PAYMENT_PROOF_MAX_DELAY_HOURS = 72;
 
 /** ¿Confirmar pide el paso de más? Sí si no coincide, si no se leyó o si la lectura no terminó. */
-export const needsDoubleCheck = (check: PaymentProofCheck | null | undefined) => check !== 'coincide';
+export const needsDoubleCheck = (check: PaymentProofCheck | null | undefined) =>
+    check !== 'coincide';
 
 // ── Lectura del texto ──────────────────────────────────────────────────────────────────────────
 
@@ -100,17 +105,35 @@ export const parseSolesText = (text: string): number | null => {
     if (!/^\d[\d.,]*$/.test(value)) return null;
     const lastSeparator = Math.max(value.lastIndexOf('.'), value.lastIndexOf(','));
     let normalized: string;
-    if (lastSeparator >= 0 && value.length - lastSeparator - 1 <= 2 && value.length - lastSeparator - 1 > 0) {
+    if (
+        lastSeparator >= 0 &&
+        value.length - lastSeparator - 1 <= 2 &&
+        value.length - lastSeparator - 1 > 0
+    ) {
         normalized = `${value.slice(0, lastSeparator).replace(/[.,]/g, '')}.${value.slice(lastSeparator + 1)}`;
     } else {
         normalized = value.replace(/[.,]/g, '');
     }
     const amount = Number(normalized);
-    return Number.isFinite(amount) && amount > 0 && amount < 1_000_000 ? Math.round(amount * 100) / 100 : null;
+    return Number.isFinite(amount) && amount > 0 && amount < 1_000_000
+        ? Math.round(amount * 100) / 100
+        : null;
 };
 
 const months: Record<string, number> = {
-    ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, set: 8, sep: 8, oct: 9, nov: 10, dic: 11,
+    ene: 0,
+    feb: 1,
+    mar: 2,
+    abr: 3,
+    may: 4,
+    jun: 5,
+    jul: 6,
+    ago: 7,
+    set: 8,
+    sep: 8,
+    oct: 9,
+    nov: 10,
+    dic: 11,
 };
 
 /** La hora de Lima (UTC−5, sin horario de verano) como instante; `null` si la fecha no existe. */
@@ -130,7 +153,10 @@ const to24h = (hours: number, meridiem: string | undefined) => {
 
 const parseDate = (text: string): Date | null => {
     const time = /(\d{1,2})\s*[:.]\s*(\d{2})\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/.exec(text);
-    const named = /(\d{1,2})\s*(?:de\s+)?(ene|feb|mar|abr|may|jun|jul|ago|set|sep|oct|nov|dic)[a-z]*\.?\s*(?:de\s+)?(\d{4})/.exec(text);
+    const named =
+        /(\d{1,2})\s*(?:de\s+)?(ene|feb|mar|abr|may|jun|jul|ago|set|sep|oct|nov|dic)[a-z]*\.?\s*(?:de\s+)?(\d{4})/.exec(
+            text,
+        );
     const numeric = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(text);
     let year: number;
     let month: number;
@@ -154,8 +180,24 @@ const parseDate = (text: string): Date | null => {
 
 /** Etiquetas de la pantalla de Yape que no son el nombre del destinatario. */
 const labelWords = [
-    'yapeaste', 'yapeo', 'pago exitoso', 'pagaste', 'codigo de seguridad', 'datos de la transaccion', 'nro', 'numero',
-    'destino', 'operacion', 'celular', 'compartir', 'yape', 'plin', 'enviado', 'mensaje', 'comprobante', 'constancia',
+    'yapeaste',
+    'yapeo',
+    'pago exitoso',
+    'pagaste',
+    'codigo de seguridad',
+    'datos de la transaccion',
+    'nro',
+    'numero',
+    'destino',
+    'operacion',
+    'celular',
+    'compartir',
+    'yape',
+    'plin',
+    'enviado',
+    'mensaje',
+    'comprobante',
+    'constancia',
 ];
 
 const looksLikeName = (line: string) => {
@@ -227,7 +269,12 @@ export const parseYapeProof = (text: string): PaymentProofReading => {
     // Destinatario: la primera línea con forma de nombre después del monto (o antes, si no hay monto).
     const start = amountLine >= 0 ? amountLine + 1 : 0;
     const recipientLine = lines.slice(start).find(looksLikeName) ?? null;
-    const recipient = recipientLine ? recipientLine.replace(/\s+/g, ' ').replace(/(\.\.\.|…)$/, '').trim() : null;
+    const recipient = recipientLine
+        ? recipientLine
+              .replace(/\s+/g, ' ')
+              .replace(/(\.\.\.|…)$/, '')
+              .trim()
+        : null;
 
     return { amount, paidAt, recipient, operationNumber, securityCode };
 };
@@ -293,19 +340,28 @@ export const checkPaymentProof = (
     const reasons = new Set<PaymentProofReason>();
     if (expected.imageReused) reasons.add('image_reused');
     if (expected.operationReused) reasons.add('operation_reused');
-    const nothingRead = reading.amount === null && reading.securityCode === null && reading.operationNumber === null;
-    if (nothingRead) return { check: 'ilegible', reasons: reasonOrder.filter((reason) => reasons.has(reason)) };
+    const nothingRead =
+        reading.amount === null &&
+        reading.securityCode === null &&
+        reading.operationNumber === null;
+    if (nothingRead)
+        return { check: 'ilegible', reasons: reasonOrder.filter((reason) => reasons.has(reason)) };
 
     if (reading.amount === null) reasons.add('amount_unread');
-    else if (Math.round(reading.amount * 100) !== Math.round(expected.total * 100)) reasons.add('amount_mismatch');
+    else if (Math.round(reading.amount * 100) !== Math.round(expected.total * 100))
+        reasons.add('amount_mismatch');
     if (!reading.recipient || !expected.holder) reasons.add('recipient_unread');
-    else if (!recipientMatches(reading.recipient, expected.holder)) reasons.add('recipient_mismatch');
+    else if (!recipientMatches(reading.recipient, expected.holder))
+        reasons.add('recipient_mismatch');
     if (!reading.paidAt) reasons.add('date_unread');
     else {
         // Yape muestra la hora al minuto: un pago en el mismo minuto de la orden no es «anterior».
         const created = expected.orderCreatedAt.getTime();
         const paid = reading.paidAt.getTime();
-        if (paid + 60_000 <= created || paid > created + PAYMENT_PROOF_MAX_DELAY_HOURS * 3_600_000) {
+        if (
+            paid + 60_000 <= created ||
+            paid > created + PAYMENT_PROOF_MAX_DELAY_HOURS * 3_600_000
+        ) {
             reasons.add('date_out_of_range');
         }
     }

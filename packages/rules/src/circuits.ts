@@ -43,7 +43,8 @@ export const circuitStageStatus = (date: Date | string, now: Date): CircuitStage
     new Date(date).getTime() < now.getTime() ? 'done' : 'upcoming';
 
 /** «Fecha 2 de Perú Trail Series 2025-2026». */
-export const circuitStageLabel = (number: number, circuitName: string) => `Fecha ${number} de ${circuitName}`;
+export const circuitStageLabel = (number: number, circuitName: string) =>
+    `Fecha ${number} de ${circuitName}`;
 
 export const CIRCUIT_EMPTY_STANDINGS = 'Aún no hay resultados oficiales cargados';
 
@@ -67,7 +68,8 @@ export const circuitMessages = {
     pointsTable: `La tabla de puntos son números enteros de 1 a ${CIRCUIT_POINTS_MAX}, de mayor a menor y separados por comas (hasta ${CIRCUIT_POINTS_TABLE_MAX}).`,
     bestStages: `Las mejores fechas que cuentan es un número entero de 1 a ${CIRCUIT_MAX_STAGES}; déjalo vacío para contar todas.`,
     minStages: `El mínimo de fechas para aparecer es un número entero de 1 a ${CIRCUIT_MAX_STAGES}.`,
-    rulesAfterPublishing: 'El circuito ya está publicado: al guardar, la clasificación se vuelve a calcular con las reglas nuevas.',
+    rulesAfterPublishing:
+        'El circuito ya está publicado: al guardar, la clasificación se vuelve a calcular con las reglas nuevas.',
     deletePublished: 'Para eliminar el circuito, primero despublícalo.',
     firstStageNumber: `El número de la primera fecha en ${BRAND_NAME} es un número entero de 1 a ${CIRCUIT_MAX_STAGES}.`,
 } as const;
@@ -91,13 +93,17 @@ export const CIRCUIT_DEFAULT_RULES: CircuitRules = {
 };
 
 /** Points for a place: the table, then 2 less per place after its last value, at least 1. */
-export const circuitPoints = (position: number, table: readonly number[] = CIRCUIT_DEFAULT_POINTS): number => {
+export const circuitPoints = (
+    position: number,
+    table: readonly number[] = CIRCUIT_DEFAULT_POINTS,
+): number => {
     if (!Number.isInteger(position) || position < 1 || !table.length) return 0;
     if (position <= table.length) return table[position - 1];
     return Math.max(1, table[table.length - 1] - CIRCUIT_POINTS_STEP * (position - table.length));
 };
 
-const isWhole = (value: number, min: number, max: number) => Number.isInteger(value) && value >= min && value <= max;
+const isWhole = (value: number, min: number, max: number) =>
+    Number.isInteger(value) && value >= min && value <= max;
 
 /**
  * The points table from a list or a text like «100, 90, 80»: whole numbers from 1 to 1000, from
@@ -114,15 +120,29 @@ export const parseCircuitPointsTable = (value: unknown): number[] | null | 'inva
     } else return 'invalid';
     if (!items.length) return null;
     if (items.length > CIRCUIT_POINTS_TABLE_MAX) return 'invalid';
-    const numbers = items.map((item) => (typeof item === 'string' && /^\d+$/.test(item) ? Number(item) : item));
-    if (!numbers.every((item): item is number => typeof item === 'number' && isWhole(item, 1, CIRCUIT_POINTS_MAX))) return 'invalid';
-    return numbers.every((item, index) => index === 0 || item <= numbers[index - 1]) ? numbers : 'invalid';
+    const numbers = items.map((item) =>
+        typeof item === 'string' && /^\d+$/.test(item) ? Number(item) : item,
+    );
+    if (
+        !numbers.every(
+            (item): item is number =>
+                typeof item === 'number' && isWhole(item, 1, CIRCUIT_POINTS_MAX),
+        )
+    )
+        return 'invalid';
+    return numbers.every((item, index) => index === 0 || item <= numbers[index - 1])
+        ? numbers
+        : 'invalid';
 };
 
 const parseCount = (value: unknown): number | null | 'invalid' => {
-    if (value === null || value === undefined || (typeof value === 'string' && !value.trim())) return null;
-    const number = typeof value === 'string' && /^\d+$/.test(value.trim()) ? Number(value.trim()) : value;
-    return typeof number === 'number' && isWhole(number, 1, CIRCUIT_MAX_STAGES) ? number : 'invalid';
+    if (value === null || value === undefined || (typeof value === 'string' && !value.trim()))
+        return null;
+    const number =
+        typeof value === 'string' && /^\d+$/.test(value.trim()) ? Number(value.trim()) : value;
+    return typeof number === 'number' && isWhole(number, 1, CIRCUIT_MAX_STAGES)
+        ? number
+        : 'invalid';
 };
 
 /**
@@ -149,11 +169,13 @@ export const parseCircuitRules = (
     const rules: CircuitRules = { ...current };
     if (input.pointsTable !== undefined) {
         const table = parseCircuitPointsTable(input.pointsTable);
-        if (table === 'invalid') return { error: circuitMessages.pointsTable, field: 'pointsTable' };
+        if (table === 'invalid')
+            return { error: circuitMessages.pointsTable, field: 'pointsTable' };
         rules.pointsTable = table;
     }
     if (input.doubleFinal !== undefined) {
-        if (typeof input.doubleFinal !== 'boolean') return { error: 'Indica si la final vale doble.', field: 'doubleFinal' };
+        if (typeof input.doubleFinal !== 'boolean')
+            return { error: 'Indica si la final vale doble.', field: 'doubleFinal' };
         rules.doubleFinal = input.doubleFinal;
     }
     if (input.bestStages !== undefined) {
@@ -163,7 +185,8 @@ export const parseCircuitRules = (
     }
     if (input.minStages !== undefined) {
         const min = parseCount(input.minStages);
-        if (min === 'invalid' || min === null) return { error: circuitMessages.minStages, field: 'minStages' };
+        if (min === 'invalid' || min === null)
+            return { error: circuitMessages.minStages, field: 'minStages' };
         rules.minStages = min;
     }
     return { rules };
@@ -174,7 +197,9 @@ export const circuitPointsTable = (rules: Pick<CircuitRules, 'pointsTable'>): re
     rules.pointsTable?.length ? rules.pointsTable : CIRCUIT_DEFAULT_POINTS;
 
 const listText = (items: readonly (string | number)[]) =>
-    items.length > 1 ? `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}` : String(items[0] ?? '');
+    items.length > 1
+        ? `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`
+        : String(items[0] ?? '');
 
 /** «Cómo se calculan los puntos»: short lines in Spanish for the public page and the organizer. */
 export const circuitPointsSummary = (rules: CircuitRules, hasFinal: boolean): string[] => {
@@ -183,8 +208,14 @@ export const circuitPointsSummary = (rules: CircuitRules, hasFinal: boolean): st
     return [
         `En cada grupo, el 1.º suma ${table[0]} puntos${table.length > 1 ? `; del 1.º al ${table.length}.º: ${listText(table)}` : ''}. Desde el ${table.length + 1}.º, ${CIRCUIT_POINTS_STEP} puntos menos por puesto${last > 1 ? ', con un mínimo de 1 punto para quien termina' : ''}.`,
         ...(hasFinal && rules.doubleFinal ? ['La fecha final vale el doble.'] : []),
-        rules.bestStages ? `Solo cuentan las ${rules.bestStages === 1 ? 'mejor fecha' : `${rules.bestStages} mejores fechas`} de cada deportista.` : 'Cuentan todas las fechas.',
-        ...(rules.minStages > 1 ? [`Para aparecer en la clasificación hay que correr al menos ${rules.minStages} fechas.`] : []),
+        rules.bestStages
+            ? `Solo cuentan las ${rules.bestStages === 1 ? 'mejor fecha' : `${rules.bestStages} mejores fechas`} de cada deportista.`
+            : 'Cuentan todas las fechas.',
+        ...(rules.minStages > 1
+            ? [
+                  `Para aparecer en la clasificación hay que correr al menos ${rules.minStages} fechas.`,
+              ]
+            : []),
         'Solo cuentan los resultados oficiales; los tiempos registrados por los propios deportistas no suman.',
         'Empates: gana quien tiene más victorias de fecha, luego el mejor puesto en la final y luego el mejor resultado en una fecha.',
         `Los menores de edad y quienes no están inscritos en ${BRAND_NAME} aparecen con sus iniciales.`,
@@ -192,7 +223,8 @@ export const circuitPointsSummary = (rules: CircuitRules, hasFinal: boolean): st
 };
 
 /** Category as compared in the mapping: without accents, case or extra spaces; `''` for the general ranking. */
-export const circuitCategoryKey = (category: string | null | undefined) => normalizeText(category ?? '').replace(/\s+/g, ' ');
+export const circuitCategoryKey = (category: string | null | undefined) =>
+    normalizeText(category ?? '').replace(/\s+/g, ' ');
 
 /** «24K · General», the label suggested for a modality and category. */
 export const circuitGroupLabel = (modalityName: string, category: string | null) =>
@@ -260,12 +292,16 @@ export interface CircuitStageEntry {
  * Places within a group of one stage: by the official position (by time when it is missing), or
  * only by time when several modalities of the stage feed the same group.
  */
-export const rankCircuitEntries = <Entry extends CircuitStageEntry>(entries: readonly Entry[], byTime = false) =>
+export const rankCircuitEntries = <Entry extends CircuitStageEntry>(
+    entries: readonly Entry[],
+    byTime = false,
+) =>
     [...entries]
         .sort((a, b) =>
             byTime
                 ? a.timeMs - b.timeMs
-                : (a.position ?? Number.MAX_SAFE_INTEGER) - (b.position ?? Number.MAX_SAFE_INTEGER) || a.timeMs - b.timeMs,
+                : (a.position ?? Number.MAX_SAFE_INTEGER) -
+                      (b.position ?? Number.MAX_SAFE_INTEGER) || a.timeMs - b.timeMs,
         )
         .map((entry, index) => ({ ...entry, rank: index + 1 }));
 
@@ -317,17 +353,31 @@ export const circuitStandings = (
     const finalStage = [...stages].reverse().find((stage) => stage.final);
     const people = new Map<string, { name: string; positions: Map<string, number> }>();
     results.forEach((result) => {
-        if (!stageIds.has(result.stageId) || !Number.isInteger(result.position) || result.position < 1) return;
-        const person = people.get(result.personKey) ?? { name: result.name, positions: new Map<string, number>() };
+        if (
+            !stageIds.has(result.stageId) ||
+            !Number.isInteger(result.position) ||
+            result.position < 1
+        )
+            return;
+        const person = people.get(result.personKey) ?? {
+            name: result.name,
+            positions: new Map<string, number>(),
+        };
         const current = person.positions.get(result.stageId);
-        if (current === undefined || result.position < current) person.positions.set(result.stageId, result.position);
+        if (current === undefined || result.position < current)
+            person.positions.set(result.stageId, result.position);
         people.set(result.personKey, person);
     });
     const rows = [...people.entries()].map(([personKey, person]) => {
         const scored = stages.map((stage, order) => {
             const position = person.positions.get(stage.stageId) ?? null;
             const factor = stage.final && rules.doubleFinal ? 2 : 1;
-            return { stageId: stage.stageId, order, position, points: position === null ? null : circuitPoints(position, table) * factor };
+            return {
+                stageId: stage.stageId,
+                order,
+                position,
+                points: position === null ? null : circuitPoints(position, table) * factor,
+            };
         });
         const run = scored.filter((stage) => stage.points !== null);
         const counted = new Set(
@@ -341,13 +391,22 @@ export const circuitStandings = (
             personKey,
             name: person.name,
             position: 0,
-            total: run.filter((stage) => counted.has(stage.stageId)).reduce((sum, stage) => sum + (stage.points ?? 0), 0),
+            total: run
+                .filter((stage) => counted.has(stage.stageId))
+                .reduce((sum, stage) => sum + (stage.points ?? 0), 0),
             stagesRun: run.length,
             stagesCounted: counted.size,
             wins: positions.filter((position) => position === 1).length,
-            finalPosition: finalStage ? (person.positions.get(finalStage.stageId) ?? Number.MAX_SAFE_INTEGER) : Number.MAX_SAFE_INTEGER,
+            finalPosition: finalStage
+                ? (person.positions.get(finalStage.stageId) ?? Number.MAX_SAFE_INTEGER)
+                : Number.MAX_SAFE_INTEGER,
             bestPosition: Math.min(...positions),
-            stages: scored.map(({ stageId, position, points }) => ({ stageId, position, points, counted: counted.has(stageId) })),
+            stages: scored.map(({ stageId, position, points }) => ({
+                stageId,
+                position,
+                points,
+                counted: counted.has(stageId),
+            })),
         };
     });
     return rows

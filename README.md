@@ -12,11 +12,11 @@ The [diagram library](docs/architecture/index.html) gathers the architecture and
 
 ## Repositories
 
-| Project | Technology | Port |
-|---|---|---|
-| [runkay-web](./runkay-web) | Next.js 16 (App Router, Tailwind CSS) | `3000` |
-| [runkay-backend](./runkay-backend) | NestJS 11 (TypeScript) | `4000` |
-| [runkay-mobile](./runkay-mobile) | React Native (Metro Bundler) | `8081` |
+| Project                            | Technology                            | Port   |
+| ---------------------------------- | ------------------------------------- | ------ |
+| [runkay-web](./runkay-web)         | Next.js 16 (App Router, Tailwind CSS) | `3000` |
+| [runkay-backend](./runkay-backend) | NestJS 11 (TypeScript)                | `4000` |
+| [runkay-mobile](./runkay-mobile)   | React Native (Metro Bundler)          | `8081` |
 
 ## Requirements
 
@@ -31,6 +31,7 @@ The [diagram library](docs/architecture/index.html) gathers the architecture and
 ### 1. Create the repositories on GitHub
 
 Create three repositories on GitHub (they can be private):
+
 - `runkay-web`
 - `runkay-backend`
 - `runkay-mobile`
@@ -109,15 +110,15 @@ Copy the example file and adjust the values:
 cp .env.example .env
 ```
 
-| Variable | Description | Default |
-|---|---|---|
-| `POSTGRES_USER` | Database user | `runkay` |
-| `POSTGRES_PASSWORD` | Database password | `runkay_secret` |
-| `POSTGRES_DB` | Database name | `runkay_db` |
-| `POSTGRES_PORT` | Exposed Postgres port | `5432` |
-| `BACKEND_PORT` | NestJS API port | `4000` |
-| `WEB_PORT` | Next.js web port | `3000` |
-| `METRO_PORT` | Metro bundler port | `8081` |
+| Variable              | Description                          | Default                 |
+| --------------------- | ------------------------------------ | ----------------------- |
+| `POSTGRES_USER`       | Database user                        | `runkay`                |
+| `POSTGRES_PASSWORD`   | Database password                    | `runkay_secret`         |
+| `POSTGRES_DB`         | Database name                        | `runkay_db`             |
+| `POSTGRES_PORT`       | Exposed Postgres port                | `5432`                  |
+| `BACKEND_PORT`        | NestJS API port                      | `4000`                  |
+| `WEB_PORT`            | Next.js web port                     | `3000`                  |
+| `METRO_PORT`          | Metro bundler port                   | `8081`                  |
 | `NEXT_PUBLIC_API_URL` | Public API URL (used in the browser) | `http://localhost:4000` |
 
 ## Architecture

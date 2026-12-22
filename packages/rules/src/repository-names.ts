@@ -21,5 +21,7 @@ export const spanishNameProblems = (path: string, spanishWords: ReadonlySet<stri
 
         const words = nameWords(part).filter((word) => spanishWords.has(word));
 
-        return words.length > 0 ? [`${path}: «${part}» has Spanish words (${words.join(', ')})`] : [];
+        return words.length > 0
+            ? [`${path}: «${part}» has Spanish words (${words.join(', ')})`]
+            : [];
     });

@@ -21,7 +21,10 @@ const text = (value: string) => [...value].map((char) => char.charCodeAt(0));
 describe('photo files', () => {
     it('detects JPEG, PNG and WebP by their first bytes', () => {
         assert.equal(photoFormatOf(bytes(0xff, 0xd8, 0xff, 0xe0)), 'jpeg');
-        assert.equal(photoFormatOf(bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0)), 'png');
+        assert.equal(
+            photoFormatOf(bytes(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0)),
+            'png',
+        );
         assert.equal(photoFormatOf(bytes(...text('RIFF'), 0, 0, 0, 0, ...text('WEBP'))), 'webp');
     });
 
@@ -49,7 +52,10 @@ describe('albums', () => {
     it('shows a hidden album as hidden whatever its photographer did', () => {
         assert.equal(albumState({ status: 'draft' }), 'draft');
         assert.equal(albumState({ status: 'published', hiddenAt: null }), 'published');
-        assert.equal(albumState({ status: 'published', hiddenAt: '2026-12-07T10:00:00Z' }), 'hidden');
+        assert.equal(
+            albumState({ status: 'published', hiddenAt: '2026-12-07T10:00:00Z' }),
+            'hidden',
+        );
         assert.equal(isAlbumPublic({ status: 'published', hiddenAt: new Date() }), false);
         assert.equal(isAlbumPublic({ status: 'published' }), true);
     });
@@ -60,17 +66,42 @@ describe('albums', () => {
     });
 
     it('reads the prices with a decimal comma and an optional package', () => {
-        assert.deepEqual(readAlbumPrices({ pricePerPhoto: '15,50', packagePrice: '' }), { pricePerPhoto: 15.5, packagePrice: null });
-        assert.deepEqual(readAlbumPrices({ pricePerPhoto: '19.99', packagePrice: '60' }), { pricePerPhoto: 19.99, packagePrice: 60 });
+        assert.deepEqual(readAlbumPrices({ pricePerPhoto: '15,50', packagePrice: '' }), {
+            pricePerPhoto: 15.5,
+            packagePrice: null,
+        });
+        assert.deepEqual(readAlbumPrices({ pricePerPhoto: '19.99', packagePrice: '60' }), {
+            pricePerPhoto: 19.99,
+            packagePrice: 60,
+        });
     });
 
     it('asks for a price per photo above zero with two decimals at most', () => {
-        assert.deepEqual(readAlbumPrices({ pricePerPhoto: '', packagePrice: '' }), { error: 'Escribe el precio por foto.' });
-        assert.match((readAlbumPrices({ pricePerPhoto: '0', packagePrice: '' }) as { error: string }).error, /mayor que S\/ 0/);
-        assert.match((readAlbumPrices({ pricePerPhoto: '1.999', packagePrice: '' }) as { error: string }).error, /en soles/);
-        assert.match((readAlbumPrices({ pricePerPhoto: '10', packagePrice: 'diez' }) as { error: string }).error, /paquete/);
-        assert.match(albumPricesProblem({ pricePerPhoto: 10, packagePrice: 0 }) ?? '', /paquete debe ser mayor/);
-        assert.match(albumPricesProblem({ pricePerPhoto: 10.001, packagePrice: null }) ?? '', /dos decimales/);
+        assert.deepEqual(readAlbumPrices({ pricePerPhoto: '', packagePrice: '' }), {
+            error: 'Escribe el precio por foto.',
+        });
+        assert.match(
+            (readAlbumPrices({ pricePerPhoto: '0', packagePrice: '' }) as { error: string }).error,
+            /mayor que S\/ 0/,
+        );
+        assert.match(
+            (readAlbumPrices({ pricePerPhoto: '1.999', packagePrice: '' }) as { error: string })
+                .error,
+            /en soles/,
+        );
+        assert.match(
+            (readAlbumPrices({ pricePerPhoto: '10', packagePrice: 'diez' }) as { error: string })
+                .error,
+            /paquete/,
+        );
+        assert.match(
+            albumPricesProblem({ pricePerPhoto: 10, packagePrice: 0 }) ?? '',
+            /paquete debe ser mayor/,
+        );
+        assert.match(
+            albumPricesProblem({ pricePerPhoto: 10.001, packagePrice: null }) ?? '',
+            /dos decimales/,
+        );
     });
 
     it('signs the watermark with the organizer and the photographer by default', () => {
@@ -78,16 +109,26 @@ describe('albums', () => {
             watermarkLabel({ organizerName: 'Perú Trail Series', photographerName: 'Foto Andina' }),
             'Perú Trail Series · Foto: Foto Andina',
         );
-        assert.equal(watermarkLabel({ organizerName: null, photographerName: 'Foto Andina' }), 'Foto: Foto Andina');
+        assert.equal(
+            watermarkLabel({ organizerName: null, photographerName: 'Foto Andina' }),
+            'Foto: Foto Andina',
+        );
         assert.equal(watermarkLabel({ organizerName: ' ', photographerName: '  ' }), 'Runkay');
     });
 
     it("uses the album's own watermark text when it has one", () => {
         assert.equal(
-            watermarkLabel({ watermarkText: '  Gran Final   2026 ', organizerName: 'Org', photographerName: 'Ana' }),
+            watermarkLabel({
+                watermarkText: '  Gran Final   2026 ',
+                organizerName: 'Org',
+                photographerName: 'Ana',
+            }),
             'Gran Final 2026',
         );
-        assert.equal(watermarkLabel({ watermarkText: '   ', organizerName: 'Org', photographerName: 'Ana' }), 'Org · Foto: Ana');
+        assert.equal(
+            watermarkLabel({ watermarkText: '   ', organizerName: 'Org', photographerName: 'Ana' }),
+            'Org · Foto: Ana',
+        );
         assert.equal(watermarkTextProblem(null), null);
         assert.equal(watermarkTextProblem('Perú Trail Series · Foto: ProFocus'), null);
         assert.match(watermarkTextProblem('x'.repeat(81)) ?? '', /80 caracteres/);
@@ -95,6 +136,9 @@ describe('albums', () => {
     });
 
     it('never mentions a domain the product does not own', () => {
-        assert.doesNotMatch(watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }), /runkay\.pe/);
+        assert.doesNotMatch(
+            watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }),
+            /runkay\.pe/,
+        );
     });
 });

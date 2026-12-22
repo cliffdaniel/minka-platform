@@ -25,14 +25,22 @@ const stages = [
     { stageId: 's3', final: true },
 ];
 
-const result = (personKey: string, stageId: string, position: number, name = personKey): CircuitStandingsResult => ({
+const result = (
+    personKey: string,
+    stageId: string,
+    position: number,
+    name = personKey,
+): CircuitStandingsResult => ({
     personKey,
     name,
     stageId,
     position,
 });
 
-const rules = (changes: Partial<CircuitRules> = {}): CircuitRules => ({ ...CIRCUIT_DEFAULT_RULES, ...changes });
+const rules = (changes: Partial<CircuitRules> = {}): CircuitRules => ({
+    ...CIRCUIT_DEFAULT_RULES,
+    ...changes,
+});
 
 describe('circuit points table', () => {
     it('gives the default points for the first ten places', () => {
@@ -73,8 +81,12 @@ describe('circuit points table', () => {
     });
 
     it('validates the rules and keeps what is not changed', () => {
-        assert.deepEqual(parseCircuitRules({ bestStages: '3', minStages: 2 }), { rules: rules({ bestStages: 3, minStages: 2 }) });
-        assert.deepEqual(parseCircuitRules({ bestStages: '' }, rules({ bestStages: 2 })), { rules: rules() });
+        assert.deepEqual(parseCircuitRules({ bestStages: '3', minStages: 2 }), {
+            rules: rules({ bestStages: 3, minStages: 2 }),
+        });
+        assert.deepEqual(parseCircuitRules({ bestStages: '' }, rules({ bestStages: 2 })), {
+            rules: rules(),
+        });
         assert.equal('error' in parseCircuitRules({ bestStages: 0 }), true);
         assert.equal('error' in parseCircuitRules({ minStages: null }), true);
         assert.equal('error' in parseCircuitRules({ minStages: 21 }), true);
@@ -87,7 +99,13 @@ describe('circuit standings', () => {
     it('adds the points of every stage and orders by total', () => {
         const rows = circuitStandings(
             stages,
-            [result('ana', 's1', 1), result('ana', 's2', 2), result('bea', 's1', 2), result('bea', 's2', 1), result('bea', 's3', 3)],
+            [
+                result('ana', 's1', 1),
+                result('ana', 's2', 2),
+                result('bea', 's1', 2),
+                result('bea', 's2', 1),
+                result('bea', 's3', 3),
+            ],
             rules({ doubleFinal: false }),
         );
         assert.deepEqual(
@@ -136,7 +154,11 @@ describe('circuit standings', () => {
     });
 
     it('leaves out people below the minimum stages', () => {
-        const rows = circuitStandings(stages, [result('ana', 's1', 1), result('ana', 's2', 1), result('bea', 's1', 2)], rules({ minStages: 2 }));
+        const rows = circuitStandings(
+            stages,
+            [result('ana', 's1', 1), result('ana', 's2', 1), result('bea', 's1', 2)],
+            rules({ minStages: 2 }),
+        );
         assert.deepEqual(
             rows.map((row) => row.name),
             ['ana'],
@@ -147,27 +169,52 @@ describe('circuit standings', () => {
         const flat = rules({ doubleFinal: false, pointsTable: [10, 10, 10, 10] });
         // Same total (20): ana has a win.
         assert.deepEqual(
-            circuitStandings(stages, [result('bea', 's1', 2), result('bea', 's2', 2), result('ana', 's1', 1), result('ana', 's2', 3)], flat).map(
-                (row) => row.name,
-            ),
+            circuitStandings(
+                stages,
+                [
+                    result('bea', 's1', 2),
+                    result('bea', 's2', 2),
+                    result('ana', 's1', 1),
+                    result('ana', 's2', 3),
+                ],
+                flat,
+            ).map((row) => row.name),
             ['ana', 'bea'],
         );
         // Same total and wins: the better place in the final.
         assert.deepEqual(
-            circuitStandings(stages, [result('bea', 's1', 2), result('bea', 's3', 3), result('ana', 's1', 3), result('ana', 's3', 2)], flat).map(
-                (row) => row.name,
-            ),
+            circuitStandings(
+                stages,
+                [
+                    result('bea', 's1', 2),
+                    result('bea', 's3', 3),
+                    result('ana', 's1', 3),
+                    result('ana', 's3', 2),
+                ],
+                flat,
+            ).map((row) => row.name),
             ['ana', 'bea'],
         );
         // Same total, wins and final: the best single place.
         assert.deepEqual(
-            circuitStandings(stages, [result('bea', 's1', 3), result('bea', 's2', 4), result('ana', 's1', 4), result('ana', 's2', 2)], flat).map(
-                (row) => row.name,
-            ),
+            circuitStandings(
+                stages,
+                [
+                    result('bea', 's1', 3),
+                    result('bea', 's2', 4),
+                    result('ana', 's1', 4),
+                    result('ana', 's2', 2),
+                ],
+                flat,
+            ).map((row) => row.name),
             ['ana', 'bea'],
         );
         // Everything equal: by name.
-        const rows = circuitStandings(stages, [result('k2', 's1', 2, 'Zoe'), result('k1', 's2', 2, 'Ana')], flat);
+        const rows = circuitStandings(
+            stages,
+            [result('k2', 's1', 2, 'Zoe'), result('k1', 's2', 2, 'Ana')],
+            flat,
+        );
         assert.deepEqual(
             rows.map((row) => [row.name, row.position]),
             [
@@ -178,7 +225,11 @@ describe('circuit standings', () => {
     });
 
     it('keeps the best place when a person appears twice in a stage and ignores unknown stages', () => {
-        const [row] = circuitStandings(stages, [result('ana', 's1', 4), result('ana', 's1', 2), result('ana', 'other', 1)], rules());
+        const [row] = circuitStandings(
+            stages,
+            [result('ana', 's1', 4), result('ana', 's1', 2), result('ana', 'other', 1)],
+            rules(),
+        );
         assert.equal(row.total, 90);
         assert.equal(row.stagesRun, 1);
     });
@@ -233,15 +284,29 @@ describe('circuit helpers', () => {
     it('only takes documents that look like real IDs as a runner key', () => {
         assert.equal(circuitDocumentKey(' 4567 8912 '), '45678912');
         assert.equal(circuitDocumentKey('ab-123.456'), 'AB123456');
-        ['', '-', '0', 'S/D', 'SD', 'N/A', '12345', 'ABCDEFG', '000000', '11111111', null, undefined].forEach(
-            (value) => assert.equal(circuitDocumentKey(value), null, String(value)),
-        );
+        [
+            '',
+            '-',
+            '0',
+            'S/D',
+            'SD',
+            'N/A',
+            '12345',
+            'ABCDEFG',
+            '000000',
+            '11111111',
+            null,
+            undefined,
+        ].forEach((value) => assert.equal(circuitDocumentKey(value), null, String(value)));
     });
 
     it('labels groups, stages and their status', () => {
         assert.equal(circuitGroupLabel('24K', null), '24K · General');
         assert.equal(circuitGroupLabel('24K', 'Damas 30-39'), '24K · Damas 30-39');
-        assert.equal(circuitStageLabel(2, 'Perú Trail Series 2025-2026'), 'Fecha 2 de Perú Trail Series 2025-2026');
+        assert.equal(
+            circuitStageLabel(2, 'Perú Trail Series 2025-2026'),
+            'Fecha 2 de Perú Trail Series 2025-2026',
+        );
         const now = new Date('2026-12-19T12:00:00Z');
         assert.equal(circuitStageStatus('2026-04-24T10:00:00Z', now), 'done');
         assert.equal(circuitStageStatus('2027-01-17T10:00:00Z', now), 'upcoming');

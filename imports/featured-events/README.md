@@ -62,10 +62,10 @@ confirms is left out, never estimated.
 ## What the import does
 
 - **Publication**, by `confirmedDate` against today in Lima:
-  - today or later (or still running until `endDate`): **upcoming**, published;
-  - earlier: **past**, published, with «Evento realizado el …» and «La próxima edición aún no tiene
-    fecha oficial. Revisa la web del organizador.»;
-  - `null`: **draft**, never published, with a note for the organizer.
+    - today or later (or still running until `endDate`): **upcoming**, published;
+    - earlier: **past**, published, with «Evento realizado el …» and «La próxima edición aún no tiene
+      fecha oficial. Revisa la web del organizador.»;
+    - `null`: **draft**, never published, with a note for the organizer.
 - **Times:** without `startTime` (or, for a multi-day event, without `endTime`) the days are stored at
   00:00 Lima with `timeUnknown`: the site shows only the days and the event lasts until the end of its
   last day. An hour is never made up. The script runs in UTC whatever the computer's time zone.

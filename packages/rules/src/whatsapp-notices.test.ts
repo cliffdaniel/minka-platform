@@ -50,26 +50,58 @@ describe('WhatsApp notice templates', () => {
         assert.equal(isWhatsAppNoticeKind('photos_ready'), true);
         assert.equal(isWhatsAppNoticeKind('marketing'), false);
         assert.equal(WHATSAPP_NOTICE_CONSENT_VERSION, '2026-12-17');
-        assert.equal(WHATSAPP_NOTICE_PHONE_REQUIRED, 'Para recibir avisos por WhatsApp, escribe tu celular.');
+        assert.equal(
+            WHATSAPP_NOTICE_PHONE_REQUIRED,
+            'Para recibir avisos por WhatsApp, escribe tu celular.',
+        );
     });
 
     it('reads the template prefix from RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX', () => {
         assert.equal(WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV, 'RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX');
         assert.equal(DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX, 'runkay');
         assert.equal(whatsappNoticeTemplatePrefix({}), 'runkay');
-        assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: ' aprobadas ' }), 'aprobadas');
-        assert.equal(whatsappNoticeTemplate('photos_ready', whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'aprobadas' })), 'aprobadas_photos_ready');
+        assert.equal(
+            whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: ' aprobadas ' }),
+            'aprobadas',
+        );
+        assert.equal(
+            whatsappNoticeTemplate(
+                'photos_ready',
+                whatsappNoticeTemplatePrefix({
+                    RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'aprobadas',
+                }),
+            ),
+            'aprobadas_photos_ready',
+        );
         assert.equal(whatsappNoticeTemplatePrefixProblem({}), null);
-        assert.equal(whatsappNoticeTemplatePrefixProblem({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'runkay' }), null);
+        assert.equal(
+            whatsappNoticeTemplatePrefixProblem({
+                RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: 'runkay',
+            }),
+            null,
+        );
         for (const bad of ['Runkay', 'runkay_', 'run-kay', 'runkay__x', 'a'.repeat(41)]) {
-            assert.match(whatsappNoticeTemplatePrefixProblem({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }) ?? '', /^RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: /);
-            assert.equal(whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }), 'runkay');
+            assert.match(
+                whatsappNoticeTemplatePrefixProblem({
+                    RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad,
+                }) ?? '',
+                /^RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: /,
+            );
+            assert.equal(
+                whatsappNoticeTemplatePrefix({ RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX: bad }),
+                'runkay',
+            );
         }
     });
 
     it('fills the variables in the documented order', () => {
         assert.deepEqual(
-            whatsappNoticeVariables('Lucía Quispe', { kind: 'registration_received', eventTitle: 'Evento de demostración', amount: 60, link }),
+            whatsappNoticeVariables('Lucía Quispe', {
+                kind: 'registration_received',
+                eventTitle: 'Evento de demostración',
+                amount: 60,
+                link,
+            }),
             ['Lucía', 'Evento de demostración', '60.00', link],
         );
         assert.deepEqual(
@@ -92,33 +124,66 @@ describe('WhatsApp notice templates', () => {
             ['Lucía', 'Organizador', 'Evento', 'el monto no coincide', link],
         );
         assert.deepEqual(
-            whatsappNoticeVariables('Martín', { kind: 'documents_pending', eventTitle: 'Evento', eventDay: 'domingo 17 de enero', link }),
+            whatsappNoticeVariables('Martín', {
+                kind: 'documents_pending',
+                eventTitle: 'Evento',
+                eventDay: 'domingo 17 de enero',
+                link,
+            }),
             ['Martín', 'Evento', 'domingo 17 de enero', link],
         );
-        assert.deepEqual(whatsappNoticeVariables('Lucía', { kind: 'event_reminder', eventTitle: 'Evento', kitPickup: null, link }), [
-            'Lucía',
-            'Evento',
-            WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK,
-            link,
-        ]);
-        assert.deepEqual(whatsappNoticeVariables(null, { kind: 'photos_ready', eventTitle: 'Evento', link }), ['deportista', 'Evento', link]);
+        assert.deepEqual(
+            whatsappNoticeVariables('Lucía', {
+                kind: 'event_reminder',
+                eventTitle: 'Evento',
+                kitPickup: null,
+                link,
+            }),
+            ['Lucía', 'Evento', WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK, link],
+        );
+        assert.deepEqual(
+            whatsappNoticeVariables(null, { kind: 'photos_ready', eventTitle: 'Evento', link }),
+            ['deportista', 'Evento', link],
+        );
     });
 
     it('matches the variable count of every template', () => {
         const samples = {
-            registration_received: { kind: 'registration_received', eventTitle: 'E', amount: 1, link },
-            payment_confirmed: { kind: 'payment_confirmed', organizerName: 'O', eventTitle: 'E', link },
-            payment_rejected: { kind: 'payment_rejected', organizerName: 'O', eventTitle: 'E', reason: 'R', link },
+            registration_received: {
+                kind: 'registration_received',
+                eventTitle: 'E',
+                amount: 1,
+                link,
+            },
+            payment_confirmed: {
+                kind: 'payment_confirmed',
+                organizerName: 'O',
+                eventTitle: 'E',
+                link,
+            },
+            payment_rejected: {
+                kind: 'payment_rejected',
+                organizerName: 'O',
+                eventTitle: 'E',
+                reason: 'R',
+                link,
+            },
             documents_pending: { kind: 'documents_pending', eventTitle: 'E', eventDay: 'D', link },
             event_reminder: { kind: 'event_reminder', eventTitle: 'E', kitPickup: 'K', link },
             photos_ready: { kind: 'photos_ready', eventTitle: 'E', link },
         } as const;
         for (const kind of WHATSAPP_NOTICE_KINDS)
-            assert.equal(whatsappNoticeVariables('Ana', samples[kind]).length, whatsappNoticeVariableCount[kind]);
+            assert.equal(
+                whatsappNoticeVariables('Ana', samples[kind]).length,
+                whatsappNoticeVariableCount[kind],
+            );
     });
 
     it('cleans a variable the way Meta accepts it', () => {
-        assert.equal(whatsappNoticeVariable('  dos\n\nlíneas\t y    espacios '), 'dos líneas y espacios');
+        assert.equal(
+            whatsappNoticeVariable('  dos\n\nlíneas\t y    espacios '),
+            'dos líneas y espacios',
+        );
         assert.equal(whatsappNoticeVariable('   '), '-');
         assert.equal(whatsappNoticeVariable('x'.repeat(400)).length, 300);
         assert.equal(whatsappNoticeFirstName('  '), 'deportista');
@@ -132,7 +197,9 @@ describe('WhatsApp notice templates', () => {
 
     it('reads the kit pickup paragraph of a description', () => {
         assert.equal(
-            kitPickupFromDescription('Carrera de montaña.\n\nEntrega de kits: sábado de 9:00 a 18:00, Parque Central.\n\nReglamento.'),
+            kitPickupFromDescription(
+                'Carrera de montaña.\n\nEntrega de kits: sábado de 9:00 a 18:00, Parque Central.\n\nReglamento.',
+            ),
             'sábado de 9:00 a 18:00, Parque Central',
         );
         assert.equal(kitPickupFromDescription('Sin datos de kits.'), null);
@@ -143,13 +210,20 @@ describe('WhatsApp notice templates', () => {
 
 describe('WhatsApp notice recipients', () => {
     const now = new Date('2026-12-17T15:00:00Z');
-    const adult = { consentVersion: WHATSAPP_NOTICE_CONSENT_VERSION, phone: '+51987654321', birthDate: '1990-05-01' };
+    const adult = {
+        consentVersion: WHATSAPP_NOTICE_CONSENT_VERSION,
+        phone: '+51987654321',
+        birthDate: '1990-05-01',
+    };
 
     it('sends only with the current consent, a phone and an adult', () => {
         assert.equal(whatsappNoticeBlock(adult, now), null);
         assert.equal(whatsappNoticeBlock({ ...adult, birthDate: null }, now), null);
         assert.equal(whatsappNoticeBlock({ ...adult, consentVersion: null }, now), 'no_consent');
-        assert.equal(whatsappNoticeBlock({ ...adult, consentVersion: '2026-01-01' }, now), 'no_consent');
+        assert.equal(
+            whatsappNoticeBlock({ ...adult, consentVersion: '2026-01-01' }, now),
+            'no_consent',
+        );
         assert.equal(whatsappNoticeBlock({ ...adult, phone: null }, now), 'no_phone');
         assert.equal(whatsappNoticeBlock({ ...adult, birthDate: '2010-01-01' }, now), 'minor');
         assert.equal(whatsappNoticeBlock({ ...adult, deactivated: true }, now), 'deactivated');
@@ -164,8 +238,14 @@ describe('WhatsApp notice retries and days', () => {
     });
 
     it('starts the next Lima day at 05:00 UTC', () => {
-        assert.equal(nextLimaDayStart('2026-12-17T15:00:00Z').toISOString(), '2026-12-18T05:00:00.000Z');
-        assert.equal(nextLimaDayStart('2026-12-18T03:00:00Z').toISOString(), '2026-12-18T05:00:00.000Z');
+        assert.equal(
+            nextLimaDayStart('2026-12-17T15:00:00Z').toISOString(),
+            '2026-12-18T05:00:00.000Z',
+        );
+        assert.equal(
+            nextLimaDayStart('2026-12-18T03:00:00Z').toISOString(),
+            '2026-12-18T05:00:00.000Z',
+        );
         assert.deepEqual(limaDayRange('2026-12-17'), {
             start: new Date('2026-12-17T05:00:00Z'),
             end: new Date('2026-12-18T05:00:00Z'),

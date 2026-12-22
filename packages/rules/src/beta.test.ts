@@ -36,15 +36,36 @@ test('the gate is on with the beta unless RUNKAY_BETA_GATE=false (public beta)',
 });
 
 test('the public beta still requires the access code, so the gate can come back', () => {
-    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'false' }) ?? '', /RUNKAY_BETA_ACCESS_CODE: falta/);
+    assert.match(
+        betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'false' }) ?? '',
+        /RUNKAY_BETA_ACCESS_CODE: falta/,
+    );
 });
 
 test('the access code is required, and long enough, only when the beta is on', () => {
     assert.equal(betaAccessCodeProblem({}), null);
-    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true' }) ?? '', /RUNKAY_BETA_ACCESS_CODE: falta/);
-    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'corto' }) ?? '', /entre 8 y 64/);
-    assert.equal(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'trail-2026-demo' }), null);
-    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'trail 2026 demo' }) ?? '', /espacios/);
+    assert.match(
+        betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true' }) ?? '',
+        /RUNKAY_BETA_ACCESS_CODE: falta/,
+    );
+    assert.match(
+        betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'corto' }) ?? '',
+        /entre 8 y 64/,
+    );
+    assert.equal(
+        betaAccessCodeProblem({
+            RUNKAY_BETA_MODE: 'true',
+            RUNKAY_BETA_ACCESS_CODE: 'trail-2026-demo',
+        }),
+        null,
+    );
+    assert.match(
+        betaAccessCodeProblem({
+            RUNKAY_BETA_MODE: 'true',
+            RUNKAY_BETA_ACCESS_CODE: 'trail 2026 demo',
+        }) ?? '',
+        /espacios/,
+    );
     assert.equal(betaAccessCode({ RUNKAY_BETA_ACCESS_CODE: '  ' }), undefined);
 });
 
@@ -57,7 +78,10 @@ test('the typed code keeps its case and drops spaces', () => {
 test('the copy names the brand from one place and never another organization', () => {
     assert.equal(BRAND_NAME, 'Runkay');
     assert.equal(betaMessages.gateHeading, 'Beta privada');
-    assert.equal(betaMessages.gatePrompt, 'Beta privada de Runkay. Ingresa el código que te compartimos.');
+    assert.equal(
+        betaMessages.gatePrompt,
+        'Beta privada de Runkay. Ingresa el código que te compartimos.',
+    );
     assert.equal(betaMessages.banner, 'Versión beta de demostración. Los datos pueden cambiar.');
     assert.ok(Object.values(betaMessages).every((text) => !/Per[uú] Trail/i.test(text)));
 });

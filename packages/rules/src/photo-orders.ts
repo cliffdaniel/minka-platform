@@ -112,12 +112,22 @@ export type PhotoOrderKind = 'photos' | 'package';
 
 /** Total del carrito en soles: la suma de las fotos sueltas o el precio del paquete. */
 export const cartTotal = (
-    cart: { kind: 'photos'; count: number; pricePerPhoto: number } | { kind: 'package'; packagePrice: number },
-) => (cart.kind === 'package' ? toSoles(toCents(cart.packagePrice)) : toSoles(cart.count * toCents(cart.pricePerPhoto)));
+    cart:
+        | { kind: 'photos'; count: number; pricePerPhoto: number }
+        | { kind: 'package'; packagePrice: number },
+) =>
+    cart.kind === 'package'
+        ? toSoles(toCents(cart.packagePrice))
+        : toSoles(cart.count * toCents(cart.pricePerPhoto));
 
 /** ¿Conviene el paquete? Cuando cuesta menos que comprar esas fotos sueltas. */
-export const packageSaves = (album: { pricePerPhoto: number; packagePrice: number | null }, photos: number) =>
-    album.packagePrice !== null && photos > 0 && toCents(album.packagePrice) < photos * toCents(album.pricePerPhoto);
+export const packageSaves = (
+    album: { pricePerPhoto: number; packagePrice: number | null },
+    photos: number,
+) =>
+    album.packagePrice !== null &&
+    photos > 0 &&
+    toCents(album.packagePrice) < photos * toCents(album.pricePerPhoto);
 
 /** Cuántas fotos sueltas caben en un pedido. */
 export const PHOTO_ORDER_MAX_PHOTOS = 200;
@@ -130,7 +140,13 @@ export const PHOTO_ORDER_MAX_PHOTOS = 200;
  */
 export type PhotoOrderStatus = 'pending' | 'in_review' | 'rejected' | 'paid' | 'cancelled';
 
-export const PHOTO_ORDER_STATUSES: readonly PhotoOrderStatus[] = ['pending', 'in_review', 'rejected', 'paid', 'cancelled'];
+export const PHOTO_ORDER_STATUSES: readonly PhotoOrderStatus[] = [
+    'pending',
+    'in_review',
+    'rejected',
+    'paid',
+    'cancelled',
+];
 
 export const photoOrderStatusLabels: Record<PhotoOrderStatus, string> = {
     pending: 'Pendiente',
@@ -151,7 +167,8 @@ export type PhotoPaymentProvider = 'yape-direct' | 'simulated' | 'none';
 export const PHOTO_SALES_SOON = 'Pronto podrás comprar estas fotos';
 
 /** ¿El comprador puede subir (o volver a subir) la captura del Yape? */
-export const canUploadPhotoPaymentProof = (status: PhotoOrderStatus) => status === 'pending' || status === 'rejected';
+export const canUploadPhotoPaymentProof = (status: PhotoOrderStatus) =>
+    status === 'pending' || status === 'rejected';
 
 /** ¿El fotógrafo puede confirmar o rechazar el pago? Solo con la captura subida. */
 export const canReviewPhotoPayment = (status: PhotoOrderStatus) => status === 'in_review';
@@ -161,7 +178,8 @@ export const photoOrderCommissionPercent = (provider: PhotoPaymentProvider, conf
     provider === 'yape-direct' ? 0 : configured;
 
 /** Código corto para mostrar y buscar un pedido: las primeras letras de su id. */
-export const photoOrderCode = (orderId: string) => `F-${orderId.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+export const photoOrderCode = (orderId: string) =>
+    `F-${orderId.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
 
 export interface PhotoBuyerInput {
     name: string;
@@ -179,7 +197,8 @@ export const checkPhotoBuyer = (input: PhotoBuyerInput) => {
     const email = input.email.trim().toLowerCase();
     const errors: Partial<Record<keyof PhotoBuyerInput, string>> = {};
     if (name.length < 2 || name.length > 120) errors.name = photoBuyerMessages.name;
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = photoBuyerMessages.email;
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        errors.email = photoBuyerMessages.email;
     return { errors, values: { name, email } };
 };
 
@@ -198,7 +217,9 @@ export const photoPurchaseConsentMessages = {
     outdated: 'Los términos de compra cambiaron. Vuelve a cargar la página y acéptalos de nuevo.',
 } as const;
 
-export const photoPurchaseConsentProblem = (version: unknown): keyof typeof photoPurchaseConsentMessages | null => {
+export const photoPurchaseConsentProblem = (
+    version: unknown,
+): keyof typeof photoPurchaseConsentMessages | null => {
     if (version === undefined || version === null || version === '') return 'missing';
     return version === PHOTO_PURCHASE_TERMS_VERSION ? null : 'outdated';
 };

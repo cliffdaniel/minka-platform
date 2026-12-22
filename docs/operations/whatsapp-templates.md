@@ -12,7 +12,7 @@ The product is now called **Runkay**, so the bodies below say «Runkay», includ
 ## Template names: `runkay_*` (2026-12-20)
 
 - **Seven templates** with the category, language, body, variables and examples below: `runkay_registration_received`, `runkay_payment_confirmed`, `runkay_payment_rejected`, `runkay_documents_pending`, `runkay_event_reminder`, `runkay_photos_ready` (utility) and `runkay_codigo` (authentication, «Copiar código», 10 minutes).
-  - **Submitted on 2026-12-20** through the Graph API, copied from the approved templates with the product name replaced by «Runkay». Meta's automatic check rejected `runkay_payment_confirmed` as `INCORRECT_CATEGORY` twice, so it was resubmitted with this body, same variables in the same order: «Hola {{1}}, {{2}} confirmó tu pago de inscripción para {{3}}. Detalle de tu inscripción: {{4}}» plus the fixed closing line. The other six use the bodies below unchanged.
+    - **Submitted on 2026-12-20** through the Graph API, copied from the approved templates with the product name replaced by «Runkay». Meta's automatic check rejected `runkay_payment_confirmed` as `INCORRECT_CATEGORY` twice, so it was resubmitted with this body, same variables in the same order: «Hola {{1}}, {{2}} confirmó tu pago de inscripción para {{3}}. Detalle de tu inscripción: {{4}}» plus the fixed closing line. The other six use the bodies below unchanged.
 - **The code reads the names from configuration:** the six notices use `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` (`<prefix>_<kind>`, default `runkay`) and the sign-in code uses `RUNKAY_META_WA_TEMPLATE` (default `runkay_codigo`). Until Meta approves the `runkay_*` templates, the owner's local `.env.beta` sets `RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX` and `RUNKAY_META_WA_TEMPLATE` to the names of the templates Meta already approved, and `scripts/beta/api-env.py` passes both to the server. Once Meta approves, remove both lines from `.env.beta` and redeploy the API: no code change.
 - **Keep the templates Meta already approved** until then (they are what the beta sends today); delete them in WhatsApp Manager only after the switch, if at all.
 
@@ -40,15 +40,15 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** an order with a price is created and the organizer has a Yape. **To:** the account that paid.
 - **Body:**
 
-  > Hola {{1}}, recibimos tu inscripción a {{2}}. Para confirmarla, paga S/ {{3}} con Yape y sube la captura en Runkay: {{4}}
-  >
-  > Gracias, el equipo de Runkay.
+    > Hola {{1}}, recibimos tu inscripción a {{2}}. Para confirmarla, paga S/ {{3}} con Yape y sube la captura en Runkay: {{4}}
+    >
+    > Gracias, el equipo de Runkay.
 
 - **Examples:**
-  1. `Lucía`
-  2. `Evento de demostración`
-  3. `60.00`
-  4. `https://beta.example.com/mis-inscripciones`
+    1. `Lucía`
+    2. `Evento de demostración`
+    3. `60.00`
+    4. `https://beta.example.com/mis-inscripciones`
 
 ## 2. Payment confirmed, kit QR ready
 
@@ -56,15 +56,15 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** the organizer confirms the payment. **To:** the account that paid.
 - **Body:**
 
-  > Hola {{1}}, {{2}} confirmó tu pago para {{3}}. Tu QR para recoger el kit ya está en Runkay: {{4}}
-  >
-  > Gracias, el equipo de Runkay.
+    > Hola {{1}}, {{2}} confirmó tu pago para {{3}}. Tu QR para recoger el kit ya está en Runkay: {{4}}
+    >
+    > Gracias, el equipo de Runkay.
 
 - **Examples:**
-  1. `Lucía`
-  2. `Organizador de demostración`
-  3. `Evento de demostración`
-  4. `https://beta.example.com/mis-inscripciones`
+    1. `Lucía`
+    2. `Organizador de demostración`
+    3. `Evento de demostración`
+    4. `https://beta.example.com/mis-inscripciones`
 
 ## 3. Payment rejected, with reason
 
@@ -72,16 +72,16 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** the organizer rejects the payment. **To:** the account that paid.
 - **Body:**
 
-  > Hola {{1}}, {{2}} no pudo confirmar tu pago para {{3}}. Motivo: {{4}}. Puedes subir una nueva captura en Runkay: {{5}}
-  >
-  > Gracias, el equipo de Runkay.
+    > Hola {{1}}, {{2}} no pudo confirmar tu pago para {{3}}. Motivo: {{4}}. Puedes subir una nueva captura en Runkay: {{5}}
+    >
+    > Gracias, el equipo de Runkay.
 
 - **Examples:**
-  1. `Lucía`
-  2. `Organizador de demostración`
-  3. `Evento de demostración`
-  4. `el monto no coincide`
-  5. `https://beta.example.com/mis-inscripciones`
+    1. `Lucía`
+    2. `Organizador de demostración`
+    3. `Evento de demostración`
+    4. `el monto no coincide`
+    5. `https://beta.example.com/mis-inscripciones`
 
 ## 4. Documents pending
 
@@ -89,15 +89,15 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** 3 days before the event, if signatures are missing on a paid or in-review order. **To:** whoever has to sign (the adult participant with an account, or the guardian of a minor).
 - **Body:**
 
-  > Hola {{1}}, faltan firmas en los documentos de {{2}}, que es el {{3}}. Fírmalos en Runkay antes del evento: {{4}}
-  >
-  > Gracias, el equipo de Runkay.
+    > Hola {{1}}, faltan firmas en los documentos de {{2}}, que es el {{3}}. Fírmalos en Runkay antes del evento: {{4}}
+    >
+    > Gracias, el equipo de Runkay.
 
 - **Examples:**
-  1. `Martín`
-  2. `Evento de demostración`
-  3. `domingo 17 de enero`
-  4. `https://beta.example.com/mis-inscripciones`
+    1. `Martín`
+    2. `Evento de demostración`
+    3. `domingo 17 de enero`
+    4. `https://beta.example.com/mis-inscripciones`
 
 ## 5. Event reminder with kit pickup
 
@@ -105,15 +105,15 @@ The variables must keep this order. The backend fills them in this order, and a 
 - **When:** the day before the event (not on the same day: the text says «mañana»). **To:** the account that paid, and the accounts that claimed or received a spot.
 - **Body:**
 
-  > Hola {{1}}, mañana es {{2}}. Entrega de kits: {{3}}. Lleva tu QR desde Runkay: {{4}}
-  >
-  > Gracias, el equipo de Runkay.
+    > Hola {{1}}, mañana es {{2}}. Entrega de kits: {{3}}. Lleva tu QR desde Runkay: {{4}}
+    >
+    > Gracias, el equipo de Runkay.
 
 - **Examples:**
-  1. `Lucía`
-  2. `Evento de demostración`
-  3. `sábado de 9:00 a 18:00 en el punto de partida`
-  4. `https://beta.example.com/mis-inscripciones`
+    1. `Lucía`
+    2. `Evento de demostración`
+    3. `sábado de 9:00 a 18:00 en el punto de partida`
+    4. `https://beta.example.com/mis-inscripciones`
 
 When the organizer did not write kit pickup details, `{{3}}` reads «revisa los detalles en la página del evento».
 
@@ -123,11 +123,11 @@ When the organizer did not write kit pickup details, `{{3}}` reads «revisa los 
 - **When:** an album of an event you ran is published. **To:** adults only, by their own confirmed registration. Never about minors.
 - **Body:**
 
-  > Hola {{1}}, ya están las fotos de {{2}}. Búscalas con tu número de dorsal en Runkay: {{3}}
-  >
-  > Gracias, el equipo de Runkay.
+    > Hola {{1}}, ya están las fotos de {{2}}. Búscalas con tu número de dorsal en Runkay: {{3}}
+    >
+    > Gracias, el equipo de Runkay.
 
 - **Examples:**
-  1. `Lucía`
-  2. `Evento de demostración`
-  3. `https://beta.example.com/eventos/evento-de-demostracion/fotos`
+    1. `Lucía`
+    2. `Evento de demostración`
+    3. `https://beta.example.com/eventos/evento-de-demostracion/fotos`

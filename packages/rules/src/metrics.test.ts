@@ -32,7 +32,14 @@ describe('registration metrics', () => {
                 { status: 'cancelled', count: '4', amount: '999.00' },
                 { status: 'other', count: '7', amount: '1' },
             ]),
-            { registered: 5, confirmed: 3, pending: 2, cancelled: 4, confirmedIncome: 160.1, pendingIncome: 80.5 },
+            {
+                registered: 5,
+                confirmed: 3,
+                pending: 2,
+                cancelled: 4,
+                confirmedIncome: 160.1,
+                pendingIncome: 80.5,
+            },
         );
         assert.deepEqual(registrationMetrics([]), {
             registered: 0,
@@ -52,8 +59,18 @@ describe('registration metrics', () => {
 
 describe('capacity', () => {
     it('reports use with and without a maximum', () => {
-        assert.deepEqual(capacityUse(150, 42), { taken: 42, capacity: 150, left: 108, percent: 28 });
-        assert.deepEqual(capacityUse(null, 42), { taken: 42, capacity: null, left: null, percent: null });
+        assert.deepEqual(capacityUse(150, 42), {
+            taken: 42,
+            capacity: 150,
+            left: 108,
+            percent: 28,
+        });
+        assert.deepEqual(capacityUse(null, 42), {
+            taken: 42,
+            capacity: null,
+            left: null,
+            percent: null,
+        });
         assert.equal(capacityUse(10, 12).percent, 100);
         assert.equal(capacityText(0, 0), '0 de 0 cupos (100 %)');
         assert.equal(capacityText(150, 42), '42 de 150 cupos (28 %)');
@@ -73,7 +90,11 @@ describe('capacity', () => {
                 { id: 'b', registered: 3 },
                 { id: 'c', registered: 0 },
             ]).map(({ id, percent }) => [id, percent]),
-            [['b', 75], ['a', 25], ['c', 0]],
+            [
+                ['b', 75],
+                ['a', 25],
+                ['c', 0],
+            ],
         );
         assert.equal(rankModalities([{ id: 'a', registered: 0 }])[0].percent, 0);
     });
@@ -91,11 +112,14 @@ describe('days and months in Peru time', () => {
     });
 
     it('fills every day of the series with zero when empty', () => {
-        assert.deepEqual(dailySeries([{ day: '2027-03-02', count: '2' }], '2027-03-01', '2027-03-03'), [
-            { day: '2027-03-01', count: 0 },
-            { day: '2027-03-02', count: 2 },
-            { day: '2027-03-03', count: 0 },
-        ]);
+        assert.deepEqual(
+            dailySeries([{ day: '2027-03-02', count: '2' }], '2027-03-01', '2027-03-03'),
+            [
+                { day: '2027-03-01', count: 0 },
+                { day: '2027-03-02', count: 2 },
+                { day: '2027-03-03', count: 0 },
+            ],
+        );
         assert.deepEqual(dailySeries([], '2027-03-03', '2027-03-01'), []);
         // Cruza un fin de mes, y la serie no pasa de un año.
         assert.equal(dailySeries([], '2027-02-27', '2027-03-02').length, 4);

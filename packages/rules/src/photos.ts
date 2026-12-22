@@ -20,7 +20,6 @@ export const PHOTO_THUMB_SIZE = 400;
 export const PHOTO_PREVIEW_SIZE = 1280;
 export const PHOTO_PREVIEW_QUALITY = 70;
 
-
 export type PhotoFormat = 'jpeg' | 'png' | 'webp';
 
 export const photoContentTypes: Record<PhotoFormat, string> = {
@@ -33,7 +32,8 @@ export const photoContentTypes: Record<PhotoFormat, string> = {
 export const photoAccept = Object.values(photoContentTypes).join(',');
 
 const startsWith = (bytes: Uint8Array, signature: readonly number[], offset = 0) =>
-    bytes.length >= offset + signature.length && signature.every((byte, index) => bytes[offset + index] === byte);
+    bytes.length >= offset + signature.length &&
+    signature.every((byte, index) => bytes[offset + index] === byte);
 
 const ascii = (text: string) => [...text].map((char) => char.charCodeAt(0));
 
@@ -82,12 +82,17 @@ export const albumStateLabels: Record<AlbumState, string> = {
     hidden: 'Oculto',
 };
 
-export const albumState = (album: { status: AlbumStatus | string; hiddenAt?: string | Date | null }): AlbumState =>
+export const albumState = (album: {
+    status: AlbumStatus | string;
+    hiddenAt?: string | Date | null;
+}): AlbumState =>
     album.hiddenAt ? 'hidden' : album.status === 'published' ? 'published' : 'draft';
 
 /** Un álbum se ve en público si su fotógrafo lo publicó y nadie lo ocultó. */
-export const isAlbumPublic = (album: { status: AlbumStatus | string; hiddenAt?: string | Date | null }) =>
-    albumState(album) === 'published';
+export const isAlbumPublic = (album: {
+    status: AlbumStatus | string;
+    hiddenAt?: string | Date | null;
+}) => albumState(album) === 'published';
 
 /** Estado de una foto en el servidor. «Subiendo» solo existe en el navegador. */
 export type PhotoStatus = 'processing' | 'ready' | 'error';
@@ -108,7 +113,8 @@ export interface AlbumPrices {
     packagePrice: number | null;
 }
 
-const hasTwoDecimalsAtMost = (price: number) => Math.abs(Math.round(price * 100) - price * 100) <= 1e-6;
+const hasTwoDecimalsAtMost = (price: number) =>
+    Math.abs(Math.round(price * 100) - price * 100) <= 1e-6;
 
 const priceProblem = (price: number, label: string) => {
     if (!Number.isFinite(price) || price <= 0 || price > MAX_MODALITY_PRICE) {
@@ -120,20 +126,30 @@ const priceProblem = (price: number, label: string) => {
 /** Problema con los precios de un álbum, o `null` si están bien. */
 export const albumPricesProblem = (prices: AlbumPrices): string | null =>
     priceProblem(prices.pricePerPhoto, 'El precio por foto') ??
-    (prices.packagePrice === null ? null : priceProblem(prices.packagePrice, 'El precio del paquete'));
+    (prices.packagePrice === null
+        ? null
+        : priceProblem(prices.packagePrice, 'El precio del paquete'));
 
 /**
  * Lee los precios tal como se escriben en el formulario («15», «15.50» o «15,50»). El precio por foto
  * es obligatorio; el del paquete, opcional.
  */
-export const readAlbumPrices = (fields: { pricePerPhoto: string; packagePrice: string }): AlbumPrices | { error: string } => {
+export const readAlbumPrices = (fields: {
+    pricePerPhoto: string;
+    packagePrice: string;
+}): AlbumPrices | { error: string } => {
     const read = (value: string) => value.trim().replace(',', '.');
     const [perPhoto, perPackage] = [read(fields.pricePerPhoto), read(fields.packagePrice)];
     if (!perPhoto) return { error: 'Escribe el precio por foto.' };
     const shape = /^\d+(\.\d{1,2})?$/;
-    if (!shape.test(perPhoto)) return { error: 'Escribe el precio por foto en soles, por ejemplo 15 o 15.50.' };
-    if (perPackage && !shape.test(perPackage)) return { error: 'Escribe el precio del paquete en soles, por ejemplo 60 o 60.50.' };
-    const prices = { pricePerPhoto: Number(perPhoto), packagePrice: perPackage ? Number(perPackage) : null };
+    if (!shape.test(perPhoto))
+        return { error: 'Escribe el precio por foto en soles, por ejemplo 15 o 15.50.' };
+    if (perPackage && !shape.test(perPackage))
+        return { error: 'Escribe el precio del paquete en soles, por ejemplo 60 o 60.50.' };
+    const prices = {
+        pricePerPhoto: Number(perPhoto),
+        packagePrice: perPackage ? Number(perPackage) : null,
+    };
     const problem = albumPricesProblem(prices);
     return problem ? { error: problem } : prices;
 };
@@ -174,5 +190,7 @@ export const watermarkTextProblem = (text: string | null | undefined) => {
     if (value.length > WATERMARK_TEXT_MAX_LENGTH) {
         return `Escribe la marca de agua en ${WATERMARK_TEXT_MAX_LENGTH} caracteres o menos.`;
     }
-    return /[\p{Cc}]/u.test(value) ? 'La marca de agua no puede tener saltos de línea ni caracteres de control.' : null;
+    return /[\p{Cc}]/u.test(value)
+        ? 'La marca de agua no puede tener saltos de línea ni caracteres de control.'
+        : null;
 };

@@ -2,13 +2,13 @@
 
 ## Where to work
 
-| Repository | Responsibility | Usual local port |
-| --- | --- | --- |
-| `runkay-platform` | Docker Compose, the submodules' revisions and the Turborepo workspace (`package.json`, `package-lock.json`, `turbo.json`) | — |
-| [`packages/rules`](packages/rules/README.md) (`@runkay/rules`) | Rules shared by backend, web and mobile: RUC, WhatsApp, social networks, the error messages of those fields and the incomplete profile, among others. It lives in the platform; it is not a submodule | — |
-| [`runkay-mobile`](runkay-mobile/README.md) | React Native app for Android and iOS | `8081` for Metro |
-| [`runkay-backend`](runkay-backend/README.md) | NestJS API and PostgreSQL | `4000` for the API, `5432` for the database |
-| [`runkay-web`](runkay-web/README.md) | Next.js web app | `3000` |
+| Repository                                                     | Responsibility                                                                                                                                                                                        | Usual local port                            |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `runkay-platform`                                              | Docker Compose, the submodules' revisions and the Turborepo workspace (`package.json`, `package-lock.json`, `turbo.json`)                                                                             | —                                           |
+| [`packages/rules`](packages/rules/README.md) (`@runkay/rules`) | Rules shared by backend, web and mobile: RUC, WhatsApp, social networks, the error messages of those fields and the incomplete profile, among others. It lives in the platform; it is not a submodule | —                                           |
+| [`runkay-mobile`](runkay-mobile/README.md)                     | React Native app for Android and iOS                                                                                                                                                                  | `8081` for Metro                            |
+| [`runkay-backend`](runkay-backend/README.md)                   | NestJS API and PostgreSQL                                                                                                                                                                             | `4000` for the API, `5432` for the database |
+| [`runkay-web`](runkay-web/README.md)                           | Next.js web app                                                                                                                                                                                       | `3000`                                      |
 
 Clone the platform with its submodules. For an existing clone, `git submodule update --init --recursive` prepares the revisions the platform has pinned. Check your local changes before updating.
 
@@ -45,11 +45,11 @@ Open the root of `runkay-platform` as the working folder in Claude Code or Codex
 
 Apply DDD to organize features by domain and Clean Architecture to keep dependencies pointing inward.
 
-| Layer | Responsibility |
-| --- | --- |
-| `domain` | Entities, business rules and contracts expressed in the domain vocabulary. |
-| `application` | Use cases that coordinate the rules and depend on the contracts they need. |
-| `infrastructure` | Adapters for the database, HTTP, storage and external services. |
+| Layer                          | Responsibility                                                                                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `domain`                       | Entities, business rules and contracts expressed in the domain vocabulary.                                                                      |
+| `application`                  | Use cases that coordinate the rules and depend on the contracts they need.                                                                      |
+| `infrastructure`               | Adapters for the database, HTTP, storage and external services.                                                                                 |
 | `presentation` or `interfaces` | Screens, routes and controllers that translate input and responses. Entry modules, routes or hooks may assemble the use case with its adapters. |
 
 Find the behavior and the module that owns it first. A simple operation may have a single use case or reuse an existing one. Introduce a contract when it protects a real boundary, such as persistence or an external service. Keep transport formats and framework details out of new domain rules. Keep an existing module's structure when the change is small and leave any architecture migration to the change that needs it.
@@ -60,12 +60,12 @@ Run the commands from the corresponding repository. Cover the behavior that chan
 
 From the root, `npm run verify` runs `lint`, `typecheck`, `test` and `build` for the three apps with Turborepo and reuses the cache for what did not change. For one app, filter by its package name: `npx turbo run lint typecheck test --filter=runkay-web`, `--filter=runkay-backend` or `--filter=RunkayApp` (`--filter=@runkay/rules` for the shared package). The commands in the table also work inside each app.
 
-| Changes in | Verification |
-| --- | --- |
-| Mobile | `npm run lint`, `npm run typecheck` and `npm test -- --runInBand` (includes rendering every story). If a screen or a flow changes, try it on the corresponding emulator or device. For a catalog component, use `npm run storybook` instead of the normal Metro and reload the app. |
-| Backend | `npm run lint`, `npm run build` and `npm test -- --runInBand`. For API or persistence changes, run `npm run test:e2e -- --runInBand` with `DATABASE_URL` set to a local test database (its user must be able to create databases: the migrations test uses throwaway databases). If an entity changes, add its migration and check with `npm run db:check` that the schema stays the same. |
-| Web | `npm run lint`, `npm test` (Vitest) and `npm exec -- tsc --noEmit --incremental false`. If you touch a component or a story, also run `npm run test:stories`. For UI changes, open the affected page in the browser. For packaging changes, run `npm run build`. |
-| Platform | `npm run verify` and `docker compose config --quiet`. If a Dockerfile or the way a service starts changes, build the image (`docker compose build <service>`), start it and check that its `HEALTHCHECK` becomes `healthy`. Variables, deployment and backups: [docs/operations/deployment.md](docs/operations/deployment.md). |
+| Changes in | Verification                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mobile     | `npm run lint`, `npm run typecheck` and `npm test -- --runInBand` (includes rendering every story). If a screen or a flow changes, try it on the corresponding emulator or device. For a catalog component, use `npm run storybook` instead of the normal Metro and reload the app.                                                                                                        |
+| Backend    | `npm run lint`, `npm run build` and `npm test -- --runInBand`. For API or persistence changes, run `npm run test:e2e -- --runInBand` with `DATABASE_URL` set to a local test database (its user must be able to create databases: the migrations test uses throwaway databases). If an entity changes, add its migration and check with `npm run db:check` that the schema stays the same. |
+| Web        | `npm run lint`, `npm test` (Vitest) and `npm exec -- tsc --noEmit --incremental false`. If you touch a component or a story, also run `npm run test:stories`. For UI changes, open the affected page in the browser. For packaging changes, run `npm run build`.                                                                                                                           |
+| Platform   | `npm run verify` and `docker compose config --quiet`. If a Dockerfile or the way a service starts changes, build the image (`docker compose build <service>`), start it and check that its `HEALTHCHECK` becomes `healthy`. Variables, deployment and backups: [docs/operations/deployment.md](docs/operations/deployment.md).                                                             |
 
 To test authentication on mobile, start PostgreSQL and the backend from the root with `docker compose up -d postgres runkay-backend`. From `runkay-mobile`, run `npm start` in one terminal and `npm run android` in another. The native iOS build is verified from macOS with Xcode following the Mobile README.
 

@@ -55,11 +55,11 @@ cancellation made in the app stay.
 - Import one event at a time, from the platform root (with `.env.beta` filled, after the organizer
   import, and with `BETA_PTS_PHOTOGRAPHER_EMAIL` set):
 
-  ```sh
-  scripts/beta/import-album-photos.sh pachacamac-trail-2026              # dry run: counts what it would do
-  scripts/beta/import-album-photos.sh pachacamac-trail-2026 --apply      # imports, resumable
-  scripts/beta/import-album-photos.sh pachacamac-trail-2026 --apply --confirm-high-confidence
-  ```
+    ```sh
+    scripts/beta/import-album-photos.sh pachacamac-trail-2026              # dry run: counts what it would do
+    scripts/beta/import-album-photos.sh pachacamac-trail-2026 --apply      # imports, resumable
+    scripts/beta/import-album-photos.sh pachacamac-trail-2026 --apply --confirm-high-confidence
+    ```
 
 - It goes through the same steps as the upload screen (format check, EXIF rotation, GPS removal,
   preview, thumbnail, watermark, bib reading) and never writes to storage on its own. Files already

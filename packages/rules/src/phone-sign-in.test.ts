@@ -70,17 +70,32 @@ test('un código se puede comprobar mientras esté pendiente, vigente y con inte
     assert.equal(phoneCodeClosed({ status: 'pending', expiresAt, attempts: 4 }, now), null);
     assert.equal(phoneCodeClosed({ status: 'pending', expiresAt, attempts: 5 }, now), 'locked');
     assert.equal(phoneCodeClosed({ status: 'locked', expiresAt, attempts: 5 }, now), 'locked');
-    assert.equal(phoneCodeClosed({ status: 'pending', expiresAt: now, attempts: 0 }, now), 'expired');
+    assert.equal(
+        phoneCodeClosed({ status: 'pending', expiresAt: now, attempts: 0 }, now),
+        'expired',
+    );
     assert.equal(phoneCodeClosed({ status: 'used', expiresAt, attempts: 0 }, now), 'expired');
     assert.equal(phoneCodeClosed({ status: 'replaced', expiresAt, attempts: 0 }, now), 'expired');
 });
 
 test('reenviar solo a los 30 segundos y como máximo 5 códigos por hora', () => {
     assert.equal(phoneCodeRequestProblem([], now), null);
-    assert.deepEqual(phoneCodeRequestProblem([secondsAgo(10)], now), { problem: 'resend_too_soon', retryAfterSeconds: 20 });
+    assert.deepEqual(phoneCodeRequestProblem([secondsAgo(10)], now), {
+        problem: 'resend_too_soon',
+        retryAfterSeconds: 20,
+    });
     assert.equal(phoneCodeRequestProblem([secondsAgo(30)], now), null);
-    const five = [secondsAgo(3000), secondsAgo(2000), secondsAgo(1000), secondsAgo(500), secondsAgo(60)];
-    assert.deepEqual(phoneCodeRequestProblem(five, now), { problem: 'hourly_limit', retryAfterSeconds: 600 });
+    const five = [
+        secondsAgo(3000),
+        secondsAgo(2000),
+        secondsAgo(1000),
+        secondsAgo(500),
+        secondsAgo(60),
+    ];
+    assert.deepEqual(phoneCodeRequestProblem(five, now), {
+        problem: 'hourly_limit',
+        retryAfterSeconds: 600,
+    });
     // Los de hace más de una hora no cuentan.
     assert.equal(phoneCodeRequestProblem([secondsAgo(4000), ...five.slice(1)], now), null);
 });

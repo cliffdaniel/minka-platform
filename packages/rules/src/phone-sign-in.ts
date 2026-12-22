@@ -33,7 +33,10 @@ export type PhoneCodeChannel = (typeof phoneCodeChannels)[number];
 /** WhatsApp por defecto: es lo que más se usa en el Perú. */
 export const DEFAULT_PHONE_CODE_CHANNEL: PhoneCodeChannel = 'whatsapp';
 
-export const phoneCodeChannelName: Record<PhoneCodeChannel, string> = { sms: 'SMS', whatsapp: 'WhatsApp' };
+export const phoneCodeChannelName: Record<PhoneCodeChannel, string> = {
+    sms: 'SMS',
+    whatsapp: 'WhatsApp',
+};
 
 export const isPhoneCodeChannel = (value: unknown): value is PhoneCodeChannel =>
     typeof value === 'string' && (phoneCodeChannels as readonly string[]).includes(value);
@@ -55,7 +58,9 @@ export const maskPhone = (phone: string) => {
 /** `+51987654123` → `+51 987 654 123`, para mostrarle a la persona su propio número. */
 export const formatPhone = (phone: string) => {
     const digits = nationalDigits(phone);
-    return /^9\d{8}$/.test(digits) ? `+51 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}` : phone;
+    return /^9\d{8}$/.test(digits)
+        ? `+51 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`
+        : phone;
 };
 
 /** El código sin espacios ni guiones (por si se pega «123 456»), o `null` si no son 6 dígitos. */
@@ -92,7 +97,8 @@ export const phoneSignInMessages: Record<PhoneSignInProblem, string> = {
     resend_too_soon: `Espera ${PHONE_CODE_RESEND_SECONDS} segundos antes de pedir otro código.`,
     hourly_limit: 'Pediste demasiados códigos para este número. Vuelve a intentarlo en una hora.',
     phone_in_use: `Este celular ya está vinculado a otra cuenta de ${BRAND_NAME}.`,
-    last_sign_in_method: 'No puedes quitar tu celular: es tu única forma de entrar. Agrega otra antes de quitarlo.',
+    last_sign_in_method:
+        'No puedes quitar tu celular: es tu única forma de entrar. Agrega otra antes de quitarlo.',
     unavailable: 'Pronto podrás entrar con tu celular.',
     send_failed: 'No pudimos enviar el código. Vuelve a intentarlo en unos minutos.',
     sign_up_expired: 'El registro venció. Vuelve a pedir un código.',
@@ -104,7 +110,10 @@ export const phoneSignInMessages: Record<PhoneSignInProblem, string> = {
 /** «El código no es correcto. Te quedan 3 intentos.» */
 export const wrongPhoneCodeMessage = (remainingAttempts: number) => {
     if (remainingAttempts <= 0) return phoneSignInMessages.locked;
-    const left = remainingAttempts === 1 ? 'Te queda 1 intento.' : `Te quedan ${remainingAttempts} intentos.`;
+    const left =
+        remainingAttempts === 1
+            ? 'Te queda 1 intento.'
+            : `Te quedan ${remainingAttempts} intentos.`;
     return `El código no es correcto. ${left}`;
 };
 
@@ -135,7 +144,10 @@ export const phoneCodeRequestProblem = (
     now: Date,
 ): { problem: 'resend_too_soon' | 'hourly_limit'; retryAfterSeconds: number } | null => {
     const hourAgo = now.getTime() - 60 * 60 * 1000;
-    const recent = sentAt.map((date) => date.getTime()).filter((time) => time > hourAgo).sort((a, b) => a - b);
+    const recent = sentAt
+        .map((date) => date.getTime())
+        .filter((time) => time > hourAgo)
+        .sort((a, b) => a - b);
     const last = recent.at(-1);
     if (last !== undefined) {
         const wait = Math.ceil((last + PHONE_CODE_RESEND_SECONDS * 1000 - now.getTime()) / 1000);
@@ -143,7 +155,13 @@ export const phoneCodeRequestProblem = (
     }
     if (recent.length >= PHONE_CODES_PER_HOUR) {
         const oldest = recent[recent.length - PHONE_CODES_PER_HOUR];
-        return { problem: 'hourly_limit', retryAfterSeconds: Math.max(1, Math.ceil((oldest + 60 * 60 * 1000 - now.getTime()) / 1000)) };
+        return {
+            problem: 'hourly_limit',
+            retryAfterSeconds: Math.max(
+                1,
+                Math.ceil((oldest + 60 * 60 * 1000 - now.getTime()) / 1000),
+            ),
+        };
     }
     return null;
 };

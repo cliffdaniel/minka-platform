@@ -2,31 +2,20 @@
     "$schema": "https://turborepo.dev/schema.json",
     "tasks": {
         "lint": {
-            "dependsOn": [
-                "^build"
-            ]
+            "dependsOn": ["^build"]
         },
         "typecheck": {
-            "dependsOn": [
-                "^build"
-            ]
+            "dependsOn": ["^build"]
         },
         "runkay-web#typecheck": {
-            "dependsOn": [
-                "^build",
-                "build"
-            ]
+            "dependsOn": ["^build", "build"]
         },
         "test": {
-            "dependsOn": [
-                "^build"
-            ],
+            "dependsOn": ["^build"],
             "outputs": []
         },
         "@runkay/rules#test": {
-            "dependsOn": [
-                "^build"
-            ],
+            "dependsOn": ["^build"],
             "outputs": [],
             "inputs": [
                 "$TURBO_DEFAULT$",
@@ -39,17 +28,9 @@
             ]
         },
         "build": {
-            "outputs": [
-                "dist/**",
-                ".next/**",
-                "!.next/cache/**"
-            ],
-            "env": [
-                "NEXT_PUBLIC_API_URL"
-            ],
-            "dependsOn": [
-                "^build"
-            ]
+            "outputs": ["dist/**", ".next/**", "!.next/cache/**"],
+            "env": ["NEXT_PUBLIC_API_URL"],
+            "dependsOn": ["^build"]
         },
         "format:check": {
             "outputs": []
@@ -59,16 +40,10 @@
         },
         "lint:fix": {
             "cache": false,
-            "dependsOn": [
-                "^build"
-            ]
+            "dependsOn": ["^build"]
         },
         "//#lint:platform": {
-            "inputs": [
-                "scripts/**",
-                "eslint.config.mjs",
-                "package.json"
-            ],
+            "inputs": ["scripts/**", "eslint.config.mjs", "package.json"],
             "outputs": []
         },
         "//#lint:fix:platform": {

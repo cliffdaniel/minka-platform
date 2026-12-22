@@ -15,8 +15,14 @@ describe('bib auto-confirmation', () => {
         assert.equal(bibAutoconfirmConfidence({ RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE: '0.9' }), 0.9);
         assert.equal(bibAutoconfirmConfidence({ RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE: '1' }), 1);
         for (const wrong of ['95', '0', '1.5', 'alta', '-0.5']) {
-            assert.equal(bibAutoconfirmConfidence({ RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE: wrong }), 0.95);
-            assert.match(bibAutoconfirmProblem({ RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE: wrong }) ?? '', /above 0 and up to 1/);
+            assert.equal(
+                bibAutoconfirmConfidence({ RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE: wrong }),
+                0.95,
+            );
+            assert.match(
+                bibAutoconfirmProblem({ RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE: wrong }) ?? '',
+                /above 0 and up to 1/,
+            );
         }
         assert.equal(bibAutoconfirmProblem({}), null);
         assert.equal(bibAutoconfirmProblem({ RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE: '0.97' }), null);
@@ -33,7 +39,10 @@ describe('bib auto-confirmation', () => {
 
     it('explains the action and its result in Spanish', () => {
         assert.match(bibAutoconfirmMessages.help, /confianza alta/);
-        assert.equal(bibAutoconfirmMessages.done(1, 1), 'Confirmamos 1 dorsal en 1 foto. Ya aparecen en la búsqueda.');
+        assert.equal(
+            bibAutoconfirmMessages.done(1, 1),
+            'Confirmamos 1 dorsal en 1 foto. Ya aparecen en la búsqueda.',
+        );
         assert.match(bibAutoconfirmMessages.done(0, 0), /No hay sugerencias/);
     });
 });

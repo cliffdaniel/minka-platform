@@ -13,7 +13,8 @@ type Env = Record<string, string | undefined>;
 /** A host name label: letters, digits and inner hyphens, 1 to 63 characters. */
 const LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 
-const isHostName = (value: string) => value.length <= 253 && value.split('.').every((label) => LABEL.test(label));
+const isHostName = (value: string) =>
+    value.length <= 253 && value.split('.').every((label) => LABEL.test(label));
 
 /**
  * The host name of a `Host` header: lower case, without the port or a trailing dot. `undefined` for
@@ -21,7 +22,11 @@ const isHostName = (value: string) => value.length <= 253 && value.split('.').ev
  */
 export const hostNameOf = (host: string | null | undefined): string | undefined => {
     if (!host) return undefined;
-    const name = host.trim().toLowerCase().replace(/:\d{1,5}$/, '').replace(/\.$/, '');
+    const name = host
+        .trim()
+        .toLowerCase()
+        .replace(/:\d{1,5}$/, '')
+        .replace(/\.$/, '');
     return name && isHostName(name) ? name : undefined;
 };
 
