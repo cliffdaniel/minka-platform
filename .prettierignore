@@ -17,3 +17,8 @@ docs/architecture/assets/*.svg
 
 # Retired in block A of the web redesign (moves to Storybook).
 docs/design-system/
+
+# Local state that Git ignores through global or per-clone excludes.
+.claude/settings.local.json
+.wt-*/
+.capturas-ds/
