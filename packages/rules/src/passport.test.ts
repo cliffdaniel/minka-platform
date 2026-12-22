@@ -1,14 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import {
-    bestTimes,
-    distanceLabel,
-    entryTime,
-    isPublicPassportSlug,
-    modalityDistanceKm,
-    passportAchievements,
-} from './passport';
+import { distanceLabel, modalityDistanceKm } from './distances';
+import { bestTimes, entryTime, isPublicPassportSlug, passportAchievements } from './passport';
 import type { PassportEntry } from './passport';
 
 const entry = (overrides: Partial<PassportEntry>): PassportEntry => ({
