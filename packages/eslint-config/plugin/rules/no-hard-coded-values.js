@@ -9,10 +9,11 @@ import { createRule } from './create-rule.js';
 /** @typedef {{ messageId: MessageId; value: string; index: number }} Found */
 
 /**
- * `#` and 3, 4, 6 or 8 hex digits, as a whole token after the start, a space, `(`, `,` or `:`:
- * `#fff`, `0 0 0 1px #14231C`, `#14231C80`; not `#main` nor `#section-2`.
+ * `#` and 3, 4, 6 or 8 hex digits, as a whole token after the start, a space, `(`, `,`, `:` or the `[`
+ * of a Tailwind arbitrary value: `#fff`, `0 0 0 1px #14231C`, `#14231C80`, `bg-[#edf4ee]`; not
+ * `#main` nor `#section-2`.
  */
-const HEX_COLOR = /(?<=^|[\s(,:])#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])/iu;
+const HEX_COLOR = /(?<=^|[\s(,:[])#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])/iu;
 
 /** `rgb(…)`, `rgba(…)`, `hsl(…)` and `hsla(…)`. */
 const FUNCTIONAL_COLOR = /\b(?:rgba?|hsla?)\([^)]*\)?/iu;

@@ -15,6 +15,8 @@ import { COMPONENT_FOLDERS, reactRules } from './react.js';
  * `src/presentation/theme/` reads and checks the tokens themselves, so it may name their values, and
  * `src/presentation/og/` draws the share images with Satori, which reads no CSS variables: its colors
  * come from the JavaScript build of `@runkay/design-tokens` and its lengths are image pixels.
+ * `src/presentation/fixtures/` holds fake API responses for the stories: the colors there are data
+ * (a sponsor's brand color), not styles.
  *
  * @type {Config[]}
  */
@@ -27,7 +29,12 @@ const DESIGN_SYSTEM_CONFIGS = [
     {
         name: 'runkay/design-system/tokens',
         files: ['src/presentation/**/*.{ts,tsx}'],
-        ignores: [...TEST_FILES, 'src/presentation/theme/**', 'src/presentation/og/**'],
+        ignores: [
+            ...TEST_FILES,
+            'src/presentation/theme/**',
+            'src/presentation/og/**',
+            'src/presentation/fixtures/**',
+        ],
         rules: { 'runkay/no-hard-coded-values': 'error' },
     },
 ];

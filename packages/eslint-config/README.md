@@ -40,7 +40,7 @@ JavaScript files (configuration and scripts) are outside every `tsconfig`, so th
 - **Health**: `unicorn/prefer-node-protocol`, `no-array-for-each`, `prefer-string-replace-all`, `no-useless-undefined`, `prefer-at`; `no-console` (allowed in `scripts/` and config files); `eqeqeq`; `prefer-const`; no magic numbers in business logic (0, 1 and -1 are fine).
 - **Names** (`check-file`): files in kebab-case, React components in PascalCase; folders in kebab-case, except a component's own folder under `src/presentation/components/`.
 - **React** (`next` and `reactNative`): every React Hooks rule, the React Compiler ones included; `self-closing-comp`, `jsx-no-useless-fragment`, `jsx-curly-brace-presence`, destructured props, [`runkay/one-component-per-file`](#one-component-per-file).
-- **Design system** (`next`): [`runkay/no-native-controls`](#no-native-controls) in `src/presentation/**/*.tsx` and `app/**/*.tsx` (tests and stories included) and [`runkay/no-hard-coded-values`](#no-hard-coded-values) in `src/presentation/**/*.{ts,tsx}` (stories included; tests, `src/presentation/theme/`, which reads and checks the tokens, and `src/presentation/og/`, whose share images are drawn without CSS, are left out).
+- **Design system** (`next`): [`runkay/no-native-controls`](#no-native-controls) in `src/presentation/**/*.tsx` and `app/**/*.tsx` (tests and stories included) and [`runkay/no-hard-coded-values`](#no-hard-coded-values) in `src/presentation/**/*.{ts,tsx}` (stories included; tests, `src/presentation/theme/`, which reads and checks the tokens, `src/presentation/og/`, whose share images are drawn without CSS, and `src/presentation/fixtures/`, whose colors are fake API data, are left out).
 
 ## Runkay's own rules
 

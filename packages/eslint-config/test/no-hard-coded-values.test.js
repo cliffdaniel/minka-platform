@@ -70,6 +70,10 @@ ruleTester.run('no-hard-coded-values', rule, {
             errors: [{ messageId: 'color', data: { value: '#14231C80' } }],
         },
         {
+            code: '<b className="hover:bg-[#edf4ee]" />;',
+            errors: [{ messageId: 'color', data: { value: '#edf4ee' } }],
+        },
+        {
             code: "const border = '1px solid #14231C';",
             errors: [{ messageId: 'length', data: { value: '1px' } }],
         },
