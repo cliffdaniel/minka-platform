@@ -17,7 +17,11 @@ export const TEST_FILES = [
     'e2e/**',
 ];
 
-export const STORY_FILES = ['**/*.stories.{ts,tsx}', '**/*.mdx'];
+/**
+ * Storybook stories. MDX docs pages are not listed: ESLint has no MDX parser in this setup (a file
+ * pattern here would make it lint them and fail), and Prettier formats them.
+ */
+export const STORY_FILES = ['**/*.stories.{ts,tsx}'];
 
 export const SCRIPT_FILES = ['scripts/**', '**/*.config.{ts,js,mjs,cjs}', '.storybook/**'];
 
