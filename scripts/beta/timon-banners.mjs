@@ -15,9 +15,11 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const { chromium } = createRequire(join(root, 'runkay-web/package.json'))('@playwright/test');
 const dir = join(root, 'imports/timon');
+
 const font = readFileSync(
     join(root, 'node_modules/next/dist/next-devtools/server/font/geist-latin.woff2'),
 ).toString('base64');
+
 const logo = readFileSync(join(dir, 'files/logo/timon-logo.png')).toString('base64');
 
 /** Shown names, shortened from timon.pe's titles; `scene` picks the landscape and its palette. */
@@ -76,9 +78,11 @@ const shapes = {
 
 const html = (race) => {
     const palette = palettes[race.scene];
+
     const layers = shapes[race.scene]
         .map((d, i) => `<path d="${d}" fill="${palette.layers[i]}"/>`)
         .join('');
+
     return `<!doctype html><html lang="es-PE"><head><meta charset="utf-8"><style>
 @font-face { font-family: Geist; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 100 900; }
 * { margin:0; box-sizing:border-box; }
@@ -108,11 +112,17 @@ h1 { white-space:nowrap; font-size:${Math.min(150, Math.floor(1700 / race.title.
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+
 for (const race of RACES) {
-    if (!ids.has(race.id)) throw new Error(`Race ${race.id} is not in timon.json`);
+    if (!ids.has(race.id)) {
+        throw new Error(`Race ${race.id} is not in timon.json`);
+    }
+
     await page.setContent(html(race), { waitUntil: 'load' });
     const file = join(dir, `files/events/${race.id}/runkay-banner.jpg`);
+
     writeFileSync(file, await page.screenshot({ type: 'jpeg', quality: 88 }));
     console.log(`${race.id} ${race.title} → ${file}`);
 }
+
 await browser.close();

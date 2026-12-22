@@ -18,6 +18,7 @@ const unit = {
     breakpoint: 'px',
     focus: 'px',
 };
+
 const prefix = {
     color: 'color',
     space: 'space',
@@ -37,20 +38,27 @@ const prefix = {
 
 const declarations = (tokens) => {
     const lines = [];
+
     for (const [group, values] of Object.entries(tokens)) {
-        if (!prefix[group]) continue;
+        if (!prefix[group]) {
+            continue;
+        }
+
         lines.push(`    /* ${group} */`);
+
         for (const [name, value] of Object.entries(values)) {
             lines.push(
                 `    --runkay-${prefix[group]}-${name}: ${value}${typeof value === 'number' ? (unit[group] ?? '') : ''};`,
             );
         }
     }
+
     return lines;
 };
 
 const write = (source, target, header) => {
     const lines = declarations(JSON.parse(readFileSync(join(root, source), 'utf8')));
+
     writeFileSync(join(theme, target), `${header}\n:root {\n${lines.join('\n')}\n}\n`);
     console.log(`${target}: ${lines.filter((line) => line.includes('--runkay-')).length} tokens`);
 };
@@ -62,6 +70,7 @@ write(
 );
 
 const experimental = 'docs/design-system/tokens.experimental.json';
+
 if (existsSync(join(root, experimental))) {
     write(
         experimental,

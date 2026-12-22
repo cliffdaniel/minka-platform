@@ -13,7 +13,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         console.error(
             'Demo freeze (Fri Dec 18 18:00 to Sun Dec 20, Lima): no promotion without the owner asking in chat.',
         );
+
         process.exit(1);
     }
+
     console.log('Promotion window open.');
 }
