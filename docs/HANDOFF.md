@@ -1,6 +1,14 @@
 # Handoff entre agentes
 
-Last update: 2026-12-22, Claude Code (runkay.com live for the private beta).
+Last update: 2026-12-22, Claude Code (public beta; API redeployed from backend main).
+
+## Public beta (2026-12-22)
+**The owner made the beta public:** no access code, the banner stays (branches `feat/public-beta` in the web and the platform).
+- **Switch:** `RUNKAY_BETA_GATE=false` (web only; `isBetaGateOn` in `@runkay/rules`) turns off the gate (`proxy.ts`, `betaGateDecision`, `betaCookieKey`, `/beta` returns to the page) and the `private` cache of `/media`. `RUNKAY_BETA_MODE=true` keeps the banner, `noindex`, `robots.txt` and the API answering only the web. `betaAccessCodeProblem` still requires the code whenever the beta is on (both apps), so the gate can come back.
+- **Vercel:** `RUNKAY_BETA_MODE=true` and `RUNKAY_BETA_GATE=false` are Config (not secret) so `vercel pull` gives the build the real values: a Secret comes as a placeholder and static pages would lose the banner.
+- **Smoke test:** `node scripts/beta/smoke.mjs <web> <api> --public` for the public beta; without the flag it checks the gate.
+- **API:** full `scripts/beta/deploy-api.sh` from backend `main` (0ab4bfea) through `promote.sh` (database backup first).
+- **Open now:** anyone can sign up and use server actions; costs are bounded by the API's caps (WhatsApp codes 300/day on the Meta test number, notices 200/day, Gmail, Rekognition 5000/month, selfie off). Closing again needs `npx vercel cache purge` after the redeploy (public `/media` copies on the CDN).
 
 ## runkay.com live (2026-12-22)
 **The private beta answers at `https://runkay.com` and its API at `https://api.runkay.com`** (branch `chore/runkay-com-domain` in the platform; docs, `render.yaml` and the `.env.beta` example). The owner bought `runkay.com` in Vercel (team «cliffdaniel's projects», Vercel DNS). Full record in `docs/despliegue.md`, «Runkay domains» and «Hosts and promotion».

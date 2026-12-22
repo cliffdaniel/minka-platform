@@ -19,7 +19,9 @@ BETA_API_HOST=
 VULTR_API_KEY=
 BETA_DATABASE_URL=postgresql://<user>:<password>@<host>/beta?sslmode=require
 
-# --- Private beta gate (you choose it; share it only with demo guests) ---
+# --- Beta gate (you choose it; share it only with demo guests) ---
+# The beta is PUBLIC since 2026-12-22: the beta's Vercel project sets RUNKAY_BETA_GATE=false, so nobody
+# types the code. Keep the code anyway: the API still requires it, and it turns the gate back on.
 RUNKAY_BETA_ACCESS_CODE=
 # Brand subdomains (events-brands block G) are ON in the beta since 2026-12-22: the beta's Vercel
 # project sets RUNKAY_BRAND_ROOT_DOMAIN=runkay.com (Production). Nothing here reads it.
