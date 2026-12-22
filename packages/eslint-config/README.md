@@ -56,7 +56,7 @@ At most 3 parameters; beyond that, an options object. It replaces ESLint's `max-
 
 ### no-hard-coded-values
 
-Colors and pixel lengths come from the design tokens (`var(--runkay-…)` or `@runkay/design-tokens`), never from literals. A string, a template literal or a JSX attribute fails on its first hex color (`#fff`, `#14231C80`; not `#main` nor `#section-2`), `rgb()`/`rgba()`/`hsl()`/`hsla()` color or `px` length (`12px`, `calc(100% - 8px)`, `0px`). Import and export sources, directives, string literal types, object and type keys, `console.*` arguments and SVG geometry (`d`, `points`, `viewBox`) are not values, so they are not checked. A `sizes` JSX attribute and a `sizes` or `rootMargin` object key only take px (image media conditions, IntersectionObserver margins), so only their colors are reported.
+Colors and pixel lengths come from the design tokens (`var(--runkay-…)` or `@runkay/design-tokens`), never from literals. A string, a template literal or a JSX attribute fails on its first hex color (`#fff`, `#14231C80`; not `#main` nor `#section-2`), `rgb()`/`rgba()`/`hsl()`/`hsla()` color or `px` length (`12px`, `calc(100% - 8px)`, `0px`). Import and export sources, directives, string literal types, object and type keys, `console.*` arguments and SVG geometry (`d`, `points`, `viewBox`) are not values, so they are not checked. A `sizes` JSX attribute, a string that is an image `sizes` value (`'(min-width: 1280px) 400px, 100vw'`) and a `sizes` or `rootMargin` object key only take px (image media conditions, IntersectionObserver margins), so only their colors are reported.
 
 ### no-native-controls
 

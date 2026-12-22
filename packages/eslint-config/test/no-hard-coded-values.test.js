@@ -48,6 +48,7 @@ ruleTester.run('no-hard-coded-values', rule, {
         '<img sizes="(max-width: 768px) 100vw, 50vw" alt="" />',
         '<Image sizes={`(min-width: 1024px) 33vw, ${fallback}`} alt="" />',
         "const image = { sizes: '(max-width: 768px) 100vw' };",
+        "const CARD_SIZES = '(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw';",
         "new IntersectionObserver(load, { rootMargin: '600px 0px' });",
         "const options = { 'rootMargin': '0px 0px 200px 0px' };",
         "<List options={{ rootMargin: isWide ? '600px' : '200px' }} />",
@@ -175,6 +176,10 @@ ruleTester.run('no-hard-coded-values', rule, {
         {
             code: "const sizes = { small: '12px' } as const;",
             errors: [{ messageId: 'length', data: { value: '12px' } }],
+        },
+        {
+            code: "const CARD_SIZES = '(min-width: 1280px) #fff';",
+            errors: [{ messageId: 'color', data: { value: '#fff' } }],
         },
         {
             code: '<img sizes="(max-width: 768px) #fff" alt="" />',

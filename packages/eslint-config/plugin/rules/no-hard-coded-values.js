@@ -39,6 +39,9 @@ const PX_ONLY_ATTRIBUTES = new Set(['sizes']);
 /** Object keys that only take px: `sizes`, and an IntersectionObserver's `rootMargin` (px or %). */
 const PX_ONLY_KEYS = new Set(['rootMargin', 'sizes']);
 
+/** A string that is an image's `sizes` value kept in a constant: `(min-width: 1280px) 400px, 100vw`. */
+const IMAGE_SIZES_VALUE = /^\s*\((?:min|max)-width:\s*[\d.]+px\)\s/u;
+
 /**
  * Where a parent keeps a literal that names something instead of being a value: a module source,
  * the name of a module or an enum member, the key of an object, class or type member.
@@ -210,9 +213,10 @@ export default createRule({
 
             const ancestors = context.sourceCode.getAncestors(node);
 
-            const reported = isPxOnly(ancestors)
-                ? firstHardCodedValue(texts, COLOR_PATTERNS)
-                : found;
+            const reported =
+                isPxOnly(ancestors) || IMAGE_SIZES_VALUE.test(texts.join(''))
+                    ? firstHardCodedValue(texts, COLOR_PATTERNS)
+                    : found;
 
             if (reported && !isOutsideCss(ancestors)) {
                 context.report({
