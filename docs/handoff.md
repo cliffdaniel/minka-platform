@@ -1,6 +1,22 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, block N: English API values and ids in backend, `@runkay/rules` and mobile).
+Last update: 2026-12-22, Claude Code (web redesign, block F: photo pipeline).
+
+## Web redesign, block F: photo pipeline (2026-12-22)
+
+**The site photo pack has its upload script, its manifest, its API and its credited photo component; events without a cover show a «Foto referencial»** (branch `feat/web-redesign-f-photos` in the platform, backend and web; PRs [runkay-backend#58](https://github.com/jdanielarenasv/runkay-backend/pull/58) and [runkay-web#75](https://github.com/jdanielarenasv/runkay-web/pull/75), merged; platform PR with the submodule pointers and these docs). Production keeps showing the illustrated landscapes until the owner uploads the pack (OWNER_TODO F1).
+
+- **Upload:** `node scripts/upload-site-photos.mjs` renders the 12 approved photos (`.agents/tasks/web-redesign/reference/photos/`, credits and focal points in `site-photos.json`) into AVIF and WebP sizes (320, 640, 960, 1280 and 1568 px) and a 24 px LQIP with sharp. Dry run by default into `runkay-web/public/photos-dev/site-photos/` (gitignored: run it once on a new machine to see photos in development); `--apply` uploads to `RUNKAY_STORAGE_PROVIDER` (disk or s3/R2) from the environment, manifest last. File names carry a content hash, so re-running is safe.
+- **Manifest contract (version 1, storage key `site-photos/manifest.json`):** per photo `id`, `alt` (Spanish), `lqip` (data URL), `width`, `height`, `focalPoint {x, y}` (0–1), `credit` («Foto: autor · fuente»), `author`, `source`, `license`, `licenseUrl`, `disciplines` (API sport keys), `cities`, `sections` (`hero`, `discipline`, `city`, `auth`, `invitation`, `event-fallback`), `minors`, `variants.{avif,webp}[] {width, height, file}`.
+- **API (public, Swagger):** `GET /api/site-photos` (manifest, 5 min cache) and `GET /api/site-photos/{file}` (one year, immutable); 404 while nothing is uploaded. The browser loads the files through the web's `/media/site-photos/` proxy.
+- **How blocks G–L use it (web):**
+    - Load in a Server Component: `const library = await loadSitePhotoLibrary(devSitePhotoFolder)` (`src/infrastructure/photos/site-photo-library.ts`; `devSitePhotoFolder` from `PublicSite/photo-source.ts`).
+    - Pick: `photosFor(library, { section: 'hero' })`, `{ section: 'discipline', discipline: 'trail' }`, `{ section: 'city', city: 'Arequipa' }` (`@/src/domain/entities`). Events: `assignEventPhotos(events, byOrganizer, library)` for a list (cover → organizer photos → «Foto referencial»), `assignEventPhotos([event, ...related], …)` on an event page.
+    - Show: `<CreditedPhoto photo={asset} sizes="(min-width: 1280px) 400px, 100vw" ratio="16 / 10" />` (molecule `Molecules/CreditedPhoto`). Without `ratio` it fills its positioned parent. `priority` only for the page's LCP image; `referential` adds the «Foto referencial» label; `credit="caption"` puts the credit under the photo. Where a `SitePhoto` already flows, `Photo` takes `asset`, `referential`, `sizes` and `priority` (`packPhoto(asset)` in `PublicSite/event-photos.ts` wraps a pack photo).
+    - Never render a pack photo with a bare `<img>`, and never add an image to the code without a `site-photos.fixture.json` next to it: `check-photos.mjs` fails the build.
+- **Decisions:** the API serves the pack (the R2 bucket is private); the credit is a solid ink chip with white text (section 8: solid badges, contrast independent of the photo), measured on the brightest photo by the `OnTheBrightestPhoto` story; `kids-run` (children) is marked `minors` and never chosen for an event; the stand-in photo is picked by the event's id (same on card and page, for the card → page morph) and a list moves to the next candidate only to avoid repeating the previous card; four 640 px fixture variants (about 120 KB, from the approved pack) are committed for stories and tests.
+- **Left for later blocks:** the home hero, the discipline and city sections, the sign-in panel and the invitations still use their current photos (organizer photos or landscapes); blocks G–L switch them to `photosFor(…)` with `CreditedPhoto` when they rebuild those pages. Block C's `EventCover` remains the last fallback.
+- **Verification:** see `docs/project-status.md` (2026-12-22, block F).
 
 ## Web redesign, block N: English API values and ids in backend, `@runkay/rules` and mobile (2026-12-22)
 
