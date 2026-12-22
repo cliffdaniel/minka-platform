@@ -4,7 +4,7 @@ description: Rebuild the whole Runkay web (84 screens) on a fully defined design
 
 Run the work in `docs/web-redesign/INSTRUCTIONS.md` from start to finish, block by block (section 11).
 
-The reference pack must be unzipped at the root of runkay-platform as `.design-ref/`. If it is missing, stop and ask me for it.
+The reference pack (screens, mockups and photos) is in `docs/web-redesign/reference/`.
 
 Everything in the repository is written in English. Only text that end users see stays in Spanish.
 

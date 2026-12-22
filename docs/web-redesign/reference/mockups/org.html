@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="site.css">
+<style>
+:root{--brand:#1E8B3C}
+.url{display:flex;justify-content:center;padding:10px 0;background:#EDE8DA;font-size:13px;color:var(--muted)}
+.url span{background:#fff;border-radius:99px;padding:6px 16px;font-weight:600;color:var(--ink)}
+.url b{color:var(--brand)}
+.cover{position:relative;height:460px;border-radius:40px;overflow:hidden;margin-top:6px}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.cover .cr{position:absolute;right:22px;bottom:18px;color:rgba(255,255,255,.8);font-size:11px;z-index:2}
+.idrow{display:flex;align-items:flex-start;gap:28px;margin:-90px 0 0 40px;position:relative;z-index:3}
+.blogo{width:180px;height:180px;border-radius:50%;background:url(img/timon-logo.jpg) center/cover;border:8px solid var(--cream);flex:none}
+.idt{margin-top:104px;flex:1;display:flex;justify-content:space-between;align-items:flex-end}
+.idt h1{font-size:64px;letter-spacing:-.06em;line-height:.95}
+.idt p{font-size:17px;color:var(--muted);margin-top:8px}
+.verified{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--brand);background:#E3F3E7;border-radius:99px;padding:5px 11px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 0}
+.stat{background:#fff;border-radius:26px;padding:24px}
+.stat b{font-size:48px;letter-spacing:-.05em;display:block;line-height:1}
+.stat span{font-size:14px;color:var(--muted)}
+.stat.g{background:var(--brand);color:#fff}
+.stat.g span{color:#D6EEDC}
+.tabs{display:flex;gap:6px;margin:56px 0 26px;border-bottom:1px solid var(--sand)}
+.tab{font-size:16px;font-weight:600;padding:14px 18px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-color:var(--brand)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+section{margin-top:84px}
+.h3{font-weight:700;font-size:40px;letter-spacing:-.05em;margin-bottom:22px;display:flex;justify-content:space-between;align-items:end}
+.h3 small{font-size:15px;color:var(--muted);letter-spacing:0;font-weight:500}
+.past{background:#fff;border-radius:30px;overflow:hidden}
+.prow{display:grid;grid-template-columns:110px 1fr 160px 150px 170px;align-items:center;padding:18px 26px;border-bottom:1px solid var(--soft);font-size:15px}
+.prow:last-child{border:0}
+.prow .d{font-weight:700;font-size:15px}
+.prow .d small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.prow h4{font-size:18px;letter-spacing:-.02em}
+.prow .c{color:var(--muted)}
+.prow a{justify-self:end;font-size:14px;font-weight:600;border:1.5px solid var(--sand);border-radius:99px;padding:8px 14px}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:end}
+.pod{background:#fff;border-radius:30px;padding:24px;text-align:center;position:relative}
+.pod .av{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;background:var(--soft);display:grid;place-items:center}
+.pod .pl{position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px}
+.pod h4{font-size:20px;letter-spacing:-.03em;color:#9AA49E}
+.pod p{font-size:14px;color:var(--muted);margin-top:4px}
+.pod .tm{font-size:30px;font-weight:700;letter-spacing:-.04em;margin-top:12px}
+.pod.first{background:var(--ink);color:#fff;padding-top:40px;padding-bottom:40px}
+.pod.first .av{background:rgba(255,255,255,.1);width:120px;height:120px}
+.pod.first h4{color:#8FA197}
+.pod.first p{color:#C9D3CC}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.gal div{border-radius:24px;background-size:cover;background-position:center}
+.gal div:first-child{grid-row:span 2}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:84px}
+.cbox{background:var(--brand);color:#fff;border-radius:36px;padding:44px}
+.cbox h3{font-size:46px;letter-spacing:-.05em;line-height:1}
+.cbox p{color:#D6EEDC;margin:14px 0 26px;font-size:16px}
+.sp{background:#fff;border-radius:36px;padding:36px}
+.sp h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slots div{height:84px;border-radius:18px;border:2px dashed var(--sand);display:grid;place-items:center;font-size:13px;color:var(--muted);font-weight:600}
+</style></head><body>
+<div class="url"><span>🔒 <b>timon</b>.runkay.com</span></div>
+<div class="wrap">
+<div class="nav"><div class="brand"><svg width="30" height="30" viewBox="0 0 120 120"><g transform="translate(10,0) skewX(-12)"><mask id="mk1"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><rect x="0" y="40" width="44" height="6" fill="#000"/><rect x="0" y="58" width="40" height="6" fill="#000"/><rect x="0" y="76" width="36" height="6" fill="#000"/></mask><g mask="url(#mk1)" fill="#14231C"><path fill-rule="evenodd" d="M26 12 H70 C92 12 104 26 104 44 C104 60 95 70 82 74 L104 108 H80 L60 76 H48 V108 H26 Z M48 30 V58 H68 C78 58 82 52 82 44 C82 36 78 30 68 30 Z"/></g></g></svg>runkay</div><div class="links"><a>Eventos</a><a>Disciplinas</a><a>Ciudades</a><a class="on">Organizadores</a><a>Fotos</a></div><div class="navr"><a class="btn ghost sm">Publicar evento</a><a class="btn ink sm">Ir a mi panel</a></div></div>
+<div class="cover"><img src="img/marathon-crowd.jpg"><span class="cr">Foto referencial · Daniel Stiel · Unsplash</span><div class="motion" style="left:24px;top:24px">Animación · la portada se mueve más lento al bajar</div></div>
+<div class="idrow"><div class="blogo"></div>
+  <div class="idt"><div><h1>Timón Eventos Running</h1><p>Carreras de running en Tacna y Arequipa · timon.pe</p></div>
+  <div style="display:flex;gap:10px"><a class="btn ghost">Compartir</a><a class="btn" style="background:var(--brand);color:#fff">Escribir por WhatsApp</a></div></div>
+</div>
+<div class="stats">
+  <div class="stat g"><b>9</b><span>carreras publicadas</span></div>
+  <div class="stat"><b>3</b><span>con inscripción abierta</span></div>
+  <div class="stat"><b>2</b><span>ciudades: Tacna y Arequipa</span></div>
+  <div class="stat"><b>1–13K</b><span>distancias, de niños a 13K</span></div>
+</div>
+<div class="tabs"><span class="tab on">Próximos</span><span class="tab">Pasados</span><span class="tab">Podios</span><span class="tab">Fotos</span><span class="tab">Sobre Timón</span></div>
+
+<div class="cards">
+  <div class="ecard"><div class="ph"><img src="img/event-cyclists.jpg"><div class="top"><div class="date">27<small>DIC</small></div><span class="chip l">Faltan 5 días</span></div><span class="credit">Foto: Cs-wolves · CC BY-SA 4.0</span></div><div class="b"><h3>Corre frente al mar 13k ciclismo y running</h3><div class="m">Tacna · Dom 27 dic · 8:00 a. m.</div><div class="dist"><span class="chip">13K running</span><span class="chip">13K ciclismo</span><span class="chip">1K niños</span></div><div class="f"><span>Inscripción abierta</span><span>desde <b>S/ 25</b></span></div></div></div>
+  <div class="ecard"><div class="ph"><img src="img/marathon-feet.jpg"><div class="top"><div class="date">03<small>ENE</small></div></div><span class="credit">Foto referencial · Unsplash</span></div><div class="b"><h3>Reyes Run 8k</h3><div class="m">Arequipa · Dom 3 ene · 8:10 a. m.</div><div class="dist"><span class="chip">8K</span></div><div class="f"><span>Inscripción abierta</span><span>desde <b>S/ 30</b></span></div></div></div>
+  <div class="ecard"><div class="ph"><img src="img/lima-costa.jpg"><div class="top"><div class="date">17<small>ENE</small></div></div><span class="credit">Foto referencial · Unsplash</span></div><div class="b"><h3>Corre A TODA COSTA 7.7KM</h3><div class="m">Tacna · Dom 17 ene · 8:27 a. m.</div><div class="dist"><span class="chip">7.7K</span></div><div class="f"><span>Inscripción abierta</span><span>desde <b>S/ 25</b></span></div></div></div>
+</div>
+
+<section>
+  <div class="h3">Carreras pasadas <small>Resultados y fotos de cada fecha</small></div>
+  <div class="past">
+    <div class="prow"><div class="d">13 dic<small>2026</small></div><h4>MIAU RUN 7K</h4><span class="c">Tacna</span><span class="c">7K</span><a>Resultados →</a></div>
+    <div class="prow"><div class="d">1 nov<small>2026</small></div><h4>FUN RUN 8K</h4><span class="c">Arequipa</span><span class="c">8K</span><a>Resultados →</a></div>
+    <div class="prow"><div class="d">25 oct<small>2026</small></div><h4>Miculla trail 8.8k</h4><span class="c">Tacna</span><span class="c">8.8K · trail</span><a>Resultados →</a></div>
+    <div class="prow"><div class="d">17 oct<small>2026</small></div><h4>Tierra Bendita</h4><span class="c">—</span><span class="c">—</span><a>Resultados →</a></div>
+    <div class="prow"><div class="d">13 sep<small>2026</small></div><h4>Dayan Jiménez 5k</h4><span class="c">—</span><span class="c">5K</span><a>Resultados →</a></div>
+    <div class="prow"><div class="d">5 sep<small>2026</small></div><h4>Cusacani 5k</h4><span class="c">—</span><span class="c">5K</span><a>Resultados →</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="h3">Podio destacado · MIAU RUN 7K <small>Categoría libre · los nombres salen de los resultados oficiales</small></div>
+  <div class="podium">
+    <div class="pod"><span class="pl" style="background:#E3E6E4">2</span><div class="av"><svg width="40" height="40" viewBox="0 0 24 24" fill="#C9CFCB"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z"/></svg></div><h4>Nombre del deportista</h4><p>Club · Categoría libre</p><div class="tm">--:--</div></div>
+    <div class="pod first"><span class="pl" style="background:var(--lime);color:var(--ink)">1</span><div class="av"><svg width="52" height="52" viewBox="0 0 24 24" fill="#4E6357"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z"/></svg></div><h4>Nombre del deportista</h4><p>Club · Categoría libre</p><div class="tm">--:--</div><a class="btn lime sm" style="margin-top:16px">Ver perfil</a></div>
+    <div class="pod"><span class="pl" style="background:#F1DFC9">3</span><div class="av"><svg width="40" height="40" viewBox="0 0 24 24" fill="#C9CFCB"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7z"/></svg></div><h4>Nombre del deportista</h4><p>Club · Categoría libre</p><div class="tm">--:--</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="h3">Fotos <small>Fotos referenciales · aquí van las fotos de sus carreras</small></div>
+  <div class="gal"><div style="background-image:url(img/marathon-crowd.jpg)"></div><div style="background-image:url(img/marathon-feet.jpg)"></div><div style="background-image:url(img/event-cyclists.jpg)"></div><div style="background-image:url(img/lima-costa.jpg)"></div><div style="background-image:url(img/kids-run.jpg);background-position:50% 80%"></div></div>
+</section>
+
+<div class="contact">
+  <div class="cbox"><div class="eyebrow" style="color:#C6F135">Contacto</div><h3>¿Preguntas sobre una carrera?</h3><p>Escríbele a Timón directamente. Responde el equipo del organizador.</p><div style="display:flex;gap:10px"><a class="btn lime">WhatsApp · 999 440 400</a><a class="btn" style="background:rgba(255,255,255,.14);color:#fff">info@timon.pe</a></div></div>
+  <div class="sp"><h4>Auspiciadores de Timón</h4><div class="slots"><div>Logo auspiciador</div><div>Logo auspiciador</div><div>Logo auspiciador</div><div>Logo auspiciador</div></div></div>
+</div>
+</div>
+<footer class="big" style="margin-top:90px"><div class="wrap"><div class="fcols"><div><div class="brand" style="color:#fff"><svg width="30" height="30" viewBox="0 0 120 120"><g transform="translate(10,0) skewX(-12)"><mask id="mw0"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><rect x="0" y="40" width="44" height="6" fill="#000"/><rect x="0" y="58" width="40" height="6" fill="#000"/><rect x="0" y="76" width="36" height="6" fill="#000"/></mask><g mask="url(#mw0)" fill="#FFFBF2"><path fill-rule="evenodd" d="M26 12 H70 C92 12 104 26 104 44 C104 60 95 70 82 74 L104 108 H80 L60 76 H48 V108 H26 Z M48 30 V58 H68 C78 58 82 52 82 44 C82 36 78 30 68 30 Z"/></g></g></svg>runkay</div><p style="margin-top:14px;max-width:300px;line-height:1.6">Página de marca de Timón Eventos Running en Runkay.</p></div><div><h5>Explora</h5><p>Eventos<br>Disciplinas<br>Ciudades<br>Fotos</p></div><div><h5>Organizadores</h5><p>Publicar evento<br>Precios<br>Marcas</p></div><div><h5>Tu cuenta</h5><p>Ir a mi panel<br>Mis inscripciones</p></div><div><h5>Legal</h5><p>Términos<br>Privacidad<br>Libro de Reclamaciones</p></div></div></div></footer>
+</body></html>

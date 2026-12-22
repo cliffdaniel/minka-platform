@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="dash.css"><style>
+.chart{display:flex;align-items:flex-end;gap:7px;height:170px;padding-top:10px}
+.chart div{flex:1;background:#DDE9D5;border-radius:8px 8px 3px 3px;position:relative}
+.chart div.hi{background:var(--green)}
+.chart div.lm{background:var(--lime)}
+.xl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+.pq{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;border:1.5px solid var(--soft);margin-bottom:8px}
+.pq.on{border-color:var(--ink);background:#FBFDF4}
+.pq .rc{width:44px;height:56px;border-radius:8px;background:linear-gradient(#EDE3F0,#fff);border:1px solid #E2D5E7;flex:none;position:relative}
+.pq .rc:before{content:"";position:absolute;left:8px;right:8px;top:10px;height:6px;border-radius:3px;background:#742284;opacity:.7}
+.pq .rc:after{content:"";position:absolute;left:8px;right:14px;top:22px;height:4px;border-radius:3px;background:#C9BBD0;box-shadow:0 8px 0 #C9BBD0,0 16px 0 #C9BBD0}
+.pq b{font-size:14px;display:block}.pq span{font-size:12px;color:var(--muted)}
+.pq .amt{margin-left:auto;text-align:right}
+.rec{width:250px;height:460px;border-radius:26px;background:#fff;border:1px solid #E6DCEA;margin:0 auto;padding:22px 18px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.rec .h{height:34px;border-radius:10px;background:#742284;opacity:.85;margin-bottom:22px}
+.rec .ln{height:10px;border-radius:5px;background:#ECE6EF;margin:12px 0}
+.rec .big{height:38px;border-radius:10px;background:#ECE6EF;margin:22px 0;width:70%}
+.hl{position:absolute;left:10px;right:10px;border:2.5px solid var(--lime);border-radius:12px;background:rgba(198,241,53,.18)}
+.hl small{position:absolute;right:-6px;top:-12px;background:var(--ink);color:var(--lime);font-size:11px;font-weight:700;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--soft);font-size:14px}
+.kv span{color:var(--muted)}.kv b.ok{color:#2F7A2A}
+.wiz{display:flex;gap:6px;margin-bottom:22px}
+.wiz div{flex:1;background:#fff;border-radius:16px;padding:12px 14px;font-size:13px;color:var(--muted);font-weight:600;border:1.5px solid transparent}
+.wiz div b{display:block;font-size:11px;letter-spacing:.06em;color:#9AA49E}
+.wiz .done{color:var(--ink)}.wiz .done b{color:var(--green)}
+.wiz .on{border-color:var(--ink);color:var(--ink)}
+.modrow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 40px;gap:10px;align-items:center;margin-bottom:10px}
+.modrow .in{padding:11px 13px;font-size:14px}
+.scan{height:540px;border-radius:30px;background:#0E1A14;position:relative;overflow:hidden}
+.scan .fr{position:absolute;left:50%;top:50%;width:240px;height:240px;transform:translate(-50%,-55%);border-radius:28px;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}
+.scan .fr i{position:absolute;width:44px;height:44px;border:5px solid var(--lime)}
+.scan .ln{position:absolute;left:50%;top:44%;width:220px;height:3px;background:var(--lime);transform:translateX(-50%);box-shadow:0 0 18px var(--lime)}
+.spt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.spt div{height:86px;border-radius:16px;border:2px dashed var(--sand);display:grid;place-items:center;font-size:12px;color:var(--muted);font-weight:600;background:#fff}
+.tier{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.tier b{font-size:15px}
+.colors{display:flex;gap:10px}.colors i{width:44px;height:44px;border-radius:14px;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--sand)}
+.drop{border:2px dashed var(--green);background:#F7FBE9;border-radius:22px;padding:28px;text-align:center}
+.drop b{font-size:16px;display:block;margin-top:8px}
+</style></head><body class="d"><div class="shell"><aside class="side"><div class="brand"><svg width="28" height="28" viewBox="0 0 120 120"><g transform="translate(10,0) skewX(-12)"><mask id="mx36"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><rect x="0" y="40" width="44" height="6" fill="#000"/><rect x="0" y="58" width="40" height="6" fill="#000"/><rect x="0" y="76" width="36" height="6" fill="#000"/></mask><g mask="url(#mx36)" fill="#14231C"><path fill-rule="evenodd" d="M26 12 H70 C92 12 104 26 104 44 C104 60 95 70 82 74 L104 108 H80 L60 76 H48 V108 H26 Z M48 30 V58 H68 C78 58 82 52 82 44 C82 36 78 30 68 30 Z"/></g></g></svg>runkay</div><div class="role"><span class="">Deportista</span><span class="on">Organizador</span><span class="">Fotógrafo</span></div><div class="grp">Organización</div><a class=""><i></i>Inicio</a><a class=""><i></i>Eventos</a><a class=""><i></i>Inscripciones<b>7</b></a><a class=""><i></i>Entrega de kits</a><a class=""><i></i>Circuitos</a><div class="grp">Marca</div><a class="on"><i></i>Marcas</a><a class=""><i></i>Perfil de organizador</a><a class=""><i></i>Cuenta</a><a style="margin-top:14px"><i></i>Volver a la web</a><div class="me"><div class="av">OD</div><div><b>Organizador demo</b><span>Organizador</span></div></div></aside><main class="main"><div class="topb"><div class="q">⌕  Buscar eventos, inscritos o pagos</div><div style="flex:1"></div><span class="demo">Beta · datos de demostración</span><div class="ic">🔔<u></u></div><div class="av" style="width:44px;height:44px">OD</div></div><div class="crumbd">Marcas › Editar</div><div class="ph1"><div><h1>Organizador demo</h1><p>Página de marca</p></div><div style="display:flex;gap:10px"><a class="btn ghost sm">Ver página ↗</a><a class="btn ink sm">Guardar</a></div></div><div class="g21"><div class="card"><div class="g2" style="gap:12px"><div class="fld"><label>Nombre de la marca</label><div class="in">Organizador demo</div></div><div class="fld"><label>Dirección</label><div class="in"><b>organizador-demo</b>.runkay.com</div><small>Disponible ✓</small></div></div><div class="fld"><label>Descripción</label><div class="in" style="height:80px">Carreras de running en Lima para todas las edades.</div></div><div class="g2" style="gap:12px"><div class="fld"><label>Logo</label><div class="drop" style="padding:18px"><b style="font-size:14px">Subir logo</b></div></div><div class="fld"><label>Portada</label><div class="drop" style="padding:18px;background:url(img/marathon-crowd.jpg) center/cover;color:#fff;border-color:transparent"><b style="font-size:14px">Cambiar portada</b></div></div></div><div class="fld"><label>Color de la marca</label><div class="colors"><i style="background:#1E8B3C"></i><i style="background:#265846"></i><i style="background:#2F5C80"></i><i style="background:#B4402A"></i><i style="background:#14231C"></i></div></div></div><div class="card" style="background:var(--cream)"><h3>Vista previa</h3><div style="margin-top:14px;border-radius:20px;overflow:hidden;background:#fff"><div style="height:110px;background:url(img/marathon-crowd.jpg) center/cover"></div><div style="padding:14px"><div class="av" style="margin-top:-40px;width:60px;height:60px;border:4px solid #fff">OD</div><b style="display:block;margin-top:8px">Organizador demo</b><span class="muted" style="font-size:12px">1 evento próximo</span></div></div></div></div></main></div></body></html>

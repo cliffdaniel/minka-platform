@@ -27,12 +27,17 @@ The owner's words, which are the acceptance criteria:
 - After each block, update `docs/HANDOFF.md` and `docs/PROJECT_STATUS.md`.
 - Tell the owner in chat right away when something needs him.
 
-### Reference pack (not in Git)
+### Reference pack
 
-- The owner received `runkay-design-ref.zip`. It holds the 84 screens, the HTML/CSS mockups they were rendered from, the site photo pack with credits, and Wiku in three poses.
-- He unzips it at the root of runkay-platform as **`.design-ref/`**, which is git-ignored because it holds photos of real people. If the folder is missing, stop and ask him for it.
-- Open the mockups in a browser (`.design-ref/runkay-design-ref/mockups/*.html`) to read exact sizes, colors, radii and spacing. **The screens are the target.** Where these instructions and a screen disagree, these instructions win: for example, never show placeholders, and never use marquees.
-- The three Wiku poses are also committed in this folder, under `mascot/`. They are drawings Runkay owns.
+Everything you need is in this folder, under `reference/`:
+
+- `screens/`: the 84 approved screens, by section.
+- `mockups/`: the HTML/CSS they were rendered from. Open any `.html` in a browser to read exact sizes, colors, radii and spacing; the fonts sit in `reference/`.
+- `photos/`: the site photo pack, with `CREDITS.md`.
+
+The three Wiku poses are in `mascot/`; they are drawings Runkay owns.
+
+**The screens are the target.** Where these instructions and a screen disagree, these instructions win: for example, never show placeholders, and never use marquees.
 
 ## 1. Rules that cannot be broken
 
@@ -298,7 +303,7 @@ Product components (they name events, organizers or roles) live in `Product/`, a
 
 The paths below are the Spanish URLs users see; the folders behind them are English (section 1b).
 
-The screens are in `.design-ref/runkay-design-ref/screens/`. Build each route like its screen.
+The screens are in `docs/web-redesign/reference/screens/`. Build each route like its screen.
 
 **Public**
 
@@ -476,14 +481,14 @@ Every route that exists in `src/app` today must have its new design when this wo
    - Timón, from timon.pe;
    - the featured events.
 2. **Album photos** from photographers.
-3. **The site photo pack** (`.design-ref/runkay-design-ref/photos/`, Unsplash License, credits in `CREDITS.md`), for:
+3. **The site photo pack** (`docs/web-redesign/reference/photos/`, committed with the owner's approval of December 22; Unsplash License, credits in `CREDITS.md`), for:
    - marketing sections (home hero, disciplines, cities, auth pages);
    - as the fallback for an event without a cover: pick by discipline, and label it «Foto referencial» with the credit.
 
 **Storage.**
 - Upload the photo pack to the app's media storage with a new script, `scripts/upload-site-photos.mjs`, run by the owner or by you with his storage variables. Generate AVIF and WebP sizes and LQIP.
 - Store the credits in the DB or in a JSON in storage.
-- **Never commit photos** to Git (the repo is public).
+- Do not commit other photos to Git (the repo is public): event and album photos go only to storage.
 
 **Every image:**
 - has a meaningful `alt` in Spanish;
@@ -608,4 +613,4 @@ In chat, at the end of each block and at the end:
 - the performance numbers per route;
 - the axe results;
 - the list of any route or state not yet covered;
-- anything he must do: put `.design-ref/` in place, run the photo upload, and supply the Perú Trail Series originals.
+- anything he must do: run the photo upload, and supply the Perú Trail Series originals.

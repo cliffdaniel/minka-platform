@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="site.css">
+<style>
+.hero{position:relative;height:900px;overflow:hidden;color:#fff}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scaleX(-1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,14,.45) 0%,rgba(8,20,14,0) 30%,rgba(8,20,14,.15) 55%,rgba(8,20,14,.85) 100%)}
+.hero .in{position:absolute;left:80px;right:80px;bottom:150px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+.hero h1{font-size:118px;line-height:.9;letter-spacing:-.065em;font-weight:700;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.sub{font-size:20px;max-width:520px;margin-top:22px;color:rgba(255,255,255,.88);line-height:1.4}
+.next{width:330px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.25);border-radius:26px;padding:12px;display:flex;gap:12px;align-items:center}
+.next img{width:84px;height:84px;border-radius:18px;object-fit:cover}
+.next small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--lime)}
+.next b{display:block;font-size:16px;letter-spacing:-.02em;margin:3px 0}
+.next span{font-size:13px;opacity:.85}
+.search{position:absolute;left:80px;right:80px;bottom:44px;z-index:3;background:#fff;border-radius:99px;padding:10px;display:flex;align-items:center;color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.search .f{flex:1;padding:8px 26px;border-right:1px solid var(--sand)}
+.search .f:nth-child(3){border:0}
+.search .f small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.search .f b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.search .btn{padding:20px 34px;font-size:16px}
+.marq{background:var(--lime);overflow:hidden;white-space:nowrap;padding:22px 0;font-size:44px;font-weight:700;letter-spacing:-.04em}
+.marq span{margin:0 26px}
+.marq i{font-style:normal;display:inline-block;width:14px;height:14px;background:var(--ink);border-radius:50%;vertical-align:middle}
+section{margin-top:110px;position:relative}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.tile{position:relative;border-radius:32px;overflow:hidden;color:#fff}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65))}
+.tile .t{position:absolute;left:26px;bottom:24px;right:26px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+.tile h3{font-size:40px;letter-spacing:-.05em;line-height:1}
+.tile p{font-size:14px;opacity:.85;margin-top:6px}
+.arrow{width:48px;height:48px;border-radius:50%;background:#fff;color:#14231C;font-size:20px;font-weight:700;display:grid;place-items:center;flex:none}
+.tile.big{grid-row:span 2}
+.tile.big h3{font-size:64px}
+.tabs{display:flex;gap:8px}
+.tab{font-size:14px;font-weight:600;padding:10px 18px;border-radius:99px;border:1.5px solid var(--sand)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.city{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.cityph{position:relative;border-radius:36px;overflow:hidden;height:620px;color:#fff}
+.cityph img{width:100%;height:100%;object-fit:cover}
+.cityph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 35%)}
+.cityph .t{position:absolute;left:36px;top:34px;z-index:2}
+.cityph h2{font-size:84px;letter-spacing:-.06em;line-height:.9}
+.cityph .cr{position:absolute;right:20px;bottom:16px;font-size:11px;opacity:.8;z-index:2}
+.cityside{display:flex;flex-direction:column;gap:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:15px;font-weight:600;padding:12px 18px;border-radius:99px;background:#fff}
+.pill.on{background:var(--ink);color:#fff}
+.row{background:#fff;border-radius:26px;padding:14px;display:flex;gap:16px;align-items:center}
+.row img{width:120px;height:96px;border-radius:18px;object-fit:cover}
+.row h4{font-size:19px;letter-spacing:-.03em}
+.row p{font-size:14px;color:var(--muted);margin-top:4px}
+.row .btn{margin-left:auto}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.fcard{position:relative;height:420px;border-radius:36px;overflow:hidden;color:#fff}
+.fcard img{width:100%;height:100%;object-fit:cover}
+.fcard:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.1) 70%)}
+.fcard .t{position:absolute;left:36px;top:36px;bottom:36px;z-index:2;display:flex;flex-direction:column;max-width:330px}
+.fcard h3{font-size:46px;letter-spacing:-.05em;line-height:.95;margin:16px 0 12px}
+.fcard p{font-size:15px;opacity:.9}
+.fcard .btn{margin-top:auto;align-self:flex-start}
+.dark{background:var(--ink);color:#fff;border-radius:44px;padding:80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;overflow:hidden;position:relative}
+.dark h2{font-size:72px;letter-spacing:-.06em;line-height:.92}
+.dark h2 em{font-style:normal;color:var(--lime)}
+.dark p{font-size:18px;color:#C9D3CC;line-height:1.5;margin:22px 0 30px;max-width:460px}
+.phone{width:330px;height:640px;border-radius:52px;background:#0B1510;border:10px solid #22332A;margin:0 auto;overflow:hidden;position:relative;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.phone .scr{position:absolute;inset:0;background:var(--cream);color:var(--ink);padding:44px 16px 16px}
+.selfie{display:flex;gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px}
+.selfie .av{width:54px;height:54px;flex:none;border-radius:50%;background:url(img/hero-trail.jpg) -326px -151px/1100px auto;border:3px solid var(--lime)}
+.selfie b{font-size:15px}
+.selfie span{font-size:12px;color:var(--muted)}
+.ph3{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.ph3 div{height:104px;border-radius:14px;background-size:cover;position:relative}
+.ph3 div:after{content:"";position:absolute;right:6px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--lime)}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(198,241,53,.35),rgba(198,241,53,0) 65%);right:40px;top:40px}
+.org{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.ocard{background:#fff;border-radius:30px;padding:28px;min-height:220px;display:flex;flex-direction:column}
+.ocard .ic{width:52px;height:52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;margin-bottom:auto}
+.ocard h4{font-size:24px;letter-spacing:-.04em;margin-top:26px}
+.ocard p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.45}
+.ocard.hl{background:var(--lime)}
+.ocard.hl .ic{background:rgba(20,35,28,.1)}
+.ocard.hl p{color:var(--ink)}
+.octa{background:var(--green);color:#fff;grid-column:span 1}
+.octa p{color:#D6E3DB}
+</style></head><body>
+<div class="beta"><b>Beta</b> · Versión de demostración. Los datos pueden cambiar.</div>
+<div class="hero">
+  <img src="img/hero-trail.jpg">
+  <div class="nav float"><div class="brand">{{LOGO_W}}runkay</div><div class="links"><a class="on">Eventos</a><a>Disciplinas</a><a>Ciudades</a><a>Organizadores</a><a>Fotos</a></div><div class="navr"><a class="btn glass sm">Publicar evento</a><a class="btn lime sm">Ir a mi panel</a></div></div>
+  <div class="motion" style="left:80px;top:340px">Animación · el título entra línea por línea</div>
+  <div class="in">
+    <div><h1>Todo el deporte del Perú, en <em>un solo lugar.</em></h1>
+    <p class="sub">Encuentra tu próxima carrera, inscríbete en minutos, paga con Yape y encuentra tus fotos al terminar.</p></div>
+    <div class="next"><img src="img/event-cyclists.jpg"><div><small>PRÓXIMO · EN 5 DÍAS</small><b>Corre frente al mar</b><span>Tacna · Dom 27 dic</span></div></div>
+  </div>
+  <div class="search"><div class="f"><small>Disciplina</small><b>Todas</b></div><div class="f"><small>Ciudad</small><b>Todo el Perú</b></div><div class="f"><small>Fecha</small><b>Cualquier fecha</b></div><a class="btn lime">Buscar eventos →</a></div>
+  <span style="position:absolute;right:90px;top:110px;font-size:11px;opacity:.75;z-index:2">Foto: Brian Metzler · Unsplash</span>
+</div>
+
+<div class="wrap">
+<section>
+  <div class="motion" style="right:0;top:-34px">Animación · fotos con zoom suave al pasar</div>
+  <div class="h-sec"><div><div class="eyebrow">Explora</div><h2>Elige tu deporte</h2></div><p>Para todo deporte y todo deportista, en todo el país.</p></div>
+  <div class="bento">
+    <a class="tile big"><img src="img/trail-group.jpg"><div class="t"><div><h3>Trail</h3><p>Montaña, cerros y senderos</p></div><span class="arrow">→</span></div></a>
+    <a class="tile"><img src="img/marathon-crowd.jpg"><div class="t"><div><h3>Running</h3><p>Calle, 5K a maratón</p></div><span class="arrow">→</span></div></a>
+    <a class="tile"><img src="img/cycling-peloton.jpg"><div class="t"><div><h3>Ciclismo</h3><p>Ruta y montaña</p></div><span class="arrow">→</span></div></a>
+    <a class="tile"><img src="img/triathlon-swim.jpg"><div class="t"><div><h3>Triatlón</h3><p>Nadar, pedalear, correr</p></div><span class="arrow">→</span></div></a>
+    <a class="tile"><img src="img/kids-run.jpg" style="object-position:50% 80%"><div class="t"><div><h3>Niños</h3><p>Su primera carrera</p></div><span class="arrow">→</span></div></a>
+  </div>
+</section>
+
+<section>
+  <div class="h-sec"><div><div class="eyebrow">Inscripciones abiertas</div><h2>Próximos eventos</h2></div><div class="tabs"><span class="tab on">Todos</span><span class="tab">Esta semana</span><span class="tab">Este mes</span><span class="tab">Cerca de mí</span></div></div>
+  <div class="cards">
+    <div class="ecard"><div class="ph"><img src="img/event-cyclists.jpg"><div class="top"><div class="date">27<small>DIC</small></div><span class="chip l">Faltan 5 días</span></div><span class="credit">Foto: Cs-wolves · CC BY-SA 4.0</span></div><div class="b"><h3>Corre frente al mar 13k ciclismo y running</h3><div class="m">Tacna · Dom 27 dic · 8:00 a. m.</div><div class="dist"><span class="chip">13K running</span><span class="chip">13K ciclismo</span><span class="chip">1K niños</span></div><div class="f"><span>Timón Eventos Running</span><span>desde <b>S/ 25</b></span></div></div></div>
+    <div class="ecard"><div class="ph"><img src="img/marathon-feet.jpg"><div class="top"><div class="date">03<small>ENE</small></div><span class="chip w">Running</span></div><span class="credit">Foto referencial · Unsplash</span></div><div class="b"><h3>Reyes Run 8k</h3><div class="m">Arequipa · Dom 3 ene · 8:10 a. m.</div><div class="dist"><span class="chip">8K</span></div><div class="f"><span>Timón Eventos Running</span><span>desde <b>S/ 30</b></span></div></div></div>
+    <div class="ecard"><div class="ph"><img src="img/lima-costa.jpg"><div class="top"><div class="date">17<small>ENE</small></div><span class="chip w">Running</span></div><span class="credit">Foto referencial · Unsplash</span></div><div class="b"><h3>Corre A TODA COSTA 7.7KM</h3><div class="m">Tacna · Dom 17 ene · 8:27 a. m.</div><div class="dist"><span class="chip">7.7K</span></div><div class="f"><span>Timón Eventos Running</span><span>desde <b>S/ 25</b></span></div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="city">
+    <div class="cityph"><img src="img/arequipa-misti.jpg"><div class="t"><div class="eyebrow" style="color:var(--lime)">Ciudad destacada</div><h2>Arequipa<br>se corre.</h2></div><span class="cr">Foto: Megan Kotlus · Unsplash</span></div>
+    <div class="cityside">
+      <div class="h-sec" style="margin:0"><div><div class="eyebrow">Por ciudad</div><h2 style="font-size:44px">Corre donde estés</h2></div></div>
+      <div class="pills"><span class="pill">Lima</span><span class="pill on">Arequipa</span><span class="pill">Cusco</span><span class="pill">Tacna</span><span class="pill">Trujillo</span><span class="pill">Piura</span><span class="pill">Puno</span><span class="pill">+ todo el Perú</span></div>
+      <div class="row"><img src="img/marathon-feet.jpg"><div><h4>Reyes Run 8k</h4><p>Dom 3 ene · 8K · Timón Eventos Running</p></div><a class="btn ink sm">Inscribirme</a></div>
+      <div class="row"><img src="img/trail-mountain.jpg"><div><h4>Ascenso al Misti</h4><p>Trail · Inscripción en la web oficial</p></div><a class="btn ghost sm">Ver evento</a></div>
+      <div class="row"><img src="img/colca.jpg"><div><h4>Misti Ultra Summit</h4><p>Trail · Inscripción en la web oficial</p></div><a class="btn ghost sm">Ver evento</a></div>
+      <a class="btn white" style="margin-top:auto">Ver todos los eventos en Arequipa →</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="h-sec"><div><div class="eyebrow">Grandes eventos del Perú</div><h2>Destacados</h2></div><p>Eventos que no se inscriben en Runkay: te llevamos a su web oficial.</p></div>
+  <div class="feat">
+    <div class="fcard"><img src="img/triathlon-bike.jpg"><div class="t"><span class="chip l" style="align-self:flex-start">Triatlón · 25 abr 2027</span><h3>IRONMAN 70.3 Perú</h3><p>1.9 km nado · 90 km bici · 21.1 km a pie</p><a class="btn white">Web oficial ↗</a></div><span style="position:absolute;right:16px;bottom:12px;font-size:10px;opacity:.8;z-index:3">Foto referencial · Unsplash</span></div>
+    <div class="fcard"><img src="img/colca.jpg"><div class="t"><span class="chip l" style="align-self:flex-start">Aventura · 24 jun 2027</span><h3>Andean Raid</h3><p>Carrera de aventura en los Andes</p><a class="btn white">Web oficial ↗</a></div><span style="position:absolute;right:16px;bottom:12px;font-size:10px;opacity:.8">Foto referencial · Unsplash</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="dark"><div class="glow"></div>
+    <div style="position:relative">
+      <div class="eyebrow" style="color:var(--lime)">Fotos de tu carrera</div>
+      <h2>Tu mejor foto, <em>en segundos.</em></h2>
+      <p>Busca con tu número de dorsal o con una selfie, y descarga las fotos de tu carrera. La búsqueda por selfie es solo para mayores de edad.</p>
+      <div style="display:flex;gap:10px"><a class="btn lime">Buscar mis fotos</a><a class="btn glass">Soy fotógrafo</a></div>
+    </div>
+    <div style="position:relative">
+      <div class="motion" style="left:-40px;top:10px">Animación · las fotos aparecen una a una</div>
+      <div class="phone"><div class="scr">
+        <div style="font-size:13px;font-weight:700;color:var(--muted)">Corre frente al mar · 27 dic</div>
+        <div style="font-size:26px;font-weight:700;letter-spacing:-.04em;margin:6px 0 14px">Tus fotos</div>
+        <div class="selfie"><div class="av"></div><div><b>Encontramos 12 fotos</b><br><span>Con tu selfie y el dorsal 1042</span></div></div>
+        <div class="ph3"><div style="background-image:url(img/marathon-crowd.jpg);background-position:30% 40%"></div><div style="background-image:url(img/marathon-feet.jpg)"></div><div style="background-image:url(img/trail-group.jpg)"></div><div style="background-image:url(img/hero-trail.jpg);background-position:30% 50%"></div><div style="background-image:url(img/cycling-peloton.jpg);background-position:50% 30%"></div><div style="background-image:url(img/trail-mountain.jpg);background-position:60% 50%"></div></div>
+        <a class="btn ink" style="width:100%;margin-top:12px">Descargar todas</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="h-sec"><div><div class="eyebrow">Para organizadores</div><h2>Tu evento, de punta a punta</h2></div><a class="btn ink">Publicar mi evento →</a></div>
+  <div class="org">
+    <div class="ocard hl"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14231C" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></div><h4>Cobros con Yape</h4><p>QR del organizador y lectura automática de la captura. Tú confirmas el pago.</p></div>
+    <div class="ocard"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg></div><h4>Dorsales y QR</h4><p>Cada inscrito recibe su dorsal y su código para el recojo de kit.</p></div>
+    <div class="ocard"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/></svg></div><h4>Firma de deslinde</h4><p>Documentos firmados en línea, guardados con cada inscripción.</p></div>
+    <div class="ocard"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg></div><h4>Avisos por WhatsApp</h4><p>Códigos y recordatorios donde tus deportistas sí leen.</p></div>
+    <div class="ocard"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#265846" stroke-width="2"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div><h4>Recojo de kits</h4><p>Tu equipo escanea el QR y entrega el kit en segundos.</p></div>
+    <div class="ocard octa"><div class="ic" style="background:rgba(255,255,255,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C6F135" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h4>Tu página de marca</h4><p>Tus eventos, podios y fotos en un solo lugar, con tu propia dirección.</p></div>
+  </div>
+</section>
+</div>
+
+<footer class="big"><div class="wrap">
+  <div class="fcols"><div><div class="brand" style="color:#fff">{{LOGO_W}}runkay</div><p style="margin-top:14px;max-width:300px;line-height:1.6">Todo el deporte del Perú, en un solo lugar.</p></div>
+  <div><h5>Explora</h5><p>Eventos<br>Disciplinas<br>Ciudades<br>Fotos</p></div><div><h5>Organizadores</h5><p>Publicar evento<br>Precios<br>Marcas</p></div><div><h5>Tu cuenta</h5><p>Ir a mi panel<br>Mis inscripciones</p></div><div><h5>Legal</h5><p>Términos<br>Privacidad<br>Libro de Reclamaciones</p></div></div>
+  <div class="wm">runkay<span>.</span></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="dash.css"><style>
+.ww{width:1280px;margin:0 auto}
+.tl{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#ddd}
+.tl i{position:absolute;inset:0}
+.tl em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:rgba(255,255,255,.5);font-weight:700;font-size:26px;letter-spacing:-.05em;pointer-events:none}
+.tl .ck{position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:14px;font-weight:700}
+.tl .ck.on{background:var(--lime)}
+.tl .tg{position:absolute;right:10px;top:10px;background:rgba(20,35,28,.85);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px}
+.tl .pr{position:absolute;right:10px;bottom:10px;background:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}
+.tl .dl{position:absolute;right:10px;bottom:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:6px 12px}
+.tl.sel{outline:3px solid var(--lime);outline-offset:-3px}
+.g3t{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4t{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.face{width:150px;height:150px;border-radius:50%;background:url(img/hero-trail.jpg) 22% 30%/600% auto;border:5px solid var(--lime);flex:none}
+.stp{display:flex;gap:10px;margin:26px 0 22px}
+.stp div{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.stp div i{width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--sand);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.stp div.ok{color:var(--ink)}.stp div.ok i{background:var(--green);border-color:var(--green);color:#fff}
+.stp div.on{color:var(--ink)}.stp div.on i{background:var(--ink);border-color:var(--ink);color:var(--lime)}
+.stp div:after{content:"";flex:1;height:2px;background:var(--sand)}
+.stp div:last-child:after{display:none}
+.pstep{border-radius:30px;padding:28px;margin-bottom:14px;background:#fff;display:grid;grid-template-columns:56px 1fr;gap:18px}
+.pstep .n{width:56px;height:56px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:24px;font-weight:700}
+.pstep h3{font-size:26px;letter-spacing:-.04em}
+.pstep p{font-size:15px;color:var(--muted);margin-top:4px}
+.pstep.dk{background:var(--ink);color:#fff}.pstep.dk p{color:#A9B8AF}.pstep.dk .n{background:var(--lime);color:var(--ink)}
+.pstep.mu{opacity:.55}
+.qrw{background:#fff;border-radius:22px;padding:14px;display:inline-block}
+.copy{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.copy small{display:block;font-size:12px;color:#A9B8AF}
+.copy b{font-size:22px;letter-spacing:-.03em}
+.copy span{font-size:13px;font-weight:700;background:var(--lime);color:var(--ink);border-radius:99px;padding:6px 12px}
+.rcpt{width:130px;height:200px;border-radius:16px;background:#fff;border:1.5px solid #E6DCEA;padding:12px;flex:none;position:relative}
+.rcpt .h{height:20px;border-radius:6px;background:#742284;opacity:.8;margin-bottom:12px}
+.rcpt .l{height:6px;border-radius:3px;background:#ECE6EF;margin:8px 0}
+.rcpt .b{height:22px;border-radius:6px;background:#ECE6EF;margin:12px 0;width:70%;outline:2.5px solid var(--lime)}
+.chkl{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--soft);font-size:15px}
+.chkl span{color:var(--muted)}.chkl b{color:#2F7A2A}
+.sumc{background:#fff;border-radius:30px;overflow:hidden;position:sticky;top:0}
+.sumc .im{height:160px;background-size:cover;background-position:center}
+.sumc .b{padding:22px}
+.sumc .kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--soft);font-size:14px}.sumc .kv span{color:var(--muted)}
+.timer{display:flex;align-items:center;gap:10px;background:#FFF1D6;color:#7A5200;border-radius:18px;padding:12px 16px;font-size:14px;font-weight:600;margin-top:14px}
+.timer b{font-size:20px;letter-spacing:-.03em;margin-left:auto}
+.sb{display:grid;grid-template-columns:320px 1fr;gap:26px;margin-top:26px}
+.sp{background:#fff;border-radius:30px;padding:24px;align-self:start}
+.buybar{position:relative;margin-top:18px;background:var(--ink);color:#fff;border-radius:26px;padding:16px 16px 16px 26px;display:flex;align-items:center;gap:16px}
+.buybar b{font-size:22px;letter-spacing:-.03em}
+.hero2{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:46px}
+.hero2 h1{font-size:96px;letter-spacing:-.065em;line-height:.9}
+.how{background:var(--ink);border-radius:40px;padding:34px;display:grid;grid-template-columns:auto 50px 1fr;align-items:center;gap:16px;color:#fff}
+.how .arr{font-size:34px;color:var(--lime);text-align:center}
+.how .g2t{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.how .g2t .tl{aspect-ratio:1}
+.box3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.box3 div{background:#fff;border-radius:28px;padding:26px}
+.box3 b{display:block;font-size:44px;letter-spacing:-.05em;color:var(--green)}
+.box3 h4{font-size:20px;letter-spacing:-.03em;margin-top:6px}
+.box3 p{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.5}
+.evp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.evp .c{background:#fff;border-radius:26px;overflow:hidden}
+.evp .c i{display:block;aspect-ratio:16/9;background-size:cover;background-position:center}
+.evp .c div{padding:16px 18px}
+.evp h4{font-size:18px;letter-spacing:-.03em}
+.evp p{font-size:13px;color:var(--muted);margin-top:4px}
+.grp{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.grp h3{font-size:22px;letter-spacing:-.04em}
+/* org */
+.ohero{position:relative;border-radius:44px;overflow:hidden;background:#1E8B3C;color:#fff;margin-top:14px;display:grid;grid-template-columns:1.05fr 1fr;min-height:520px}
+.ohero .l{padding:44px 48px;display:flex;flex-direction:column;position:relative;z-index:2}
+.ohero .lg{width:118px;height:118px;border-radius:50%;background:url(img/timon-logo.jpg) center/cover;border:6px solid rgba(255,255,255,.9)}
+.ohero h1{font-size:76px;letter-spacing:-.06em;line-height:.9;margin:24px 0 14px}
+.ohero p{font-size:17px;color:#D6EEDC;max-width:470px;line-height:1.45}
+.ohero .r{background:url(img/marathon-crowd.jpg) center/cover;position:relative}
+.ohero .r:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1E8B3C 0%,rgba(30,139,60,0) 35%)}
+.ohero .r span{position:absolute;right:18px;bottom:14px;font-size:10px;opacity:.75}
+.ostats{display:flex;gap:30px;margin-top:auto;padding-top:26px;border-top:1px solid rgba(255,255,255,.2)}
+.ostats b{display:block;font-size:40px;letter-spacing:-.05em;line-height:1}
+.ostats span{font-size:13px;color:#D6EEDC}
+.track{background:#fff;border-radius:34px;padding:30px 34px}
+.trk{position:relative;height:150px;margin-top:14px}
+.trk:before{content:"";position:absolute;left:0;right:0;top:64px;height:3px;background:var(--sand);border-radius:3px}
+.trk .p{position:absolute;top:0;width:118px;margin-left:-59px;text-align:center}
+.trk .p i{display:block;width:20px;height:20px;border-radius:50%;margin:54px auto 10px;background:#fff;border:4px solid var(--green)}
+.trk .p.f i{background:var(--lime);border-color:var(--ink);width:24px;height:24px;margin-top:52px}
+.trk .p small{position:absolute;top:18px;left:0;right:0;font-size:12px;font-weight:700;color:var(--muted)}
+.trk .p b{font-size:13px;line-height:1.2;display:block}
+.trk .p span{font-size:11px;color:var(--muted)}
+.trk .m{position:absolute;top:100%;font-size:12px;font-weight:700;color:#9AA49E;letter-spacing:.06em}
+.uprow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.upc{background:#fff;border-radius:28px;overflow:hidden}
+.upc .im{aspect-ratio:16/10;background-size:cover;background-position:center;position:relative}
+.upc .im .date{position:absolute;left:14px;top:14px}
+.upc .im u{position:absolute;right:12px;bottom:10px;font-size:9px;color:rgba(255,255,255,.85);text-decoration:none}
+.upc .b{padding:18px 20px 20px}
+.upc h3{font-size:21px;letter-spacing:-.035em;line-height:1.1}
+.upc p{font-size:13px;color:var(--muted);margin-top:6px}
+.upc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.upc .ft b{font-size:20px;letter-spacing:-.03em}
+.oband{background:var(--ink);color:#fff;border-radius:40px;padding:40px 44px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.oband h2{font-size:46px;letter-spacing:-.05em;line-height:1}
+.oband p{color:#A9B8AF;font-size:16px;margin:14px 0 24px;line-height:1.5}
+.oband .cts{display:grid;gap:10px}
+.oband .ct{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+.oband .ct small{display:block;font-size:12px;color:#A9B8AF}
+.oband .ct b{font-size:18px}
+</style></head><body class=""><div style="display:flex;justify-content:center;padding:10px 0;background:#EDE8DA;font-size:13px"><span style="background:#fff;border-radius:99px;padding:6px 16px;font-weight:600">🔒 <b style="color:#1E8B3C">timon</b>.runkay.com</span></div><div class="wrap"><div class="nav"><div class="brand"><svg width="30" height="30" viewBox="0 0 120 120"><g transform="translate(10,0) skewX(-12)"><mask id="mx7"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><rect x="0" y="40" width="44" height="6" fill="#000"/><rect x="0" y="58" width="40" height="6" fill="#000"/><rect x="0" y="76" width="36" height="6" fill="#000"/></mask><g mask="url(#mx7)" fill="#14231C"><path fill-rule="evenodd" d="M26 12 H70 C92 12 104 26 104 44 C104 60 95 70 82 74 L104 108 H80 L60 76 H48 V108 H26 Z M48 30 V58 H68 C78 58 82 52 82 44 C82 36 78 30 68 30 Z"/></g></g></svg>runkay</div><div class="links"><a class="">Eventos</a><a class="">Disciplinas</a><a class="">Ciudades</a><a class="on">Organizadores</a><a class="">Fotos</a></div><div class="navr"><a class="btn ghost sm">Publicar evento</a><a class="btn ink sm">Ir a mi panel</a></div></div></div><div class="ww"><div class="ohero"><div class="l"><div class="lg"></div><h1>Timón Eventos Running</h1><p>Carreras de running en Tacna y Arequipa, para todas las edades: desde 1K para niños hasta 13K.</p><div style="display:flex;gap:10px;margin-top:22px"><a class="btn lime">Ver próximas carreras</a><a class="btn glass">WhatsApp</a></div><div class="ostats"><div><b>9</b><span>carreras</span></div><div><b>3</b><span>con inscripción abierta</span></div><div><b>2</b><span>ciudades</span></div></div></div><div class="r"><span>Foto referencial · Daniel Stiel · Unsplash</span></div></div><section style="margin-top:64px"><div class="grp"><h3 style="font-size:36px">Próximas carreras</h3><span class="muted">Inscríbete en Runkay</span></div><div class="uprow"><div class="upc"><div class="im" style="background-image:url(img/event-cyclists.jpg)"><div class="date">27<small>DIC</small></div><u>Foto: Cs-wolves · CC BY-SA 4.0</u></div><div class="b"><h3>Corre frente al mar 13k ciclismo y running</h3><p>Tacna · Dom 27 dic · 13K · 13K · 1K</p><div class="ft"><span class="muted" style="font-size:13px">desde <b style="color:var(--ink)">S/ 25</b></span><a class="btn ink sm">Inscribirme</a></div></div></div><div class="upc"><div class="im" style="background-image:url(img/marathon-feet.jpg)"><div class="date">03<small>ENE</small></div><u>Foto referencial · Unsplash</u></div><div class="b"><h3>Reyes Run 8k</h3><p>Arequipa · Dom 3 ene · 8K</p><div class="ft"><span class="muted" style="font-size:13px">desde <b style="color:var(--ink)">S/ 30</b></span><a class="btn ink sm">Inscribirme</a></div></div></div><div class="upc"><div class="im" style="background-image:url(img/lima-costa.jpg)"><div class="date">17<small>ENE</small></div><u>Foto referencial · Unsplash</u></div><div class="b"><h3>Corre A TODA COSTA 7.7KM</h3><p>Tacna · Dom 17 ene · 7.7K</p><div class="ft"><span class="muted" style="font-size:13px">desde <b style="color:var(--ink)">S/ 25</b></span><a class="btn ink sm">Inscribirme</a></div></div></div></div></section><section style="margin-top:64px"><div class="track"><div class="grp"><h3 style="font-size:32px">Su temporada</h3><span class="muted">sep 2026 – ene 2027 · 9 carreras</span></div><div class="trk"><div class="p " style="left:5.0%"><small>5 sep</small><i></i><b>Cusacani 5k</b><span>Resultados</span></div><div class="p " style="left:16.25%"><small>13 sep</small><i></i><b>Dayan Jiménez 5k</b><span>Resultados</span></div><div class="p " style="left:27.5%"><small>17 oct</small><i></i><b>Tierra Bendita</b><span>Resultados</span></div><div class="p " style="left:38.75%"><small>25 oct</small><i></i><b>Miculla trail 8.8k</b><span>Resultados</span></div><div class="p " style="left:50.0%"><small>1 nov</small><i></i><b>FUN RUN 8K</b><span>Resultados</span></div><div class="p " style="left:61.25%"><small>13 dic</small><i></i><b>MIAU RUN 7K</b><span>Resultados</span></div><div class="p f" style="left:72.5%"><small>27 dic</small><i></i><b>Corre frente al mar</b><span>Inscripción abierta</span></div><div class="p f" style="left:83.75%"><small>3 ene</small><i></i><b>Reyes Run 8k</b><span>Inscripción abierta</span></div><div class="p f" style="left:95.0%"><small>17 ene</small><i></i><b>A TODA COSTA</b><span>Inscripción abierta</span></div></div></div></section><section style="margin-top:64px"><div class="grp"><h3 style="font-size:36px">Fotos de sus carreras</h3><a class="btn ghost sm">Ver álbumes</a></div><div class="g4t"><div class="tl" style="aspect-ratio:1"><i style="background:url(img/marathon-crowd.jpg) center/cover"></i></div><div class="tl" style="aspect-ratio:1"><i style="background:url(img/marathon-feet.jpg) center/cover"></i></div><div class="tl" style="aspect-ratio:1"><i style="background:url(img/event-cyclists.jpg) center/cover"></i></div><div class="tl" style="aspect-ratio:1"><i style="background:url(img/lima-costa.jpg) center/cover"></i></div></div><p class="muted" style="font-size:12px;margin-top:10px">Fotos referenciales · aquí van las fotos de sus álbumes</p></section><section style="margin-top:64px"><div class="oband"><div><h2>¿Preguntas sobre una carrera?</h2><p>Escríbele a Timón directamente. Responde el equipo del organizador.</p><a class="btn lime">Escribir por WhatsApp</a></div><div class="cts"><div class="ct"><div><small>WhatsApp</small><b>999 440 400</b></div>→</div><div class="ct"><div><small>Correo</small><b>info@timon.pe</b></div>→</div><div class="ct"><div><small>Web oficial</small><b>timon.pe</b></div>↗</div></div></div></section></div><footer class="big" style="margin-top:90px"><div class="wrap"><div class="fcols"><div><div class="brand" style="color:#fff"><svg width="30" height="30" viewBox="0 0 120 120"><g transform="translate(10,0) skewX(-12)"><mask id="mx8"><rect x="-20" y="-20" width="160" height="160" fill="#fff"/><rect x="0" y="40" width="44" height="6" fill="#000"/><rect x="0" y="58" width="40" height="6" fill="#000"/><rect x="0" y="76" width="36" height="6" fill="#000"/></mask><g mask="url(#mx8)" fill="#FFFBF2"><path fill-rule="evenodd" d="M26 12 H70 C92 12 104 26 104 44 C104 60 95 70 82 74 L104 108 H80 L60 76 H48 V108 H26 Z M48 30 V58 H68 C78 58 82 52 82 44 C82 36 78 30 68 30 Z"/></g></g></svg>runkay</div><p style="margin-top:14px;max-width:300px;line-height:1.6">Todo el deporte del Perú, en un solo lugar.</p></div><div><h5>Explora</h5><p>Eventos<br>Disciplinas<br>Ciudades<br>Fotos</p></div><div><h5>Organizadores</h5><p>Publicar evento<br>Precios<br>Marcas</p></div><div><h5>Tu cuenta</h5><p>Ir a mi panel<br>Mis inscripciones</p></div><div><h5>Legal</h5><p>Términos<br>Privacidad<br>Libro de Reclamaciones</p></div></div></div></footer></body></html>
