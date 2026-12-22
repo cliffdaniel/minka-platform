@@ -58,7 +58,61 @@ The owner's words, which are the acceptance criteria:
    - day-by-day date strips;
    - round photo «pills» used as category filters;
    - translucent «glass» behind small text on photos.
-9. Spanish text in the UI, English code. Keep the existing DDD/Clean layers (`domain`, `application`, `infrastructure`, `presentation`).
+9. Spanish text in the UI, **English for all code, folders and files** (section 1b). Keep the existing DDD/Clean layers (`domain`, `application`, `infrastructure`, `presentation`).
+
+## 1b. English code everywhere, Spanish only for users (owner, December 22)
+
+The owner's rule, without exceptions: **the page is in Spanish because the users are Latin American, but all code, structure and architecture is in English.**
+
+This replaces the old note in `AGENTS.md` that said existing Spanish names were renamed only when the owner asked: he has now asked, for everything.
+
+**In English:**
+- folders and files, including every route folder under `app/`;
+- components, hooks, functions, variables, types, enums and their values;
+- CSS classes, test names and story titles;
+- query keys, Server Action names, API client methods;
+- comments, commits, branches and PRs.
+
+**In Spanish:** only what users read or type:
+- screen text, `alt` texts and `aria-label`s;
+- error messages, emails, WhatsApp messages and legal texts;
+- **the public URLs**.
+
+**Routes.**
+- Route folders are English: `app/(public)/events/[eventId]/registration`, `app/(panel)/panel/registrations`, and so on.
+- Users keep seeing the current Spanish URLs (`/eventos/[id]/inscripcion`, `/dashboard/inscripciones`, …) through **rewrites** in `next.config` that map each Spanish path to its English folder.
+- One typed map in `src/presentation/routes.ts` holds both sides (`routes.event(id)` → `/eventos/{id}`). Every link and redirect uses it; no hard-coded paths.
+- Add a redirect from each English path to its Spanish URL, so search engines see only one address.
+- A test walks `app/` and fails on any folder or file with a Spanish word or an accent.
+- A second test checks that every current Spanish URL still opens the same page: old links, emails and QR codes must keep working.
+
+| Today (folder = URL) | Folder after | URL users see (unchanged) |
+| --- | --- | --- |
+| `(landing)` | `(public)` | — |
+| `eventos/[id]` | `events/[eventId]` | `/eventos/[id]` |
+| `eventos/[id]/inscripcion` | `events/[eventId]/registration` | `/eventos/[id]/inscripcion` |
+| `eventos/[id]/resultados`, `podios`, `fotos/[albumId]/selfie` | `events/[eventId]/results`, `podiums`, `photos/[albumId]/selfie` | same as today |
+| `busqueda-por-selfie` | `selfie-search` | `/busqueda-por-selfie` |
+| `organizadores`, `marcas`, `deportistas`, `fotografos`, `circuitos` | `organizers`, `brands`, `athletes`, `photographers`, `circuits` | same as today |
+| `pedidos/[id]`, `pedidos/descarga` | `orders/[orderId]`, `orders/download` | same as today |
+| `verificar/[codigo]` | `verify/[code]` | same as today |
+| `terminos`, `privacidad`, `terminos-de-compra-de-fotos`, `libro-de-reclamaciones`, `reclamar`, `creditos` | `terms`, `privacy`, `photo-purchase-terms`, `complaints-book`, `photo-claim`, `credits` | same as today |
+| `apoderados/invitacion`, `staff/invitacion`, `ceder-cupo`, `documentos/enlace-vencido` | `guardians/invitation`, `staff/invitation`, `transfer-spot`, `documents/expired-link` | same as today |
+| `(dashboard)/dashboard/...` (`inscripciones`, `pasaporte`, `perfil/menores`, `guardados`, `reclamos`, `cuenta`, `eventos/[id]/inscritos`, `entrega-de-kits`, `circuitos`, `marcas`, `perfil-organizador`, `fotos`, `pedidos-fotos`, `ganancias`, `liquidaciones`, `reclamos-fotos`, `usuarios`, `carreras`, `bienvenida`, `firmas`, `reportes`, `documentos`) | `(panel)/panel/...` (`registrations`, `passport`, `profile/minors`, `saved`, `claims`, `account`, `events/[eventId]/registrants`, `kit-pickup`, `circuits`, `brands`, `organizer-profile`, `albums`, `photo-orders`, `earnings`, `payouts`, `photo-claims`, `users`, `races`, `welcome`, `signatures`, `reports`, `documents`) | `/dashboard/...` as today |
+| `login/completar`, `recuperar-contrasena`, `restablecer-contrasena`, `activar-cuenta`, `aceptar-terminos` | `login/complete`, `forgot-password`, `reset-password`, `activate-account`, `accept-terms` | same as today |
+
+**Everything else in `runkay-web`**:
+- domain and application code, components, hooks, data files (`athlete-data.ts`, `dashboard-data.ts` and the rest), tests and stories.
+- Search for Spanish identifiers (`grep` for common words such as evento, inscripcion, carrera, usuario, pago, dorsal, categoria, apoderado, organizador, deportista, fotografo, and for accents) and rename them.
+- Add an ESLint rule (`id-match` or a custom rule) that rejects identifiers with Spanish words from a word list and any non-ASCII identifier.
+
+**Backend, `@runkay/rules` and mobile** follow in their own block, Block N in section 11:
+- English modules, classes, DTOs, enum values and file names.
+- API paths move to English, with the current Spanish paths kept as aliases for one release, so the web, the mobile app and the running beta do not break. Swagger shows the English paths.
+- Database tables and columns are renamed with versioned, non-destructive migrations (`RENAME`), never by dropping data; `test/migrations.e2e-spec.ts` must pass.
+- User-facing strings stay in Spanish.
+
+**Block 0** (before Block A) does the web part of this section.
 
 ## 2. Architecture (performance first)
 
@@ -240,7 +294,9 @@ Every component gets a story for each state (default, hover, focus-visible, pres
 
 Product components (they name events, organizers or roles) live in `Product/`, as `AGENTS.md` already requires.
 
-## 4. Pages (route → reference screen)
+## 4. Pages (public URL → reference screen)
+
+The paths below are the Spanish URLs users see; the folders behind them are English (section 1b).
 
 The screens are in `.design-ref/runkay-design-ref/screens/`. Build each route like its screen.
 
@@ -519,6 +575,7 @@ Main flows end to end (Playwright, against a local API and a throwaway database)
 
 | Block | What it delivers |
 | --- | --- |
+| 0 | English names everywhere in `runkay-web`: route folders, rewrites, typed routes map, identifiers, lint rule and tests (section 1b). Start here |
 | A | Tokens, foundations, ESLint rules (native controls, hard-coded values, a11y), token contrast test, `inventario.md`, `docs/design-system/index.html` |
 | B | Atoms and form components on React Aria, with stories (all states, long and short content) |
 | C | Molecules and organisms, `DashboardShell` and templates, with stories |
@@ -531,6 +588,7 @@ Main flows end to end (Playwright, against a local API and a throwaway database)
 | J | Organizer panel, including payments and the kit scanner |
 | K | Photographer and admin |
 | L | States and errors (404, 403, 500, expired link, invitations, ceder cupo) |
+| N | English names in `runkay-backend`, `@runkay/rules` and `runkay-mobile` (section 1b): English API paths with Spanish aliases, renamed modules and enums, non-destructive rename migrations |
 | M | Full audit: a11y manual passes, performance budgets, visual baselines, route coverage list; final report |
 
 New features the owner approved with this redesign (December 22). Register them in `FEATURES.md`; add a backend endpoint with its migration only where the data does not exist yet:
