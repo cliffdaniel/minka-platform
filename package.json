@@ -22,10 +22,11 @@
         "lint:fix:platform": "eslint . --fix --max-warnings=0",
         "format:platform": "prettier --write .",
         "format:check:platform": "prettier --check .",
+        "test:platform": "node --test \"scripts/**/*.test.mjs\"",
         "typecheck": "turbo run typecheck",
         "test": "turbo run test",
         "build": "turbo run build",
-        "verify": "turbo run lint lint:platform format:check format:check:platform typecheck test build",
+        "verify": "turbo run lint lint:platform format:check format:check:platform typecheck test test:platform build",
         "demo": "node scripts/demo.mjs"
     },
     "devDependencies": {
