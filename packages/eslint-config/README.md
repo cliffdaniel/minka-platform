@@ -2,12 +2,12 @@
 
 The ESLint 9 flat config every Runkay repository shares (section 1c of the [web redesign](../../.agents/tasks/web-redesign/INSTRUCTIONS.md)). Every rule is an error, never a warning.
 
-| Preset | For | Adds to `base` |
-| --- | --- | --- |
-| `base` | `packages/rules`, the platform scripts, any TypeScript package | — |
-| `next` | `runkay-web` | React, React Hooks with the React Compiler rules, Next's Core Web Vitals, strict `jsx-a11y`, PascalCase components |
-| `nest` | `runkay-backend` | Node and Jest globals, decorated classes allowed to be empty (`@Module`) |
-| `reactNative` | `runkay-mobile` | React, React Hooks with the React Compiler rules, React Native and Jest globals, PascalCase components |
+| Preset        | For                                                            | Adds to `base`                                                                                                     |
+| ------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `base`        | `packages/rules`, the platform scripts, any TypeScript package | —                                                                                                                  |
+| `next`        | `runkay-web`                                                   | React, React Hooks with the React Compiler rules, Next's Core Web Vitals, strict `jsx-a11y`, PascalCase components |
+| `nest`        | `runkay-backend`                                               | Node and Jest globals, decorated classes allowed to be empty (`@Module`)                                           |
+| `reactNative` | `runkay-mobile`                                                | React, React Hooks with the React Compiler rules, React Native and Jest globals, PascalCase components             |
 
 ## Use
 
@@ -18,15 +18,15 @@ import { next } from '@runkay/eslint-config';
 export default next({ tsconfigRootDir: import.meta.dirname });
 ```
 
-| Option | Default | What it does |
-| --- | --- | --- |
-| `tsconfigRootDir` | required | Folder of the package's `tsconfig.json`, for the type-checked rules. |
-| `ignores` | `[]` | More files to leave out (build output is already left out). |
-| `englishIdentifiers` | `true` | Turns on [`runkay/english-identifiers`](#english-identifiers). |
-| `allowedIdentifiers` | `[]` | Exact names an external contract imposes (a third-party field, for example). |
-| `businessLogic` | `[]` | More globs where magic numbers are not allowed (`domain/` and `application/` always are). |
-| `fileNames` | — | More `check-file` file name conventions, by glob. |
-| `folderNames` | `src/**` in kebab-case | The `check-file` folder name conventions, by glob (replaces the default). |
+| Option               | Default                | What it does                                                                              |
+| -------------------- | ---------------------- | ----------------------------------------------------------------------------------------- |
+| `tsconfigRootDir`    | required               | Folder of the package's `tsconfig.json`, for the type-checked rules.                      |
+| `ignores`            | `[]`                   | More files to leave out (build output is already left out).                               |
+| `englishIdentifiers` | `true`                 | Turns on [`runkay/english-identifiers`](#english-identifiers).                            |
+| `allowedIdentifiers` | `[]`                   | Exact names an external contract imposes (a third-party field, for example).              |
+| `businessLogic`      | `[]`                   | More globs where magic numbers are not allowed (`domain/` and `application/` always are). |
+| `fileNames`          | —                      | More `check-file` file name conventions, by glob.                                         |
+| `folderNames`        | `src/**` in kebab-case | The `check-file` folder name conventions, by glob (replaces the default).                 |
 
 JavaScript files (configuration and scripts) are outside every `tsconfig`, so they are linted without type information, as typescript-eslint recommends.
 

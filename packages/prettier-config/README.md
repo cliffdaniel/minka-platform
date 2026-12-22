@@ -2,18 +2,18 @@
 
 The Prettier config every Runkay repository shares (section 1c of the [web redesign](../../.agents/tasks/web-redesign/INSTRUCTIONS.md)).
 
-| Option | Value |
-| --- | --- |
-| `tabWidth` | `4` |
-| `useTabs` | `false` |
-| `printWidth` | `100` |
-| `singleQuote` | `true` |
-| `jsxSingleQuote` | `false` |
-| `semi` | `true` |
-| `trailingComma` | `'all'` |
-| `arrowParens` | `'always'` |
-| `bracketSpacing` | `true` |
-| `endOfLine` | `'lf'` |
+| Option           | Value      |
+| ---------------- | ---------- |
+| `tabWidth`       | `4`        |
+| `useTabs`        | `false`    |
+| `printWidth`     | `100`      |
+| `singleQuote`    | `true`     |
+| `jsxSingleQuote` | `false`    |
+| `semi`           | `true`     |
+| `trailingComma`  | `'all'`    |
+| `arrowParens`    | `'always'` |
+| `bracketSpacing` | `true`     |
+| `endOfLine`      | `'lf'`     |
 
 ## Use
 

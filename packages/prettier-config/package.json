@@ -18,7 +18,6 @@
         "prettier": "^3.10.0"
     },
     "devDependencies": {
-        "@runkay/eslint-config": "*",
         "eslint": "9.39.5",
         "prettier": "3.10.3"
     },
@@ -31,6 +30,7 @@
     "prettier": "@runkay/prettier-config",
     "lint-staged": {
         "*.{js,mjs,cjs,ts,tsx}": [
+            "prettier --write",
             "eslint --fix --max-warnings=0",
             "prettier --write"
         ],

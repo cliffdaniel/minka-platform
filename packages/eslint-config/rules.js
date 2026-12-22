@@ -114,7 +114,8 @@ export const HEALTH = {
     'unicorn/prefer-node-protocol': 'error',
     'unicorn/no-array-for-each': 'error',
     'unicorn/prefer-string-replace-all': 'error',
-    'unicorn/no-useless-undefined': 'error',
+    // An explicit `undefined` argument is how TypeScript fills a required `T | undefined` parameter.
+    'unicorn/no-useless-undefined': ['error', { checkArguments: false }],
     'unicorn/prefer-at': 'error',
     'no-console': 'error',
     eqeqeq: ['error', 'always'],
