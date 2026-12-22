@@ -3,10 +3,8 @@ import { describe, it } from 'node:test';
 
 import {
     checkPaymentProof,
-    needsDoubleCheck,
     parseSolesText,
     parseYapeProof,
-    paymentProofCheckLabel,
     paymentProofReasonLabels,
     recipientMatches,
 } from './payment-proofs';
@@ -160,9 +158,9 @@ describe('checkPaymentProof', () => {
         imageReused: false,
     };
 
-    it('says «coincide» when everything matches', () => {
+    it('says `match` when everything matches', () => {
         assert.deepEqual(checkPaymentProof(parseYapeProof(lightTheme), expected), {
-            check: 'coincide',
+            check: 'match',
             reasons: [],
         });
     });
@@ -178,7 +176,7 @@ describe('checkPaymentProof', () => {
             { ...expected, operationReused: true, imageReused: true },
         );
 
-        assert.equal(result.check, 'revisar');
+        assert.equal(result.check, 'review');
 
         assert.deepEqual(result.reasons, [
             'amount_mismatch',
@@ -215,7 +213,7 @@ describe('checkPaymentProof', () => {
                 ...expected,
                 orderCreatedAt: new Date('2026-12-17T15:35:40Z'),
             }).check,
-            'coincide',
+            'match',
         );
 
         assert.deepEqual(
@@ -235,30 +233,17 @@ describe('checkPaymentProof', () => {
         );
     });
 
-    it('says «ilegible» when nothing was read, keeping a repeated image', () => {
+    it('says `unreadable` when nothing was read, keeping a repeated image', () => {
         const nothing = parseYapeProof('');
 
-        assert.deepEqual(checkPaymentProof(nothing, expected), { check: 'ilegible', reasons: [] });
+        assert.deepEqual(checkPaymentProof(nothing, expected), {
+            check: 'unreadable',
+            reasons: [],
+        });
 
         assert.deepEqual(checkPaymentProof(nothing, { ...expected, imageReused: true }), {
-            check: 'ilegible',
+            check: 'unreadable',
             reasons: ['image_reused'],
         });
-    });
-
-    it('asks for the extra tap unless it matches', () => {
-        assert.equal(needsDoubleCheck('coincide'), false);
-        assert.equal(needsDoubleCheck('revisar'), true);
-        assert.equal(needsDoubleCheck('ilegible'), true);
-        assert.equal(needsDoubleCheck(null), true);
-    });
-});
-
-describe('paymentProofCheckLabel', () => {
-    it('labels the reading, the manual review and the reading in progress', () => {
-        assert.equal(paymentProofCheckLabel('coincide', '2026-12-17T15:00:00Z'), 'Coincide');
-        assert.equal(paymentProofCheckLabel('ilegible', new Date()), 'No se pudo leer');
-        assert.equal(paymentProofCheckLabel(null, '2026-12-17T15:00:00Z'), 'Revisar a mano');
-        assert.equal(paymentProofCheckLabel(null, null), 'Leyendo la captura…');
     });
 });

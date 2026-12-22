@@ -9,13 +9,14 @@ import {
     eventsByMonth,
     inPeriod,
     nextScheduledStart,
-    parsePeriod,
+    OTHERS_BREAKDOWN_ID,
     profileCompleteness,
     recentActivity,
     trend,
     upcomingEvents,
 } from './dashboard';
 import type { DashboardEvent } from './dashboard';
+import type { DashboardPeriod } from './dashboard-periods';
 
 const now = Date.parse('2027-03-01T15:00:00Z');
 
@@ -28,28 +29,21 @@ const event = (id: string, date: string, extra: Partial<DashboardEvent> = {}): D
 });
 
 describe('dashboard metrics', () => {
-    it('reads the period, defaulting to the next 30 days', () => {
-        assert.equal(parsePeriod('ano'), 'ano');
-        assert.equal(parsePeriod('todo'), 'todo');
-        assert.equal(parsePeriod(undefined), '30');
-        assert.equal(parsePeriod('hackeo'), '30');
-    });
-
     it('keeps events of the period: next 30 days, this year in Peru, or all', () => {
         const soon = event('a', '2027-03-10T12:00:00Z');
         const later = event('b', '2027-06-10T12:00:00Z');
         const nextYear = event('c', '2028-01-02T12:00:00Z');
 
-        const ids = (period: '30' | 'ano' | 'todo') =>
+        const ids = (period: DashboardPeriod) =>
             [soon, later, nextYear]
                 .filter((item) => inPeriod(item, period, now))
                 .map(({ id }) => id);
 
-        assert.deepEqual(ids('30'), ['a']);
-        assert.deepEqual(ids('ano'), ['a', 'b']);
+        assert.deepEqual(ids('30d'), ['a']);
+        assert.deepEqual(ids('year'), ['a', 'b']);
         // 2028-01-01T04:00Z is still December 31, 2027 in Lima.
-        assert.equal(inPeriod(event('d', '2028-01-01T04:00:00Z'), 'ano', now), true);
-        assert.deepEqual(ids('todo'), ['a', 'b', 'c']);
+        assert.equal(inPeriod(event('d', '2028-01-01T04:00:00Z'), 'year', now), true);
+        assert.deepEqual(ids('all'), ['a', 'b', 'c']);
     });
 
     it('takes the next start among the event and its modalities', () => {
@@ -95,6 +89,7 @@ describe('dashboard metrics', () => {
             ],
         );
 
+        assert.equal(result.at(-1)?.id, OTHERS_BREAKDOWN_ID);
         assert.ok(Math.abs(result.reduce((sum, item) => sum + item.percent, 0) - 100) < 1e-9);
 
         assert.deepEqual(
@@ -195,15 +190,15 @@ describe('dashboard metrics', () => {
             }),
         ];
 
-        assert.deepEqual(dashboardStats(events, '30', now), {
+        assert.deepEqual(dashboardStats(events, '30d', now), {
             events: { current: 2, previous: 1 },
             organizers: { current: 2, previous: 1 },
             cities: { current: 1, previous: 1 },
         });
 
-        assert.deepEqual(dashboardStats(events, 'ano', now).events, { current: 3, previous: 1 });
+        assert.deepEqual(dashboardStats(events, 'year', now).events, { current: 3, previous: 1 });
 
-        assert.deepEqual(dashboardStats(events, 'todo', now).events, {
+        assert.deepEqual(dashboardStats(events, 'all', now).events, {
             current: 4,
             previous: null,
         });
@@ -222,7 +217,7 @@ describe('dashboard metrics', () => {
             }),
         ];
 
-        assert.deepEqual(dashboardStats(events, '30', now), {
+        assert.deepEqual(dashboardStats(events, '30d', now), {
             events: { current: 1, previous: 0 },
             organizers: { current: 1, previous: 0 },
             cities: { current: 1, previous: 0 },

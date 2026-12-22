@@ -1,22 +1,11 @@
 /**
- * Home dashboard calculations (web and mobile): period, upcoming events, breakdowns, events per
- * month, profile progress and recent activity. They work on minimal event and account shapes.
+ * Home dashboard calculations (web and mobile): events of the period, upcoming events, breakdowns,
+ * events per month, profile progress and recent activity. They work on minimal event and account shapes.
  */
 
+import type { DashboardPeriod } from './dashboard-periods';
 import { isCancelledEvent } from './events';
 import { LIMA_UTC_OFFSET_HOURS, MILLISECONDS_PER_DAY, PERCENT } from './units';
-
-/** Period of the dashboard selector. */
-export type DashboardPeriod = '30' | 'ano' | 'todo';
-
-export const dashboardPeriods: { value: DashboardPeriod; label: string }[] = [
-    { value: '30', label: 'Próximos 30 días' },
-    { value: 'ano', label: 'Este año' },
-    { value: 'todo', label: 'Todo' },
-];
-
-export const parsePeriod = (value: unknown): DashboardPeriod =>
-    value === 'ano' || value === 'todo' ? value : '30';
 
 /** The minimum of an event that these calculations need. */
 export interface DashboardEvent {
@@ -42,10 +31,10 @@ export interface DashboardAccount {
 
 const day = MILLISECONDS_PER_DAY;
 
-/** The «30» period: events that start from today up to this many days ahead. */
+/** The `30d` period: events that start from today up to this many days ahead. */
 const UPCOMING_WINDOW_DAYS = 30;
 
-/** The «30» window starts yesterday, so it spans one day more than `UPCOMING_WINDOW_DAYS`. */
+/** The `30d` window starts yesterday, so it spans one day more than `UPCOMING_WINDOW_DAYS`. */
 const UPCOMING_WINDOW_LENGTH_DAYS = UPCOMING_WINDOW_DAYS + 1;
 
 const MONTHS_PER_YEAR = 12;
@@ -74,8 +63,8 @@ const limaMonth = (time: number) =>
     }).format(time);
 
 /**
- * Whether the event falls in the period. «30» = it starts between today and 30 days from now;
- * «ano» = this year (Peru time).
+ * Whether the event falls in the period. `30d` = it starts between today and 30 days from now;
+ * `year` = this year (Peru time).
  */
 export const inPeriod = (
     event: Pick<DashboardEvent, 'date'>,
@@ -84,11 +73,11 @@ export const inPeriod = (
 ): boolean => {
     const start = Date.parse(event.date);
 
-    if (period === '30') {
+    if (period === '30d') {
         return start >= now - day && start <= now + UPCOMING_WINDOW_DAYS * day;
     }
 
-    if (period === 'ano') {
+    if (period === 'year') {
         return limaYear(start) === limaYear(now);
     }
 
@@ -127,6 +116,9 @@ export interface Breakdown {
     count: number;
     percent: number;
 }
+
+/** The id of the row where `breakdown` adds up what is past its limit («Otros»). */
+export const OTHERS_BREAKDOWN_ID = 'others';
 
 /** How `breakdown` names its keys and how many rows it keeps. */
 export interface BreakdownOptions {
@@ -171,7 +163,7 @@ export const breakdown = <T>(
 
     return [
         ...sorted.slice(0, limit - 1),
-        { id: 'otros', label: 'Otros', count: rest, percent: share(rest, total) },
+        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', count: rest, percent: share(rest, total) },
     ];
 };
 
@@ -296,22 +288,22 @@ const limaYearWindow = (year: number): Window => ({
 });
 
 /**
- * The period's window and the window of the previous period of the same length. «30» = from
- * yesterday to 30 days from now (like `inPeriod`) against the previous 31 days; «ano» = this year
- * against last year; «todo» has no previous period.
+ * The period's window and the window of the previous period of the same length. `30d` = from
+ * yesterday to 30 days from now (like `inPeriod`) against the previous 31 days; `year` = this year
+ * against last year; `all` has no previous period.
  */
 export const periodWindows = (
     period: DashboardPeriod,
     now: number,
 ): { current: Window | null; previous: Window | null } => {
-    if (period === '30') {
+    if (period === '30d') {
         return {
             current: { from: now - day, to: now + UPCOMING_WINDOW_DAYS * day + 1 },
             previous: { from: now - day - UPCOMING_WINDOW_LENGTH_DAYS * day, to: now - day },
         };
     }
 
-    if (period === 'ano') {
+    if (period === 'year') {
         const year = limaYear(now);
 
         return { current: limaYearWindow(year), previous: limaYearWindow(year - 1) };

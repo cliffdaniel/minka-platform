@@ -3,7 +3,7 @@
  * sees only the minimum data (name, modality, size and bib) and marks «kit entregado». Bibs are
  * assigned one by one or by numbering a whole modality in bulk.
  */
-import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
+import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv';
 import { normalizeBib } from './photo-orders';
 import {
     RESULTS_CSV_MAX_BYTES,
@@ -119,15 +119,12 @@ export interface BibsCsvProblem {
 
 type BibsCsvColumn = keyof Omit<BibsCsvRow, 'line'>;
 
-const BIB_HEADERS: Record<string, BibsCsvColumn> = {
-    documento: 'documentNumber',
-    dni: 'documentNumber',
-    document: 'documentNumber',
-    modalidad: 'modality',
-    modality: 'modality',
-    dorsal: 'bib',
-    bib: 'bib',
-};
+/** The header words of each column, Spanish and English. */
+const BIB_HEADERS = keysByWord<BibsCsvColumn>({
+    documentNumber: ['documento', 'dni', 'document'],
+    modality: ['modalidad', 'modality'],
+    bib: ['dorsal', 'bib'],
+});
 
 /**
  * The document as it is compared with the registration's: without spaces, dots or hyphens, in
@@ -169,7 +166,7 @@ const splitBibsCsv = (
 
     // The header is free text: a cell that is not a known header has no column.
     const columns = splitCsvLine(lines[headerIndex], separator).map(
-        (cell): BibsCsvColumn | undefined => BIB_HEADERS[csvHeaderKey(cell)],
+        (cell): BibsCsvColumn | undefined => BIB_HEADERS.get(csvHeaderKey(cell)),
     );
 
     if (!columns.includes('documentNumber') || !columns.includes('bib')) {
