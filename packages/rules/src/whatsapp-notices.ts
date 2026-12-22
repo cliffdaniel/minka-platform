@@ -1,7 +1,8 @@
 /**
  * WhatsApp notices (beta-launch, block G): six Meta utility templates that tell an adult athlete
  * about their own registration. The account opts in on its profile (off by default) with a phone
- * number; minors never receive anything. Template names, variables and their order follow
+ * number; minors never receive anything. A seventh kind, `new_event`, is the Marketing template of
+ * the event alerts, with its own consent (`event-alerts`). Template names, variables and their order follow
  * docs/operations/whatsapp-templates.md exactly: Meta rejects a send whose variables differ.
  */
 import { isMinorOn } from './athletes';
@@ -27,6 +28,8 @@ export const WHATSAPP_NOTICE_KINDS = [
     'documents_pending',
     'event_reminder',
     'photos_ready',
+    /** A new event that matches the account's event alerts (a Marketing template, `event-alerts`). */
+    'new_event',
 ] as const;
 
 export type WhatsAppNoticeKind = (typeof WHATSAPP_NOTICE_KINDS)[number];
@@ -106,7 +109,8 @@ export type WhatsAppNoticeContent =
       }
     | { kind: 'documents_pending'; eventTitle: string; eventDay: string; link: string }
     | { kind: 'event_reminder'; eventTitle: string; kitPickup: string | null; link: string }
-    | { kind: 'photos_ready'; eventTitle: string; link: string };
+    | { kind: 'photos_ready'; eventTitle: string; link: string }
+    | { kind: 'new_event'; eventTitle: string; eventDay: string; place: string; link: string };
 
 /** Longest text Runkay puts in one variable (Meta allows more; a notice stays short). */
 export const WHATSAPP_NOTICE_VARIABLE_MAX = 300;
@@ -173,6 +177,8 @@ export const whatsappNoticeVariables = (
                 return [content.eventTitle, kitPickupVariable(content.kitPickup), content.link];
             case 'photos_ready':
                 return [content.eventTitle, content.link];
+            case 'new_event':
+                return [content.eventTitle, content.eventDay, content.place, content.link];
         }
     })();
 
@@ -187,6 +193,7 @@ export const whatsappNoticeVariableCount: Record<WhatsAppNoticeKind, number> = {
     documents_pending: 4,
     event_reminder: 4,
     photos_ready: 3,
+    new_event: 5,
 };
 
 /** «domingo 17 de enero», the event's day in Lima, for the documents notice. */
@@ -236,16 +243,19 @@ export type WhatsAppNoticeBlock = 'no_consent' | 'no_phone' | 'minor' | 'deactiv
 /**
  * Why the account must not receive a notice, or `null` if it may: the consent must be on in the
  * current version, the profile needs a phone, and a minor (by birth date) never receives anything.
+ * `consentVersion` is the version the consent must have: the notices' by default, the event
+ * alerts' for `new_event` (see `eventAlertBlock`).
  */
 export const whatsappNoticeBlock = (
     recipient: WhatsAppNoticeRecipient,
     now: Date | number | string,
+    consentVersion: string = WHATSAPP_NOTICE_CONSENT_VERSION,
 ): WhatsAppNoticeBlock | null => {
     if (recipient.deactivated) {
         return 'deactivated';
     }
 
-    if (recipient.consentVersion !== WHATSAPP_NOTICE_CONSENT_VERSION) {
+    if (recipient.consentVersion !== consentVersion) {
         return 'no_consent';
     }
 

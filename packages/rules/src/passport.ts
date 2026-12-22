@@ -351,6 +351,18 @@ export const passportAchievements = (
     }));
 };
 
+/**
+ * Kilometers the passport adds up: the distance each finished event's modality states
+ * (`modalityDistanceKm`), skipping the ones that state none, rounded to one decimal.
+ */
+export const passportKilometers = (
+    events: readonly Pick<PassportEntry, 'modalityName'>[],
+): number =>
+    Math.round(
+        events.reduce((total, entry) => total + (modalityDistanceKm(entry.modalityName) ?? 0), 0) *
+            KM_LABEL_TENTHS,
+    ) / KM_LABEL_TENTHS;
+
 /** Link of the public passport: lowercase letters, numbers and hyphens. */
 export const isPublicPassportSlug = (value: string): boolean =>
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= PUBLIC_PASSPORT_SLUG_MAX_LENGTH;
