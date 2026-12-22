@@ -159,6 +159,18 @@ describe('tokens.json and tokens.js', () => {
         assert.equal(canvas?.deprecated, 'Use color.cream.');
     });
 
+    it('keep the illustration-only colors of Wiku, the summit rock included', () => {
+        assert.deepEqual(tokens.illustration, {
+            vicunaFur: '#C8894F',
+            vicunaFurShade: '#A56E3C',
+            vicunaFurLight: '#F4E6D3',
+            vicunaFurDark: '#6B4426',
+            rock: '#3B4A42',
+            rockLight: '#55665C',
+            highlight: '#FFFFFF',
+        });
+    });
+
     it('keep the springs for the motion library', () => {
         assert.deepEqual(tokens.spring.snappy, { stiffness: 500, damping: 32 });
         assert.deepEqual(tokens.easing.out, [0.2, 0.8, 0.2, 1]);
