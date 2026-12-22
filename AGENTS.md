@@ -31,6 +31,7 @@ Fuente compartida. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md): estructura, e
 
 ## Reglas que no se pueden fallar
 
+- **Clean code format (owner, December 22, 2026):** every repository uses the shared `@runkay/prettier-config` (**4 spaces**, 100 columns) and `@runkay/eslint-config`, with the rules in section 1c of [docs/web-redesign/INSTRUCTIONS.md](docs/web-redesign/INSTRUCTIONS.md): blank lines before `return` and around blocks, sorted and grouped imports, complexity limits and strict TypeScript. Format and lint before every commit (pre-commit hook); never crowded code.
 - **No GitHub Actions for now (owner, December 20, 2026):** CI only runs by hand (`workflow_dispatch`); do not re-enable automatic triggers or add workflows. Validate locally before every pull request (`npm run verify` from the root, plus the checks in CONTRIBUTING.md for what changed, including backend e2e on a throwaway database when API or persistence changes), then open the PR and merge it where merge is authorized. «Green» means the local verification passed; write the commands and results in the PR description. Do not wait for, or start, GitHub checks.
 - Revisa `git status` antes de editar y conserva cambios ajenos (de Codex, de Claude o del usuario). Sin `reset --hard`, `clean`, `push --force`, push ni merge sin autorización.
 - Un cambio que cruza submódulos se publica primero en el submódulo y luego se actualiza la referencia en la plataforma.

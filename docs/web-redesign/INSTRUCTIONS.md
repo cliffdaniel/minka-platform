@@ -117,7 +117,140 @@ This replaces the old note in `AGENTS.md` that said existing Spanish names were 
 - Database tables and columns are renamed with versioned, non-destructive migrations (`RENAME`), never by dropping data; `test/migrations.e2e-spec.ts` must pass.
 - User-facing strings stay in Spanish.
 
-**Block 0** (before Block A) does the web part of this section.
+**Block 0** (before Block A) does the web part of this section, right after section 1c.
+
+## 1c. Clean, readable code: one linter and one formatter for every repository (owner, December 22)
+
+The owner hates crowded code: no blank lines, a `return` stuck to the line above, imports in no order. From now on every repository (`runkay-web`, `runkay-backend`, `runkay-mobile`, `packages/rules` and the platform scripts) follows one complete lint and format setup, with the 2026 clean-code recommendations, and **always 4 spaces**.
+
+### Shared configuration (new packages in the platform workspace)
+
+- **`packages/prettier-config` (`@runkay/prettier-config`)** with these options:
+
+  | Option | Value |
+  | --- | --- |
+  | `tabWidth` | `4` |
+  | `useTabs` | `false` |
+  | `printWidth` | `100` |
+  | `singleQuote` | `true` |
+  | `jsxSingleQuote` | `false` |
+  | `semi` | `true` |
+  | `trailingComma` | `'all'` |
+  | `arrowParens` | `'always'` |
+  | `bracketSpacing` | `true` |
+  | `endOfLine` | `'lf'` |
+
+  It also uses `prettier-plugin-tailwindcss` in web, which sorts the classes. JSON, YAML, Markdown and CSS are formatted too.
+- **`packages/eslint-config` (`@runkay/eslint-config`)**: ESLint 9 flat config with one preset each for `base`, `next`, `nest` and `react-native`.
+- **`.editorconfig`** at the root of each repository: `indent_style = space`, `indent_size = 4`, `end_of_line = lf`, `insert_final_newline = true`, `trim_trailing_whitespace = true`.
+- **`.vscode/settings.json` and `.vscode/extensions.json`**, committed in each repository:
+  - format on save with Prettier;
+  - ESLint fixes on save;
+  - `editor.tabSize: 4` and `editor.insertSpaces: true`;
+  - recommended extensions: ESLint, Prettier, EditorConfig, Tailwind CSS.
+
+### Rules (errors, not warnings)
+
+**Readability and blank lines** (`@stylistic/eslint-plugin`):
+- `padding-line-between-statements`:
+  - a blank line **before every `return`**;
+  - after a group of `const` and `let` declarations;
+  - before and after `if`, `for`, `while`, `switch` and `try` blocks;
+  - before and after multi-line statements;
+  - between the imports and the code.
+- `lines-between-class-members`: always.
+- One statement per line.
+- `curly: all`.
+- No nested ternaries.
+- No more than one empty line in a row.
+- Prettier does the rest of the layout. Its rules never fight ESLint's (use `eslint-config-prettier`).
+
+**Imports** (`eslint-plugin-perfectionist`, `sort-imports` and `sort-named-imports`), sorted and grouped with a blank line between groups:
+1. side-effect imports;
+2. Node built-ins (`node:`);
+3. external packages;
+4. `@runkay/*`;
+5. internal aliases (`@/src/domain`, `@/src/application`, `@/src/infrastructure`, `@/src/presentation`, in that order);
+6. parent;
+7. sibling;
+8. style imports.
+
+`import type` goes with its group. Also: `unused-imports/no-unused-imports`, no duplicate imports, and no relative paths that climb more than one level (use the aliases).
+
+**TypeScript** (`typescript-eslint` `strictTypeChecked` and `stylisticTypeChecked`):
+- `consistent-type-imports`;
+- `no-floating-promises`, `no-misused-promises`;
+- `switch-exhaustiveness-check`;
+- `explicit-module-boundary-types` on exported functions;
+- `no-explicit-any`, `prefer-nullish-coalescing`, `prefer-optional-chain`;
+- `naming-convention`:
+  - camelCase for variables and functions;
+  - PascalCase for types, classes and components;
+  - UPPER_CASE for module constants;
+  - English only (section 1b).
+
+**Size and complexity**, to keep code maintainable:
+
+| Rule | Limit |
+| --- | --- |
+| `complexity` | 10 |
+| `sonarjs/cognitive-complexity` | 15 |
+| `max-depth` | 3 |
+| `max-params` | 3 (use an options object beyond) |
+| `max-lines-per-function` | 60 (120 for React components) |
+| `max-lines` | 300 per file |
+
+Also `no-else-return` and early returns.
+
+**React and Next** (web and mobile):
+- `eslint-plugin-react-hooks`, including the React Compiler rules;
+- `@next/eslint-plugin-next` `core-web-vitals`;
+- `react/self-closing-comp`, `react/jsx-no-useless-fragment`, `react/jsx-curly-brace-presence`;
+- a component file exports one component;
+- props destructured with their types;
+- `eslint-plugin-jsx-a11y` strict (section 8).
+
+**General code health:**
+- selected `eslint-plugin-unicorn` rules (`prefer-node-protocol`, `no-array-for-each`, `prefer-string-replace-all`, `no-useless-undefined`, `prefer-at`);
+- `eslint-plugin-check-file`: files are kebab-case, except React components (PascalCase); folders are kebab-case and in English;
+- `no-console`, except in scripts;
+- `eqeqeq`;
+- `prefer-const`;
+- no magic numbers in business logic (`no-magic-numbers`, ignoring 0, 1 and -1).
+
+**Banned in web** (section 1): native `<select>`, `type="date"`, `type="time"` and `type="datetime-local"`; hex colors and px literals outside the tokens.
+
+### Applying it
+
+- Add `format`, `format:check`, `lint` and `lint:fix` scripts to each package, and `format:check` to `npm run verify` (Turborepo task).
+- **Pre-commit hook**, since GitHub Actions is paused: `simple-git-hooks` with `lint-staged` runs Prettier and `eslint --fix` on the staged files.
+- **Reformat each repository once**, in its own commit («Format the codebase with the shared Prettier config»), with no other changes. Add that commit to `.git-blame-ignore-revs`, so `git blame` stays useful.
+- Then fix every lint error by hand, never with `eslint-disable`. If a rule truly cannot apply to one line, disable it on that line only, with a short reason after it. Never turn rules off globally to make the code pass (that is already a rule in `AGENTS.md`).
+- Example of the expected shape, after the change:
+
+```tsx
+export default async function GuardianInvitationPage({ searchParams }: PageProps): Promise<ReactElement> {
+    const { token } = await searchParams;
+
+    if (!token) {
+        return <GuardianInvitationView problem="Al enlace le falta el código de la invitación." />;
+    }
+
+    const invitation = await findGuardianInvitation(token);
+    const session = await getSessionToken();
+    const account = session ? await getAccountProfile(session) : undefined;
+
+    return (
+        <GuardianInvitationView
+            account={account}
+            invitation={invitation}
+            invitationToken={token}
+        />
+    );
+}
+```
+
+**Block 0** starts with this section (shared config, then the reformat, then the lint fixes in every repository) and continues with section 1b.
 
 ## 2. Architecture (performance first)
 
@@ -580,7 +713,7 @@ Main flows end to end (Playwright, against a local API and a throwaway database)
 
 | Block | What it delivers |
 | --- | --- |
-| 0 | English names everywhere in `runkay-web`: route folders, rewrites, typed routes map, identifiers, lint rule and tests (section 1b). Start here |
+| 0 | Start here. First section 1c in every repository: the shared Prettier (4 spaces) and ESLint configs, the pre-commit hook, the one-time reformat and the lint fixes. Then section 1b in `runkay-web`: English route folders, rewrites, the typed routes map, English identifiers, the lint rule and the tests |
 | A | Tokens, foundations, ESLint rules (native controls, hard-coded values, a11y), token contrast test, `inventario.md`, `docs/design-system/index.html` |
 | B | Atoms and form components on React Aria, with stories (all states, long and short content) |
 | C | Molecules and organisms, `DashboardShell` and templates, with stories |
