@@ -27,7 +27,10 @@ export const athleteCancellationClosed = (
     policy: CancellationPolicy,
     now: number,
 ): CancellationClosed | null => {
-    if (!policy.allowsCancellation) return 'not_allowed';
+    if (!policy.allowsCancellation) {
+        return 'not_allowed';
+    }
+
     return now < cancellationLimit(policy) ? null : 'deadline_passed';
 };
 
@@ -36,9 +39,16 @@ export const cancellationDeadlineProblem = (
     deadline: string | Date | null | undefined,
     eventDate: string | Date,
 ): string | null => {
-    if (!deadline) return null;
+    if (!deadline) {
+        return null;
+    }
+
     const limit = time(deadline);
-    if (Number.isNaN(limit)) return cancellationMessages.deadlineInvalid;
+
+    if (Number.isNaN(limit)) {
+        return cancellationMessages.deadlineInvalid;
+    }
+
     return limit < time(eventDate) ? null : cancellationMessages.deadlineAfterStart;
 };
 

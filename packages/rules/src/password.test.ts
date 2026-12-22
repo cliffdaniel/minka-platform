@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it, test } from 'node:test';
+
 import { PASSWORD_MAX_BYTES, passwordProblem, passwordStrength } from './password';
 
 describe('password rule', () => {
@@ -28,5 +29,6 @@ test('la barra de seguridad mide la regla real del registro', () => {
     assert.equal(passwordStrength('ñandú-correcaminos').level, 3);
     // Demasiado larga en bytes: vuelve al primer tramo con el mensaje de la regla.
     const long = 'á'.repeat(40);
+
     assert.deepEqual(passwordStrength(long), { level: 1, hint: passwordProblem(long) });
 });

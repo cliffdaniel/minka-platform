@@ -5,6 +5,11 @@
  */
 
 import { BRAND_NAME } from './beta';
+import { isEmailAddress } from './email-address';
+import type { FormCheck } from './form-check';
+
+/** Shortest reason a removal request can give, in characters. */
+export const PHOTO_REMOVAL_REASON_MIN = 10;
 export const PHOTO_REMOVAL_REASON_MAX = 1000;
 
 export type PhotoRemovalStatus = 'pending' | 'hidden' | 'dismissed';
@@ -28,14 +33,21 @@ export interface PhotoRemovalInput {
     reason: string;
 }
 
-export const checkPhotoRemoval = (input: PhotoRemovalInput) => {
+export const checkPhotoRemoval = (
+    input: PhotoRemovalInput,
+): FormCheck<PhotoRemovalInput, { email: string; reason: string }> => {
     const email = input.email.trim().toLowerCase();
-    const reason = input.reason.trim().replace(/[ \t]+/g, ' ');
+    const reason = input.reason.trim().replaceAll(/[ \t]+/g, ' ');
     const errors: Partial<Record<keyof PhotoRemovalInput, string>> = {};
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+
+    if (!isEmailAddress(email)) {
         errors.email = photoRemovalMessages.email;
-    if (reason.length < 10 || reason.length > PHOTO_REMOVAL_REASON_MAX)
+    }
+
+    if (reason.length < PHOTO_REMOVAL_REASON_MIN || reason.length > PHOTO_REMOVAL_REASON_MAX) {
         errors.reason = photoRemovalMessages.reason;
+    }
+
     return { errors, values: { email, reason } };
 };
 

@@ -5,6 +5,7 @@
  * siendo de quien lo ofrece. El pago no cambia de dueño: el dinero se arregla fuera de Runkay.
  */
 import { normalizeEmail } from './claims';
+import { MILLISECONDS_PER_DAY } from './units';
 
 export interface TransferPolicy {
     allowsTransfer: boolean;
@@ -32,13 +33,16 @@ export const transferLimit = (policy: TransferPolicy): number =>
 
 /** Por qué ya no se puede ceder (ni aceptar) el cupo, o `null` si todavía se puede. */
 export const transferClosed = (policy: TransferPolicy, now: number): TransferClosed | null => {
-    if (!policy.allowsTransfer) return 'not_allowed';
+    if (!policy.allowsTransfer) {
+        return 'not_allowed';
+    }
+
     return now < transferLimit(policy) ? null : 'deadline_passed';
 };
 
 /** Hasta cuándo vale un enlace enviado ahora. */
-export const transferLinkExpiry = (policy: TransferPolicy, now: number) =>
-    Math.min(now + REGISTRATION_TRANSFER_TTL_DAYS * 24 * 60 * 60 * 1000, transferLimit(policy));
+export const transferLinkExpiry = (policy: TransferPolicy, now: number): number =>
+    Math.min(now + REGISTRATION_TRANSFER_TTL_DAYS * MILLISECONDS_PER_DAY, transferLimit(policy));
 
 export const transferMessages = {
     notAllowed: 'Este evento no permite ceder el cupo. Escribe al organizador.',
@@ -58,9 +62,16 @@ export const transferDeadlineProblem = (
     deadline: string | Date | null | undefined,
     eventDate: string | Date,
 ): string | null => {
-    if (!deadline) return null;
+    if (!deadline) {
+        return null;
+    }
+
     const limit = time(deadline);
-    if (Number.isNaN(limit)) return transferMessages.deadlineInvalid;
+
+    if (Number.isNaN(limit)) {
+        return transferMessages.deadlineInvalid;
+    }
+
     return limit < time(eventDate) ? null : transferMessages.deadlineAfterStart;
 };
 
@@ -79,8 +90,15 @@ export const checkTransferEmail = (
     accountEmail: string,
 ): { email: string } | { error: string } => {
     const email = normalizeEmail(value);
-    if (!email) return { error: transferMessages.email };
-    if (email === accountEmail.trim().toLowerCase()) return { error: transferMessages.ownEmail };
+
+    if (!email) {
+        return { error: transferMessages.email };
+    }
+
+    if (email === accountEmail.trim().toLowerCase()) {
+        return { error: transferMessages.ownEmail };
+    }
+
     return { email };
 };
 

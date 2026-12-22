@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import { listMissing, missingProfileParts } from './profile';
 
 describe('incomplete profile', () => {
@@ -14,6 +15,7 @@ describe('incomplete profile', () => {
             }),
             [],
         );
+
         assert.deepEqual(
             missingProfileParts({
                 description: 'x',
@@ -24,6 +26,7 @@ describe('incomplete profile', () => {
             }),
             [],
         );
+
         assert.deepEqual(
             missingProfileParts({
                 description: null,
@@ -39,10 +42,12 @@ describe('incomplete profile', () => {
     it('describes what is missing in Spanish', () => {
         assert.equal(listMissing([]), '');
         assert.equal(listMissing(['logo']), 'el logo');
+
         assert.equal(
             listMissing(['description', 'logo', 'contact']),
             'la descripción, el logo y un contacto (correo o WhatsApp)',
         );
+
         assert.equal(
             listMissing(['description', 'city', 'contact']),
             'la descripción, la ciudad y un contacto (correo o WhatsApp)',

@@ -12,15 +12,23 @@ import {
 } from './results';
 
 /** El dorsal escrito por el organizador, con la misma forma que la búsqueda de fotos por dorsal. */
-export const normalizeRegistrationBib = (value: string | null | undefined) =>
+export const normalizeRegistrationBib = (value: string | null | undefined): string | null =>
     normalizeBib(value ?? '');
 
 /** Número desde el que se numera en bloque; `null` si no es un entero de 1 a 99999. */
 export const parseBibStart = (value: string | number | null | undefined): number | null => {
     const text = String(value ?? '').trim();
-    if (!text) return 1;
-    if (!/^\d{1,5}$/.test(text)) return null;
+
+    if (!text) {
+        return 1;
+    }
+
+    if (!/^\d{1,5}$/.test(text)) {
+        return null;
+    }
+
     const start = Number(text);
+
     return start >= 1 ? start : null;
 };
 
@@ -28,33 +36,48 @@ export const parseBibStart = (value: string | number | null | undefined): number
 export const nextBibs = (used: ReadonlySet<string>, count: number, start: number): string[] => {
     const bibs: string[] = [];
     let candidate = start;
+
     while (bibs.length < count) {
         const bib = String(candidate);
-        if (!used.has(bib)) bibs.push(bib);
+
+        if (!used.has(bib)) {
+            bibs.push(bib);
+        }
+
         candidate += 1;
     }
+
     return bibs;
 };
 
 /** El código del QR o el que se escribe a mano: sin espacios; `null` si no puede ser un código. */
-export const normalizeKitCode = (value: string | null | undefined) => {
+export const normalizeKitCode = (value: string | null | undefined): string | null => {
     const text = (value ?? '').trim();
     // Si se pega la dirección completa del QR, se toma su parámetro `codigo`.
     const fromUrl = /[?&]codigo=([^&#\s]+)/.exec(text)?.[1];
     let code: string;
+
     try {
-        code = decodeURIComponent(fromUrl ?? text).replace(/\s+/g, '');
+        code = decodeURIComponent(fromUrl ?? text).replaceAll(/\s+/g, '');
     } catch {
         return null;
     }
+
     return /^[A-Za-z0-9_-]{16,64}$/.test(code) ? code : null;
 };
 
+/** Longest «entregado a» text. */
+const DELIVERED_TO_MAX_LENGTH = 120;
+
 /** A quién se entregó el kit: texto opcional de hasta 120 caracteres. */
-export const normalizeDeliveredTo = (value: string | null | undefined) => {
-    const text = (value ?? '').trim().replace(/\s+/g, ' ');
-    if (!text) return null;
-    return text.length <= 120 ? text : false;
+export const normalizeDeliveredTo = (value: string | null | undefined): string | false | null => {
+    const text = (value ?? '').trim().replaceAll(/\s+/g, ' ');
+
+    if (!text) {
+        return null;
+    }
+
+    return text.length <= DELIVERED_TO_MAX_LENGTH ? text : false;
 };
 
 export const kitMessages = {
@@ -94,7 +117,9 @@ export interface BibsCsvProblem {
     message: string;
 }
 
-const BIB_HEADERS: Record<string, keyof Omit<BibsCsvRow, 'line'>> = {
+type BibsCsvColumn = keyof Omit<BibsCsvRow, 'line'>;
+
+const BIB_HEADERS: Record<string, BibsCsvColumn> = {
     documento: 'documentNumber',
     dni: 'documentNumber',
     document: 'documentNumber',
@@ -108,14 +133,88 @@ const BIB_HEADERS: Record<string, keyof Omit<BibsCsvRow, 'line'>> = {
  * El documento como se compara con el de la inscripción: sin espacios, puntos ni guiones, en
  * mayúsculas y, si es solo de números, sin ceros a la izquierda (Excel los quita al abrir el CSV).
  */
-export const csvDocumentNumber = (value: string | null | undefined) => {
-    const clean = (value ?? '').replace(/[\s.-]/g, '').toUpperCase();
+export const csvDocumentNumber = (value: string | null | undefined): string => {
+    const clean = (value ?? '').replaceAll(/[\s.-]/g, '').toUpperCase();
+
     return /^\d+$/.test(clean) ? clean.replace(/^0+(?=\d)/, '') : clean;
 };
 
 /** La modalidad como se compara: sin tildes, mayúsculas ni espacios de más. */
-export const modalityKey = (value: string | null | undefined) =>
-    (value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
+export const modalityKey = (value: string | null | undefined): string =>
+    (value ?? '')
+        .normalize('NFD')
+        .replaceAll(/\p{M}/gu, '')
+        .toLowerCase()
+        .replaceAll(/\s+/g, ' ')
+        .trim();
+
+/** A line of the CSV body: its number (from 1, as a spreadsheet shows it) and its text. */
+interface BibsCsvLine {
+    line: number;
+    text: string;
+}
+
+/** The header and the body of the CSV, or the message of why it cannot be read. */
+const splitBibsCsv = (
+    text: string,
+): { columns: (BibsCsvColumn | undefined)[]; separator: string; body: BibsCsvLine[] } | string => {
+    const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
+    const headerIndex = lines.findIndex((line) => line.trim());
+
+    if (headerIndex === -1) {
+        return kitMessages.csvEmpty;
+    }
+
+    const separator = csvSeparator(lines[headerIndex]);
+
+    // The header is free text: a cell that is not a known header has no column.
+    const columns = splitCsvLine(lines[headerIndex], separator).map(
+        (cell): BibsCsvColumn | undefined => BIB_HEADERS[csvHeaderKey(cell)],
+    );
+
+    if (!columns.includes('documentNumber') || !columns.includes('bib')) {
+        return kitMessages.csvHeader;
+    }
+
+    const body = lines
+        .map((line, index) => ({ line: index + 1, text: line }))
+        .slice(headerIndex + 1)
+        .filter(({ text: row }) => row.trim());
+
+    return { columns, separator, body };
+};
+
+/** One body row: the row, a problem on its line, or `null` when it has no bib (it changes nothing). */
+const parseBibRow = (
+    { line, text }: BibsCsvLine,
+    { columns, separator }: { columns: (BibsCsvColumn | undefined)[]; separator: string },
+): BibsCsvRow | BibsCsvProblem | null => {
+    const cells = splitCsvLine(text, separator);
+
+    const value = (key: BibsCsvColumn): string => {
+        const index = columns.indexOf(key);
+
+        return index === -1 ? '' : (cells[index] ?? '');
+    };
+
+    if (!value('bib').trim()) {
+        return null;
+    }
+
+    const bib = normalizeRegistrationBib(value('bib'));
+
+    if (!bib) {
+        return { line, message: kitMessages.bib };
+    }
+
+    const documentNumber = csvDocumentNumber(value('documentNumber'));
+
+    if (!documentNumber || documentNumber.length > RESULTS_DOCUMENT_MAX_LENGTH) {
+        return { line, message: kitMessages.csvDocument };
+    }
+
+    return { line, documentNumber, modality: value('modality').trim() || null, bib };
+};
 
 /**
  * Lee el CSV de dorsales: filas con documento, dorsal y (opcional) modalidad; las filas sin dorsal
@@ -125,44 +224,37 @@ export const modalityKey = (value: string | null | undefined) =>
 export const parseBibsCsv = (
     text: string,
 ): { rows: BibsCsvRow[]; problems: BibsCsvProblem[] } | { error: string } => {
-    if (text.length > RESULTS_CSV_MAX_BYTES) return { error: kitMessages.csvTooBig };
-    const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
-    const headerIndex = lines.findIndex((line) => line.trim());
-    if (headerIndex === -1) return { error: kitMessages.csvEmpty };
-    const separator = csvSeparator(lines[headerIndex]);
-    const columns = splitCsvLine(lines[headerIndex], separator).map(
-        (cell) => BIB_HEADERS[csvHeaderKey(cell)],
-    );
-    if (!columns.includes('documentNumber') || !columns.includes('bib'))
-        return { error: kitMessages.csvHeader };
-    const body = lines
-        .slice(headerIndex + 1)
-        .map((line, offset) => ({ line: headerIndex + offset + 2, text: line }))
-        .filter(({ text: row }) => row.trim());
-    if (body.length > RESULTS_CSV_MAX_ROWS) return { error: kitMessages.csvTooMany };
+    if (text.length > RESULTS_CSV_MAX_BYTES) {
+        return { error: kitMessages.csvTooBig };
+    }
+
+    const csv = splitBibsCsv(text);
+
+    if (typeof csv === 'string') {
+        return { error: csv };
+    }
+
+    if (csv.body.length > RESULTS_CSV_MAX_ROWS) {
+        return { error: kitMessages.csvTooMany };
+    }
 
     const rows: BibsCsvRow[] = [];
     const problems: BibsCsvProblem[] = [];
-    body.forEach(({ line, text: row }) => {
-        const cells = splitCsvLine(row, separator);
-        const value = (key: keyof Omit<BibsCsvRow, 'line'>) => {
-            const index = columns.indexOf(key);
-            return index === -1 ? '' : (cells[index] ?? '');
-        };
-        if (!value('bib').trim()) return;
-        const bib = normalizeRegistrationBib(value('bib'));
-        if (!bib) {
-            problems.push({ line, message: kitMessages.bib });
-            return;
+
+    for (const bodyLine of csv.body) {
+        const parsed = parseBibRow(bodyLine, csv);
+
+        if (parsed && 'message' in parsed) {
+            problems.push(parsed);
+        } else if (parsed) {
+            rows.push(parsed);
         }
-        const documentNumber = csvDocumentNumber(value('documentNumber'));
-        if (!documentNumber || documentNumber.length > RESULTS_DOCUMENT_MAX_LENGTH) {
-            problems.push({ line, message: kitMessages.csvDocument });
-            return;
-        }
-        rows.push({ line, documentNumber, modality: value('modality').trim() || null, bib });
-    });
-    if (!rows.length && !problems.length) return { error: kitMessages.csvEmpty };
+    }
+
+    if (!rows.length && !problems.length) {
+        return { error: kitMessages.csvEmpty };
+    }
+
     return { rows, problems };
 };
 
@@ -180,6 +272,102 @@ export interface BibAssignment {
     bib: string;
 }
 
+/** The registration of a row: by document, and by modality when the row says one. */
+const rowRegistrations = (
+    row: BibsCsvRow,
+    registrations: readonly BibImportRegistration[],
+): BibImportRegistration[] =>
+    registrations.filter(
+        (registration) =>
+            csvDocumentNumber(registration.documentNumber) === row.documentNumber &&
+            (row.modality === null ||
+                modalityKey(registration.modalityName) === modalityKey(row.modality)),
+    );
+
+/**
+ * Links each row with its one registration. A row is discarded when it has none or several, when
+ * its registration already got a bib in an earlier row, or when an earlier row has its bib.
+ */
+const matchBibRows = (
+    rows: readonly BibsCsvRow[],
+    registrations: readonly BibImportRegistration[],
+    problems: BibsCsvProblem[],
+): BibAssignment[] => {
+    const matched: BibAssignment[] = [];
+    const takenBy = new Map<string, number>();
+    const bibAt = new Map<string, number>();
+
+    for (const row of rows) {
+        const candidates = rowRegistrations(row, registrations);
+
+        if (!candidates.length) {
+            problems.push({ line: row.line, message: kitMessages.csvNoMatch });
+            continue;
+        }
+
+        if (candidates.length > 1) {
+            problems.push({ line: row.line, message: kitMessages.csvAmbiguous });
+            continue;
+        }
+
+        const registrationId = candidates[0].id;
+        const earlier = takenBy.get(registrationId);
+
+        if (earlier !== undefined) {
+            problems.push({ line: row.line, message: kitMessages.csvSameRegistration(earlier) });
+            continue;
+        }
+
+        // Un dorsal repetido en el archivo: vale la primera fila que tiene inscripción.
+        const bibLine = bibAt.get(row.bib);
+
+        if (bibLine !== undefined) {
+            problems.push({ line: row.line, message: kitMessages.csvRepeated(bibLine) });
+            continue;
+        }
+
+        takenBy.set(registrationId, row.line);
+        bibAt.set(row.bib, row.line);
+        matched.push({ line: row.line, registrationId, bib: row.bib });
+    }
+
+    return matched;
+};
+
+/**
+ * Los dorsales de las inscripciones que el archivo no cambia siguen ocupados. Si una fila se
+ * descarta, su inscripción conserva el dorsal que tenía: se repite hasta que nada cambie.
+ */
+const dropTakenBibs = (
+    matched: readonly BibAssignment[],
+    registrations: readonly BibImportRegistration[],
+    problems: BibsCsvProblem[],
+): readonly BibAssignment[] => {
+    let assignments = matched;
+
+    for (;;) {
+        const changing = new Set(assignments.map((assignment) => assignment.registrationId));
+
+        const kept = new Set(
+            registrations.flatMap((registration) =>
+                registration.bib && !changing.has(registration.id) ? [registration.bib] : [],
+            ),
+        );
+
+        const clashing = assignments.filter((assignment) => kept.has(assignment.bib));
+
+        if (!clashing.length) {
+            return assignments;
+        }
+
+        for (const assignment of clashing) {
+            problems.push({ line: assignment.line, message: kitMessages.bibTaken });
+        }
+
+        assignments = assignments.filter((assignment) => !kept.has(assignment.bib));
+    }
+};
+
 /**
  * Vincula cada fila del CSV con una inscripción activa por documento (y modalidad, si la trae) y
  * descarta los dorsales repetidos en el archivo y los que ya tiene otra inscripción que el archivo
@@ -191,61 +379,14 @@ export const planBibImport = (
     registrations: readonly BibImportRegistration[],
 ): { assignments: BibAssignment[]; problems: BibsCsvProblem[] } => {
     const problems: BibsCsvProblem[] = [];
-    const matched: BibAssignment[] = [];
-    const takenBy = new Map<string, number>();
-    const bibAt = new Map<string, number>();
-    rows.forEach((row) => {
-        const candidates = registrations.filter(
-            (registration) =>
-                csvDocumentNumber(registration.documentNumber) === row.documentNumber &&
-                (row.modality === null ||
-                    modalityKey(registration.modalityName) === modalityKey(row.modality)),
-        );
-        if (!candidates.length) {
-            problems.push({ line: row.line, message: kitMessages.csvNoMatch });
-            return;
-        }
-        if (candidates.length > 1) {
-            problems.push({ line: row.line, message: kitMessages.csvAmbiguous });
-            return;
-        }
-        const registrationId = candidates[0].id;
-        const earlier = takenBy.get(registrationId);
-        if (earlier !== undefined) {
-            problems.push({ line: row.line, message: kitMessages.csvSameRegistration(earlier) });
-            return;
-        }
-        // Un dorsal repetido en el archivo: vale la primera fila que tiene inscripción.
-        const bibLine = bibAt.get(row.bib);
-        if (bibLine !== undefined) {
-            problems.push({ line: row.line, message: kitMessages.csvRepeated(bibLine) });
-            return;
-        }
-        takenBy.set(registrationId, row.line);
-        bibAt.set(row.bib, row.line);
-        matched.push({ line: row.line, registrationId, bib: row.bib });
-    });
-    // Los dorsales de las inscripciones que el archivo no cambia siguen ocupados. Si una fila se
-    // descarta, su inscripción conserva el dorsal que tenía: se repite hasta que nada cambie.
-    let assignments = matched;
-    for (;;) {
-        const changing = new Set(assignments.map((assignment) => assignment.registrationId));
-        const kept = new Set(
-            registrations
-                .filter((registration) => registration.bib && !changing.has(registration.id))
-                .map((registration) => registration.bib as string),
-        );
-        const clashing = assignments.filter((assignment) => kept.has(assignment.bib));
-        if (!clashing.length) break;
-        clashing.forEach((assignment) =>
-            problems.push({ line: assignment.line, message: kitMessages.bibTaken }),
-        );
-        assignments = assignments.filter((assignment) => !kept.has(assignment.bib));
-    }
+    const matched = matchBibRows(rows, registrations, problems);
+    const assignments = dropTakenBibs(matched, registrations, problems);
+
     // Quien ya tiene ese mismo dorsal no cambia (volver a subir la lista no cuenta como carga).
     const current = new Map(
         registrations.map((registration) => [registration.id, registration.bib]),
     );
+
     return {
         assignments: assignments.filter(
             (assignment) => current.get(assignment.registrationId) !== assignment.bib,

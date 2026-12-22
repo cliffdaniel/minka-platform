@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     bestTimes,
     distanceLabel,
@@ -44,6 +45,7 @@ describe('passport', () => {
             }),
             { source: 'official', timeMs: 20 },
         );
+
         assert.equal(
             entryTime({ results: [{ source: 'self_reported', timeMs: 10, hidden: true }] }),
             null,
@@ -70,6 +72,7 @@ describe('passport', () => {
                 results: [{ source: 'official', timeMs: 100 }],
             }),
         ]);
+
         assert.deepEqual(
             best.map((item) => [item.discipline, item.label, item.eventId, item.source]),
             [
@@ -92,6 +95,7 @@ describe('passport', () => {
                 results: [{ source: 'official', timeMs: 5_900_000 }],
             }),
         ]);
+
         assert.deepEqual(
             best.map((item) => item.eventId),
             ['b'],
@@ -117,7 +121,9 @@ describe('passport', () => {
             ],
             [{ discipline: 'running', distance: '21K', seconds: 7090, date: '2026-05-24' }],
         );
+
         const byKey = Object.fromEntries(achievements.map((item) => [item.key, item]));
+
         assert.equal(byKey.first_event.earnedAt, '2026-10-18T13:00:00.000Z');
         assert.equal(byKey.first_half_marathon.earnedAt, '2026-11-25T11:30:00.000Z');
         assert.equal(byKey.personal_best.earnedAt, '2026-11-25T11:30:00.000Z');
@@ -132,10 +138,13 @@ describe('passport', () => {
             [entry({ modalityName: '21K', date: '2026-01-10T11:00:00.000Z', results: [] })],
             [{ discipline: 'running', distance: '21K', seconds: 9000, date: '2026-05-24' }],
         );
+
         const byKey = Object.fromEntries(achievements.map((item) => [item.key, item]));
+
         assert.equal(byKey.first_event.earnedAt, '2026-01-10T11:00:00.000Z');
         assert.equal(byKey.first_half_marathon.earnedAt, null);
         assert.equal(byKey.personal_best.earnedAt, null);
+
         assert.deepEqual(
             passportAchievements([]).filter((item) => item.earnedAt),
             [],

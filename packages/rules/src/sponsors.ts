@@ -3,6 +3,7 @@
  * sponsors by tier, with a logo and an optional `https` link. Clicks on those links are counted per
  * sponsor and day only (no IP, no account).
  */
+import { BYTES_PER_KILOBYTE } from './file-sizes';
 import { normalizeText } from './search';
 
 /** An event can list at most this many sponsors. */
@@ -10,7 +11,9 @@ export const SPONSOR_MAX_PER_EVENT = 30;
 export const SPONSOR_NAME_MAX = 80;
 export const SPONSOR_URL_MAX = 300;
 /** Logo: PNG, JPEG or SVG (sanitized by the API) up to 512 KB, like the organizer logo. */
-export const SPONSOR_LOGO_MAX_BYTES = 512 * 1024;
+const SPONSOR_LOGO_MAX_KILOBYTES = 512;
+
+export const SPONSOR_LOGO_MAX_BYTES = SPONSOR_LOGO_MAX_KILOBYTES * BYTES_PER_KILOBYTE;
 export const SPONSOR_LOGO_TYPES = ['image/png', 'image/jpeg', 'image/svg+xml'] as const;
 export type SponsorLogoType = (typeof SPONSOR_LOGO_TYPES)[number];
 /** Days of daily clicks the organizer sees in «Clics por auspiciador» (today included). */
@@ -57,6 +60,7 @@ export const sponsorMessages = {
 /** The Spanish message of what is wrong with a sponsor name, or `null`. */
 export const sponsorNameProblem = (name: string): string | null => {
     const text = name.trim();
+
     return text && text.length <= SPONSOR_NAME_MAX ? null : sponsorMessages.name;
 };
 
@@ -75,15 +79,33 @@ const SCHEME = /^[a-z][a-z0-9+.-]*:(?!\d{1,5}(?:[/?#]|$))/i;
  */
 export const normalizeSponsorUrl = (value: string): string | null => {
     const input = value.trim();
+
     // Adding `https://` only makes it longer: an input over the limit is refused before parsing.
-    if (!input || input.length > SPONSOR_URL_MAX) return null;
-    if (/[\s"'<>\\`\p{Cc}\p{Cf}]/u.test(input)) return null;
+    if (!input || input.length > SPONSOR_URL_MAX) {
+        return null;
+    }
+
+    if (/[\s"'<>\\`\p{Cc}\p{Cf}]/u.test(input)) {
+        return null;
+    }
+
     const withProtocol = SCHEME.test(input) ? input : `https://${input}`;
     const match = /^https:\/\/([^/?#:@]+)(:\d{1,5})?([/?#].*)?$/i.exec(withProtocol);
-    if (!match) return null;
-    const host = match[1].normalize('NFC').toLowerCase();
-    if (!HOST.test(host)) return null;
-    const url = `https://${host}${match[2] ?? ''}${match[3] ?? ''}`;
+
+    if (!match) {
+        return null;
+    }
+
+    // The port and the rest are optional groups: `undefined` when the link has none.
+    const [, rawHost, port = '', rest = ''] = match;
+    const host = rawHost.normalize('NFC').toLowerCase();
+
+    if (!HOST.test(host)) {
+        return null;
+    }
+
+    const url = `https://${host}${port}${rest}`;
+
     return url.length <= SPONSOR_URL_MAX ? url : null;
 };
 
@@ -92,12 +114,12 @@ export const sponsorUrlProblem = (value: string | null | undefined): string | nu
     !value?.trim() || normalizeSponsorUrl(value) ? null : sponsorMessages.url;
 
 /** Whether an event with `count` sponsors can add another one. */
-export const canAddSponsor = (count: number) => count < SPONSOR_MAX_PER_EVENT;
+export const canAddSponsor = (count: number): boolean => count < SPONSOR_MAX_PER_EVENT;
 
 /**
  * Whether `ids` is a new order of exactly the sponsors in `current`: same ones, each once.
  */
-export const isSponsorOrder = (ids: readonly string[], current: readonly string[]) =>
+export const isSponsorOrder = (ids: readonly string[], current: readonly string[]): boolean =>
     ids.length === current.length &&
     new Set(ids).size === ids.length &&
     ids.every((id) => current.includes(id));
@@ -115,7 +137,9 @@ export const sortSponsors = <T extends SponsorLike>(sponsors: readonly T[]): T[]
     [...sponsors].sort((a, b) => tierRank(a.tier) - tierRank(b.tier) || a.position - b.position);
 
 /** Sponsors grouped by tier in show order; tiers without sponsors are left out. */
-export const sponsorsByTier = <T extends SponsorLike>(sponsors: readonly T[]) =>
+export const sponsorsByTier = <T extends SponsorLike>(
+    sponsors: readonly T[],
+): { tier: 'principal' | 'official' | 'collaborator'; sponsors: T[] }[] =>
     SPONSOR_TIERS.map((tier) => ({
         tier,
         sponsors: sortSponsors(sponsors.filter((sponsor) => sponsor.tier === tier)),
@@ -126,9 +150,10 @@ export const sponsorsByTier = <T extends SponsorLike>(sponsors: readonly T[]) =>
  * script) without case or accents. A name with no letter or digit (only symbols or emoji) keys to
  * its whole normalized text, so different ones never collapse into one.
  */
-export const sponsorKey = (name: string) => {
+export const sponsorKey = (name: string): string => {
     const text = normalizeText(name);
-    return text.replace(/[^\p{L}\p{N}]+/gu, '') || text.replace(/\s+/g, ' ');
+
+    return text.replaceAll(/[^\p{L}\p{N}]+/gu, '') || text.replaceAll(/\s+/g, ' ');
 };
 
 /**
@@ -141,12 +166,16 @@ export const uniqueSponsors = <T extends SponsorLike>(
     limit = SPONSOR_MAX_PER_EVENT,
 ): T[] => {
     const best = new Map<string, { sponsor: T; seen: number }>();
-    sponsors.forEach((sponsor, seen) => {
+
+    for (const [seen, sponsor] of sponsors.entries()) {
         const key = sponsorKey(sponsor.name);
         const kept = best.get(key);
-        if (!kept || tierRank(sponsor.tier) < tierRank(kept.sponsor.tier))
+
+        if (!kept || tierRank(sponsor.tier) < tierRank(kept.sponsor.tier)) {
             best.set(key, { sponsor, seen });
-    });
+        }
+    }
+
     return [...best.values()]
         .sort((a, b) => tierRank(a.sponsor.tier) - tierRank(b.sponsor.tier) || a.seen - b.seen)
         .slice(0, limit)
@@ -154,5 +183,5 @@ export const uniqueSponsors = <T extends SponsorLike>(
 };
 
 /** The link text of a sponsor for screen readers: it opens in a new tab. */
-export const sponsorLinkLabel = (name: string) =>
+export const sponsorLinkLabel = (name: string): string =>
     `${name} (auspiciador, se abre en una pestaña nueva)`;

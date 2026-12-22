@@ -19,4 +19,4 @@ const names: Record<SocialProvider, string> = {
 };
 
 /** Nombre del proveedor tal como se muestra («Continuar con Google»). */
-export const socialProviderName = (provider: SocialProvider) => names[provider];
+export const socialProviderName = (provider: SocialProvider): string => names[provider];

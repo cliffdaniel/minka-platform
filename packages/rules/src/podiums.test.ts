@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { PODIUM_PLACES, buildPodiums, podiumPlaces } from './podiums';
+
+import { buildPodiums, PODIUM_PLACES, podiumPlaces } from './podiums';
 import type { PodiumCandidate } from './podiums';
 
 type Row = PodiumCandidate & { id: string };
@@ -54,6 +55,7 @@ describe('podiums', () => {
             row('f', 1500, { overallPosition: 6, sex: 'male' }),
             row('g', 1600, { overallPosition: 7, sex: 'male' }),
         ]);
+
         assert.deepEqual(
             podiums.map((podium) => [podium.key, podium.title, podium.kind]),
             [
@@ -63,15 +65,18 @@ describe('podiums', () => {
                 ['categoria-senior', 'Senior', 'category'],
             ],
         );
+
         assert.deepEqual(summary(podiums[0].places), [
             [1, 'b'],
             [2, 'd'],
         ]);
+
         assert.deepEqual(summary(podiums[1].places), [
             [1, 'a'],
             [2, 'c'],
             [3, 'e'],
         ]);
+
         assert.deepEqual(summary(podiums[3].places), [
             [1, 'a'],
             [2, 'c'],
@@ -86,15 +91,18 @@ describe('podiums', () => {
             row('c', 3000),
             row('d', 4000),
         ]);
+
         assert.deepEqual(
             podiums.map((podium) => podium.title),
             ['General'],
         );
+
         assert.deepEqual(summary(podiums[0].places), [
             [1, 'b'],
             [2, 'a'],
             [3, 'c'],
         ]);
+
         assert.deepEqual(buildPodiums([]), []);
     });
 
@@ -105,10 +113,12 @@ describe('podiums', () => {
             row('b', 1100, { overallPosition: 2, sex: 'female' }),
             row('c', 1200, { overallPosition: 3, sex: 'male' }),
         ]);
+
         assert.deepEqual(
             podiums.map((podium) => podium.key),
             ['general'],
         );
+
         assert.deepEqual(summary(podiums[0].places), [
             [1, 'guest'],
             [2, 'b'],
@@ -136,6 +146,7 @@ describe('podiums', () => {
                 [3, 'c'],
             ],
         );
+
         // A tie for third keeps both on the podium.
         assert.deepEqual(
             summary(
@@ -151,6 +162,7 @@ describe('podiums', () => {
                 [3, 'd'],
             ],
         );
+
         // Same time but the official positions tell them apart (photo finish): they keep their order.
         assert.deepEqual(
             summary(
@@ -167,6 +179,7 @@ describe('podiums', () => {
                 [2, 'b'],
             ],
         );
+
         assert.equal(PODIUM_PLACES, 3);
     });
 
@@ -176,6 +189,7 @@ describe('podiums', () => {
             row('b', 1100, { category: 'Libre', categoryPosition: 1 }),
             row('c', 900, { category: 'Libre' }),
         ]);
+
         assert.deepEqual(summary(category.places), [
             [1, 'b'],
             [2, 'a'],
@@ -188,6 +202,7 @@ describe('podiums', () => {
             row('a', 1000, { category: 'Senior' }),
             row('b', 1000, { category: 'SENIOR' }),
         ]).map((podium) => podium.key);
+
         assert.deepEqual(keys, ['general', 'categoria-senior', 'categoria-senior-2']);
     });
 });

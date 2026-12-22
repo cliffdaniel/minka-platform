@@ -1,22 +1,23 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
-    SPONSOR_MAX_PER_EVENT,
-    SPONSOR_NAME_MAX,
-    SPONSOR_TIERS,
-    SPONSOR_URL_MAX,
     canAddSponsor,
     isSponsorLogoType,
     isSponsorOrder,
     isSponsorTier,
     normalizeSponsorUrl,
     sortSponsors,
+    SPONSOR_MAX_PER_EVENT,
+    SPONSOR_NAME_MAX,
+    SPONSOR_TIERS,
+    SPONSOR_URL_MAX,
     sponsorKey,
     sponsorMessages,
     sponsorNameProblem,
+    sponsorsByTier,
     sponsorTierLabels,
     sponsorUrlProblem,
-    sponsorsByTier,
     uniqueSponsors,
 } from './sponsors';
 import type { SponsorTier } from './sponsors';
@@ -42,6 +43,7 @@ describe('sponsor tiers', () => {
             sponsor('A1', 'principal', 0),
             sponsor('B0', 'official', 0),
         ]);
+
         assert.deepEqual(
             sorted.map((item) => item.name),
             ['A1', 'A2', 'B0', 'B', 'C'],
@@ -53,6 +55,7 @@ describe('sponsor tiers', () => {
             sponsor('C', 'collaborator', 1),
             sponsor('A', 'principal', 0),
         ]);
+
         assert.deepEqual(
             groups.map((group) => group.tier),
             ['principal', 'collaborator'],
@@ -99,7 +102,9 @@ describe('sponsor links', () => {
             normalizeSponsorUrl('https://Agua-Andina.pe/promo?x=1'),
             'https://agua-andina.pe/promo?x=1',
         );
+
         assert.equal(normalizeSponsorUrl('aguaandina.pe'), 'https://aguaandina.pe');
+
         assert.equal(
             normalizeSponsorUrl(' https://www.ejemplo.com.pe:8443/a#b '),
             'https://www.ejemplo.com.pe:8443/a#b',
@@ -111,11 +116,14 @@ describe('sponsor links', () => {
             normalizeSponsorUrl('auspiciador.pe:8443/promo'),
             'https://auspiciador.pe:8443/promo',
         );
+
         assert.equal(normalizeSponsorUrl('auspiciador.pe:8443'), 'https://auspiciador.pe:8443');
+
         assert.equal(
             normalizeSponsorUrl('Auspiciador.pe:443?x=1'),
             'https://auspiciador.pe:443?x=1',
         );
+
         // Still refused: a real protocol, or a "host" without a domain.
         assert.equal(normalizeSponsorUrl('javascript:1'), null);
         assert.equal(normalizeSponsorUrl('mailto:hola@auspiciador.pe'), null);
@@ -133,10 +141,12 @@ describe('sponsor links', () => {
     it('never returns an address longer than the column', () => {
         // 300 characters without the protocol: valid input length, but 308 once https:// is added.
         const long = `auspiciador.pe/${'a'.repeat(SPONSOR_URL_MAX - 'auspiciador.pe/'.length)}`;
+
         assert.equal(long.length, SPONSOR_URL_MAX);
         assert.equal(normalizeSponsorUrl(long), null);
         assert.equal(sponsorUrlProblem(long), sponsorMessages.url);
         const fits = `auspiciador.pe/${'a'.repeat(SPONSOR_URL_MAX - 'https://auspiciador.pe/'.length)}`;
+
         assert.equal(normalizeSponsorUrl(fits)?.length, SPONSOR_URL_MAX);
     });
 
@@ -163,8 +173,9 @@ describe('sponsor links', () => {
             'https://aguaandina.p3',
             'https://-agua.pe',
             'https://agua..pe',
-        ])
+        ]) {
             assert.equal(normalizeSponsorUrl(value), null, value);
+        }
     });
 
     it('says what is wrong with an optional link', () => {
@@ -185,6 +196,7 @@ describe('sponsors across events', () => {
         assert.notEqual(sponsorKey('★★★'), sponsorKey('♥♥'));
         assert.notEqual(sponsorKey('🏃'), '');
         assert.equal(sponsorKey('Агуа Анд'), sponsorKey('агуа-анд'));
+
         const list = uniqueSponsors([
             sponsor('★★★', 'official', 0),
             sponsor('♥♥', 'official', 1),
@@ -192,6 +204,7 @@ describe('sponsors across events', () => {
             sponsor('中国茶', 'collaborator', 3),
             sponsor('★★★', 'principal', 4),
         ]);
+
         assert.deepEqual(
             list.map((item) => [item.name, item.tier]),
             [
@@ -212,6 +225,7 @@ describe('sponsors across events', () => {
             { ...sponsor('Pan del Valle', 'collaborator', 0), event: 'old' },
             { ...sponsor('Ruta Sur', 'principal', 1), event: 'old' },
         ]);
+
         assert.deepEqual(
             list.map((item) => [item.name, item.tier, item.event]),
             [
@@ -226,6 +240,7 @@ describe('sponsors across events', () => {
         const many = Array.from({ length: 40 }, (_, index) =>
             sponsor(`S${index}`, 'official', index),
         );
+
         assert.equal(uniqueSponsors(many).length, SPONSOR_MAX_PER_EVENT);
         assert.equal(uniqueSponsors(many, 5).length, 5);
     });

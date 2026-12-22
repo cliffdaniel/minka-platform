@@ -3,6 +3,9 @@
  * site; the product name lives in a single place. The API and the web read the same switches from the
  * environment, except `RUNKAY_BETA_GATE`, which only the web reads.
  */
+import { readEnv } from './env';
+import type { Env } from './env';
+import { MILLISECONDS_PER_MINUTE } from './units';
 
 /** The product name shown to users. The brand will change: keep it here, not spread in the copy. */
 export const BRAND_NAME = 'Runkay';
@@ -19,50 +22,62 @@ export const BETA_ACCESS_DAYS = 30;
 
 /** Wrong or right, each try counts: at most 10 per IP every 10 minutes. */
 export const BETA_ACCESS_ATTEMPTS = 10;
-export const BETA_ACCESS_WINDOW_MS = 10 * 60 * 1000;
+const BETA_ACCESS_WINDOW_MINUTES = 10;
+
+export const BETA_ACCESS_WINDOW_MS = BETA_ACCESS_WINDOW_MINUTES * MILLISECONDS_PER_MINUTE;
 
 /** Shortest code the owner may choose (it is the only lock on the whole beta). */
 export const BETA_ACCESS_CODE_MIN_LENGTH = 8;
 export const BETA_ACCESS_CODE_MAX_LENGTH = 64;
 
-import { readEnv } from './env';
-import type { Env } from './env';
-
-export const isBetaMode = (env: Env) =>
+export const isBetaMode = (env: Env): boolean =>
     readEnv(env, BETA_MODE_ENV)?.trim().toLowerCase() === 'true';
 
 /**
  * Whether the beta asks for the access code: on with the beta unless `RUNKAY_BETA_GATE=false` (the
  * public beta, decided by the owner on 2026-12-22). Off whenever the beta is off.
  */
-export const isBetaGateOn = (env: Env) =>
+export const isBetaGateOn = (env: Env): boolean =>
     isBetaMode(env) && readEnv(env, BETA_GATE_ENV)?.trim().toLowerCase() !== 'false';
 
 /** The configured code, or `undefined` when it is missing. */
-export const betaAccessCode = (env: Env) => readEnv(env, BETA_ACCESS_CODE_ENV)?.trim() || undefined;
+export const betaAccessCode = (env: Env): string | undefined => {
+    const code = readEnv(env, BETA_ACCESS_CODE_ENV)?.trim();
+
+    return code === '' ? undefined : code;
+};
 
 /**
  * Why the beta settings cannot start in production; `null` when they can (or the beta is off). The code
  * stays required in the public beta too: the API does not read `RUNKAY_BETA_GATE`, and the code is what
  * turns the gate back on.
  */
-export const betaAccessCodeProblem = (env: Env) => {
-    if (!isBetaMode(env)) return null;
+export const betaAccessCodeProblem = (env: Env): string | null => {
+    if (!isBetaMode(env)) {
+        return null;
+    }
+
     const code = betaAccessCode(env);
-    if (!code)
+
+    if (!code) {
         return `${BETA_ACCESS_CODE_ENV}: falta el código de la beta privada (obligatorio con ${BETA_MODE_ENV}=true).`;
-    if (/\s/.test(code))
+    }
+
+    if (/\s/.test(code)) {
         return `${BETA_ACCESS_CODE_ENV}: no puede tener espacios (quien lo escribe los pierde).`;
+    }
+
     if (code.length < BETA_ACCESS_CODE_MIN_LENGTH || code.length > BETA_ACCESS_CODE_MAX_LENGTH) {
         return `${BETA_ACCESS_CODE_ENV}: debe tener entre ${BETA_ACCESS_CODE_MIN_LENGTH} y ${BETA_ACCESS_CODE_MAX_LENGTH} caracteres.`;
     }
+
     return null;
 };
 
 /** What a person types: trimmed, spaces inside removed, case kept (the code is case sensitive). */
-export const normalizeBetaAccessCode = (value: unknown) =>
+export const normalizeBetaAccessCode = (value: unknown): string =>
     typeof value === 'string'
-        ? value.replace(/\s+/g, '').slice(0, BETA_ACCESS_CODE_MAX_LENGTH)
+        ? value.replaceAll(/\s+/g, '').slice(0, BETA_ACCESS_CODE_MAX_LENGTH)
         : '';
 
 /** User-facing copy of the gate and the banner (Spanish, shown in the app). */

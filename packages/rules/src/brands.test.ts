@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     BRAND_ACCENTS,
     BRAND_MAX_PER_ORGANIZER,
     BRAND_SLUG_MAX,
-    RESERVED_BRAND_SLUGS,
     brandMessages,
     brandSlugFromName,
     brandSlugPrefix,
-    fitBrandDescription,
     brandSlugProblem,
     canAddBrand,
+    fitBrandDescription,
     isBrandAccent,
     isBrandStatus,
     isReservedBrandSlug,
     normalizeWebsite,
+    RESERVED_BRAND_SLUGS,
     uniqueBrandSlug,
 } from './brands';
 
@@ -28,6 +29,7 @@ describe('brand slugs', () => {
 
     it('cuts long names at the maximum without a trailing hyphen', () => {
         const slug = brandSlugFromName('Asociación de Corredores de Montaña del Sur del Perú');
+
         assert.ok(slug.length <= BRAND_SLUG_MAX);
         assert.ok(!slug.endsWith('-'));
     });
@@ -36,6 +38,7 @@ describe('brand slugs', () => {
         assert.equal(brandSlugProblem('timon'), null);
         assert.equal(brandSlugProblem('peru-trail-series'), null);
         assert.equal(brandSlugProblem('x10'), null);
+
         for (const bad of [
             'ab',
             'Timon',
@@ -77,6 +80,7 @@ describe('brand slugs', () => {
             assert.ok(RESERVED_BRAND_SLUGS.includes(slug), slug);
             assert.equal(brandSlugProblem(slug), brandMessages.slugReserved, slug);
         }
+
         assert.ok(isReservedBrandSlug('API'));
         assert.ok(!isReservedBrandSlug('timon'));
     });
@@ -91,6 +95,7 @@ describe('brand slugs', () => {
         const long = 'Asociación de Corredores de Montaña del Sur del Perú';
         const first = uniqueBrandSlug(long, new Set());
         const second = uniqueBrandSlug(long, new Set([first]));
+
         assert.notEqual(first, second);
         assert.ok(second.length <= BRAND_SLUG_MAX && second.endsWith('-2'));
     });
@@ -118,10 +123,12 @@ describe('brand limits and choices', () => {
 describe('normalizeWebsite', () => {
     it('adds https:// and lowers the host', () => {
         assert.equal(normalizeWebsite('Timon.pe'), 'https://timon.pe');
+
         assert.equal(
             normalizeWebsite('https://WWW.Timon.pe/eventos?x=1'),
             'https://www.timon.pe/eventos?x=1',
         );
+
         assert.equal(normalizeWebsite('http://club.org.pe'), 'http://club.org.pe');
     });
 
@@ -144,8 +151,15 @@ describe('brand slug prefix', () => {
     it('covers every candidate of uniqueBrandSlug, also cut or suffixed ones', () => {
         const long = 'Circuito de Carreras de Montaña del Sur Andino Peruano';
         const taken = new Set<string>();
-        for (let index = 0; index < 12; index += 1) taken.add(uniqueBrandSlug(long, taken));
-        for (const slug of taken) assert.ok(slug.startsWith(brandSlugPrefix(long)), slug);
+
+        for (let index = 0; index < 12; index += 1) {
+            taken.add(uniqueBrandSlug(long, taken));
+        }
+
+        for (const slug of taken) {
+            assert.ok(slug.startsWith(brandSlugPrefix(long)), slug);
+        }
+
         // A reserved name never gets its bare slug: the candidates start at «-2».
         assert.equal(uniqueBrandSlug('Admin', new Set()), 'admin-2');
         assert.ok('admin-2'.startsWith(brandSlugPrefix('Admin')));
@@ -159,7 +173,9 @@ describe('brand description', () => {
         assert.equal(fitBrandDescription(''), null);
         assert.equal(fitBrandDescription(null), null);
         const long = 'palabra '.repeat(200);
-        const cut = fitBrandDescription(long) as string;
+        const cut = fitBrandDescription(long);
+
+        assert.ok(cut);
         assert.ok(cut.length <= 800);
         assert.ok(cut.endsWith('palabra…'));
         assert.ok(long.startsWith(`${cut.slice(0, -1)} `));

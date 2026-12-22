@@ -4,24 +4,26 @@
  */
 
 /** El encabezado como clave: «Posición categoría» → `posicioncategoria`. */
-export const csvHeaderKey = (cell: string) =>
+export const csvHeaderKey = (cell: string): string =>
     cell
         .normalize('NFD')
-        .replace(/\p{M}/gu, '')
+        .replaceAll(/\p{M}/gu, '')
         .toLowerCase()
-        .replace(/[^a-z]/g, '');
+        .replaceAll(/[^a-z]/g, '');
 
 /** `;` si la fila de encabezados tiene más puntos y comas que comas. */
-export const csvSeparator = (header: string) =>
+export const csvSeparator = (header: string): ';' | ',' =>
     (header.match(/;/g)?.length ?? 0) > (header.match(/,/g)?.length ?? 0) ? ';' : ',';
 
 /** Una línea de CSV con comillas dobles. */
-export const splitCsvLine = (line: string, separator: string) => {
+export const splitCsvLine = (line: string, separator: string): string[] => {
     const cells: string[] = [];
     let current = '';
     let quoted = false;
+
     for (let index = 0; index < line.length; index += 1) {
         const char = line[index];
+
         if (quoted && char === '"' && line[index + 1] === '"') {
             current += '"';
             index += 1;
@@ -34,6 +36,8 @@ export const splitCsvLine = (line: string, separator: string) => {
             current += char;
         }
     }
+
     cells.push(current.trim());
+
     return cells;
 };

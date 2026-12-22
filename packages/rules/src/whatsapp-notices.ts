@@ -8,6 +8,14 @@ import { isMinorOn } from './athletes';
 import { readEnv } from './env';
 import type { Env } from './env';
 import { limaDay } from './metrics';
+import { MILLISECONDS_PER_DAY, MILLISECONDS_PER_MINUTE } from './units';
+
+/** The amount in a notice shows whole cents: two decimals. */
+const AMOUNT_DECIMALS = 2;
+
+/** Minutes before the first retry and before every later one. */
+const FIRST_RETRY_DELAY_MINUTES = 5;
+const LATER_RETRY_DELAY_MINUTES = 30;
 
 /** Version of the «Recibir avisos por WhatsApp» consent. Raise it when the consent text changes. */
 export const WHATSAPP_NOTICE_CONSENT_VERSION = '2026-12-17';
@@ -40,31 +48,40 @@ export const DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX = 'runkay';
 const TEMPLATE_PREFIX_PATTERN = /^[a-z0-9]+(_[a-z0-9]+)*$/;
 const TEMPLATE_PREFIX_MAX = 40;
 
-const configuredPrefix = (env: Env) =>
-    readEnv(env, WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV)?.trim() || undefined;
+const configuredPrefix = (env: Env): string | undefined => {
+    const prefix = readEnv(env, WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV)?.trim();
+
+    if (!prefix) {
+        return undefined;
+    }
+
+    return prefix;
+};
 
 const validPrefix = (prefix: string) =>
     prefix.length <= TEMPLATE_PREFIX_MAX && TEMPLATE_PREFIX_PATTERN.test(prefix);
 
 /** Why the configured prefix cannot name a template; `null` when it can (or it is unset). */
-export const whatsappNoticeTemplatePrefixProblem = (env: Env) => {
+export const whatsappNoticeTemplatePrefixProblem = (env: Env): string | null => {
     const prefix = configuredPrefix(env);
+
     return prefix && !validPrefix(prefix)
         ? `${WHATSAPP_NOTICE_TEMPLATE_PREFIX_ENV}: only lower-case letters, digits and single underscores, up to ${TEMPLATE_PREFIX_MAX} (for example runkay).`
         : null;
 };
 
 /** The configured prefix, or the default when it is unset or invalid. */
-export const whatsappNoticeTemplatePrefix = (env: Env) => {
+export const whatsappNoticeTemplatePrefix = (env: Env): string => {
     const prefix = configuredPrefix(env);
+
     return prefix && validPrefix(prefix) ? prefix : DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX;
 };
 
 /** The approved template's name in WhatsApp Manager, for example `runkay_photos_ready`. */
-export const whatsappNoticeTemplate = <K extends WhatsAppNoticeKind>(
-    kind: K,
+export const whatsappNoticeTemplate = (
+    kind: WhatsAppNoticeKind,
     prefix: string = DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX,
-) => `${prefix}_${kind}`;
+): string => `${prefix}_${kind}`;
 
 /** Shown when the account turns the notices on without a phone number on its profile. */
 export const WHATSAPP_NOTICE_PHONE_REQUIRED =
@@ -98,17 +115,39 @@ export const WHATSAPP_NOTICE_VARIABLE_MAX = 300;
  * A template variable as Meta accepts it: no line breaks or tabs and no runs of spaces (Meta
  * rejects those), trimmed and capped. An empty value would also be rejected, so it becomes «-».
  */
-export const whatsappNoticeVariable = (value: string) => {
-    const text = value.replace(/\s+/g, ' ').trim();
-    if (!text) return '-';
+export const whatsappNoticeVariable = (value: string): string => {
+    const text = value.replaceAll(/\s+/g, ' ').trim();
+
+    if (!text) {
+        return '-';
+    }
+
     return text.length > WHATSAPP_NOTICE_VARIABLE_MAX
         ? `${text.slice(0, WHATSAPP_NOTICE_VARIABLE_MAX - 1).trimEnd()}…`
         : text;
 };
 
 /** «Lucía» from «Lucía Quispe Mamani»; `deportista` if there is no name. */
-export const whatsappNoticeFirstName = (name: string | null | undefined) =>
-    name?.trim().split(/\s+/)[0] || WHATSAPP_NOTICE_NAME_FALLBACK;
+export const whatsappNoticeFirstName = (name: string | null | undefined): string => {
+    const firstName = name?.trim().split(/\s+/)[0];
+
+    if (!firstName) {
+        return WHATSAPP_NOTICE_NAME_FALLBACK;
+    }
+
+    return firstName;
+};
+
+/** `{{3}}` of the event reminder: the kit pickup details, or the fallback when there are none. */
+const kitPickupVariable = (kitPickup: string | null): string => {
+    const text = kitPickup?.trim();
+
+    if (!text) {
+        return WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK;
+    }
+
+    return text;
+};
 
 /** The template's variables in the order of docs/operations/whatsapp-templates.md. */
 export const whatsappNoticeVariables = (
@@ -118,7 +157,7 @@ export const whatsappNoticeVariables = (
     const values = ((): string[] => {
         switch (content.kind) {
             case 'registration_received':
-                return [content.eventTitle, content.amount.toFixed(2), content.link];
+                return [content.eventTitle, content.amount.toFixed(AMOUNT_DECIMALS), content.link];
             case 'payment_confirmed':
                 return [content.organizerName, content.eventTitle, content.link];
             case 'payment_rejected':
@@ -131,15 +170,12 @@ export const whatsappNoticeVariables = (
             case 'documents_pending':
                 return [content.eventTitle, content.eventDay, content.link];
             case 'event_reminder':
-                return [
-                    content.eventTitle,
-                    content.kitPickup?.trim() || WHATSAPP_NOTICE_KIT_PICKUP_FALLBACK,
-                    content.link,
-                ];
+                return [content.eventTitle, kitPickupVariable(content.kitPickup), content.link];
             case 'photos_ready':
                 return [content.eventTitle, content.link];
         }
     })();
+
     return [whatsappNoticeFirstName(name), ...values].map(whatsappNoticeVariable);
 };
 
@@ -154,7 +190,7 @@ export const whatsappNoticeVariableCount: Record<WhatsAppNoticeKind, number> = {
 };
 
 /** «domingo 17 de enero», the event's day in Lima, for the documents notice. */
-export const whatsappNoticeEventDay = (date: Date | number | string) =>
+export const whatsappNoticeEventDay = (date: Date | number | string): string =>
     new Intl.DateTimeFormat('es-PE', {
         weekday: 'long',
         day: 'numeric',
@@ -162,23 +198,29 @@ export const whatsappNoticeEventDay = (date: Date | number | string) =>
         timeZone: 'America/Lima',
     })
         .format(new Date(date))
-        .replace(/,/g, '');
+        .replaceAll(',', '');
 
 /**
  * The kit pickup details an organizer (or the Perú Trail Series import) wrote in the event's
  * description: the paragraph that starts with «Entrega de kits:», without that label and the final
  * period. `null` when there is none.
  */
-export const kitPickupFromDescription = (description: string | null | undefined) => {
+export const kitPickupFromDescription = (description: string | null | undefined): string | null => {
     const paragraph = (description ?? '')
         .split(/\n\s*\n|\n/)
         .map((line) => line.trim())
         .find((line) => /^entrega de kits?\s*:/i.test(line));
+
     const text = paragraph
         ?.replace(/^entrega de kits?\s*:/i, '')
         .trim()
         .replace(/\.$/, '');
-    return text || null;
+
+    if (!text) {
+        return null;
+    }
+
+    return text;
 };
 
 /** What decides whether an account may receive a notice now. */
@@ -199,10 +241,22 @@ export const whatsappNoticeBlock = (
     recipient: WhatsAppNoticeRecipient,
     now: Date | number | string,
 ): WhatsAppNoticeBlock | null => {
-    if (recipient.deactivated) return 'deactivated';
-    if (recipient.consentVersion !== WHATSAPP_NOTICE_CONSENT_VERSION) return 'no_consent';
-    if (!recipient.phone?.trim()) return 'no_phone';
-    if (isMinorOn(recipient.birthDate, now)) return 'minor';
+    if (recipient.deactivated) {
+        return 'deactivated';
+    }
+
+    if (recipient.consentVersion !== WHATSAPP_NOTICE_CONSENT_VERSION) {
+        return 'no_consent';
+    }
+
+    if (!recipient.phone?.trim()) {
+        return 'no_phone';
+    }
+
+    if (isMinorOn(recipient.birthDate, now)) {
+        return 'minor';
+    }
+
     return null;
 };
 
@@ -210,16 +264,20 @@ export const whatsappNoticeBlock = (
 export const WHATSAPP_NOTICE_MAX_ATTEMPTS = 3;
 
 /** Wait before retry number `attempts` (1 after the first failure): 5 minutes, then 30. */
-export const whatsappNoticeRetryDelayMs = (attempts: number) => (attempts <= 1 ? 5 : 30) * 60_000;
+export const whatsappNoticeRetryDelayMs = (attempts: number): number =>
+    (attempts <= 1 ? FIRST_RETRY_DELAY_MINUTES : LATER_RETRY_DELAY_MINUTES) *
+    MILLISECONDS_PER_MINUTE;
 
 /** Start of the next Lima day (Perú has no daylight saving time: UTC−5 all year). */
-export const nextLimaDayStart = (at: Date | number | string) => {
+export const nextLimaDayStart = (at: Date | number | string): Date => {
     const today = limaDay(at);
-    return new Date(Date.parse(`${today}T00:00:00-05:00`) + 86_400_000);
+
+    return new Date(Date.parse(`${today}T00:00:00-05:00`) + MILLISECONDS_PER_DAY);
 };
 
 /** Start and end (exclusive) of a Lima day `AAAA-MM-DD`. */
-export const limaDayRange = (day: string) => {
+export const limaDayRange = (day: string): { start: Date; end: Date } => {
     const start = new Date(Date.parse(`${day}T00:00:00-05:00`));
-    return { start, end: new Date(start.getTime() + 86_400_000) };
+
+    return { start, end: new Date(start.getTime() + MILLISECONDS_PER_DAY) };
 };

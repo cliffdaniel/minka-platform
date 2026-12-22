@@ -5,6 +5,7 @@
 
 /** Por qué un enlace no sirve. */
 import { BRAND_NAME } from './beta';
+
 export type AccountLinkProblem = 'invalid' | 'expired' | 'used';
 
 /** Estado HTTP con el que la API responde cada problema. */

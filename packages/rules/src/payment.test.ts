@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     normalizeYape,
     PAYMENT_NOTE_MAX_LENGTH,
@@ -18,11 +19,14 @@ describe('payment details', () => {
 
     it('limits the holder and the payment note', () => {
         assert.equal(paymentFieldError('yapeHolder', 'Ana Quispe'), '');
+
         assert.equal(
             paymentFieldError('yapeHolder', 'a'.repeat(121)),
             paymentErrorMessages.yapeHolder,
         );
+
         assert.equal(paymentFieldError('paymentNote', 'a'.repeat(PAYMENT_NOTE_MAX_LENGTH)), '');
+
         assert.equal(
             paymentFieldError('paymentNote', 'a'.repeat(PAYMENT_NOTE_MAX_LENGTH + 1)),
             paymentErrorMessages.paymentNote,

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     athleteCancellationClosed,
     cancellationDeadlineProblem,
@@ -28,6 +29,7 @@ describe('athlete cancellation', () => {
             ),
             null,
         );
+
         assert.equal(
             athleteCancellationClosed(
                 {
@@ -39,6 +41,7 @@ describe('athlete cancellation', () => {
             ),
             null,
         );
+
         assert.equal(
             athleteCancellationClosed(
                 {
@@ -50,6 +53,7 @@ describe('athlete cancellation', () => {
             ),
             'deadline_passed',
         );
+
         assert.equal(
             athleteCancellationClosed(
                 { allowsCancellation: true, cancellationDeadline: null, eventDate },
@@ -73,10 +77,12 @@ describe('athlete cancellation', () => {
     it('checks the deadline the organizer writes', () => {
         assert.equal(cancellationDeadlineProblem(null, eventDate), null);
         assert.equal(cancellationDeadlineProblem('2026-12-20T23:59:00-05:00', eventDate), null);
+
         assert.match(
             cancellationDeadlineProblem('2026-12-24T00:00:00-05:00', eventDate) ?? '',
             /antes de que empiece/,
         );
+
         assert.match(
             cancellationDeadlineProblem('mañana', eventDate) ?? '',
             /fecha y hora válidas/,

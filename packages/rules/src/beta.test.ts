@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+
 import {
     BETA_ACCESS_ATTEMPTS,
     BETA_ACCESS_DAYS,
     BETA_ACCESS_WINDOW_MS,
-    BRAND_NAME,
     betaAccessCode,
     betaAccessCodeProblem,
     betaMessages,
+    BRAND_NAME,
     isBetaGateOn,
     isBetaMode,
     normalizeBetaAccessCode,
@@ -44,14 +45,17 @@ test('the public beta still requires the access code, so the gate can come back'
 
 test('the access code is required, and long enough, only when the beta is on', () => {
     assert.equal(betaAccessCodeProblem({}), null);
+
     assert.match(
         betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true' }) ?? '',
         /RUNKAY_BETA_ACCESS_CODE: falta/,
     );
+
     assert.match(
         betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_ACCESS_CODE: 'corto' }) ?? '',
         /entre 8 y 64/,
     );
+
     assert.equal(
         betaAccessCodeProblem({
             RUNKAY_BETA_MODE: 'true',
@@ -59,6 +63,7 @@ test('the access code is required, and long enough, only when the beta is on', (
         }),
         null,
     );
+
     assert.match(
         betaAccessCodeProblem({
             RUNKAY_BETA_MODE: 'true',
@@ -66,6 +71,7 @@ test('the access code is required, and long enough, only when the beta is on', (
         }) ?? '',
         /espacios/,
     );
+
     assert.equal(betaAccessCode({ RUNKAY_BETA_ACCESS_CODE: '  ' }), undefined);
 });
 
@@ -78,10 +84,12 @@ test('the typed code keeps its case and drops spaces', () => {
 test('the copy names the brand from one place and never another organization', () => {
     assert.equal(BRAND_NAME, 'Runkay');
     assert.equal(betaMessages.gateHeading, 'Beta privada');
+
     assert.equal(
         betaMessages.gatePrompt,
         'Beta privada de Runkay. Ingresa el código que te compartimos.',
     );
+
     assert.equal(betaMessages.banner, 'Versión beta de demostración. Los datos pueden cambiar.');
     assert.ok(Object.values(betaMessages).every((text) => !/Per[uú] Trail/i.test(text)));
 });

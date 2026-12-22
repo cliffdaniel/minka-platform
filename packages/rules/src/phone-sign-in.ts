@@ -6,6 +6,13 @@
 import { BRAND_NAME } from './beta';
 import { normalizeWhatsapp } from './contact';
 import type { LegalAcceptanceContext } from './legal';
+import { MILLISECONDS_PER_HOUR, MILLISECONDS_PER_SECOND, SECONDS_PER_MINUTE } from './units';
+
+/** Digits of the seconds in a countdown («0:05»). */
+const COUNTDOWN_SECONDS_DIGITS = 2;
+
+/** A Peruvian mobile number, without +51, in its three groups of three digits. */
+const NATIONAL_MOBILE_GROUPS = /^(9\d{2})(\d{3})(\d{3})$/;
 
 /**
  * Celular peruano de 9 dígitos que empieza con 9, con o sin +51. Se guarda como `+519XXXXXXXX`.
@@ -44,28 +51,29 @@ export const isPhoneCodeChannel = (value: unknown): value is PhoneCodeChannel =>
 /** Dónde se aceptaron los textos legales al crear una cuenta con el celular. */
 export const PHONE_SIGN_UP_LEGAL_CONTEXT: LegalAcceptanceContext = 'phone_sign_up';
 
-const nationalDigits = (phone: string) => phone.replace(/\D/g, '').replace(/^51(?=9\d{8}$)/, '');
+const nationalDigits = (phone: string) => phone.replaceAll(/\D/g, '').replace(/^51(?=9\d{8}$)/, '');
 
 /**
  * `+51987654123` → `+51 9•• ••• 123`. Para la pantalla y los registros del servidor: un número
  * completo nunca va a un log.
  */
-export const maskPhone = (phone: string) => {
-    const digits = nationalDigits(phone);
-    return /^9\d{8}$/.test(digits) ? `+51 9•• ••• ${digits.slice(6)}` : '+51 ••• ••• •••';
+export const maskPhone = (phone: string): string => {
+    const groups = NATIONAL_MOBILE_GROUPS.exec(nationalDigits(phone));
+
+    return groups ? `+51 9•• ••• ${groups[3]}` : '+51 ••• ••• •••';
 };
 
 /** `+51987654123` → `+51 987 654 123`, para mostrarle a la persona su propio número. */
-export const formatPhone = (phone: string) => {
-    const digits = nationalDigits(phone);
-    return /^9\d{8}$/.test(digits)
-        ? `+51 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`
-        : phone;
+export const formatPhone = (phone: string): string => {
+    const groups = NATIONAL_MOBILE_GROUPS.exec(nationalDigits(phone));
+
+    return groups ? `+51 ${groups[1]} ${groups[2]} ${groups[3]}` : phone;
 };
 
 /** El código sin espacios ni guiones (por si se pega «123 456»), o `null` si no son 6 dígitos. */
-export const normalizePhoneCode = (value: string) => {
-    const digits = value.replace(/[\s-]/g, '');
+export const normalizePhoneCode = (value: string): string | null => {
+    const digits = value.replaceAll(/[\s-]/g, '');
+
     return new RegExp(`^\\d{${PHONE_CODE_LENGTH}}$`).test(digits) ? digits : null;
 };
 
@@ -108,17 +116,21 @@ export const phoneSignInMessages: Record<PhoneSignInProblem, string> = {
 };
 
 /** «El código no es correcto. Te quedan 3 intentos.» */
-export const wrongPhoneCodeMessage = (remainingAttempts: number) => {
-    if (remainingAttempts <= 0) return phoneSignInMessages.locked;
+export const wrongPhoneCodeMessage = (remainingAttempts: number): string => {
+    if (remainingAttempts <= 0) {
+        return phoneSignInMessages.locked;
+    }
+
     const left =
         remainingAttempts === 1
             ? 'Te queda 1 intento.'
             : `Te quedan ${remainingAttempts} intentos.`;
+
     return `El código no es correcto. ${left}`;
 };
 
 /** Texto del mensaje con el código. No nombra el número ni la cuenta. */
-export const phoneCodeMessage = (code: string) =>
+export const phoneCodeMessage = (code: string): string =>
     `Tu código de ${BRAND_NAME} es ${code}. Vence en ${PHONE_CODE_TTL_MINUTES} minutos. No lo compartas con nadie.`;
 
 /** Lo que se sabe de un código para decidir si todavía se puede comprobar. */
@@ -130,8 +142,14 @@ export interface PhoneCodeState {
 
 /** Si el código ya no se puede comprobar, por qué; `null` si sí. */
 export const phoneCodeClosed = (state: PhoneCodeState, now: Date): 'expired' | 'locked' | null => {
-    if (state.status === 'locked' || state.attempts >= PHONE_CODE_MAX_ATTEMPTS) return 'locked';
-    if (state.status !== 'pending' || state.expiresAt.getTime() <= now.getTime()) return 'expired';
+    if (state.status === 'locked' || state.attempts >= PHONE_CODE_MAX_ATTEMPTS) {
+        return 'locked';
+    }
+
+    if (state.status !== 'pending' || state.expiresAt.getTime() <= now.getTime()) {
+        return 'expired';
+    }
+
     return null;
 };
 
@@ -143,35 +161,55 @@ export const phoneCodeRequestProblem = (
     sentAt: readonly Date[],
     now: Date,
 ): { problem: 'resend_too_soon' | 'hourly_limit'; retryAfterSeconds: number } | null => {
-    const hourAgo = now.getTime() - 60 * 60 * 1000;
+    const hourAgo = now.getTime() - MILLISECONDS_PER_HOUR;
+
     const recent = sentAt
         .map((date) => date.getTime())
         .filter((time) => time > hourAgo)
         .sort((a, b) => a - b);
+
     const last = recent.at(-1);
+
     if (last !== undefined) {
-        const wait = Math.ceil((last + PHONE_CODE_RESEND_SECONDS * 1000 - now.getTime()) / 1000);
-        if (wait > 0) return { problem: 'resend_too_soon', retryAfterSeconds: wait };
+        const wait = Math.ceil(
+            (last + PHONE_CODE_RESEND_SECONDS * MILLISECONDS_PER_SECOND - now.getTime()) /
+                MILLISECONDS_PER_SECOND,
+        );
+
+        if (wait > 0) {
+            return { problem: 'resend_too_soon', retryAfterSeconds: wait };
+        }
     }
+
     if (recent.length >= PHONE_CODES_PER_HOUR) {
         const oldest = recent[recent.length - PHONE_CODES_PER_HOUR];
+
         return {
             problem: 'hourly_limit',
             retryAfterSeconds: Math.max(
                 1,
-                Math.ceil((oldest + 60 * 60 * 1000 - now.getTime()) / 1000),
+                Math.ceil(
+                    (oldest + MILLISECONDS_PER_HOUR - now.getTime()) / MILLISECONDS_PER_SECOND,
+                ),
             ),
         };
     }
+
     return null;
 };
 
 /** Segundos que faltan para poder reenviar, desde `resendAt`. */
-export const resendWaitSeconds = (resendAt: Date | string, now: Date) =>
-    Math.max(0, Math.ceil((new Date(resendAt).getTime() - now.getTime()) / 1000));
+export const resendWaitSeconds = (resendAt: Date | string, now: Date): number =>
+    Math.max(
+        0,
+        Math.ceil((new Date(resendAt).getTime() - now.getTime()) / MILLISECONDS_PER_SECOND),
+    );
 
 /** `30` → `0:30`, para «Reenviar en 0:30». */
-export const formatCountdown = (seconds: number) => {
+export const formatCountdown = (seconds: number): string => {
     const total = Math.max(0, Math.floor(seconds));
-    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+    const minutes = Math.floor(total / SECONDS_PER_MINUTE);
+    const secondsLeft = String(total % SECONDS_PER_MINUTE).padStart(COUNTDOWN_SECONDS_DIGITS, '0');
+
+    return `${minutes}:${secondsLeft}`;
 };

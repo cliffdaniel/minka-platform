@@ -4,7 +4,23 @@
  * En listas públicas, los menores aparecen con iniciales.
  */
 import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
+import { BYTES_PER_MEGABYTE } from './file-sizes';
 import { normalizeBib } from './photo-orders';
+import { MILLISECONDS_PER_SECOND, MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units';
+
+const SECONDS_PER_HOUR = MINUTES_PER_HOUR * SECONDS_PER_MINUTE;
+
+/** Digits of the fraction of a race time, read as milliseconds («.4» is 400 ms). */
+const RACE_TIME_FRACTION_DIGITS = 3;
+
+/** A race time is shown to the tenth of a second. */
+const MILLISECONDS_PER_TENTH = 100;
+
+/** Digits of the minutes and of the seconds of a clock («1:02:03»). */
+const CLOCK_FIELD_DIGITS = 2;
+
+/** Longest evidence link, in characters. */
+const EVIDENCE_URL_MAX_LENGTH = 300;
 
 export type ResultSource = 'official' | 'self_reported';
 
@@ -17,9 +33,13 @@ export const RESULTS_CSV_MAX_ROWS = 5000;
 /** Largo máximo del documento en una fila del CSV (la columna guarda 20). */
 export const RESULTS_DOCUMENT_MAX_LENGTH = 20;
 /** Límite en caracteres (≈ bytes para un CSV de texto común). */
-export const RESULTS_CSV_MAX_BYTES = 1024 * 1024;
+export const RESULTS_CSV_MAX_BYTES = BYTES_PER_MEGABYTE;
 /** Largo máximo del club o equipo de una fila (la columna guarda 80). */
 export const RESULTS_CLUB_MAX_LENGTH = 80;
+/** Longest full name kept from a row; a longer one is cut. */
+export const RESULTS_FULL_NAME_MAX_LENGTH = 120;
+/** Longest category kept from a row; a longer one is cut. */
+export const RESULTS_CATEGORY_MAX_LENGTH = 60;
 
 /** The sex of an official result, for the «General Damas» and «General Varones» podiums. */
 export type ResultSex = 'female' | 'male';
@@ -47,28 +67,42 @@ export const parseResultSex = (value: string | null | undefined): ResultSex | nu
 export const parseRaceTime = (value: string | null | undefined): number | null => {
     const text = (value ?? '').trim().replace(',', '.');
     const match = /^(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)(?:\.(\d{1,3}))?$/.exec(text);
-    if (!match) return null;
+
+    if (!match) {
+        return null;
+    }
+
     const [, hours = '0', minutes, seconds, fraction = ''] = match;
-    const ms = Number(fraction.padEnd(3, '0'));
-    const total = ((Number(hours) * 60 + Number(minutes)) * 60 + Number(seconds)) * 1000 + ms;
+    const ms = Number(fraction.padEnd(RACE_TIME_FRACTION_DIGITS, '0'));
+
+    const totalSeconds =
+        (Number(hours) * MINUTES_PER_HOUR + Number(minutes)) * SECONDS_PER_MINUTE + Number(seconds);
+
+    const total = totalSeconds * MILLISECONDS_PER_SECOND + ms;
+
     return total > 0 ? total : null;
 };
 
+/** Minutes or seconds of a clock, with their leading zero: `5` → `05`. */
+const clockField = (value: number): string => String(value).padStart(CLOCK_FIELD_DIGITS, '0');
+
 /** `1:02:03` o `42:10` (con décimas si las tiene). */
 export const formatRaceTime = (ms: number): string => {
-    const totalSeconds = Math.floor(ms / 1000);
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-    const tenths = Math.floor((ms % 1000) / 100);
+    const totalSeconds = Math.floor(ms / MILLISECONDS_PER_SECOND);
+    const hours = Math.floor(totalSeconds / SECONDS_PER_HOUR);
+    const minutes = Math.floor((totalSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE);
+    const seconds = totalSeconds % SECONDS_PER_MINUTE;
+    const tenths = Math.floor((ms % MILLISECONDS_PER_SECOND) / MILLISECONDS_PER_TENTH);
+
     const clock = hours
-        ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
-        : `${minutes}:${String(seconds).padStart(2, '0')}`;
+        ? `${hours}:${clockField(minutes)}:${clockField(seconds)}`
+        : `${minutes}:${clockField(seconds)}`;
+
     return tenths ? `${clock}.${tenths}` : clock;
 };
 
 /** Nombre de un menor en listas públicas: solo iniciales («Mateo Mendoza» → «M. M.»). */
-export const publicInitials = (fullName: string) =>
+export const publicInitials = (fullName: string): string =>
     fullName
         .trim()
         .split(/\s+/)
@@ -96,7 +130,13 @@ export interface ResultsCsvProblem {
     message: string;
 }
 
-const HEADERS: Record<string, keyof Omit<ResultsCsvRow, 'line' | 'timeMs'> | 'time'> = {
+/** What a column of the CSV holds. */
+type ResultsColumn = keyof Omit<ResultsCsvRow, 'line' | 'timeMs'> | 'time';
+
+/** The columns the header names, in order (`undefined` for a column the reader ignores). */
+type ResultsColumns = readonly (ResultsColumn | undefined)[];
+
+const HEADERS: Record<string, ResultsColumn> = {
     dorsal: 'bib',
     bib: 'bib',
     documento: 'documentNumber',
@@ -124,7 +164,11 @@ const HEADERS: Record<string, keyof Omit<ResultsCsvRow, 'line' | 'timeMs'> | 'ti
 
 const position = (value: string | undefined) => {
     const text = (value ?? '').trim();
-    if (!text) return null;
+
+    if (!text) {
+        return null;
+    }
+
     return /^\d{1,6}$/.test(text) && Number(text) > 0 ? Number(text) : undefined;
 };
 
@@ -144,90 +188,192 @@ export const resultsMessages = {
         'El organizador ya cargó los resultados oficiales de esta modalidad. Si no apareces, escríbele para que te ubique.',
 } as const;
 
+interface ResultsHeader {
+    /** Index of the header among the file's lines. */
+    index: number;
+    separator: string;
+    columns: ResultsColumns;
+}
+
+/** The first non-blank line, read as the header: it must name the time and the bib or the document. */
+const readResultsHeader = (lines: readonly string[]): ResultsHeader | { error: string } => {
+    const index = lines.findIndex((line) => line.trim());
+
+    if (index === -1) {
+        return { error: resultsMessages.empty };
+    }
+
+    const separator = csvSeparator(lines[index]);
+
+    const columns: ResultsColumns = splitCsvLine(lines[index], separator).map(
+        (cell) => HEADERS[csvHeaderKey(cell)],
+    );
+
+    const identifiesAthlete = columns.includes('bib') || columns.includes('documentNumber');
+
+    if (!columns.includes('time') || !identifiesAthlete) {
+        return { error: resultsMessages.header };
+    }
+
+    return { index, separator, columns };
+};
+
+/** The non-blank lines after the header, with their line number in the file (counted from 1). */
+const resultsBody = (
+    lines: readonly string[],
+    headerIndex: number,
+): { line: number; text: string }[] => {
+    const firstIndex = headerIndex + 1;
+
+    return lines
+        .slice(firstIndex)
+        .map((text, offset) => ({ line: firstIndex + offset + 1, text }))
+        .filter(({ text }) => text.trim());
+};
+
+type CellReader = (column: ResultsColumn) => string | undefined;
+
+/** A cell's text, or `null` when the column is missing or the cell is empty. */
+const optionalCell = (text: string | undefined): string | null => {
+    if (!text) {
+        return null;
+    }
+
+    return text;
+};
+
+/** Who a row is about (its bib, its document or both), or why the row cannot say. */
+const rowAthlete = (cell: CellReader): Pick<ResultsCsvRow, 'bib' | 'documentNumber'> | string => {
+    const bibCell = cell('bib');
+    const bib = bibCell?.trim() ? normalizeBib(bibCell) : null;
+
+    const documentNumber = optionalCell(
+        cell('documentNumber')?.replaceAll(/\s+/g, '').toUpperCase(),
+    );
+
+    if (!bib && !documentNumber) {
+        return resultsMessages.who;
+    }
+
+    if (documentNumber && documentNumber.length > RESULTS_DOCUMENT_MAX_LENGTH) {
+        return resultsMessages.document;
+    }
+
+    return { bib, documentNumber };
+};
+
+/** One row of the CSV read as a result, or the problem that keeps it out. */
+const parseResultsRow = (
+    line: number,
+    cells: readonly string[],
+    columns: ResultsColumns,
+): ResultsCsvRow | ResultsCsvProblem => {
+    const cell: CellReader = (column) => {
+        const index = columns.indexOf(column);
+
+        return index === -1 ? undefined : cells[index];
+    };
+
+    const timeMs = parseRaceTime(cell('time'));
+
+    if (timeMs === null) {
+        return { line, message: resultsMessages.time };
+    }
+
+    const athlete = rowAthlete(cell);
+
+    if (typeof athlete === 'string') {
+        return { line, message: athlete };
+    }
+
+    const overallPosition = position(cell('overallPosition'));
+    const categoryPosition = position(cell('categoryPosition'));
+
+    if (overallPosition === undefined || categoryPosition === undefined) {
+        return { line, message: resultsMessages.position };
+    }
+
+    return {
+        line,
+        bib: athlete.bib,
+        documentNumber: athlete.documentNumber,
+        fullName: optionalCell(cell('fullName')?.slice(0, RESULTS_FULL_NAME_MAX_LENGTH)),
+        timeMs,
+        overallPosition,
+        categoryPosition,
+        category: optionalCell(cell('category')?.slice(0, RESULTS_CATEGORY_MAX_LENGTH)),
+        club: optionalCell(cell('club')?.slice(0, RESULTS_CLUB_MAX_LENGTH)),
+        sex: parseResultSex(cell('sex')),
+    };
+};
+
 /** Lee el CSV del organizador: filas válidas y, aparte, los problemas por línea. */
 export const parseResultsCsv = (
     text: string,
 ): { rows: ResultsCsvRow[]; problems: ResultsCsvProblem[] } | { error: string } => {
-    if (text.length > RESULTS_CSV_MAX_BYTES) return { error: resultsMessages.tooBig };
-    const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
-    const headerIndex = lines.findIndex((line) => line.trim());
-    if (headerIndex === -1) return { error: resultsMessages.empty };
-    const header = lines[headerIndex];
-    const separator = csvSeparator(header);
-    const columns = splitCsvLine(header, separator).map((cell) => HEADERS[csvHeaderKey(cell)]);
-    if (
-        !columns.includes('time') ||
-        !(columns.includes('bib') || columns.includes('documentNumber'))
-    )
-        return { error: resultsMessages.header };
+    if (text.length > RESULTS_CSV_MAX_BYTES) {
+        return { error: resultsMessages.tooBig };
+    }
 
-    const body = lines
-        .slice(headerIndex + 1)
-        .map((line, offset) => ({ line: headerIndex + offset + 2, text: line }))
-        .filter(({ text: row }) => row.trim());
-    if (!body.length) return { error: resultsMessages.empty };
-    if (body.length > RESULTS_CSV_MAX_ROWS) return { error: resultsMessages.tooMany };
+    const lines = text.replace(/^\uFEFF/, '').split(/\r\n|\r|\n/);
+    const header = readResultsHeader(lines);
+
+    if ('error' in header) {
+        return header;
+    }
+
+    const body = resultsBody(lines, header.index);
+
+    if (!body.length) {
+        return { error: resultsMessages.empty };
+    }
+
+    if (body.length > RESULTS_CSV_MAX_ROWS) {
+        return { error: resultsMessages.tooMany };
+    }
 
     const rows: ResultsCsvRow[] = [];
     const problems: ResultsCsvProblem[] = [];
-    body.forEach(({ line, text: row }) => {
-        const cells = splitCsvLine(row, separator);
-        const value = (key: string) => {
-            const index = columns.indexOf(key as never);
-            return index === -1 ? undefined : cells[index];
-        };
-        const timeMs = parseRaceTime(value('time'));
-        if (timeMs === null) {
-            problems.push({ line, message: resultsMessages.time });
-            return;
+
+    for (const { line, text: row } of body) {
+        const result = parseResultsRow(line, splitCsvLine(row, header.separator), header.columns);
+
+        if ('message' in result) {
+            problems.push(result);
+        } else {
+            rows.push(result);
         }
-        const bib = value('bib')?.trim() ? normalizeBib(value('bib') ?? '') : null;
-        const documentNumber = value('documentNumber')?.replace(/\s+/g, '').toUpperCase() || null;
-        if (!bib && !documentNumber) {
-            problems.push({ line, message: resultsMessages.who });
-            return;
-        }
-        if (documentNumber && documentNumber.length > RESULTS_DOCUMENT_MAX_LENGTH) {
-            problems.push({ line, message: resultsMessages.document });
-            return;
-        }
-        const overallPosition = position(value('overallPosition'));
-        const categoryPosition = position(value('categoryPosition'));
-        if (overallPosition === undefined || categoryPosition === undefined) {
-            problems.push({ line, message: resultsMessages.position });
-            return;
-        }
-        rows.push({
-            line,
-            bib,
-            documentNumber,
-            fullName: value('fullName')?.slice(0, 120) || null,
-            timeMs,
-            overallPosition,
-            categoryPosition,
-            category: value('category')?.slice(0, 60) || null,
-            club: value('club')?.slice(0, RESULTS_CLUB_MAX_LENGTH) || null,
-            sex: parseResultSex(value('sex')),
-        });
-    });
+    }
+
     return { rows, problems };
 };
 
 /** Evidencia de un tiempo autodeclarado: enlace https a una actividad de Strava o Garmin Connect. */
 export const normalizeEvidenceUrl = (value: string | null | undefined): string | null => {
     const text = (value ?? '').trim();
-    if (text.length > 300 || /\s/.test(text)) return null;
+
+    if (text.length > EVIDENCE_URL_MAX_LENGTH || /\s/.test(text)) {
+        return null;
+    }
+
     const match = /^https:\/\/([^/?#:@]+)(?:[/?#]|$)/i.exec(text);
-    if (!match) return null;
+
+    if (!match) {
+        return null;
+    }
+
     const host = match[1].toLowerCase();
     const allowed = ['strava.com', 'www.strava.com', 'strava.app.link', 'connect.garmin.com'];
+
     return allowed.includes(host)
         ? `https://${host}${text.slice(match[0].length - (/[/?#]$/.test(match[0]) ? 1 : 0))}`
         : null;
 };
 
 /** Clasificación comunitaria: solo quienes aportaron tiempo, del más rápido al más lento. */
-export const communityRanking = <T extends { timeMs: number }>(results: readonly T[]) =>
+export const communityRanking = <T extends { timeMs: number }>(
+    results: readonly T[],
+): (T & { position: number })[] =>
     [...results]
         .sort((a, b) => a.timeMs - b.timeMs)
         .map((result, index) => ({ ...result, position: index + 1 }));

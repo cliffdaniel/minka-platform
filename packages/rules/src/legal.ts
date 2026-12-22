@@ -4,9 +4,12 @@
  * nunca del código) y la forma de un reclamo. Las aplican la API, web y mobile.
  */
 import { BRAND_NAME } from './beta';
+import { isEmailAddress } from './email-address';
 import { readEnv } from './env';
-import { normalizeDocument, normalizePhone, isDocumentType } from './registrations';
-import type { DocumentType } from './registrations';
+import type { FieldErrors, FormCheck } from './form-check';
+import { isDocumentType, normalizeDocument, normalizePhone } from './participants';
+import type { DocumentType } from './participants';
+import { LIMA_UTC_OFFSET_MS } from './units';
 
 /**
  * Versión de los términos y condiciones y de la política de privacidad, que se aceptan juntos.
@@ -36,7 +39,10 @@ export const legalConsentMessages = {
 
 /** ¿La versión enviada es la vigente? `missing` si no se envió (casilla sin marcar). */
 export const legalConsentProblem = (version: unknown): keyof typeof legalConsentMessages | null => {
-    if (version === undefined || version === null || version === '') return 'missing';
+    if (version === undefined || version === null || version === '') {
+        return 'missing';
+    }
+
     return version === LEGAL_VERSION ? null : 'outdated';
 };
 
@@ -45,8 +51,10 @@ export type LegalAcceptanceContext =
     'sign_up' | 'social_sign_up' | 'phone_sign_up' | 'invitation' | 'renewal' | 'registration';
 
 /** ¿La cuenta tiene que aceptar la versión vigente antes de usar el panel? El super administrador no. */
-export const needsLegalAcceptance = (account: { role: string; legalVersion?: string | null }) =>
-    account.role !== 'super_admin' && account.legalVersion !== LEGAL_VERSION;
+export const needsLegalAcceptance = (account: {
+    role: string;
+    legalVersion?: string | null;
+}): boolean => account.role !== 'super_admin' && account.legalVersion !== LEGAL_VERSION;
 
 // ── Datos de la empresa ────────────────────────────────────────────────────────────────────────
 
@@ -80,7 +88,12 @@ const companyKeys = Object.keys(companyEnvNames) as (keyof CompanyInfo)[];
 
 /** Los datos de la empresa desde el entorno; los vacíos quedan en `null`. */
 export const companyFromEnv = (env: Record<string, string | undefined>): CompanyInfo => {
-    const read = (key: keyof CompanyInfo) => readEnv(env, companyEnvNames[key])?.trim() || null;
+    const read = (key: keyof CompanyInfo): string | null => {
+        const value = readEnv(env, companyEnvNames[key])?.trim();
+
+        return value === undefined || value === '' ? null : value;
+    };
+
     return {
         legalName: read('legalName'),
         ruc: read('ruc'),
@@ -90,11 +103,12 @@ export const companyFromEnv = (env: Record<string, string | undefined>): Company
 };
 
 /** Variables de entorno de los datos que faltan, para avisar al compilar o arrancar en producción. */
-export const missingCompanyEnv = (company: CompanyInfo) =>
+export const missingCompanyEnv = (company: CompanyInfo): string[] =>
     companyKeys.filter((key) => !company[key]).map((key) => companyEnvNames[key]);
 
 /** Un dato para mostrar: el valor o «POR COMPLETAR». */
-export const companyText = (value: string | null | undefined) => value || PENDING_LEGAL_DATA;
+export const companyText = (value: string | null | undefined): string =>
+    value === null || value === undefined || value === '' ? PENDING_LEGAL_DATA : value;
 
 // ── Libro de Reclamaciones ─────────────────────────────────────────────────────────────────────
 
@@ -192,79 +206,146 @@ export interface ComplaintValues {
 }
 
 /** El correo en minúsculas, o `null` si no tiene la forma `nombre@dominio.algo`. */
-const complaintEmail = (value: string) => {
+const complaintEmail = (value: string): string | null => {
     const email = value.trim().toLowerCase();
-    return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
+
+    return isEmailAddress(email) ? email : null;
 };
 
-const clean = (value: string) => value.trim().replace(/\s+/g, ' ');
-const within = (value: string, min: number, max: number) =>
-    value.length >= min && value.length <= max;
+const clean = (value: string): string => value.trim().replaceAll(/\s+/g, ' ');
+
+/** The shortest and longest length of each free text of a complaint. */
+const complaintTextLimits = {
+    fullName: { min: 2, max: 120 },
+    guardianName: { min: 2, max: 120 },
+    address: { min: 5, max: COMPLAINT_ADDRESS_MAX_LENGTH },
+    service: { min: 2, max: COMPLAINT_SERVICE_MAX_LENGTH },
+    detail: { min: 10, max: COMPLAINT_DETAIL_MAX_LENGTH },
+    request: { min: 5, max: COMPLAINT_REQUEST_MAX_LENGTH },
+} as const satisfies Partial<Record<ComplaintField, { min: number; max: number }>>;
+
+const fitsLimits = (field: keyof typeof complaintTextLimits, value: string): boolean => {
+    const { min, max } = complaintTextLimits[field];
+
+    return value.length >= min && value.length <= max;
+};
+
+/** What the «menor de edad» checkbox sends when it is checked. */
+const CHECKED_VALUES: ReadonlySet<string> = new Set(['1', 'true', 'on']);
+
+/** Visible digits of a complaint's number: `000012`. */
+const COMPLAINT_CODE_DIGITS = 6;
 
 const parseAmount = (value: string): number | null | undefined => {
     const text = value.trim().replace(',', '.');
-    if (!text) return null;
-    if (!/^\d{1,7}(\.\d{1,2})?$/.test(text)) return undefined;
+
+    if (!text) {
+        return null;
+    }
+
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(text)) {
+        return undefined;
+    }
+
     return Number(text);
 };
 
-/** Valores normalizados y errores por campo de un reclamo. */
-export const checkComplaint = (input: ComplaintInput) => {
-    const errors: Partial<Record<ComplaintField, string>> = {};
-    const kind = isComplaintKind(input.kind) ? input.kind : null;
-    if (!kind) errors.kind = complaintErrorMessages.kind;
-    const fullName = clean(input.fullName);
-    if (!within(fullName, 2, 120)) errors.fullName = complaintErrorMessages.fullName;
+/** A complaint read from its form: each field normalized, `null` (or `undefined`) when not valid. */
+interface ComplaintFields {
+    kind: ComplaintKind | null;
+    fullName: string;
+    documentType: DocumentType | null;
+    documentNumber: string | null;
+    address: string;
+    phone: string | null;
+    email: string | null;
+    minor: boolean;
+    guardianName: string;
+    service: string;
+    /** `null` when empty (it is optional), `undefined` when not valid. */
+    amount: number | null | undefined;
+    detail: string;
+    request: string;
+}
+
+const readComplaint = (input: ComplaintInput): ComplaintFields => {
     const documentType = isDocumentType(input.documentType) ? input.documentType : null;
-    if (!documentType) errors.documentType = complaintErrorMessages.documentType;
-    const documentNumber = documentType
-        ? normalizeDocument(documentType, input.documentNumber)
-        : null;
-    if (documentType && !documentNumber)
-        errors.documentNumber = complaintErrorMessages.documentNumber;
-    const address = clean(input.address);
-    if (!within(address, 5, COMPLAINT_ADDRESS_MAX_LENGTH))
-        errors.address = complaintErrorMessages.address;
-    const phone = normalizePhone(input.phone);
-    if (!phone) errors.phone = complaintErrorMessages.phone;
-    const email = complaintEmail(input.email);
-    if (!email) errors.email = complaintErrorMessages.email;
-    const minor = input.minor === '1' || input.minor === 'true' || input.minor === 'on';
-    const guardianName = clean(input.guardianName);
-    if (minor && !within(guardianName, 2, 120))
-        errors.guardianName = complaintErrorMessages.guardianName;
-    const service = clean(input.service);
-    if (!within(service, 2, COMPLAINT_SERVICE_MAX_LENGTH))
-        errors.service = complaintErrorMessages.service;
-    const amount = parseAmount(input.amount);
-    if (amount === undefined) errors.amount = complaintErrorMessages.amount;
-    const detail = input.detail.trim();
-    if (!within(detail, 10, COMPLAINT_DETAIL_MAX_LENGTH))
-        errors.detail = complaintErrorMessages.detail;
-    const request = input.request.trim();
-    if (!within(request, 5, COMPLAINT_REQUEST_MAX_LENGTH))
-        errors.request = complaintErrorMessages.request;
-    const values: ComplaintValues = {
-        kind: kind ?? 'claim',
-        fullName,
-        documentType: documentType ?? 'dni',
-        documentNumber: documentNumber ?? '',
-        address,
-        phone: phone ?? '',
-        email: email ?? '',
-        minor,
-        guardianName: minor ? guardianName : null,
-        service,
-        amount: amount ?? null,
-        detail,
-        request,
+
+    return {
+        kind: isComplaintKind(input.kind) ? input.kind : null,
+        fullName: clean(input.fullName),
+        documentType,
+        documentNumber: documentType ? normalizeDocument(documentType, input.documentNumber) : null,
+        address: clean(input.address),
+        phone: normalizePhone(input.phone),
+        email: complaintEmail(input.email),
+        minor: CHECKED_VALUES.has(input.minor),
+        guardianName: clean(input.guardianName),
+        service: clean(input.service),
+        amount: parseAmount(input.amount),
+        detail: input.detail.trim(),
+        request: input.request.trim(),
     };
-    return { errors, values };
+};
+
+/** The fields of a complaint that are wrong, in the order of the form. */
+const complaintErrors = (fields: ComplaintFields): FieldErrors<ComplaintInput> => {
+    const wrong: Partial<Record<ComplaintField, boolean>> = {
+        kind: !fields.kind,
+        fullName: !fitsLimits('fullName', fields.fullName),
+        documentType: !fields.documentType,
+        documentNumber: Boolean(fields.documentType) && !fields.documentNumber,
+        address: !fitsLimits('address', fields.address),
+        phone: !fields.phone,
+        email: !fields.email,
+        guardianName: fields.minor && !fitsLimits('guardianName', fields.guardianName),
+        service: !fitsLimits('service', fields.service),
+        amount: fields.amount === undefined,
+        detail: !fitsLimits('detail', fields.detail),
+        request: !fitsLimits('request', fields.request),
+    };
+
+    const errors: FieldErrors<ComplaintInput> = {};
+
+    for (const field of Object.keys(wrong) as ComplaintField[]) {
+        if (wrong[field]) {
+            errors[field] = complaintErrorMessages[field];
+        }
+    }
+
+    return errors;
+};
+
+/** The values to save; a field with an error gets a placeholder, never saved with the error. */
+const complaintValues = (fields: ComplaintFields): ComplaintValues => ({
+    kind: fields.kind ?? 'claim',
+    fullName: fields.fullName,
+    documentType: fields.documentType ?? 'dni',
+    documentNumber: fields.documentNumber ?? '',
+    address: fields.address,
+    phone: fields.phone ?? '',
+    email: fields.email ?? '',
+    minor: fields.minor,
+    guardianName: fields.minor ? fields.guardianName : null,
+    service: fields.service,
+    amount: fields.amount ?? null,
+    detail: fields.detail,
+    request: fields.request,
+});
+
+/** Valores normalizados y errores por campo de un reclamo. */
+export const checkComplaint = (
+    input: ComplaintInput,
+): FormCheck<ComplaintInput, ComplaintValues> => {
+    const fields = readComplaint(input);
+
+    return { errors: complaintErrors(fields), values: complaintValues(fields) };
 };
 
 /** Código visible de un reclamo: `LR-2026-000012` (año de registro en hora de Perú y correlativo). */
-export const complaintCode = (number: number, createdAt: Date | string) => {
+export const complaintCode = (number: number, createdAt: Date | string): string => {
     const time = (createdAt instanceof Date ? createdAt : new Date(createdAt)).getTime();
-    const year = new Date(time - 5 * 3_600_000).getUTCFullYear();
-    return `LR-${year}-${String(number).padStart(6, '0')}`;
+    const year = new Date(time + LIMA_UTC_OFFSET_MS).getUTCFullYear();
+
+    return `LR-${year}-${String(number).padStart(COMPLAINT_CODE_DIGITS, '0')}`;
 };

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     contactErrorMessages,
     contactFieldError,
@@ -57,40 +58,50 @@ describe('social links', () => {
             normalizeSocial('instagram', '@club.misti'),
             'https://www.instagram.com/club.misti',
         );
+
         assert.equal(
             normalizeSocial('instagram', 'club.misti'),
             'https://www.instagram.com/club.misti',
         );
+
         assert.equal(
             normalizeSocial('instagram', 'instagram.com/club.misti/'),
             'https://www.instagram.com/club.misti',
         );
+
         assert.equal(
             normalizeSocial('facebook', 'https://m.facebook.com/clubmisti'),
             'https://www.facebook.com/clubmisti',
         );
+
         assert.equal(
             normalizeSocial('facebook', 'https://m.facebook.com/clubmisti/'),
             'https://www.facebook.com/clubmisti',
         );
+
         assert.equal(
             normalizeSocial('facebook', 'm.facebook.com/clubmisti'),
             'https://www.facebook.com/clubmisti',
         );
+
         assert.equal(normalizeSocial('tiktok', '@clubmisti'), 'https://www.tiktok.com/@clubmisti');
         assert.equal(normalizeSocial('tiktok', 'clubmisti'), 'https://www.tiktok.com/@clubmisti');
+
         assert.equal(
             normalizeSocial('tiktok', 'https://www.tiktok.com/@clubmisti'),
             'https://www.tiktok.com/@clubmisti',
         );
+
         assert.equal(
             normalizeSocial('strava', 'misti-runners'),
             'https://www.strava.com/clubs/misti-runners',
         );
+
         assert.equal(
             normalizeSocial('strava', 'https://www.strava.com/athletes/12345'),
             'https://www.strava.com/athletes/12345',
         );
+
         assert.equal(
             normalizeSocial('strava', 'https://www.strava.com/athletes/123'),
             'https://www.strava.com/athletes/123',
@@ -102,18 +113,22 @@ describe('social links', () => {
             normalizeSocial('strava', 'clubs/misti-runners'),
             'https://www.strava.com/clubs/misti-runners',
         );
+
         assert.equal(
             normalizeSocial('strava', 'athletes/12345'),
             'https://www.strava.com/athletes/12345',
         );
+
         assert.equal(
             normalizeSocial('facebook', 'https://www.facebook.com/profile.php?id=100012345678'),
             'https://www.facebook.com/profile.php?id=100012345678',
         );
+
         assert.equal(
             normalizeSocial('facebook', 'facebook.com/profile.php?id=100012345678'),
             'https://www.facebook.com/profile.php?id=100012345678',
         );
+
         assert.equal(normalizeSocial('facebook', 'facebook.com/profile.php'), null);
     });
 
@@ -146,15 +161,19 @@ describe('field errors', () => {
         assert.equal(contactFieldError('ruc', ''), '');
         assert.equal(contactFieldError('ruc', '   '), '');
         assert.equal(contactFieldError('ruc', '20100070970'), '');
+
         assert.equal(
             contactFieldError('ruc', '123'),
             'El RUC no es válido: revisa los 11 dígitos.',
         );
+
         assert.equal(contactFieldError('whatsapp', '054 123456'), contactErrorMessages.whatsapp);
+
         assert.equal(
             contactFieldError('instagram', 'club misti'),
             'Ingresa tu usuario o un enlace de Instagram.',
         );
+
         assert.equal(
             contactFieldError('facebook', 'https://instagram.com/x'),
             'Ingresa tu usuario o un enlace de Facebook.',
@@ -164,10 +183,12 @@ describe('field errors', () => {
     it('normalizes any contact field by name', () => {
         assert.equal(normalizeContactField('ruc', '20-10007097-0'), '20100070970');
         assert.equal(normalizeContactField('whatsapp', '987654321'), '+51987654321');
+
         assert.equal(
             normalizeContactField('strava', 'misti-runners'),
             'https://www.strava.com/clubs/misti-runners',
         );
+
         assert.equal(normalizeContactField('tiktok', 'no válido'), null);
     });
 });

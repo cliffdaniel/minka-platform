@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     accountActivity,
     breakdown,
-    eventActivity,
     dashboardStats,
+    eventActivity,
     eventsByMonth,
     inPeriod,
     nextScheduledStart,
@@ -17,6 +18,7 @@ import {
 import type { DashboardEvent } from './dashboard';
 
 const now = Date.parse('2027-03-01T15:00:00Z');
+
 const event = (id: string, date: string, extra: Partial<DashboardEvent> = {}): DashboardEvent => ({
     id,
     title: `Evento ${id}`,
@@ -37,10 +39,12 @@ describe('dashboard metrics', () => {
         const soon = event('a', '2027-03-10T12:00:00Z');
         const later = event('b', '2027-06-10T12:00:00Z');
         const nextYear = event('c', '2028-01-02T12:00:00Z');
+
         const ids = (period: '30' | 'ano' | 'todo') =>
             [soon, later, nextYear]
                 .filter((item) => inPeriod(item, period, now))
                 .map(({ id }) => id);
+
         assert.deepEqual(ids('30'), ['a']);
         assert.deepEqual(ids('ano'), ['a', 'b']);
         // 2028-01-01T04:00Z es aún 31 de diciembre de 2027 en Lima.
@@ -52,7 +56,9 @@ describe('dashboard metrics', () => {
         const program = event('p', '2027-02-01T12:00:00Z', {
             modalities: [{ date: '2027-03-05T12:00:00Z' }, {}],
         });
+
         assert.equal(nextScheduledStart(program, now), Date.parse('2027-03-05T12:00:00Z'));
+
         assert.equal(
             Number.isFinite(nextScheduledStart(event('x', '2027-01-01T12:00:00Z'), now)),
             false,
@@ -69,6 +75,7 @@ describe('dashboard metrics', () => {
             ],
             now,
         );
+
         assert.deepEqual(
             list.map(({ event: item }) => item.id),
             ['near', 'far'],
@@ -77,7 +84,8 @@ describe('dashboard metrics', () => {
 
     it('counts by key with percentages and groups the tail in «Otros»', () => {
         const cities = ['Arequipa', 'Arequipa', 'Cusco', 'Puno', 'Tacna', ' ', undefined];
-        const result = breakdown(cities, (city) => city, undefined, 3);
+        const result = breakdown(cities, (city) => city, { limit: 3 });
+
         assert.deepEqual(
             result.map(({ label, count }) => [label, count]),
             [
@@ -86,7 +94,9 @@ describe('dashboard metrics', () => {
                 ['Otros', 2],
             ],
         );
+
         assert.ok(Math.abs(result.reduce((sum, item) => sum + item.percent, 0) - 100) < 1e-9);
+
         assert.deepEqual(
             breakdown([], (item: string) => item),
             [],
@@ -102,6 +112,7 @@ describe('dashboard metrics', () => {
             ],
             now,
         );
+
         assert.deepEqual(
             months.map(({ label, count }) => [label, count]),
             [
@@ -115,10 +126,12 @@ describe('dashboard metrics', () => {
     it('starts the months from the Lima month, also in the Lima evening', () => {
         // 15 de diciembre, 21:00 en Lima = 16 de diciembre, 02:00 UTC.
         const evening = Date.parse('2027-12-16T02:00:00Z');
+
         assert.deepEqual(
             eventsByMonth([], evening).map(({ id }) => id),
             ['2027-12', '2028-01', '2028-02'],
         );
+
         // 31 de enero, 22:00 en Lima: el siguiente mes es febrero aunque en UTC ya sea 1 de febrero.
         assert.deepEqual(
             eventsByMonth([], Date.parse('2028-02-01T03:00:00Z'), 2).map(({ id }) => id),
@@ -139,6 +152,7 @@ describe('dashboard metrics', () => {
                 city: 'Arequipa',
             }),
         );
+
         const users = [
             {
                 id: 'u1',
@@ -148,10 +162,12 @@ describe('dashboard metrics', () => {
                 organizationName: 'Club',
             },
         ];
+
         const activity = recentActivity([
             ...eventActivity(events, 'Publicaste'),
             ...accountActivity(users, () => 'Organizador'),
         ]);
+
         assert.equal(activity.length, 6);
         assert.equal(activity[0].title, 'Nueva cuenta: Ana');
         assert.equal(activity[0].description, 'Organizador · Club');
@@ -177,12 +193,15 @@ describe('dashboard metrics', () => {
                 organizer: { id: 'o3', name: 'Club C' },
             }),
         ];
+
         assert.deepEqual(dashboardStats(events, '30', now), {
             events: { current: 2, previous: 1 },
             organizers: { current: 2, previous: 1 },
             cities: { current: 1, previous: 1 },
         });
+
         assert.deepEqual(dashboardStats(events, 'ano', now).events, { current: 3, previous: 1 });
+
         assert.deepEqual(dashboardStats(events, 'todo', now).events, {
             current: 4,
             previous: null,
@@ -201,6 +220,7 @@ describe('dashboard metrics', () => {
                 status: 'cancelled',
             }),
         ];
+
         assert.deepEqual(dashboardStats(events, '30', now), {
             events: { current: 1, previous: 0 },
             organizers: { current: 1, previous: 0 },

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     BRAND_ROOT_DOMAIN_ENV,
     brandHostOf,
@@ -48,8 +49,9 @@ describe('host names', () => {
     });
 
     it('gives nothing for empty values, IPv6 literals or junk', () => {
-        for (const bad of [undefined, null, '', '[::1]:3000', 'a b', 'timon_x.runkay.pe'])
+        for (const bad of [undefined, null, '', '[::1]:3000', 'a b', 'timon_x.runkay.pe']) {
             assert.equal(hostNameOf(bad), undefined, String(bad));
+        }
     });
 });
 
@@ -64,10 +66,12 @@ describe('brand hosts', () => {
 
     it('reads a brand slug from its subdomain', () => {
         assert.deepEqual(brandHostOf('timon.runkay.pe', root), { kind: 'brand', slug: 'timon' });
+
         assert.deepEqual(brandHostOf('peru-trail-series.runkay.pe', root), {
             kind: 'brand',
             slug: 'peru-trail-series',
         });
+
         assert.deepEqual(brandHostOf('timon.localhost:3200', 'localhost'), {
             kind: 'brand',
             slug: 'timon',
@@ -78,6 +82,7 @@ describe('brand hosts', () => {
         for (const slug of RESERVED_BRAND_SLUGS.filter((reserved) => reserved !== 'www')) {
             assert.deepEqual(brandHostOf(`${slug}.runkay.pe`, root), { kind: 'refused' }, slug);
         }
+
         for (const host of [
             'ab.runkay.pe',
             'a--b.runkay.pe',

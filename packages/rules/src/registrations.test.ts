@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
+import { checkParticipant, normalizeDocument, normalizePhone } from './participants';
 import {
-    checkParticipant,
-    formatSoles,
-    readModalitySales,
-    modalitySalesProblem,
-    normalizeDocument,
-    normalizePhone,
     externalRegistrationMessage,
+    formatSoles,
+    modalitySalesProblem,
+    readModalitySales,
     registersExternally,
     registrationClosedMessages,
     registrationClosedReason,
@@ -38,18 +37,22 @@ describe('modality sales', () => {
             ),
             null,
         );
+
         assert.match(
             modalitySalesProblem({ name: '10K', price: -1 }, event.date) ?? '',
             /entre S\/ 0/,
         );
+
         assert.match(
             modalitySalesProblem({ name: '10K', price: 10.123 }, event.date) ?? '',
             /dos decimales/,
         );
+
         // Precios comunes que en coma flotante no dan exacto por 100.
-        [19.99, 4.35, 0.29, 0.07, 80.15, 1.13].forEach((price) =>
-            assert.equal(modalitySalesProblem({ name: '10K', price }, event.date), null),
-        );
+        for (const price of [19.99, 4.35, 0.29, 0.07, 80.15, 1.13]) {
+            assert.equal(modalitySalesProblem({ name: '10K', price }, event.date), null);
+        }
+
         assert.match(
             modalitySalesProblem(
                 { name: '10K', registrationDeadline: '2027-03-30T12:00:00Z', date: 'no es fecha' },
@@ -57,7 +60,9 @@ describe('modality sales', () => {
             ) ?? '',
             /no es válida/,
         );
+
         assert.match(modalitySalesProblem({ name: '10K', capacity: 0 }, event.date) ?? '', /cupo/);
+
         assert.match(
             modalitySalesProblem(
                 { name: '10K', registrationDeadline: '2027-04-02T12:00:00Z' },
@@ -69,49 +74,76 @@ describe('modality sales', () => {
 
     it('opens registration only with a price, before the deadline and with spots left', () => {
         const modality = { price: 50, capacity: 2 };
-        assert.equal(registrationClosedReason(event, modality, 1, now), null);
-        assert.equal(registrationClosedReason(event, modality, 2, now), 'full');
-        assert.equal(registrationClosedReason(event, { capacity: 2 }, 0, now), 'no_price');
+
+        assert.equal(registrationClosedReason({ event, modality, taken: 1, now }), null);
+        assert.equal(registrationClosedReason({ event, modality, taken: 2, now }), 'full');
+
         assert.equal(
-            registrationClosedReason(
+            registrationClosedReason({ event, modality: { capacity: 2 }, taken: 0, now }),
+            'no_price',
+        );
+
+        assert.equal(
+            registrationClosedReason({
                 event,
-                { price: 0, registrationDeadline: '2027-02-28T12:00:00Z' },
-                0,
+                modality: { price: 0, registrationDeadline: '2027-02-28T12:00:00Z' },
+                taken: 0,
                 now,
-            ),
+            }),
             'closed',
         );
+
         assert.equal(
-            registrationClosedReason(
-                { ...event, date: '2027-02-28T12:00:00Z' },
-                { price: 0 },
-                0,
+            registrationClosedReason({
+                event: { ...event, date: '2027-02-28T12:00:00Z' },
+                modality: { price: 0 },
+                taken: 0,
                 now,
-            ),
+            }),
             'closed',
         );
+
         assert.equal(
-            registrationClosedReason({ ...event, status: 'draft' }, modality, 0, now),
+            registrationClosedReason({
+                event: { ...event, status: 'draft' },
+                modality,
+                taken: 0,
+                now,
+            }),
             'not_open',
         );
+
         // An event that registers on its official site is closed in Runkay whatever its modalities say.
         assert.equal(
-            registrationClosedReason({ ...event, externalRegistration: true }, modality, 0, now),
-            'external',
-        );
-        assert.equal(
-            registrationClosedReason(
-                { ...event, externalRegistration: true, status: 'draft' },
-                {},
-                0,
+            registrationClosedReason({
+                event: { ...event, externalRegistration: true },
+                modality,
+                taken: 0,
                 now,
-            ),
+            }),
             'external',
         );
+
         assert.equal(
-            registrationClosedReason({ ...event, externalRegistration: false }, modality, 1, now),
+            registrationClosedReason({
+                event: { ...event, externalRegistration: true, status: 'draft' },
+                modality: {},
+                taken: 0,
+                now,
+            }),
+            'external',
+        );
+
+        assert.equal(
+            registrationClosedReason({
+                event: { ...event, externalRegistration: false },
+                modality,
+                taken: 1,
+                now,
+            }),
             null,
         );
+
         assert.equal(spotsLeft(null, 5), null);
         assert.equal(spotsLeft(3, 5), 0);
     });
@@ -138,6 +170,7 @@ describe('participant', () => {
 
     it('returns clean values and an error per wrong field', () => {
         const ok = checkParticipant(valid, now);
+
         assert.deepEqual(ok.errors, {});
         assert.equal(ok.values.fullName, 'Ana Quispe');
         assert.equal(ok.values.documentNumber, '12345678');
@@ -146,6 +179,7 @@ describe('participant', () => {
         assert.ok(
             checkParticipant({ ...valid, documentType: 'constructor' }, now).errors.documentType,
         );
+
         const wrong = checkParticipant(
             {
                 ...valid,
@@ -156,12 +190,14 @@ describe('participant', () => {
             },
             now,
         );
+
         assert.deepEqual(Object.keys(wrong.errors).sort(), [
             'birthDate',
             'documentType',
             'emergencyContactName',
             'phone',
         ]);
+
         assert.ok(checkParticipant({ ...valid, birthDate: '1990-02-30' }, now).errors.birthDate);
     });
 });
@@ -198,6 +234,7 @@ describe('readModalitySales', () => {
                 registrationDeadline: '2027-03-30T23:59:00-05:00',
             },
         );
+
         assert.deepEqual(
             readModalitySales(
                 { price: '', capacity: '', deadlineDay: '', deadlineTime: '' },
@@ -205,6 +242,7 @@ describe('readModalitySales', () => {
             ),
             {},
         );
+
         assert.deepEqual(
             readModalitySales(
                 { price: '0', capacity: '', deadlineDay: '', deadlineTime: '' },
@@ -212,6 +250,7 @@ describe('readModalitySales', () => {
             ),
             { price: 0 },
         );
+
         assert.match(
             (
                 readModalitySales(
@@ -221,6 +260,7 @@ describe('readModalitySales', () => {
             ).error,
             /precio de «21K»/,
         );
+
         assert.match(
             (
                 readModalitySales(

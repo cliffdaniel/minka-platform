@@ -48,14 +48,23 @@ export const podiumMessages = {
 
 const LAST = Number.MAX_SAFE_INTEGER;
 
+/** The second podium whose title gives the same key gets `-2`, the next one `-3`. */
+const FIRST_REPEATED_KEY_SUFFIX = 2;
+
 /** Two neighbours share a position when their times match and the official positions do not tell them apart. */
-const tied = (
-    a: { timeMs: number },
-    b: { timeMs: number },
-    positionA: number | null,
-    positionB: number | null,
-) =>
-    a.timeMs === b.timeMs && !(positionA !== null && positionB !== null && positionA !== positionB);
+const tied = <T extends PodiumCandidate>(
+    a: T,
+    b: T,
+    positionOf: (result: T) => number | null,
+): boolean => {
+    const positionA = positionOf(a);
+    const positionB = positionOf(b);
+
+    return (
+        a.timeMs === b.timeMs &&
+        !(positionA !== null && positionB !== null && positionA !== positionB)
+    );
+};
 
 /**
  * The top places of a list: in official order (position, then time), competition ranking with ties
@@ -68,17 +77,22 @@ export const podiumPlaces = <T extends PodiumCandidate>(
     const ordered = [...results].sort(
         (a, b) => (positionOf(a) ?? LAST) - (positionOf(b) ?? LAST) || a.timeMs - b.timeMs,
     );
+
     const places: PodiumPlace<T>[] = [];
+
     for (const [index, result] of ordered.entries()) {
-        const previous = places[index - 1];
+        const previous = places.at(-1);
+
         const position =
-            previous &&
-            tied(previous.result, result, positionOf(previous.result), positionOf(result))
-                ? previous.position
-                : index + 1;
-        if (position > PODIUM_PLACES) break;
+            previous && tied(previous.result, result, positionOf) ? previous.position : index + 1;
+
+        if (position > PODIUM_PLACES) {
+            break;
+        }
+
         places.push({ position, result });
     }
+
     return places;
 };
 
@@ -86,14 +100,17 @@ export const podiumPlaces = <T extends PodiumCandidate>(
 const slug = (text: string) =>
     text
         .normalize('NFD')
-        .replace(/\p{M}/gu, '')
+        .replaceAll(/\p{M}/gu, '')
         .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'categoria';
+        .replaceAll(/[^a-z0-9]+/g, '-')
+        .replaceAll(/^-|-$/g, '') || 'categoria';
 
 /** The podiums of one modality from its official results, generals first and then categories by name. */
 export const buildPodiums = <T extends PodiumCandidate>(results: readonly T[]): Podium<T>[] => {
-    if (!results.length) return [];
+    if (!results.length) {
+        return [];
+    }
+
     const general = (kind: Exclude<PodiumKind, 'category'>, rows: readonly T[]): Podium<T>[] =>
         rows.length
             ? [
@@ -106,9 +123,11 @@ export const buildPodiums = <T extends PodiumCandidate>(results: readonly T[]): 
                   },
               ]
             : [];
+
     // Damas and Varones only when every row has a sex: otherwise someone without one (a runner not
     // in Runkay, a CSV without «sexo») would vanish from the general podiums.
     const bySex = results.every((row) => row.sex !== null);
+
     const generals = bySex
         ? [
               ...general(
@@ -123,18 +142,27 @@ export const buildPodiums = <T extends PodiumCandidate>(results: readonly T[]): 
         : general('overall', results);
 
     const categories = new Map<string, T[]>();
-    results.forEach((row) => {
-        if (row.category)
+
+    for (const row of results) {
+        if (row.category) {
             categories.set(row.category, [...(categories.get(row.category) ?? []), row]);
-    });
+        }
+    }
+
     const used = new Set(generals.map((podium) => podium.key));
+
     const byCategory = [...categories.entries()]
         .sort(([a], [b]) => a.localeCompare(b, 'es', { numeric: true, sensitivity: 'base' }))
         .map(([category, rows]): Podium<T> => {
             const base = `categoria-${slug(category)}`;
             let key = base;
-            for (let suffix = 2; used.has(key); suffix += 1) key = `${base}-${suffix}`;
+
+            for (let suffix = FIRST_REPEATED_KEY_SUFFIX; used.has(key); suffix += 1) {
+                key = `${base}-${suffix}`;
+            }
+
             used.add(key);
+
             return {
                 key,
                 kind: 'category',
@@ -143,5 +171,6 @@ export const buildPodiums = <T extends PodiumCandidate>(results: readonly T[]): 
                 places: podiumPlaces(rows, (row) => row.categoryPosition),
             };
         });
+
     return [...generals, ...byCategory];
 };

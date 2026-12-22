@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     capacityText,
     capacityUse,
@@ -41,6 +42,7 @@ describe('registration metrics', () => {
                 pendingIncome: 80.5,
             },
         );
+
         assert.deepEqual(registrationMetrics([]), {
             registered: 0,
             confirmed: 0,
@@ -65,12 +67,14 @@ describe('capacity', () => {
             left: 108,
             percent: 28,
         });
+
         assert.deepEqual(capacityUse(null, 42), {
             taken: 42,
             capacity: null,
             left: null,
             percent: null,
         });
+
         assert.equal(capacityUse(10, 12).percent, 100);
         assert.equal(capacityText(0, 0), '0 de 0 cupos (100 %)');
         assert.equal(capacityText(150, 42), '42 de 150 cupos (28 %)');
@@ -96,6 +100,7 @@ describe('capacity', () => {
                 ['c', 0],
             ],
         );
+
         assert.equal(rankModalities([{ id: 'a', registered: 0 }])[0].percent, 0);
     });
 });
@@ -120,6 +125,7 @@ describe('days and months in Peru time', () => {
                 { day: '2027-03-03', count: 0 },
             ],
         );
+
         assert.deepEqual(dailySeries([], '2027-03-03', '2027-03-01'), []);
         // Cruza un fin de mes, y la serie no pasa de un año.
         assert.equal(dailySeries([], '2027-02-27', '2027-03-02').length, 4);

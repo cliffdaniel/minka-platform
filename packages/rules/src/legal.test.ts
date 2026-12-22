@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
-    LEGAL_VERSION,
-    PENDING_LEGAL_DATA,
     checkComplaint,
     companyFromEnv,
     companyText,
     complaintCode,
     complaintErrorMessages,
+    LEGAL_VERSION,
     legalConsentProblem,
     missingCompanyEnv,
     needsLegalAcceptance,
+    PENDING_LEGAL_DATA,
 } from './legal';
 import type { ComplaintInput } from './legal';
 
@@ -53,17 +54,20 @@ describe('company data', () => {
             RUNKAY_COMPANY_LEGAL_NAME: ' Runkay S.A.C. ',
             RUNKAY_COMPANY_RUC: '',
         });
+
         assert.deepEqual(company, {
             legalName: 'Runkay S.A.C.',
             ruc: null,
             address: null,
             privacyEmail: null,
         });
+
         assert.deepEqual(missingCompanyEnv(company), [
             'RUNKAY_COMPANY_RUC',
             'RUNKAY_COMPANY_ADDRESS',
             'RUNKAY_PRIVACY_EMAIL',
         ]);
+
         assert.equal(companyText(company.ruc), PENDING_LEGAL_DATA);
         assert.equal(companyText(company.legalName), 'Runkay S.A.C.');
     });
@@ -72,6 +76,7 @@ describe('company data', () => {
 describe('complaints book', () => {
     it('normalizes a valid complaint', () => {
         const { errors, values } = checkComplaint(complaint);
+
         assert.deepEqual(errors, {});
         assert.equal(values.fullName, 'Ana Quispe');
         assert.equal(values.email, 'ana@correo.pe');
@@ -83,10 +88,12 @@ describe('complaints book', () => {
 
     it('leaves the amount optional and refuses a malformed one', () => {
         assert.equal(checkComplaint({ ...complaint, amount: '' }).values.amount, null);
+
         assert.equal(
             checkComplaint({ ...complaint, amount: '-3' }).errors.amount,
             complaintErrorMessages.amount,
         );
+
         assert.equal(
             checkComplaint({ ...complaint, amount: '1.999' }).errors.amount,
             complaintErrorMessages.amount,
@@ -108,11 +115,13 @@ describe('complaints book', () => {
             checkComplaint({ ...complaint, minor: '1' }).errors.guardianName,
             complaintErrorMessages.guardianName,
         );
+
         const { errors, values } = checkComplaint({
             ...complaint,
             minor: '1',
             guardianName: 'Luis Quispe',
         });
+
         assert.deepEqual(errors, {});
         assert.equal(values.guardianName, 'Luis Quispe');
     });
@@ -121,7 +130,9 @@ describe('complaints book', () => {
         const empty = Object.fromEntries(
             Object.keys(complaint).map((key) => [key, '']),
         ) as unknown as ComplaintInput;
+
         const { errors } = checkComplaint(empty);
+
         assert.deepEqual(Object.keys(errors).sort(), [
             'address',
             'detail',

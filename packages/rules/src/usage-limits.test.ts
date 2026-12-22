@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import { phoneSignInMessages } from './phone-sign-in';
 import {
     costLabel,
@@ -30,10 +31,12 @@ describe('phone code daily limit', () => {
         assert.equal(phoneCodeDailyLimit({ RUNKAY_PHONE_CODE_DAILY_LIMIT: '50' }), 50);
         assert.equal(phoneCodeDailyLimit({ RUNKAY_PHONE_CODE_DAILY_LIMIT: '0' }), 300);
         assert.equal(phoneCodeDailyLimit({ RUNKAY_PHONE_CODE_DAILY_LIMIT: 'mil' }), 300);
+
         assert.equal(
             positiveIntegerProblem('RUNKAY_PHONE_CODE_DAILY_LIMIT', '-3')?.includes('entero'),
             true,
         );
+
         assert.equal(positiveIntegerProblem('RUNKAY_PHONE_CODE_DAILY_LIMIT', undefined), null);
     });
 
@@ -48,7 +51,9 @@ describe('phone code daily limit', () => {
             phoneSignInMessages.daily_limit,
             'Por hoy no podemos enviar más códigos; entra con tu correo o con Google.',
         );
+
         const alert = phoneCodeLimitAlert(300, '2026-12-17');
+
         assert.match(alert.body, /300 códigos/);
         assert.match(alert.body, /RUNKAY_PHONE_CODE_DAILY_LIMIT/);
     });
@@ -67,6 +72,7 @@ describe('estimated cost', () => {
         assert.equal(phoneCodeCostPen({ RUNKAY_PHONE_CODE_COST_PEN: '0.12' }), 0.12);
         assert.equal(phoneCodeCostPen({ RUNKAY_PHONE_CODE_COST_PEN: '0,08' }), 0.08);
         assert.equal(phoneCodeCostPen({ RUNKAY_PHONE_CODE_COST_PEN: 'diez' }), 0.1);
+
         assert.equal(
             unitCostProblem('RUNKAY_PHONE_CODE_COST_PEN', 'diez')?.includes(
                 'RUNKAY_PHONE_CODE_COST_PEN',
@@ -91,6 +97,7 @@ describe('selfie search monthly image limit', () => {
         assert.equal(faceImageMonthlyLimit({ RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: '20000' }), 20000);
         assert.equal(faceImageMonthlyLimit({ RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: '0' }), 5000);
         assert.equal(faceImageMonthlyLimit({ RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: 'mucho' }), 5000);
+
         assert.equal(
             positiveIntegerProblem('RUNKAY_FACE_MONTHLY_IMAGE_LIMIT', '-1'),
             'RUNKAY_FACE_MONTHLY_IMAGE_LIMIT: debe ser un número entero mayor que cero.',
@@ -122,9 +129,11 @@ describe('selfie search monthly image limit', () => {
 
     it('keys each warning by month so it goes out once a month', () => {
         const warning = faceImageLimitAlert(80, 5000, '2026-12');
+
         assert.equal(warning.key, 'face-images-80:2026-12');
         assert.match(warning.body, /4000 de las 5000 imágenes/);
         const limit = faceImageLimitAlert(100, 5000, '2027-01');
+
         assert.equal(limit.key, 'face-images-limit:2027-01');
         assert.match(limit.body, /búsqueda por dorsal siguen igual/);
     });

@@ -39,7 +39,7 @@ export const anchorsOf = (text: string): Set<string> => {
     const prose = text.replaceAll(FENCE, '');
 
     for (const match of prose.matchAll(HEADING)) {
-        const slug = headingSlug(match[1] ?? '');
+        const slug = headingSlug(match[1]);
         const count = seen.get(slug) ?? 0;
 
         anchors.add(count === 0 ? slug : `${slug}-${String(count)}`);
@@ -47,7 +47,7 @@ export const anchorsOf = (text: string): Set<string> => {
     }
 
     for (const match of prose.matchAll(HTML_ANCHOR)) {
-        anchors.add(match[1] ?? '');
+        anchors.add(match[1]);
     }
 
     return anchors;
@@ -56,8 +56,9 @@ export const anchorsOf = (text: string): Set<string> => {
 /** The relative link targets of a Markdown text, without code blocks or inline code. */
 export const relativeLinks = (text: string): string[] => {
     const prose = text.replaceAll(FENCE, '').replaceAll(INLINE_CODE, '');
+
     const targets = [...prose.matchAll(INLINE_LINK), ...prose.matchAll(REFERENCE_LINK)].map(
-        (match) => match[1] ?? '',
+        (match) => match[1],
     );
 
     return targets.filter((target) => target !== '' && !isExternal(target));
@@ -83,8 +84,9 @@ const brokenLinks = (file: string): string[] => {
     const text = readFileSync(join(ROOT, file), 'utf8');
 
     return relativeLinks(text).flatMap((target) => {
-        const [rawPath = '', rawAnchor] = target.split('#');
-        const path = decodeURIComponent(rawPath);
+        const parts = target.split('#');
+        const path = decodeURIComponent(parts[0]);
+
         const resolved =
             path === '' ? join(ROOT, file) : normalize(join(ROOT, dirname(file), path));
 
@@ -92,7 +94,8 @@ const brokenLinks = (file: string): string[] => {
             return [`${file}: ${target}`];
         }
 
-        const anchor = rawAnchor === undefined ? '' : decodeURIComponent(rawAnchor);
+        // `at` is `undefined` when the target has no `#`.
+        const anchor = decodeURIComponent(parts.at(1) ?? '');
         const checksAnchor = anchor !== '' && resolved.endsWith('.md');
 
         return checksAnchor && !anchorsOfFile(resolved).has(anchor) ? [`${file}: ${target}`] : [];

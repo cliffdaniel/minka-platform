@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     adultSelfieNotice,
     adultSelfiePanelMessage,
@@ -8,11 +9,11 @@ import {
     DEFAULT_FACE_RETENTION_DAYS,
     FACE_SEARCH_CONSENT_VERSION,
     faceDataDeleteAt,
+    faceImagesPerPhoto,
     faceSearchConsentProblem,
     faceSearchPanelMessages,
     faceSearchSettingProblems,
     faceSearchSettings,
-    faceImagesPerPhoto,
     faceSearchStatus,
     isAdultFace,
     modalitiesIncludeMinors,
@@ -27,7 +28,9 @@ describe('face search settings', () => {
             maxResults: 50,
             adultMinAge: 21,
         });
+
         assert.equal(faceSearchSettings({ RUNKAY_ADULT_SELFIE_MIN_AGE: '25' }).adultMinAge, 25);
+
         assert.equal(
             faceSearchSettings({
                 RUNKAY_FACE_RETENTION_DAYS: '30',
@@ -35,6 +38,7 @@ describe('face search settings', () => {
             }).retentionDays,
             30,
         );
+
         assert.equal(faceSearchSettings({ RUNKAY_FACE_MATCH_THRESHOLD: '95.5' }).threshold, 95.5);
     });
 
@@ -44,7 +48,9 @@ describe('face search settings', () => {
             RUNKAY_FACE_MATCH_THRESHOLD: '50',
             RUNKAY_FACE_SEARCH_HOURLY_LIMIT: '2.5',
         };
+
         assert.equal(faceSearchSettings(env).retentionDays, DEFAULT_FACE_RETENTION_DAYS);
+
         assert.deepEqual(
             faceSearchSettingProblems(env).map((line) => line.split(':')[0]),
             [
@@ -53,12 +59,14 @@ describe('face search settings', () => {
                 'RUNKAY_FACE_MATCH_THRESHOLD',
             ],
         );
+
         assert.deepEqual(faceSearchSettingProblems({}), []);
     });
 
     it('accepts an adult selfie minimum age only as a whole number from 18 to 99', () => {
         for (const raw of ['17', '100', '20.5', 'veinte']) {
             assert.equal(faceSearchSettings({ RUNKAY_ADULT_SELFIE_MIN_AGE: raw }).adultMinAge, 21);
+
             assert.deepEqual(
                 faceSearchSettingProblems({ RUNKAY_ADULT_SELFIE_MIN_AGE: raw }).map(
                     (line) => line.split(':')[0],
@@ -66,6 +74,7 @@ describe('face search settings', () => {
                 ['RUNKAY_ADULT_SELFIE_MIN_AGE'],
             );
         }
+
         assert.equal(faceSearchSettings({ RUNKAY_ADULT_SELFIE_MIN_AGE: '18' }).adultMinAge, 18);
     });
 });
@@ -99,6 +108,7 @@ describe('face search status', () => {
         { date: '2027-03-01T12:00:00Z', endDate: '2027-03-01T18:00:00Z' },
         90,
     );
+
     const base = {
         enabled: true,
         minors: false,
@@ -109,16 +119,20 @@ describe('face search status', () => {
 
     it('counts the retention from the end of the event', () => {
         assert.equal(deleteAt.toISOString(), '2027-05-30T18:00:00.000Z');
+
         assert.equal(
             faceDataDeleteAt({ date: '2027-03-01T12:00:00Z' }, 1).toISOString(),
             '2027-03-02T12:00:00.000Z',
         );
+
         const lastModality = {
             date: '2027-03-01T12:00:00Z',
             endDate: null,
             modalities: [{ date: '2027-03-05T07:00:00Z', endDate: null }],
         };
+
         assert.equal(faceDataDeleteAt(lastModality, 1).toISOString(), '2027-03-06T07:00:00.000Z');
+
         assert.equal(
             faceDataDeleteAt({ date: '2027-03-01T12:00:00Z', endDate: '' }, 1).toISOString(),
             '2027-03-02T12:00:00.000Z',
@@ -137,18 +151,22 @@ describe('face search status', () => {
     it('lets an event with minors on only for an adult-only album', () => {
         assert.equal(faceSearchStatus({ ...base, minors: true, adultsOnly: true }), 'on');
         assert.equal(faceSearchStatus({ ...base, minors: true, adultsOnly: false }), 'minors');
+
         assert.equal(
             faceSearchStatus({ ...base, minors: true, adultsOnly: true, enabled: false }),
             'off',
         );
+
         assert.equal(
             faceSearchStatus({ ...base, minors: true, adultsOnly: true, now: deleteAt }),
             'expired',
         );
+
         assert.equal(
             faceSearchStatus({ ...base, minors: true, adultsOnly: true, providerReady: false }),
             'unavailable',
         );
+
         assert.equal(faceSearchStatus({ ...base, adultsOnly: true }), 'on');
     });
 
@@ -206,14 +224,17 @@ describe('minors', () => {
 
     it('trusts the organizer checkbox or the category text', () => {
         assert.equal(modalitiesIncludeMinors([{ categories: ['General'] }]), false);
+
         assert.equal(
             modalitiesIncludeMinors([{ categories: ['General'], includesMinors: true }]),
             true,
         );
+
         assert.equal(
             modalitiesIncludeMinors([{ categories: ['General'] }, { categories: ['Juvenil'] }]),
             true,
         );
+
         assert.equal(modalitiesIncludeMinors([{ name: 'Carrera kids', categories: [] }]), true);
         assert.equal(modalitiesIncludeMinors([]), false);
     });
@@ -238,6 +259,7 @@ describe('photo removal requests', () => {
                 values: { email: 'ana@example.com', reason: 'Soy yo y no quiero que se publique.' },
             },
         );
+
         assert.deepEqual(Object.keys(checkPhotoRemoval({ email: 'x', reason: 'corto' }).errors), [
             'email',
             'reason',

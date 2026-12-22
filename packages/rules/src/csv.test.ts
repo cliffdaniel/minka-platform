@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
 
 describe('csv', () => {
@@ -15,6 +16,7 @@ describe('csv', () => {
             '40000001',
             '10K',
         ]);
+
         assert.deepEqual(splitCsvLine('"Club ""Los Andes""",,7', ','), [
             'Club "Los Andes"',
             '',
