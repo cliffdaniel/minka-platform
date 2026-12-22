@@ -6,16 +6,16 @@ The agent does not create accounts or accept terms. You create each account belo
 
 Prices are list prices as we understand them in December 2026. They change: check each provider's pricing page before you pay.
 
-| # | Service | Plan | Monthly cost for the beta | Blocks |
-| --- | --- | --- | --- | --- |
-| 1 | Vercel (web) | Hobby | US$ 0 | B, I |
-| 2 | Render (API) | Web service, Standard during the photo import, then Starter | US$ 25, then US$ 7 | B, C, D, I |
-| 3 | Neon (database) | Free | US$ 0 | B, C, D, F, I |
-| 4 | Cloudflare R2 (files and photos) | Pay as you go, 10 GB free | about US$ 1 for 4 events | D, I |
-| 5 | Gmail (email) | A new Gmail account with an app password | US$ 0 | I |
-| 6 | Meta WhatsApp Cloud API | Test number | US$ 0 | G, I |
-| 7 | AWS Rekognition (bibs; selfie only if decision B1 allows it) | Pay per image, with new-account credits | about US$ 1 per 1000 photos, capped at 5000 images a month | D |
-| 8 | Your files | — | — | C, D, F |
+| #   | Service                                                      | Plan                                                        | Monthly cost for the beta                                  | Blocks        |
+| --- | ------------------------------------------------------------ | ----------------------------------------------------------- | ---------------------------------------------------------- | ------------- |
+| 1   | Vercel (web)                                                 | Hobby                                                       | US$ 0                                                      | B, I          |
+| 2   | Render (API)                                                 | Web service, Standard during the photo import, then Starter | US$ 25, then US$ 7                                         | B, C, D, I    |
+| 3   | Neon (database)                                              | Free                                                        | US$ 0                                                      | B, C, D, F, I |
+| 4   | Cloudflare R2 (files and photos)                             | Pay as you go, 10 GB free                                   | about US$ 1 for 4 events                                   | D, I          |
+| 5   | Gmail (email)                                                | A new Gmail account with an app password                    | US$ 0                                                      | I             |
+| 6   | Meta WhatsApp Cloud API                                      | Test number                                                 | US$ 0                                                      | G, I          |
+| 7   | AWS Rekognition (bibs; selfie only if decision B1 allows it) | Pay per image, with new-account credits                     | about US$ 1 per 1000 photos, capped at 5000 images a month | D             |
+| 8   | Your files                                                   | —                                                           | —                                                          | C, D, F       |
 
 ## 1. Vercel (web)
 
@@ -41,7 +41,7 @@ Prices are list prices as we understand them in December 2026. They change: chec
 
 ## 4. Cloudflare R2 (files and photos)
 
-- **Create:** a Cloudflare account, enable R2 (it asks for a card even on the free tier), a **private** bucket `runkay-beta` (no public access, no custom domain), and an **R2 API token** with *Object Read & Write* on that bucket only.
+- **Create:** a Cloudflare account, enable R2 (it asks for a card even on the free tier), a **private** bucket `runkay-beta` (no public access, no custom domain), and an **R2 API token** with _Object Read & Write_ on that bucket only.
 - **Size:** each photo keeps its original (about 7 MB) plus preview and thumbnail (about 0.25 MB). For 4 events of about 2000 photos each that is about **58 GB**: about US$ 0.75 a month above the 10 GB free tier (US$ 0.015 per GB-month). R2 charges nothing for downloads.
 - **Hand over in `.env.beta`:** `S3_ENDPOINT` (`https://<account id>.r2.cloudflarestorage.com`), `S3_BUCKET` (the bucket's name, e.g. `runkay-beta`), `S3_REGION=auto`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. `S3_FORCE_PATH_STYLE=true`.
 
@@ -55,9 +55,9 @@ Prices are list prices as we understand them in December 2026. They change: chec
 
 ## 6. Meta WhatsApp Cloud API (test number)
 
-- **Create:** a Meta developer account, an app of type *Business* with the **WhatsApp** product. Meta gives a **test phone number** for free.
+- **Create:** a Meta developer account, an app of type _Business_ with the **WhatsApp** product. Meta gives a **test phone number** for free.
 - **Recipients:** add and verify up to **5 recipient numbers** (yours and the demo phones) in WhatsApp → API Setup.
-- **Templates:** submit the templates in [whatsapp-templates.md](whatsapp-templates.md) (category *Utility*, language Spanish) and the sign-in code template (category *Authentication*, see [docs/operations/deployment.md](deployment.md#whatsapp-with-meta-owner-steps)). Wait until each one is *Approved*.
+- **Templates:** submit the templates in [whatsapp-templates.md](whatsapp-templates.md) (category _Utility_, language Spanish) and the sign-in code template (category _Authentication_, see [docs/operations/deployment.md](deployment.md#whatsapp-with-meta-owner-steps)). Wait until each one is _Approved_.
 - **Token:** the temporary token from API Setup lasts 24 hours. For the demo create a **system user** token without expiry (Business settings → System users) with `whatsapp_business_messaging`.
 - **Cost:** the test number is free for its verified recipients. The verified business and our own number come later (see `/cobros-firmas`).
 - **Hand over in `.env.beta`:** `RUNKAY_META_WA_TOKEN`, `RUNKAY_META_WA_PHONE_NUMBER_ID`, `RUNKAY_META_WA_TEMPLATE` (the sign-in code template name), and the verified recipient numbers in `BETA_WHATSAPP_TEST_NUMBERS` (comma separated, `+51…`).
@@ -86,11 +86,11 @@ The agent generates these with `openssl rand -hex 32` when it sets up Render and
 
 ## What happens with each missing value
 
-| Missing | What the agent does |
-| --- | --- |
-| Vercel, Render or Neon | Builds and tests everything locally; no beta URL and no promotion |
-| R2 | The API cannot keep photos on Render's disk across deploys: no photo import online |
-| Gmail | Email stays in the log locally; the smoke test step for email stays open |
-| Meta | Sign-in by phone shows «Pronto podrás entrar con tu celular»; notices are tested with fakes only |
-| Rekognition | Bibs are not read automatically: the photographer types them |
-| Photos | The galleries stay empty; the README explains the layout |
+| Missing                | What the agent does                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| Vercel, Render or Neon | Builds and tests everything locally; no beta URL and no promotion                                |
+| R2                     | The API cannot keep photos on Render's disk across deploys: no photo import online               |
+| Gmail                  | Email stays in the log locally; the smoke test step for email stays open                         |
+| Meta                   | Sign-in by phone shows «Pronto podrás entrar con tu celular»; notices are tested with fakes only |
+| Rekognition            | Bibs are not read automatically: the photographer types them                                     |
+| Photos                 | The galleries stay empty; the README explains the layout                                         |

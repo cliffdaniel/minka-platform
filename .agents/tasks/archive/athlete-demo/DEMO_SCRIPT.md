@@ -23,10 +23,10 @@ The web runs with `next dev` because the compiled version marks the session cook
 
 1. The phone and the computer on the **same Wi-Fi network** (without «client isolation», which guest networks often have).
 2. The command prints the address for the phone, for example `http://192.168.1.20:3000`. If you have to find the IP by hand:
-   - **Linux:** `hostname -I` (the first one of the form `192.168…` or `10…`).
-   - **macOS:** `ipconfig getifaddr en0` (Wi-Fi).
-   - **Windows:** `ipconfig` → «Adaptador de LAN inalámbrica Wi-Fi» → «Dirección IPv4».
-   - If the detected one is not the right one (VPN, several networks): `RUNKAY_DEMO_HOST=192.168.1.20 npm run demo`.
+    - **Linux:** `hostname -I` (the first one of the form `192.168…` or `10…`).
+    - **macOS:** `ipconfig getifaddr en0` (Wi-Fi).
+    - **Windows:** `ipconfig` → «Adaptador de LAN inalámbrica Wi-Fi» → «Dirección IPv4».
+    - If the detected one is not the right one (VPN, several networks): `RUNKAY_DEMO_HOST=192.168.1.20 npm run demo`.
 3. The firewall must let ports 3000 (web) and 4000 (API) through: Windows and macOS ask the first time whether to let Node accept connections (answer «Permitir» on private networks); on Linux with `ufw`: `sudo ufw allow 3000,4000/tcp`.
 4. If the phone does not load it, first try `http://<IP>:4000/api/health` in its browser: if it does not respond, it is the network or the firewall.
 
@@ -36,15 +36,15 @@ No hosting and no tunnels: showing it outside the local network would need a tun
 
 They all use the **same password**, which the command prints at the end (it is generated once and kept in `.demo/secrets.json`, outside Git; or fixed with `RUNKAY_SEED_PASSWORD`). The data is fictitious.
 
-| Account | E-mail | What it has |
-| --- | --- | --- |
-| Athlete | `lucia.quispe@runkay.test` | Lucía Quispe, 29, Arequipa, running and swimming. Complete profile with health data (consent in force) and a public passport. Registered and confirmed in the Trail Misti Vertical (bib 08), with a pending payment in the 5K of Corre en Familia, and in the Media Maratón del Sur (past, bib 215, kit delivered). She has two saved events. |
-| Guardian | `carlos.mendoza@runkay.test` | Carlos Mendoza, 42, Lima, cycling. In charge of **Mateo (9)**, **Valeria (15, penicillin allergy with consent)** and **Diego, who has already turned 18** (no account of his own yet). History: Media Maratón del Sur (10K, kit delivered) and Rodada Familiar Costa Verde with Valeria. He is **not** registered in Corre en Familia: the family registers live (step 4). |
-| Transfers a spot | `jorge.deportista@runkay.test` | Jorge Huamán, Cusco. Registered and confirmed in the Caminata Ecológica Sacsayhuamán (free), which allows transferring the spot (step 13). |
-| Half-complete profile | `rosa.huaman@runkay.test` | Rosa Huamán, 52, Cusco, walks and trail. No document, phone or emergency contact, and has not gone through the wizard. |
-| Organizer | `organizador.demo@runkay.test` | Martín Rojas, «Corre Perú Eventos», with Yape. Organizes the six demo events. |
-| Photographer | `fotografo.demo@runkay.test` | «Estudio Sur Fotografía», with a published album from the Media Maratón del Sur (demo images, no people) and a paid purchase by Lucía. |
-| Super administrator | `admin@runkay.test` | Password from `RUNKAY_ADMIN_PASSWORD` (from `.env.runkay-demo` if it exists; otherwise generated in `.demo/secrets.json`). The command prints it. |
+| Account               | E-mail                         | What it has                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Athlete               | `lucia.quispe@runkay.test`     | Lucía Quispe, 29, Arequipa, running and swimming. Complete profile with health data (consent in force) and a public passport. Registered and confirmed in the Trail Misti Vertical (bib 08), with a pending payment in the 5K of Corre en Familia, and in the Media Maratón del Sur (past, bib 215, kit delivered). She has two saved events.                              |
+| Guardian              | `carlos.mendoza@runkay.test`   | Carlos Mendoza, 42, Lima, cycling. In charge of **Mateo (9)**, **Valeria (15, penicillin allergy with consent)** and **Diego, who has already turned 18** (no account of his own yet). History: Media Maratón del Sur (10K, kit delivered) and Rodada Familiar Costa Verde with Valeria. He is **not** registered in Corre en Familia: the family registers live (step 4). |
+| Transfers a spot      | `jorge.deportista@runkay.test` | Jorge Huamán, Cusco. Registered and confirmed in the Caminata Ecológica Sacsayhuamán (free), which allows transferring the spot (step 13).                                                                                                                                                                                                                                 |
+| Half-complete profile | `rosa.huaman@runkay.test`      | Rosa Huamán, 52, Cusco, walks and trail. No document, phone or emergency contact, and has not gone through the wizard.                                                                                                                                                                                                                                                     |
+| Organizer             | `organizador.demo@runkay.test` | Martín Rojas, «Corre Perú Eventos», with Yape. Organizes the six demo events.                                                                                                                                                                                                                                                                                              |
+| Photographer          | `fotografo.demo@runkay.test`   | «Estudio Sur Fotografía», with a published album from the Media Maratón del Sur (demo images, no people) and a paid purchase by Lucía.                                                                                                                                                                                                                                     |
+| Super administrator   | `admin@runkay.test`            | Password from `RUNKAY_ADMIN_PASSWORD` (from `.env.runkay-demo` if it exists; otherwise generated in `.demo/secrets.json`). The command prints it.                                                                                                                                                                                                                          |
 
 Events of the demo organizer (dates relative to the day the seed runs):
 

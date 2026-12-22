@@ -17,19 +17,23 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 ## 1. Para que lo revise un abogado
 
 ### Términos de compra de fotos (Bloque E2)
+
 - [ ] Borrador en [terminos-compra-fotos.md](photo-purchase-terms.md) y en `/terminos-de-compra-de-fotos` (versión `PHOTO_PURCHASE_TERMS_VERSION`). Revisar el alcance de «uso personal», devoluciones de contenido digital, si Runkay vende o intermedia y quién emite el comprobante. Medios de pago y devoluciones siguen «POR COMPLETAR».
 
 ### Búsqueda por selfie y pedidos de retiro (Bloque E3)
+
 - [ ] Borrador en [busqueda-por-selfie.md](selfie-search.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/operations/deployment.md](../operations/deployment.md#selfie-search-and-facial-data).
 - [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `RUNKAY_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
 
 ### Documentos firmados (cobros-firmas, bloque D, 2026-12-17)
+
 - [ ] Borrador en [documentos-firmados.md](signed-documents.md), **pendiente de revisión legal**: finalidad, quién firma (adulto o apoderado de un menor), evidencia de la hoja de firmas, versiones, quién ve cada PDF, verificación pública con iniciales y la propuesta de conservación (hoy no se borra nada). Los textos de la plataforma dicen siempre «firma electrónica», nunca «firma digital».
 - [ ] Revisar si la evidencia (código de un solo uso por correo o WhatsApp, IP, dispositivo, huellas SHA-256) basta frente a la Ley 27269 y su reglamento y al Código Civil (artículos 141 y 141-A).
 - [ ] Decidir el plazo de conservación (propuesta: 2 años después del evento, o 10) y si al vencer se dejan solo la huella y el código.
 - [ ] `LEGAL_VERSION` **no se subió** con este bloque: los términos y la privacidad vigentes no cambiaron de texto (subirla obligaría a todas las cuentas, también las de la demo del 19, a aceptar otra vez). Cuando el abogado apruebe el texto, se agrega a `/privacidad` y se sube la versión con la fecha.
 
 ### Demo del deportista: perfil, menores a cargo, salud y pagos por Yape (2026-12-16, versión `2026-12-16`)
+
 - [ ] **Menores sin cuenta propia (menos de 18 años):** el apoderado los agrega con una declaración versionada (`GUARDIAN_CONSENT_VERSION`, texto en `guardianDeclarationText` de `packages/rules/src/athletes.ts`). Revisar si una declaración con casilla basta como acreditación de patria potestad o tutela, sobre todo para menores de 14 años, y qué hacer si dos apoderados no están de acuerdo.
 - [ ] **Varios apoderados:** el principal invita a otro por correo y puede quitarlo. Revisar si el segundo apoderado debe dar su propia declaración (hoy sí la da al aceptar) y si el principal puede quitar a otro padre o madre sin más.
 - [ ] **Autorización de participación por evento** (`PARTICIPATION_AUTHORIZATION_VERSION`, `participationAuthorizationText`): texto genérico de Runkay o el del organizador (`guardianAuthorizationText` del evento). Revisar el contenido mínimo (riesgos, aptitud física, uso de imagen) y quién responde por él.
@@ -43,6 +47,7 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 - [ ] **Fotos compradas en el pasaporte:** se muestran en el pasaporte de la persona cuyo dorsal aparece, solo a la cuenta que las compró (también las de un menor, a su apoderado comprador). Revisar si hace falta avisar a la persona fotografiada.
 
 ### Términos y condiciones
+
 - [ ] Que el rol de Runkay quede bien descrito: intermediario entre deportistas y organizadores, que no organiza eventos ni cobra. Revisar si esa descripción basta para limitar la responsabilidad de Runkay frente a un evento que falla, cambia o se cancela.
 - [ ] Límites de responsabilidad y disponibilidad del servicio en beta (sección 8, hoy «POR COMPLETAR»).
 - [ ] Inscripciones hechas por otra persona y **personas menores de edad**: desde la versión `2026-12-16` los menores se inscriben desde «Personas a mi cargo» (ver la sección de la demo del deportista). El formulario antiguo, en el que una cuenta adulta escribía los datos de cualquier participante, dejó de usarse en la web.
@@ -52,6 +57,7 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 - [ ] Cómo se avisan los cambios de los términos (hoy: nueva versión con fecha y aceptación obligatoria antes de usar el panel web o al inscribirse).
 
 ### Política de privacidad
+
 - [ ] Base legal de cada uso (consentimiento, ejecución del servicio, obligación legal) y si el texto la debe nombrar.
 - [ ] **Plazos de conservación** de cuentas, inscripciones de eventos pasados, reclamos e historial del perfil del organizador (hoy no hay borrado automático; el texto lo dice).
 - [ ] Procedimiento y plazos para los derechos de acceso, rectificación, cancelación y oposición (hoy por correo, atendidos a mano; la plataforma no tiene botón para borrar la cuenta).
@@ -62,6 +68,7 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 - [ ] Fotos: son fotos de eventos con permiso del autor; las de los fotógrafos registrados se venden con sus propios términos. La búsqueda por selfie (Bloque E3) usa reconocimiento facial: ver la sección de arriba antes de encenderla.
 
 ### Libro de Reclamaciones
+
 - [ ] Que los campos de la hoja virtual y los datos del proveedor sean los que pide la norma vigente del Libro de Reclamaciones.
 - [ ] Plazo de respuesta que debe cumplir Runkay y cómo se registra la respuesta (hoy la respuesta se envía por correo fuera de la plataforma; el panel solo lista las hojas).
 - [ ] Cuánto tiempo se conservan las hojas y si hay que reportarlas a alguna autoridad.
@@ -83,14 +90,14 @@ Ninguno está hecho. Cada uno es un pendiente del dueño.
 
 ## 3. Qué hace hoy el producto (para quien revise)
 
-| Tema | Comportamiento actual |
-| --- | --- |
-| Contraseñas | Guardadas con bcrypt (no reversibles). |
-| Enlaces de activación y de cambio de contraseña | Guardados solo como huella (sha256); vencen a los 7 días y a la hora. |
-| Sesiones | Cookie HttpOnly `runkay_session`, 7 días. |
-| Cifrado de la base en reposo | No lo hace la aplicación. Depende del hosting que se elija. |
-| Conexión cifrada (HTTPS) | Depende del despliegue; la app móvil exige HTTPS fuera de desarrollo. |
-| Quién ve una inscripción | La persona inscrita, el organizador de ese evento y el super administrador. |
-| Analítica y publicidad | No hay. Solo cookies necesarias. |
-| Borrado de cuenta | No existe en la plataforma; se atiende a mano. |
-| Registro de la aceptación | Tabla `legal_acceptances`: cuenta, versión, contexto, inscripción y fecha. |
+| Tema                                            | Comportamiento actual                                                       |
+| ----------------------------------------------- | --------------------------------------------------------------------------- |
+| Contraseñas                                     | Guardadas con bcrypt (no reversibles).                                      |
+| Enlaces de activación y de cambio de contraseña | Guardados solo como huella (sha256); vencen a los 7 días y a la hora.       |
+| Sesiones                                        | Cookie HttpOnly `runkay_session`, 7 días.                                   |
+| Cifrado de la base en reposo                    | No lo hace la aplicación. Depende del hosting que se elija.                 |
+| Conexión cifrada (HTTPS)                        | Depende del despliegue; la app móvil exige HTTPS fuera de desarrollo.       |
+| Quién ve una inscripción                        | La persona inscrita, el organizador de ese evento y el super administrador. |
+| Analítica y publicidad                          | No hay. Solo cookies necesarias.                                            |
+| Borrado de cuenta                               | No existe en la plataforma; se atiende a mano.                              |
+| Registro de la aceptación                       | Tabla `legal_acceptances`: cuenta, versión, contexto, inscripción y fecha.  |

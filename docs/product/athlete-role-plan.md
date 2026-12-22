@@ -1,6 +1,7 @@
 # Plan: rename the `runner` role to `athlete`
 
 Status: **approved and implemented on 2026-11-29, on the `rol-athlete` branches**. The choices were:
+
 - path A, expand and contract;
 - the pre-sync step;
 - also renaming the stories and the `RUNKAY_RUNNER_*` variables.
@@ -11,59 +12,63 @@ Since Phase 1 the interface already shows «Deportista». This plan changes the 
 
 ## 1. What changes and what does not
 
-| Changes | Does not change |
-| --- | --- |
-| Value of the PostgreSQL enum `users_role_enum`: `runner` becomes `athlete` | The ids, emails, passwords and sessions of the accounts |
-| `UserRole.RUNNER = 'runner'` becomes `UserRole.ATHLETE = 'athlete'` (backend), and the `UserRole` type in web and mobile | The visible texts: they already say «Deportista» |
-| The `role` value in API responses (`/auth/*`, `/dashboard`, `/users`) and the Swagger enum | The API routes and the shape of the responses |
-| The e2e test variables `RUNKAY_RUNNER_*`, which become `RUNKAY_ATHLETE_*` | The proper names in the sample data, such as «Club Misti Runners» |
-| | The `AS runner` stages in the Dockerfiles: they are Docker stage names, not the role |
+| Changes                                                                                                                  | Does not change                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Value of the PostgreSQL enum `users_role_enum`: `runner` becomes `athlete`                                               | The ids, emails, passwords and sessions of the accounts                              |
+| `UserRole.RUNNER = 'runner'` becomes `UserRole.ATHLETE = 'athlete'` (backend), and the `UserRole` type in web and mobile | The visible texts: they already say «Deportista»                                     |
+| The `role` value in API responses (`/auth/*`, `/dashboard`, `/users`) and the Swagger enum                               | The API routes and the shape of the responses                                        |
+| The e2e test variables `RUNKAY_RUNNER_*`, which become `RUNKAY_ATHLETE_*`                                                | The proper names in the sample data, such as «Club Misti Runners»                    |
+|                                                                                                                          | The `AS runner` stages in the Dockerfiles: they are Docker stage names, not the role |
 
 Actual count of the identifier (excluding proper names and Docker stages): **11 files in backend, 19 in web and 18 in mobile**. The ~90 matches the prompt estimated included those false positives. `packages/rules` does not use the role.
 
 ## 2. Files affected per repository
 
 ### runkay-backend
+
 - **Domain and entity:**
-  - `src/modules/users/domain/user-role.ts`: `RUNNER` becomes `ATHLETE = 'athlete'`.
-  - `src/modules/users/domain/entities/user.entity.ts`: the enum's default value.
+    - `src/modules/users/domain/user-role.ts`: `RUNNER` becomes `ATHLETE = 'athlete'`.
+    - `src/modules/users/domain/entities/user.entity.ts`: the enum's default value.
 - **Sign-up:** `src/modules/auth/auth.service.ts`, which creates public accounts as athletes.
 - **Demo data:** `src/seed/demo-data.ts`.
 - **New migration:** `src/modules/users/infrastructure/migrations/rename-runner-role-to-athlete<timestamp>.ts`, registered in `src/shared/infrastructure/database.config.ts`.
 - **Startup with sync:** a pre-sync step (see 3.2), in `database.config.ts` or in the `TypeOrmModule` factory.
 - **Tests:**
-  - Unit: `auth.service.spec.ts`, `get-dashboard-stats.spec.ts`, `get-organizer-page.spec.ts` and `get-organizer-profile.spec.ts`.
-  - e2e: `test/app.e2e-spec.ts` and `test/roles.e2e-spec.ts`.
+    - Unit: `auth.service.spec.ts`, `get-dashboard-stats.spec.ts`, `get-organizer-page.spec.ts` and `get-organizer-profile.spec.ts`.
+    - e2e: `test/app.e2e-spec.ts` and `test/roles.e2e-spec.ts`.
 - **Documentation:** `README.md` (sign-up and role migration) and Swagger. Swagger updates itself, because it uses `enum: UserRole`.
 - **Unchanged:** `define-user-roles.migration.ts`. It is history and is not edited (see 3.3).
 
 ### runkay-web
+
 - **Types:** `src/domain/entities/index.ts` (`UserRole` and `Exclude<UserRole, 'runner'>` in the history).
 - **Role logic:**
-  - `src/presentation/components/Navigation/dashboard-routes.ts` (`dashboardRoles` and `canShowPublish`);
-  - `src/presentation/components/ui/Indicators.tsx` (`roles`);
-  - `src/presentation/components/Dashboard/DashboardView.tsx`;
-  - `app/(dashboard)/dashboard/eventos/page.tsx` and `eventos/nuevo/page.tsx`.
+    - `src/presentation/components/Navigation/dashboard-routes.ts` (`dashboardRoles` and `canShowPublish`);
+    - `src/presentation/components/ui/Indicators.tsx` (`roles`);
+    - `src/presentation/components/Dashboard/DashboardView.tsx`;
+    - `app/(dashboard)/dashboard/eventos/page.tsx` and `eventos/nuevo/page.tsx`.
 - **Tests and stories:**
-  - `ui.test.ts`, `list-filters.test.ts` and `tests/dashboard-navigation.spec.ts` (Playwright, with `RUNKAY_RUNNER_*`);
-  - `src/stories/fixtures/demo.ts` (`accounts.runner`);
-  - stories of `RoleBadge`, `AccountMenu`, `AppSidebar`, `AppTabBar`, `AppTopBar`, `DashboardShell`, `DashboardView` and `UsersTable`.
+    - `ui.test.ts`, `list-filters.test.ts` and `tests/dashboard-navigation.spec.ts` (Playwright, with `RUNKAY_RUNNER_*`);
+    - `src/stories/fixtures/demo.ts` (`accounts.runner`);
+    - stories of `RoleBadge`, `AccountMenu`, `AppSidebar`, `AppTabBar`, `AppTopBar`, `DashboardShell`, `DashboardView` and `UsersTable`.
 - **Documentation:** `README.md` (`RUNKAY_RUNNER_*`).
 
 ### runkay-mobile
+
 - **Tipos:** `src/domain/entities/index.ts`.
 - **Role logic:**
-  - `src/presentation/components/ui/RoleBadge/RoleBadge.tsx` (label and tone);
-  - `src/presentation/navigation/dashboard-routes.ts` and `DashboardNavigator.tsx`;
-  - `src/presentation/screens/DashboardScreen.tsx`;
-  - `src/presentation/components/Dashboard/DashboardHome.tsx`.
+    - `src/presentation/components/ui/RoleBadge/RoleBadge.tsx` (label and tone);
+    - `src/presentation/navigation/dashboard-routes.ts` and `DashboardNavigator.tsx`;
+    - `src/presentation/screens/DashboardScreen.tsx`;
+    - `src/presentation/components/Dashboard/DashboardHome.tsx`.
 - **Tests and stories:**
-  - `__tests__/App.test.tsx`, `dashboard-views.test.tsx` and `managed-organizer-profile.test.tsx`;
-  - `src/stories/fixtures/demo.ts`;
-  - stories of `RoleBadge`, `AccountMenu`, `AppDashboardLayout`, `AppSidebar`, `AppTabBar`, `AppTopBar`, `DashboardHome` and `UsersListView`.
+    - `__tests__/App.test.tsx`, `dashboard-views.test.tsx` and `managed-organizer-profile.test.tsx`;
+    - `src/stories/fixtures/demo.ts`;
+    - stories of `RoleBadge`, `AccountMenu`, `AppDashboardLayout`, `AppSidebar`, `AppTabBar`, `AppTopBar`, `DashboardHome` and `UsersListView`.
 - **Story renames (optional):** `RegisterRunner` and `Runner` would become `RegisterAthlete` and `Athlete`, in web and mobile.
 
 ### Platform (documentation)
+
 - `FEATURES.md` (roles table and «`runner` role»).
 - `docs/operations/dev-users.md`.
 - `docs/architecture/database.html` (values of `users.role`).
@@ -115,6 +120,7 @@ Alternative: document that each existing database must run once with `DB_SYNC=fa
 ### 3.3 The `define-user-roles` migration already uses `athlete`
 
 Its `down` creates a `users_role_previous` type with `athlete` (the old role) and converts with `ELSE 'athlete'`. **There is no conflict:**
+
 - That `down` reads `role::text` and everything that is not `super_admin` or `organizer` goes to `athlete` of the previous type. It works the same whether the column says `runner` or `athlete`.
 - Reverting the two migrations in order (`RenameRunnerRoleToAthlete.down` and then `DefineUserRoles.down`) leaves the database as it was before both.
 - There is no need to edit that migration, and it must not be edited: it already ran on existing databases.
@@ -123,9 +129,9 @@ Its `down` creates a `users_role_previous` type with `athlete` (the old role) an
 
 - **Existing accounts:** they keep their id, email, password, profile and events. Only the enum label changes.
 - **Active sessions:** they stay valid.
-  - The `auth_sessions` table does not store the role.
-  - `SessionGuard` reads the role from `users` on every request.
-  - Web stores only the token in the cookie, and mobile only the id and the token in the keychain. Both ask `/auth/me` when restoring the session.
+    - The `auth_sessions` table does not store the role.
+    - `SessionGuard` reads the role from `users` on every request.
+    - Web stores only the token in the cookie, and mobile only the id and the token in the keychain. Both ask `/auth/me` when restoring the session.
 - **Risk:** a client with the **previous** code would receive `athlete` and not recognize it: `dashboardRoles['athlete']` does not exist and the dashboard would fail. It affects an old deployed web and any installed mobile build. The app is not in the stores yet, so today the risk is limited to development builds.
 - **Profile history:** `organizer_profile_changes."editorRole"` is text, not the enum, and only stores `organizer` or `super_admin`, because only they can edit a profile. It needs no migration. Still, the migration should check that there are no rows with `runner`.
 
@@ -134,11 +140,13 @@ Its `down` creates a `users_role_previous` type with `athlete` (the old role) an
 The prompt asks for backend first and then web and mobile. With that order, between the backend deployment and the clients', the old web receives `athlete` and fails. There are two paths:
 
 **A. Expand and contract (recommended if there is any deployed environment or installed builds)**
+
 1. **Web and mobile tolerate both values.** `normalizeRole` is added to the API client, which converts `runner` into `athlete`, and the internal type becomes `athlete`. It is published in the submodules and then the reference in the platform.
 2. **Backend:** enum, migration, pre-sync step and Swagger. It is published in the submodule and then the reference. When it is deployed, the step 1 clients already understand the response.
 3. **Cleanup:** when no previous client is left, `normalizeRole` is removed.
 
 **B. Coordinated release (if there are no deployed environments yet)**
+
 1. Backend, web and mobile in a single platform deployment. The backend submodule is still published first, then web and mobile, and at the end a single reference in the platform.
 2. It is simpler, but a half-deployed environment fails until it finishes.
 

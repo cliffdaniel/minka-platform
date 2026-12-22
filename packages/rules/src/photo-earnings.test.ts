@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
     checkPayout,
     ledgerBalance,
@@ -14,7 +15,12 @@ import {
 describe('photo earnings', () => {
     it('adds the nets of the ledger without rounding errors', () => {
         const sale = photoOrderAmounts(10.1, 10);
-        assert.equal(ledgerBalance([{ net: sale.photographer }, { net: '0.2' }, { net: -0.3 }]), 8.99);
+
+        assert.equal(
+            ledgerBalance([{ net: sale.photographer }, { net: '0.2' }, { net: -0.3 }]),
+            8.99,
+        );
+
         assert.equal(ledgerBalance([]), 0);
         assert.equal(subtractSoles(0.3, 0.1), 0.2);
     });
@@ -40,24 +46,57 @@ describe('photo earnings', () => {
 describe('payouts', () => {
     // 9 de diciembre de 2026, 23:30 en Lima (ya es 10 en UTC).
     const now = new Date('2026-12-10T04:30:00Z');
-    const valid = { amount: '100.50', paidOn: '2026-12-09', reference: '  Transferencia   BCP 123 ' };
+
+    const valid = {
+        amount: '100.50',
+        paidOn: '2026-12-09',
+        reference: '  Transferencia   BCP 123 ',
+    };
 
     it('accepts a payout up to the balance and normalizes its values', () => {
         const result = checkPayout(valid, { balance: 100.5, now });
+
         assert.deepEqual(result.errors, {});
-        assert.deepEqual(result.values, { amount: 100.5, paidOn: '2026-12-09', reference: 'Transferencia BCP 123' });
+
+        assert.deepEqual(result.values, {
+            amount: 100.5,
+            paidOn: '2026-12-09',
+            reference: 'Transferencia BCP 123',
+        });
     });
 
     it('refuses more than the balance, an empty balance and invalid amounts', () => {
-        assert.equal(checkPayout(valid, { balance: 100.49, now }).errors.amount, payoutMessages.overBalance(100.49));
-        assert.equal(checkPayout(valid, { balance: 0, now }).errors.amount, payoutMessages.noBalance);
-        assert.equal(checkPayout({ ...valid, amount: '0' }, { balance: 50, now }).errors.amount, payoutMessages.amount);
+        assert.equal(
+            checkPayout(valid, { balance: 100.49, now }).errors.amount,
+            payoutMessages.overBalance(100.49),
+        );
+
+        assert.equal(
+            checkPayout(valid, { balance: 0, now }).errors.amount,
+            payoutMessages.noBalance,
+        );
+
+        assert.equal(
+            checkPayout({ ...valid, amount: '0' }, { balance: 50, now }).errors.amount,
+            payoutMessages.amount,
+        );
     });
 
     it('refuses a future day in Peru time, an impossible date and a short reference', () => {
-        assert.equal(checkPayout({ ...valid, paidOn: '2026-12-10' }, { balance: 200, now }).errors.paidOn, payoutMessages.paidOn);
-        assert.equal(checkPayout({ ...valid, paidOn: '2026-02-30' }, { balance: 200, now }).errors.paidOn, payoutMessages.paidOn);
-        assert.equal(checkPayout({ ...valid, reference: ' x ' }, { balance: 200, now }).errors.reference, payoutMessages.reference);
+        assert.equal(
+            checkPayout({ ...valid, paidOn: '2026-12-10' }, { balance: 200, now }).errors.paidOn,
+            payoutMessages.paidOn,
+        );
+
+        assert.equal(
+            checkPayout({ ...valid, paidOn: '2026-02-30' }, { balance: 200, now }).errors.paidOn,
+            payoutMessages.paidOn,
+        );
+
+        assert.equal(
+            checkPayout({ ...valid, reference: ' x ' }, { balance: 200, now }).errors.reference,
+            payoutMessages.reference,
+        );
     });
 
     it('stores the payout at noon in Peru, inside its day and month', () => {

@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import {
-    LEGAL_VERSION, PENDING_LEGAL_DATA, checkComplaint, companyFromEnv, companyText, complaintCode, complaintErrorMessages,
-    legalConsentProblem, missingCompanyEnv, needsLegalAcceptance,
+    checkComplaint,
+    companyFromEnv,
+    companyText,
+    complaintCode,
+    complaintErrorMessages,
+    LEGAL_VERSION,
+    legalConsentProblem,
+    missingCompanyEnv,
+    needsLegalAcceptance,
+    PENDING_LEGAL_DATA,
 } from './legal';
 import type { ComplaintInput } from './legal';
 
@@ -41,9 +50,24 @@ describe('legal consent', () => {
 
 describe('company data', () => {
     it('reads the company from the environment and lists what is missing', () => {
-        const company = companyFromEnv({ RUNKAY_COMPANY_LEGAL_NAME: ' Runkay S.A.C. ', RUNKAY_COMPANY_RUC: '' });
-        assert.deepEqual(company, { legalName: 'Runkay S.A.C.', ruc: null, address: null, privacyEmail: null });
-        assert.deepEqual(missingCompanyEnv(company), ['RUNKAY_COMPANY_RUC', 'RUNKAY_COMPANY_ADDRESS', 'RUNKAY_PRIVACY_EMAIL']);
+        const company = companyFromEnv({
+            RUNKAY_COMPANY_LEGAL_NAME: ' Runkay S.A.C. ',
+            RUNKAY_COMPANY_RUC: '',
+        });
+
+        assert.deepEqual(company, {
+            legalName: 'Runkay S.A.C.',
+            ruc: null,
+            address: null,
+            privacyEmail: null,
+        });
+
+        assert.deepEqual(missingCompanyEnv(company), [
+            'RUNKAY_COMPANY_RUC',
+            'RUNKAY_COMPANY_ADDRESS',
+            'RUNKAY_PRIVACY_EMAIL',
+        ]);
+
         assert.equal(companyText(company.ruc), PENDING_LEGAL_DATA);
         assert.equal(companyText(company.legalName), 'Runkay S.A.C.');
     });
@@ -52,6 +76,7 @@ describe('company data', () => {
 describe('complaints book', () => {
     it('normalizes a valid complaint', () => {
         const { errors, values } = checkComplaint(complaint);
+
         assert.deepEqual(errors, {});
         assert.equal(values.fullName, 'Ana Quispe');
         assert.equal(values.email, 'ana@correo.pe');
@@ -63,27 +88,62 @@ describe('complaints book', () => {
 
     it('leaves the amount optional and refuses a malformed one', () => {
         assert.equal(checkComplaint({ ...complaint, amount: '' }).values.amount, null);
-        assert.equal(checkComplaint({ ...complaint, amount: '-3' }).errors.amount, complaintErrorMessages.amount);
-        assert.equal(checkComplaint({ ...complaint, amount: '1.999' }).errors.amount, complaintErrorMessages.amount);
+
+        assert.equal(
+            checkComplaint({ ...complaint, amount: '-3' }).errors.amount,
+            complaintErrorMessages.amount,
+        );
+
+        assert.equal(
+            checkComplaint({ ...complaint, amount: '1.999' }).errors.amount,
+            complaintErrorMessages.amount,
+        );
     });
 
     it('refuses document types inherited from Object, like constructor', () => {
         for (const documentType of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
-            assert.equal(checkComplaint({ ...complaint, documentType }).errors.documentType, complaintErrorMessages.documentType, documentType);
+            assert.equal(
+                checkComplaint({ ...complaint, documentType }).errors.documentType,
+                complaintErrorMessages.documentType,
+                documentType,
+            );
         }
     });
 
     it('asks a minor for the name of a parent or guardian', () => {
-        assert.equal(checkComplaint({ ...complaint, minor: '1' }).errors.guardianName, complaintErrorMessages.guardianName);
-        const { errors, values } = checkComplaint({ ...complaint, minor: '1', guardianName: 'Luis Quispe' });
+        assert.equal(
+            checkComplaint({ ...complaint, minor: '1' }).errors.guardianName,
+            complaintErrorMessages.guardianName,
+        );
+
+        const { errors, values } = checkComplaint({
+            ...complaint,
+            minor: '1',
+            guardianName: 'Luis Quispe',
+        });
+
         assert.deepEqual(errors, {});
         assert.equal(values.guardianName, 'Luis Quispe');
     });
 
     it('flags every missing field', () => {
-        const empty = Object.fromEntries(Object.keys(complaint).map((key) => [key, ''])) as unknown as ComplaintInput;
+        const empty = Object.fromEntries(
+            Object.keys(complaint).map((key) => [key, '']),
+        ) as unknown as ComplaintInput;
+
         const { errors } = checkComplaint(empty);
-        assert.deepEqual(Object.keys(errors).sort(), ['address', 'detail', 'documentType', 'email', 'fullName', 'kind', 'phone', 'request', 'service']);
+
+        assert.deepEqual(Object.keys(errors).sort(), [
+            'address',
+            'detail',
+            'documentType',
+            'email',
+            'fullName',
+            'kind',
+            'phone',
+            'request',
+            'service',
+        ]);
     });
 
     it('numbers complaints by their year in Peru', () => {

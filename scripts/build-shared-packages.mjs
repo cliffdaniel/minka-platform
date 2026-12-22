@@ -11,5 +11,6 @@ for (const { name, source } of packages) {
         console.log(`[postinstall] ${name}: no source code, skipping the build.`);
         continue;
     }
+
     execSync(`npm run build --workspace ${name}`, { stdio: 'inherit' });
 }

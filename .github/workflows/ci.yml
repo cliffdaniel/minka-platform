@@ -8,97 +8,97 @@ name: CI
 # Paused on 2026-12-20 by the owner to save GitHub Actions minutes: it only runs when started by hand
 # (Actions tab > CI > Run workflow). Pull requests are validated locally with `npm run verify`.
 on:
-  workflow_dispatch:
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
 
 env:
-  TURBO_TELEMETRY_DISABLED: '1'
-  NEXT_TELEMETRY_DISABLED: '1'
+    TURBO_TELEMETRY_DISABLED: '1'
+    NEXT_TELEMETRY_DISABLED: '1'
 
 jobs:
-  verify:
-    name: Lint, types, tests and build
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          submodules: recursive
-          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN }}
-          persist-credentials: false
+    verify:
+        name: Lint, types, tests and build
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  submodules: recursive
+                  token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN }}
+                  persist-credentials: false
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
 
-      # Turborepo cache: what did not change between runs is not verified again.
-      - uses: actions/cache@v4
-        with:
-          path: .turbo/cache
-          key: turbo-${{ runner.os }}-${{ github.sha }}
-          restore-keys: turbo-${{ runner.os }}-
+            # Turborepo cache: what did not change between runs is not verified again.
+            - uses: actions/cache@v4
+              with:
+                  path: .turbo/cache
+                  key: turbo-${{ runner.os }}-${{ github.sha }}
+                  restore-keys: turbo-${{ runner.os }}-
 
-      - name: Install (root lockfile)
-        run: npm ci
+            - name: Install (root lockfile)
+              run: npm ci
 
-      - name: Valid Compose
-        run: docker compose config --quiet
+            - name: Valid Compose
+              run: docker compose config --quiet
 
-      - name: Lint, typecheck and build of the three apps
-        run: npx turbo run lint typecheck build
+            - name: Lint, typecheck and build of the three apps
+              run: npx turbo run lint typecheck build
 
-      # The tests run separately and one app at a time: in parallel with `next build`, the runner (4 cores)
-      # gets saturated and the mobile render tests exceed their 5 s limit (locally they take ~1.5 s cold).
-      - name: Tests of the three apps
-        run: npx turbo run test --concurrency=1
+            # The tests run separately and one app at a time: in parallel with `next build`, the runner (4 cores)
+            # gets saturated and the mobile render tests exceed their 5 s limit (locally they take ~1.5 s cold).
+            - name: Tests of the three apps
+              run: npx turbo run test --concurrency=1
 
-  backend-e2e:
-    name: Backend E2E (PostgreSQL)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    services:
-      postgres:
-        image: postgres:16-alpine
+    backend-e2e:
+        name: Backend E2E (PostgreSQL)
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        services:
+            postgres:
+                image: postgres:16-alpine
+                env:
+                    POSTGRES_USER: runkay
+                    POSTGRES_PASSWORD: runkay_ci
+                    POSTGRES_DB: runkay_ci
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -U runkay -d runkay_ci"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 10
         env:
-          POSTGRES_USER: runkay
-          POSTGRES_PASSWORD: runkay_ci
-          POSTGRES_DB: runkay_ci
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U runkay -d runkay_ci"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      # Throwaway database of the workflow itself: the migrations create it, as in a deployment.
-      DATABASE_URL: postgresql://runkay:runkay_ci@localhost:5432/runkay_ci
-      RUNKAY_SITE_URL: http://localhost:3000
-      NODE_ENV: test
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          submodules: recursive
-          token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN }}
-          persist-credentials: false
+            # Throwaway database of the workflow itself: the migrations create it, as in a deployment.
+            DATABASE_URL: postgresql://runkay:runkay_ci@localhost:5432/runkay_ci
+            RUNKAY_SITE_URL: http://localhost:3000
+            NODE_ENV: test
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  submodules: recursive
+                  token: ${{ secrets.RUNKAY_SUBMODULES_TOKEN }}
+                  persist-credentials: false
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
 
-      - name: Install (root lockfile)
-        run: npm ci
+            - name: Install (root lockfile)
+              run: npm ci
 
-      - name: Migrations on the empty database and schema equal to the entities
-        run: npm run build -w runkay-backend && npm run db:migrate -w runkay-backend
+            - name: Migrations on the empty database and schema equal to the entities
+              run: npm run build -w runkay-backend && npm run db:migrate -w runkay-backend
 
-      - name: E2E tests
-        run: npm run test:e2e -w runkay-backend -- --runInBand
+            - name: E2E tests
+              run: npm run test:e2e -w runkay-backend -- --runInBand

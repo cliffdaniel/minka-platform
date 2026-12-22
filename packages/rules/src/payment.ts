@@ -29,10 +29,17 @@ const maxLength: Record<Exclude<PaymentField, 'yape'>, number> = {
 };
 
 /** Mensaje de error del campo, o cadena vacía si está bien o vacío. */
-export const paymentFieldError = (field: PaymentField, value: string) => {
+export const paymentFieldError = (field: PaymentField, value: string): string => {
     const text = value.trim();
-    if (!text) return '';
-    if (field === 'yape') return normalizeYape(text) ? '' : paymentErrorMessages.yape;
+
+    if (!text) {
+        return '';
+    }
+
+    if (field === 'yape') {
+        return normalizeYape(text) ? '' : paymentErrorMessages.yape;
+    }
+
     return text.length > maxLength[field] ? paymentErrorMessages[field] : '';
 };
 

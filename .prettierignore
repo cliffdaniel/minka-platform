@@ -1,0 +1,24 @@
+# Each submodule and package formats its own files.
+runkay-backend/
+runkay-web/
+runkay-mobile/
+packages/
+
+# Generated or vendored.
+node_modules/
+package-lock.json
+.turbo/
+coverage/
+dist/
+docs/architecture/assets/*.svg
+
+# The redesign's reference pack is kept exactly as the owner approved it.
+.agents/tasks/web-redesign/reference/
+
+# Retired in block A of the web redesign (moves to Storybook).
+docs/design-system/
+
+# Local state that Git ignores through global or per-clone excludes.
+.claude/settings.local.json
+.wt-*/
+.capturas-ds/

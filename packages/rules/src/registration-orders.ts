@@ -3,8 +3,19 @@
  * total. En la demo se paga por Yape directo al organizador: quien paga sube la captura y el
  * organizador la confirma o la rechaza con un motivo.
  */
+import { BYTES_PER_MEGABYTE } from './file-sizes';
+import { isJpeg, isWebp, looksLikePng } from './image-signatures';
+import { sumSoles } from './metrics';
 
-export type RegistrationOrderStatus = 'pending_payment' | 'in_review' | 'confirmed' | 'rejected' | 'cancelled';
+/** Heaviest payment capture, in megabytes. */
+const PAYMENT_PROOF_MAX_MEGABYTES = 5;
+
+/** Shortest and longest rejection reason, in characters. */
+const REJECTION_REASON_MIN_LENGTH = 5;
+const REJECTION_REASON_MAX_LENGTH = 300;
+
+export type RegistrationOrderStatus =
+    'pending_payment' | 'in_review' | 'confirmed' | 'rejected' | 'cancelled';
 
 export const registrationOrderStatusLabels: Record<RegistrationOrderStatus, string> = {
     pending_payment: 'Pendiente de pago',
@@ -15,15 +26,18 @@ export const registrationOrderStatusLabels: Record<RegistrationOrderStatus, stri
 };
 
 /** Una orden gratis queda pagada al instante; con total, espera la captura del pago. */
-export const initialOrderStatus = (total: number): RegistrationOrderStatus => (total === 0 ? 'confirmed' : 'pending_payment');
+export const initialOrderStatus = (total: number): RegistrationOrderStatus =>
+    total === 0 ? 'confirmed' : 'pending_payment';
 
 /** ¿Se puede subir (o volver a subir) la captura? */
-export const canUploadPaymentProof = (status: RegistrationOrderStatus) => status === 'pending_payment' || status === 'rejected';
+export const canUploadPaymentProof = (status: RegistrationOrderStatus): boolean =>
+    status === 'pending_payment' || status === 'rejected';
 
 /** ¿El organizador puede revisar la orden? Solo con la captura subida. */
-export const canReviewPayment = (status: RegistrationOrderStatus) => status === 'in_review';
+export const canReviewPayment = (status: RegistrationOrderStatus): boolean =>
+    status === 'in_review';
 
-export const PAYMENT_PROOF_MAX_BYTES = 5 * 1024 * 1024;
+export const PAYMENT_PROOF_MAX_BYTES = PAYMENT_PROOF_MAX_MEGABYTES * BYTES_PER_MEGABYTE;
 export const PAYMENT_PROOF_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export type PaymentProofType = (typeof PAYMENT_PROOF_TYPES)[number];
 
@@ -32,21 +46,18 @@ export const isPaymentProofType = (value: unknown): value is PaymentProofType =>
 
 /** Tipo real por los primeros bytes (no por la extensión ni por lo que diga el navegador). */
 export const sniffPaymentProofType = (bytes: Uint8Array): PaymentProofType | null => {
-    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
-    if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
-    if (
-        bytes.length >= 12 &&
-        bytes[0] === 0x52 &&
-        bytes[1] === 0x49 &&
-        bytes[2] === 0x46 &&
-        bytes[3] === 0x46 &&
-        bytes[8] === 0x57 &&
-        bytes[9] === 0x45 &&
-        bytes[10] === 0x42 &&
-        bytes[11] === 0x50
-    ) {
+    if (isJpeg(bytes)) {
+        return 'image/jpeg';
+    }
+
+    if (looksLikePng(bytes)) {
+        return 'image/png';
+    }
+
+    if (isWebp(bytes)) {
         return 'image/webp';
     }
+
     return null;
 };
 
@@ -61,27 +72,48 @@ export const paymentProofMessages = {
 } as const;
 
 /** Número de operación opcional del Yape: sin espacios; `null` si está vacío; `false` si no es válido. */
-export const normalizeOperationNumber = (value: string | null | undefined): string | null | false => {
-    const text = (value ?? '').replace(/\s+/g, '');
-    if (!text) return null;
+export const normalizeOperationNumber = (
+    value: string | null | undefined,
+): string | null | false => {
+    const text = (value ?? '').replaceAll(/\s+/g, '');
+
+    if (!text) {
+        return null;
+    }
+
     return /^[A-Za-z0-9-]{4,20}$/.test(text) ? text.toUpperCase() : false;
 };
 
 /** Motivo del rechazo: texto de 5 a 300 caracteres; `null` si no es válido. */
-export const normalizeRejectionReason = (value: string | null | undefined) => {
-    const text = (value ?? '').trim().replace(/\s+/g, ' ');
-    return text.length >= 5 && text.length <= 300 ? text : null;
+export const normalizeRejectionReason = (value: string | null | undefined): string | null => {
+    const text = (value ?? '').trim().replaceAll(/\s+/g, ' ');
+
+    return text.length >= REJECTION_REASON_MIN_LENGTH && text.length <= REJECTION_REASON_MAX_LENGTH
+        ? text
+        : null;
 };
 
 /** Total de la orden en soles, sumado en céntimos para no arrastrar decimales. */
-export const orderTotal = (amounts: readonly number[]) => amounts.reduce((total, amount) => total + Math.round(amount * 100), 0) / 100;
+export const orderTotal = (amounts: readonly number[]): number => sumSoles(amounts);
 
-/** Lo que se muestra de una inscripción según el estado de su orden: «Pago en revisión» manda sobre «Pendiente». */
+/**
+ * Lo que se muestra de una inscripción según el estado de su orden: «Pago en revisión» manda sobre «Pendiente».
+ * `registrationStatus` is the registration's `RegistrationStatus` (`pending`, `confirmed` or
+ * `cancelled`); any other text counts as pending.
+ */
 export const registrationDisplayStatus = (
-    registrationStatus: 'pending' | 'confirmed' | 'cancelled' | string,
+    registrationStatus: string,
     orderStatus: RegistrationOrderStatus | null | undefined,
 ): RegistrationOrderStatus | 'cancelled' => {
-    if (registrationStatus === 'cancelled') return 'cancelled';
-    if (registrationStatus === 'confirmed') return 'confirmed';
-    return orderStatus && orderStatus !== 'confirmed' && orderStatus !== 'cancelled' ? orderStatus : 'pending_payment';
+    if (registrationStatus === 'cancelled') {
+        return 'cancelled';
+    }
+
+    if (registrationStatus === 'confirmed') {
+        return 'confirmed';
+    }
+
+    return orderStatus && orderStatus !== 'confirmed' && orderStatus !== 'cancelled'
+        ? orderStatus
+        : 'pending_payment';
 };

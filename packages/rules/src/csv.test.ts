@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import { csvHeaderKey, csvSeparator, splitCsvLine } from './csv';
 
 describe('csv', () => {
@@ -10,8 +11,17 @@ describe('csv', () => {
     });
 
     it('splits quoted cells with separators and escaped quotes', () => {
-        assert.deepEqual(splitCsvLine('"Ríos; Ana";40000001; "10K" ', ';'), ['Ríos; Ana', '40000001', '10K']);
-        assert.deepEqual(splitCsvLine('"Club ""Los Andes""",,7', ','), ['Club "Los Andes"', '', '7']);
+        assert.deepEqual(splitCsvLine('"Ríos; Ana";40000001; "10K" ', ';'), [
+            'Ríos; Ana',
+            '40000001',
+            '10K',
+        ]);
+
+        assert.deepEqual(splitCsvLine('"Club ""Los Andes""",,7', ','), [
+            'Club "Los Andes"',
+            '',
+            '7',
+        ]);
     });
 
     it('turns headers into keys without accents, case or spaces', () => {

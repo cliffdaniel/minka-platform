@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+
 import { daysUntil, timeAgo } from './time';
 
 // 15 de marzo de 2027, 10:00 en Lima.

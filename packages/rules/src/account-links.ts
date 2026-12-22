@@ -5,6 +5,7 @@
 
 /** Por qué un enlace no sirve. */
 import { BRAND_NAME } from './beta';
+
 export type AccountLinkProblem = 'invalid' | 'expired' | 'used';
 
 /** Estado HTTP con el que la API responde cada problema. */
@@ -16,16 +17,20 @@ export const accountLinkStatus: Record<AccountLinkProblem, number> = {
 
 /** Problema según el estado HTTP de la respuesta, o `null` si no es uno de estos. */
 export const accountLinkProblemOf = (status: number): AccountLinkProblem | null =>
-    (Object.keys(accountLinkStatus) as AccountLinkProblem[]).find((problem) => accountLinkStatus[problem] === status) ?? null;
+    (Object.keys(accountLinkStatus) as AccountLinkProblem[]).find(
+        (problem) => accountLinkStatus[problem] === status,
+    ) ?? null;
 
 export const invitationMessages: Record<AccountLinkProblem, string> = {
-    invalid: 'Este enlace de activación no es válido. Revisa que esté completo; si te enviaron otro más reciente, usa ese.',
+    invalid:
+        'Este enlace de activación no es válido. Revisa que esté completo; si te enviaron otro más reciente, usa ese.',
     expired: `Este enlace de activación venció. Pide al equipo de ${BRAND_NAME} que te envíe uno nuevo.`,
     used: 'Tu cuenta ya está activada. Inicia sesión con tu correo y la contraseña que elegiste.',
 };
 
 export const passwordResetMessages: Record<AccountLinkProblem, string> = {
-    invalid: 'Este enlace para cambiar la contraseña no es válido. Revisa que esté completo; si pediste otro más reciente, usa ese.',
+    invalid:
+        'Este enlace para cambiar la contraseña no es válido. Revisa que esté completo; si pediste otro más reciente, usa ese.',
     expired: 'Este enlace para cambiar la contraseña venció: dura 1 hora. Pide uno nuevo.',
     used: 'Este enlace ya se usó. Si no recuerdas la contraseña nueva, pide otro enlace.',
 };

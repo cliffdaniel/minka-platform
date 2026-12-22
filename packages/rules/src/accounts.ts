@@ -16,7 +16,13 @@ export const accountState = (
     account: { deactivatedAt?: string | null; invitationExpiresAt?: string | null },
     now: number,
 ): AccountState => {
-    if (account.deactivatedAt) return 'deactivated';
-    if (!account.invitationExpiresAt) return 'active';
+    if (account.deactivatedAt) {
+        return 'deactivated';
+    }
+
+    if (!account.invitationExpiresAt) {
+        return 'active';
+    }
+
     return Date.parse(account.invitationExpiresAt) > now ? 'invited' : 'invitationExpired';
 };

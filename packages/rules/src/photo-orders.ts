@@ -3,12 +3,27 @@
  * y las descargas de la original. Las aplican la API (que decide y guarda) y la web (que muestra el
  * total antes de pedir y avisa los errores).
  */
+import { BRAND_NAME } from './beta';
+import { isEmailAddress } from './email-address';
+import { readEnv } from './env';
+import type { FormCheck } from './form-check';
+import { fromCents, toCents } from './metrics';
+import { PERCENT } from './units';
+
+/** A commission is kept in basis points: hundredths of a percent. */
+const BASIS_POINTS_PER_PERCENT = 100;
+const BASIS_POINTS_PER_WHOLE = PERCENT * BASIS_POINTS_PER_PERCENT;
+
+/** Letters of the order id that make its short code. */
+const PHOTO_ORDER_CODE_LENGTH = 8;
+
+/** Shortest and longest buyer name, in characters. */
+const PHOTO_BUYER_NAME_MIN_LENGTH = 2;
+const PHOTO_BUYER_NAME_MAX_LENGTH = 120;
 
 // ── Dorsales ───────────────────────────────────────────────────────────────────────────────────
 
 /** Largo máximo de un dorsal: números y, a veces, letras (por ejemplo «A123»). */
-import { BRAND_NAME } from './beta';
-import { readEnv } from './env';
 export const BIB_MAX_LENGTH = 8;
 
 /** Cuántos dorsales puede tener una foto. */
@@ -24,9 +39,14 @@ export const bibSourceLabels: Record<BibSource, string> = {
 
 /** El dorsal en mayúsculas, sin espacios, «#» ni ceros a la izquierda; `null` si no es un dorsal. */
 export const normalizeBib = (value: string): string | null => {
-    const bib = value.trim().toUpperCase().replace(/^#/, '').replace(/\s+/g, '');
-    if (!/^[0-9A-Z]+$/.test(bib) || !/\d/.test(bib)) return null;
+    const bib = value.trim().toUpperCase().replace(/^#/, '').replaceAll(/\s+/g, '');
+
+    if (!/^[0-9A-Z]+$/.test(bib) || !/\d/.test(bib)) {
+        return null;
+    }
+
     const trimmed = /^\d+$/.test(bib) ? bib.replace(/^0+(?=\d)/, '') : bib;
+
     return trimmed.length <= BIB_MAX_LENGTH ? trimmed : null;
 };
 
@@ -43,11 +63,19 @@ export const bibMessages = {
 export const parseBibs = (text: string): { bibs: string[] } | { error: string } => {
     const parts = text.split(/[\s,;]+/).filter(Boolean);
     const bibs: string[] = [];
+
     for (const part of parts) {
         const bib = normalizeBib(part);
-        if (!bib) return { error: bibMessages.invalid };
-        if (!bibs.includes(bib)) bibs.push(bib);
+
+        if (!bib) {
+            return { error: bibMessages.invalid };
+        }
+
+        if (!bibs.includes(bib)) {
+            bibs.push(bib);
+        }
     }
+
     return bibs.length > BIBS_PER_PHOTO_MAX ? { error: bibMessages.tooMany } : { bibs };
 };
 
@@ -64,18 +92,27 @@ export const DEFAULT_PHOTO_COMMISSION_PERCENT = 0;
 export const PHOTO_COMMISSION_ENV = 'RUNKAY_PHOTO_COMMISSION_PERCENT';
 
 /** La comisión del entorno, o la de por defecto si falta o no es un porcentaje válido. */
-export const photoCommissionPercent = (env: Record<string, string | undefined>) => {
+export const photoCommissionPercent = (env: Record<string, string | undefined>): number => {
     const text = readEnv(env, PHOTO_COMMISSION_ENV)?.trim();
-    if (!text || !/^\d{1,3}(\.\d{1,2})?$/.test(text)) return DEFAULT_PHOTO_COMMISSION_PERCENT;
+
+    if (!text || !/^\d{1,3}(\.\d{1,2})?$/.test(text)) {
+        return DEFAULT_PHOTO_COMMISSION_PERCENT;
+    }
+
     const percent = Number(text);
-    return percent <= 100 ? percent : DEFAULT_PHOTO_COMMISSION_PERCENT;
+
+    return percent <= PERCENT ? percent : DEFAULT_PHOTO_COMMISSION_PERCENT;
 };
 
 /** ¿El valor del entorno es una comisión válida? Para avisar al arrancar en producción. */
-export const photoCommissionProblem = (value: string | undefined) => {
+export const photoCommissionProblem = (value: string | undefined): string | null => {
     const text = value?.trim();
-    if (!text) return null;
-    return /^\d{1,3}(\.\d{1,2})?$/.test(text) && Number(text) <= 100
+
+    if (!text) {
+        return null;
+    }
+
+    return /^\d{1,3}(\.\d{1,2})?$/.test(text) && Number(text) <= PERCENT
         ? null
         : `${PHOTO_COMMISSION_ENV}: debe ser un porcentaje de 0 a 100 con hasta dos decimales.`;
 };
@@ -84,26 +121,31 @@ export const photoCommissionProblem = (value: string | undefined) => {
  * Lo que se le dice al fotógrafo sobre la comisión vigente. Con 0 %, que recibe todo; con otro
  * porcentaje, cuánto se descuenta.
  */
-export const photoCommissionNotice = (percent: number) =>
+export const photoCommissionNotice = (percent: number): string =>
     percent === 0
         ? `${BRAND_NAME} no cobra comisión: recibes el 100 % de cada venta.`
         : `${BRAND_NAME} cobra una comisión del ${String(percent).replace('.', ',')} % de cada venta; recibes el resto.`;
-
-const toCents = (soles: number) => Math.round(soles * 100);
-const toSoles = (cents: number) => cents / 100;
 
 /**
  * Lo que paga el comprador, lo que retiene Runkay y lo que queda para el fotógrafo. La comisión se
  * redondea al céntimo (medio céntimo hacia arriba) y el fotógrafo recibe el resto: las dos partes
  * siempre suman el total.
  */
-export const photoOrderAmounts = (total: number, commissionPercent: number) => {
+export const photoOrderAmounts = (
+    total: number,
+    commissionPercent: number,
+): { total: number; commission: number; photographer: number } => {
     const totalCents = toCents(total);
-    const commissionCents = Math.round((totalCents * Math.round(commissionPercent * 100)) / 10_000);
+    const commissionBasisPoints = Math.round(commissionPercent * BASIS_POINTS_PER_PERCENT);
+
+    const commissionCents = Math.round(
+        (totalCents * commissionBasisPoints) / BASIS_POINTS_PER_WHOLE,
+    );
+
     return {
-        total: toSoles(totalCents),
-        commission: toSoles(commissionCents),
-        photographer: toSoles(totalCents - commissionCents),
+        total: fromCents(totalCents),
+        commission: fromCents(commissionCents),
+        photographer: fromCents(totalCents - commissionCents),
     };
 };
 
@@ -112,12 +154,22 @@ export type PhotoOrderKind = 'photos' | 'package';
 
 /** Total del carrito en soles: la suma de las fotos sueltas o el precio del paquete. */
 export const cartTotal = (
-    cart: { kind: 'photos'; count: number; pricePerPhoto: number } | { kind: 'package'; packagePrice: number },
-) => (cart.kind === 'package' ? toSoles(toCents(cart.packagePrice)) : toSoles(cart.count * toCents(cart.pricePerPhoto)));
+    cart:
+        | { kind: 'photos'; count: number; pricePerPhoto: number }
+        | { kind: 'package'; packagePrice: number },
+): number =>
+    cart.kind === 'package'
+        ? fromCents(toCents(cart.packagePrice))
+        : fromCents(cart.count * toCents(cart.pricePerPhoto));
 
 /** ¿Conviene el paquete? Cuando cuesta menos que comprar esas fotos sueltas. */
-export const packageSaves = (album: { pricePerPhoto: number; packagePrice: number | null }, photos: number) =>
-    album.packagePrice !== null && photos > 0 && toCents(album.packagePrice) < photos * toCents(album.pricePerPhoto);
+export const packageSaves = (
+    album: { pricePerPhoto: number; packagePrice: number | null },
+    photos: number,
+): boolean =>
+    album.packagePrice !== null &&
+    photos > 0 &&
+    toCents(album.packagePrice) < photos * toCents(album.pricePerPhoto);
 
 /** Cuántas fotos sueltas caben en un pedido. */
 export const PHOTO_ORDER_MAX_PHOTOS = 200;
@@ -130,7 +182,13 @@ export const PHOTO_ORDER_MAX_PHOTOS = 200;
  */
 export type PhotoOrderStatus = 'pending' | 'in_review' | 'rejected' | 'paid' | 'cancelled';
 
-export const PHOTO_ORDER_STATUSES: readonly PhotoOrderStatus[] = ['pending', 'in_review', 'rejected', 'paid', 'cancelled'];
+export const PHOTO_ORDER_STATUSES: readonly PhotoOrderStatus[] = [
+    'pending',
+    'in_review',
+    'rejected',
+    'paid',
+    'cancelled',
+];
 
 export const photoOrderStatusLabels: Record<PhotoOrderStatus, string> = {
     pending: 'Pendiente',
@@ -151,17 +209,21 @@ export type PhotoPaymentProvider = 'yape-direct' | 'simulated' | 'none';
 export const PHOTO_SALES_SOON = 'Pronto podrás comprar estas fotos';
 
 /** ¿El comprador puede subir (o volver a subir) la captura del Yape? */
-export const canUploadPhotoPaymentProof = (status: PhotoOrderStatus) => status === 'pending' || status === 'rejected';
+export const canUploadPhotoPaymentProof = (status: PhotoOrderStatus): boolean =>
+    status === 'pending' || status === 'rejected';
 
 /** ¿El fotógrafo puede confirmar o rechazar el pago? Solo con la captura subida. */
-export const canReviewPhotoPayment = (status: PhotoOrderStatus) => status === 'in_review';
+export const canReviewPhotoPayment = (status: PhotoOrderStatus): boolean => status === 'in_review';
 
 /** Comisión de Runkay de un pedido: con Yape directo el dinero no pasa por Runkay, así que es 0. */
-export const photoOrderCommissionPercent = (provider: PhotoPaymentProvider, configured: number) =>
-    provider === 'yape-direct' ? 0 : configured;
+export const photoOrderCommissionPercent = (
+    provider: PhotoPaymentProvider,
+    configured: number,
+): number => (provider === 'yape-direct' ? 0 : configured);
 
 /** Código corto para mostrar y buscar un pedido: las primeras letras de su id. */
-export const photoOrderCode = (orderId: string) => `F-${orderId.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
+export const photoOrderCode = (orderId: string): string =>
+    `F-${orderId.replaceAll('-', '').slice(0, PHOTO_ORDER_CODE_LENGTH).toUpperCase()}`;
 
 export interface PhotoBuyerInput {
     name: string;
@@ -174,12 +236,21 @@ export const photoBuyerMessages = {
 };
 
 /** Nombre y correo del comprador normalizados, o los errores por campo. */
-export const checkPhotoBuyer = (input: PhotoBuyerInput) => {
-    const name = input.name.trim().replace(/\s+/g, ' ');
+export const checkPhotoBuyer = (
+    input: PhotoBuyerInput,
+): FormCheck<PhotoBuyerInput, { name: string; email: string }> => {
+    const name = input.name.trim().replaceAll(/\s+/g, ' ');
     const email = input.email.trim().toLowerCase();
     const errors: Partial<Record<keyof PhotoBuyerInput, string>> = {};
-    if (name.length < 2 || name.length > 120) errors.name = photoBuyerMessages.name;
-    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = photoBuyerMessages.email;
+
+    if (name.length < PHOTO_BUYER_NAME_MIN_LENGTH || name.length > PHOTO_BUYER_NAME_MAX_LENGTH) {
+        errors.name = photoBuyerMessages.name;
+    }
+
+    if (!isEmailAddress(email)) {
+        errors.email = photoBuyerMessages.email;
+    }
+
     return { errors, values: { name, email } };
 };
 
@@ -198,8 +269,13 @@ export const photoPurchaseConsentMessages = {
     outdated: 'Los términos de compra cambiaron. Vuelve a cargar la página y acéptalos de nuevo.',
 } as const;
 
-export const photoPurchaseConsentProblem = (version: unknown): keyof typeof photoPurchaseConsentMessages | null => {
-    if (version === undefined || version === null || version === '') return 'missing';
+export const photoPurchaseConsentProblem = (
+    version: unknown,
+): keyof typeof photoPurchaseConsentMessages | null => {
+    if (version === undefined || version === null || version === '') {
+        return 'missing';
+    }
+
     return version === PHOTO_PURCHASE_TERMS_VERSION ? null : 'outdated';
 };
 

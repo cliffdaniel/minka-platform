@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { bestTimes, distanceLabel, entryTime, isPublicPassportSlug, modalityDistanceKm, passportAchievements } from './passport';
+
+import {
+    bestTimes,
+    distanceLabel,
+    entryTime,
+    isPublicPassportSlug,
+    modalityDistanceKm,
+    passportAchievements,
+} from './passport';
 import type { PassportEntry } from './passport';
 
 const entry = (overrides: Partial<PassportEntry>): PassportEntry => ({
@@ -28,40 +36,94 @@ describe('passport', () => {
     });
 
     it('prefers the official time and ignores a hidden self-reported one', () => {
-        assert.deepEqual(entryTime({ results: [{ source: 'self_reported', timeMs: 10 }, { source: 'official', timeMs: 20 }] }), { source: 'official', timeMs: 20 });
-        assert.equal(entryTime({ results: [{ source: 'self_reported', timeMs: 10, hidden: true }] }), null);
+        assert.deepEqual(
+            entryTime({
+                results: [
+                    { source: 'self_reported', timeMs: 10 },
+                    { source: 'official', timeMs: 20 },
+                ],
+            }),
+            { source: 'official', timeMs: 20 },
+        );
+
+        assert.equal(
+            entryTime({ results: [{ source: 'self_reported', timeMs: 10, hidden: true }] }),
+            null,
+        );
     });
 
     it('keeps the best time per discipline and distance', () => {
         const best = bestTimes([
             entry({ eventId: 'a', results: [{ source: 'official', timeMs: 3_000_000 }] }),
-            entry({ eventId: 'b', date: '2026-03-01T11:00:00.000Z', results: [{ source: 'self_reported', timeMs: 2_900_000 }] }),
-            entry({ eventId: 'c', sport: 'swimming', modalityName: '1500 m', results: [{ source: 'official', timeMs: 1_900_000 }] }),
-            entry({ eventId: 'd', modalityName: 'Carrera infantil', results: [{ source: 'official', timeMs: 100 }] }),
+            entry({
+                eventId: 'b',
+                date: '2026-03-01T11:00:00.000Z',
+                results: [{ source: 'self_reported', timeMs: 2_900_000 }],
+            }),
+            entry({
+                eventId: 'c',
+                sport: 'swimming',
+                modalityName: '1500 m',
+                results: [{ source: 'official', timeMs: 1_900_000 }],
+            }),
+            entry({
+                eventId: 'd',
+                modalityName: 'Carrera infantil',
+                results: [{ source: 'official', timeMs: 100 }],
+            }),
         ]);
-        assert.deepEqual(best.map((item) => [item.discipline, item.label, item.eventId, item.source]), [
-            ['running', '10K', 'b', 'self_reported'],
-            ['swimming', '1500 m', 'c', 'official'],
-        ]);
+
+        assert.deepEqual(
+            best.map((item) => [item.discipline, item.label, item.eventId, item.source]),
+            [
+                ['running', '10K', 'b', 'self_reported'],
+                ['swimming', '1500 m', 'c', 'official'],
+            ],
+        );
     });
 
     it('treats 21K and a half marathon as the same distance', () => {
         const best = bestTimes([
-            entry({ eventId: 'a', modalityName: '21K', results: [{ source: 'official', timeMs: 6_000_000 }] }),
-            entry({ eventId: 'b', modalityName: 'Media maratón', results: [{ source: 'official', timeMs: 5_900_000 }] }),
+            entry({
+                eventId: 'a',
+                modalityName: '21K',
+                results: [{ source: 'official', timeMs: 6_000_000 }],
+            }),
+            entry({
+                eventId: 'b',
+                modalityName: 'Media maratón',
+                results: [{ source: 'official', timeMs: 5_900_000 }],
+            }),
         ]);
-        assert.deepEqual(best.map((item) => item.eventId), ['b']);
+
+        assert.deepEqual(
+            best.map((item) => item.eventId),
+            ['b'],
+        );
     });
 
     it('computes achievements with their dates and progress', () => {
         const achievements = passportAchievements(
             [
-                entry({ eventId: 'swim', sport: 'swimming', modalityName: '1500 m', date: '2026-10-18T13:00:00.000Z', results: [{ source: 'official', timeMs: 1_910_000 }] }),
-                entry({ eventId: 'half', modalityName: '21K', date: '2026-11-25T11:30:00.000Z', results: [{ source: 'official', timeMs: 6_310_000 }] }),
+                entry({
+                    eventId: 'swim',
+                    sport: 'swimming',
+                    modalityName: '1500 m',
+                    date: '2026-10-18T13:00:00.000Z',
+                    results: [{ source: 'official', timeMs: 1_910_000 }],
+                }),
+                entry({
+                    eventId: 'half',
+                    modalityName: '21K',
+                    date: '2026-11-25T11:30:00.000Z',
+                    results: [{ source: 'official', timeMs: 6_310_000 }],
+                }),
             ],
             [{ discipline: 'running', distance: '21K', seconds: 7090, date: '2026-05-24' }],
         );
+
         const byKey = Object.fromEntries(achievements.map((item) => [item.key, item]));
+
         assert.equal(byKey.first_event.earnedAt, '2026-10-18T13:00:00.000Z');
         assert.equal(byKey.first_half_marathon.earnedAt, '2026-11-25T11:30:00.000Z');
         assert.equal(byKey.personal_best.earnedAt, '2026-11-25T11:30:00.000Z');
@@ -76,11 +138,17 @@ describe('passport', () => {
             [entry({ modalityName: '21K', date: '2026-01-10T11:00:00.000Z', results: [] })],
             [{ discipline: 'running', distance: '21K', seconds: 9000, date: '2026-05-24' }],
         );
+
         const byKey = Object.fromEntries(achievements.map((item) => [item.key, item]));
+
         assert.equal(byKey.first_event.earnedAt, '2026-01-10T11:00:00.000Z');
         assert.equal(byKey.first_half_marathon.earnedAt, null);
         assert.equal(byKey.personal_best.earnedAt, null);
-        assert.deepEqual(passportAchievements([]).filter((item) => item.earnedAt), []);
+
+        assert.deepEqual(
+            passportAchievements([]).filter((item) => item.earnedAt),
+            [],
+        );
     });
 
     it('accepts only clean public slugs', () => {

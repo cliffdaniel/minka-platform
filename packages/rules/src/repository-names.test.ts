@@ -1,9 +1,22 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
 import { spanishNameProblems } from './repository-names';
+
+/**
+ * The word list `@runkay/eslint-config` checks the names in the code with (its
+ * `runkay/english-identifiers` rule): one list for names in code and names of files.
+ */
+const SPANISH_WORDS: ReadonlySet<string> = new Set(
+    JSON.parse(
+        readFileSync(require.resolve('@runkay/eslint-config/spanish-words.json'), 'utf8'),
+    ) as string[],
+);
+
+const problems = (path: string): string[] => spanishNameProblems(path, SPANISH_WORDS);
 
 /**
  * Every folder and file name in the platform repository is in English (owner, 2026-12-22; section
@@ -33,25 +46,25 @@ describe('repository names', () => {
         const files = trackedFiles();
 
         assert.ok(files.length > 100, 'git ls-files listed the repository');
-        assert.deepEqual(files.flatMap(spanishNameProblems), []);
+        assert.deepEqual(files.flatMap(problems), []);
     });
 
     it('fail on a Spanish word or an accent in any part of the path', () => {
-        assert.equal(spanishNameProblems('docs/despliegue.md').length, 1);
-        assert.equal(spanishNameProblems('docs/diagramas/index.html').length, 1);
-        assert.equal(spanishNameProblems('.agents/tasks/archive/x/INSTRUCCIONES.md').length, 1);
-        assert.equal(spanishNameProblems('docs/portfolio/web_04_inscripcion.png').length, 1);
-        assert.equal(spanishNameProblems('src/app/eventos/[id]/page.tsx').length, 1);
-        assert.equal(spanishNameProblems('docs/product/diseño.md').length, 1);
-        assert.equal(spanishNameProblems('components/EventoCard.tsx').length, 1);
+        assert.equal(problems('docs/despliegue.md').length, 1);
+        assert.equal(problems('docs/diagramas/index.html').length, 1);
+        assert.equal(problems('.agents/tasks/archive/x/INSTRUCCIONES.md').length, 1);
+        assert.equal(problems('docs/portfolio/web_04_inscripcion.png').length, 1);
+        assert.equal(problems('src/app/eventos/[id]/page.tsx').length, 1);
+        assert.equal(problems('docs/product/diseño.md').length, 1);
+        assert.equal(problems('components/EventoCard.tsx').length, 1);
     });
 
     it('pass English names, including words that are English and Spanish alike', () => {
-        assert.deepEqual(spanishNameProblems('docs/operations/deployment.md'), []);
-        assert.deepEqual(spanishNameProblems('docs/product/01-product-vision-v0.1.pdf'), []);
-        assert.deepEqual(spanishNameProblems('src/presentation/components/EventCard.tsx'), []);
-        assert.deepEqual(spanishNameProblems('docs/brand/wiku-idle.svg'), []);
-        assert.deepEqual(spanishNameProblems('scripts/beta/promote.sh'), []);
-        assert.deepEqual(spanishNameProblems('docs/legal/selfie-search.md'), []);
+        assert.deepEqual(problems('docs/operations/deployment.md'), []);
+        assert.deepEqual(problems('docs/product/01-product-vision-v0.1.pdf'), []);
+        assert.deepEqual(problems('src/presentation/components/EventCard.tsx'), []);
+        assert.deepEqual(problems('docs/brand/wiku-idle.svg'), []);
+        assert.deepEqual(problems('scripts/beta/promote.sh'), []);
+        assert.deepEqual(problems('docs/legal/selfie-search.md'), []);
     });
 });

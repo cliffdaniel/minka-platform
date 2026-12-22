@@ -1,18 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+
+import { normalizeWhatsapp } from './contact';
 import {
     DEFAULT_PHONE_CODE_CHANNEL,
-    PHONE_CODE_LENGTH,
-    PHONE_CODE_MAX_ATTEMPTS,
-    PHONE_CODE_RESEND_SECONDS,
-    PHONE_CODE_TTL_MINUTES,
-    PHONE_CODES_PER_HOUR,
     formatCountdown,
     formatPhone,
     isPhoneCodeChannel,
     maskPhone,
     normalizePhoneCode,
     normalizeSignInPhone,
+    PHONE_CODE_LENGTH,
+    PHONE_CODE_MAX_ATTEMPTS,
+    PHONE_CODE_RESEND_SECONDS,
+    PHONE_CODE_TTL_MINUTES,
+    PHONE_CODES_PER_HOUR,
     phoneCodeChannels,
     phoneCodeClosed,
     phoneCodeMessage,
@@ -21,7 +23,6 @@ import {
     resendWaitSeconds,
     wrongPhoneCodeMessage,
 } from './phone-sign-in';
-import { normalizeWhatsapp } from './contact';
 
 const now = new Date('2026-12-16T15:00:00Z');
 const secondsAgo = (seconds: number) => new Date(now.getTime() - seconds * 1000);
@@ -66,21 +67,44 @@ test('canales y código', () => {
 
 test('un código se puede comprobar mientras esté pendiente, vigente y con intentos', () => {
     const expiresAt = new Date(now.getTime() + 60_000);
+
     assert.equal(phoneCodeClosed({ status: 'pending', expiresAt, attempts: 0 }, now), null);
     assert.equal(phoneCodeClosed({ status: 'pending', expiresAt, attempts: 4 }, now), null);
     assert.equal(phoneCodeClosed({ status: 'pending', expiresAt, attempts: 5 }, now), 'locked');
     assert.equal(phoneCodeClosed({ status: 'locked', expiresAt, attempts: 5 }, now), 'locked');
-    assert.equal(phoneCodeClosed({ status: 'pending', expiresAt: now, attempts: 0 }, now), 'expired');
+
+    assert.equal(
+        phoneCodeClosed({ status: 'pending', expiresAt: now, attempts: 0 }, now),
+        'expired',
+    );
+
     assert.equal(phoneCodeClosed({ status: 'used', expiresAt, attempts: 0 }, now), 'expired');
     assert.equal(phoneCodeClosed({ status: 'replaced', expiresAt, attempts: 0 }, now), 'expired');
 });
 
 test('reenviar solo a los 30 segundos y como máximo 5 códigos por hora', () => {
     assert.equal(phoneCodeRequestProblem([], now), null);
-    assert.deepEqual(phoneCodeRequestProblem([secondsAgo(10)], now), { problem: 'resend_too_soon', retryAfterSeconds: 20 });
+
+    assert.deepEqual(phoneCodeRequestProblem([secondsAgo(10)], now), {
+        problem: 'resend_too_soon',
+        retryAfterSeconds: 20,
+    });
+
     assert.equal(phoneCodeRequestProblem([secondsAgo(30)], now), null);
-    const five = [secondsAgo(3000), secondsAgo(2000), secondsAgo(1000), secondsAgo(500), secondsAgo(60)];
-    assert.deepEqual(phoneCodeRequestProblem(five, now), { problem: 'hourly_limit', retryAfterSeconds: 600 });
+
+    const five = [
+        secondsAgo(3000),
+        secondsAgo(2000),
+        secondsAgo(1000),
+        secondsAgo(500),
+        secondsAgo(60),
+    ];
+
+    assert.deepEqual(phoneCodeRequestProblem(five, now), {
+        problem: 'hourly_limit',
+        retryAfterSeconds: 600,
+    });
+
     // Los de hace más de una hora no cuentan.
     assert.equal(phoneCodeRequestProblem([secondsAgo(4000), ...five.slice(1)], now), null);
 });

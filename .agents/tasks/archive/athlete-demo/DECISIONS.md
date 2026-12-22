@@ -2,20 +2,20 @@
 
 Answers from the owner (Daniel) of December 15, 2026. They apply to the demo of December 19 and do not approve the full MVP. They use the identifiers of [02 - Actors and roles](../../../../docs/product/02-actors-and-roles-v0.1.pdf).
 
-| Topic | Decision | Relation |
-| --- | --- | --- |
-| Who builds the athlete profile | This work builds it. The owner will tell Mario Zárate, who was working on that profile. | ROL-01 |
-| Where the demo is shown | Web, from phone and PC. The React Native app does not change. | — |
-| Minors | They do not have their own account. The guardian creates their profile inside the guardian's account; a guardian can have several in their care. | ACT-03, ROL-02, DEC-06 |
-| Age for an own account | **18 years.** Every minor under 18 is in the care of a guardian. | DEC-06 |
-| Profile data | Basic data and document, sports, kit, emergency and health (health is optional, with a separate consent). | ROL-01, DEC-07 |
-| What the athlete does with events | Discover and save, register and register others, my registrations (payment, QR, cancel), after the event (results, passport, photos). | ACT-02 |
-| Payment in the demo | Yape directly to the organizer with a screenshot; the organizer confirms. No payment gateway. | — |
-| Results without official timing | Self-reported with evidence (Strava, Garmin, GPX), marked as unofficial. | ESC-06, ESC-07, V-04, V-05 |
-| Registering another adult | They get a link to claim the registration and keep their history; the person who paid stops seeing their private data. | ROL-02, ESC-08 |
-| Public profile | Private by default; the adult can turn on a public passport. Minors are never public. | DEC-07 |
-| Results and photos of minors | Only their guardian sees them; in public lists, with initials. | DEC-06, DEC-07 |
-| Agent autonomy | Commit, push, PR **and merge** to `main`/`master`, with the tag `pre-demo-deportista` before the first merge. | — |
+| Topic                             | Decision                                                                                                                                         | Relation                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| Who builds the athlete profile    | This work builds it. The owner will tell Mario Zárate, who was working on that profile.                                                          | ROL-01                     |
+| Where the demo is shown           | Web, from phone and PC. The React Native app does not change.                                                                                    | —                          |
+| Minors                            | They do not have their own account. The guardian creates their profile inside the guardian's account; a guardian can have several in their care. | ACT-03, ROL-02, DEC-06     |
+| Age for an own account            | **18 years.** Every minor under 18 is in the care of a guardian.                                                                                 | DEC-06                     |
+| Profile data                      | Basic data and document, sports, kit, emergency and health (health is optional, with a separate consent).                                        | ROL-01, DEC-07             |
+| What the athlete does with events | Discover and save, register and register others, my registrations (payment, QR, cancel), after the event (results, passport, photos).            | ACT-02                     |
+| Payment in the demo               | Yape directly to the organizer with a screenshot; the organizer confirms. No payment gateway.                                                    | —                          |
+| Results without official timing   | Self-reported with evidence (Strava, Garmin, GPX), marked as unofficial.                                                                         | ESC-06, ESC-07, V-04, V-05 |
+| Registering another adult         | They get a link to claim the registration and keep their history; the person who paid stops seeing their private data.                           | ROL-02, ESC-08             |
+| Public profile                    | Private by default; the adult can turn on a public passport. Minors are never public.                                                            | DEC-07                     |
+| Results and photos of minors      | Only their guardian sees them; in public lists, with initials.                                                                                   | DEC-06, DEC-07             |
+| Agent autonomy                    | Commit, push, PR **and merge** to `main`/`master`, with the tag `pre-demo-deportista` before the first merge.                                    | —                          |
 
 ## Pending items that stay open (they do not block the demo)
 
