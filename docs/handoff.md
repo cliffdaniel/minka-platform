@@ -1,6 +1,17 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, block 0: repository layout and English docs).
+Last update: 2026-12-22, Claude Code (web redesign, block 0: shared lint and format configs).
+
+## Web redesign, block 0, part 2: shared lint and format configs (2026-12-22)
+
+**`@runkay/eslint-config` and `@runkay/prettier-config` exist, and the platform scripts and `@runkay/rules` pass them** (branch `feat/web-redesign-0-lint-config` in the platform and `refactor/rules-options-objects` in backend, web and mobile; section 1c of [.agents/tasks/web-redesign/INSTRUCTIONS.md](../.agents/tasks/web-redesign/INSTRUCTIONS.md)).
+
+- **Configs:** ESLint 9 flat presets `base`, `next`, `nest` and `reactNative`, with three rules of our own (`runkay/english-identifiers`, `runkay/max-params`, `runkay/one-component-per-file`); every rule is an error. Prettier uses 4 spaces and 100 columns, YAML included. Each package's README lists the options and the rules.
+- **Platform:** `npm run verify` now runs `lint`, `lint:platform`, `format:check` and `format:check:platform` too. `npm ci` installs a pre-commit hook (`simple-git-hooks` + `lint-staged`: Prettier, then `eslint --fix`, then Prettier again, because Prettier can wrap a line that ESLint just padded). `.editorconfig` and `.vscode/` format on save. The reformat commit is in `.git-blame-ignore-revs`: run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
+- **`@runkay/rules` contract (for web, mobile and backend):** functions with more than 3 parameters take an options object: `breakdown(items, keyOf, { labelOf, limit })`, `refuseEventChange({ event, manager, change, now })` and `registrationClosedReason({ event, modality, taken, now })`. New exports: time and money units (`MILLISECONDS_PER_*`, `LIMA_UTC_OFFSET_*`, `PERCENT`, `CENTS_PER_SOL`), `FieldErrors` and `FormCheck`, and modules split out of `athletes`, `registrations` and `circuits` (`participants`, `athlete-*`, `circuit-matching`, `circuit-standings`); everything is still imported from `@runkay/rules`. Input that breaks the declared types is no longer coerced with `String()`: `parseStaffAccessDays` returns `null` for anything but strings and numbers, `normalizeEmail` returns `null` for non-strings, and the athlete profile, health, companion and payout checks (`checkAthleteProfile`, `checkHealth`, `checkCompanion`, `checkPayout`) can throw a `TypeError` on a non-string text field. A review that compared the old and new builds found no difference for well-typed input (randomized runs included), and the backend DTOs (class-validator, `forbidNonWhitelisted`) reject those inputs before the rules run. Any new caller must validate first.
+- **Still to come in block 0:** `runkay/english-identifiers` is off in `@runkay/rules` and its comments stay in Spanish until block N renames them with their consumers. Web, backend and mobile adopt the configs in their own pull requests, then web does section 1b.
+
+## Web redesign, block 0, part 1: repository layout and English docs (2026-12-22)
 
 ## Web redesign, block 0, part 1: repository layout and English docs (2026-12-22)
 
