@@ -1,0 +1,48 @@
+{
+    "name": "@runkay/design-tokens",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Runkay's design tokens, the single source of colors, type, space, radius, elevation, motion and layout: W3C Design Tokens files built with Style Dictionary into CSS variables, JSON and a JavaScript module.",
+    "type": "module",
+    "main": "./dist/js/tokens.js",
+    "types": "./dist/js/tokens.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/js/tokens.d.ts",
+            "default": "./dist/js/tokens.js"
+        },
+        "./css": "./dist/css/tokens.css",
+        "./tokens.css": "./dist/css/tokens.css",
+        "./json": "./dist/json/tokens.json",
+        "./tokens.json": "./dist/json/tokens.json",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "tokens"
+    ],
+    "scripts": {
+        "build": "node scripts/build.js",
+        "lint": "eslint . --max-warnings=0",
+        "lint:fix": "eslint . --fix --max-warnings=0",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "test": "node --test \"test/**/*.test.js\""
+    },
+    "devDependencies": {
+        "@runkay/eslint-config": "*",
+        "@runkay/prettier-config": "*",
+        "eslint": "9.39.5",
+        "prettier": "3.10.3",
+        "style-dictionary": "5.8.1"
+    },
+    "prettier": "@runkay/prettier-config",
+    "lint-staged": {
+        "*.{js,mjs,cjs,ts,tsx}": [
+            "prettier --write",
+            "eslint --fix --max-warnings=0",
+            "prettier --write"
+        ],
+        "*.{json,md,yml,yaml,css,html}": "prettier --write"
+    }
+}

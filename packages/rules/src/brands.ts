@@ -34,7 +34,7 @@ export const isBrandStatus = (value: unknown): value is BrandStatus =>
 
 /**
  * Accent colors a brand can choose (decision J1): existing Design System tokens only, never a free
- * color. Each one is a `color.*` token of `docs/design-system/tokens.json` with the same name.
+ * color. Each one is a `color.*` token of `@runkay/design-tokens` with the same name.
  */
 export const BRAND_ACCENTS = ['brand', 'sky', 'sun', 'coral', 'violet', 'mint'] as const;
 export type BrandAccent = (typeof BRAND_ACCENTS)[number];
@@ -94,6 +94,8 @@ export const RESERVED_BRAND_SLUGS: readonly string[] = [
     'support',
     'status',
     'docs',
+    'design',
+    'storybook',
     'blog',
     'login',
     'auth',

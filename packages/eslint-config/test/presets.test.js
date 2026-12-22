@@ -80,4 +80,24 @@ describe('presets', () => {
 
         assert.deepEqual(await lint(config, 'app/(public)/events/page.tsx'), []);
     });
+
+    it('next forbids native controls and hard-coded values, except in tests and the theme', async () => {
+        const config = next(options);
+        const path = 'src/presentation/components/RaceFilters';
+
+        assert.deepEqual(ruleIds(await lint(config, `${path}/RaceFilters.tsx`)), [
+            'runkay/no-hard-coded-values',
+            'runkay/no-native-controls',
+        ]);
+
+        assert.deepEqual(ruleIds(await lint(config, `${path}/RaceFilters.test.tsx`)), [
+            'runkay/no-native-controls',
+        ]);
+
+        assert.deepEqual(ruleIds(await lint(config, 'app/(public)/events/search/page.tsx')), [
+            'runkay/no-native-controls',
+        ]);
+
+        assert.deepEqual(await lint(config, 'src/presentation/theme/brand-colors.ts'), []);
+    });
 });

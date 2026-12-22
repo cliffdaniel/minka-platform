@@ -1,0 +1,53 @@
+{
+    "space": {
+        "$type": "dimension",
+        "$description": "4-point spacing scale: space.n is n × 4 px.",
+        "1": {
+            "$value": "4px"
+        },
+        "2": {
+            "$value": "8px"
+        },
+        "3": {
+            "$value": "12px"
+        },
+        "4": {
+            "$value": "16px"
+        },
+        "5": {
+            "$value": "20px"
+        },
+        "6": {
+            "$value": "24px"
+        },
+        "7": {
+            "$value": "28px"
+        },
+        "8": {
+            "$value": "32px"
+        },
+        "10": {
+            "$value": "40px"
+        },
+        "12": {
+            "$value": "48px"
+        },
+        "14": {
+            "$value": "56px"
+        },
+        "16": {
+            "$value": "64px"
+        },
+        "18": {
+            "$value": "72px",
+            "$deprecated": "Not in the redesign scale: use space.16 or space.20."
+        },
+        "20": {
+            "$value": "80px"
+        },
+        "section": {
+            "$value": "110px",
+            "$description": "Vertical gap between page sections."
+        }
+    }
+}

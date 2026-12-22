@@ -1,0 +1,237 @@
+{
+    "color": {
+        "$type": "color",
+        "$description": "Colors. Text and background pairs are measured for WCAG 2.2 AA in runkay-web (tokens.a11y.test.ts).",
+        "cream": {
+            "$value": "#FFFBF2",
+            "$description": "Page background."
+        },
+        "paper": {
+            "$value": "#FFFFFF",
+            "$description": "Cards and raised surfaces; text on ink and green."
+        },
+        "sand": {
+            "$value": "#E7E2D3",
+            "$description": "Borders and dividers. Never a text background for muted text (4.3:1)."
+        },
+        "soft": {
+            "$value": "#F4F0E4",
+            "$description": "Subtle fills: chips, table stripes, inputs at rest."
+        },
+        "panel-bg": {
+            "$value": "#F6F2E7",
+            "$description": "Dashboard background."
+        },
+        "ink": {
+            "$value": "#14231C",
+            "$description": "Text and the primary action."
+        },
+        "muted": {
+            "$value": "#5E6B64",
+            "$description": "Secondary text. AA on cream, paper, soft and panel-bg; never on sand."
+        },
+        "green": {
+            "$value": "#265846",
+            "$description": "Brand color."
+        },
+        "lime": {
+            "$value": "#C6F135",
+            "$description": "Accent. Only with ink text on it, never white."
+        },
+        "success": {
+            "$value": "#2F7A2A",
+            "$description": "Success text and icons, on success-bg."
+        },
+        "success-bg": {
+            "$value": "#E6F4DF",
+            "$description": "Success background."
+        },
+        "warning": {
+            "$value": "#7A5200",
+            "$description": "Warning text and icons, on warning-bg (darkened from the mockups for AA)."
+        },
+        "warning-bg": {
+            "$value": "#FFF1D6",
+            "$description": "Warning background."
+        },
+        "danger": {
+            "$value": "#B4402A",
+            "$description": "Danger text and icons, on danger-bg."
+        },
+        "danger-bg": {
+            "$value": "#FDE3DC",
+            "$description": "Danger background."
+        },
+        "info": {
+            "$value": "#2F5C80",
+            "$description": "Information text and icons, on info-bg."
+        },
+        "info-bg": {
+            "$value": "#E4EEF6",
+            "$description": "Information background."
+        },
+        "scrim": {
+            "$value": "rgba(8, 20, 14, 0.85)",
+            "$description": "The dark end of the photo scrim: text on photos sits on it."
+        },
+        "focus-ring": {
+            "$value": "{color.ink}",
+            "$description": "Focus outline (3 px)."
+        },
+        "focus-halo": {
+            "$value": "rgba(198, 241, 53, 0.45)",
+            "$description": "Lime halo around the focus outline."
+        },
+        "canvas": {
+            "$value": "{color.cream}",
+            "$deprecated": "Use color.cream."
+        },
+        "surface": {
+            "$value": "{color.paper}",
+            "$deprecated": "Use color.paper."
+        },
+        "surface-subtle": {
+            "$value": "#eff3eb"
+        },
+        "field": {
+            "$value": "#f8faf7"
+        },
+        "border": {
+            "$value": "{color.sand}",
+            "$deprecated": "Use color.sand."
+        },
+        "border-strong": {
+            "$value": "#7d8f83"
+        },
+        "brand": {
+            "$value": "{color.green}",
+            "$deprecated": "Use color.green."
+        },
+        "brand-hover": {
+            "$value": "#1c4436"
+        },
+        "chart-green": {
+            "$value": "#265846"
+        },
+        "chart-blue": {
+            "$value": "#2f6fa3"
+        },
+        "chart-amber": {
+            "$value": "#b0611c"
+        },
+        "chart-violet": {
+            "$value": "#7a4ea3"
+        },
+        "chart-rose": {
+            "$value": "#b23a5b"
+        },
+        "chart-teal": {
+            "$value": "#2c8a8a"
+        },
+        "brand-soft": {
+            "$value": "#EAF1EC",
+            "$description": "Soft brand fill (selected rows, brand badges)."
+        },
+        "chip-bg": {
+            "$value": "#F4F1E6",
+            "$deprecated": "Use color.soft."
+        },
+        "coral": {
+            "$value": "#FF6B4A"
+        },
+        "sky": {
+            "$value": "#3D8BFF"
+        },
+        "violet": {
+            "$value": "#9B7BFF"
+        },
+        "mint": {
+            "$value": "#7FE0B0"
+        },
+        "sun": {
+            "$value": "#FFC83D"
+        },
+        "sunset-top": {
+            "$value": "#FFE7B8"
+        },
+        "sunset-bottom": {
+            "$value": "#FFA982"
+        },
+        "mountain-1": {
+            "$value": "#A8C9A8"
+        },
+        "mountain-2": {
+            "$value": "#6FAA84"
+        },
+        "mountain-3": {
+            "$value": "#3F7F62"
+        },
+        "mountain-4": {
+            "$value": "#265846"
+        },
+        "sea-1": {
+            "$value": "#7CC4E8"
+        },
+        "sea-2": {
+            "$value": "#3D8BFF"
+        },
+        "sea-3": {
+            "$value": "#2B6FD8"
+        },
+        "dune-1": {
+            "$value": "#F2B05E"
+        },
+        "dune-2": {
+            "$value": "#E08F3E"
+        },
+        "dune-3": {
+            "$value": "#C46F2A"
+        },
+        "mountain-coral-1": {
+            "$value": "#E59A86"
+        },
+        "mountain-coral-2": {
+            "$value": "#C96A5A"
+        },
+        "mountain-coral-3": {
+            "$value": "#8E4A44"
+        },
+        "mountain-coral-4": {
+            "$value": "#5B2F36"
+        },
+        "sea-violet-1": {
+            "$value": "#9F8BF0"
+        },
+        "sea-violet-2": {
+            "$value": "#7C63E0"
+        },
+        "sea-violet-3": {
+            "$value": "#5B45C8"
+        },
+        "dune-mint-1": {
+            "$value": "#6FCFA2"
+        },
+        "dune-mint-2": {
+            "$value": "#43B085"
+        },
+        "dune-mint-3": {
+            "$value": "#2F8E6A"
+        }
+    },
+    "gradient": {
+        "$type": "gradient",
+        "photo-scrim": {
+            "$value": [
+                {
+                    "color": "rgba(8, 20, 14, 0)",
+                    "position": 0
+                },
+                {
+                    "color": "{color.scrim}",
+                    "position": 1
+                }
+            ],
+            "$description": "Behind any text on photos: transparent at the top to color.scrim at the bottom."
+        }
+    }
+}
