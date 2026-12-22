@@ -21,7 +21,7 @@ describe('results', () => {
         assert.equal(parseRaceTime('61:00'), null);
         assert.equal(parseRaceTime('0:00'), null);
         assert.equal(parseRaceTime('rápido'), null);
-        // La base guarda milisegundos en un entero: hasta 99 horas.
+        // The database stores milliseconds in an integer: up to 99 hours.
         assert.equal(parseRaceTime('99:59:59'), 359_999_000);
         assert.equal(parseRaceTime('700:00:00'), null);
         assert.equal(formatRaceTime(3_723_000), '1:02:03');

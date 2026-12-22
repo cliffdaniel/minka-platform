@@ -1,7 +1,7 @@
 /**
- * Entrar con el celular y un código de un solo uso. Las mismas reglas en la API (que crea, envía y
- * comprueba los códigos) y en los formularios de web y mobile (que validan antes de enviar y
- * muestran los mensajes). El número es un celular peruano, igual que el WhatsApp del organizador.
+ * Signing in with a mobile number and a one-time code. The same rules in the API (which creates,
+ * sends and checks the codes) and in the web and mobile forms (which validate before sending and
+ * show the messages). The number is a Peruvian mobile, like the organizer's WhatsApp.
  */
 import { BRAND_NAME } from './beta';
 import { normalizeWhatsapp } from './contact';
@@ -15,29 +15,29 @@ const COUNTDOWN_SECONDS_DIGITS = 2;
 const NATIONAL_MOBILE_GROUPS = /^(9\d{2})(\d{3})(\d{3})$/;
 
 /**
- * Celular peruano de 9 dígitos que empieza con 9, con o sin +51. Se guarda como `+519XXXXXXXX`.
- * Es la misma regla del WhatsApp del organizador. (`normalizePhone`, de `registrations.ts`, acepta
- * también números internacionales: sirve para un contacto, no para entrar con un código por SMS.)
+ * A 9-digit Peruvian mobile that starts with 9, with or without +51. Stored as `+519XXXXXXXX`.
+ * It is the same rule as the organizer's WhatsApp. (`normalizePhone`, from `registrations.ts`, also
+ * accepts international numbers: it works for a contact, not for signing in with an SMS code.)
  */
 export const normalizeSignInPhone = normalizeWhatsapp;
 
-/** Dígitos del código. */
+/** Digits in the code. */
 export const PHONE_CODE_LENGTH = 6;
-/** Minutos que vale un código. */
+/** Minutes a code stays valid. */
 export const PHONE_CODE_TTL_MINUTES = 10;
-/** Intentos para escribir bien un código; al agotarlos, el código queda bloqueado. */
+/** Attempts to type a code correctly; once they run out, the code is locked. */
 export const PHONE_CODE_MAX_ATTEMPTS = 5;
-/** Segundos que hay que esperar para pedir otro código al mismo número. */
+/** Seconds to wait before requesting another code for the same number. */
 export const PHONE_CODE_RESEND_SECONDS = 30;
-/** Códigos que se pueden pedir para un mismo número en una hora. */
+/** Codes that can be requested for the same number in one hour. */
 export const PHONE_CODES_PER_HOUR = 5;
-/** Minutos que espera un número nuevo, ya verificado, a que la persona complete su registro. */
+/** Minutes a new, already verified number waits for the person to finish signing up. */
 export const PHONE_SIGN_UP_TTL_MINUTES = 15;
 
 export const phoneCodeChannels = ['whatsapp', 'sms'] as const;
 export type PhoneCodeChannel = (typeof phoneCodeChannels)[number];
 
-/** WhatsApp por defecto: es lo que más se usa en el Perú. */
+/** WhatsApp by default: it is what people use most in Peru. */
 export const DEFAULT_PHONE_CODE_CHANNEL: PhoneCodeChannel = 'whatsapp';
 
 export const phoneCodeChannelName: Record<PhoneCodeChannel, string> = {
@@ -48,14 +48,14 @@ export const phoneCodeChannelName: Record<PhoneCodeChannel, string> = {
 export const isPhoneCodeChannel = (value: unknown): value is PhoneCodeChannel =>
     typeof value === 'string' && (phoneCodeChannels as readonly string[]).includes(value);
 
-/** Dónde se aceptaron los textos legales al crear una cuenta con el celular. */
+/** Where the legal texts were accepted when creating an account with a mobile number. */
 export const PHONE_SIGN_UP_LEGAL_CONTEXT: LegalAcceptanceContext = 'phone_sign_up';
 
 const nationalDigits = (phone: string) => phone.replaceAll(/\D/g, '').replace(/^51(?=9\d{8}$)/, '');
 
 /**
- * `+51987654123` → `+51 9•• ••• 123`. Para la pantalla y los registros del servidor: un número
- * completo nunca va a un log.
+ * `+51987654123` → `+51 9•• ••• 123`. For the screen and the server logs: a full number never goes
+ * to a log.
  */
 export const maskPhone = (phone: string): string => {
     const groups = NATIONAL_MOBILE_GROUPS.exec(nationalDigits(phone));
@@ -63,21 +63,21 @@ export const maskPhone = (phone: string): string => {
     return groups ? `+51 9•• ••• ${groups[3]}` : '+51 ••• ••• •••';
 };
 
-/** `+51987654123` → `+51 987 654 123`, para mostrarle a la persona su propio número. */
+/** `+51987654123` → `+51 987 654 123`, to show the person their own number. */
 export const formatPhone = (phone: string): string => {
     const groups = NATIONAL_MOBILE_GROUPS.exec(nationalDigits(phone));
 
     return groups ? `+51 ${groups[1]} ${groups[2]} ${groups[3]}` : phone;
 };
 
-/** El código sin espacios ni guiones (por si se pega «123 456»), o `null` si no son 6 dígitos. */
+/** The code without spaces or hyphens (in case «123 456» is pasted), or `null` if not 6 digits. */
 export const normalizePhoneCode = (value: string): string | null => {
     const digits = value.replaceAll(/[\s-]/g, '');
 
     return new RegExp(`^\\d{${PHONE_CODE_LENGTH}}$`).test(digits) ? digits : null;
 };
 
-/** Por qué no se pudo enviar o comprobar un código, o vincular un número. */
+/** Why a code could not be sent or checked, or a number could not be linked. */
 export type PhoneSignInProblem =
     | 'invalid_phone'
     | 'invalid_channel'
@@ -129,18 +129,18 @@ export const wrongPhoneCodeMessage = (remainingAttempts: number): string => {
     return `El código no es correcto. ${left}`;
 };
 
-/** Texto del mensaje con el código. No nombra el número ni la cuenta. */
+/** Text of the message with the code. It names neither the number nor the account. */
 export const phoneCodeMessage = (code: string): string =>
     `Tu código de ${BRAND_NAME} es ${code}. Vence en ${PHONE_CODE_TTL_MINUTES} minutos. No lo compartas con nadie.`;
 
-/** Lo que se sabe de un código para decidir si todavía se puede comprobar. */
+/** What is known about a code to decide whether it can still be checked. */
 export interface PhoneCodeState {
     status: 'pending' | 'verified' | 'used' | 'locked' | 'replaced';
     expiresAt: Date;
     attempts: number;
 }
 
-/** Si el código ya no se puede comprobar, por qué; `null` si sí. */
+/** Why the code can no longer be checked; `null` if it still can. */
 export const phoneCodeClosed = (state: PhoneCodeState, now: Date): 'expired' | 'locked' | null => {
     if (state.status === 'locked' || state.attempts >= PHONE_CODE_MAX_ATTEMPTS) {
         return 'locked';
@@ -154,8 +154,8 @@ export const phoneCodeClosed = (state: PhoneCodeState, now: Date): 'expired' | '
 };
 
 /**
- * Si se puede enviar otro código a un número, según los códigos que ya se le enviaron (sus fechas
- * de envío): `null` si sí, o el motivo y cuántos segundos faltan.
+ * Whether another code can be sent to a number, based on the codes already sent to it (their send
+ * dates): `null` if it can, or the reason and how many seconds are left.
  */
 export const phoneCodeRequestProblem = (
     sentAt: readonly Date[],
@@ -198,14 +198,14 @@ export const phoneCodeRequestProblem = (
     return null;
 };
 
-/** Segundos que faltan para poder reenviar, desde `resendAt`. */
+/** Seconds left before a resend is allowed, from `resendAt`. */
 export const resendWaitSeconds = (resendAt: Date | string, now: Date): number =>
     Math.max(
         0,
         Math.ceil((new Date(resendAt).getTime() - now.getTime()) / MILLISECONDS_PER_SECOND),
     );
 
-/** `30` → `0:30`, para «Reenviar en 0:30». */
+/** `30` → `0:30`, for «Reenviar en 0:30». */
 export const formatCountdown = (seconds: number): string => {
     const total = Math.max(0, Math.floor(seconds));
     const minutes = Math.floor(total / SECONDS_PER_MINUTE);

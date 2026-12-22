@@ -1,7 +1,7 @@
 /**
- * «Pedir que quiten esta foto» (Bloque E3): cualquiera puede pedir que se retire una foto pública.
- * El super administrador la oculta o descarta el pedido; una foto oculta deja de verse, venderse,
- * buscarse y descargarse, también en pedidos ya pagados.
+ * «Pedir que quiten esta foto» (Block E3): anyone can ask for a public photo to be removed. The
+ * super administrator hides it or dismisses the request; a hidden photo can no longer be seen,
+ * sold, searched or downloaded, also in orders that were already paid.
  */
 
 import { BRAND_NAME } from './beta';
@@ -51,6 +51,6 @@ export const checkPhotoRemoval = (
     return { errors, values: { email, reason } };
 };
 
-/** Lo que ve el comprador de una foto que se retiró después de su pedido. */
+/** What the buyer sees for a photo that was removed after their order. */
 export const removedPhotoLabel =
     'Esta foto se retiró a pedido de una persona y ya no se puede descargar.';

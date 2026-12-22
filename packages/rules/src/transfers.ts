@@ -1,8 +1,9 @@
 /**
- * Ceder el cupo (demo del deportista, P2): si el organizador lo permite y hasta su plazo, quien tiene
- * una inscripción confirmada se la ofrece a otra persona por correo. La otra persona la acepta desde
- * su propia cuenta, con su perfil completo y si cumple la modalidad; hasta entonces el cupo sigue
- * siendo de quien lo ofrece. El pago no cambia de dueño: el dinero se arregla fuera de Runkay.
+ * Transferring the spot (athlete demo, P2): if the organizer allows it and until its deadline,
+ * whoever has a confirmed registration offers it to another person by e-mail. The other person
+ * accepts it from their own account, with a complete profile and if they meet the modality's
+ * requirements; until then the spot still belongs to whoever offers it. The payment does not change
+ * hands: the money is settled outside Runkay.
  */
 import { normalizeEmail } from './claims';
 import { MILLISECONDS_PER_DAY } from './units';
@@ -10,28 +11,31 @@ import { MILLISECONDS_PER_DAY } from './units';
 export interface TransferPolicy {
     allowsTransfer: boolean;
     transferDeadline: string | Date | null | undefined;
-    /** Inicio del evento. */
+    /** Start of the event. */
     eventDate: string | Date;
 }
 
 export type TransferClosed = 'not_allowed' | 'deadline_passed';
 
-/** Página donde se acepta el cupo (`?token=`). */
+/** Page where the spot is accepted (`?token=`). */
 export const REGISTRATION_TRANSFER_PATH = '/ceder-cupo';
 
-/** Cuánto vale el enlace como máximo (nunca después del plazo del organizador). */
+/** Longest time the link stays valid (never past the organizer's deadline). */
 export const REGISTRATION_TRANSFER_TTL_DAYS = 7;
 
 const time = (value: string | Date) =>
     value instanceof Date ? value.getTime() : Date.parse(value);
 
-/** Último momento para ceder y para aceptar: la fecha del organizador o, sin ella, el inicio del evento. */
+/**
+ * Last moment to transfer and to accept: the organizer's date or, without one, the start of the
+ * event.
+ */
 export const transferLimit = (policy: TransferPolicy): number =>
     policy.transferDeadline
         ? Math.min(time(policy.transferDeadline), time(policy.eventDate))
         : time(policy.eventDate);
 
-/** Por qué ya no se puede ceder (ni aceptar) el cupo, o `null` si todavía se puede. */
+/** Why the spot can no longer be transferred (or accepted), or `null` while it still can. */
 export const transferClosed = (policy: TransferPolicy, now: number): TransferClosed | null => {
     if (!policy.allowsTransfer) {
         return 'not_allowed';
@@ -40,7 +44,7 @@ export const transferClosed = (policy: TransferPolicy, now: number): TransferClo
     return now < transferLimit(policy) ? null : 'deadline_passed';
 };
 
-/** Hasta cuándo vale un enlace enviado ahora. */
+/** Until when a link sent now is valid. */
 export const transferLinkExpiry = (policy: TransferPolicy, now: number): number =>
     Math.min(now + REGISTRATION_TRANSFER_TTL_DAYS * MILLISECONDS_PER_DAY, transferLimit(policy));
 
@@ -57,7 +61,7 @@ export const transferMessages = {
     minor: 'Un menor de 18 años no acepta un cupo cedido: a un menor lo inscribe su apoderado.',
 } as const;
 
-/** Lo que escribe el organizador: el plazo debe caer antes del inicio del evento. */
+/** What the organizer types: the deadline must fall before the start of the event. */
 export const transferDeadlineProblem = (
     deadline: string | Date | null | undefined,
     eventDate: string | Date,
@@ -84,7 +88,7 @@ export const transferOfferMessages: Record<Exclude<TransferOfferRefusal, 'not_fo
     deadline_passed: transferMessages.deadlinePassed,
 };
 
-/** El correo de la otra persona: válido y distinto del de la cuenta. */
+/** The other person's e-mail: valid and different from the account's. */
 export const checkTransferEmail = (
     value: unknown,
     accountEmail: string,

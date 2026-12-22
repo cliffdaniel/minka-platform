@@ -205,7 +205,7 @@ describe('publishing and unpublishing', () => {
             null,
         );
 
-        // Ya empezado no: volvería a borrador y se podría editar.
+        // Not once started: it would go back to draft and could be edited.
         assert.equal(
             refuseEventChange({ event: running, manager: owner, change: 'unpublish', now }),
             'started',
@@ -241,7 +241,7 @@ describe('publishing and unpublishing', () => {
             'forbidden',
         );
 
-        // Un borrador con fecha pasada se puede cancelar.
+        // A draft with a past date can be cancelled.
         assert.equal(
             refuseEventChange({
                 event: event('2027-02-01T08:00:00Z', { status: 'draft' }),

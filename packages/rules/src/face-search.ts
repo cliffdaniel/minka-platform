@@ -1,7 +1,7 @@
 /**
- * Búsqueda de fotos por selfie (Bloque E3). Los datos faciales son datos sensibles: la búsqueda
- * pide consentimiento versionado, se limita a un álbum, tiene tope por hora y los datos de las fotos
- * se borran solos. Los valores que no decidió el dueño son configurables por variables de entorno.
+ * Selfie photo search (Block E3). Facial data is sensitive data: the search asks for versioned
+ * consent, is limited to one album, has an hourly cap, and the photos' data is deleted on its own.
+ * The values the owner did not decide can be configured with environment variables.
  */
 
 import { BRAND_NAME } from './beta';
@@ -22,17 +22,20 @@ const ADULT_ONLY_IMAGES_PER_PHOTO = 2;
 
 type Env = Record<string, string | undefined>;
 
-/** Versión del aviso que acepta quien busca con su selfie. Cambiarla exige aceptarlo de nuevo. */
+/**
+ * Version of the notice a person accepts to search with their selfie. Changing it requires
+ * accepting it again.
+ */
 export const FACE_SEARCH_CONSENT_VERSION = '2026-12-19';
 export const faceSearchNoticePath = '/busqueda-por-selfie';
 
-/** Días después del evento en que se borran los datos faciales de un álbum (decisión del dueño). */
+/** Days after the event when an album's facial data is deleted (the owner's decision). */
 export const DEFAULT_FACE_RETENTION_DAYS = 90;
-/** Búsquedas por hora desde una misma IP en un mismo álbum. */
+/** Searches per hour from the same IP in the same album. */
 export const DEFAULT_FACE_SEARCH_HOURLY_LIMIT = 5;
-/** Similitud mínima, en porcentaje, para que una foto cuente como tuya. */
+/** Minimum similarity, as a percentage, for a photo to count as yours. */
 export const DEFAULT_FACE_MATCH_THRESHOLD = 90;
-/** Fotos que devuelve, como máximo, una búsqueda. */
+/** The most photos a search returns. */
 export const DEFAULT_FACE_SEARCH_MAX_RESULTS = 50;
 /**
  * Adult-only selfie search: only faces whose estimated age range starts at this age or more are
@@ -42,7 +45,7 @@ export const DEFAULT_ADULT_SELFIE_MIN_AGE = 21;
 /** Heaviest selfie, in megabytes. */
 const SELFIE_MAX_MEGABYTES = 10;
 
-/** Peso máximo de la selfie que se sube. */
+/** Maximum size of the uploaded selfie. */
 export const SELFIE_MAX_BYTES = SELFIE_MAX_MEGABYTES * BYTES_PER_MEGABYTE;
 
 interface Setting {
@@ -117,7 +120,7 @@ const parse = (setting: Setting, raw: string | undefined): number | null => {
     return valid ? value : null;
 };
 
-/** Los valores vigentes; uno inválido usa su valor por defecto (en producción, la API no arranca). */
+/** The current values; an invalid one uses its default (in production, the API does not start). */
 export const faceSearchSettings = (env: Env): FaceSearchSettings =>
     Object.fromEntries(
         Object.entries(settings).map(([key, setting]) => [
@@ -126,15 +129,15 @@ export const faceSearchSettings = (env: Env): FaceSearchSettings =>
         ]),
     ) as FaceSearchSettings;
 
-/** Una línea por variable inválida, para no arrancar en producción. */
+/** One line per invalid variable, to refuse to start in production. */
 export const faceSearchSettingProblems = (env: Env): string[] =>
     Object.values(settings)
         .filter((setting) => parse(setting, readEnv(env, setting.env)) === null)
         .map((setting) => `${setting.env}: debe ser ${setting.label}.`);
 
 /**
- * Cuándo se borran los datos faciales: `days` días después de que termina el evento (lo último entre
- * su inicio, su fin y las fechas de sus modalidades; una fecha vacía o inválida no cuenta).
+ * When the facial data is deleted: `days` days after the event ends (the latest among its start,
+ * its end and its modalities' dates; an empty or invalid date does not count).
  */
 export const faceDataDeleteAt = (
     event: Pick<ManagedEvent, 'date' | 'endDate' | 'modalities' | 'timeUnknown'>,
@@ -142,20 +145,23 @@ export const faceDataDeleteAt = (
 ): Date => new Date(eventEndsAt(event) + days * MILLISECONDS_PER_DAY);
 
 /**
- * Estado de la búsqueda por selfie de un álbum:
- * - `on`: se indexa y se puede buscar.
- * - `off`: el fotógrafo no la encendió.
- * - `minors`: el evento tiene categorías de menores de 18 años y el álbum no tiene la búsqueda solo
- *   para adultos; bloqueada.
- * - `expired`: pasó el plazo de conservación; los datos faciales se borran y no vuelve.
- * - `unavailable`: la plataforma no tiene un servicio de reconocimiento configurado.
+ * Selfie search status of an album:
+ * - `on`: it is indexed and can be searched.
+ * - `off`: the photographer did not turn it on.
+ * - `minors`: the event has categories for under-18s and the album does not have the adult-only
+ *   search; blocked.
+ * - `expired`: the retention period passed; the facial data is deleted and it does not come back.
+ * - `unavailable`: the platform has no recognition service configured.
  */
 export type FaceSearchStatus = 'on' | 'off' | 'minors' | 'expired' | 'unavailable';
 
 export const faceSearchStatus = (input: {
     enabled: boolean;
     minors: boolean;
-    /** The album's «Búsqueda por selfie solo para adultos»: an event with minors is no longer blocked. */
+    /**
+     * The album's «Búsqueda por selfie solo para adultos»: an event with minors is no longer
+     * blocked.
+     */
     adultsOnly?: boolean;
     deleteAt: Date;
     providerReady: boolean;
@@ -196,7 +202,7 @@ export const faceSearchStatusLabels: Record<FaceSearchStatus, string> = {
     unavailable: 'No disponible',
 };
 
-/** Por qué no se puede buscar, en palabras de quien busca. */
+/** Why a search cannot run, worded for the person searching. */
 export const faceSearchMessages = {
     consent: 'Para buscar con tu selfie, acepta primero el aviso de la búsqueda por selfie.',
     outdated: 'El aviso de la búsqueda por selfie cambió: léelo y acéptalo de nuevo.',
@@ -228,30 +234,30 @@ export const faceSearchConsentProblem = (version: unknown): 'missing' | 'outdate
     return version === FACE_SEARCH_CONSENT_VERSION ? null : 'outdated';
 };
 
-/** Cuánto vale una búsqueda por selfie para comprar el paquete «todas mis fotos». */
+/** How long a selfie search stays valid for buying the «todas mis fotos» package. */
 export const FACE_MATCH_TOKEN_MINUTES = 120;
 
-// ─── Menores de edad ─────────────────────────────────────────────────────────────────────────────
+// ─── Minors ──────────────────────────────────────────────────────────────────────────────────────
 
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replaceAll(/[̀-ͯ]/g, '');
 
-/** Palabras que en una categoría deportiva suelen indicar menores de 18 años. Ante la duda, bloquean. */
+/** Words that in a sports category usually mean under-18s. When in doubt, they block. */
 const MINOR_WORDS =
     /\b(juvenil(es)?|infantil(es)?|pre-?infantil(es)?|menor(es)?|nin[oa]s?|kids?|junior(s)?|cadete(s)?|escolar(es)?|colegial(es)?|adolescente(s)?|teens?|pre-?juvenil(es)?|benjamin(es)?|alevin(es)?)\b/;
 
 /**
- * Edad tope hasta la que «Sub-N», «U-N», «hasta N» o «menores de N» se tratan como categoría con menores:
- * una Sub-20 o una U23 no fija edad mínima y puede tener deportistas de 16 o 17 años.
+ * Highest age up to which «Sub-N», «U-N», «hasta N» or «menores de N» count as a category with
+ * minors: a Sub-20 or a U23 sets no minimum age and may have athletes aged 16 or 17.
  */
 const MINOR_CAP_AGE = 23;
-/** «Sub-16», «U18», «U23»: menores de esa edad. */
+/** «Sub-16», «U18», «U23»: under that age. */
 const UNDER_AGE = /\b(?:sub|u)[\s-]?(\d{1,2})\b/g;
-/** «12-17», «14 a 17 años», «15 años»; no cuenta distancias como «5-10 km». */
+/** «12-17», «14 a 17 años», «15 años»; distances like «5-10 km» do not count. */
 const AGE_RANGE = /\b(\d{1,2})\s*(?:-|–|a|al|hasta)\s*(\d{1,2})\b(?!\s*(?:k|km|m|mi|millas)\b)/g;
 const SINGLE_AGE = /\b(\d{1,2})\s*anos\b/g;
 const UNDER_LIMIT = /\b(?:menos de|hasta|menores de)\s*(\d{1,2})\b(?!\s*(?:k|km|m|mi|millas)\b)/g;
 
-/** ¿El texto de la categoría parece de menores de 18 años? */
+/** Whether the category text looks like one for under-18s. */
 export const categoryLooksMinor = (category: string): boolean => {
     const text = plain(category);
 
@@ -274,7 +280,7 @@ export const categoryLooksMinor = (category: string): boolean => {
     return [...text.matchAll(SINGLE_AGE)].some((match) => Number(match[1]) < ADULT_AGE);
 };
 
-/** El evento tiene menores si una modalidad lo declara o si alguna categoría lo parece. */
+/** The event has minors if a modality declares it or if any category looks like it does. */
 export const modalitiesIncludeMinors = (
     modalities: readonly {
         includesMinors?: boolean;
@@ -293,7 +299,7 @@ export const minorsModalityLabel = 'Incluye participantes menores de 18 años';
 export const minorsModalityHint =
     'Si la marcas, la búsqueda de fotos por selfie queda apagada en este evento, salvo en los álbumes con búsqueda solo para adultos.';
 
-/** Por qué el fotógrafo no puede encender la búsqueda por selfie, en el panel. */
+/** Why the photographer cannot turn on selfie search, in the panel. */
 export const faceSearchBlockedMessages = {
     minors: 'La búsqueda por selfie está bloqueada en este álbum: el evento tiene categorías de menores de 18 años. Solo se puede encender con «Búsqueda por selfie solo para adultos»; la búsqueda por dorsal sigue disponible.',
     expired:

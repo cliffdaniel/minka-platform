@@ -1,7 +1,8 @@
 /**
- * Documentos para firmar de un evento (deslinde, autorización del apoderado…) y su firma electrónica.
- * Runkay guarda el PDF original, le agrega una hoja de firmas y anota la evidencia de cada firma.
- * Los textos dicen siempre «firma electrónica» (Ley 27269 y su reglamento). Pendiente de revisión legal.
+ * An event's documents to sign (liability waiver, guardian authorization…) and their electronic
+ * signature. Runkay stores the original PDF, adds a signature page to it and records the evidence
+ * of each signature. The texts always say «firma electrónica» (Law 27269 and its regulations).
+ * Pending legal review.
  */
 import { BRAND_NAME } from './beta';
 import { BYTES_PER_KILOBYTE, BYTES_PER_MEGABYTE } from './file-sizes';
@@ -22,17 +23,17 @@ const HOURS_PER_HALF_DAY = 12;
 /** Minutes always take two digits: «9:05». */
 const MINUTE_DIGITS = 2;
 
-/** PDF de hasta 10 MB. */
+/** A PDF of up to 10 MB. */
 export const EVENT_DOCUMENT_MAX_BYTES = EVENT_DOCUMENT_MAX_MEGABYTES * BYTES_PER_MEGABYTE;
 export const EVENT_DOCUMENT_TITLE_MAX_LENGTH = 120;
 /**
- * Imagen de la firma dibujada (PNG), antes de que el servidor la recorte y la vuelva a codificar.
- * En base64 cabe en el límite de 100 KB del cuerpo JSON de la API.
+ * Image of the drawn signature (PNG), before the server crops and re-encodes it.
+ * In base64 it fits within the API's 100 KB limit for the JSON body.
  */
 export const SIGNATURE_IMAGE_MAX_BYTES = SIGNATURE_IMAGE_MAX_KILOBYTES * BYTES_PER_KILOBYTE;
 export const TYPED_SIGNATURE_MAX_LENGTH = 120;
 
-/** Quién firma un documento. */
+/** Who signs a document. */
 export const DOCUMENT_SIGNER_KINDS = ['adults', 'guardians', 'both'] as const;
 export type DocumentSignerKind = (typeof DOCUMENT_SIGNER_KINDS)[number];
 
@@ -45,20 +46,20 @@ export const documentSignerLabels: Record<DocumentSignerKind, string> = {
 export const isDocumentSignerKind = (value: unknown): value is DocumentSignerKind =>
     typeof value === 'string' && (DOCUMENT_SIGNER_KINDS as readonly string[]).includes(value);
 
-/** Si la inscripción (de un menor o de un adulto) necesita este documento firmado. */
+/** Whether the registration (of a minor or of an adult) needs this document signed. */
 export const registrationNeedsDocument = (signers: DocumentSignerKind, minor: boolean): boolean =>
     signers === 'both' || (minor ? signers === 'guardians' : signers === 'adults');
 
-/** Firma la persona misma (adulto) o su apoderado (menor). */
+/** The person signs (adult) or their guardian does (minor). */
 export type DocumentSignerRole = 'participant' | 'guardian';
 export const signerRoleFor = (minor: boolean): DocumentSignerRole =>
     minor ? 'guardian' : 'participant';
 
-/** Cómo firmó: con el dedo o el mouse, o escribiendo su nombre. */
+/** How they signed: with a finger or the mouse, or by typing their name. */
 export const SIGNATURE_METHODS = ['drawn', 'typed'] as const;
 export type SignatureMethod = (typeof SIGNATURE_METHODS)[number];
 
-/** Por dónde llegó el código que confirma la firma. */
+/** The channel that delivered the code confirming the signature. */
 export type SigningCodeChannel = 'email' | 'whatsapp';
 
 export const SIGNATURES_PENDING_LABEL = 'Falta firmar';
@@ -70,7 +71,10 @@ export const ELECTRONIC_SIGNATURE_NOTICE = `Firmas con una firma electrónica (L
 export const guardianSignatureLabel = (minorName: string): string =>
     `Firmo como apoderado de ${minorName}`;
 
-/** Lo que el deportista ve de una inscripción que le falta firmar y no puede firmar desde su cuenta. */
+/**
+ * What the athlete sees for a registration that still needs a signature and that they cannot sign
+ * from their account.
+ */
 export const signsFromOwnAccount = (name: string): string =>
     `${name} lo firma desde su propia cuenta de ${BRAND_NAME}.`;
 
@@ -94,7 +98,7 @@ export const documentMessages = {
     hourlyLimit: 'Pediste demasiados códigos. Vuelve a intentarlo en una hora.',
 } as const;
 
-/** `jdaniel@gmail.com` → `j•••@gmail.com`. Para la pantalla y la hoja de firmas. */
+/** `jdaniel@gmail.com` → `j•••@gmail.com`. For the screen and the signature page. */
 export const maskEmail = (email: string): string => {
     const at = email.lastIndexOf('@');
 
@@ -105,11 +109,11 @@ export const maskEmail = (email: string): string => {
     return `${email[0]}•••${email.slice(at)}`;
 };
 
-/** Código de verificación: 10 caracteres sin letras que se confunden (sin 0, O, 1, I, L). */
+/** Verification code: 10 characters with no easily confused ones (no 0, O, 1, I, L). */
 export const VERIFICATION_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 export const VERIFICATION_CODE_LENGTH = 10;
 
-/** Como se escribió o copió: sin espacios ni guiones, en mayúsculas. `null` si no tiene la forma. */
+/** As typed or copied, without spaces or hyphens, in uppercase. `null` if it is malformed. */
 export const normalizeVerificationCode = (value: string | null | undefined): string | null => {
     const code = (value ?? '').replaceAll(/[\s-]/g, '').toUpperCase();
 
@@ -122,11 +126,11 @@ export const normalizeVerificationCode = (value: string | null | undefined): str
         : null;
 };
 
-/** `ABCDE23456` → `ABCDE-23456`, más fácil de dictar. */
+/** `ABCDE23456` → `ABCDE-23456`, easier to dictate. */
 export const formatVerificationCode = (code: string): string =>
     `${code.slice(0, VERIFICATION_CODE_GROUP_LENGTH)}-${code.slice(VERIFICATION_CODE_GROUP_LENGTH)}`;
 
-/** Lo único que se muestra de quien firmó en la página pública: «María Luisa Quispe» → «M. L. Q.». */
+/** All the public page shows of the signer: «María Luisa Quispe» → «M. L. Q.». */
 export const signerInitials = (name: string): string =>
     name
         .trim()
@@ -139,8 +143,9 @@ export const signerInitials = (name: string): string =>
 const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
 
 /**
- * Fecha y hora de Lima («17 dic. 2026, 9:11 a. m.») igual en el servidor, en el navegador y en un PDF.
- * `Intl` cambia los espacios de «a. m.» según la versión de ICU. El Perú no cambia de hora: UTC−5.
+ * Lima date and time («17 dic. 2026, 9:11 a. m.»), the same on the server, in the browser and in
+ * a PDF. `Intl` changes the spaces in «a. m.» depending on the ICU version. Peru does not change
+ * its clocks: UTC−5.
  */
 export const limaDateTime = (at: string | Date): string => {
     const lima = new Date(
@@ -158,8 +163,9 @@ export const limaDateTime = (at: string | Date): string => {
 };
 
 /**
- * The user agent the Runkay app sends when it signs (`RunkayApp (Android 14)`, `RunkayApp (iPhone; iOS 18.1)`),
- * so the evidence says «App de Runkay en Android» instead of the HTTP library's name.
+ * The user agent the Runkay app sends when it signs (`RunkayApp (Android 14)`,
+ * `RunkayApp (iPhone; iOS 18.1)`), so the evidence says «App de Runkay en Android» instead of the
+ * HTTP library's name.
  */
 export const RUNKAY_APP_USER_AGENT = 'RunkayApp';
 
@@ -169,7 +175,10 @@ interface UserAgentMark {
     name: string;
 }
 
-/** Browsers in the order they are checked: Edge, Opera and Samsung Internet also say «Chrome» and «Safari». */
+/**
+ * Browsers in the order they are checked: Edge, Opera and Samsung Internet also say «Chrome» and
+ * «Safari».
+ */
 const BROWSER_MARKS: readonly UserAgentMark[] = [
     { pattern: /Edg\//, name: 'Edge' },
     { pattern: /OPR\/|Opera/, name: 'Opera' },
@@ -200,8 +209,8 @@ const browserName = (agent: string): string => {
 };
 
 /**
- * Navegador y sistema en pocas palabras para la evidencia («Chrome en Android»), sin guardar el
- * user-agent completo.
+ * Browser and system in a few words for the evidence («Chrome en Android»), without storing the
+ * full user agent.
  */
 export const deviceSummary = (userAgent: string | null | undefined): string => {
     const agent = userAgent ?? '';
@@ -213,6 +222,6 @@ export const deviceSummary = (userAgent: string | null | undefined): string => {
     return `${browserName(agent)} en ${markedName(agent, SYSTEM_MARKS) ?? 'otro sistema'}`;
 };
 
-/** Texto del correo o del WhatsApp con el código para firmar. No nombra el documento. */
+/** Text of the e-mail or WhatsApp message with the signing code. It does not name the document. */
 export const signingCodeMessage = (code: string, minutes: number): string =>
     `Tu código para firmar en ${BRAND_NAME} es ${code}. Vence en ${minutes} minutos. No lo compartas con nadie.`;

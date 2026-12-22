@@ -3,7 +3,7 @@
  * the athlete rules (see `athletes`).
  */
 
-/** Regiones del Perú (24 departamentos y la Provincia Constitucional del Callao). */
+/** Regions of Peru (24 departments and the Constitutional Province of Callao). */
 export const PERU_REGIONS = [
     'Amazonas',
     'Áncash',
@@ -47,7 +47,7 @@ const regionKey = (text: string) =>
         .trim();
 
 /**
- * Ciudades y lugares de eventos frecuentes que no se llaman como su región. Partial: a city that is
+ * Cities and frequent event places that are not named after their region. Partial: a city that is
  * not in the list looks up `undefined`.
  */
 const CITY_REGIONS: Partial<Record<string, PeruRegion>> = {
@@ -109,8 +109,8 @@ const CITY_REGIONS: Partial<Record<string, PeruRegion>> = {
 const REGION_KEYS = new Map(PERU_REGIONS.map((region) => [regionKey(region), region] as const));
 
 /**
- * La región de una ciudad o lugar escrito a mano («Arequipa», «Trujillo», «Miraflores, Lima»). Sin
- * GPS: sirve para «cerca de mí» con la región del perfil. `null` si no se reconoce.
+ * The region of a city or place written by hand («Arequipa», «Trujillo», «Miraflores, Lima»). No
+ * GPS: it serves «cerca de mí» with the profile's region. `null` if it is not recognized.
  */
 export const regionForCity = (city: string | null | undefined): PeruRegion | null => {
     if (!city) {
@@ -130,7 +130,8 @@ export const regionForCity = (city: string | null | undefined): PeruRegion | nul
         return direct;
     }
 
-    // «Miraflores, Lima» o «Playa Asia - Cañete»: la primera parte reconocida, de más larga a más corta.
+    // «Miraflores, Lima» or «Playa Asia - Cañete»: the first recognized part, from longest to
+    // shortest.
     const pieces = city
         .split(/[,\-–/()]/)
         .map(regionKey)

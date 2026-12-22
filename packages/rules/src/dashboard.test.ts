@@ -47,7 +47,7 @@ describe('dashboard metrics', () => {
 
         assert.deepEqual(ids('30'), ['a']);
         assert.deepEqual(ids('ano'), ['a', 'b']);
-        // 2028-01-01T04:00Z es aún 31 de diciembre de 2027 en Lima.
+        // 2028-01-01T04:00Z is still December 31, 2027 in Lima.
         assert.equal(inPeriod(event('d', '2028-01-01T04:00:00Z'), 'ano', now), true);
         assert.deepEqual(ids('todo'), ['a', 'b', 'c']);
     });
@@ -124,7 +124,7 @@ describe('dashboard metrics', () => {
     });
 
     it('starts the months from the Lima month, also in the Lima evening', () => {
-        // 15 de diciembre, 21:00 en Lima = 16 de diciembre, 02:00 UTC.
+        // December 15, 21:00 in Lima = December 16, 02:00 UTC.
         const evening = Date.parse('2027-12-16T02:00:00Z');
 
         assert.deepEqual(
@@ -132,7 +132,8 @@ describe('dashboard metrics', () => {
             ['2027-12', '2028-01', '2028-02'],
         );
 
-        // 31 de enero, 22:00 en Lima: el siguiente mes es febrero aunque en UTC ya sea 1 de febrero.
+        // January 31, 22:00 in Lima: the next month is February, even though in UTC it is already
+        // February 1.
         assert.deepEqual(
             eventsByMonth([], Date.parse('2028-02-01T03:00:00Z'), 2).map(({ id }) => id),
             ['2028-01', '2028-02'],

@@ -1,8 +1,8 @@
 /**
- * Reglas de los datos de contacto del organizador: RUC, WhatsApp y redes sociales.
- * Es la única fuente: las usan la API (validación y normalización) y los formularios de web y
- * mobile (para marcar el campo antes de enviar). Las funciones `normalize*` devuelven el valor
- * canónico o `null` si no es válido.
+ * Rules for the organizer's contact details: RUC, WhatsApp and social networks.
+ * They are the only source: the API uses them (validation and normalization) and so do the web and
+ * mobile forms (to flag the field before sending). The `normalize*` functions return the canonical
+ * value or `null` if it is not valid.
  */
 
 /** SUNAT's weight of each of the first 10 digits, one digit per position. */
@@ -14,7 +14,7 @@ const RUC_CHECK_MODULUS = 11;
 /** The check digit keeps the last digit of the result: 10 is 0 and 11 is 1. */
 const DECIMAL_BASE = 10;
 
-/** RUC de SUNAT: exactamente 11 dígitos, prefijo válido y dígito verificador (módulo 11). */
+/** SUNAT's RUC: exactly 11 digits, a valid prefix and a check digit (modulo 11). */
 export const isValidRuc = (value: string): boolean => {
     if (!/^\d{11}$/.test(value) || !rucPrefixes.includes(value.slice(0, RUC_PREFIX_LENGTH))) {
         return false;
@@ -28,21 +28,21 @@ export const isValidRuc = (value: string): boolean => {
     return (RUC_CHECK_MODULUS - (sum % RUC_CHECK_MODULUS)) % DECIMAL_BASE === Number(value[10]);
 };
 
-/** Acepta espacios, puntos y guiones. */
+/** Accepts spaces, dots and hyphens. */
 export const normalizeRuc = (value: string): string | null => {
     const digits = value.replaceAll(/[\s.-]/g, '');
 
     return isValidRuc(digits) ? digits : null;
 };
 
-/** Celular peruano (9 dígitos que empiezan con 9), con o sin +51. Se guarda como `+519XXXXXXXX`. */
+/** Peruvian mobile (9 digits starting with 9), with or without +51. Saved as `+519XXXXXXXX`. */
 export const normalizeWhatsapp = (value: string): string | null => {
     const digits = value.replaceAll(/[\s().-]/g, '').replace(/^\+?51(?=9\d{8}$)/, '');
 
     return /^9\d{8}$/.test(digits) ? `+51${digits}` : null;
 };
 
-/** Enlace para abrir un chat de WhatsApp con un número guardado como `+519XXXXXXXX`. */
+/** Link to open a WhatsApp chat with a number saved as `+519XXXXXXXX`. */
 export const whatsappLink = (whatsapp: string): string =>
     `https://wa.me/${whatsapp.replaceAll(/\D/g, '')}`;
 
@@ -59,9 +59,9 @@ interface NetworkRule {
     label: string;
     hosts: string[];
     host: string;
-    /** Ruta aceptada, sin el dominio (con la consulta si la red la necesita). */
+    /** Accepted path, without the domain (with the query if the network needs it). */
     path: RegExp;
-    /** Cómo convertir lo escrito sin dominio (`@club`, `club`, `clubs/club`) en ruta. */
+    /** How to turn what is written without a domain (`@club`, `club`, `clubs/club`) into a path. */
     fromHandle: (handle: string) => string;
 }
 
@@ -102,13 +102,13 @@ export const socialLabel = (network: SocialNetwork): string => networks[network]
 const allHosts = Object.values(networks).flatMap(({ hosts }) => hosts);
 const withoutPrefix = (host: string) => host.toLowerCase().replace(/^(www|m)\./, '');
 
-/** Lo escrito es un enlace si trae protocolo, una barra o empieza con el dominio de una red. */
+/** The input is a link if it has a protocol or a slash, or starts with a network's domain. */
 const looksLikeLink = (input: string) =>
     /^https?:\/\//i.test(input) ||
     input.includes('/') ||
     allHosts.includes(withoutPrefix(input.split(/[?#]/)[0]));
 
-/** `decodeURIComponent` sin excepciones: un escape mal formado da `null`. */
+/** `decodeURIComponent` without exceptions: a malformed escape gives `null`. */
 const decode = (text: string) => {
     try {
         return decodeURIComponent(text);
@@ -144,7 +144,7 @@ const pathFromLink = (network: SocialNetwork, input: string): string | null => {
 
     const path = decoded.replaceAll(/^\/+|\/+$/g, '');
 
-    // Facebook identifica algunos perfiles solo por `profile.php?id=`.
+    // Facebook identifies some profiles only by `profile.php?id=`.
     if (network === 'facebook' && path === 'profile.php') {
         return `profile.php?id=${/(?:^|&)id=(\d+)/.exec(query)?.[1] ?? ''}`;
     }
@@ -153,9 +153,9 @@ const pathFromLink = (network: SocialNetwork, input: string): string | null => {
 };
 
 /**
- * Acepta `@usuario`, `usuario` o el enlace de esa red (con o sin `https://`, `www.` o `m.`).
- * Devuelve el enlace canónico, o `null` si es de otro sitio, no identifica una cuenta o no es
- * válido. No usa `URL` para funcionar igual en Node, navegadores y React Native.
+ * Accepts `@user`, `user` or that network's link (with or without `https://`, `www.` or `m.`).
+ * Returns the canonical link, or `null` if it is from another site, does not identify an account or
+ * is not valid. It does not use `URL`, so it works the same in Node, browsers and React Native.
  */
 export const normalizeSocial = (network: SocialNetwork, value: string): string | null => {
     const rule = networks[network];
@@ -172,7 +172,7 @@ export type ContactField = 'ruc' | 'whatsapp' | SocialNetwork;
 
 export const contactFields: readonly ContactField[] = ['ruc', 'whatsapp', ...socialNetworks];
 
-/** Mensajes de error por campo. Los mismos en la API y en los formularios. */
+/** Error messages per field. The same in the API and in the forms. */
 export const contactErrorMessages: Record<ContactField, string> = {
     ruc: 'El RUC no es válido: revisa los 11 dígitos.',
     whatsapp: 'Ingresa un celular peruano de 9 dígitos, por ejemplo 987 654 321.',
@@ -182,7 +182,7 @@ export const contactErrorMessages: Record<ContactField, string> = {
     strava: 'Ingresa tu usuario o un enlace de Strava.',
 };
 
-/** Valor canónico del campo, o `null` si no es válido. */
+/** The field's canonical value, or `null` if it is not valid. */
 export const normalizeContactField = (field: ContactField, value: string): string | null => {
     if (field === 'ruc') {
         return normalizeRuc(value);
@@ -195,7 +195,7 @@ export const normalizeContactField = (field: ContactField, value: string): strin
     return normalizeSocial(field, value);
 };
 
-/** Mensaje de error del campo, o cadena vacía si está bien o vacío (todos son opcionales). */
+/** The field's error message, or an empty string if it is fine or empty (all are optional). */
 export const contactFieldError = (field: ContactField, value: string): string =>
     !value.trim() || normalizeContactField(field, value) !== null
         ? ''

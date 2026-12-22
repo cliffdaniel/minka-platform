@@ -1,7 +1,7 @@
 /**
- * Fotos de eventos: qué archivos se aceptan al subir, los tamaños que genera el procesamiento, los
- * precios de un álbum y los estados del álbum y de cada foto. Las aplican la API (que decide) y la
- * web (que avisa antes de subir y muestra los estados).
+ * Event photos: which files are accepted on upload, the sizes that processing generates, an album's
+ * prices and the states of the album and of each photo. The API (which decides) and the web (which
+ * warns before uploading and shows the states) apply them.
  */
 import { BRAND_NAME } from './beta';
 import { BYTES_PER_MEGABYTE } from './file-sizes';
@@ -15,16 +15,16 @@ const PHOTO_MAX_MEGABYTES = 25;
 /** How far from a whole number of céntimos a price can land through floating-point noise. */
 const CENTS_ROUNDING_TOLERANCE = 1e-6;
 
-/** Peso máximo de una foto: 25 MB. */
+/** Maximum size of a photo: 25 MB. */
 export const PHOTO_MAX_BYTES = PHOTO_MAX_MEGABYTES * BYTES_PER_MEGABYTE;
 
-/** Cuántas fotos se pueden elegir en una tanda de subida. */
+/** How many photos can be picked in one upload batch. */
 export const PHOTO_BATCH_LIMIT = 2000;
 
-/** Cuántas fotos se suben a la vez desde el navegador. */
+/** How many photos are uploaded at once from the browser. */
 export const PHOTO_UPLOAD_CONCURRENCY = 3;
 
-/** Lado largo de la miniatura y de la vista previa, en píxeles, y calidad JPEG de la vista previa. */
+/** Long side of the thumbnail and of the preview, in pixels, and JPEG quality of the preview. */
 export const PHOTO_THUMB_SIZE = 400;
 export const PHOTO_PREVIEW_SIZE = 1280;
 export const PHOTO_PREVIEW_QUALITY = 70;
@@ -37,10 +37,10 @@ export const photoContentTypes: Record<PhotoFormat, string> = {
     webp: 'image/webp',
 };
 
-/** Valor del atributo `accept` del selector de archivos. */
+/** Value of the file picker's `accept` attribute. */
 export const photoAccept = Object.values(photoContentTypes).join(',');
 
-/** Formato real de una foto por sus primeros bytes, o `null` si no es JPEG, PNG ni WebP. */
+/** A photo's real format from its first bytes, or `null` if it is not JPEG, PNG or WebP. */
 export const photoFormatOf = (bytes: Uint8Array): PhotoFormat | null => {
     if (isJpeg(bytes)) {
         return 'jpeg';
@@ -66,8 +66,8 @@ export const photoFileMessages: Record<PhotoFileProblem, string> = {
 };
 
 /**
- * Problema de un archivo antes de subirlo, por su tipo declarado y su peso. La API vuelve a revisar
- * el formato por el contenido (`photoFormatOf`).
+ * A file's problem before uploading it, by its declared type and its size. The API checks the
+ * format again from the content (`photoFormatOf`).
  */
 export const photoFileProblem = (file: { type: string; size: number }): PhotoFileProblem | null => {
     if (!Object.values(photoContentTypes).includes(file.type)) {
@@ -85,16 +85,16 @@ export const photoFileProblem = (file: { type: string; size: number }): PhotoFil
     return null;
 };
 
-/** Aviso si una tanda trae más fotos de las permitidas. */
+/** Warning when a batch has more photos than allowed. */
 export const photoBatchProblem = (count: number): string | null =>
     count > PHOTO_BATCH_LIMIT
         ? `Puedes subir hasta ${PHOTO_BATCH_LIMIT} fotos por tanda. Sube el resto en otra tanda.`
         : null;
 
-/** Estado de un álbum: lo cambia su fotógrafo. */
+/** An album's status: its photographer changes it. */
 export type AlbumStatus = 'draft' | 'published';
 
-/** Lo que se muestra: un álbum oculto por el organizador o el super administrador está «Oculto». */
+/** What is shown: an album hidden by the organizer or the super administrator is «Oculto». */
 export type AlbumState = AlbumStatus | 'hidden';
 
 export const albumStateLabels: Record<AlbumState, string> = {
@@ -120,10 +120,10 @@ export const albumState = (album: StoredAlbum): AlbumState => {
     return album.status === 'published' ? 'published' : 'draft';
 };
 
-/** Un álbum se ve en público si su fotógrafo lo publicó y nadie lo ocultó. */
+/** An album is public if its photographer published it and nobody hid it. */
 export const isAlbumPublic = (album: StoredAlbum): boolean => albumState(album) === 'published';
 
-/** Estado de una foto en el servidor. «Subiendo» solo existe en el navegador. */
+/** A photo's status on the server. «Subiendo» only exists in the browser. */
 export type PhotoStatus = 'processing' | 'ready' | 'error';
 
 export const photoStatusLabels: Record<PhotoStatus, string> = {
@@ -132,11 +132,11 @@ export const photoStatusLabels: Record<PhotoStatus, string> = {
     error: 'Con error',
 };
 
-/** Publicar exige al menos una foto lista. */
+/** Publishing requires at least one ready photo. */
 export const albumPublishProblem = (readyPhotos: number): string | null =>
     readyPhotos > 0 ? null : 'Para publicar el álbum necesitas al menos una foto lista.';
 
-/** Precios de un álbum, en soles. Sin precio de paquete, solo se venden fotos sueltas. */
+/** An album's prices, in soles. Without a package price, only individual photos are sold. */
 export interface AlbumPrices {
     pricePerPhoto: number;
     packagePrice: number | null;
@@ -156,7 +156,7 @@ const priceProblem = (price: number, label: string) => {
     return hasTwoDecimalsAtMost(price) ? null : `${label} admite hasta dos decimales.`;
 };
 
-/** Problema con los precios de un álbum, o `null` si están bien. */
+/** A problem with an album's prices, or `null` if they are valid. */
 export const albumPricesProblem = (prices: AlbumPrices): string | null =>
     priceProblem(prices.pricePerPhoto, 'El precio por foto') ??
     (prices.packagePrice === null
@@ -164,8 +164,8 @@ export const albumPricesProblem = (prices: AlbumPrices): string | null =>
         : priceProblem(prices.packagePrice, 'El precio del paquete'));
 
 /**
- * Lee los precios tal como se escriben en el formulario («15», «15.50» o «15,50»). El precio por foto
- * es obligatorio; el del paquete, opcional.
+ * Reads the prices as they are typed in the form («15», «15.50» or «15,50»). The price per photo is
+ * required; the package price is optional.
  */
 export const readAlbumPrices = (fields: {
     pricePerPhoto: string;
@@ -198,7 +198,7 @@ export const readAlbumPrices = (fields: {
     return problem ? { error: problem } : prices;
 };
 
-/** Campos del perfil de fotógrafo con regla propia. El resto usa las de contacto y de cobro. */
+/** Photographer profile fields with their own rule. The rest use the contact and payment rules. */
 export const PHOTOGRAPHER_BIO_MAX_LENGTH = 300;
 export const PHOTOGRAPHER_ACCOUNT_MAX_LENGTH = 80;
 

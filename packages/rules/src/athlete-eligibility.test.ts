@@ -90,7 +90,8 @@ describe('modality eligibility', () => {
     });
 
     it('uses the modality date when it has its own', () => {
-        // Cumple 18 el 2027-01-05: el evento del 10 lo encuentra adulto, una modalidad del 3, no.
+        // Turns 18 on 2027-01-05: the event on the 10th finds him an adult, a modality on the 3rd
+        // does not.
         const person = { birthDate: '2009-01-05', sex: 'male' };
 
         assert.equal(modalityEligibility({ name: '10K' }, eventDate, person).eligible, true);

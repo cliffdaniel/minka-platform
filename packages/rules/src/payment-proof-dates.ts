@@ -51,7 +51,7 @@ interface LimaClock extends CalendarDay {
     minutes: number;
 }
 
-/** La hora de Lima (UTC−5, sin horario de verano) como instante; `null` si la fecha no existe. */
+/** Lima's time (UTC−5, no daylight saving) as an instant; `null` if the date does not exist. */
 const limaTime = ({ year, month, day, hours, minutes }: LimaClock): Date | null => {
     if (month < 0 || month > LAST_MONTH_INDEX || hours > LAST_HOUR || minutes > LAST_MINUTE) {
         return null;
@@ -98,12 +98,15 @@ const calendarDay = (text: string): CalendarDay | null => {
     return null;
 };
 
-/** The payment moment of a line of the capture, with its day and its time; `null` if it lacks either. */
+/**
+ * The payment moment of a line of the screenshot, with its day and its time; `null` if it lacks
+ * either.
+ */
 export const parseYapeDate = (text: string): Date | null => {
     const day = calendarDay(text);
     const time = CLOCK_TIME.exec(text);
 
-    // Sin la hora no se puede comparar con la orden: la fecha queda sin leer.
+    // Without the time it cannot be compared with the order: the date stays unread.
     if (!day || !time) {
         return null;
     }

@@ -3,7 +3,7 @@ import { it } from 'node:test';
 
 import { regionForCity } from './athlete-regions';
 
-it('regionForCity reconoce la región de ciudades y lugares escritos a mano', () => {
+it('regionForCity recognizes the region of cities and places written by hand', () => {
     assert.equal(regionForCity('Arequipa'), 'Arequipa');
     assert.equal(regionForCity('cusco'), 'Cusco');
     assert.equal(regionForCity('Trujillo'), 'La Libertad');

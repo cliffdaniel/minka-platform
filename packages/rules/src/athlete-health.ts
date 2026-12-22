@@ -42,7 +42,7 @@ export interface HealthCheck extends FormCheck<HealthInput, HealthValues> {
     empty: boolean;
 }
 
-/** Datos de salud normalizados; los vacíos no se guardan. */
+/** Normalized health data; empty values are not saved. */
 export const checkHealth = (input: Partial<HealthInput>): HealthCheck => {
     const errors: Partial<Record<HealthField, string>> = {};
     const values: HealthValues = {};

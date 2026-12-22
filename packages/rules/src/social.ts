@@ -1,7 +1,7 @@
 /**
- * Proveedores para entrar con una red social. La API, la web (rutas `/auth/{proveedor}`) y sus
- * botones usan los mismos identificadores. Que un proveedor esté en la lista no lo habilita: la API
- * informa cuáles tienen credenciales configuradas.
+ * Providers for signing in with a social network. The API, the web (routes `/auth/{provider}`) and
+ * its buttons use the same identifiers. Being on the list does not enable a provider: the API
+ * reports which ones have credentials configured.
  */
 export const socialProviders = ['google', 'facebook', 'apple', 'strava', 'garmin'] as const;
 
@@ -18,5 +18,5 @@ const names: Record<SocialProvider, string> = {
     garmin: 'Garmin Connect',
 };
 
-/** Nombre del proveedor tal como se muestra («Continuar con Google»). */
+/** The provider's name as displayed («Continuar con Google»). */
 export const socialProviderName = (provider: SocialProvider): string => names[provider];

@@ -46,7 +46,7 @@ Actual count of the identifier (excluding proper names and Docker stages): **11 
     - `src/presentation/components/Navigation/dashboard-routes.ts` (`dashboardRoles` and `canShowPublish`);
     - `src/presentation/components/ui/Indicators.tsx` (`roles`);
     - `src/presentation/components/Dashboard/DashboardView.tsx`;
-    - `app/(dashboard)/dashboard/eventos/page.tsx` and `eventos/nuevo/page.tsx`.
+    - `app/(panel)/panel/events/page.tsx` and `events/new/page.tsx`.
 - **Tests and stories:**
     - `ui.test.ts`, `list-filters.test.ts` and `tests/dashboard-navigation.spec.ts` (Playwright, with `RUNKAY_RUNNER_*`);
     - `src/stories/fixtures/demo.ts` (`accounts.runner`);

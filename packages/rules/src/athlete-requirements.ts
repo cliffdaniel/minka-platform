@@ -52,7 +52,7 @@ const isMissing: Record<
     emergency: (profile) => !profile.emergencyName || !profile.emergencyPhone,
 };
 
-/** Lo que falta en el perfil para poder inscribir a esa persona. El celular no se pide a un menor. */
+/** What the profile lacks to register that person. The phone is not asked of a minor. */
 export const missingForRegistration = (
     profile: ProfileSnapshot,
     options: { minor: boolean },
@@ -61,7 +61,7 @@ export const missingForRegistration = (
         isMissing[requirement](profile, options.minor),
     );
 
-/** Porcentaje del perfil completo (sin la salud, que es opcional). */
+/** Percentage of the profile that is complete (without health, which is optional). */
 export const profileCompletion = (
     profile: ProfileSnapshot,
     options: { minor: boolean },
@@ -81,7 +81,7 @@ export const profileCompletion = (
     return Math.round((checks.filter(Boolean).length / checks.length) * PERCENT);
 };
 
-/** Une la lista de lo que falta en una frase: «documento, sexo y contacto de emergencia». */
+/** Joins the list of what is missing in one phrase: «documento, sexo y contacto de emergencia». */
 export const listRequirements = (missing: readonly RegistrationRequirement[]): string => {
     const labels = missing.map((item) => registrationRequirementLabels[item]);
 
@@ -92,7 +92,7 @@ export const listRequirements = (missing: readonly RegistrationRequirement[]): s
     return `${labels.slice(0, -1).join(', ')} y ${labels.at(-1)}`;
 };
 
-/** Nombre para listados públicos: un menor solo con iniciales («M. Q.»). */
+/** Name for public lists: a minor shows only with initials («M. Q.»). */
 export const publicParticipantName = (fullName: string, minor: boolean): string => {
     const name = clean(fullName);
 

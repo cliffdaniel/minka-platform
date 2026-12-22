@@ -1,8 +1,8 @@
-/** Texto sin tildes y en minúsculas, para que «camana» encuentre «Camaná». */
+/** Text without accents and in lowercase, so «camana» finds «Camaná». */
 export const normalizeText = (text: string): string =>
     text.normalize('NFD').replaceAll(/[̀-ͯ]/g, '').toLowerCase().trim();
 
-/** ¿Alguno de los campos contiene la búsqueda? Una búsqueda vacía coincide con todo. */
+/** Does any of the fields contain the query? An empty query matches everything. */
 export const matchesQuery = (query: string, ...fields: (string | null | undefined)[]): boolean => {
     const wanted = normalizeText(query);
 

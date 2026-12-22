@@ -1,9 +1,9 @@
 /**
- * Libro de ganancias de los fotógrafos (Bloque E4). Cada pedido pagado deja un movimiento de venta
- * con la venta bruta, la comisión de Runkay y el neto del fotógrafo, tal como se guardaron en el
- * pedido. El super administrador registra a mano las liquidaciones (lo que se le transfirió al
- * fotógrafo); no hay pagos automáticos. El saldo es la suma de los netos: ventas en positivo,
- * liquidaciones en negativo. Los movimientos no se editan ni se borran.
+ * Photographers' earnings ledger (Block E4). Each paid order leaves a sale entry with the gross
+ * sale, Runkay's commission and the photographer's net, as they were stored on the order. The super
+ * administrator records payouts by hand (what was transferred to the photographer); there are no
+ * automatic payments. The balance is the sum of the nets: sales are positive, payouts negative.
+ * Entries are never edited or deleted.
  */
 import type { FormCheck } from './form-check';
 import { fromCents, limaDay, sumSoles, toCents } from './metrics';
@@ -11,7 +11,7 @@ import { fromCents, limaDay, sumSoles, toCents } from './metrics';
 /** Amounts always show their two decimals: the céntimos. */
 const SOLES_DECIMALS = 2;
 
-/** Length of a day written as `AAAA-MM-DD`. */
+/** Length of a day written as `YYYY-MM-DD`. */
 const ISO_DAY_LENGTH = 10;
 
 export type PhotoLedgerKind = 'sale' | 'payout';
@@ -21,28 +21,28 @@ export const photoLedgerKindLabels: Record<PhotoLedgerKind, string> = {
     payout: 'Liquidación',
 };
 
-/** Un monto en soles siempre con sus céntimos («S/ 0.00», «-S/ 12.50»), para saldos y totales. */
+/** An amount in soles, always with céntimos («S/ 0.00», «-S/ 12.50»), for balances and totals. */
 export const solesAmount = (amount: number | string): string => {
     const cents = toCents(amount);
 
     return `${cents < 0 ? '-' : ''}S/ ${fromCents(Math.abs(cents)).toFixed(SOLES_DECIMALS)}`;
 };
 
-/** El saldo por liquidar: la suma de los netos de los movimientos. */
+/** The balance still to be paid out: the sum of the entries' nets. */
 export const ledgerBalance = (entries: readonly { net: number | string }[]): number =>
     sumSoles(entries.map((entry) => entry.net));
 
-/** Resta en céntimos, sin errores de redondeo. */
+/** Subtracts in céntimos, without rounding errors. */
 export const subtractSoles = (from: number | string, amount: number | string): number =>
     fromCents(toCents(from) - toCents(amount));
 
-// ── Liquidaciones ──────────────────────────────────────────────────────────────────────────────
+// ── Payouts ────────────────────────────────────────────────────────────────────────────────────
 
 /** Shortest payout reference, in characters. */
 export const PAYOUT_REFERENCE_MIN_LENGTH = 2;
 export const PAYOUT_REFERENCE_MAX_LENGTH = 120;
 
-/** Monto máximo de una liquidación: lo que cabe en la columna (`numeric(10,2)`). */
+/** Maximum payout amount: what fits in the column (`numeric(10,2)`). */
 export const PAYOUT_MAX_AMOUNT = 9_999_999.99;
 
 export const payoutMessages = {
@@ -58,14 +58,14 @@ export const payoutMessages = {
 
 export interface PayoutInput {
     amount: string | number;
-    /** Día de la transferencia, `AAAA-MM-DD` en hora de Perú. */
+    /** Day of the transfer, `YYYY-MM-DD` in Peru time. */
     paidOn: string;
     reference: string;
 }
 
 export type PayoutField = keyof PayoutInput;
 
-/** El monto escrito («150», «150.5», «150,50») en soles, o `null` si no es un monto válido. */
+/** The typed amount («150», «150.5», «150,50») in soles, or `null` if it is not a valid amount. */
 export const parseSolesAmount = (value: string | number): number | null => {
     const text = String(value).trim().replace(',', '.');
 
@@ -89,8 +89,8 @@ const isDay = (value: string) => {
 };
 
 /**
- * Revisa una liquidación antes de guardarla: monto positivo y no mayor que el saldo, día de la
- * transferencia que no sea futuro (en hora de Perú) y la referencia. `balance` es el saldo actual.
+ * Checks a payout before saving it: a positive amount no greater than the balance, a transfer day
+ * that is not in the future (in Peru time) and the reference. `balance` is the current balance.
  */
 export const checkPayout = (
     input: PayoutInput,
@@ -124,7 +124,7 @@ export const checkPayout = (
 };
 
 /**
- * Momento que se guarda para una liquidación: el mediodía en hora de Perú del día de la
- * transferencia, para que cuente en ese día y en ese mes.
+ * The moment stored for a payout: noon in Peru time on the day of the transfer, so it counts in
+ * that day and that month.
  */
 export const payoutOccurredAt = (paidOn: string): Date => new Date(`${paidOn}T12:00:00-05:00`);

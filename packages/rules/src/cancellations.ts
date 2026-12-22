@@ -1,13 +1,13 @@
 /**
- * Cancelación por el deportista (demo del deportista, P1): el organizador decide si su evento la
- * permite y hasta cuándo (sin fecha, hasta que empieza). Las devoluciones se coordinan fuera de
- * Runkay según el texto del organizador.
+ * Cancellation by the athlete (athlete demo, P1): the organizer decides whether their event allows
+ * it and until when (with no date, until the event starts). Refunds are arranged outside Runkay
+ * according to the organizer's text.
  */
 
 export interface CancellationPolicy {
     allowsCancellation: boolean;
     cancellationDeadline: string | Date | null | undefined;
-    /** Inicio del evento (o de la modalidad). */
+    /** Start of the event (or of the modality). */
     eventDate: string | Date;
 }
 
@@ -16,13 +16,13 @@ export type CancellationClosed = 'not_allowed' | 'deadline_passed';
 const time = (value: string | Date) =>
     value instanceof Date ? value.getTime() : Date.parse(value);
 
-/** Último momento para cancelar: la fecha del organizador o, sin ella, el inicio del evento. */
+/** Last moment to cancel: the organizer's date or, without one, the start of the event. */
 export const cancellationLimit = (policy: CancellationPolicy): number =>
     policy.cancellationDeadline
         ? Math.min(time(policy.cancellationDeadline), time(policy.eventDate))
         : time(policy.eventDate);
 
-/** Por qué el deportista ya no puede cancelar, o `null` si todavía puede. */
+/** Why the athlete can no longer cancel, or `null` if they still can. */
 export const athleteCancellationClosed = (
     policy: CancellationPolicy,
     now: number,
@@ -34,7 +34,7 @@ export const athleteCancellationClosed = (
     return now < cancellationLimit(policy) ? null : 'deadline_passed';
 };
 
-/** Lo que escribe el organizador: la fecha límite debe caer antes del inicio del evento. */
+/** What the organizer writes: the deadline must fall before the start of the event. */
 export const cancellationDeadlineProblem = (
     deadline: string | Date | null | undefined,
     eventDate: string | Date,

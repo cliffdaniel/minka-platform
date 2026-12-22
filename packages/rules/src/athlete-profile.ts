@@ -11,7 +11,7 @@ import type { Sex, ShirtSize } from './athletes';
  */
 import type { DocumentType } from './participants';
 
-/** Lo que se escribe en el formulario del perfil. Todo opcional: cada sección se guarda por separado. */
+/** What is typed in the profile form. All optional: each section is saved separately. */
 export interface AthleteProfileInput {
     firstName: string;
     lastName: string;
@@ -20,7 +20,7 @@ export interface AthleteProfileInput {
     birthDate: string;
     sex: string;
     phone: string;
-    /** Código ISO del país de residencia; `PE` por defecto. */
+    /** ISO code of the country of residence; `PE` by default. */
     country: string;
     region: string;
     province: string;
@@ -87,7 +87,7 @@ export const athleteProfileMessages: Record<AthleteProfileField, string> & { adu
         'Para tener tu propia cuenta necesitas 18 años o más. Un adulto puede agregarte como persona a su cargo.',
 };
 
-/** Valores ya normalizados, solo de los campos enviados. */
+/** Values already normalized, only for the fields sent. */
 export interface AthleteProfileValues {
     firstName?: string;
     lastName?: string;
@@ -112,8 +112,8 @@ export interface AthleteProfileValues {
 
 export interface CheckProfileOptions {
     now: number;
-    /** `minor`: perfil de una persona a cargo (debe tener menos de 18); `adult`: el titular de la cuenta. */
+    /** `minor`: profile of a dependent (must be under 18); `adult`: the account holder. */
     kind: 'adult' | 'minor';
-    /** Para los ID de las marcas nuevas. */
+    /** For the IDs of new personal bests. */
     newId?: () => string;
 }

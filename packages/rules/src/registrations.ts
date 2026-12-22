@@ -1,12 +1,12 @@
 /**
- * Inscripción a un evento: precio y cupos por modalidad, cuándo se puede inscribir, datos del
- * participante y resumen para el organizador. Las aplican la API (que decide) y web y mobile (que
- * muestran y marcan los campos antes de enviar).
+ * Registration for an event: price and spots per modality, when one can register, the participant's
+ * data and the summary for the organizer. The API applies these rules (it decides), and so do web
+ * and mobile (they show the fields and flag them before sending).
  */
 import { BRAND_NAME } from './beta';
 import { CENTS_PER_SOL } from './units';
 
-/** Precio máximo de una modalidad, en soles, y cupo máximo. */
+/** Highest price of a modality, in soles, and highest number of spots. */
 export const MAX_MODALITY_PRICE = 99_999;
 export const MAX_MODALITY_CAPACITY = 100_000;
 
@@ -15,18 +15,24 @@ const SOL_DECIMALS = 2;
 /** Floating point slack when checking cents: 19.99 * 100 is 1998.9999999999998. */
 const CENTS_TOLERANCE = 1e-6;
 
-/** Lo que una modalidad dice sobre su inscripción. `price` en soles: `0` es gratis; sin precio, «consultar». */
+/**
+ * What a modality says about its registration. `price` in soles: `0` is free; with no price,
+ * «consultar».
+ */
 export interface ModalitySales {
     name?: string;
     price?: number | null;
     capacity?: number | null;
-    /** Fecha y hora límite de inscripción (ISO). */
+    /** Registration deadline, date and time (ISO). */
     registrationDeadline?: string | null;
-    /** Inicio propio de la modalidad (ISO); si falta, el del evento. */
+    /** The modality's own start (ISO); when missing, the event's start. */
     date?: string | null;
 }
 
-/** Precio para mostrar: «Gratis», «S/ 80.00» o «Consultar con el organizador» si no lo definió. */
+/**
+ * Price to display: «Gratis», «S/ 80.00», or «Consultar con el organizador» when the organizer has
+ * not set it.
+ */
 export const formatSoles = (price?: number | null): string => {
     if (price === null || price === undefined) {
         return 'Consultar con el organizador';
@@ -72,8 +78,8 @@ const deadlineProblem = (deadline: number, start: number, name: string): string 
 };
 
 /**
- * Problema con el precio, el cupo o la fecha límite de una modalidad, o `null` si están bien.
- * `eventStart` es el inicio del evento (ISO), para las modalidades sin inicio propio.
+ * The problem with a modality's price, spots or deadline, or `null` when they are fine.
+ * `eventStart` is the event's start (ISO), for modalities without a start of their own.
  */
 export const modalitySalesProblem = (
     modality: ModalitySales,
@@ -90,18 +96,21 @@ export const modalitySalesProblem = (
     );
 };
 
-/** Cupos libres, o `null` si la modalidad no tiene cupo máximo. */
+/** Spots left, or `null` when the modality has no spot limit. */
 export const spotsLeft = (capacity: number | null | undefined, taken: number): number | null =>
     capacity === null || capacity === undefined ? null : Math.max(0, capacity - taken);
 
 /**
- * Por qué no se puede inscribir en una modalidad. `external`: el evento se inscribe solo en la web
- * oficial del organizador (events-brands C1, eventos destacados importados): Runkay no recibe
- * inscripciones ni pagos para él.
+ * Why registration for a modality is not possible. `external`: the event takes registrations only
+ * on the organizer's official site (events-brands C1, imported featured events): Runkay takes no
+ * registrations or payments for it.
  */
 export type RegistrationClosedReason = 'external' | 'not_open' | 'no_price' | 'closed' | 'full';
 
-/** The Spanish message the API sends with its 409 when an event takes registrations only on its official site. */
+/**
+ * The Spanish message the API sends with its 409 when an event takes registrations only on its
+ * official site.
+ */
 export const externalRegistrationMessage = `Las inscripciones de este evento se hacen en la web oficial del organizador, no en ${BRAND_NAME}.`;
 
 export const registrationClosedMessages: Record<RegistrationClosedReason, string> = {
@@ -135,9 +144,10 @@ const closingTime = (modality: ModalitySales, eventDate: string | Date): number 
 };
 
 /**
- * Motivo por el que no se puede inscribir en `modality`, o `null` si se puede. Un evento con
- * inscripción externa nunca se inscribe en Runkay. El evento debe estar publicado; la modalidad, tener precio; la inscripción cierra en la fecha límite o, sin ella, al
- * inicio de la modalidad; y `taken` (pendientes y confirmadas) no puede llegar al cupo.
+ * Why registration for `modality` is not possible, or `null` when it is. An event with external
+ * registration never takes registrations in Runkay. The event must be published and the modality
+ * must have a price; registration closes at the deadline or, without one, at the start of the
+ * modality; and `taken` (pending and confirmed) cannot reach the spot limit.
  */
 export const registrationClosedReason = ({
     event,
@@ -168,7 +178,7 @@ export const registrationClosedReason = ({
     return null;
 };
 
-/** Estado de una inscripción. */
+/** Status of a registration. */
 export type RegistrationStatus = 'pending' | 'confirmed' | 'cancelled';
 
 export const registrationStatusLabels: Record<RegistrationStatus, string> = {
@@ -177,13 +187,16 @@ export const registrationStatusLabels: Record<RegistrationStatus, string> = {
     cancelled: 'Cancelada',
 };
 
-/** Gratis queda confirmada al instante; con precio, pendiente hasta que el organizador confirme el pago. */
+/**
+ * A free registration is confirmed at once; a paid one stays pending until the organizer confirms
+ * the payment.
+ */
 export const initialRegistrationStatus = (price: number): RegistrationStatus =>
     price === 0 ? 'confirmed' : 'pending';
 
 /**
- * Las cuatro cifras del panel del organizador: inscritos (pendientes y confirmadas), confirmados,
- * pendientes e ingreso confirmado en soles (sumado en céntimos para no arrastrar decimales).
+ * The four figures of the organizer's dashboard: registered athletes (pending and confirmed),
+ * confirmed, pending, and confirmed income in soles (summed in cents to avoid stray decimals).
  */
 export const summarizeRegistrations = (
     // Any status: the API also counts rows whose status is not a `RegistrationStatus`.
@@ -205,11 +218,11 @@ export const summarizeRegistrations = (
     };
 };
 
-/** Precio, cupo y fecha límite tal como se escriben en el formulario de una modalidad. */
+/** Price, spots and deadline as typed in a modality's form. */
 export interface ModalitySalesFields {
     price: string;
     capacity: string;
-    /** `AAAA-MM-DD` y `HH:MM`, en hora de Perú. */
+    /** `YYYY-MM-DD` and `HH:MM`, in Peru time. */
     deadlineDay: string;
     deadlineTime: string;
 }
@@ -252,8 +265,8 @@ const salesFormatError = ({ label, price, capacity, day, time }: SalesText): str
 };
 
 /**
- * Lee precio, cupo y fecha límite del formulario. Vacíos quedan sin definir. Acepta coma decimal
- * («80,50»). Solo comprueba la forma; `modalitySalesProblem` comprueba los límites y la fecha.
+ * Reads price, spots and deadline from the form. Empty fields stay undefined. Accepts a decimal
+ * comma («80,50»). Only checks the shape; `modalitySalesProblem` checks the limits and the date.
  */
 export const readModalitySales = (
     fields: ModalitySalesFields,
@@ -272,7 +285,7 @@ export const readModalitySales = (
     return {
         ...(price ? { price: Number(price) } : {}),
         ...(capacity ? { capacity: Number(capacity) } : {}),
-        // Perú no cambia de hora: siempre UTC−5, como el resto del formulario.
+        // Peru has no daylight saving time: always UTC−5, like the rest of the form.
         ...(day ? { registrationDeadline: `${day}T${time}:00-05:00` } : {}),
     };
 };

@@ -1,21 +1,21 @@
 /**
- * Enlaces de un solo uso que llegan por correo para elegir una contraseña: la invitación de un
- * organizador y la recuperación de la contraseña. Los mismos mensajes en la API, web y mobile.
+ * Single-use links that arrive by e-mail to choose a password: an organizer's invitation and the
+ * password reset. The same messages in the API, web and mobile.
  */
 
-/** Por qué un enlace no sirve. */
+/** Why a link does not work. */
 import { BRAND_NAME } from './beta';
 
 export type AccountLinkProblem = 'invalid' | 'expired' | 'used';
 
-/** Estado HTTP con el que la API responde cada problema. */
+/** HTTP status the API responds with for each problem. */
 export const accountLinkStatus: Record<AccountLinkProblem, number> = {
     invalid: 404,
     expired: 410,
     used: 409,
 };
 
-/** Problema según el estado HTTP de la respuesta, o `null` si no es uno de estos. */
+/** The problem for the response's HTTP status, or `null` if it is not one of these. */
 export const accountLinkProblemOf = (status: number): AccountLinkProblem | null =>
     (Object.keys(accountLinkStatus) as AccountLinkProblem[]).find(
         (problem) => accountLinkStatus[problem] === status,
@@ -36,12 +36,12 @@ export const passwordResetMessages: Record<AccountLinkProblem, string> = {
 };
 
 /**
- * Lo que se responde siempre al pedir el enlace, exista o no la cuenta: así nadie puede averiguar
- * qué correos están registrados.
+ * What is always answered when the link is requested, whether or not the account exists: that way
+ * nobody can find out which e-mails are registered.
  */
 export const passwordResetRequestedMessage =
     'Si hay una cuenta con ese correo, te enviamos un enlace para elegir una contraseña nueva. Vence en 1 hora. Revisa también la carpeta de correo no deseado.';
 
-/** Después de elegir la contraseña nueva con el enlace. */
+/** After choosing the new password with the link. */
 export const passwordResetDoneMessage =
     'Listo: cambiamos tu contraseña y cerramos todas tus sesiones. Inicia sesión con la contraseña nueva.';

@@ -1,12 +1,12 @@
 /**
- * Cálculos del panel de inicio (web y mobile): periodo, próximos eventos, repartos, eventos por
- * mes, avance del perfil y actividad reciente. Funcionan sobre formas mínimas de evento y cuenta.
+ * Home dashboard calculations (web and mobile): period, upcoming events, breakdowns, events per
+ * month, profile progress and recent activity. They work on minimal event and account shapes.
  */
 
 import { isCancelledEvent } from './events';
 import { LIMA_UTC_OFFSET_HOURS, MILLISECONDS_PER_DAY, PERCENT } from './units';
 
-/** Periodo del selector del panel. */
+/** Period of the dashboard selector. */
 export type DashboardPeriod = '30' | 'ano' | 'todo';
 
 export const dashboardPeriods: { value: DashboardPeriod; label: string }[] = [
@@ -18,7 +18,7 @@ export const dashboardPeriods: { value: DashboardPeriod; label: string }[] = [
 export const parsePeriod = (value: unknown): DashboardPeriod =>
     value === 'ano' || value === 'todo' ? value : '30';
 
-/** Lo mínimo de un evento que necesitan estos cálculos. */
+/** The minimum of an event that these calculations need. */
 export interface DashboardEvent {
     id: string;
     title: string;
@@ -31,7 +31,7 @@ export interface DashboardEvent {
     modalities?: { date?: string }[];
 }
 
-/** Lo mínimo de una cuenta. */
+/** The minimum of an account. */
 export interface DashboardAccount {
     id: string;
     name: string;
@@ -73,7 +73,10 @@ const limaMonth = (time: number) =>
         timeZone: 'America/Lima',
     }).format(time);
 
-/** ¿El evento cae en el periodo? «30» = empieza entre hoy y dentro de 30 días; «ano» = este año (hora de Perú). */
+/**
+ * Whether the event falls in the period. «30» = it starts between today and 30 days from now;
+ * «ano» = this year (Peru time).
+ */
 export const inPeriod = (
     event: Pick<DashboardEvent, 'date'>,
     period: DashboardPeriod,
@@ -92,7 +95,7 @@ export const inPeriod = (
     return true;
 };
 
-/** Primer inicio por delante entre el del evento y los de sus modalidades; `Infinity` si no queda ninguno. */
+/** First start still ahead among the event's and its modalities'; `Infinity` if none is left. */
 export const nextScheduledStart = (
     event: Pick<DashboardEvent, 'date' | 'modalities'>,
     now: number,
@@ -107,7 +110,7 @@ export const nextScheduledStart = (
     return Math.min(...upcoming);
 };
 
-/** Eventos publicados que todavía tienen un inicio por delante, del más cercano al más lejano. */
+/** Published events that still have a start ahead, from the nearest to the farthest. */
 export const upcomingEvents = <E extends DashboardEvent>(
     events: readonly E[],
     now: number,
@@ -133,7 +136,7 @@ export interface BreakdownOptions {
     limit?: number;
 }
 
-/** Cuenta por clave, de mayor a menor; con `limit`, lo demás se suma en «Otros». */
+/** Counts per key, from most to fewest; with `limit`, the rest adds up into «Otros». */
 export const breakdown = <T>(
     items: readonly T[],
     keyOf: (item: T) => string | undefined,
@@ -172,13 +175,17 @@ export const breakdown = <T>(
     ];
 };
 
-/** Eventos por mes en los próximos `months` meses (incluido el actual), con todos los meses aunque estén vacíos. */
+/**
+ * Events per month over the next `months` months (the current one included), with every month
+ * even when it is empty.
+ */
 export const eventsByMonth = (
     events: readonly Pick<DashboardEvent, 'date'>[],
     now: number,
     months = 3,
 ): Breakdown[] => {
-    // Los meses salen del mes de Lima de `now`, no del mes UTC: de 19:00 a 24:00 en Lima ya es el día siguiente en UTC.
+    // The months come from the Lima month of `now`, not the UTC month: from 19:00 to 24:00 in
+    // Lima it is already the next day in UTC.
     const [year, month] = limaMonth(now).split('-').map(Number);
 
     const keys = Array.from({ length: months }, (_, index) => {
@@ -213,7 +220,10 @@ export const eventsByMonth = (
     });
 };
 
-/** Porcentaje del perfil completo según lo recomendado que falta (descripción, ciudad, logo, contacto). */
+/**
+ * Profile completeness percentage, from the recommended fields still missing (description, city,
+ * logo, contact).
+ */
 export const profileCompleteness = (missing: readonly string[]): number =>
     Math.round(
         ((RECOMMENDED_PROFILE_FIELDS - Math.min(RECOMMENDED_PROFILE_FIELDS, missing.length)) /
@@ -229,7 +239,7 @@ export interface ActivityEntry {
     kind: 'event' | 'account' | 'profile';
 }
 
-/** Actividad reciente: la mezcla de fuentes, de lo más nuevo a lo más viejo, como máximo `limit`. */
+/** Recent activity: the mix of sources, from newest to oldest, at most `limit` entries. */
 export const recentActivity = (entries: readonly ActivityEntry[], limit = 6): ActivityEntry[] =>
     [...entries]
         .filter((entry) => Number.isFinite(Date.parse(entry.at)))
@@ -273,22 +283,22 @@ export const accountActivity = <A extends DashboardAccount>(
             : [],
     );
 
-/** Ventana de un periodo en milisegundos: `[from, to)`. */
+/** A period's window in milliseconds: `[from, to)`. */
 interface Window {
     from: number;
     to: number;
 }
 
 const limaYearWindow = (year: number): Window => ({
-    // Lima es UTC−5 todo el año (sin horario de verano).
+    // Lima is UTC−5 all year round (no daylight saving time).
     from: Date.UTC(year, 0, 1, LIMA_MIDNIGHT_UTC_HOUR),
     to: Date.UTC(year + 1, 0, 1, LIMA_MIDNIGHT_UTC_HOUR),
 });
 
 /**
- * La ventana del periodo y la del periodo anterior del mismo largo. «30» = de ayer a dentro de
- * 30 días (como `inPeriod`) contra los 31 días previos; «ano» = este año contra el pasado; «todo»
- * no tiene periodo anterior.
+ * The period's window and the window of the previous period of the same length. «30» = from
+ * yesterday to 30 days from now (like `inPeriod`) against the previous 31 days; «ano» = this year
+ * against last year; «todo» has no previous period.
  */
 export const periodWindows = (
     period: DashboardPeriod,
@@ -320,7 +330,10 @@ const within = (window: Window | null) => (event: Pick<DashboardEvent, 'date'>) 
     return start >= window.from && start < window.to;
 };
 
-/** Un indicador con su valor en el periodo anterior; `previous` es `null` cuando no hay con qué comparar. */
+/**
+ * A stat with its value in the previous period; `previous` is `null` when there is nothing to
+ * compare it with.
+ */
 export interface StatValue {
     current: number;
     previous: number | null;
@@ -338,7 +351,10 @@ const organizerKey = (event: Pick<DashboardEvent, 'organizerId' | 'organizer'>) 
 const distinct = (values: (string | undefined)[]) =>
     new Set(values.map((value) => value?.trim().toLocaleLowerCase('es')).filter(Boolean)).size;
 
-/** Eventos, organizadores con eventos y ciudades con eventos en el periodo y en el anterior. Los cancelados no cuentan. */
+/**
+ * Events, organizers with events and cities with events in the period and in the previous one.
+ * Cancelled events do not count.
+ */
 export const dashboardStats = (
     events: readonly DashboardEvent[],
     period: DashboardPeriod,
@@ -369,11 +385,11 @@ export const dashboardStats = (
 
 export interface Trend {
     direction: 'up' | 'down' | 'flat';
-    /** Texto corto: «+25 %», «−3 %», «0 %» o «+4» cuando antes no había nada. */
+    /** Short text: «+25 %», «−3 %», «0 %», or «+4» when there was nothing before. */
     label: string;
 }
 
-/** Variación contra el periodo anterior; `null` si no hay periodo anterior. */
+/** Change against the previous period; `null` if there is no previous period. */
 export const trend = ({ current, previous }: StatValue): Trend | null => {
     if (previous === null) {
         return null;

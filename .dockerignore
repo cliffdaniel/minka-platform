@@ -16,8 +16,8 @@ runkay-mobile/android/.gradle
 runkay-mobile/android/app/.cxx
 runkay-mobile/ios/Pods
 runkay-mobile/ios/build
-# Local test photos of the web: they never go into the image (see runkay-web/docs/producto/fotos.md).
-**/public/fotos-dev
+# Local test photos of the web: they never go into the image (see runkay-web/docs/product/photos.md).
+**/public/photos-dev
 **/.env
 **/.env.*
 !**/.env.example

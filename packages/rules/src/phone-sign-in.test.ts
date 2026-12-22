@@ -27,7 +27,7 @@ import {
 const now = new Date('2026-12-16T15:00:00Z');
 const secondsAgo = (seconds: number) => new Date(now.getTime() - seconds * 1000);
 
-test('las constantes del código son las aprobadas', () => {
+test('the code constants are the approved ones', () => {
     assert.equal(PHONE_CODE_LENGTH, 6);
     assert.equal(PHONE_CODE_TTL_MINUTES, 10);
     assert.equal(PHONE_CODE_MAX_ATTEMPTS, 5);
@@ -37,7 +37,7 @@ test('las constantes del código son las aprobadas', () => {
     assert.equal(DEFAULT_PHONE_CODE_CHANNEL, 'whatsapp');
 });
 
-test('el número es un celular peruano guardado como +519XXXXXXXX, con la regla del WhatsApp', () => {
+test('the number is a Peruvian mobile stored as +519XXXXXXXX, with the WhatsApp rule', () => {
     assert.equal(normalizeSignInPhone, normalizeWhatsapp);
     assert.equal(normalizeSignInPhone('987 654 123'), '+51987654123');
     assert.equal(normalizeSignInPhone('+51 987-654-123'), '+51987654123');
@@ -46,14 +46,14 @@ test('el número es un celular peruano guardado como +519XXXXXXXX, con la regla 
     assert.equal(normalizeSignInPhone('98765412'), null);
 });
 
-test('el número se enmascara para la pantalla y los logs', () => {
+test('the number is masked for the screen and the logs', () => {
     assert.equal(maskPhone('+51987654123'), '+51 9•• ••• 123');
     assert.equal(maskPhone('987654123'), '+51 9•• ••• 123');
     assert.equal(maskPhone('cualquier cosa'), '+51 ••• ••• •••');
     assert.equal(formatPhone('+51987654123'), '+51 987 654 123');
 });
 
-test('canales y código', () => {
+test('channels and code', () => {
     assert.ok(isPhoneCodeChannel('sms'));
     assert.ok(isPhoneCodeChannel('whatsapp'));
     assert.ok(!isPhoneCodeChannel('telegram'));
@@ -65,7 +65,7 @@ test('canales y código', () => {
     assert.equal(normalizePhoneCode('12345a'), null);
 });
 
-test('un código se puede comprobar mientras esté pendiente, vigente y con intentos', () => {
+test('a code can be checked while it is pending, unexpired and has attempts left', () => {
     const expiresAt = new Date(now.getTime() + 60_000);
 
     assert.equal(phoneCodeClosed({ status: 'pending', expiresAt, attempts: 0 }, now), null);
@@ -82,7 +82,7 @@ test('un código se puede comprobar mientras esté pendiente, vigente y con inte
     assert.equal(phoneCodeClosed({ status: 'replaced', expiresAt, attempts: 0 }, now), 'expired');
 });
 
-test('reenviar solo a los 30 segundos y como máximo 5 códigos por hora', () => {
+test('resend only after 30 seconds and at most 5 codes per hour', () => {
     assert.equal(phoneCodeRequestProblem([], now), null);
 
     assert.deepEqual(phoneCodeRequestProblem([secondsAgo(10)], now), {
@@ -105,11 +105,11 @@ test('reenviar solo a los 30 segundos y como máximo 5 códigos por hora', () =>
         retryAfterSeconds: 600,
     });
 
-    // Los de hace más de una hora no cuentan.
+    // Codes sent more than an hour ago do not count.
     assert.equal(phoneCodeRequestProblem([secondsAgo(4000), ...five.slice(1)], now), null);
 });
 
-test('mensajes en español', () => {
+test('messages in Spanish', () => {
     assert.equal(phoneSignInMessages.unavailable, 'Pronto podrás entrar con tu celular.');
     assert.equal(wrongPhoneCodeMessage(3), 'El código no es correcto. Te quedan 3 intentos.');
     assert.equal(wrongPhoneCodeMessage(1), 'El código no es correcto. Te queda 1 intento.');
@@ -117,7 +117,7 @@ test('mensajes en español', () => {
     assert.match(phoneCodeMessage('123456'), /123456.*10 minutos/);
 });
 
-test('cuenta regresiva para reenviar', () => {
+test('countdown to resend', () => {
     assert.equal(formatCountdown(30), '0:30');
     assert.equal(formatCountdown(5), '0:05');
     assert.equal(formatCountdown(65), '1:05');

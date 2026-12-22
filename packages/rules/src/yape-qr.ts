@@ -1,6 +1,6 @@
 /**
- * El QR de Yape del organizador o del fotógrafo y el paso de pago. El QR es privado: solo lo ve quien
- * tiene un pago pendiente con esa persona, nunca una página pública.
+ * The organizer's or photographer's Yape QR and the payment step. The QR is private: only someone
+ * with a pending payment to that person sees it, never a public page.
  */
 import { BYTES_PER_MEGABYTE } from './file-sizes';
 import { isJpeg, looksLikePng } from './image-signatures';
@@ -9,12 +9,12 @@ import { formatSoles } from './registrations';
 /** Heaviest Yape QR image, in megabytes. */
 const YAPE_QR_MAX_MEGABYTES = 2;
 
-/** Hasta 2 MB, PNG o JPEG. El servidor lo vuelve a codificar sin datos EXIF. */
+/** Up to 2 MB, PNG or JPEG. The server re-encodes it without EXIF data. */
 export const YAPE_QR_MAX_BYTES = YAPE_QR_MAX_MEGABYTES * BYTES_PER_MEGABYTE;
 export const YAPE_QR_TYPES = ['image/png', 'image/jpeg'] as const;
 export type YapeQrType = (typeof YAPE_QR_TYPES)[number];
 
-/** Tipo real por los primeros bytes; `null` si no es PNG ni JPEG. */
+/** The real type from the first bytes; `null` when it is neither PNG nor JPEG. */
 export const sniffYapeQrType = (bytes: Uint8Array): YapeQrType | null => {
     if (isJpeg(bytes)) {
         return 'image/jpeg';
@@ -37,7 +37,7 @@ export const yapeQrMessages = {
 } as const;
 export type YapeQrProblem = keyof typeof yapeQrMessages;
 
-/** Cómo se puede pagar: con el QR, con el número o con ambos. */
+/** How one can pay: with the QR, with the number or with both. */
 export interface YapeChannels {
     qr: boolean;
     number: boolean;
@@ -52,14 +52,17 @@ const yapeChannelStep = ({ qr, number }: YapeChannels): string => {
     return qr ? 'Escanea el QR.' : 'Yapea al número.';
 };
 
-/** Los tres pasos cortos del pago por Yape. */
+/** The three short steps of a Yape payment. */
 export const yapePaymentSteps = (amount: number, channels: YapeChannels): string[] => [
     yapeChannelStep(channels),
     `Paga exactamente ${formatSoles(amount)}.`,
     'Sube la captura.',
 ];
 
-/** En celular el QR no se puede escanear con la misma cámara: se descarga y se lee desde la galería. */
+/**
+ * On a phone the QR cannot be scanned with the same camera: it is downloaded and read from the
+ * gallery.
+ */
 export const yapeSamePhoneHint = (number: boolean): string =>
     number
         ? 'Si pagas desde este mismo celular, descarga el QR o yapea al número.'

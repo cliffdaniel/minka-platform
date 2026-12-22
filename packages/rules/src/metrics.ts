@@ -1,7 +1,7 @@
 /**
- * Métricas y reportes de inscripciones: qué cuenta como inscrito, cómo se suman los soles, el uso
- * del cupo, la serie por día y los meses en hora de Perú. Las usa la API (que agrega en SQL y arma
- * las cifras con estas reglas) y web y mobile (que las muestran).
+ * Registration metrics and reports: what counts as a registered athlete, how soles are added, the
+ * capacity use, the daily series and the months in Peru time. The API uses them (it aggregates in
+ * SQL and builds the figures with these rules), and so do web and mobile (they show them).
  */
 import { spotsLeft } from './registrations';
 import type { RegistrationStatus } from './registrations';
@@ -11,7 +11,7 @@ import { CENTS_PER_SOL, MILLISECONDS_PER_DAY, PERCENT } from './units';
 const DAY_KEY_LENGTH = 'YYYY-MM-DD'.length;
 const MONTH_KEY_LENGTH = 'YYYY-MM'.length;
 
-/** Estados que ocupan cupo y cuentan como «inscritos». Una cancelada libera su cupo. */
+/** Statuses that take a spot and count as registered («inscritos»). A cancelled one frees it. */
 export const ACTIVE_REGISTRATION_STATUSES = [
     'pending',
     'confirmed',
@@ -20,32 +20,32 @@ export const ACTIVE_REGISTRATION_STATUSES = [
 export const isActiveRegistration = (status: string): boolean =>
     (ACTIVE_REGISTRATION_STATUSES as readonly string[]).includes(status);
 
-/** Soles a céntimos enteros: los montos se suman en céntimos para no arrastrar decimales. */
+/** Soles to whole cents: amounts are added in cents so no decimal errors carry over. */
 export const toCents = (soles: number | string): number =>
     Math.round(Number(soles) * CENTS_PER_SOL);
 export const fromCents = (cents: number): number => cents / CENTS_PER_SOL;
 
-/** Suma montos en soles (números o texto `numeric` de PostgreSQL) sin errores de coma flotante. */
+/** Adds amounts in soles (numbers or PostgreSQL `numeric` text) without floating-point errors. */
 export const sumSoles = (amounts: readonly (number | string)[]): number =>
     fromCents(amounts.reduce<number>((total, amount) => total + toCents(amount), 0));
 
-/** Un total por estado, tal como sale de un `GROUP BY status`: cantidad y suma de montos. */
+/** One total per status, as a `GROUP BY status` returns it: count and sum of amounts. */
 export interface StatusTotal {
     status: string;
     count: number | string;
     amount: number | string;
 }
 
-/** Las seis cifras de un evento (o de varios): cantidades por estado e ingresos en soles. */
+/** The six figures of an event (or of several): counts per status and income in soles. */
 export interface RegistrationMetrics {
-    /** Pendientes y confirmadas: las que ocupan cupo. */
+    /** Pending and confirmed: the ones that take a spot. */
     registered: number;
     confirmed: number;
     pending: number;
     cancelled: number;
-    /** Lo cobrado: inscripciones confirmadas. */
+    /** What was collected: confirmed registrations. */
     confirmedIncome: number;
-    /** Lo que falta confirmar: inscripciones pendientes de pago. */
+    /** What is still to be confirmed: registrations pending payment. */
     pendingIncome: number;
 }
 
@@ -58,7 +58,7 @@ export const emptyRegistrationMetrics: RegistrationMetrics = {
     pendingIncome: 0,
 };
 
-/** Arma las seis cifras a partir de los totales por estado. Un estado desconocido no suma. */
+/** Builds the six figures from the totals per status. An unknown status adds nothing. */
 export const registrationMetrics = (totals: readonly StatusTotal[]): RegistrationMetrics => {
     const of = (status: RegistrationStatus) => totals.filter((total) => total.status === status);
 
@@ -81,7 +81,7 @@ export const registrationMetrics = (totals: readonly StatusTotal[]): Registratio
     };
 };
 
-/** Porcentaje del cupo usado (0 a 100); sin cupo máximo, `null`. Un cupo de 0 ya está lleno. */
+/** Share of capacity used (0 to 100); `null` with no maximum. A capacity of 0 is already full. */
 const usedPercent = (capacity: number | null | undefined, taken: number) => {
     if (capacity === null || capacity === undefined) {
         return null;
@@ -90,7 +90,7 @@ const usedPercent = (capacity: number | null | undefined, taken: number) => {
     return capacity > 0 ? Math.min(PERCENT, Math.round((taken / capacity) * PERCENT)) : PERCENT;
 };
 
-/** Uso del cupo de una modalidad: ocupados, libres y porcentaje (sin cupo máximo, `null`). */
+/** Capacity use of a modality: taken, free and percentage (`null` with no maximum capacity). */
 export const capacityUse = (
     capacity: number | null | undefined,
     taken: number,
@@ -101,7 +101,7 @@ export const capacityUse = (
     percent: usedPercent(capacity, taken),
 });
 
-/** Texto del uso del cupo: «42 de 150 cupos (28 %)» o «42 inscritos, sin cupo máximo». */
+/** Text of the capacity use: «42 de 150 cupos (28 %)» or «42 inscritos, sin cupo máximo». */
 export const capacityText = (capacity: number | null | undefined, taken: number): string => {
     const use = capacityUse(capacity, taken);
 
@@ -112,7 +112,7 @@ export const capacityText = (capacity: number | null | undefined, taken: number)
     return `${taken} de ${use.capacity} cupos (${use.percent} %)`;
 };
 
-/** Cupo total de un evento: la suma de sus modalidades, o `null` si alguna no tiene cupo máximo. */
+/** Total capacity of an event: the sum of its modalities, or `null` if one has no maximum. */
 export const totalCapacity = (
     modalities: readonly { capacity?: number | null }[],
 ): number | null =>
@@ -120,7 +120,10 @@ export const totalCapacity = (
         ? modalities.reduce((sum, modality) => sum + (modality.capacity ?? 0), 0)
         : null;
 
-/** Modalidades de la más elegida a la menos, con su parte de los inscritos del evento (0 a 100). */
+/**
+ * Modalities from the most chosen to the least, with their share of the event's registered
+ * athletes (0 to 100).
+ */
 export const rankModalities = <M extends { id: string; registered: number }>(
     modalities: readonly M[],
 ): (M & { percent: number })[] => {
@@ -136,7 +139,7 @@ export const rankModalities = <M extends { id: string; registered: number }>(
 
 const LIMA = 'America/Lima';
 
-/** Día en hora de Perú, `AAAA-MM-DD`. */
+/** Day in Peru time, `YYYY-MM-DD`. */
 export const limaDay = (at: Date | number | string): string =>
     new Intl.DateTimeFormat('en-CA', {
         year: 'numeric',
@@ -145,11 +148,11 @@ export const limaDay = (at: Date | number | string): string =>
         timeZone: LIMA,
     }).format(new Date(at));
 
-/** Mes en hora de Perú, `AAAA-MM`. */
+/** Month in Peru time, `YYYY-MM`. */
 export const limaMonthKey = (at: Date | number | string): string =>
     limaDay(at).slice(0, MONTH_KEY_LENGTH);
 
-/** «dic. 2026» para un mes `AAAA-MM`; otro texto se devuelve tal cual. */
+/** «dic. 2026» for a `YYYY-MM` month; any other text is returned as is. */
 export const monthLabel = (month: string): string =>
     /^\d{4}-(0[1-9]|1[0-2])$/.test(month)
         ? new Intl.DateTimeFormat('es-PE', {
@@ -159,7 +162,7 @@ export const monthLabel = (month: string): string =>
           }).format(new Date(`${month}-15T12:00:00Z`))
         : month;
 
-/** «6 dic.» para un día `AAAA-MM-DD`; otro texto se devuelve tal cual. */
+/** «6 dic.» for a `YYYY-MM-DD` day; any other text is returned as is. */
 export const shortDayLabel = (day: string): string =>
     /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(`${day}T12:00:00Z`))
         ? new Intl.DateTimeFormat('es-PE', {
@@ -174,12 +177,13 @@ const addDays = (day: string, days: number) =>
         .toISOString()
         .slice(0, DAY_KEY_LENGTH);
 
-/** Días como máximo en una serie: más de un año de inscripciones se muestra desde el último año. */
+/** Maximum days in a series: more than a year of registrations is shown from the last year. */
 export const MAX_SERIES_DAYS = 366;
 
 /**
- * Inscripciones por día entre `from` y `to` (incluidos, `AAAA-MM-DD`): los días sin inscripciones
- * van con 0. Si el rango pasa de `MAX_SERIES_DAYS`, empieza `MAX_SERIES_DAYS` días antes de `to`.
+ * Registrations per day between `from` and `to` (both included, `YYYY-MM-DD`): days without
+ * registrations get 0. If the range is longer than `MAX_SERIES_DAYS`, it starts `MAX_SERIES_DAYS`
+ * days before `to`.
  */
 export const dailySeries = (
     points: readonly { day: string; count: number | string }[],
@@ -205,8 +209,8 @@ export const dailySeries = (
 };
 
 /**
- * Hasta qué día va la serie de un evento: hoy mientras el evento no empieza y el día de inicio
- * después, pero nunca antes del último día con inscripciones.
+ * The day an event's series runs to: today while the event has not started and its start day
+ * after that, but never before the last day with registrations.
  */
 export const seriesEnd = (lastDay: string, today: string, eventDay: string): string => {
     const end = today < eventDay ? today : eventDay;

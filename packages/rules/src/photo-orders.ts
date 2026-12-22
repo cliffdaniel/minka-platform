@@ -1,7 +1,7 @@
 /**
- * Venta de fotos de eventos: dorsales etiquetados en cada foto, el carrito, el pedido con su comisión
- * y las descargas de la original. Las aplican la API (que decide y guarda) y la web (que muestra el
- * total antes de pedir y avisa los errores).
+ * Event photo sales: the bibs tagged in each photo, the cart, the order with its commission and the
+ * downloads of the original. The API (which decides and stores) and the web (which shows the total
+ * before ordering and reports the errors) apply them.
  */
 import { BRAND_NAME } from './beta';
 import { isEmailAddress } from './email-address';
@@ -21,15 +21,18 @@ const PHOTO_ORDER_CODE_LENGTH = 8;
 const PHOTO_BUYER_NAME_MIN_LENGTH = 2;
 const PHOTO_BUYER_NAME_MAX_LENGTH = 120;
 
-// ── Dorsales ───────────────────────────────────────────────────────────────────────────────────
+// ── Bibs ───────────────────────────────────────────────────────────────────────────────────────
 
-/** Largo máximo de un dorsal: números y, a veces, letras (por ejemplo «A123»). */
+/** Maximum length of a bib: digits and, sometimes, letters (for example «A123»). */
 export const BIB_MAX_LENGTH = 8;
 
-/** Cuántos dorsales puede tener una foto. */
+/** How many bibs a photo can have. */
 export const BIBS_PER_PHOTO_MAX = 20;
 
-/** `suggested`: lo leyó la plataforma y espera revisión; `confirmed`: lo puso o confirmó el fotógrafo. */
+/**
+ * `suggested`: read by the platform and awaiting review; `confirmed`: set or confirmed by the
+ * photographer.
+ */
 export type BibSource = 'suggested' | 'confirmed';
 
 export const bibSourceLabels: Record<BibSource, string> = {
@@ -37,7 +40,7 @@ export const bibSourceLabels: Record<BibSource, string> = {
     confirmed: 'Confirmado',
 };
 
-/** El dorsal en mayúsculas, sin espacios, «#» ni ceros a la izquierda; `null` si no es un dorsal. */
+/** The bib in uppercase, without spaces, «#» or leading zeros; `null` if it is not a bib. */
 export const normalizeBib = (value: string): string | null => {
     const bib = value.trim().toUpperCase().replace(/^#/, '').replaceAll(/\s+/g, '');
 
@@ -57,8 +60,8 @@ export const bibMessages = {
 };
 
 /**
- * Lee la lista de dorsales que escribe el fotógrafo («123, 456 789»): sin repetidos y en el orden en
- * que se escribieron. `error` si alguno no es un dorsal o son demasiados.
+ * Reads the list of bibs the photographer types («123, 456 789»): without duplicates and in the
+ * order they were typed. `error` if any of them is not a bib or there are too many.
  */
 export const parseBibs = (text: string): { bibs: string[] } | { error: string } => {
     const parts = text.split(/[\s,;]+/).filter(Boolean);
@@ -79,19 +82,19 @@ export const parseBibs = (text: string): { bibs: string[] } | { error: string } 
     return bibs.length > BIBS_PER_PHOTO_MAX ? { error: bibMessages.tooMany } : { bibs };
 };
 
-// ── Comisión y montos ──────────────────────────────────────────────────────────────────────────
+// ── Commission and amounts ─────────────────────────────────────────────────────────────────────
 
 /**
- * Comisión de Runkay por defecto, en porcentaje. El dueño decidió el 17 de diciembre de 2026 que
- * Runkay no cobra comisión por ahora; la variable de entorno la cambia en el futuro. Cada pedido
- * guarda el porcentaje del día en que se hizo.
+ * Runkay's default commission, as a percentage. On December 17, 2026 the owner decided that Runkay
+ * charges no commission for now; the environment variable changes it in the future. Each order
+ * stores the percentage of the day it was placed.
  */
 export const DEFAULT_PHOTO_COMMISSION_PERCENT = 0;
 
-/** Variable de entorno que cambia la comisión (de 0 a 100, hasta dos decimales). */
+/** Environment variable that changes the commission (0 to 100, up to two decimals). */
 export const PHOTO_COMMISSION_ENV = 'RUNKAY_PHOTO_COMMISSION_PERCENT';
 
-/** La comisión del entorno, o la de por defecto si falta o no es un porcentaje válido. */
+/** The environment's commission, or the default if it is missing or not a valid percentage. */
 export const photoCommissionPercent = (env: Record<string, string | undefined>): number => {
     const text = readEnv(env, PHOTO_COMMISSION_ENV)?.trim();
 
@@ -104,7 +107,7 @@ export const photoCommissionPercent = (env: Record<string, string | undefined>):
     return percent <= PERCENT ? percent : DEFAULT_PHOTO_COMMISSION_PERCENT;
 };
 
-/** ¿El valor del entorno es una comisión válida? Para avisar al arrancar en producción. */
+/** Is the environment value a valid commission? Used to warn at startup in production. */
 export const photoCommissionProblem = (value: string | undefined): string | null => {
     const text = value?.trim();
 
@@ -118,8 +121,8 @@ export const photoCommissionProblem = (value: string | undefined): string | null
 };
 
 /**
- * Lo que se le dice al fotógrafo sobre la comisión vigente. Con 0 %, que recibe todo; con otro
- * porcentaje, cuánto se descuenta.
+ * What the photographer is told about the current commission. At 0 %, that they get everything;
+ * with any other percentage, how much is deducted.
  */
 export const photoCommissionNotice = (percent: number): string =>
     percent === 0
@@ -127,9 +130,9 @@ export const photoCommissionNotice = (percent: number): string =>
         : `${BRAND_NAME} cobra una comisión del ${String(percent).replace('.', ',')} % de cada venta; recibes el resto.`;
 
 /**
- * Lo que paga el comprador, lo que retiene Runkay y lo que queda para el fotógrafo. La comisión se
- * redondea al céntimo (medio céntimo hacia arriba) y el fotógrafo recibe el resto: las dos partes
- * siempre suman el total.
+ * What the buyer pays, what Runkay keeps and what is left for the photographer. The commission is
+ * rounded to the céntimo (half a céntimo rounds up) and the photographer gets the rest: the two
+ * parts always add up to the total.
  */
 export const photoOrderAmounts = (
     total: number,
@@ -149,10 +152,10 @@ export const photoOrderAmounts = (
     };
 };
 
-/** `photos`: fotos sueltas elegidas; `package`: «todas mis fotos» de un dorsal en el álbum. */
+/** `photos`: individually picked photos; `package`: «todas mis fotos» of a bib in the album. */
 export type PhotoOrderKind = 'photos' | 'package';
 
-/** Total del carrito en soles: la suma de las fotos sueltas o el precio del paquete. */
+/** Cart total in soles: the sum of the individual photos or the package price. */
 export const cartTotal = (
     cart:
         | { kind: 'photos'; count: number; pricePerPhoto: number }
@@ -162,7 +165,7 @@ export const cartTotal = (
         ? fromCents(toCents(cart.packagePrice))
         : fromCents(cart.count * toCents(cart.pricePerPhoto));
 
-/** ¿Conviene el paquete? Cuando cuesta menos que comprar esas fotos sueltas. */
+/** Is the package worth it? When it costs less than buying those photos individually. */
 export const packageSaves = (
     album: { pricePerPhoto: number; packagePrice: number | null },
     photos: number,
@@ -171,14 +174,15 @@ export const packageSaves = (
     photos > 0 &&
     toCents(album.packagePrice) < photos * toCents(album.pricePerPhoto);
 
-/** Cuántas fotos sueltas caben en un pedido. */
+/** How many individual photos fit in one order. */
 export const PHOTO_ORDER_MAX_PHOTOS = 200;
 
-// ── Pedido ─────────────────────────────────────────────────────────────────────────────────────
+// ── Order ──────────────────────────────────────────────────────────────────────────────────────
 
 /**
- * `pending`: espera el pago. Con Yape directo, `in_review` cuando el comprador sube la captura y
- * `rejected` si el fotógrafo no la confirma (se puede subir otra). `paid` habilita las descargas.
+ * `pending`: waiting for payment. With direct Yape, `in_review` when the buyer uploads the Yape
+ * screenshot and `rejected` if the photographer does not confirm it (another one can be uploaded).
+ * `paid` enables the downloads.
  */
 export type PhotoOrderStatus = 'pending' | 'in_review' | 'rejected' | 'paid' | 'cancelled';
 
@@ -199,29 +203,29 @@ export const photoOrderStatusLabels: Record<PhotoOrderStatus, string> = {
 };
 
 /**
- * Cobro de un pedido. `yape-direct`: el comprador paga al Yape del fotógrafo y el fotógrafo confirma
- * (Runkay no recibe el dinero, así que no hay comisión). `simulated`: solo fuera de producción, el
- * super administrador lo marca pagado. `none`: pedidos anteriores, sin cobro.
+ * How an order is paid. `yape-direct`: the buyer pays the photographer's Yape and the photographer
+ * confirms (Runkay does not receive the money, so there is no commission). `simulated`: outside
+ * production only, the super administrator marks it paid. `none`: older orders, with no payment.
  */
 export type PhotoPaymentProvider = 'yape-direct' | 'simulated' | 'none';
 
-/** Lo que ve el comprador cuando el fotógrafo todavía no puede recibir pagos (no tiene Yape). */
+/** What the buyer sees when the photographer cannot receive payments yet (has no Yape). */
 export const PHOTO_SALES_SOON = 'Pronto podrás comprar estas fotos';
 
-/** ¿El comprador puede subir (o volver a subir) la captura del Yape? */
+/** Can the buyer upload (or upload again) the Yape screenshot? */
 export const canUploadPhotoPaymentProof = (status: PhotoOrderStatus): boolean =>
     status === 'pending' || status === 'rejected';
 
-/** ¿El fotógrafo puede confirmar o rechazar el pago? Solo con la captura subida. */
+/** Can the photographer confirm or reject the payment? Only once the screenshot is uploaded. */
 export const canReviewPhotoPayment = (status: PhotoOrderStatus): boolean => status === 'in_review';
 
-/** Comisión de Runkay de un pedido: con Yape directo el dinero no pasa por Runkay, así que es 0. */
+/** Runkay's order commission: with direct Yape the money does not go through Runkay, so it is 0. */
 export const photoOrderCommissionPercent = (
     provider: PhotoPaymentProvider,
     configured: number,
 ): number => (provider === 'yape-direct' ? 0 : configured);
 
-/** Código corto para mostrar y buscar un pedido: las primeras letras de su id. */
+/** Short code to show and search an order: the first letters of its id. */
 export const photoOrderCode = (orderId: string): string =>
     `F-${orderId.replaceAll('-', '').slice(0, PHOTO_ORDER_CODE_LENGTH).toUpperCase()}`;
 
@@ -235,7 +239,7 @@ export const photoBuyerMessages = {
     email: 'Escribe un correo válido: ahí te enviamos las fotos.',
 };
 
-/** Nombre y correo del comprador normalizados, o los errores por campo. */
+/** The buyer's name and email, normalized, or the errors per field. */
 export const checkPhotoBuyer = (
     input: PhotoBuyerInput,
 ): FormCheck<PhotoBuyerInput, { name: string; email: string }> => {
@@ -254,9 +258,9 @@ export const checkPhotoBuyer = (
     return { errors, values: { name, email } };
 };
 
-// ── Términos de compra ─────────────────────────────────────────────────────────────────────────
+// ── Purchase terms ─────────────────────────────────────────────────────────────────────────────
 
-/** Versión de los términos de compra de fotos. Cambia con la fecha cada vez que cambia el texto. */
+/** Version of the photo purchase terms: a date that changes each time the text changes. */
 export const PHOTO_PURCHASE_TERMS_VERSION = '2026-12-08';
 
 export const photoPurchaseTermsPath = '/terminos-de-compra-de-fotos';
@@ -279,15 +283,15 @@ export const photoPurchaseConsentProblem = (
     return version === PHOTO_PURCHASE_TERMS_VERSION ? null : 'outdated';
 };
 
-// ── Descargas ──────────────────────────────────────────────────────────────────────────────────
+// ── Downloads ──────────────────────────────────────────────────────────────────────────────────
 
-/** Días que vencen los enlaces de descarga, contados desde el pago. */
+/** Days until the download links expire, counted from payment. */
 export const PHOTO_DOWNLOAD_DAYS = 7;
 
-/** Descargas permitidas de cada foto de un pedido. */
+/** Downloads allowed for each photo in an order. */
 export const PHOTO_DOWNLOAD_LIMIT = 10;
 
-/** Resultado de cada intento de descarga; todos quedan registrados. */
+/** Result of each download attempt; all of them are recorded. */
 export type PhotoDownloadOutcome = 'ok' | 'invalid' | 'expired' | 'limit' | 'unpaid' | 'removed';
 
 export const photoDownloadMessages: Record<Exclude<PhotoDownloadOutcome, 'ok'>, string> = {

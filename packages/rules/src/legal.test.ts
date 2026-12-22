@@ -148,7 +148,7 @@ describe('complaints book', () => {
 
     it('numbers complaints by their year in Peru', () => {
         assert.equal(complaintCode(12, '2026-05-01T10:00:00Z'), 'LR-2026-000012');
-        // 1 de enero a las 02:00 UTC todavía es 31 de diciembre en Perú.
+        // January 1 at 02:00 UTC is still December 31 in Peru.
         assert.equal(complaintCode(3, '2027-01-01T02:00:00Z'), 'LR-2026-000003');
     });
 });
