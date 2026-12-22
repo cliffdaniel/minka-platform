@@ -45,6 +45,22 @@ export const layerRestriction = (outer) => ({
     message: 'An inner layer does not import an outer one: depend on a contract instead.',
 });
 
+/**
+ * A custom import group that leaves side-effect imports alone. Perfectionist checks custom groups
+ * before its predefined ones, so a plain pattern would pull `import '@/src/.../setup'` out of the
+ * side-effect group, which must stay first (a process setup import has to run before the rest).
+ *
+ * @param {string} groupName
+ * @param {string | string[]} elementNamePattern
+ */
+const withSpecifiers = (groupName, elementNamePattern) => ({
+    groupName,
+    anyOf: ['default', 'named', 'wildcard'].map((modifier) => ({
+        elementNamePattern,
+        modifiers: [modifier],
+    })),
+});
+
 const IMPORT_GROUPS = [
     'side-effect',
     'builtin',
@@ -57,7 +73,9 @@ const IMPORT_GROUPS = [
     'internal',
     'parent',
     ['sibling', 'index'],
+    // Stylesheets last, in the order they were written: their order is the cascade's order.
     'style',
+    'side-effect-style',
     'unknown',
 ];
 
@@ -80,14 +98,15 @@ export const IMPORTS = {
             type: 'natural',
             newlinesBetween: 1,
             customGroups: [
-                { groupName: 'runkay', elementNamePattern: '^@runkay/' },
-                ...LAYERS.slice(0, 4).map((layer) => ({
-                    groupName: layer,
-                    elementNamePattern:
+                withSpecifiers('runkay', '^@runkay/'),
+                ...LAYERS.slice(0, 4).map((layer) =>
+                    withSpecifiers(
+                        layer,
                         layer === 'presentation'
                             ? [layerPattern('presentation'), layerPattern('interfaces')]
                             : layerPattern(layer),
-                })),
+                    ),
+                ),
             ],
             groups: IMPORT_GROUPS,
         },
@@ -114,8 +133,12 @@ export const HEALTH = {
     'unicorn/prefer-node-protocol': 'error',
     'unicorn/no-array-for-each': 'error',
     'unicorn/prefer-string-replace-all': 'error',
-    // An explicit `undefined` argument is how TypeScript fills a required `T | undefined` parameter.
-    'unicorn/no-useless-undefined': ['error', { checkArguments: false }],
+    // An explicit `undefined` argument is how TypeScript fills a required `T | undefined` parameter,
+    // and `() => undefined` types a callback as returning `undefined`; `() => {}` would make it void.
+    'unicorn/no-useless-undefined': [
+        'error',
+        { checkArguments: false, checkArrowFunctionBody: false },
+    ],
     'unicorn/prefer-at': 'error',
     'no-console': 'error',
     eqeqeq: ['error', 'always'],
@@ -124,6 +147,32 @@ export const HEALTH = {
 };
 
 /** @type {RulesRecord} */
+/** Names: camelCase, PascalCase for types and components, UPPER_CASE for module constants. */
+export const NAMING = [
+    { selector: 'default', format: ['camelCase'], leadingUnderscore: 'allow' },
+    { selector: 'import', format: null },
+    { selector: 'variable', format: ['camelCase'], leadingUnderscore: 'allow' },
+    {
+        selector: 'variable',
+        modifiers: ['const', 'global'],
+        format: ['camelCase', 'UPPER_CASE', 'PascalCase'],
+    },
+    { selector: 'variable', modifiers: ['destructured'], format: null },
+    { selector: 'function', format: ['camelCase', 'PascalCase'] },
+    { selector: 'parameter', modifiers: ['destructured'], format: null },
+    { selector: 'typeLike', format: ['PascalCase'] },
+    { selector: 'enumMember', format: ['PascalCase', 'UPPER_CASE'] },
+    {
+        selector: 'classProperty',
+        modifiers: ['static', 'readonly'],
+        format: ['camelCase', 'UPPER_CASE'],
+    },
+    {
+        selector: ['objectLiteralProperty', 'objectLiteralMethod', 'typeProperty', 'typeMethod'],
+        format: null,
+    },
+];
+
 export const TYPESCRIPT = {
     '@typescript-eslint/consistent-type-imports': [
         'error',
@@ -156,36 +205,7 @@ export const TYPESCRIPT = {
             ],
         },
     ],
-    '@typescript-eslint/naming-convention': [
-        'error',
-        { selector: 'default', format: ['camelCase'], leadingUnderscore: 'allow' },
-        { selector: 'import', format: null },
-        { selector: 'variable', format: ['camelCase'], leadingUnderscore: 'allow' },
-        {
-            selector: 'variable',
-            modifiers: ['const', 'global'],
-            format: ['camelCase', 'UPPER_CASE', 'PascalCase'],
-        },
-        { selector: 'variable', modifiers: ['destructured'], format: null },
-        { selector: 'function', format: ['camelCase', 'PascalCase'] },
-        { selector: 'parameter', modifiers: ['destructured'], format: null },
-        { selector: 'typeLike', format: ['PascalCase'] },
-        { selector: 'enumMember', format: ['PascalCase', 'UPPER_CASE'] },
-        {
-            selector: 'classProperty',
-            modifiers: ['static', 'readonly'],
-            format: ['camelCase', 'UPPER_CASE'],
-        },
-        {
-            selector: [
-                'objectLiteralProperty',
-                'objectLiteralMethod',
-                'typeProperty',
-                'typeMethod',
-            ],
-            format: null,
-        },
-    ],
+    '@typescript-eslint/naming-convention': ['error', ...NAMING],
 };
 
 /** @type {RulesRecord} */

@@ -3,6 +3,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 
 import { NAMES } from './base.js';
 import { COMPONENT_FILES, STORY_FILES, TEST_FILES } from './globs.js';
+import { NAMING } from './rules.js';
 
 /** @typedef {import('eslint').Linter.Config} Config */
 /** @typedef {import('eslint').Linter.RulesRecord} RulesRecord */
@@ -56,7 +57,28 @@ export const reactRules = () => [
             ],
             'react/destructuring-assignment': ['error', 'always'],
             'react/jsx-boolean-value': ['error', 'never'],
-            'react/jsx-no-leaked-render': 'error',
+            // `noopener` protects the page; links may keep the referrer on purpose (a sponsor sees the
+            // visit came from us), so `noreferrer` is not required and the fix never adds it.
+            'react/jsx-no-target-blank': ['error', { allowReferrer: true }],
+            // `!!value && <X />` first: it keeps a boolean prop boolean, where a ternary adds null.
+            'react/jsx-no-leaked-render': ['error', { validStrategies: ['coerce', 'ternary'] }],
+            // A component passed in (the story a decorator wraps, the element to render as) or declared
+            // inside a function is used as a JSX tag, and JSX reads a lowercase tag as an HTML element.
+            '@typescript-eslint/naming-convention': [
+                'error',
+                ...NAMING,
+                {
+                    selector: 'parameter',
+                    format: ['camelCase', 'PascalCase'],
+                    leadingUnderscore: 'allow',
+                },
+                {
+                    selector: 'variable',
+                    modifiers: ['const'],
+                    format: ['camelCase', 'PascalCase'],
+                    leadingUnderscore: 'allow',
+                },
+            ],
         },
     },
     {
