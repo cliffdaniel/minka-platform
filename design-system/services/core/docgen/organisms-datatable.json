@@ -1,0 +1,412 @@
+{
+  "components": {
+    "organisms-datatable": {
+      "id": "organisms-datatable",
+      "path": "./src/presentation/components/organisms/DataTable/DataTable.stories.tsx",
+      "name": "Table",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataTable",
+        "exportName": "DataTable",
+        "filePath": "src/presentation/components/organisms/DataTable/DataTable.tsx",
+        "props": {
+          "caption": {
+            "name": "caption",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "readonly Column<Row>[]",
+              "element": {
+                "name": "Column<Row>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": true,
+            "type": {
+              "name": "readonly Row[]",
+              "element": {
+                "name": "Row"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "rowKey": {
+            "name": "rowKey",
+            "required": true,
+            "type": {
+              "name": "(row: Row) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "sort": {
+            "name": "sort",
+            "required": false,
+            "type": {
+              "name": "SortState"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "onSortChange": {
+            "name": "onSortChange",
+            "required": false,
+            "type": {
+              "name": "(sort: SortState | undefined) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Sin datos'"
+            },
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "stackOn": {
+            "name": "stackOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"mobile\"",
+              "value": [
+                {
+                  "value": "\"mobile\""
+                }
+              ]
+            },
+            "description": "`mobile`: on small screens each row shows as a block with the name of each column.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "emptyAction": {
+            "name": "emptyAction",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Action of the empty state, for example «Limpiar filtros».",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          },
+          "emptyDescription": {
+            "name": "emptyDescription",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DataTableProps",
+              "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DataTableProps",
+                "fileName": "src/presentation/components/organisms/DataTable/DataTable.tsx"
+              }
+            ]
+          }
+        },
+        "typeParams": "Row"
+      },
+      "argTypes": {
+        "caption": {
+          "name": "caption",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Column<Row>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Column<Row>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Column<Row>[]"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Row[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Row"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Row[]"
+            }
+          }
+        },
+        "rowKey": {
+          "name": "rowKey",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(row: Row) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: Row) => string"
+            }
+          }
+        },
+        "sort": {
+          "name": "sort",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SortState"
+          },
+          "table": {
+            "type": {
+              "summary": "SortState"
+            }
+          }
+        },
+        "onSortChange": {
+          "name": "onSortChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(sort: SortState | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(sort: SortState | undefined) => void"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Sin datos'"
+            }
+          }
+        },
+        "stackOn": {
+          "name": "stackOn",
+          "description": "`mobile`: on small screens each row shows as a block with the name of each column.",
+          "type": {
+            "required": false,
+            "raw": "\"mobile\"",
+            "name": "enum",
+            "value": [
+              "mobile"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"mobile\""
+            }
+          }
+        },
+        "emptyAction": {
+          "name": "emptyAction",
+          "description": "Action of the empty state, for example «Limpiar filtros».",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "emptyDescription": {
+          "name": "emptyDescription",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

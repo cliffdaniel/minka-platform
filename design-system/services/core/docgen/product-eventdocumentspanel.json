@@ -1,0 +1,92 @@
+{
+  "components": {
+    "product-eventdocumentspanel": {
+      "id": "product-eventdocumentspanel",
+      "path": "./src/presentation/components/product/documents/EventDocumentsPanel/EventDocumentsPanel.stories.tsx",
+      "name": "EventDocumentsPanel",
+      "description": "An event's documents to sign, for its organizer: upload them, change them (without signatures\nthey are replaced; with signatures a new version is uploaded), see who signed and download what\nwas signed.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventDocumentsPanel",
+        "exportName": "EventDocumentsPanel",
+        "filePath": "src/presentation/components/product/documents/EventDocumentsPanel/EventDocumentsPanel.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDocumentsPanelProps",
+              "fileName": "src/presentation/components/product/documents/EventDocumentsPanel/EventDocumentsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDocumentsPanelProps",
+                "fileName": "src/presentation/components/product/documents/EventDocumentsPanel/EventDocumentsPanel.tsx"
+              }
+            ]
+          },
+          "documents": {
+            "name": "documents",
+            "required": true,
+            "type": {
+              "name": "readonly EventDocument[]",
+              "element": {
+                "name": "EventDocument"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDocumentsPanelProps",
+              "fileName": "src/presentation/components/product/documents/EventDocumentsPanel/EventDocumentsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDocumentsPanelProps",
+                "fileName": "src/presentation/components/product/documents/EventDocumentsPanel/EventDocumentsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "documents": {
+          "name": "documents",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly EventDocument[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "EventDocument"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly EventDocument[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

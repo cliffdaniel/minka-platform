@@ -1,0 +1,99 @@
+{
+  "components": {
+    "product-complaintform": {
+      "id": "product-complaintform",
+      "name": "ComplaintForm",
+      "path": "./src/presentation/components/product/legal/ComplaintForm/ComplaintForm.stories.tsx",
+      "import": "import { ComplaintForm } from './ComplaintForm';",
+      "stories": {
+        "product-complaintform--default": {
+          "id": "product-complaintform--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ComplaintForm />;",
+          "template": [
+            "const Default = () => <ComplaintForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-complaintform--filed": {
+          "id": "product-complaintform--filed",
+          "name": "Filed",
+          "snippet": "const Filed = () => <ComplaintForm />;",
+          "template": [
+            "const Filed = () => <ComplaintForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-complaintform--receipt-not-sent": {
+          "id": "product-complaintform--receipt-not-sent",
+          "name": "Receipt Not Sent",
+          "snippet": "const ReceiptNotSent = () => <ComplaintForm />;",
+          "template": [
+            "const ReceiptNotSent = () => <ComplaintForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-complaintform--minor": {
+          "id": "product-complaintform--minor",
+          "name": "Minor",
+          "snippet": "const Minor = () => <ComplaintForm />;",
+          "template": [
+            "const Minor = () => <ComplaintForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A minor must name their father, mother or guardian."
+        },
+        "product-complaintform--empty-submit": {
+          "id": "product-complaintform--empty-submit",
+          "name": "Empty Submit",
+          "snippet": "const EmptySubmit = () => <ComplaintForm />;",
+          "template": [
+            "const EmptySubmit = () => <ComplaintForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

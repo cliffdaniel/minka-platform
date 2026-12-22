@@ -1,0 +1,95 @@
+{
+  "components": {
+    "atoms-time": {
+      "id": "atoms-time",
+      "name": "Time",
+      "path": "./src/presentation/components/atoms/Time/Time.stories.tsx",
+      "import": "import { Time } from './Time';",
+      "stories": {
+        "atoms-time--date-and-time": {
+          "id": "atoms-time--date-and-time",
+          "name": "Date And Time",
+          "snippet": "const DateAndTime = () => <Time value=\"2027-03-20T12:30:00Z\" />;",
+          "template": [
+            "const DateAndTime = () => <Time",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"2027-03-20T12:30:00Z\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-time--date-only": {
+          "id": "atoms-time--date-only",
+          "name": "Date Only",
+          "snippet": "const DateOnly = () => <Time value=\"2027-03-20T12:30:00Z\" withTime={false} />;",
+          "template": [
+            "const DateOnly = () => <Time",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"2027-03-20T12:30:00Z\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "withTime",
+              "text": " withTime={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "withTime"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-time--peru-timezone": {
+          "id": "atoms-time--peru-timezone",
+          "name": "Peru Timezone",
+          "snippet": "const PeruTimezone = () => <Time value=\"2027-01-01T04:59:00Z\" />;",
+          "template": [
+            "const PeruTimezone = () => <Time",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"2027-01-01T04:59:00Z\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

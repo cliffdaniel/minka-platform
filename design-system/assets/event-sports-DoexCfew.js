@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t,n;function r(){return(r=e((()=>{t=[`running`,`athletics`,`trail`,`triathlon`,`duathlon`,`cycling`,`swimming`,`fitness`,`other`],n=e=>t.some(t=>t===e)})))()}export{r as n,n as r,t};

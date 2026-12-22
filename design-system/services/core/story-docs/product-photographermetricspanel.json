@@ -1,0 +1,90 @@
+{
+  "components": {
+    "product-photographermetricspanel": {
+      "id": "product-photographermetricspanel",
+      "name": "PhotographerMetricsPanel",
+      "path": "./src/presentation/components/product/photos/PhotographerMetricsPanel/PhotographerMetricsPanel.stories.tsx",
+      "import": "import { PhotographerMetricsPanel } from './PhotographerMetricsPanel';\nimport { photographerPanel } from '@/src/presentation/fixtures/photo-sales';",
+      "stories": {
+        "product-photographermetricspanel--with-sales": {
+          "id": "product-photographermetricspanel--with-sales",
+          "name": "With Sales",
+          "snippet": "const WithSales = () => <PhotographerMetricsPanel panel={photographerPanel} />;",
+          "template": [
+            "const WithSales = () => <PhotographerMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "panel",
+              "text": " panel={photographerPanel}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "panel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-photographermetricspanel--with-commission": {
+          "id": "product-photographermetricspanel--with-commission",
+          "name": "With Commission",
+          "snippet": "const WithCommission = () => (\n  <PhotographerMetricsPanel panel={{ ...photographerPanel, commissionPercent: 10 }} />\n);",
+          "template": [
+            "const WithCommission = () => (\n  <PhotographerMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "panel",
+              "text": " panel={{ ...photographerPanel, commissionPercent: 10 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "panel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "If the owner charges commission again (`RUNKAY_PHOTO_COMMISSION_PERCENT`), the panel says so.",
+          "warning": "Incomplete snippet: `...photographerPanel` could not be resolved statically."
+        },
+        "product-photographermetricspanel--no-albums": {
+          "id": "product-photographermetricspanel--no-albums",
+          "name": "No Albums",
+          "snippet": "const NoAlbums = () => (\n  <PhotographerMetricsPanel\n    panel={{\n        totals: {\n            albums: 0,\n            uploaded: 0,\n            published: 0,\n            views: 0,\n            bibSearches: 0,\n            selfieSearches: 0,\n            bibsRead: 0,\n            orders: 0,\n            gross: 0,\n            commission: 0,\n            net: 0,\n            balance: 0,\n        },\n        albums: [],\n        commissionPercent: 0,\n        autoBibReading: false,\n    }}\n  />\n);",
+          "template": [
+            "const NoAlbums = () => (\n  <PhotographerMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "panel",
+              "text": "\n    panel={{\n        totals: {\n            albums: 0,\n            uploaded: 0,\n            published: 0,\n            views: 0,\n            bibSearches: 0,\n            selfieSearches: 0,\n            bibsRead: 0,\n            orders: 0,\n            gross: 0,\n            commission: 0,\n            net: 0,\n            balance: 0,\n        },\n        albums: [],\n        commissionPercent: 0,\n        autoBibReading: false,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "panel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

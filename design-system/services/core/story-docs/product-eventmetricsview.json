@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-eventmetricsview": {
+      "id": "product-eventmetricsview",
+      "name": "EventMetricsView",
+      "path": "./src/presentation/components/product/dashboard/EventMetricsView/EventMetricsView.stories.tsx",
+      "import": "import { EventMetricsView } from './EventMetricsView';\nimport { eventMetricsDemo, eventMetricsEmpty } from '@/src/presentation/fixtures/metrics';",
+      "stories": {
+        "product-eventmetricsview--default": {
+          "id": "product-eventmetricsview--default",
+          "name": "Default",
+          "snippet": "const Default = () => <EventMetricsView metrics={eventMetricsDemo} />;",
+          "template": [
+            "const Default = () => <EventMetricsView",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={eventMetricsDemo}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventmetricsview--empty": {
+          "id": "product-eventmetricsview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <EventMetricsView metrics={eventMetricsEmpty} />;",
+          "template": [
+            "const Empty = () => <EventMetricsView",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={eventMetricsEmpty}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventmetricsview--mobile": {
+          "id": "product-eventmetricsview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <EventMetricsView metrics={eventMetricsDemo} />;",
+          "template": [
+            "const Mobile = () => <EventMetricsView",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={eventMetricsDemo}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

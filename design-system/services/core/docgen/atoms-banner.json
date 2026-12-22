@@ -1,0 +1,92 @@
+{
+  "components": {
+    "atoms-banner": {
+      "id": "atoms-banner",
+      "path": "./src/presentation/components/atoms/Banner/Banner.stories.tsx",
+      "name": "Banner",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Banner",
+        "exportName": "Banner",
+        "filePath": "src/presentation/components/atoms/Banner/Banner.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'info'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/Banner/Banner.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'info'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

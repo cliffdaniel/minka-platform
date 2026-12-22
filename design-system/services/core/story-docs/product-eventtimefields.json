@@ -1,0 +1,194 @@
+{
+  "components": {
+    "product-eventtimefields": {
+      "id": "product-eventtimefields",
+      "name": "EventTimeFields",
+      "path": "./src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.stories.tsx",
+      "import": "import { EventTimeFields } from './EventTimeFields';\nimport { eventTimes } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-eventtimefields--blank": {
+          "id": "product-eventtimefields--blank",
+          "name": "Blank",
+          "snippet": "const Blank = () => <EventTimeFields prefix=\"story-event\" requireStart />;",
+          "template": [
+            "const Blank = () => <EventTimeFields",
+            {
+              "kind": "attr",
+              "arg": "prefix",
+              "text": " prefix=\"story-event\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "requireStart",
+              "text": " requireStart",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prefix",
+                "requireStart"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventtimefields--multi-day": {
+          "id": "product-eventtimefields--multi-day",
+          "name": "Multi Day",
+          "snippet": "const MultiDay = () => (\n  <EventTimeFields prefix=\"story-event\" requireStart values={eventTimes} />\n);",
+          "template": [
+            "const MultiDay = () => (\n  <EventTimeFields",
+            {
+              "kind": "attr",
+              "arg": "prefix",
+              "text": " prefix=\"story-event\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "requireStart",
+              "text": " requireStart",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": " values={eventTimes}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prefix",
+                "requireStart",
+                "values"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventtimefields--optional": {
+          "id": "product-eventtimefields--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => (\n  <EventTimeFields prefix=\"story-event\" requireStart={false} />\n);",
+          "template": [
+            "const Optional = () => (\n  <EventTimeFields",
+            {
+              "kind": "attr",
+              "arg": "prefix",
+              "text": " prefix=\"story-event\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "requireStart",
+              "text": " requireStart={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prefix",
+                "requireStart"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventtimefields--choose-date": {
+          "id": "product-eventtimefields--choose-date",
+          "name": "Choose Date",
+          "snippet": "const ChooseDate = () => (\n  <EventTimeFields prefix=\"story-event\" requireStart values={eventTimes} />\n);",
+          "template": [
+            "const ChooseDate = () => (\n  <EventTimeFields",
+            {
+              "kind": "attr",
+              "arg": "prefix",
+              "text": " prefix=\"story-event\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "requireStart",
+              "text": " requireStart",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": " values={eventTimes}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prefix",
+                "requireStart",
+                "values"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventtimefields--choose-time": {
+          "id": "product-eventtimefields--choose-time",
+          "name": "Choose Time",
+          "snippet": "const ChooseTime = () => (\n  <EventTimeFields prefix=\"story-event\" requireStart values={eventTimes} />\n);",
+          "template": [
+            "const ChooseTime = () => (\n  <EventTimeFields",
+            {
+              "kind": "attr",
+              "arg": "prefix",
+              "text": " prefix=\"story-event\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "requireStart",
+              "text": " requireStart",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": " values={eventTimes}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prefix",
+                "requireStart",
+                "values"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

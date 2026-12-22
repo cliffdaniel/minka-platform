@@ -1,0 +1,234 @@
+{
+  "components": {
+    "product-eventlist": {
+      "id": "product-eventlist",
+      "name": "EventPanel",
+      "path": "./src/presentation/components/product/dashboard/EventPanel/EventList.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { EventPanel } from './EventPanel';\nimport { events, eventsWithOrganizer } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-eventlist--populated": {
+          "id": "product-eventlist--populated",
+          "name": "Populated",
+          "snippet": "const Populated = () => <EventPanel title=\"Mis eventos\" events={events} />;",
+          "template": [
+            "const Populated = () => <EventPanel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Mis eventos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={events}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventlist--with-organizers": {
+          "id": "product-eventlist--with-organizers",
+          "name": "With Organizers",
+          "snippet": "const WithOrganizers = () => (\n  <EventPanel title=\"Próximos eventos\" events={eventsWithOrganizer} />\n);",
+          "template": [
+            "const WithOrganizers = () => (\n  <EventPanel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Próximos eventos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={eventsWithOrganizer}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventlist--empty": {
+          "id": "product-eventlist--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <EventPanel title=\"Mis eventos\" events={[]} />;",
+          "template": [
+            "const Empty = () => <EventPanel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Mis eventos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventlist--loading": {
+          "id": "product-eventlist--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <EventPanel title=\"Mis eventos\" events={undefined} loading />\n);",
+          "template": [
+            "const Loading = () => (\n  <EventPanel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Mis eventos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "events",
+                "loading"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventlist--error": {
+          "id": "product-eventlist--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <EventPanel\n    title=\"Mis eventos\"\n    events={undefined}\n    error=\"No pudimos cargar los eventos.\"\n  />\n);",
+          "template": [
+            "const Error = () => (\n  <EventPanel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Mis eventos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"No pudimos cargar los eventos.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "events",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventlist--retry-with-data": {
+          "id": "product-eventlist--retry-with-data",
+          "name": "Retry With Data",
+          "snippet": "const RetryWithData = () => (\n  <EventPanel\n    title=\"Mis eventos\"\n    events={events}\n    error=\"No pudimos cargar los eventos.\"\n  />\n);",
+          "template": [
+            "const RetryWithData = () => (\n  <EventPanel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Mis eventos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={events}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"No pudimos cargar los eventos.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "events",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventlist--retry": {
+          "id": "product-eventlist--retry",
+          "name": "Retry",
+          "snippet": "const Retry = () => <RetryPanel />;",
+          "template": [
+            "const Retry = () => <RetryPanel />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,122 @@
+{
+  "components": {
+    "product-signatureverificationview": {
+      "id": "product-signatureverificationview",
+      "path": "./src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.stories.tsx",
+      "name": "SignatureVerificationView",
+      "description": "The public verification of a document signed on Runkay: if the code is valid, the title, the\nevent, the date, the signed PDF's fingerprint and only the signer's initials. Nothing else.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SignatureVerificationView",
+        "exportName": "SignatureVerificationView",
+        "filePath": "src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.tsx",
+        "props": {
+          "code": {
+            "name": "code",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The code as it came in the URL; without a code, only the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignatureVerificationViewProps",
+              "fileName": "src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignatureVerificationViewProps",
+                "fileName": "src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.tsx"
+              }
+            ]
+          },
+          "verification": {
+            "name": "verification",
+            "required": false,
+            "type": {
+              "name": "SignatureVerification | null | undefined"
+            },
+            "description": "`null`: the code does not belong to any signed document.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignatureVerificationViewProps",
+              "fileName": "src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignatureVerificationViewProps",
+                "fileName": "src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.tsx"
+              }
+            ]
+          },
+          "unavailable": {
+            "name": "unavailable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The lookup could not be done now (too many lookups or Runkay did not answer).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SignatureVerificationViewProps",
+              "fileName": "src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignatureVerificationViewProps",
+                "fileName": "src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "code": {
+          "name": "code",
+          "description": "The code as it came in the URL; without a code, only the form.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "verification": {
+          "name": "verification",
+          "description": "`null`: the code does not belong to any signed document.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SignatureVerification | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SignatureVerification | null | undefined"
+            }
+          }
+        },
+        "unavailable": {
+          "name": "unavailable",
+          "description": "The lookup could not be done now (too many lookups or Runkay did not answer).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

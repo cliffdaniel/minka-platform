@@ -1,0 +1,113 @@
+{
+  "components": {
+    "product-eventstaffpanel": {
+      "id": "product-eventstaffpanel",
+      "name": "EventStaffPanel",
+      "path": "./src/presentation/components/product/athletes/EventStaffPanel/EventStaffPanel.stories.tsx",
+      "import": "import { EventStaffPanel } from './EventStaffPanel';",
+      "stories": {
+        "product-eventstaffpanel--with-members": {
+          "id": "product-eventstaffpanel--with-members",
+          "name": "With Members",
+          "snippet": "const WithMembers = () => (\n  <EventStaffPanel\n    eventId={staff.eventId}\n    staff={{\n        eventId: 'e-1',\n        title: 'Trail del Valle 2027',\n        accessDays: 2,\n        accessEndsAt: '2027-03-16T23:59:59-05:00',\n        limit: 50,\n        members: [\n            {\n                id: 's-1',\n                email: 'ana.voluntaria@runkay.test',\n                name: 'Ana Ríos',\n                permissions: ['kit_delivery'],\n                status: 'active',\n                expiresAt: '2027-03-01T12:00:00-05:00',\n                acceptedAt: '2027-02-25T09:00:00-05:00',\n            },\n            {\n                id: 's-2',\n                email: 'beto.voluntario@runkay.test',\n                name: null,\n                permissions: ['kit_delivery'],\n                status: 'pending',\n                expiresAt: '2027-03-05T12:00:00-05:00',\n                acceptedAt: null,\n            },\n            {\n                id: 's-3',\n                email: 'carla@runkay.test',\n                name: null,\n                permissions: ['kit_delivery'],\n                status: 'expired',\n                expiresAt: '2027-02-20T12:00:00-05:00',\n                acceptedAt: null,\n            },\n        ],\n    }}\n  />\n);",
+          "template": [
+            "const WithMembers = () => (\n  <EventStaffPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={staff.eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "staff",
+              "text": "\n    staff={{\n        eventId: 'e-1',\n        title: 'Trail del Valle 2027',\n        accessDays: 2,\n        accessEndsAt: '2027-03-16T23:59:59-05:00',\n        limit: 50,\n        members: [\n            {\n                id: 's-1',\n                email: 'ana.voluntaria@runkay.test',\n                name: 'Ana Ríos',\n                permissions: ['kit_delivery'],\n                status: 'active',\n                expiresAt: '2027-03-01T12:00:00-05:00',\n                acceptedAt: '2027-02-25T09:00:00-05:00',\n            },\n            {\n                id: 's-2',\n                email: 'beto.voluntario@runkay.test',\n                name: null,\n                permissions: ['kit_delivery'],\n                status: 'pending',\n                expiresAt: '2027-03-05T12:00:00-05:00',\n                acceptedAt: null,\n            },\n            {\n                id: 's-3',\n                email: 'carla@runkay.test',\n                name: null,\n                permissions: ['kit_delivery'],\n                status: 'expired',\n                expiresAt: '2027-02-20T12:00:00-05:00',\n                acceptedAt: null,\n            },\n        ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "staff"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `staff` could not be resolved statically."
+        },
+        "product-eventstaffpanel--empty": {
+          "id": "product-eventstaffpanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EventStaffPanel\n    eventId={staff.eventId}\n    staff={{\n        eventId: 'e-1',\n        title: 'Trail del Valle 2027',\n        accessDays: 2,\n        accessEndsAt: '2027-03-16T23:59:59-05:00',\n        limit: 50,\n        members: [],\n    }}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <EventStaffPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={staff.eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "staff",
+              "text": "\n    staff={{\n        eventId: 'e-1',\n        title: 'Trail del Valle 2027',\n        accessDays: 2,\n        accessEndsAt: '2027-03-16T23:59:59-05:00',\n        limit: 50,\n        members: [],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "staff"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `staff` could not be resolved statically."
+        },
+        "product-eventstaffpanel--full": {
+          "id": "product-eventstaffpanel--full",
+          "name": "Full",
+          "snippet": "const Full = () => (\n  <EventStaffPanel\n    eventId={staff.eventId}\n    staff={{\n        eventId: 'e-1',\n        title: 'Trail del Valle 2027',\n        accessDays: 2,\n        accessEndsAt: '2027-03-16T23:59:59-05:00',\n        limit: 50,\n        members: Array.from({ length: 50 }, (_, index) => ({\n            ...staff.members[0],\n            id: `s-${index}`,\n            email: `p${index}@runkay.test`,\n            name: `Persona ${index + 1}`,\n        })),\n    }}\n  />\n);",
+          "template": [
+            "const Full = () => (\n  <EventStaffPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={staff.eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "staff",
+              "text": "\n    staff={{\n        eventId: 'e-1',\n        title: 'Trail del Valle 2027',\n        accessDays: 2,\n        accessEndsAt: '2027-03-16T23:59:59-05:00',\n        limit: 50,\n        members: Array.from({ length: 50 }, (_, index) => ({\n            ...staff.members[0],\n            id: `s-${index}`,\n            email: `p${index}@runkay.test`,\n            name: `Persona ${index + 1}`,\n        })),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "staff"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "50 people: no more invitations until someone is removed.",
+          "warning": "Incomplete snippet: `staff` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

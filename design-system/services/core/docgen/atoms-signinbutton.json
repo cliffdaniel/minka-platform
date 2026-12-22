@@ -1,0 +1,206 @@
+{
+  "components": {
+    "atoms-signinbutton": {
+      "id": "atoms-signinbutton",
+      "path": "./src/presentation/components/atoms/SignInButton/SignInButton.stories.tsx",
+      "name": "SignInButton",
+      "description": "Sign-in option: a pill with a soft border, a logo and a name. It goes in an even grid: all the\nsame size, none bigger than another.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SignInButton",
+        "exportName": "SignInButton",
+        "filePath": "src/presentation/components/atoms/SignInButton/SignInButton.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Short visible name, such as «Google» or «Celular».",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignInButtonProps",
+              "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInButtonProps",
+                "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Logo or icon on the left (decorative).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignInButtonProps",
+              "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInButtonProps",
+                "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+              }
+            ]
+          },
+          "accessibleLabel": {
+            "name": "accessibleLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Full accessible name, such as «Continuar con Google». Without it, the visible name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignInButtonProps",
+              "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInButtonProps",
+                "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "With `href` it renders as a link with the same look.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignInButtonProps",
+              "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInButtonProps",
+                "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "SignInButtonProps",
+              "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInButtonProps",
+                "fileName": "src/presentation/components/atoms/SignInButton/SignInButton.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes"
+            ],
+            "count": 288
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Short visible name, such as «Google» or «Celular».",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Logo or icon on the left (decorative).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "accessibleLabel": {
+          "name": "accessibleLabel",
+          "description": "Full accessible name, such as «Continuar con Google». Without it, the visible name.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "With `href` it renders as a link with the same look.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

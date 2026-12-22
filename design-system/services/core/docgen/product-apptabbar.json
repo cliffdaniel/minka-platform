@@ -1,0 +1,217 @@
+{
+  "components": {
+    "product-apptabbar": {
+      "id": "product-apptabbar",
+      "path": "./src/presentation/components/product/navigation/AppTabBar/AppTabBar.stories.tsx",
+      "name": "AppTabBar",
+      "description": "The dashboard destinations on mobile: the `TabBar` organism with links.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AppTabBar",
+        "exportName": "AppTabBar",
+        "filePath": "src/presentation/components/product/navigation/AppTabBar/AppTabBar.tsx",
+        "props": {
+          "role": {
+            "name": "role",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\"",
+              "value": [
+                {
+                  "value": "\"super_admin\""
+                },
+                {
+                  "value": "\"organizer\""
+                },
+                {
+                  "value": "\"athlete\""
+                },
+                {
+                  "value": "\"photographer\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardNavigationProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardNavigation/DashboardNavigation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardNavigationProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardNavigation/DashboardNavigation.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"home\" | \"website\" | \"kits\" | \"events\" | \"users\" | \"complaints\" | \"profile\" | \"account\" | \"photos\" | \"orders\" | \"removals\" | \"earnings\" | \"payouts\" | \"registrations\" | \"saved\" | \"passport\" | \"circuits\" | \"brands\"",
+              "value": [
+                {
+                  "value": "\"home\""
+                },
+                {
+                  "value": "\"website\""
+                },
+                {
+                  "value": "\"kits\""
+                },
+                {
+                  "value": "\"events\""
+                },
+                {
+                  "value": "\"users\""
+                },
+                {
+                  "value": "\"complaints\""
+                },
+                {
+                  "value": "\"profile\""
+                },
+                {
+                  "value": "\"account\""
+                },
+                {
+                  "value": "\"photos\""
+                },
+                {
+                  "value": "\"orders\""
+                },
+                {
+                  "value": "\"removals\""
+                },
+                {
+                  "value": "\"earnings\""
+                },
+                {
+                  "value": "\"payouts\""
+                },
+                {
+                  "value": "\"registrations\""
+                },
+                {
+                  "value": "\"saved\""
+                },
+                {
+                  "value": "\"passport\""
+                },
+                {
+                  "value": "\"circuits\""
+                },
+                {
+                  "value": "\"brands\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardNavigationProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardNavigation/DashboardNavigation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardNavigationProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardNavigation/DashboardNavigation.tsx"
+              }
+            ]
+          },
+          "extras": {
+            "name": "extras",
+            "required": false,
+            "type": {
+              "name": "DashboardExtras"
+            },
+            "description": "Kit pickup staff on some event: adds «Entrega de kits».",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardNavigationProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardNavigation/DashboardNavigation.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardNavigationProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardNavigation/DashboardNavigation.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "role": {
+          "name": "role",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\"",
+            "name": "enum",
+            "value": [
+              "super_admin",
+              "organizer",
+              "athlete",
+              "photographer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\""
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"home\" | \"website\" | \"kits\" | \"events\" | \"users\" | \"complaints\" | \"profile\" | \"account\" | \"photos\" | \"orders\" | \"removals\" | \"earnings\" | \"payouts\" | \"registrations\" | \"saved\" | \"passport\" | \"circuits\" | \"brands\"",
+            "name": "enum",
+            "value": [
+              "home",
+              "website",
+              "kits",
+              "events",
+              "users",
+              "complaints",
+              "profile",
+              "account",
+              "photos",
+              "orders",
+              "removals",
+              "earnings",
+              "payouts",
+              "registrations",
+              "saved",
+              "passport",
+              "circuits",
+              "brands"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"home\" | \"website\" | \"kits\" | \"events\" | \"users\" | \"complaints\" | \"profile\" | \"account\" | \"photos\" | \"orders\" | \"removals\" | \"earnings\" | \"payouts\" | \"registrations\" | \"saved\" | \"passport\" | \"circuits\" | \"brands\""
+            }
+          }
+        },
+        "extras": {
+          "name": "extras",
+          "description": "Kit pickup staff on some event: adds «Entrega de kits».",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DashboardExtras"
+          },
+          "table": {
+            "type": {
+              "summary": "DashboardExtras"
+            }
+          }
+        }
+      }
+    }
+  }
+}

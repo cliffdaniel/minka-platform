@@ -1,0 +1,70 @@
+{
+  "components": {
+    "product-accountmenu": {
+      "id": "product-accountmenu",
+      "path": "./src/presentation/components/product/navigation/AccountMenu/AccountMenu.stories.tsx",
+      "name": "AccountPreview",
+      "description": "The account menu without the server action, for Storybook.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AccountPreview",
+        "exportName": "AccountPreview",
+        "filePath": "src/presentation/fixtures/AccountPreview.tsx",
+        "props": {
+          "role": {
+            "name": "role",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\"",
+              "value": [
+                {
+                  "value": "\"super_admin\""
+                },
+                {
+                  "value": "\"organizer\""
+                },
+                {
+                  "value": "\"athlete\""
+                },
+                {
+                  "value": "\"photographer\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/fixtures/AccountPreview.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "role": {
+          "name": "role",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\"",
+            "name": "enum",
+            "value": [
+              "super_admin",
+              "organizer",
+              "athlete",
+              "photographer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

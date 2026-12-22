@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-albumcreateform": {
+      "id": "product-albumcreateform",
+      "name": "AlbumCreateForm",
+      "path": "./src/presentation/components/product/photos/AlbumCreateForm/AlbumCreateForm.stories.tsx",
+      "import": "import { AlbumCreateForm } from './AlbumCreateForm';\nimport { publicEvents } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-albumcreateform--default": {
+          "id": "product-albumcreateform--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AlbumCreateForm events={publicEvents.slice(0, 4)} />;",
+          "template": [
+            "const Default = () => <AlbumCreateForm",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={publicEvents.slice(0, 4)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-albumcreateform--invalid-price": {
+          "id": "product-albumcreateform--invalid-price",
+          "name": "Invalid Price",
+          "snippet": "const InvalidPrice = () => (\n  <AlbumCreateForm events={publicEvents.slice(0, 4)} />\n);",
+          "template": [
+            "const InvalidPrice = () => (\n  <AlbumCreateForm",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={publicEvents.slice(0, 4)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-albumcreateform--no-events": {
+          "id": "product-albumcreateform--no-events",
+          "name": "No Events",
+          "snippet": "const NoEvents = () => <AlbumCreateForm events={[]} />;",
+          "template": [
+            "const NoEvents = () => <AlbumCreateForm",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

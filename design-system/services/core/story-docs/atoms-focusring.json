@@ -1,0 +1,29 @@
+{
+  "components": {
+    "atoms-focusring": {
+      "id": "atoms-focusring",
+      "name": "FocusRing",
+      "path": "./src/presentation/components/atoms/FocusRing/FocusRing.stories.tsx",
+      "import": "import { FocusRing } from './FocusRing';",
+      "stories": {
+        "atoms-focusring--default": {
+          "id": "atoms-focusring--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <FocusRing>\n        <span className=\"ds-text\">Elemento enfocado</span>\n    </FocusRing>\n);",
+          "template": [
+            "const Default = () => (\n    <FocusRing>\n        <span className=\"ds-text\">Elemento enfocado</span>\n    </FocusRing>\n);"
+          ]
+        },
+        "atoms-focusring--on-button": {
+          "id": "atoms-focusring--on-button",
+          "name": "On Button",
+          "snippet": "const OnButton = () => (\n    <FocusRing>\n        <button type=\"button\" className=\"ds-btn\" data-variant=\"secondary\" data-size=\"sm\">\n            Botón con foco\n        </button>\n    </FocusRing>\n);",
+          "template": [
+            "const OnButton = () => (\n    <FocusRing>\n        <button type=\"button\" className=\"ds-btn\" data-variant=\"secondary\" data-size=\"sm\">\n            Botón con foco\n        </button>\n    </FocusRing>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

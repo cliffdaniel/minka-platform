@@ -1,0 +1,164 @@
+{
+  "components": {
+    "product-albumdetailview": {
+      "id": "product-albumdetailview",
+      "path": "./src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.stories.tsx",
+      "name": "AlbumDetailView",
+      "description": "An album in the panel. Its photographer uploads and deletes photos, changes prices and publishes\nit; the event's organizer and the super administrator see it and can hide it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AlbumDetailView",
+        "exportName": "AlbumDetailView",
+        "filePath": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx",
+        "props": {
+          "album": {
+            "name": "album",
+            "required": true,
+            "type": {
+              "name": "PhotoAlbum"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumDetailViewProps",
+              "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumDetailViewProps",
+                "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+              }
+            ]
+          },
+          "photos": {
+            "name": "photos",
+            "required": true,
+            "type": {
+              "name": "readonly AlbumPhoto[]",
+              "element": {
+                "name": "AlbumPhoto"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumDetailViewProps",
+              "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumDetailViewProps",
+                "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+              }
+            ]
+          },
+          "totalPhotos": {
+            "name": "totalPhotos",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many photos it has in total (the grid shows the most recent ones).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumDetailViewProps",
+              "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumDetailViewProps",
+                "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+              }
+            ]
+          },
+          "thumbUrl": {
+            "name": "thumbUrl",
+            "required": false,
+            "type": {
+              "name": "(photoId: string) => string"
+            },
+            "description": "URL of the panel thumbnail; by default, the album's route handler.",
+            "defaultValue": {
+              "value": "(photoId) => routes.panel.albumThumbnail(album.id, photoId)"
+            },
+            "parent": {
+              "name": "AlbumDetailViewProps",
+              "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumDetailViewProps",
+                "fileName": "src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "album": {
+          "name": "album",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoAlbum"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoAlbum"
+            }
+          }
+        },
+        "photos": {
+          "name": "photos",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly AlbumPhoto[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AlbumPhoto"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly AlbumPhoto[]"
+            }
+          }
+        },
+        "totalPhotos": {
+          "name": "totalPhotos",
+          "description": "How many photos it has in total (the grid shows the most recent ones).",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "thumbUrl": {
+          "name": "thumbUrl",
+          "description": "URL of the panel thumbnail; by default, the album's route handler.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(photoId: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(photoId: string) => string"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "photoId => routes.panel.albumThumbnail(album.id, photoId)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

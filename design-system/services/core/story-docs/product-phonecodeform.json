@@ -1,0 +1,585 @@
+{
+  "components": {
+    "product-phonecodeform": {
+      "id": "product-phonecodeform",
+      "name": "PhoneCodeForm",
+      "path": "./src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.stories.tsx",
+      "import": "import { PhoneCodeForm } from './PhoneCodeForm';\nimport { routes } from '@/src/presentation/routes';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "product-phonecodeform--phone-step": {
+          "id": "product-phonecodeform--phone-step",
+          "name": "Phone Step",
+          "snippet": "const PhoneStep = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const PhoneStep = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Step 1: the number with a fixed +51 and the channel, WhatsApp by default."
+        },
+        "product-phonecodeform--invalid-phone": {
+          "id": "product-phonecodeform--invalid-phone",
+          "name": "Invalid Phone",
+          "snippet": "const InvalidPhone = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const InvalidPhone = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-phonecodeform--pasted-with-country-code": {
+          "id": "product-phonecodeform--pasted-with-country-code",
+          "name": "Pasted With Country Code",
+          "snippet": "const PastedWithCountryCode = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const PastedWithCountryCode = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Pasted from a contact with the country code: it is still accepted."
+        },
+        "product-phonecodeform--code-step": {
+          "id": "product-phonecodeform--code-step",
+          "name": "Code Step",
+          "snippet": "const CodeStep = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const CodeStep = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Step 2: the masked number, the code in 6 boxes and the countdown to resend."
+        },
+        "product-phonecodeform--by-sms": {
+          "id": "product-phonecodeform--by-sms",
+          "name": "By Sms",
+          "snippet": "const BySms = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const BySms = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "SMS chosen: the notice names it."
+        },
+        "product-phonecodeform--wrong-code": {
+          "id": "product-phonecodeform--wrong-code",
+          "name": "Wrong Code",
+          "snippet": "const WrongCode = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const WrongCode = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A wrong code says how many attempts are left and clears the boxes."
+        },
+        "product-phonecodeform--expired-code": {
+          "id": "product-phonecodeform--expired-code",
+          "name": "Expired Code",
+          "snippet": "const ExpiredCode = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const ExpiredCode = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Expired: a new one must be requested; «Verificar» is disabled."
+        },
+        "product-phonecodeform--change-number": {
+          "id": "product-phonecodeform--change-number",
+          "name": "Change Number",
+          "snippet": "const ChangeNumber = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const ChangeNumber = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Cambiar número» goes back to step 1 with the number already typed."
+        },
+        "product-phonecodeform--hourly-limit": {
+          "id": "product-phonecodeform--hourly-limit",
+          "name": "Hourly Limit",
+          "snippet": "const HourlyLimit = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const HourlyLimit = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-phonecodeform--daily-limit": {
+          "id": "product-phonecodeform--daily-limit",
+          "name": "Daily Limit",
+          "snippet": "const DailyLimit = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp', 'sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const DailyLimit = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Runkay's daily cap of codes was reached: the number step says so and offers the other ways to\nsign in."
+        },
+        "product-phonecodeform--unavailable": {
+          "id": "product-phonecodeform--unavailable",
+          "name": "Unavailable",
+          "snippet": "const Unavailable = () => (\n  <PhoneCodeForm purpose=\"sign_in\" channels={[]} backHref={routes.login()} />\n);",
+          "template": [
+            "const Unavailable = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": " purpose=\"sign_in\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": " channels={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": " backHref={routes.login()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "No provider configured in the API: the notice and the way back to the other options."
+        },
+        "product-phonecodeform--only-sms": {
+          "id": "product-phonecodeform--only-sms",
+          "name": "Only Sms",
+          "snippet": "const OnlySms = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['sms']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const OnlySms = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A single channel: no choice is offered."
+        },
+        "product-phonecodeform--only-whatsapp": {
+          "id": "product-phonecodeform--only-whatsapp",
+          "name": "Only Whatsapp",
+          "snippet": "const OnlyWhatsapp = () => (\n  <PhoneCodeForm\n    purpose=\"sign_in\"\n    channels={['whatsapp']}\n    backHref={routes.login()}\n  />\n);",
+          "template": [
+            "const OnlyWhatsapp = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"sign_in\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.login()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "WhatsApp with Meta: the only channel is WhatsApp and SMS is not offered."
+        },
+        "product-phonecodeform--link-to-account": {
+          "id": "product-phonecodeform--link-to-account",
+          "name": "Link To Account",
+          "snippet": "const LinkToAccount = () => (\n  <PhoneCodeForm\n    purpose=\"link\"\n    channels={['whatsapp', 'sms']}\n    backHref={undefined}\n    onCancel={fn()}\n    onLinked={fn()}\n  />\n);",
+          "template": [
+            "const LinkToAccount = () => (\n  <PhoneCodeForm",
+            {
+              "kind": "attr",
+              "arg": "purpose",
+              "text": "\n    purpose=\"link\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": "\n    channels={['whatsapp', 'sms']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onLinked",
+              "text": "\n    onLinked={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "purpose",
+                "channels",
+                "backHref",
+                "onCancel",
+                "onLinked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "In «Mi cuenta»: linking the phone number to the account."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,86 @@
+{
+  "components": {
+    "product-profilehistory": {
+      "id": "product-profilehistory",
+      "path": "./src/presentation/components/product/organizers/ProfileHistory/ProfileHistory.stories.tsx",
+      "name": "ProfileHistory",
+      "description": "The profile's change history: a `Timeline` inside a `Panel`, with «Ver cambios anteriores».",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProfileHistory",
+        "exportName": "ProfileHistory",
+        "filePath": "src/presentation/components/product/organizers/ProfileHistory/ProfileHistory.tsx",
+        "props": {
+          "history": {
+            "name": "history",
+            "required": false,
+            "type": {
+              "name": "OrganizerProfileHistoryPage"
+            },
+            "description": "The first page. Without it (it could not be loaded) a notice is shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileHistoryProps",
+              "fileName": "src/presentation/components/product/organizers/ProfileHistory/ProfileHistory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileHistoryProps",
+                "fileName": "src/presentation/components/product/organizers/ProfileHistory/ProfileHistory.tsx"
+              }
+            ]
+          },
+          "loadOlder": {
+            "name": "loadOlder",
+            "required": false,
+            "type": {
+              "name": "(cursor: string) => Promise<HistoryPageResult>"
+            },
+            "description": "Requests the changes older than a cursor.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileHistoryProps",
+              "fileName": "src/presentation/components/product/organizers/ProfileHistory/ProfileHistory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileHistoryProps",
+                "fileName": "src/presentation/components/product/organizers/ProfileHistory/ProfileHistory.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "history": {
+          "name": "history",
+          "description": "The first page. Without it (it could not be loaded) a notice is shown.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "OrganizerProfileHistoryPage"
+          },
+          "table": {
+            "type": {
+              "summary": "OrganizerProfileHistoryPage"
+            }
+          }
+        },
+        "loadOlder": {
+          "name": "loadOlder",
+          "description": "Requests the changes older than a cursor.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(cursor: string) => Promise<HistoryPageResult>"
+          },
+          "table": {
+            "type": {
+              "summary": "(cursor: string) => Promise<HistoryPageResult>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

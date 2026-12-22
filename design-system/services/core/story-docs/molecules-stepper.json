@@ -1,0 +1,141 @@
+{
+  "components": {
+    "molecules-stepper": {
+      "id": "molecules-stepper",
+      "name": "Stepper",
+      "path": "./src/presentation/components/molecules/Stepper/Stepper.stories.tsx",
+      "import": "import { Stepper } from './Stepper';",
+      "stories": {
+        "molecules-stepper--first": {
+          "id": "molecules-stepper--first",
+          "name": "First",
+          "snippet": "const First = () => (\n  <Stepper steps={['Datos', 'Programa', 'Revisión']} current={0} />\n);",
+          "template": [
+            "const First = () => (\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": " steps={['Datos', 'Programa', 'Revisión']}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-stepper--middle": {
+          "id": "molecules-stepper--middle",
+          "name": "Middle",
+          "snippet": "const Middle = () => (\n  <Stepper steps={['Datos', 'Programa', 'Revisión']} current={1} />\n);",
+          "template": [
+            "const Middle = () => (\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": " steps={['Datos', 'Programa', 'Revisión']}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-stepper--done": {
+          "id": "molecules-stepper--done",
+          "name": "Done",
+          "snippet": "const Done = () => (\n  <Stepper steps={['Datos', 'Programa', 'Revisión']} current={3} />\n);",
+          "template": [
+            "const Done = () => (\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": " steps={['Datos', 'Programa', 'Revisión']}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-stepper--marks-current-step": {
+          "id": "molecules-stepper--marks-current-step",
+          "name": "Marks Current Step",
+          "snippet": "const MarksCurrentStep = () => (\n  <Stepper steps={['Datos', 'Programa', 'Revisión']} current={1} />\n);",
+          "template": [
+            "const MarksCurrentStep = () => (\n  <Stepper",
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": " steps={['Datos', 'Programa', 'Revisión']}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "steps",
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

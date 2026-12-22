@@ -1,0 +1,116 @@
+{
+  "components": {
+    "atoms-progresscircle": {
+      "id": "atoms-progresscircle",
+      "name": "ProgressCircle",
+      "path": "./src/presentation/components/atoms/ProgressCircle/ProgressCircle.stories.tsx",
+      "import": "import { ProgressCircle } from './ProgressCircle';",
+      "stories": {
+        "atoms-progresscircle--default": {
+          "id": "atoms-progresscircle--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ProgressCircle value={65} label=\"Avance del perfil\" />;",
+          "template": [
+            "const Default = () => <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={65}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Avance del perfil\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-progresscircle--complete": {
+          "id": "atoms-progresscircle--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => <ProgressCircle value={100} label=\"Avance del perfil\" />;",
+          "template": [
+            "const Complete = () => <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Avance del perfil\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-progresscircle--large": {
+          "id": "atoms-progresscircle--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n  <ProgressCircle value={30} label=\"Avance del perfil\" size={96} />\n);",
+          "template": [
+            "const Large = () => (\n  <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={30}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Avance del perfil\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={96}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

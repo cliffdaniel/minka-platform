@@ -1,0 +1,279 @@
+{
+  "components": {
+    "product-organizerprofileform": {
+      "id": "product-organizerprofileform",
+      "name": "ProfilePreview",
+      "path": "./src/presentation/components/product/organizers/OrganizerProfileForm/OrganizerProfileForm.stories.tsx",
+      "import": "import { ProfilePreview } from '@/src/presentation/fixtures/ProfilePreview';\nimport { emptyProfile, organizerProfile } from '@/src/presentation/fixtures/demo';\nimport { demoYapeQr } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-organizerprofileform--empty": {
+          "id": "product-organizerprofileform--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <ProfilePreview profile={emptyProfile} />;",
+          "template": [
+            "const Empty = () => <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": " profile={emptyProfile}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerprofileform--with-logo": {
+          "id": "product-organizerprofileform--with-logo",
+          "name": "With Logo",
+          "snippet": "const WithLogo = () => <ProfilePreview profile={organizerProfile} />;",
+          "template": [
+            "const WithLogo = () => <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": " profile={organizerProfile}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerprofileform--with-yape-qr": {
+          "id": "product-organizerprofileform--with-yape-qr",
+          "name": "With Yape Qr",
+          "snippet": "const WithYapeQr = () => (\n  <ProfilePreview\n    profile={{\n        displayName: 'Circuito del Misti',\n        legalName: 'Circuito del Misti S.A.C.',\n        city: 'Arequipa',\n        contactEmail: 'equipo@example.test',\n        website: 'https://example.test',\n        description: 'Organizamos encuentros deportivos en el sur del Perú.',\n        ruc: '20100070970',\n        whatsapp: '+51987654321',\n        instagram: 'https://www.instagram.com/circuitodelmisti',\n        facebook: null,\n        tiktok: null,\n        strava: 'https://www.strava.com/clubs/circuito-del-misti',\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: [],\n        logoUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNQi3D7DwADZwHCDnuVrgAAAABJRU5ErkJggg==',\n        yapeQr: true,\n    }}\n    yapeQrPreview={demoYapeQr}\n  />\n);",
+          "template": [
+            "const WithYapeQr = () => (\n  <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        displayName: 'Circuito del Misti',\n        legalName: 'Circuito del Misti S.A.C.',\n        city: 'Arequipa',\n        contactEmail: 'equipo@example.test',\n        website: 'https://example.test',\n        description: 'Organizamos encuentros deportivos en el sur del Perú.',\n        ruc: '20100070970',\n        whatsapp: '+51987654321',\n        instagram: 'https://www.instagram.com/circuitodelmisti',\n        facebook: null,\n        tiktok: null,\n        strava: 'https://www.strava.com/clubs/circuito-del-misti',\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: [],\n        logoUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNQi3D7DwADZwHCDnuVrgAAAABJRU5ErkJggg==',\n        yapeQr: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "yapeQrPreview",
+              "text": "\n    yapeQrPreview={demoYapeQr}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "yapeQrPreview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With their Yape QR: private, only someone with a pending payment sees it."
+        },
+        "product-organizerprofileform--as-super-admin": {
+          "id": "product-organizerprofileform--as-super-admin",
+          "name": "As Super Admin",
+          "snippet": "const AsSuperAdmin = () => (\n  <ProfilePreview\n    profile={{\n        displayName: 'Circuito del Misti',\n        legalName: 'Circuito del Misti S.A.C.',\n        city: 'Arequipa',\n        contactEmail: 'equipo@example.test',\n        website: 'https://example.test',\n        description: 'Organizamos encuentros deportivos en el sur del Perú.',\n        ruc: '20100070970',\n        whatsapp: '+51987654321',\n        instagram: 'https://www.instagram.com/circuitodelmisti',\n        facebook: null,\n        tiktok: null,\n        strava: 'https://www.strava.com/clubs/circuito-del-misti',\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: [],\n        logoUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNQi3D7DwADZwHCDnuVrgAAAABJRU5ErkJggg==',\n        yapeQr: true,\n    }}\n    yapeQrEditable={false}\n  />\n);",
+          "template": [
+            "const AsSuperAdmin = () => (\n  <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        displayName: 'Circuito del Misti',\n        legalName: 'Circuito del Misti S.A.C.',\n        city: 'Arequipa',\n        contactEmail: 'equipo@example.test',\n        website: 'https://example.test',\n        description: 'Organizamos encuentros deportivos en el sur del Perú.',\n        ruc: '20100070970',\n        whatsapp: '+51987654321',\n        instagram: 'https://www.instagram.com/circuitodelmisti',\n        facebook: null,\n        tiktok: null,\n        strava: 'https://www.strava.com/clubs/circuito-del-misti',\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: [],\n        logoUrl: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNQi3D7DwADZwHCDnuVrgAAAABJRU5ErkJggg==',\n        yapeQr: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "yapeQrEditable",
+              "text": "\n    yapeQrEditable={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "yapeQrEditable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Edited by the super administrator: the QR only shows as a status (the organizer uploads it)."
+        },
+        "product-organizerprofileform--save-changes": {
+          "id": "product-organizerprofileform--save-changes",
+          "name": "Save Changes",
+          "snippet": "const SaveChanges = () => (\n  <ProfilePreview\n    profile={{\n        displayName: 'Circuito del Misti',\n        legalName: 'Circuito del Misti S.A.C.',\n        city: 'Arequipa',\n        contactEmail: 'equipo@example.test',\n        website: 'https://example.test',\n        description: 'Organizamos encuentros deportivos en el sur del Perú.',\n        ruc: '20100070970',\n        whatsapp: '+51987654321',\n        instagram: 'https://www.instagram.com/circuitodelmisti',\n        facebook: null,\n        tiktok: null,\n        strava: 'https://www.strava.com/clubs/circuito-del-misti',\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: [],\n        logoUrl: null,\n    }}\n  />\n);",
+          "template": [
+            "const SaveChanges = () => (\n  <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        displayName: 'Circuito del Misti',\n        legalName: 'Circuito del Misti S.A.C.',\n        city: 'Arequipa',\n        contactEmail: 'equipo@example.test',\n        website: 'https://example.test',\n        description: 'Organizamos encuentros deportivos en el sur del Perú.',\n        ruc: '20100070970',\n        whatsapp: '+51987654321',\n        instagram: 'https://www.instagram.com/circuitodelmisti',\n        facebook: null,\n        tiktok: null,\n        strava: 'https://www.strava.com/clubs/circuito-del-misti',\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: [],\n        logoUrl: null,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizerprofileform--invalid-contact": {
+          "id": "product-organizerprofileform--invalid-contact",
+          "name": "Invalid Contact",
+          "snippet": "const InvalidContact = () => (\n  <ProfilePreview\n    profile={{\n        displayName: 'Club Misti',\n        legalName: null,\n        city: null,\n        contactEmail: null,\n        website: null,\n        description: null,\n        ruc: null,\n        whatsapp: null,\n        instagram: null,\n        facebook: null,\n        tiktok: null,\n        strava: null,\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: ['description', 'city', 'logo', 'contact'],\n        logoUrl: null,\n    }}\n  />\n);",
+          "template": [
+            "const InvalidContact = () => (\n  <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        displayName: 'Club Misti',\n        legalName: null,\n        city: null,\n        contactEmail: null,\n        website: null,\n        description: null,\n        ruc: null,\n        whatsapp: null,\n        instagram: null,\n        facebook: null,\n        tiktok: null,\n        strava: null,\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: ['description', 'city', 'logo', 'contact'],\n        logoUrl: null,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizerprofileform--valid-contact": {
+          "id": "product-organizerprofileform--valid-contact",
+          "name": "Valid Contact",
+          "snippet": "const ValidContact = () => (\n  <ProfilePreview\n    profile={{\n        displayName: 'Club Misti',\n        legalName: null,\n        city: null,\n        contactEmail: null,\n        website: null,\n        description: null,\n        ruc: null,\n        whatsapp: null,\n        instagram: null,\n        facebook: null,\n        tiktok: null,\n        strava: null,\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: ['description', 'city', 'logo', 'contact'],\n        logoUrl: null,\n    }}\n  />\n);",
+          "template": [
+            "const ValidContact = () => (\n  <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        displayName: 'Club Misti',\n        legalName: null,\n        city: null,\n        contactEmail: null,\n        website: null,\n        description: null,\n        ruc: null,\n        whatsapp: null,\n        instagram: null,\n        facebook: null,\n        tiktok: null,\n        strava: null,\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: ['description', 'city', 'logo', 'contact'],\n        logoUrl: null,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizerprofileform--payment-details": {
+          "id": "product-organizerprofileform--payment-details",
+          "name": "Payment Details",
+          "snippet": "const PaymentDetails = () => (\n  <ProfilePreview\n    profile={{\n        displayName: 'Club Misti',\n        legalName: null,\n        city: null,\n        contactEmail: null,\n        website: null,\n        description: null,\n        ruc: null,\n        whatsapp: null,\n        instagram: null,\n        facebook: null,\n        tiktok: null,\n        strava: null,\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: ['description', 'city', 'logo', 'contact'],\n        logoUrl: null,\n    }}\n  />\n);",
+          "template": [
+            "const PaymentDetails = () => (\n  <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        displayName: 'Club Misti',\n        legalName: null,\n        city: null,\n        contactEmail: null,\n        website: null,\n        description: null,\n        ruc: null,\n        whatsapp: null,\n        instagram: null,\n        facebook: null,\n        tiktok: null,\n        strava: null,\n        yape: null,\n        yapeHolder: null,\n        paymentNote: null,\n        missing: ['description', 'city', 'logo', 'contact'],\n        logoUrl: null,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizerprofileform--discard-changes": {
+          "id": "product-organizerprofileform--discard-changes",
+          "name": "Discard Changes",
+          "snippet": "const DiscardChanges = () => <ProfilePreview profile={organizerProfile} />;",
+          "template": [
+            "const DiscardChanges = () => <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": " profile={organizerProfile}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerprofileform--mobile": {
+          "id": "product-organizerprofileform--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <ProfilePreview profile={organizerProfile} />;",
+          "template": [
+            "const Mobile = () => <ProfilePreview",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": " profile={organizerProfile}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

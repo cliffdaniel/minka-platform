@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";import{t as n}from"./Breadcrumbs-Of46UoJf.js";import{n as r,t as i}from"./link-DbOSYULC.js";import{t as a}from"./Breadcrumbs-CgZrPSBB.js";var o,s;function c(){return(c=e((()=>{o=t(),i(),a(),s=({items:e})=>(0,o.jsx)(n,{items:e,linkAs:r})})))()}export{c as n,s as t};

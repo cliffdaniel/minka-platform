@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-motion": {
+      "id": "foundations-motion",
+      "name": "foundations-motion",
+      "docs": {
+        "foundations-motion--docs": {
+          "id": "foundations-motion--docs",
+          "name": "Docs",
+          "path": "./src/presentation/components/foundations/Motion.mdx",
+          "title": "Foundations/Motion",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks';\n\nimport * as MotionStories from './doc-blocks/Motion.stories';\nimport { RetiredTokens } from './doc-blocks/RetiredTokens';\nimport { SpringTable } from './doc-blocks/SpringTable';\nimport { TokenTable } from './doc-blocks/TokenTable';\nimport { tokensOf } from './doc-blocks/token-data';\n\n<Meta of={MotionStories} />\n\n# Motion\n\nMotion explains what changed: where a sheet came from, that a payment went through, that the list is loading. It is quick, it never blocks input and it is never the only way to tell something. The web uses [Motion](https://motion.dev) (`motion/react`) for animations and the View Transitions API between pages; both read the tokens on this page.\n\n## Durations\n\n<TokenTable caption=\"Durations\" tokens={tokensOf('duration')} />\n\n<Canvas of={MotionStories.Durations} sourceState=\"none\" />\n\n## Easings\n\n<TokenTable caption=\"Easings\" tokens={tokensOf('easing')} preview=\"easing\" />\n\n<Canvas of={MotionStories.Easings} sourceState=\"none\" />\n\n## Springs\n\n<SpringTable\n    notes={{\n        snappy: 'Toggles, switches and small elements that follow a press.',\n        soft: 'Sheets, popovers and cards that settle into place.',\n        bounce: 'Wiku: jumps and landings. Only the mascot bounces.',\n    }}\n/>\n\n<Canvas of={MotionStories.Springs} sourceState=\"none\" />\n\n## In code\n\nThe tokens come from `@runkay/design-tokens`: `var(--runkay-duration-*)` and `var(--runkay-ease-*)` in CSS, and `src/presentation/motion/tokens.ts` (`duration`, `easing`, `springs`) for Motion. On top of them, `src/presentation/motion/` has the app's motion layer:\n\n- `MotionProvider` wraps the app (and every story) so Motion follows the reduced-motion setting.\n- `presets.ts` builds the Motion transitions (`fade`, `exit`, `layout`, `bounce`) from the tokens.\n- `motion.css` adds each spring compiled to a CSS `linear()` curve (`--motion-spring-snappy-easing` and its `-duration`, and the same for `soft` and `bounce`) and the page transitions.\n- `PageTransition`, `SharedElement` and `view-transition.ts` drive the View Transitions between pages; `StaggerList`, `LayoutList`, `CountUp` and `SuccessCheck` are the shared animated helpers.\n\n<RetiredTokens groups={['duration', 'easing', 'spring', 'motionMs']} />\n",
+          "summary": "# Motion Motion explains what changed: where a sheet came from, that a payment went throug..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "components": {
+    "product-kitdesk": {
+      "id": "product-kitdesk",
+      "path": "./src/presentation/components/product/athletes/KitDesk/KitDesk.stories.tsx",
+      "name": "KitDesk",
+      "description": "Kit pickup: search by the QR code (the phone camera opens this page with the code) and mark the\nkit as delivered; below, the list with how many were delivered and the bibs, in bulk or one by\none.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "KitDesk",
+        "exportName": "KitDesk",
+        "filePath": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitDeskProps",
+              "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitDeskProps",
+                "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+              }
+            ]
+          },
+          "modalities": {
+            "name": "modalities",
+            "required": true,
+            "type": {
+              "name": "readonly { id: string; name: string; }[]",
+              "element": {
+                "name": "{ id: string; name: string; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitDeskProps",
+              "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitDeskProps",
+                "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+              }
+            ]
+          },
+          "roster": {
+            "name": "roster",
+            "required": true,
+            "type": {
+              "name": "KitRoster"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitDeskProps",
+              "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitDeskProps",
+                "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+              }
+            ]
+          },
+          "code": {
+            "name": "code",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The code searched for (typed or from the QR).",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitDeskProps",
+              "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitDeskProps",
+                "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+              }
+            ]
+          },
+          "search": {
+            "name": "search",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Staff search by name or bib (`?buscar=`): the API returns only its matches.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitDeskProps",
+              "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitDeskProps",
+                "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+              }
+            ]
+          },
+          "found": {
+            "name": "found",
+            "required": false,
+            "type": {
+              "name": "KitRegistration | null | undefined"
+            },
+            "description": "What the code found.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitDeskProps",
+              "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitDeskProps",
+                "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+              }
+            ]
+          },
+          "lookupError": {
+            "name": "lookupError",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Why nothing was found: a mistyped code, a code from another event, etc.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitDeskProps",
+              "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitDeskProps",
+                "fileName": "src/presentation/components/product/athletes/KitDesk/KitDesk.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "modalities": {
+          "name": "modalities",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { id: string; name: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; name: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; name: string; }[]"
+            }
+          }
+        },
+        "roster": {
+          "name": "roster",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "KitRoster"
+          },
+          "table": {
+            "type": {
+              "summary": "KitRoster"
+            }
+          }
+        },
+        "code": {
+          "name": "code",
+          "description": "The code searched for (typed or from the QR).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "search": {
+          "name": "search",
+          "description": "Staff search by name or bib (`?buscar=`): the API returns only its matches.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "found": {
+          "name": "found",
+          "description": "What the code found.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KitRegistration | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "KitRegistration | null | undefined"
+            }
+          }
+        },
+        "lookupError": {
+          "name": "lookupError",
+          "description": "Why nothing was found: a mistyped code, a code from another event, etc.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

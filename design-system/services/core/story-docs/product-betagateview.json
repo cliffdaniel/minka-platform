@@ -1,0 +1,90 @@
+{
+  "components": {
+    "product-betagateview": {
+      "id": "product-betagateview",
+      "name": "BetaGateView",
+      "path": "./src/presentation/components/product/beta/BetaGateView/BetaGateView.stories.tsx",
+      "import": "import { BetaGateView } from './BetaGateView';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "product-betagateview--default": {
+          "id": "product-betagateview--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BetaGateView returnTo={routes.events()} />;",
+          "template": [
+            "const Default = () => <BetaGateView",
+            {
+              "kind": "attr",
+              "arg": "returnTo",
+              "text": " returnTo={routes.events()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "returnTo"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-betagateview--wrong-code": {
+          "id": "product-betagateview--wrong-code",
+          "name": "Wrong Code",
+          "snippet": "const WrongCode = () => <BetaGateView returnTo={routes.events()} />;",
+          "template": [
+            "const WrongCode = () => <BetaGateView",
+            {
+              "kind": "attr",
+              "arg": "returnTo",
+              "text": " returnTo={routes.events()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "returnTo"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A wrong code says so next to the field."
+        },
+        "product-betagateview--too-many-attempts": {
+          "id": "product-betagateview--too-many-attempts",
+          "name": "Too Many Attempts",
+          "snippet": "const TooManyAttempts = () => <BetaGateView returnTo={routes.events()} />;",
+          "template": [
+            "const TooManyAttempts = () => <BetaGateView",
+            {
+              "kind": "attr",
+              "arg": "returnTo",
+              "text": " returnTo={routes.events()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "returnTo"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Too many tries from this IP."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,72 @@
+{
+  "components": {
+    "organisms-eventcard": {
+      "id": "organisms-eventcard",
+      "name": "EventCard",
+      "path": "./src/presentation/components/organisms/EventCard/EventCard.stories.tsx",
+      "import": "import { EventCard } from './EventCard';\nimport { publicEvents } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "organisms-eventcard--default": {
+          "id": "organisms-eventcard--default",
+          "name": "Default",
+          "snippet": "const Default = () => <EventCard event={publicEvents[0]} />;",
+          "template": [
+            "const Default = () => <EventCard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": " event={publicEvents[0]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "organisms-eventcard--grid": {
+          "id": "organisms-eventcard--grid",
+          "name": "Grid",
+          "snippet": "const Grid = () => (\n    <>\n        {publicEvents.slice(0, 4).map((event) => (\n            <EventCard key={event.id} event={event} />\n        ))}\n    </>\n);",
+          "template": [
+            "const Grid = () => (\n    <>\n        {publicEvents.slice(0, 4).map((event) => (\n            <EventCard key={event.id} event={event} />\n        ))}\n    </>\n);"
+          ]
+        },
+        "organisms-eventcard--without-organizer": {
+          "id": "organisms-eventcard--without-organizer",
+          "name": "Without Organizer",
+          "snippet": "const WithoutOrganizer = () => (\n  <EventCard event={{ ...publicEvents[1], organizer: undefined, modalities: [] }} />\n);",
+          "template": [
+            "const WithoutOrganizer = () => (\n  <EventCard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": " event={{ ...publicEvents[1], organizer: undefined, modalities: [] }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `...publicEvents[1]` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,116 @@
+{
+  "components": {
+    "product-saveeventbutton": {
+      "id": "product-saveeventbutton",
+      "path": "./src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.stories.tsx",
+      "name": "SaveEventButton",
+      "description": "Saves an event in «Guardados» or removes it. The state changes at once and goes back if it fails.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SaveEventButton",
+        "exportName": "SaveEventButton",
+        "filePath": "src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SaveEventButtonProps",
+              "fileName": "src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveEventButtonProps",
+                "fileName": "src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SaveEventButtonProps",
+              "fileName": "src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveEventButtonProps",
+                "fileName": "src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.tsx"
+              }
+            ]
+          },
+          "saved": {
+            "name": "saved",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SaveEventButtonProps",
+              "fileName": "src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SaveEventButtonProps",
+                "fileName": "src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "saved": {
+          "name": "saved",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

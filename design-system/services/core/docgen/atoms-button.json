@@ -1,0 +1,910 @@
+{
+  "components": {
+    "atoms-button": {
+      "id": "atoms-button",
+      "path": "./src/presentation/components/atoms/Button/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "default",
+        "filePath": "src/presentation/components/atoms/Button/Button.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"brand\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"ghost\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "`primary` (ink): the main action of an area. `brand` (Runkay green): the action of a search\nor a form. `secondary` (surface with a thin border): supporting actions. Only one `primary`\nper area.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "leadingIcon": {
+            "name": "leadingIcon",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+              "value": [
+                {
+                  "value": "\"alert\""
+                },
+                {
+                  "value": "\"arrow-down\""
+                },
+                {
+                  "value": "\"arrow-right\""
+                },
+                {
+                  "value": "\"arrow-up\""
+                },
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"bell\""
+                },
+                {
+                  "value": "\"calendar\""
+                },
+                {
+                  "value": "\"check\""
+                },
+                {
+                  "value": "\"check-circle\""
+                },
+                {
+                  "value": "\"chevron-down\""
+                },
+                {
+                  "value": "\"chevron-left\""
+                },
+                {
+                  "value": "\"chevron-right\""
+                },
+                {
+                  "value": "\"chevron-up\""
+                },
+                {
+                  "value": "\"clock\""
+                },
+                {
+                  "value": "\"close\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"download\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"edit\""
+                },
+                {
+                  "value": "\"external\""
+                },
+                {
+                  "value": "\"eye\""
+                },
+                {
+                  "value": "\"eye-off\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"flag\""
+                },
+                {
+                  "value": "\"home\""
+                },
+                {
+                  "value": "\"image\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"lock\""
+                },
+                {
+                  "value": "\"log-out\""
+                },
+                {
+                  "value": "\"map-pin\""
+                },
+                {
+                  "value": "\"menu\""
+                },
+                {
+                  "value": "\"minus\""
+                },
+                {
+                  "value": "\"more\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"plus\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"settings\""
+                },
+                {
+                  "value": "\"smartphone\""
+                },
+                {
+                  "value": "\"star\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"trash\""
+                },
+                {
+                  "value": "\"triathlon\""
+                },
+                {
+                  "value": "\"upload\""
+                },
+                {
+                  "value": "\"user\""
+                },
+                {
+                  "value": "\"users\""
+                },
+                {
+                  "value": "\"x-circle\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "trailingIcon": {
+            "name": "trailingIcon",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+              "value": [
+                {
+                  "value": "\"alert\""
+                },
+                {
+                  "value": "\"arrow-down\""
+                },
+                {
+                  "value": "\"arrow-right\""
+                },
+                {
+                  "value": "\"arrow-up\""
+                },
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"bell\""
+                },
+                {
+                  "value": "\"calendar\""
+                },
+                {
+                  "value": "\"check\""
+                },
+                {
+                  "value": "\"check-circle\""
+                },
+                {
+                  "value": "\"chevron-down\""
+                },
+                {
+                  "value": "\"chevron-left\""
+                },
+                {
+                  "value": "\"chevron-right\""
+                },
+                {
+                  "value": "\"chevron-up\""
+                },
+                {
+                  "value": "\"clock\""
+                },
+                {
+                  "value": "\"close\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"download\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"edit\""
+                },
+                {
+                  "value": "\"external\""
+                },
+                {
+                  "value": "\"eye\""
+                },
+                {
+                  "value": "\"eye-off\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"flag\""
+                },
+                {
+                  "value": "\"home\""
+                },
+                {
+                  "value": "\"image\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"lock\""
+                },
+                {
+                  "value": "\"log-out\""
+                },
+                {
+                  "value": "\"map-pin\""
+                },
+                {
+                  "value": "\"menu\""
+                },
+                {
+                  "value": "\"minus\""
+                },
+                {
+                  "value": "\"more\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"plus\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"settings\""
+                },
+                {
+                  "value": "\"smartphone\""
+                },
+                {
+                  "value": "\"star\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"trash\""
+                },
+                {
+                  "value": "\"triathlon\""
+                },
+                {
+                  "value": "\"upload\""
+                },
+                {
+                  "value": "\"user\""
+                },
+                {
+                  "value": "\"users\""
+                },
+                {
+                  "value": "\"x-circle\""
+                }
+              ]
+            },
+            "description": "Icon after the text, like the arrow in «Entrar →». It is hidden while loading.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "With `href` it renders as a link with the same look.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Only with `href`: for example `_blank` to open in another tab.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "rel": {
+            "name": "rel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"mobile\"",
+              "value": [
+                {
+                  "value": "\"mobile\""
+                }
+              ]
+            },
+            "description": "`mobile`: on small screens only the icon shows (the text stays for screen readers).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/presentation/components/atoms/Button/Button.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes"
+            ],
+            "count": 287
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`primary` (ink): the main action of an area. `brand` (Runkay green): the action of a search\nor a form. `secondary` (surface with a thin border): supporting actions. Only one `primary`\nper area.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"brand\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "brand",
+              "secondary",
+              "outline",
+              "ghost",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"brand\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "leadingIcon": {
+          "name": "leadingIcon",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+            "name": "enum",
+            "value": [
+              "alert",
+              "arrow-down",
+              "arrow-right",
+              "arrow-up",
+              "athletics",
+              "bell",
+              "calendar",
+              "check",
+              "check-circle",
+              "chevron-down",
+              "chevron-left",
+              "chevron-right",
+              "chevron-up",
+              "clock",
+              "close",
+              "cycling",
+              "download",
+              "duathlon",
+              "edit",
+              "external",
+              "eye",
+              "eye-off",
+              "fitness",
+              "flag",
+              "home",
+              "image",
+              "info",
+              "link",
+              "lock",
+              "log-out",
+              "map-pin",
+              "menu",
+              "minus",
+              "more",
+              "other",
+              "plus",
+              "running",
+              "search",
+              "settings",
+              "smartphone",
+              "star",
+              "swimming",
+              "trail",
+              "trash",
+              "triathlon",
+              "upload",
+              "user",
+              "users",
+              "x-circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\""
+            }
+          }
+        },
+        "trailingIcon": {
+          "name": "trailingIcon",
+          "description": "Icon after the text, like the arrow in «Entrar →». It is hidden while loading.",
+          "type": {
+            "required": false,
+            "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+            "name": "enum",
+            "value": [
+              "alert",
+              "arrow-down",
+              "arrow-right",
+              "arrow-up",
+              "athletics",
+              "bell",
+              "calendar",
+              "check",
+              "check-circle",
+              "chevron-down",
+              "chevron-left",
+              "chevron-right",
+              "chevron-up",
+              "clock",
+              "close",
+              "cycling",
+              "download",
+              "duathlon",
+              "edit",
+              "external",
+              "eye",
+              "eye-off",
+              "fitness",
+              "flag",
+              "home",
+              "image",
+              "info",
+              "link",
+              "lock",
+              "log-out",
+              "map-pin",
+              "menu",
+              "minus",
+              "more",
+              "other",
+              "plus",
+              "running",
+              "search",
+              "settings",
+              "smartphone",
+              "star",
+              "swimming",
+              "trail",
+              "trash",
+              "triathlon",
+              "upload",
+              "user",
+              "users",
+              "x-circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "With `href` it renders as a link with the same look.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "Only with `href`: for example `_blank` to open in another tab.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "`mobile`: on small screens only the icon shows (the text stays for screen readers).",
+          "type": {
+            "required": false,
+            "raw": "\"mobile\"",
+            "name": "enum",
+            "value": [
+              "mobile"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"mobile\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "components": {
+    "atoms-progresscircle": {
+      "id": "atoms-progresscircle",
+      "path": "./src/presentation/components/atoms/ProgressCircle/ProgressCircle.stories.tsx",
+      "name": "ProgressCircle",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressCircle",
+        "exportName": "ProgressCircle",
+        "filePath": "src/presentation/components/atoms/ProgressCircle/ProgressCircle.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/ProgressCircle/ProgressCircle.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "100"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/ProgressCircle/ProgressCircle.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "56"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/ProgressCircle/ProgressCircle.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/ProgressCircle/ProgressCircle.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "56"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

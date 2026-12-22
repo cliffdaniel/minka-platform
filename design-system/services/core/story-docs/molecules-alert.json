@@ -1,0 +1,253 @@
+{
+  "components": {
+    "molecules-alert": {
+      "id": "molecules-alert",
+      "name": "Alert",
+      "path": "./src/presentation/components/molecules/Alert/Alert.stories.tsx",
+      "import": "import { Alert } from './Alert';\nimport Button from '@/src/presentation/components/atoms/Button';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "molecules-alert--info": {
+          "id": "molecules-alert--info",
+          "name": "Info",
+          "snippet": "const Info = () => (\n  <Alert tone=\"info\" title=\"Horario de Perú\">\n    Todas las horas se muestran en UTC−5.\n  </Alert>\n);",
+          "template": [
+            "const Info = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Horario de Perú\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Todas las horas se muestran en UTC−5.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ]
+        },
+        "molecules-alert--success": {
+          "id": "molecules-alert--success",
+          "name": "Success",
+          "snippet": "const Success = () => (\n  <Alert tone=\"success\" title=\"Evento publicado\">\n    Ya aparece en el listado de eventos.\n  </Alert>\n);",
+          "template": [
+            "const Success = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Evento publicado\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Ya aparece en el listado de eventos.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ]
+        },
+        "molecules-alert--warning": {
+          "id": "molecules-alert--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => (\n  <Alert tone=\"warning\" title=\"Pocos cupos\">\n    Quedan menos de 10 inscripciones.\n  </Alert>\n);",
+          "template": [
+            "const Warning = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Pocos cupos\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Quedan menos de 10 inscripciones.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ]
+        },
+        "molecules-alert--danger": {
+          "id": "molecules-alert--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => (\n  <Alert tone=\"danger\" title=\"No se pudo guardar\">\n    Revisa los datos e inténtalo de nuevo.\n  </Alert>\n);",
+          "template": [
+            "const Danger = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"No se pudo guardar\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Revisa los datos e inténtalo de nuevo.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ]
+        },
+        "molecules-alert--with-action": {
+          "id": "molecules-alert--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => (\n  <Alert\n    tone=\"danger\"\n    title=\"Sin conexión\"\n    action={<Button label=\"Reintentar\" size=\"sm\" variant=\"outline\" />}\n  >\n    No pudimos cargar los eventos.\n  </Alert>\n);",
+          "template": [
+            "const WithAction = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": "\n    tone=\"danger\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Sin conexión\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button label=\"Reintentar\" size=\"sm\" variant=\"outline\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "title",
+                "action",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    No pudimos cargar los eventos.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ]
+        },
+        "molecules-alert--dismissible": {
+          "id": "molecules-alert--dismissible",
+          "name": "Dismissible",
+          "snippet": "const Dismissible = () => (\n  <Alert onDismiss={fn()}>\n    Todas las horas se muestran en UTC−5.\n  </Alert>\n);",
+          "template": [
+            "const Dismissible = () => (\n  <Alert",
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": " onDismiss={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onDismiss",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Todas las horas se muestran en UTC−5.",
+              "space": "\n    "
+            },
+            "\n  </Alert>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

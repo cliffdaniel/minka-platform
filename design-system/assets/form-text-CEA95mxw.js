@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t,n;function r(){return(r=e((()=>{t=e=>typeof e==`string`?e:Object.prototype.toString.call(e),n=(e,n)=>t(e.get(n)??``).trim()})))()}export{n,r,t};

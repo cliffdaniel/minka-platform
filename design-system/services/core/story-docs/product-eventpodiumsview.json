@@ -1,0 +1,185 @@
+{
+  "components": {
+    "product-eventpodiumsview": {
+      "id": "product-eventpodiumsview",
+      "name": "EventPodiumsView",
+      "path": "./src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.stories.tsx",
+      "import": "import { EventPodiumsView } from './EventPodiumsView';\nimport { publicPodiums, podiumPhotoUrl } from '@/src/presentation/fixtures/podiums';\nimport { publicSponsors } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-eventpodiumsview--default": {
+          "id": "product-eventpodiumsview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EventPodiumsView\n    podiums={publicPodiums}\n    city=\"Cusco\"\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <EventPodiumsView",
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": "\n    podiums={publicPodiums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Cusco\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podiums",
+                "city",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventpodiumsview--with-principal-sponsors": {
+          "id": "product-eventpodiumsview--with-principal-sponsors",
+          "name": "With Principal Sponsors",
+          "snippet": "const WithPrincipalSponsors = () => (\n  <EventPodiumsView\n    podiums={publicPodiums}\n    city=\"Cusco\"\n    photoUrl={podiumPhotoUrl}\n    sponsors={publicSponsors}\n  />\n);",
+          "template": [
+            "const WithPrincipalSponsors = () => (\n  <EventPodiumsView",
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": "\n    podiums={publicPodiums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Cusco\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podiums",
+                "city",
+                "photoUrl",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The principal sponsors under the general podiums (fictional logos)."
+        },
+        "product-eventpodiumsview--empty": {
+          "id": "product-eventpodiumsview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EventPodiumsView\n    podiums={{ ...publicPodiums, modalities: [] }}\n    city=\"Cusco\"\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <EventPodiumsView",
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": "\n    podiums={{ ...publicPodiums, modalities: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Cusco\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podiums",
+                "city",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...publicPodiums` could not be resolved statically."
+        },
+        "product-eventpodiumsview--mobile": {
+          "id": "product-eventpodiumsview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <EventPodiumsView\n    podiums={publicPodiums}\n    city=\"Cusco\"\n    photoUrl={podiumPhotoUrl}\n    sponsors={publicSponsors}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <EventPodiumsView",
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": "\n    podiums={publicPodiums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Cusco\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podiums",
+                "city",
+                "photoUrl",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

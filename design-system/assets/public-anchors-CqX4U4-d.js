@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t,n;function r(){return(r=e((()=>{t={content:`contenido`,disciplines:`disciplinas`,events:`eventos`,organizers:`organizadores`,sponsorClicks:`clics-auspiciadores`},n=e=>`#${t[e]}`})))()}export{r as n,t as r,n as t};

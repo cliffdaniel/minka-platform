@@ -1,0 +1,254 @@
+{
+  "components": {
+    "organisms-filterbar": {
+      "id": "organisms-filterbar",
+      "name": "FilterBar",
+      "path": "./src/presentation/components/organisms/FilterBar/FilterBar.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { FilterBar } from './FilterBar';",
+      "stories": {
+        "organisms-filterbar--default": {
+          "id": "organisms-filterbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo\n  value={{ search: '', filters: {} }}\n  onChange={() => undefined}\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}\n/>;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ search: '', filters: {} }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "filters"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "organisms-filterbar--search-only": {
+          "id": "organisms-filterbar--search-only",
+          "name": "Search Only",
+          "snippet": "const SearchOnly = () => <Demo\n  value={{ search: '', filters: {} }}\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const SearchOnly = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ search: '', filters: {} }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "organisms-filterbar--with-active-filters": {
+          "id": "organisms-filterbar--with-active-filters",
+          "name": "With Active Filters",
+          "snippet": "const WithActiveFilters = () => <Demo\n  value={{ search: 'alfa', filters: { state: 'open' } }}\n  onChange={() => undefined}\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}\n/>;",
+          "template": [
+            "const WithActiveFilters = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ search: 'alfa', filters: { state: 'open' } }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "filters"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "organisms-filterbar--filter-and-clear": {
+          "id": "organisms-filterbar--filter-and-clear",
+          "name": "Filter And Clear",
+          "snippet": "const FilterAndClear = () => <Demo\n  value={{ search: '', filters: {} }}\n  onChange={() => undefined}\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}\n/>;",
+          "template": [
+            "const FilterAndClear = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ search: '', filters: {} }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "filters"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "organisms-filterbar--with-actions": {
+          "id": "organisms-filterbar--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => <Demo\n  value={{ search: '', filters: {} }}\n  onChange={() => undefined}\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}\n  actions={<>\n      <Button label=\"Exportar\" variant=\"outline\" size=\"sm\" leadingIcon=\"download\" />\n      <Button label=\"Nuevo\" size=\"sm\" leadingIcon=\"plus\" />\n  </>}\n/>;",
+          "template": [
+            "const WithActions = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ search: '', filters: {} }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n  actions={<>\n      <Button label=\"Exportar\" variant=\"outline\" size=\"sm\" leadingIcon=\"download\" />\n      <Button label=\"Nuevo\" size=\"sm\" leadingIcon=\"plus\" />\n  </>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "filters",
+                "actions"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "organisms-filterbar--with-actions-on-mobile": {
+          "id": "organisms-filterbar--with-actions-on-mobile",
+          "name": "With Actions On Mobile",
+          "snippet": "const WithActionsOnMobile = () => <Demo\n  value={{ search: '', filters: {} }}\n  onChange={() => undefined}\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}\n  actions={<>\n      <Button label=\"Exportar\" variant=\"outline\" size=\"sm\" leadingIcon=\"download\" />\n      <Button label=\"Nuevo\" size=\"sm\" leadingIcon=\"plus\" />\n  </>}\n/>;",
+          "template": [
+            "const WithActionsOnMobile = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={{ search: '', filters: {} }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n  filters={[\n      {\n          id: 'state',\n          label: 'Estado',\n          options: [\n              { value: 'open', label: 'Abierto' },\n              { value: 'closed', label: 'Cerrado' },\n          ],\n      },\n      {\n          id: 'owner',\n          label: 'Responsable',\n          options: [\n              { value: 'ana', label: 'Ana' },\n              { value: 'luis', label: 'Luis' },\n          ],\n      },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n  actions={<>\n      <Button label=\"Exportar\" variant=\"outline\" size=\"sm\" leadingIcon=\"download\" />\n      <Button label=\"Nuevo\" size=\"sm\" leadingIcon=\"plus\" />\n  </>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange",
+                "filters",
+                "actions"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

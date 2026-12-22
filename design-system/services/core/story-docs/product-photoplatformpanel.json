@@ -1,0 +1,63 @@
+{
+  "components": {
+    "product-photoplatformpanel": {
+      "id": "product-photoplatformpanel",
+      "name": "PhotoPlatformPanel",
+      "path": "./src/presentation/components/product/photos/PhotoPlatformPanel/PhotoPlatformPanel.stories.tsx",
+      "import": "import { PhotoPlatformPanel } from './PhotoPlatformPanel';\nimport { photoPlatformMetrics } from '@/src/presentation/fixtures/photo-sales';",
+      "stories": {
+        "product-photoplatformpanel--totals": {
+          "id": "product-photoplatformpanel--totals",
+          "name": "Totals",
+          "snippet": "const Totals = () => <PhotoPlatformPanel metrics={photoPlatformMetrics} />;",
+          "template": [
+            "const Totals = () => <PhotoPlatformPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={photoPlatformMetrics}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-photoplatformpanel--empty": {
+          "id": "product-photoplatformpanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <PhotoPlatformPanel\n    metrics={{\n        activePhotographers: 0,\n        albums: 0,\n        publishedAlbums: 0,\n        photos: 0,\n        publishedPhotos: 0,\n        orders: 0,\n        gross: 0,\n        commission: 0,\n        net: 0,\n        paidOut: 0,\n        balance: 0,\n        pendingRemovals: 0,\n    }}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <PhotoPlatformPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    metrics={{\n        activePhotographers: 0,\n        albums: 0,\n        publishedAlbums: 0,\n        photos: 0,\n        publishedPhotos: 0,\n        orders: 0,\n        gross: 0,\n        commission: 0,\n        net: 0,\n        paidOut: 0,\n        balance: 0,\n        pendingRemovals: 0,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

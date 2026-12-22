@@ -1,0 +1,181 @@
+{
+  "components": {
+    "product-transferslot": {
+      "id": "product-transferslot",
+      "path": "./src/presentation/components/product/athletes/TransferSlot/TransferSlot.stories.tsx",
+      "name": "TransferSlot",
+      "description": "«Ceder mi cupo»: sends a link to another person so they accept the registration from their\naccount. With a pending offer, it shows to whom and lets you cancel it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TransferSlot",
+        "exportName": "TransferSlot",
+        "filePath": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx",
+        "props": {
+          "registrationId": {
+            "name": "registrationId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferSlotProps",
+              "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransferSlotProps",
+                "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+              }
+            ]
+          },
+          "fullName": {
+            "name": "fullName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferSlotProps",
+              "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransferSlotProps",
+                "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+              }
+            ]
+          },
+          "modalityName": {
+            "name": "modalityName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferSlotProps",
+              "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransferSlotProps",
+                "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+              }
+            ]
+          },
+          "limit": {
+            "name": "limit",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Last moment to transfer and accept (ISO): the organizer's deadline or the start.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferSlotProps",
+              "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransferSlotProps",
+                "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+              }
+            ]
+          },
+          "offer": {
+            "name": "offer",
+            "required": true,
+            "type": {
+              "name": "{ email: string; expiresAt: string; } | null"
+            },
+            "description": "Pending offer, if the link was already sent.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TransferSlotProps",
+              "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TransferSlotProps",
+                "fileName": "src/presentation/components/product/athletes/TransferSlot/TransferSlot.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "registrationId": {
+          "name": "registrationId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fullName": {
+          "name": "fullName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "modalityName": {
+          "name": "modalityName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "limit": {
+          "name": "limit",
+          "description": "Last moment to transfer and accept (ISO): the organizer's deadline or the start.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "offer": {
+          "name": "offer",
+          "description": "Pending offer, if the link was already sent.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "{ email: string; expiresAt: string; } | null"
+          },
+          "table": {
+            "type": {
+              "summary": "{ email: string; expiresAt: string; } | null"
+            }
+          }
+        }
+      }
+    }
+  }
+}

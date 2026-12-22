@@ -1,0 +1,120 @@
+{
+  "components": {
+    "atoms-counter": {
+      "id": "atoms-counter",
+      "name": "Counter",
+      "path": "./src/presentation/components/atoms/Counter/Counter.stories.tsx",
+      "import": "import { Counter } from './Counter';",
+      "stories": {
+        "atoms-counter--default": {
+          "id": "atoms-counter--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Counter value={3} />;",
+          "template": [
+            "const Default = () => <Counter",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-counter--capped": {
+          "id": "atoms-counter--capped",
+          "name": "Capped",
+          "snippet": "const Capped = () => <Counter value={120} />;",
+          "template": [
+            "const Capped = () => <Counter",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={120}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-counter--custom-max": {
+          "id": "atoms-counter--custom-max",
+          "name": "Custom Max",
+          "snippet": "const CustomMax = () => <Counter value={12} max={9} />;",
+          "template": [
+            "const CustomMax = () => <Counter",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={12}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={9}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "max"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-counter--zero": {
+          "id": "atoms-counter--zero",
+          "name": "Zero",
+          "snippet": "const Zero = () => <Counter value={0} />;",
+          "template": [
+            "const Zero = () => <Counter",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

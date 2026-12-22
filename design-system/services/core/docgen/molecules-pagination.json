@@ -1,0 +1,290 @@
+{
+  "components": {
+    "molecules-pagination": {
+      "id": "molecules-pagination",
+      "path": "./src/presentation/components/molecules/Pagination/Pagination.stories.tsx",
+      "name": "Pagination",
+      "description": "Pagination; with a page size, a bar: rows per page on the left and pages on the right.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Pagination",
+        "exportName": "Pagination",
+        "filePath": "src/presentation/components/molecules/Pagination/Pagination.tsx",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "pageCount": {
+            "name": "pageCount",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(page: number) => void"
+            },
+            "description": "With buttons: what to do when a page is chosen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "hrefTemplate": {
+            "name": "hrefTemplate",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "With links (works without JavaScript): the address of each page, with `{page}` where the\nnumber goes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "pageSize": {
+            "name": "pageSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "With `pageSize` and `onPageSizeChange`, «Filas por página» shows on the left.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "pageSizeOptions": {
+            "name": "pageSizeOptions",
+            "required": false,
+            "type": {
+              "name": "readonly number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[10, 25, 50]"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "onPageSizeChange": {
+            "name": "onPageSizeChange",
+            "required": false,
+            "type": {
+              "name": "(size: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          },
+          "total": {
+            "name": "total",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Total rows: shows «1–10 de 24».",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationProps",
+                "fileName": "src/presentation/components/molecules/Pagination/Pagination.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageCount": {
+          "name": "pageCount",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "With buttons: what to do when a page is chosen.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(page: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number) => void"
+            }
+          }
+        },
+        "hrefTemplate": {
+          "name": "hrefTemplate",
+          "description": "With links (works without JavaScript): the address of each page, with `{page}` where the\nnumber goes.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "pageSize": {
+          "name": "pageSize",
+          "description": "With `pageSize` and `onPageSizeChange`, «Filas por página» shows on the left.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageSizeOptions": {
+          "name": "pageSizeOptions",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly number[]"
+            },
+            "defaultValue": {
+              "summary": "[10, 25, 50]"
+            }
+          }
+        },
+        "onPageSizeChange": {
+          "name": "onPageSizeChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(size: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(size: number) => void"
+            }
+          }
+        },
+        "total": {
+          "name": "total",
+          "description": "Total rows: shows «1–10 de 24».",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

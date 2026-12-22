@@ -1,0 +1,553 @@
+{
+  "components": {
+    "product-eventdetailview": {
+      "id": "product-eventdetailview",
+      "path": "./src/presentation/components/product/public-site/EventDetailView/EventDetailView.stories.tsx",
+      "name": "EventDetailView",
+      "description": "`/eventos/:eventId` with Design System v1: date, cover, modalities, schedule, categories, route\nand registration.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventDetailView",
+        "exportName": "EventDetailView",
+        "filePath": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx",
+        "props": {
+          "event": {
+            "name": "event",
+            "required": true,
+            "type": {
+              "name": "Event"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "related": {
+            "name": "related",
+            "required": false,
+            "type": {
+              "name": "readonly Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "Other upcoming events of the same discipline.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Reference moment to tell whether the event already ended (milliseconds).",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "photo": {
+            "name": "photo",
+            "required": false,
+            "type": {
+              "name": "SitePhoto"
+            },
+            "description": "The organizer's registered photo for the cover; without it, the landscape.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "relatedPhotos": {
+            "name": "relatedPhotos",
+            "required": false,
+            "type": {
+              "name": "Record<string, SitePhoto>"
+            },
+            "description": "Photos for the related event cards, by id.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "year": {
+            "name": "year",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "rootUrl": {
+            "name": "rootUrl",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "On a brand subdomain (events-brands block G), the root site's origin: global links (catalog,\norganizer, circuits, photos, other brands' events) go there; results and podiums stay.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "mine": {
+            "name": "mine",
+            "required": false,
+            "type": {
+              "name": "readonly Registration[]",
+              "element": {
+                "name": "Registration"
+              }
+            },
+            "description": "The user's own registrations in the event (with a session).",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "canRegister": {
+            "name": "canRegister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "`false` with a session that is not an athlete's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "photoAlbums": {
+            "name": "photoAlbums",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The event's published photo albums: with at least one, «Ver fotos» appears.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "hasResults": {
+            "name": "hasResults",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the event has results (official or self-reported): «Ver resultados» appears.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "sponsors": {
+            "name": "sponsors",
+            "required": false,
+            "type": {
+              "name": "readonly PublicSponsor[]",
+              "element": {
+                "name": "PublicSponsor"
+              }
+            },
+            "description": "Its sponsors by tier (block B of events-brands); none shows nothing.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "circuits": {
+            "name": "circuits",
+            "required": false,
+            "type": {
+              "name": "readonly EventCircuit[]",
+              "element": {
+                "name": "EventCircuit"
+              }
+            },
+            "description": "Published circuits this event is a stage of: «Fecha N de <circuito>».",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          },
+          "podiums": {
+            "name": "podiums",
+            "required": false,
+            "type": {
+              "name": "readonly PublicModalityPodiums[]",
+              "element": {
+                "name": "PublicModalityPodiums"
+              }
+            },
+            "description": "Its public podiums (events-brands, block E): a «Podios» card once the event is over.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventDetailViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventDetailViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventDetailView/EventDetailView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "event": {
+          "name": "event",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Event"
+          },
+          "table": {
+            "type": {
+              "summary": "Event"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "related": {
+          "name": "related",
+          "description": "Other upcoming events of the same discipline.",
+          "type": {
+            "required": false,
+            "raw": "readonly Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Event[]"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "Reference moment to tell whether the event already ended (milliseconds).",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "photo": {
+          "name": "photo",
+          "description": "The organizer's registered photo for the cover; without it, the landscape.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SitePhoto"
+          },
+          "table": {
+            "type": {
+              "summary": "SitePhoto"
+            }
+          }
+        },
+        "relatedPhotos": {
+          "name": "relatedPhotos",
+          "description": "Photos for the related event cards, by id.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<string, SitePhoto>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, SitePhoto>"
+            }
+          }
+        },
+        "year": {
+          "name": "year",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "rootUrl": {
+          "name": "rootUrl",
+          "description": "On a brand subdomain (events-brands block G), the root site's origin: global links (catalog,\norganizer, circuits, photos, other brands' events) go there; results and podiums stay.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "mine": {
+          "name": "mine",
+          "description": "The user's own registrations in the event (with a session).",
+          "type": {
+            "required": false,
+            "raw": "readonly Registration[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Registration"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Registration[]"
+            }
+          }
+        },
+        "canRegister": {
+          "name": "canRegister",
+          "description": "`false` with a session that is not an athlete's.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "photoAlbums": {
+          "name": "photoAlbums",
+          "description": "The event's published photo albums: with at least one, «Ver fotos» appears.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "hasResults": {
+          "name": "hasResults",
+          "description": "Whether the event has results (official or self-reported): «Ver resultados» appears.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "sponsors": {
+          "name": "sponsors",
+          "description": "Its sponsors by tier (block B of events-brands); none shows nothing.",
+          "type": {
+            "required": false,
+            "raw": "readonly PublicSponsor[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PublicSponsor"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PublicSponsor[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "circuits": {
+          "name": "circuits",
+          "description": "Published circuits this event is a stage of: «Fecha N de <circuito>».",
+          "type": {
+            "required": false,
+            "raw": "readonly EventCircuit[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "EventCircuit"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly EventCircuit[]"
+            }
+          }
+        },
+        "podiums": {
+          "name": "podiums",
+          "description": "Its public podiums (events-brands, block E): a «Podios» card once the event is over.",
+          "type": {
+            "required": false,
+            "raw": "readonly PublicModalityPodiums[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PublicModalityPodiums"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PublicModalityPodiums[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

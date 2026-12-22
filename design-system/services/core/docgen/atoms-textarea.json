@@ -1,0 +1,102 @@
+{
+  "components": {
+    "atoms-textarea": {
+      "id": "atoms-textarea",
+      "path": "./src/presentation/components/atoms/Textarea/Textarea.stories.tsx",
+      "name": "Textarea",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Textarea",
+        "exportName": "Textarea",
+        "filePath": "src/presentation/components/atoms/Textarea/Textarea.tsx",
+        "props": {
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/presentation/components/atoms/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextareaProps",
+                "fileName": "src/presentation/components/atoms/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "showCount": {
+            "name": "showCount",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/presentation/components/atoms/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextareaProps",
+                "fileName": "src/presentation/components/atoms/Textarea/Textarea.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "TextareaHTMLAttributes"
+            ],
+            "count": 292
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "invalid": {
+          "name": "invalid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "showCount": {
+          "name": "showCount",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

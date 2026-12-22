@@ -1,0 +1,88 @@
+{
+  "components": {
+    "molecules-datepicker": {
+      "id": "molecules-datepicker",
+      "name": "Demo",
+      "path": "./src/presentation/components/molecules/CalendarPicker/DatePicker.stories.tsx",
+      "import": "import { CalendarPicker } from './CalendarPicker';",
+      "stories": {
+        "molecules-datepicker--default": {
+          "id": "molecules-datepicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo initial=\"2027-03-20\" />;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"2027-03-20\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-datepicker--empty": {
+          "id": "molecules-datepicker--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <Demo initial=\"\" />;",
+          "template": [
+            "const Empty = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-datepicker--pick-day": {
+          "id": "molecules-datepicker--pick-day",
+          "name": "Pick Day",
+          "snippet": "const PickDay = () => <Demo initial=\"2027-03-20\" />;",
+          "template": [
+            "const PickDay = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"2027-03-20\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

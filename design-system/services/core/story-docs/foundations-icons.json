@@ -1,0 +1,107 @@
+{
+  "components": {
+    "foundations-icons": {
+      "id": "foundations-icons",
+      "name": "Icon",
+      "path": "./src/presentation/components/foundations/Icon/Icon.stories.tsx",
+      "import": "import { Icon } from './Icon';",
+      "stories": {
+        "foundations-icons--default": {
+          "id": "foundations-icons--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Icon name=\"calendar\" size={24} />;",
+          "template": [
+            "const Default = () => <Icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"calendar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "foundations-icons--tones": {
+          "id": "foundations-icons--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n    <div className=\"flex gap-4\">\n        {(['current', 'brand', 'muted', 'success', 'warning', 'danger', 'info'] as const).map(\n            (tone) => (\n                <Icon key={tone} name=\"info\" tone={tone} size={28} />\n            ),\n        )}\n    </div>\n);",
+          "template": [
+            "const Tones = () => (\n    <div className=\"flex gap-4\">\n        {(['current', 'brand', 'muted', 'success', 'warning', 'danger', 'info'] as const).map(\n            (tone) => (\n                <Icon key={tone} name=\"info\" tone={tone} size={28} />\n            ),\n        )}\n    </div>\n);"
+          ]
+        },
+        "foundations-icons--labeled": {
+          "id": "foundations-icons--labeled",
+          "name": "Labeled",
+          "snippet": "const Labeled = () => (\n  <Icon name=\"check-circle\" tone=\"success\" label=\"Completado\" size={28} />\n);",
+          "template": [
+            "const Labeled = () => (\n  <Icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"check-circle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Completado\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={28}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "tone",
+                "label",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "foundations-icons--sizes": {
+          "id": "foundations-icons--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"flex items-end gap-4\">\n        {[16, 20, 24, 32, 48].map((size) => (\n            <Icon key={size} name=\"map-pin\" size={size} tone=\"brand\" />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"flex items-end gap-4\">\n        {[16, 20, 24, 32, 48].map((size) => (\n            <Icon key={size} name=\"map-pin\" size={size} tone=\"brand\" />\n        ))}\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

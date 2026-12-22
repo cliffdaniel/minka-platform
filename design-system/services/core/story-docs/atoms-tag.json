@@ -1,0 +1,78 @@
+{
+  "components": {
+    "atoms-tag": {
+      "id": "atoms-tag",
+      "name": "Tag",
+      "path": "./src/presentation/components/atoms/Tag/Tag.stories.tsx",
+      "import": "import { Tag } from './Tag';",
+      "stories": {
+        "atoms-tag--neutral": {
+          "id": "atoms-tag--neutral",
+          "name": "Neutral",
+          "snippet": "const Neutral = () => <Tag>10K</Tag>;",
+          "template": [
+            "const Neutral = () => <Tag",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "10K"
+            },
+            "</Tag>;"
+          ]
+        },
+        "atoms-tag--brand": {
+          "id": "atoms-tag--brand",
+          "name": "Brand",
+          "snippet": "const Brand = () => <Tag tone=\"brand\">Categoría general</Tag>;",
+          "template": [
+            "const Brand = () => <Tag",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Categoría general"
+            },
+            "</Tag>;"
+          ]
+        },
+        "atoms-tag--group": {
+          "id": "atoms-tag--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n    <div className=\"flex gap-2\">\n        <Tag>5K</Tag>\n        <Tag>10K</Tag>\n        <Tag tone=\"brand\">21K</Tag>\n    </div>\n);",
+          "template": [
+            "const Group = () => (\n    <div className=\"flex gap-2\">\n        <Tag>5K</Tag>\n        <Tag>10K</Tag>\n        <Tag tone=\"brand\">21K</Tag>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

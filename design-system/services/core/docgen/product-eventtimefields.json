@@ -1,0 +1,116 @@
+{
+  "components": {
+    "product-eventtimefields": {
+      "id": "product-eventtimefields",
+      "path": "./src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.stories.tsx",
+      "name": "EventTimeFields",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventTimeFields",
+        "exportName": "EventTimeFields",
+        "filePath": "src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.tsx",
+        "props": {
+          "prefix": {
+            "name": "prefix",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.tsx"
+              }
+            ]
+          },
+          "requireStart": {
+            "name": "requireStart",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.tsx"
+              }
+            ]
+          },
+          "values": {
+            "name": "values",
+            "required": false,
+            "type": {
+              "name": "Partial<TimeFields>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/dashboard/EventTimeFields/EventTimeFields.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "prefix": {
+          "name": "prefix",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "requireStart": {
+          "name": "requireStart",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "values": {
+          "name": "values",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TimeFields>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TimeFields>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

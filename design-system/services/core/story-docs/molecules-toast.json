@@ -1,0 +1,141 @@
+{
+  "components": {
+    "molecules-toast": {
+      "id": "molecules-toast",
+      "name": "Toast",
+      "path": "./src/presentation/components/molecules/Toast/Toast.stories.tsx",
+      "import": "import { Toast } from './Toast';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "molecules-toast--info": {
+          "id": "molecules-toast--info",
+          "name": "Info",
+          "snippet": "const Info = () => <Toast tone=\"info\">Copiamos el enlace.</Toast>;",
+          "template": [
+            "const Info = () => <Toast",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Copiamos el enlace."
+            },
+            "</Toast>;"
+          ]
+        },
+        "molecules-toast--success": {
+          "id": "molecules-toast--success",
+          "name": "Success",
+          "snippet": "const Success = () => <Toast tone=\"success\">Perfil guardado.</Toast>;",
+          "template": [
+            "const Success = () => <Toast",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Perfil guardado."
+            },
+            "</Toast>;"
+          ]
+        },
+        "molecules-toast--danger": {
+          "id": "molecules-toast--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Toast tone=\"danger\">No pudimos guardar el perfil.</Toast>;",
+          "template": [
+            "const Danger = () => <Toast",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "No pudimos guardar el perfil."
+            },
+            "</Toast>;"
+          ]
+        },
+        "molecules-toast--dismissible": {
+          "id": "molecules-toast--dismissible",
+          "name": "Dismissible",
+          "snippet": "const Dismissible = () => <Toast onDismiss={fn()}>Perfil guardado.</Toast>;",
+          "template": [
+            "const Dismissible = () => <Toast",
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": " onDismiss={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onDismiss",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Perfil guardado."
+            },
+            "</Toast>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

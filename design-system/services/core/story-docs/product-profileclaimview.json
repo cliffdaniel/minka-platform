@@ -1,0 +1,237 @@
+{
+  "components": {
+    "product-profileclaimview": {
+      "id": "product-profileclaimview",
+      "name": "ProfileClaimView",
+      "path": "./src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.stories.tsx",
+      "import": "import { ProfileClaimView } from './ProfileClaimView';",
+      "stories": {
+        "product-profileclaimview--signed-out": {
+          "id": "product-profileclaimview--signed-out",
+          "name": "Signed Out",
+          "snippet": "const SignedOut = () => (\n  <ProfileClaimView\n    claimToken=\"demo-token\"\n    claim={{\n        kind: 'registration' as const,\n        firstName: 'Lucía',\n        inviterName: 'Carlos Mendoza',\n        email: 'lucia.paredes@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}\n    signedIn={false}\n  />\n);",
+          "template": [
+            "const SignedOut = () => (\n  <ProfileClaimView",
+            {
+              "kind": "attr",
+              "arg": "claimToken",
+              "text": "\n    claimToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "claim",
+              "text": "\n    claim={{\n        kind: 'registration' as const,\n        firstName: 'Lucía',\n        inviterName: 'Carlos Mendoza',\n        email: 'lucia.paredes@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "claimToken",
+                "claim",
+                "signedIn"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-profileclaimview--signed-in": {
+          "id": "product-profileclaimview--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => (\n  <ProfileClaimView\n    claimToken=\"demo-token\"\n    claim={{\n        kind: 'registration' as const,\n        firstName: 'Lucía',\n        inviterName: 'Carlos Mendoza',\n        email: 'lucia.paredes@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}\n    signedIn\n    accountEmail={claim.email}\n  />\n);",
+          "template": [
+            "const SignedIn = () => (\n  <ProfileClaimView",
+            {
+              "kind": "attr",
+              "arg": "claimToken",
+              "text": "\n    claimToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "claim",
+              "text": "\n    claim={{\n        kind: 'registration' as const,\n        firstName: 'Lucía',\n        inviterName: 'Carlos Mendoza',\n        email: 'lucia.paredes@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail={claim.email}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "claimToken",
+                "claim",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `claim` could not be resolved statically."
+        },
+        "product-profileclaimview--other-account": {
+          "id": "product-profileclaimview--other-account",
+          "name": "Other Account",
+          "snippet": "const OtherAccount = () => (\n  <ProfileClaimView\n    claimToken=\"demo-token\"\n    claim={{\n        kind: 'registration' as const,\n        firstName: 'Lucía',\n        inviterName: 'Carlos Mendoza',\n        email: 'lucia.paredes@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}\n    signedIn\n    accountEmail=\"carlos.mendoza@runkay.test\"\n  />\n);",
+          "template": [
+            "const OtherAccount = () => (\n  <ProfileClaimView",
+            {
+              "kind": "attr",
+              "arg": "claimToken",
+              "text": "\n    claimToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "claim",
+              "text": "\n    claim={{\n        kind: 'registration' as const,\n        firstName: 'Lucía',\n        inviterName: 'Carlos Mendoza',\n        email: 'lucia.paredes@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "claimToken",
+                "claim",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-profileclaimview--coming-of-age": {
+          "id": "product-profileclaimview--coming-of-age",
+          "name": "Coming Of Age",
+          "snippet": "const ComingOfAge = () => (\n  <ProfileClaimView\n    claimToken=\"demo-token\"\n    claim={{\n        kind: 'coming_of_age',\n        firstName: 'Diego',\n        inviterName: 'Carlos Mendoza',\n        email: 'diego@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}\n    signedIn\n    accountEmail=\"diego@runkay.test\"\n  />\n);",
+          "template": [
+            "const ComingOfAge = () => (\n  <ProfileClaimView",
+            {
+              "kind": "attr",
+              "arg": "claimToken",
+              "text": "\n    claimToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "claim",
+              "text": "\n    claim={{\n        kind: 'coming_of_age',\n        firstName: 'Diego',\n        inviterName: 'Carlos Mendoza',\n        email: 'diego@runkay.test',\n        expiresAt: '2027-01-14T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"diego@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "claimToken",
+                "claim",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-profileclaimview--used": {
+          "id": "product-profileclaimview--used",
+          "name": "Used",
+          "snippet": "const Used = () => (\n  <ProfileClaimView\n    claimToken=\"demo-token\"\n    claim={null}\n    signedIn={false}\n    problem=\"Este enlace ya se usó.\"\n  />\n);",
+          "template": [
+            "const Used = () => (\n  <ProfileClaimView",
+            {
+              "kind": "attr",
+              "arg": "claimToken",
+              "text": "\n    claimToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "claim",
+              "text": "\n    claim={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "problem",
+              "text": "\n    problem=\"Este enlace ya se usó.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "claimToken",
+                "claim",
+                "signedIn",
+                "problem"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,234 @@
+{
+  "components": {
+    "organisms-wizard": {
+      "id": "organisms-wizard",
+      "name": "Wizard",
+      "path": "./src/presentation/components/organisms/Wizard/Wizard.stories.tsx",
+      "import": "import { Wizard } from './Wizard';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "organisms-wizard--default": {
+          "id": "organisms-wizard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Wizard\n    onFinish={() => undefined}\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Wizard",
+            {
+              "kind": "attr",
+              "arg": "onFinish",
+              "text": "\n    onFinish={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onFinish",
+                "steps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-wizard--blocked-step": {
+          "id": "organisms-wizard--blocked-step",
+          "name": "Blocked Step",
+          "snippet": "const BlockedStep = () => (\n  <Wizard\n    onFinish={() => undefined}\n    steps={[\n        {\n            id: 'a',\n            label: 'Datos',\n            content: <p>Completa los datos para continuar.</p>,\n            valid: false,\n        },\n        { id: 'b', label: 'Revisión', content: <p>Revisa y finaliza.</p> },\n    ]}\n  />\n);",
+          "template": [
+            "const BlockedStep = () => (\n  <Wizard",
+            {
+              "kind": "attr",
+              "arg": "onFinish",
+              "text": "\n    onFinish={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n        {\n            id: 'a',\n            label: 'Datos',\n            content: <p>Completa los datos para continuar.</p>,\n            valid: false,\n        },\n        { id: 'b', label: 'Revisión', content: <p>Revisa y finaliza.</p> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onFinish",
+                "steps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-wizard--second-step": {
+          "id": "organisms-wizard--second-step",
+          "name": "Second Step",
+          "snippet": "const SecondStep = () => (\n  <Wizard\n    onFinish={() => undefined}\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}\n    initialStep={1}\n  />\n);",
+          "template": [
+            "const SecondStep = () => (\n  <Wizard",
+            {
+              "kind": "attr",
+              "arg": "onFinish",
+              "text": "\n    onFinish={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialStep",
+              "text": "\n    initialStep={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onFinish",
+                "steps",
+                "initialStep"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-wizard--advances-and-finishes": {
+          "id": "organisms-wizard--advances-and-finishes",
+          "name": "Advances And Finishes",
+          "snippet": "const AdvancesAndFinishes = () => (\n  <Wizard\n    onFinish={fn()}\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}\n  />\n);",
+          "template": [
+            "const AdvancesAndFinishes = () => (\n  <Wizard",
+            {
+              "kind": "attr",
+              "arg": "onFinish",
+              "text": "\n    onFinish={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onFinish",
+                "steps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-wizard--does-not-advance-when-invalid": {
+          "id": "organisms-wizard--does-not-advance-when-invalid",
+          "name": "Does Not Advance When Invalid",
+          "snippet": "const DoesNotAdvanceWhenInvalid = () => (\n  <Wizard\n    onFinish={() => undefined}\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno</p>, valid: false },\n        { id: 'b', label: 'Revisión', content: <p>Paso dos</p> },\n    ]}\n  />\n);",
+          "template": [
+            "const DoesNotAdvanceWhenInvalid = () => (\n  <Wizard",
+            {
+              "kind": "attr",
+              "arg": "onFinish",
+              "text": "\n    onFinish={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno</p>, valid: false },\n        { id: 'b', label: 'Revisión', content: <p>Paso dos</p> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onFinish",
+                "steps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-wizard--busy": {
+          "id": "organisms-wizard--busy",
+          "name": "Busy",
+          "snippet": "const Busy = () => (\n  <Wizard\n    onFinish={fn()}\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}\n    initialStep={2}\n    busy\n    finishLabel=\"Enviando…\"\n  />\n);",
+          "template": [
+            "const Busy = () => (\n  <Wizard",
+            {
+              "kind": "attr",
+              "arg": "onFinish",
+              "text": "\n    onFinish={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n        { id: 'a', label: 'Datos', content: <p>Paso uno: cuéntanos lo básico.</p> },\n        { id: 'b', label: 'Preferencias', content: <p>Paso dos: elige tus preferencias.</p> },\n        { id: 'c', label: 'Revisión', content: <p>Paso tres: revisa y finaliza.</p> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialStep",
+              "text": "\n    initialStep={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "busy",
+              "text": "\n    busy",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "finishLabel",
+              "text": "\n    finishLabel=\"Enviando…\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onFinish",
+                "steps",
+                "initialStep",
+                "busy",
+                "finishLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "While finishing: the finish button shows it is loading and neither it nor «Atrás» can be pressed again."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

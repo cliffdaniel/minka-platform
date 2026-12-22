@@ -1,0 +1,46 @@
+{
+  "components": {
+    "atoms-inlinecode": {
+      "id": "atoms-inlinecode",
+      "name": "InlineCode",
+      "path": "./src/presentation/components/atoms/InlineCode/InlineCode.stories.tsx",
+      "import": "import { InlineCode } from './InlineCode';",
+      "stories": {
+        "atoms-inlinecode--default": {
+          "id": "atoms-inlinecode--default",
+          "name": "Default",
+          "snippet": "const Default = () => <InlineCode>--runkay-color-brand</InlineCode>;",
+          "template": [
+            "const Default = () => <InlineCode",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "--runkay-color-brand"
+            },
+            "</InlineCode>;"
+          ]
+        },
+        "atoms-inlinecode--in-text": {
+          "id": "atoms-inlinecode--in-text",
+          "name": "In Text",
+          "snippet": "const InText = () => (\n    <p className=\"ds-text\">\n        Usa <InlineCode>npm run storybook</InlineCode> para abrir el catálogo.\n    </p>\n);",
+          "template": [
+            "const InText = () => (\n    <p className=\"ds-text\">\n        Usa <InlineCode>npm run storybook</InlineCode> para abrir el catálogo.\n    </p>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

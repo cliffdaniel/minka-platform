@@ -1,0 +1,77 @@
+{
+  "components": {
+    "product-profilecompletionnotice": {
+      "id": "product-profilecompletionnotice",
+      "path": "./src/presentation/components/product/organizers/ProfileCompletionNotice/ProfileCompletionNotice.stories.tsx",
+      "name": "ProfileCompletionNotice",
+      "description": "Notice on the organizer's home while something recommended is missing from their profile.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProfileCompletionNotice",
+        "exportName": "ProfileCompletionNotice",
+        "filePath": "src/presentation/components/product/organizers/ProfileCompletionNotice/ProfileCompletionNotice.tsx",
+        "props": {
+          "missing": {
+            "name": "missing",
+            "required": true,
+            "type": {
+              "name": "(\"city\" | \"description\" | \"logo\" | \"contact\")[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"city\" | \"contact\" | \"description\" | \"logo\"",
+                "value": [
+                  {
+                    "value": "\"city\""
+                  },
+                  {
+                    "value": "\"contact\""
+                  },
+                  {
+                    "value": "\"description\""
+                  },
+                  {
+                    "value": "\"logo\""
+                  }
+                ]
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/organizers/ProfileCompletionNotice/ProfileCompletionNotice.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "missing": {
+          "name": "missing",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "(\"city\" | \"description\" | \"logo\" | \"contact\")[]",
+            "name": "array",
+            "value": {
+              "raw": "\"city\" | \"contact\" | \"description\" | \"logo\"",
+              "name": "enum",
+              "value": [
+                "city",
+                "contact",
+                "description",
+                "logo"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "(\"city\" | \"description\" | \"logo\" | \"contact\")[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

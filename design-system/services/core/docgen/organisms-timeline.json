@@ -1,0 +1,59 @@
+{
+  "components": {
+    "organisms-timeline": {
+      "id": "organisms-timeline",
+      "path": "./src/presentation/components/organisms/Timeline/Timeline.stories.tsx",
+      "name": "Timeline",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Timeline",
+        "exportName": "Timeline",
+        "filePath": "src/presentation/components/organisms/Timeline/Timeline.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly { id: string; title: string; description?: string | undefined; time?: string | undefined; dateTime?: string | undefined; fullTime?: string | undefined; icon?: \"check\" | \"close\" | \"plus\" | ... 46 more ... | undefined; tone?: \"info\" | ... 4 more ... | undefined; }[]",
+              "element": {
+                "name": "{ id: string; title: string; description?: string | undefined; time?: string | undefined; dateTime?: string | undefined; fullTime?: string | undefined; icon?: \"check\" | \"close\" | \"plus\" | ... 46 more ... | undefined; tone?: \"info\" | ... 4 more ... | undefined; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimelineProps",
+              "fileName": "src/presentation/components/organisms/Timeline/Timeline.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimelineProps",
+                "fileName": "src/presentation/components/organisms/Timeline/Timeline.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { id: string; title: string; description?: string | undefined; time?: string | undefined; dateTime?: string | undefined; fullTime?: string | undefined; icon?: \"check\" | \"close\" | \"plus\" | ... 46 more ... | undefined; tone?: \"info\" | ... 4 more ... | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; title: string; description?: string | undefined; time?: string | undefined; dateTime?: string | undefined; fullTime?: string | undefined; icon?: \"check\" | \"close\" | \"plus\" | ... 46 more ... | undefined; tone?: \"info\" | ... 4 more ... | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; title: string; description?: string | undefined; time?: string | undefined; dateTime?: string | undefined; fullTime?: string | undefined; icon?: \"check\" | \"close\" | \"plus\" | ... 46 more ... | undefined; tone?: \"info\" | ... 4 more ... | undefined; }[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

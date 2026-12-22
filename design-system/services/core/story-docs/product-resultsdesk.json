@@ -1,0 +1,151 @@
+{
+  "components": {
+    "product-resultsdesk": {
+      "id": "product-resultsdesk",
+      "name": "ResultsDesk",
+      "path": "./src/presentation/components/product/results/ResultsDesk/ResultsDesk.stories.tsx",
+      "import": "import { ResultsDesk } from './ResultsDesk';\nimport { resultsModalities, managedResults } from '@/src/presentation/fixtures/results';",
+      "stories": {
+        "product-resultsdesk--with-results": {
+          "id": "product-resultsdesk--with-results",
+          "name": "With Results",
+          "snippet": "const WithResults = () => (\n  <ResultsDesk\n    eventId=\"e-pasado\"\n    eventTitle=\"Media Maratón de Arequipa\"\n    modalities={resultsModalities}\n    data={managedResults}\n  />\n);",
+          "template": [
+            "const WithResults = () => (\n  <ResultsDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-pasado\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Media Maratón de Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={resultsModalities}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={managedResults}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-resultsdesk--no-results-yet": {
+          "id": "product-resultsdesk--no-results-yet",
+          "name": "No Results Yet",
+          "snippet": "const NoResultsYet = () => (\n  <ResultsDesk\n    eventId=\"e-pasado\"\n    eventTitle=\"Media Maratón de Arequipa\"\n    modalities={resultsModalities}\n    data={{\n        eventId: 'e-pasado',\n        results: [],\n        registrations: [\n            {\n                id: 'r-5',\n                modalityId: 'm-21k',\n                modalityName: '21K',\n                fullName: 'Lucía Quispe',\n                bib: '215',\n                minor: false,\n            },\n            {\n                id: 'r-11',\n                modalityId: 'm-21k',\n                modalityName: '21K',\n                fullName: 'Raúl Condori',\n                bib: null,\n                minor: false,\n            },\n        ],\n    }}\n  />\n);",
+          "template": [
+            "const NoResultsYet = () => (\n  <ResultsDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-pasado\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Media Maratón de Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={resultsModalities}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={{\n        eventId: 'e-pasado',\n        results: [],\n        registrations: [\n            {\n                id: 'r-5',\n                modalityId: 'm-21k',\n                modalityName: '21K',\n                fullName: 'Lucía Quispe',\n                bib: '215',\n                minor: false,\n            },\n            {\n                id: 'r-11',\n                modalityId: 'm-21k',\n                modalityName: '21K',\n                fullName: 'Raúl Condori',\n                bib: null,\n                minor: false,\n            },\n        ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-resultsdesk--mobile": {
+          "id": "product-resultsdesk--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <ResultsDesk\n    eventId=\"e-pasado\"\n    eventTitle=\"Media Maratón de Arequipa\"\n    modalities={resultsModalities}\n    data={managedResults}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <ResultsDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-pasado\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Media Maratón de Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={resultsModalities}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={managedResults}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

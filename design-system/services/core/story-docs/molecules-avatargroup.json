@@ -1,0 +1,135 @@
+{
+  "components": {
+    "molecules-avatargroup": {
+      "id": "molecules-avatargroup",
+      "name": "AvatarGroup",
+      "path": "./src/presentation/components/molecules/AvatarGroup/AvatarGroup.stories.tsx",
+      "import": "import { AvatarGroup } from './AvatarGroup';",
+      "stories": {
+        "molecules-avatargroup--default": {
+          "id": "molecules-avatargroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AvatarGroup\n    people={[\n        'Ana Pérez',\n        'Luis Quispe',\n        'Marta Díaz',\n        'Pablo Ríos',\n        'Sofía Luna',\n        'Raúl Soto',\n    ].map((name) => ({ name }))}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AvatarGroup",
+            {
+              "kind": "attr",
+              "arg": "people",
+              "text": "\n    people={[\n        'Ana Pérez',\n        'Luis Quispe',\n        'Marta Díaz',\n        'Pablo Ríos',\n        'Sofía Luna',\n        'Raúl Soto',\n    ].map((name) => ({ name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "people"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-avatargroup--few": {
+          "id": "molecules-avatargroup--few",
+          "name": "Few",
+          "snippet": "const Few = () => <AvatarGroup people={people.slice(0, 2)} />;",
+          "template": [
+            "const Few = () => <AvatarGroup",
+            {
+              "kind": "attr",
+              "arg": "people",
+              "text": " people={people.slice(0, 2)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "people"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `people` could not be resolved statically."
+        },
+        "molecules-avatargroup--overflow": {
+          "id": "molecules-avatargroup--overflow",
+          "name": "Overflow",
+          "snippet": "const Overflow = () => (\n  <AvatarGroup\n    people={[\n        'Ana Pérez',\n        'Luis Quispe',\n        'Marta Díaz',\n        'Pablo Ríos',\n        'Sofía Luna',\n        'Raúl Soto',\n    ].map((name) => ({ name }))}\n    max={3}\n  />\n);",
+          "template": [
+            "const Overflow = () => (\n  <AvatarGroup",
+            {
+              "kind": "attr",
+              "arg": "people",
+              "text": "\n    people={[\n        'Ana Pérez',\n        'Luis Quispe',\n        'Marta Díaz',\n        'Pablo Ríos',\n        'Sofía Luna',\n        'Raúl Soto',\n    ].map((name) => ({ name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "people",
+                "max"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-avatargroup--large": {
+          "id": "molecules-avatargroup--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n  <AvatarGroup\n    people={[\n        'Ana Pérez',\n        'Luis Quispe',\n        'Marta Díaz',\n        'Pablo Ríos',\n        'Sofía Luna',\n        'Raúl Soto',\n    ].map((name) => ({ name }))}\n    size={56}\n    max={3}\n  />\n);",
+          "template": [
+            "const Large = () => (\n  <AvatarGroup",
+            {
+              "kind": "attr",
+              "arg": "people",
+              "text": "\n    people={[\n        'Ana Pérez',\n        'Luis Quispe',\n        'Marta Díaz',\n        'Pablo Ríos',\n        'Sofía Luna',\n        'Raúl Soto',\n    ].map((name) => ({ name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size={56}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "people",
+                "size",
+                "max"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

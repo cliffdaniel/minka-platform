@@ -1,0 +1,465 @@
+{
+  "components": {
+    "product-photoorderview": {
+      "id": "product-photoorderview",
+      "name": "PhotoOrderView",
+      "path": "./src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.stories.tsx",
+      "import": "import { PhotoOrderView } from './PhotoOrderView';\nimport { photoOrder, paidPhotoOrder, yapePhotoOrder } from '@/src/presentation/fixtures/photo-orders';\nimport { storyPhoto } from '@/src/presentation/fixtures/photos';\nimport { demoYapeQr } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-photoorderview--pending": {
+          "id": "product-photoorderview--pending",
+          "name": "Pending",
+          "snippet": "const Pending = () => (\n  <PhotoOrderView\n    order={photoOrder()}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Pending = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={photoOrder()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-photoorderview--paid": {
+          "id": "product-photoorderview--paid",
+          "name": "Paid",
+          "snippet": "const Paid = () => (\n  <PhotoOrderView\n    order={paidPhotoOrder}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Paid = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={paidPhotoOrder}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-photoorderview--package": {
+          "id": "product-photoorderview--package",
+          "name": "Package",
+          "snippet": "const Package = () => (\n  <PhotoOrderView\n    order={photoOrder({\n        kind: 'package',\n        bib: '1234',\n        total: 40,\n        items: photoOrder().items.map((item) => ({ ...item, unitPrice: null })),\n    })}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Package = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={photoOrder({\n        kind: 'package',\n        bib: '1234',\n        total: 40,\n        items: photoOrder().items.map((item) => ({ ...item, unitPrice: null })),\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-photoorderview--expired": {
+          "id": "product-photoorderview--expired",
+          "name": "Expired",
+          "snippet": "const Expired = () => (\n  <PhotoOrderView\n    order={paidPhotoOrder}\n    now={new Date('2027-03-25T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Expired = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={paidPhotoOrder}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-25T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-photoorderview--cancelled": {
+          "id": "product-photoorderview--cancelled",
+          "name": "Cancelled",
+          "snippet": "const Cancelled = () => (\n  <PhotoOrderView\n    order={photoOrder({ status: 'cancelled', cancelledAt: '2027-03-12T15:00:00.000Z' })}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Cancelled = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={photoOrder({ status: 'cancelled', cancelledAt: '2027-03-12T15:00:00.000Z' })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-photoorderview--removed-photo": {
+          "id": "product-photoorderview--removed-photo",
+          "name": "Removed Photo",
+          "snippet": "const RemovedPhoto = () => (\n  <PhotoOrderView\n    order={{\n        ...paidPhotoOrder,\n        items: paidPhotoOrder.items.map((item, index) =>\n            index === 1 ? { ...item, removed: true, downloadPath: null } : item,\n        ),\n    }}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const RemovedPhoto = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={{\n        ...paidPhotoOrder,\n        items: paidPhotoOrder.items.map((item, index) =>\n            index === 1 ? { ...item, removed: true, downloadPath: null } : item,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...paidPhotoOrder` could not be resolved statically."
+        },
+        "product-photoorderview--selfie-package": {
+          "id": "product-photoorderview--selfie-package",
+          "name": "Selfie Package",
+          "snippet": "const SelfiePackage = () => (\n  <PhotoOrderView\n    order={{ ...paidPhotoOrder, kind: 'package', bib: null }}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const SelfiePackage = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={{ ...paidPhotoOrder, kind: 'package', bib: null }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...paidPhotoOrder` could not be resolved statically."
+        },
+        "product-photoorderview--yape-pending": {
+          "id": "product-photoorderview--yape-pending",
+          "name": "Yape Pending",
+          "snippet": "const YapePending = () => (\n  <PhotoOrderView\n    order={yapePhotoOrder}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n    qrSrc={demoYapeQr}\n  />\n);",
+          "template": [
+            "const YapePending = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={yapePhotoOrder}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "qrSrc",
+              "text": "\n    qrSrc={demoYapeQr}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl",
+                "qrSrc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Direct Yape payment: the photographer's QR and number, and the Yape screenshot upload."
+        },
+        "product-photoorderview--in-review": {
+          "id": "product-photoorderview--in-review",
+          "name": "In Review",
+          "snippet": "const InReview = () => (\n  <PhotoOrderView\n    order={{\n        ...yapePhotoOrder,\n        status: 'in_review',\n        proofUploadedAt: '2027-03-12T14:03:00.000Z',\n        operationNumber: '03456789',\n    }}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const InReview = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={{\n        ...yapePhotoOrder,\n        status: 'in_review',\n        proofUploadedAt: '2027-03-12T14:03:00.000Z',\n        operationNumber: '03456789',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The screenshot is uploaded: it waits for the photographer to confirm it.",
+          "warning": "Incomplete snippet: `...yapePhotoOrder` could not be resolved statically."
+        },
+        "product-photoorderview--rejected": {
+          "id": "product-photoorderview--rejected",
+          "name": "Rejected",
+          "snippet": "const Rejected = () => (\n  <PhotoOrderView\n    order={{\n        ...yapePhotoOrder,\n        status: 'rejected',\n        rejectionReason: 'El monto no coincide con el pedido.',\n    }}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n    qrSrc={demoYapeQr}\n  />\n);",
+          "template": [
+            "const Rejected = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={{\n        ...yapePhotoOrder,\n        status: 'rejected',\n        rejectionReason: 'El monto no coincide con el pedido.',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "qrSrc",
+              "text": "\n    qrSrc={demoYapeQr}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl",
+                "qrSrc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The photographer rejected the screenshot with a reason: another one can be uploaded.",
+          "warning": "Incomplete snippet: `...yapePhotoOrder` could not be resolved statically."
+        },
+        "product-photoorderview--yape-removed": {
+          "id": "product-photoorderview--yape-removed",
+          "name": "Yape Removed",
+          "snippet": "const YapeRemoved = () => (\n  <PhotoOrderView\n    order={{\n        ...yapePhotoOrder,\n        status: 'rejected',\n        rejectionReason: 'No encuentro el pago.',\n        payment: undefined,\n    }}\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const YapeRemoved = () => (\n  <PhotoOrderView",
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n    order={{\n        ...yapePhotoOrder,\n        status: 'rejected',\n        rejectionReason: 'No encuentro el pago.',\n        payment: undefined,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={new Date('2027-03-13T12:00:00.000Z').getTime()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "order",
+                "now",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The photographer removed their Yape after the order: the screenshot of what was already paid can\nstill be uploaded.",
+          "warning": "Incomplete snippet: `...yapePhotoOrder` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

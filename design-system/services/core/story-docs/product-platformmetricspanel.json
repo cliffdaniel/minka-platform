@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-platformmetricspanel": {
+      "id": "product-platformmetricspanel",
+      "name": "PlatformMetricsPanel",
+      "path": "./src/presentation/components/product/dashboard/PlatformMetricsPanel/PlatformMetricsPanel.stories.tsx",
+      "import": "import { PlatformMetricsPanel } from './PlatformMetricsPanel';\nimport { platformMetricsDemo } from '@/src/presentation/fixtures/metrics';",
+      "stories": {
+        "product-platformmetricspanel--default": {
+          "id": "product-platformmetricspanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PlatformMetricsPanel metrics={platformMetricsDemo} />;",
+          "template": [
+            "const Default = () => <PlatformMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={platformMetricsDemo}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-platformmetricspanel--empty": {
+          "id": "product-platformmetricspanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <PlatformMetricsPanel\n    metrics={{\n        activeOrganizers: 18,\n        publishedEvents: 46,\n        totals: {\n            registered: 1280,\n            confirmed: 1010,\n            pending: 270,\n            cancelled: 61,\n            confirmedIncome: 78250,\n            pendingIncome: 19800,\n        },\n        ranking: [],\n    }}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <PlatformMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    metrics={{\n        activeOrganizers: 18,\n        publishedEvents: 46,\n        totals: {\n            registered: 1280,\n            confirmed: 1010,\n            pending: 270,\n            cancelled: 61,\n            confirmedIncome: 78250,\n            pendingIncome: 19800,\n        },\n        ranking: [],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-platformmetricspanel--mobile": {
+          "id": "product-platformmetricspanel--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <PlatformMetricsPanel metrics={platformMetricsDemo} />;",
+          "template": [
+            "const Mobile = () => <PlatformMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={platformMetricsDemo}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

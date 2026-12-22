@@ -1,0 +1,131 @@
+{
+  "components": {
+    "product-podiumsdesk": {
+      "id": "product-podiumsdesk",
+      "name": "PodiumsDesk",
+      "path": "./src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.stories.tsx",
+      "import": "import { PodiumsDesk } from './PodiumsDesk';\nimport { podiumEventId, managedPodiums, podiumPhotoUrl } from '@/src/presentation/fixtures/podiums';",
+      "stories": {
+        "product-podiumsdesk--default": {
+          "id": "product-podiumsdesk--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <PodiumsDesk\n    eventId={podiumEventId}\n    data={managedPodiums}\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <PodiumsDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={podiumEventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={managedPodiums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "data",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-podiumsdesk--choose-photo": {
+          "id": "product-podiumsdesk--choose-photo",
+          "name": "Choose Photo",
+          "snippet": "const ChoosePhoto = () => (\n  <PodiumsDesk\n    eventId={podiumEventId}\n    data={managedPodiums}\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const ChoosePhoto = () => (\n  <PodiumsDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={podiumEventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={managedPodiums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "data",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Elegir otra foto»: automatic, none, or one of the published photos with the athlete's bib."
+        },
+        "product-podiumsdesk--mobile": {
+          "id": "product-podiumsdesk--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <PodiumsDesk\n    eventId={podiumEventId}\n    data={managedPodiums}\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <PodiumsDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={podiumEventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={managedPodiums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "data",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

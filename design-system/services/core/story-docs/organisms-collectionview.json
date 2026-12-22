@@ -1,0 +1,285 @@
+{
+  "components": {
+    "organisms-collectionview": {
+      "id": "organisms-collectionview",
+      "name": "View",
+      "path": "./src/presentation/components/organisms/CollectionView/CollectionView.stories.tsx",
+      "import": "import { CollectionView } from './CollectionView';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "organisms-collectionview--list": {
+          "id": "organisms-collectionview--list",
+          "name": "List",
+          "snippet": "const List = () => (\n  <CollectionView\n    label=\"Proyectos\"\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}\n    itemKey={(item) => item.id}\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}\n  />\n);",
+          "template": [
+            "const List = () => (\n  <CollectionView",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Proyectos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemKey",
+              "text": "\n    itemKey={(item) => item.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderItem",
+              "text": "\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "itemKey",
+                "renderItem"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-collectionview--grid": {
+          "id": "organisms-collectionview--grid",
+          "name": "Grid",
+          "snippet": "const Grid = () => (\n  <CollectionView\n    label=\"Proyectos\"\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}\n    itemKey={(item) => item.id}\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}\n    layout=\"grid\"\n  />\n);",
+          "template": [
+            "const Grid = () => (\n  <CollectionView",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Proyectos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemKey",
+              "text": "\n    itemKey={(item) => item.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderItem",
+              "text": "\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": "\n    layout=\"grid\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "itemKey",
+                "renderItem",
+                "layout"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-collectionview--loading": {
+          "id": "organisms-collectionview--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <CollectionView\n    label=\"Proyectos\"\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}\n    itemKey={(item) => item.id}\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}\n    loading\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <CollectionView",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Proyectos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemKey",
+              "text": "\n    itemKey={(item) => item.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderItem",
+              "text": "\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": "\n    loading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "itemKey",
+                "renderItem",
+                "loading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-collectionview--empty": {
+          "id": "organisms-collectionview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <CollectionView\n    label=\"Proyectos\"\n    items={[]}\n    itemKey={(item) => item.id}\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}\n    emptyTitle=\"Aún no hay proyectos\"\n    emptyDescription=\"Cuando crees uno aparecerá aquí.\"\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <CollectionView",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Proyectos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemKey",
+              "text": "\n    itemKey={(item) => item.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderItem",
+              "text": "\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyTitle",
+              "text": "\n    emptyTitle=\"Aún no hay proyectos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyDescription",
+              "text": "\n    emptyDescription=\"Cuando crees uno aparecerá aquí.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "itemKey",
+                "renderItem",
+                "emptyTitle",
+                "emptyDescription"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-collectionview--error-with-retry": {
+          "id": "organisms-collectionview--error-with-retry",
+          "name": "Error With Retry",
+          "snippet": "const ErrorWithRetry = () => (\n  <CollectionView\n    label=\"Proyectos\"\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}\n    itemKey={(item) => item.id}\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}\n    error=\"Revisa tu conexión e inténtalo de nuevo.\"\n    onRetry={fn()}\n  />\n);",
+          "template": [
+            "const ErrorWithRetry = () => (\n  <CollectionView",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Proyectos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '1', name: 'Proyecto Alfa' },\n        { id: '2', name: 'Proyecto Beta' },\n        { id: '3', name: 'Proyecto Gamma' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "itemKey",
+              "text": "\n    itemKey={(item) => item.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderItem",
+              "text": "\n    renderItem={(item) => (\n        <div\n            className=\"ds-surface\"\n            style={{ padding: 16, borderRadius: 'var(--runkay-radius-sm)' }}\n        >\n            {item.name}\n        </div>\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Revisa tu conexión e inténtalo de nuevo.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "itemKey",
+                "renderItem",
+                "error",
+                "onRetry"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

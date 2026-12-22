@@ -1,0 +1,156 @@
+{
+  "components": {
+    "product-brandpublicview": {
+      "id": "product-brandpublicview",
+      "name": "BrandPublicView",
+      "path": "./src/presentation/components/product/brands/BrandPublicView/BrandPublicView.stories.tsx",
+      "import": "import { BrandLatestPodiums } from '@/src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums';\nimport { BrandPublicView } from './BrandPublicView';\nimport { SponsorShowcase } from '@/src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase';\nimport { brandPage } from '@/src/presentation/fixtures/brands';\nimport { brandPodiumEvents } from '@/src/presentation/fixtures/podiums';\nimport { publicSponsors } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-brandpublicview--complete": {
+          "id": "product-brandpublicview--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => <BrandPublicView page={brandPage} />;",
+          "template": [
+            "const Complete = () => <BrandPublicView",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={brandPage}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-brandpublicview--only-name": {
+          "id": "product-brandpublicview--only-name",
+          "name": "Only Name",
+          "snippet": "const OnlyName = () => (\n  <BrandPublicView\n    page={{\n        ...brandPage,\n        description: undefined,\n        website: undefined,\n        instagram: undefined,\n        strava: undefined,\n        logoUrl: undefined,\n        upcomingEvents: [],\n        pastEvents: [],\n        circuits: [],\n        accent: 'violet',\n    }}\n  />\n);",
+          "template": [
+            "const OnlyName = () => (\n  <BrandPublicView",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n    page={{\n        ...brandPage,\n        description: undefined,\n        website: undefined,\n        instagram: undefined,\n        strava: undefined,\n        logoUrl: undefined,\n        upcomingEvents: [],\n        pastEvents: [],\n        circuits: [],\n        accent: 'violet',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Without past events or circuits those sections are left out: no empty headings.",
+          "warning": "Incomplete snippet: `...brandPage` could not be resolved statically."
+        },
+        "product-brandpublicview--with-latest-podiums": {
+          "id": "product-brandpublicview--with-latest-podiums",
+          "name": "With Latest Podiums",
+          "snippet": "const WithLatestPodiums = () => (\n  <BrandPublicView\n    page={brandPage}\n    podiums={<BrandLatestPodiums brandName={brandPage.name} events={brandPodiumEvents} />}\n  />\n);",
+          "template": [
+            "const WithLatestPodiums = () => (\n  <BrandPublicView",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n    page={brandPage}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": "\n    podiums={<BrandLatestPodiums brandName={brandPage.name} events={brandPodiumEvents} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "podiums"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Últimos podios» of its latest events (fictional people, no photos)."
+        },
+        "product-brandpublicview--mobile": {
+          "id": "product-brandpublicview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <BrandPublicView page={brandPage} />;",
+          "template": [
+            "const Mobile = () => <BrandPublicView",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={brandPage}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-brandpublicview--with-sponsors": {
+          "id": "product-brandpublicview--with-sponsors",
+          "name": "With Sponsors",
+          "snippet": "const WithSponsors = () => (\n  <BrandPublicView\n    page={brandPage}\n    sponsors={<SponsorShowcase\n        sponsors={publicSponsors}\n        title=\"Auspiciadores\"\n        headingId=\"brand-sponsors\"\n        description=\"Marcas que acompañan los eventos de Trail del Misti.\"\n    />}\n  />\n);",
+          "template": [
+            "const WithSponsors = () => (\n  <BrandPublicView",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n    page={brandPage}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={<SponsorShowcase\n        sponsors={publicSponsors}\n        title=\"Auspiciadores\"\n        headingId=\"brand-sponsors\"\n        description=\"Marcas que acompañan los eventos de Trail del Misti.\"\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The sponsors of its recent events, without repeats, in the sponsors slot (fictional logos)."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

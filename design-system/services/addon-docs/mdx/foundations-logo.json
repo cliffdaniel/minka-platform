@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-logo": {
+      "id": "foundations-logo",
+      "name": "foundations-logo",
+      "docs": {
+        "foundations-logo--docs": {
+          "id": "foundations-logo--docs",
+          "name": "Docs",
+          "path": "./src/presentation/components/foundations/Logo.mdx",
+          "title": "Foundations/Logo",
+          "content": "import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';\n\nimport * as LogoStories from './Logo/Logo.stories';\nimport { LogoDonts } from './doc-blocks/LogoDonts';\n\n<Meta of={LogoStories} />\n\n# Logo\n\nThe Runkay logo is **«La R veloz»**: a heavy italic R with three speed cuts in its stem, next to the lowercase wordmark «runkay» in Geist Bold. The R alone is the mark; it is also the app icon. The owner chose both on December 20, 2026. The source drawings are in `docs/brand/`.\n\n<Canvas of={LogoStories.Full} />\n\n<Controls of={LogoStories.Full} />\n\n## Components\n\n- `Logo` (`foundations/Logo`) draws the mark and the wordmark (`variant=\"full\"`) or the mark alone (`variant=\"mark\"`). `size` is the side of the mark in px; the wordmark scales with it. `surface` picks the colors for the background behind it. It is announced once, as «Runkay»: the name comes from `BRAND_NAME` in `@runkay/rules`, never typed by hand.\n- `BrandMark` (`foundations/BrandMark`) is the bare R in `currentColor`. With `paint` it draws the app icon tile, so `next/og` can render the favicon and the app icons from the same path.\n\n## On which backgrounds\n\n<Canvas of={LogoStories.OnDark} />\n\n<Canvas of={LogoStories.OnBrand} />\n\n- **Light backgrounds** (`cream`, `paper`, `soft`, `panel-bg`): ink R and green wordmark. `surface=\"light\"`, the default.\n- **Ink**: cream R and wordmark. `surface=\"dark\"`.\n- **Brand green**: lime R and cream wordmark. `surface=\"brand\"`.\n- **Lime** only as the app icon: an ink R on a lime tile.\n- **On a photo** only on a solid plate of one of the colors above, never straight on the image.\n\n## App icon\n\n<Canvas of={LogoStories.AppIcon} />\n\nThe favicon, the PWA icons and the Android and iOS launcher icons are the R at 75 % on a lime tile with rounded corners. After changing the mark, regenerate `app/favicon.ico` with `node scripts/brand-favicon.mjs`.\n\n## Clear space\n\n<Canvas of={LogoStories.ClearSpace} />\n\nKeep at least **a quarter of the mark's side** free on every side (12 px around a 48 px mark). Nothing enters that space: no text, no edge of a card, no other logo.\n\n## Minimum size\n\n<Canvas of={LogoStories.MinimumSizes} />\n\n- **16 px** for the mark alone (the favicon).\n- **24 px** for the mark with the wordmark.\n\nBelow these sizes the speed cuts close up and the R stops reading.\n\n## Don't\n\n<LogoDonts />\n\nAlso never outline the R, fill its speed cuts, add effects (shadows, gradients, glows), rebuild the wordmark in another typeface or put the logo on a photo without a solid plate.\n",
+          "summary": "# Logo The Runkay logo is **«La R veloz»**: a heavy italic R with three speed cuts in its ..."
+        }
+      }
+    }
+  }
+}

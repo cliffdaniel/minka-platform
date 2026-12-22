@@ -1,0 +1,151 @@
+{
+  "components": {
+    "molecules-tabs": {
+      "id": "molecules-tabs",
+      "name": "Tabs",
+      "path": "./src/presentation/components/molecules/Tabs/Tabs.stories.tsx",
+      "import": "import { Tabs } from './Tabs';",
+      "stories": {
+        "molecules-tabs--default": {
+          "id": "molecules-tabs--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo\n  label=\"Eventos\"\n  value=\"next\"\n  onChange={() => undefined}\n  tabs={[\n      { id: 'next', label: 'Próximos', panel: 'Eventos que aún no empiezan.' },\n      { id: 'past', label: 'Pasados', panel: 'Eventos que ya terminaron.' },\n      { id: 'draft', label: 'Borradores', panel: 'Eventos sin publicar.' },\n  ]}\n/>;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Eventos\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"next\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "tabs",
+              "text": "\n  tabs={[\n      { id: 'next', label: 'Próximos', panel: 'Eventos que aún no empiezan.' },\n      { id: 'past', label: 'Pasados', panel: 'Eventos que ya terminaron.' },\n      { id: 'draft', label: 'Borradores', panel: 'Eventos sin publicar.' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange",
+                "tabs"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-tabs--second-selected": {
+          "id": "molecules-tabs--second-selected",
+          "name": "Second Selected",
+          "snippet": "const SecondSelected = () => <Demo\n  label=\"Eventos\"\n  value=\"past\"\n  onChange={() => undefined}\n  tabs={[\n      { id: 'next', label: 'Próximos', panel: 'Eventos que aún no empiezan.' },\n      { id: 'past', label: 'Pasados', panel: 'Eventos que ya terminaron.' },\n      { id: 'draft', label: 'Borradores', panel: 'Eventos sin publicar.' },\n  ]}\n/>;",
+          "template": [
+            "const SecondSelected = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Eventos\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"past\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "tabs",
+              "text": "\n  tabs={[\n      { id: 'next', label: 'Próximos', panel: 'Eventos que aún no empiezan.' },\n      { id: 'past', label: 'Pasados', panel: 'Eventos que ya terminaron.' },\n      { id: 'draft', label: 'Borradores', panel: 'Eventos sin publicar.' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange",
+                "tabs"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-tabs--keyboard": {
+          "id": "molecules-tabs--keyboard",
+          "name": "Keyboard",
+          "snippet": "const Keyboard = () => <Demo\n  label=\"Eventos\"\n  value=\"next\"\n  onChange={() => undefined}\n  tabs={[\n      { id: 'next', label: 'Próximos', panel: 'Eventos que aún no empiezan.' },\n      { id: 'past', label: 'Pasados', panel: 'Eventos que ya terminaron.' },\n      { id: 'draft', label: 'Borradores', panel: 'Eventos sin publicar.' },\n  ]}\n/>;",
+          "template": [
+            "const Keyboard = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Eventos\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"next\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "tabs",
+              "text": "\n  tabs={[\n      { id: 'next', label: 'Próximos', panel: 'Eventos que aún no empiezan.' },\n      { id: 'past', label: 'Pasados', panel: 'Eventos que ya terminaron.' },\n      { id: 'draft', label: 'Borradores', panel: 'Eventos sin publicar.' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange",
+                "tabs"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,92 @@
+{
+  "components": {
+    "atoms-disciplineicon": {
+      "id": "atoms-disciplineicon",
+      "name": "DisciplineIcon",
+      "path": "./src/presentation/components/atoms/DisciplineIcon/DisciplineIcon.stories.tsx",
+      "import": "import { DisciplineIcon } from './DisciplineIcon';",
+      "stories": {
+        "atoms-disciplineicon--default": {
+          "id": "atoms-disciplineicon--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DisciplineIcon discipline=\"running\" size={32} />;",
+          "template": [
+            "const Default = () => <DisciplineIcon",
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": " discipline=\"running\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={32}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "discipline",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-disciplineicon--all": {
+          "id": "atoms-disciplineicon--all",
+          "name": "All",
+          "snippet": "const All = () => (\n    <div className=\"flex flex-wrap gap-4\">\n        {(Object.keys(disciplines) as Discipline[]).map((discipline) => (\n            <span key={discipline} className=\"grid justify-items-center gap-1\">\n                <DisciplineIcon discipline={discipline} size={32} />\n                <span className=\"ds-caption\">{disciplines[discipline]}</span>\n            </span>\n        ))}\n    </div>\n);",
+          "template": [
+            "const All = () => (\n    <div className=\"flex flex-wrap gap-4\">\n        {(Object.keys(disciplines) as Discipline[]).map((discipline) => (\n            <span key={discipline} className=\"grid justify-items-center gap-1\">\n                <DisciplineIcon discipline={discipline} size={32} />\n                <span className=\"ds-caption\">{disciplines[discipline]}</span>\n            </span>\n        ))}\n    </div>\n);"
+          ]
+        },
+        "atoms-disciplineicon--named": {
+          "id": "atoms-disciplineicon--named",
+          "name": "Named",
+          "snippet": "const Named = () => (\n  <DisciplineIcon discipline=\"trail\" decorative={false} size={32} />\n);",
+          "template": [
+            "const Named = () => (\n  <DisciplineIcon",
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": " discipline=\"trail\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": " decorative={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={32}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "discipline",
+                "decorative",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

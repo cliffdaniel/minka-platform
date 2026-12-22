@@ -1,0 +1,324 @@
+{
+  "components": {
+    "molecules-dropzone": {
+      "id": "molecules-dropzone",
+      "path": "./src/presentation/components/molecules/Dropzone/Dropzone.stories.tsx",
+      "name": "Demo",
+      "description": "Area to drag and drop several files, or pick them with the button (also by keyboard).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dropzone",
+        "exportName": "Dropzone",
+        "filePath": "src/presentation/components/molecules/Dropzone/Dropzone.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "help": {
+            "name": "help",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Formats and limits, below the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "chooseLabel": {
+            "name": "chooseLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Elegir archivos'"
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "dropLabel": {
+            "name": "dropLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text shown while files are dragged over it.",
+            "defaultValue": {
+              "value": "'Suelta los archivos aquí'"
+            },
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          },
+          "onFiles": {
+            "name": "onFiles",
+            "required": true,
+            "type": {
+              "name": "(files: File[]) => void"
+            },
+            "description": "Gets the chosen or dropped files, unfiltered: the caller decides which to accept.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropzoneProps",
+              "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropzoneProps",
+                "fileName": "src/presentation/components/molecules/Dropzone/Dropzone.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "help": {
+          "name": "help",
+          "description": "Formats and limits, below the title.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "chooseLabel": {
+          "name": "chooseLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Elegir archivos'"
+            }
+          }
+        },
+        "dropLabel": {
+          "name": "dropLabel",
+          "description": "Text shown while files are dragged over it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Suelta los archivos aquí'"
+            }
+          }
+        },
+        "onFiles": {
+          "name": "onFiles",
+          "description": "Gets the chosen or dropped files, unfiltered: the caller decides which to accept.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(files: File[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: File[]) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "components": {
+    "product-photoremovalstable": {
+      "id": "product-photoremovalstable",
+      "path": "./src/presentation/components/product/photos/PhotoRemovalsTable/PhotoRemovalsTable.stories.tsx",
+      "name": "PhotoRemovalsTable",
+      "description": "Requests to take down public photos, for the super administrator: the photo, who asks and why.\n«Ocultar foto» removes it at once from the gallery, the sale, the selfie search and the downloads;\nwho hid it and when is recorded.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotoRemovalsTable",
+        "exportName": "PhotoRemovalsTable",
+        "filePath": "src/presentation/components/product/photos/PhotoRemovalsTable/PhotoRemovalsTable.tsx",
+        "props": {
+          "list": {
+            "name": "list",
+            "required": true,
+            "type": {
+              "name": "PhotoRemovalList"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/PhotoRemovalsTable/PhotoRemovalsTable.tsx"
+              }
+            ]
+          },
+          "thumbUrl": {
+            "name": "thumbUrl",
+            "required": false,
+            "type": {
+              "name": "(albumId: string, photoId: string) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(albumId: string, photoId: string) =>\n        `${panelAlbum(albumId)}/miniaturas/${segment(photoId)}`"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/PhotoRemovalsTable/PhotoRemovalsTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "list": {
+          "name": "list",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoRemovalList"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoRemovalList"
+            }
+          }
+        },
+        "thumbUrl": {
+          "name": "thumbUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(albumId: string, photoId: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(albumId: string, photoId: string) => string"
+            },
+            "defaultValue": {
+              "summary": "(albumId: string, photoId: string) =>\n        `${panelAlbum(albumId)}/miniaturas/${segment(photoId)}`"
+            }
+          }
+        }
+      }
+    }
+  }
+}

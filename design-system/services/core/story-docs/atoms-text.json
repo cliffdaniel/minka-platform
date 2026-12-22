@@ -1,0 +1,142 @@
+{
+  "components": {
+    "atoms-text": {
+      "id": "atoms-text",
+      "name": "Text",
+      "path": "./src/presentation/components/atoms/Text/Text.stories.tsx",
+      "import": "import { Text } from './Text';",
+      "stories": {
+        "atoms-text--body": {
+          "id": "atoms-text--body",
+          "name": "Body",
+          "snippet": "const Body = () => <Text>Consulta horarios y lugares de salida.</Text>;",
+          "template": [
+            "const Body = () => <Text",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Consulta horarios y lugares de salida."
+            },
+            "</Text>;"
+          ]
+        },
+        "atoms-text--label": {
+          "id": "atoms-text--label",
+          "name": "Label",
+          "snippet": "const Label = () => <Text size=\"label\">Nombre del evento</Text>;",
+          "template": [
+            "const Label = () => <Text",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Nombre del evento"
+            },
+            "</Text>;"
+          ]
+        },
+        "atoms-text--caption": {
+          "id": "atoms-text--caption",
+          "name": "Caption",
+          "snippet": "const Caption = () => <Text size=\"caption\">Horario de Perú · UTC−5</Text>;",
+          "template": [
+            "const Caption = () => <Text",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"caption\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Horario de Perú · UTC−5"
+            },
+            "</Text>;"
+          ]
+        },
+        "atoms-text--bold": {
+          "id": "atoms-text--bold",
+          "name": "Bold",
+          "snippet": "const Bold = () => <Text weight=\"bold\">Inscripciones abiertas</Text>;",
+          "template": [
+            "const Bold = () => <Text",
+            {
+              "kind": "attr",
+              "arg": "weight",
+              "text": " weight=\"bold\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "weight",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Inscripciones abiertas"
+            },
+            "</Text>;"
+          ]
+        },
+        "atoms-text--tones": {
+          "id": "atoms-text--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n    <div className=\"grid gap-1\">\n        <Text>Principal</Text>\n        <Text tone=\"muted\">Secundario</Text>\n        <Text tone=\"brand\">De marca</Text>\n        <Text tone=\"danger\">Error</Text>\n    </div>\n);",
+          "template": [
+            "const Tones = () => (\n    <div className=\"grid gap-1\">\n        <Text>Principal</Text>\n        <Text tone=\"muted\">Secundario</Text>\n        <Text tone=\"brand\">De marca</Text>\n        <Text tone=\"danger\">Error</Text>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

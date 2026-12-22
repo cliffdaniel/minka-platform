@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";import{n,r,t as i}from"./layout-props-CKqzJWHh.js";var a,o;function s(){return(s=e((()=>{a=t(),n(),o=({gap:e=3,align:t=`stretch`,style:n,className:o=``,...s})=>(0,a.jsx)(`div`,{className:`ds-stack ${o}`.trim(),style:{gap:r(e),alignItems:i(t),...n},...s})})))()}export{s as n,o as t};

@@ -1,0 +1,109 @@
+{
+  "components": {
+    "product-publicfooter": {
+      "id": "product-publicfooter",
+      "path": "./src/presentation/components/product/public-site/PublicFooter/PublicFooter.stories.tsx",
+      "name": "PublicFooter",
+      "description": "Public footer of Design System v1: composes the `Footer` organism with the site links.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PublicFooter",
+        "exportName": "PublicFooter",
+        "filePath": "src/presentation/components/product/public-site/PublicFooter/PublicFooter.tsx",
+        "props": {
+          "year": {
+            "name": "year",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/public-site/PublicFooter/PublicFooter.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/public-site/PublicFooter/PublicFooter.tsx"
+              }
+            ]
+          },
+          "rootUrl": {
+            "name": "rootUrl",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/public-site/PublicFooter/PublicFooter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "year": {
+          "name": "year",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "rootUrl": {
+          "name": "rootUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

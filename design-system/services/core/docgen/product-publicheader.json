@@ -1,0 +1,223 @@
+{
+  "components": {
+    "product-publicheader": {
+      "id": "product-publicheader",
+      "path": "./src/presentation/components/product/public-site/PublicHeader/PublicHeader.stories.tsx",
+      "name": "PublicHeader",
+      "description": "Public header of Design System v1: composes `Navbar` (plain or floating) with the logo and the\naccount.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PublicHeader",
+        "exportName": "PublicHeader",
+        "filePath": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx",
+        "props": {
+          "signedIn": {
+            "name": "signedIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "With a session, the account goes to the dashboard instead of asking for an account.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PublicHeaderProps",
+              "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PublicHeaderProps",
+                "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"floating\" | \"plain\"",
+              "value": [
+                {
+                  "value": "\"floating\""
+                },
+                {
+                  "value": "\"plain\""
+                }
+              ]
+            },
+            "description": "`floating` floats over the home's hero; `plain` sits on the other pages' background.",
+            "defaultValue": {
+              "value": "'plain'"
+            },
+            "parent": {
+              "name": "PublicHeaderProps",
+              "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PublicHeaderProps",
+                "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+              }
+            ]
+          },
+          "onHome": {
+            "name": "onHome",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "On the home, «Disciplinas» and «Organizadores» are anchors on the same page.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PublicHeaderProps",
+              "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PublicHeaderProps",
+                "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+              }
+            ]
+          },
+          "current": {
+            "name": "current",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"events\" | \"organizers\"",
+              "value": [
+                {
+                  "value": "\"events\""
+                },
+                {
+                  "value": "\"organizers\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PublicHeaderProps",
+              "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PublicHeaderProps",
+                "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+              }
+            ]
+          },
+          "rootUrl": {
+            "name": "rootUrl",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "On a brand subdomain, the root site's origin: every link of the header goes there.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PublicHeaderProps",
+              "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PublicHeaderProps",
+                "fileName": "src/presentation/components/product/public-site/PublicHeader/PublicHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "signedIn": {
+          "name": "signedIn",
+          "description": "With a session, the account goes to the dashboard instead of asking for an account.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`floating` floats over the home's hero; `plain` sits on the other pages' background.",
+          "type": {
+            "required": false,
+            "raw": "\"floating\" | \"plain\"",
+            "name": "enum",
+            "value": [
+              "floating",
+              "plain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"floating\" | \"plain\""
+            },
+            "defaultValue": {
+              "summary": "'plain'"
+            }
+          }
+        },
+        "onHome": {
+          "name": "onHome",
+          "description": "On the home, «Disciplinas» and «Organizadores» are anchors on the same page.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"events\" | \"organizers\"",
+            "name": "enum",
+            "value": [
+              "events",
+              "organizers"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"events\" | \"organizers\""
+            }
+          }
+        },
+        "rootUrl": {
+          "name": "rootUrl",
+          "description": "On a brand subdomain, the root site's origin: every link of the header goes there.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

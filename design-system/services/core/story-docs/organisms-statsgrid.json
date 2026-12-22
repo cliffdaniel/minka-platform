@@ -1,0 +1,109 @@
+{
+  "components": {
+    "organisms-statsgrid": {
+      "id": "organisms-statsgrid",
+      "name": "StatsGrid",
+      "path": "./src/presentation/components/organisms/StatsGrid/StatsGrid.stories.tsx",
+      "import": "import { StatsGrid } from './StatsGrid';",
+      "stories": {
+        "organisms-statsgrid--default": {
+          "id": "organisms-statsgrid--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <StatsGrid\n    title=\"Resumen\"\n    stats={[\n        {\n            label: 'Proyectos',\n            value: '12',\n            icon: 'flag',\n            trend: { direction: 'up', label: '+2' },\n        },\n        {\n            label: 'Miembros',\n            value: '348',\n            icon: 'users',\n            trend: { direction: 'up', label: '+12 %' },\n        },\n        {\n            label: 'Tareas abiertas',\n            value: '41',\n            icon: 'check-circle',\n            trend: { direction: 'down', label: '−5 %', tone: 'danger' },\n        },\n        { label: 'Horas', value: '1.2k', icon: 'clock' },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <StatsGrid",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Resumen\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stats",
+              "text": "\n    stats={[\n        {\n            label: 'Proyectos',\n            value: '12',\n            icon: 'flag',\n            trend: { direction: 'up', label: '+2' },\n        },\n        {\n            label: 'Miembros',\n            value: '348',\n            icon: 'users',\n            trend: { direction: 'up', label: '+12 %' },\n        },\n        {\n            label: 'Tareas abiertas',\n            value: '41',\n            icon: 'check-circle',\n            trend: { direction: 'down', label: '−5 %', tone: 'danger' },\n        },\n        { label: 'Horas', value: '1.2k', icon: 'clock' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "stats"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-statsgrid--untitled": {
+          "id": "organisms-statsgrid--untitled",
+          "name": "Untitled",
+          "snippet": "const Untitled = () => (\n  <StatsGrid\n    title={undefined}\n    stats={[\n        {\n            label: 'Proyectos',\n            value: '12',\n            icon: 'flag',\n            trend: { direction: 'up', label: '+2' },\n        },\n        {\n            label: 'Miembros',\n            value: '348',\n            icon: 'users',\n            trend: { direction: 'up', label: '+12 %' },\n        },\n        {\n            label: 'Tareas abiertas',\n            value: '41',\n            icon: 'check-circle',\n            trend: { direction: 'down', label: '−5 %', tone: 'danger' },\n        },\n        { label: 'Horas', value: '1.2k', icon: 'clock' },\n    ]}\n  />\n);",
+          "template": [
+            "const Untitled = () => (\n  <StatsGrid",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stats",
+              "text": "\n    stats={[\n        {\n            label: 'Proyectos',\n            value: '12',\n            icon: 'flag',\n            trend: { direction: 'up', label: '+2' },\n        },\n        {\n            label: 'Miembros',\n            value: '348',\n            icon: 'users',\n            trend: { direction: 'up', label: '+12 %' },\n        },\n        {\n            label: 'Tareas abiertas',\n            value: '41',\n            icon: 'check-circle',\n            trend: { direction: 'down', label: '−5 %', tone: 'danger' },\n        },\n        { label: 'Horas', value: '1.2k', icon: 'clock' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "stats"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-statsgrid--three": {
+          "id": "organisms-statsgrid--three",
+          "name": "Three",
+          "snippet": "const Three = () => (\n  <StatsGrid\n    title=\"Resumen\"\n    stats={[\n        {\n            label: 'Tareas',\n            value: '128',\n            icon: 'check-circle',\n            trend: { direction: 'up', label: '+8' },\n        },\n        { label: 'Equipo', value: '12', icon: 'users' },\n        {\n            label: 'Retrasos',\n            value: '3',\n            icon: 'alert',\n            trend: { direction: 'up', label: '+1', tone: 'danger' },\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const Three = () => (\n  <StatsGrid",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Resumen\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stats",
+              "text": "\n    stats={[\n        {\n            label: 'Tareas',\n            value: '128',\n            icon: 'check-circle',\n            trend: { direction: 'up', label: '+8' },\n        },\n        { label: 'Equipo', value: '12', icon: 'users' },\n        {\n            label: 'Retrasos',\n            value: '3',\n            icon: 'alert',\n            trend: { direction: 'up', label: '+1', tone: 'danger' },\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "stats"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

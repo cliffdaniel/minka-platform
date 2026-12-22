@@ -1,0 +1,203 @@
+{
+  "components": {
+    "organisms-wizard": {
+      "id": "organisms-wizard",
+      "path": "./src/presentation/components/organisms/Wizard/Wizard.stories.tsx",
+      "name": "Wizard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Wizard",
+        "exportName": "Wizard",
+        "filePath": "src/presentation/components/organisms/Wizard/Wizard.tsx",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "readonly { id: string; label: string; content: ReactNode; valid?: boolean | undefined; }[]",
+              "element": {
+                "name": "{ id: string; label: string; content: ReactNode; valid?: boolean | undefined; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WizardProps",
+              "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WizardProps",
+                "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+              }
+            ]
+          },
+          "onFinish": {
+            "name": "onFinish",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WizardProps",
+              "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WizardProps",
+                "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+              }
+            ]
+          },
+          "finishLabel": {
+            "name": "finishLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Finalizar'"
+            },
+            "parent": {
+              "name": "WizardProps",
+              "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WizardProps",
+                "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+              }
+            ]
+          },
+          "initialStep": {
+            "name": "initialStep",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "WizardProps",
+              "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WizardProps",
+                "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+              }
+            ]
+          },
+          "busy": {
+            "name": "busy",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "While finishing (for example sending): the finish button shows it is loading, and it and «Atrás» cannot be pressed again.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WizardProps",
+              "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WizardProps",
+                "fileName": "src/presentation/components/organisms/Wizard/Wizard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { id: string; label: string; content: ReactNode; valid?: boolean | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; label: string; content: ReactNode; valid?: boolean | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; label: string; content: ReactNode; valid?: boolean | undefined; }[]"
+            }
+          }
+        },
+        "onFinish": {
+          "name": "onFinish",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "finishLabel": {
+          "name": "finishLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Finalizar'"
+            }
+          }
+        },
+        "initialStep": {
+          "name": "initialStep",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "busy": {
+          "name": "busy",
+          "description": "While finishing (for example sending): the finish button shows it is loading, and it and «Atrás» cannot be pressed again.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

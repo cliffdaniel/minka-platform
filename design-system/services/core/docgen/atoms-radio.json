@@ -1,0 +1,70 @@
+{
+  "components": {
+    "atoms-radio": {
+      "id": "atoms-radio",
+      "path": "./src/presentation/components/atoms/Radio/Radio.stories.tsx",
+      "name": "Radio",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Radio",
+        "exportName": "Radio",
+        "filePath": "src/presentation/components/atoms/Radio/Radio.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/presentation/components/atoms/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/presentation/components/atoms/Radio/Radio.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes"
+            ],
+            "count": 306
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

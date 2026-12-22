@@ -1,0 +1,30 @@
+{
+  "components": {
+    "product-newdependentform": {
+      "id": "product-newdependentform",
+      "name": "NewDependentForm",
+      "path": "./src/presentation/components/product/athletes/NewDependentForm/NewDependentForm.stories.tsx",
+      "import": "import { NewDependentForm } from './NewDependentForm';",
+      "stories": {
+        "product-newdependentform--empty": {
+          "id": "product-newdependentform--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <NewDependentForm />;",
+          "template": [
+            "const Empty = () => <NewDependentForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

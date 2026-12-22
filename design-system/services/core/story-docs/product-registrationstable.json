@@ -1,0 +1,331 @@
+{
+  "components": {
+    "product-registrationstable": {
+      "id": "product-registrationstable",
+      "name": "RegistrationsTable",
+      "path": "./src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.stories.tsx",
+      "import": "import { RegistrationsTable } from './RegistrationsTable';\nimport { eventRegistrations as registrations } from '@/src/presentation/fixtures/event-registrations';",
+      "stories": {
+        "product-registrationstable--default": {
+          "id": "product-registrationstable--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <RegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}\n    registrations={registrations}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <RegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "registrations",
+              "text": "\n    registrations={registrations}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "summary",
+                "registrations"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationstable--mobile": {
+          "id": "product-registrationstable--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <RegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}\n    registrations={registrations}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <RegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "registrations",
+              "text": "\n    registrations={registrations}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "summary",
+                "registrations"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationstable--empty": {
+          "id": "product-registrationstable--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <RegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n    summary={{ registered: 0, confirmed: 0, pending: 0, confirmedIncome: 0 }}\n    registrations={[]}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <RegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={{ registered: 0, confirmed: 0, pending: 0, confirmedIncome: 0 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "registrations",
+              "text": "\n    registrations={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "summary",
+                "registrations"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationstable--confirms-payment": {
+          "id": "product-registrationstable--confirms-payment",
+          "name": "Confirms Payment",
+          "snippet": "const ConfirmsPayment = () => (\n  <RegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}\n    registrations={registrations}\n  />\n);",
+          "template": [
+            "const ConfirmsPayment = () => (\n  <RegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "registrations",
+              "text": "\n    registrations={registrations}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "summary",
+                "registrations"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationstable--cancels-registration": {
+          "id": "product-registrationstable--cancels-registration",
+          "name": "Cancels Registration",
+          "snippet": "const CancelsRegistration = () => (\n  <RegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}\n    registrations={registrations}\n  />\n);",
+          "template": [
+            "const CancelsRegistration = () => (\n  <RegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "registrations",
+              "text": "\n    registrations={registrations}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "summary",
+                "registrations"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationstable--searches-by-document": {
+          "id": "product-registrationstable--searches-by-document",
+          "name": "Searches By Document",
+          "snippet": "const SearchesByDocument = () => (\n  <RegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}\n    registrations={registrations}\n  />\n);",
+          "template": [
+            "const SearchesByDocument = () => (\n  <RegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "summary",
+              "text": "\n    summary={{ registered: 3, confirmed: 2, pending: 1, confirmedIncome: 80 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "registrations",
+              "text": "\n    registrations={registrations}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "summary",
+                "registrations"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-elevation--docs": {
+      "id": "foundations-elevation--docs",
+      "name": "foundations-elevation--docs",
+      "docs": {
+        "foundations-elevation--docs": {
+          "id": "foundations-elevation--docs",
+          "name": "Docs",
+          "path": "./src/presentation/components/foundations/Elevation.mdx",
+          "title": "Foundations/Elevation",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\nimport { RetiredTokens } from './doc-blocks/RetiredTokens';\nimport { ShadowGallery } from './doc-blocks/ShadowGallery';\nimport { TokenTable } from './doc-blocks/TokenTable';\nimport { tokensOf } from './doc-blocks/token-data';\n\n<Meta title=\"Foundations/Elevation\" />\n\n# Elevation\n\nRunkay is mostly flat: surfaces separate with a hairline border and a change of background. A shadow means \"this floats above the page\", so there are only three, each for one kind of element. The stacking order of everything that floats is a token too.\n\n## Shadows\n\n<ShadowGallery />\n\n- `shadow.card`: cards and panels at rest. Cards on `paper` over `cream` may use the border alone.\n- `shadow.popover`: anything that opens over the content: popovers, menus, the floating search box.\n- `shadow.ticket`: the hero ticket, the one element that floats over a photo. One per page at most.\n\nDo not invent intermediate shadows, stack two shadows or animate a shadow to show hover: hover changes the background or the border.\n\n## Borders\n\n<TokenTable caption=\"Border widths\" tokens={tokensOf('border')} preview=\"border\" />\n\nBorders use `color.sand`. A border that is the only edge of a control needs 3:1 against its background (see [Color](?path=/docs/foundations-color--docs)).\n\n## Stacking order\n\n<TokenTable\n    caption=\"z-index layers, from the page to the toasts\"\n    tokens={tokensOf('z')}\n    notes={{\n        base: 'The page content.',\n        sticky: 'Sticky table headers, the sticky summary of a form.',\n        header: 'The site header and the dashboard top bar.',\n        popover: 'Popovers, menus, listboxes, tooltips and date pickers.',\n        dialog: 'Dialogs and sheets, with their backdrop.',\n        toast: 'Toasts: they stay above a dialog that is open.',\n    }}\n/>\n\nUse the layer of the element's role (`z-index: var(--runkay-z-popover)`), never a number.\n\n<RetiredTokens groups={['shadow', 'border', 'z', 'layers']} />\n",
+          "summary": "# Elevation Runkay is mostly flat: surfaces separate with a hairline border and a change o..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "components": {
+    "molecules-uploadlist": {
+      "id": "molecules-uploadlist",
+      "path": "./src/presentation/components/molecules/UploadList/UploadList.stories.tsx",
+      "name": "UploadList",
+      "description": "Upload queue: progress per file, plus the error and a retry for the ones that failed.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UploadList",
+        "exportName": "UploadList",
+        "filePath": "src/presentation/components/molecules/UploadList/UploadList.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the list.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly UploadItem[]",
+              "element": {
+                "name": "UploadItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "total": {
+            "name": "total",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Total number of files, when the list shows only some (for example the pending ones).",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "counts": {
+            "name": "counts",
+            "required": false,
+            "type": {
+              "name": "{ done: number; error: number; }"
+            },
+            "description": "Uploaded and failed files across the whole queue, when `items` shows only some.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "statusLabels": {
+            "name": "statusLabels",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<UploadItemStatus, string>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "retryLabel": {
+            "name": "retryLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Reintentar'"
+            },
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "removeLabel": {
+            "name": "removeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Quitar'"
+            },
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Actions for the whole queue, such as «Reintentar todos».",
+            "defaultValue": null,
+            "parent": {
+              "name": "UploadListProps",
+              "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UploadListProps",
+                "fileName": "src/presentation/components/molecules/UploadList/UploadList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Accessible name of the list.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly UploadItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "UploadItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly UploadItem[]"
+            }
+          }
+        },
+        "total": {
+          "name": "total",
+          "description": "Total number of files, when the list shows only some (for example the pending ones).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "counts": {
+          "name": "counts",
+          "description": "Uploaded and failed files across the whole queue, when `items` shows only some.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ done: number; error: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ done: number; error: number; }"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "statusLabels": {
+          "name": "statusLabels",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<UploadItemStatus, string>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<UploadItemStatus, string>>"
+            }
+          }
+        },
+        "retryLabel": {
+          "name": "retryLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Reintentar'"
+            }
+          }
+        },
+        "removeLabel": {
+          "name": "removeLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Quitar'"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Actions for the whole queue, such as «Reintentar todos».",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

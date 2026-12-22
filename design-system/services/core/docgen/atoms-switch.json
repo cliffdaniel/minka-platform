@@ -1,0 +1,121 @@
+{
+  "components": {
+    "atoms-switch": {
+      "id": "atoms-switch",
+      "path": "./src/presentation/components/atoms/Switch/Switch.stories.tsx",
+      "name": "Switch",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/presentation/components/atoms/Switch/Switch.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/presentation/components/atoms/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/presentation/components/atoms/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/presentation/components/atoms/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/presentation/components/atoms/Switch/Switch.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes"
+            ],
+            "count": 306
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

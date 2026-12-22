@@ -1,0 +1,48 @@
+{
+  "components": {
+    "product-betagateview": {
+      "id": "product-betagateview",
+      "path": "./src/presentation/components/product/beta/BetaGateView/BetaGateView.stories.tsx",
+      "name": "BetaGateView",
+      "description": "Private beta gate: the access code, asked once per browser.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BetaGateView",
+        "exportName": "BetaGateView",
+        "filePath": "src/presentation/components/product/beta/BetaGateView/BetaGateView.tsx",
+        "props": {
+          "returnTo": {
+            "name": "returnTo",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/beta/BetaGateView/BetaGateView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "returnTo": {
+          "name": "returnTo",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

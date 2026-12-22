@@ -1,0 +1,438 @@
+{
+  "components": {
+    "product-landingview": {
+      "id": "product-landingview",
+      "name": "LandingView",
+      "path": "./src/presentation/components/product/landing/LandingView/LandingView.stories.tsx",
+      "import": "import { LandingView } from './LandingView';\nimport { publicEvents } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-landingview--default": {
+          "id": "product-landingview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <LandingView\n    events={publicEvents}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--many-events": {
+          "id": "product-landingview--many-events",
+          "name": "Many Events",
+          "snippet": "const ManyEvents = () => (\n  <LandingView\n    events={Array.from({ length: 16 }, (_, index) => {\n        const base = publicEvents[index % publicEvents.length];\n\n        const date = new Date(\n            Date.parse('2027-01-20T06:00:00-05:00') + index * 3 * 86_400_000,\n        ).toISOString();\n\n        return {\n            ...base,\n            id: `${base.id.slice(0, -2)}${String(index).padStart(2, '0')}`,\n            title: `${base.title} ${index + 1}`,\n            date,\n            endDate: undefined,\n        };\n    })}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n  />\n);",
+          "template": [
+            "const ManyEvents = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={Array.from({ length: 16 }, (_, index) => {\n        const base = publicEvents[index % publicEvents.length];\n\n        const date = new Date(\n            Date.parse('2027-01-20T06:00:00-05:00') + index * 3 * 86_400_000,\n        ).toISOString();\n\n        return {\n            ...base,\n            id: `${base.id.slice(0, -2)}${String(index).padStart(2, '0')}`,\n            title: `${base.title} ${index + 1}`,\n            date,\n            endDate: undefined,\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--filtered-by-discipline": {
+          "id": "product-landingview--filtered-by-discipline",
+          "name": "Filtered By Discipline",
+          "snippet": "const FilteredByDiscipline = () => (\n  <LandingView\n    events={publicEvents}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n    filters={{ discipline: 'running' }}\n  />\n);",
+          "template": [
+            "const FilteredByDiscipline = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ discipline: 'running' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--filtered-without-results": {
+          "id": "product-landingview--filtered-without-results",
+          "name": "Filtered Without Results",
+          "snippet": "const FilteredWithoutResults = () => (\n  <LandingView\n    events={publicEvents}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n    filters={{ discipline: 'swimming', city: 'Trujillo' }}\n  />\n);",
+          "template": [
+            "const FilteredWithoutResults = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ discipline: 'swimming', city: 'Trujillo' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--without-contact-email": {
+          "id": "product-landingview--without-contact-email",
+          "name": "Without Contact Email",
+          "snippet": "const WithoutContactEmail = () => (\n  <LandingView\n    events={publicEvents}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail={undefined}\n  />\n);",
+          "template": [
+            "const WithoutContactEmail = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--without-events": {
+          "id": "product-landingview--without-events",
+          "name": "Without Events",
+          "snippet": "const WithoutEvents = () => (\n  <LandingView\n    events={[]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n  />\n);",
+          "template": [
+            "const WithoutEvents = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--signed-in": {
+          "id": "product-landingview--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => (\n  <LandingView\n    events={publicEvents}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n    signedIn\n  />\n);",
+          "template": [
+            "const SignedIn = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail",
+                "signedIn"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--mobile": {
+          "id": "product-landingview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <LandingView\n    events={publicEvents}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--filled-with-past-events": {
+          "id": "product-landingview--filled-with-past-events",
+          "name": "Filled With Past Events",
+          "snippet": "const FilledWithPastEvents = () => (\n  <LandingView\n    events={publicEvents.slice(0, 1)}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n    pastEvents={publicEvents.slice(1, 6).map((event, index) => ({\n        ...event,\n        id: `${event.id.slice(0, -2)}9${index}`,\n        title: `${event.title} (realizado)`,\n        date: new Date(Date.parse('2026-12-20T06:00:00-05:00') - index * 20 * 86_400_000).toISOString(),\n        endDate: undefined,\n    }))}\n  />\n);",
+          "template": [
+            "const FilledWithPastEvents = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents.slice(0, 1)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pastEvents",
+              "text": "\n    pastEvents={publicEvents.slice(1, 6).map((event, index) => ({\n        ...event,\n        id: `${event.id.slice(0, -2)}9${index}`,\n        title: `${event.title} (realizado)`,\n        date: new Date(Date.parse('2026-12-20T06:00:00-05:00') - index * 20 * 86_400_000).toISOString(),\n        endDate: undefined,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail",
+                "pastEvents"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-landingview--only-past-events": {
+          "id": "product-landingview--only-past-events",
+          "name": "Only Past Events",
+          "snippet": "const OnlyPastEvents = () => (\n  <LandingView\n    events={[]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    contactEmail=\"hola@runkay.test\"\n    pastEvents={publicEvents.slice(1, 6).map((event, index) => ({\n        ...event,\n        id: `${event.id.slice(0, -2)}9${index}`,\n        title: `${event.title} (realizado)`,\n        date: new Date(Date.parse('2026-12-20T06:00:00-05:00') - index * 20 * 86_400_000).toISOString(),\n        endDate: undefined,\n    }))}\n  />\n);",
+          "template": [
+            "const OnlyPastEvents = () => (\n  <LandingView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "contactEmail",
+              "text": "\n    contactEmail=\"hola@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pastEvents",
+              "text": "\n    pastEvents={publicEvents.slice(1, 6).map((event, index) => ({\n        ...event,\n        id: `${event.id.slice(0, -2)}9${index}`,\n        title: `${event.title} (realizado)`,\n        date: new Date(Date.parse('2026-12-20T06:00:00-05:00') - index * 20 * 86_400_000).toISOString(),\n        endDate: undefined,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "now",
+                "contactEmail",
+                "pastEvents"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

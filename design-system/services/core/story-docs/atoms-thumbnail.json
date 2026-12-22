@@ -1,0 +1,53 @@
+{
+  "components": {
+    "atoms-thumbnail": {
+      "id": "atoms-thumbnail",
+      "name": "Thumbnail",
+      "path": "./src/presentation/components/atoms/Thumbnail/Thumbnail.stories.tsx",
+      "import": "import { Thumbnail } from './Thumbnail';",
+      "stories": {
+        "atoms-thumbnail--default": {
+          "id": "atoms-thumbnail--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Thumbnail src=\"/illustrations/andes-landscape.svg\" alt=\"Logo de ejemplo\" />\n);",
+          "template": [
+            "const Default = () => (\n  <Thumbnail",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": " src=\"/illustrations/andes-landscape.svg\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": " alt=\"Logo de ejemplo\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-thumbnail--sizes": {
+          "id": "atoms-thumbnail--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"flex items-end gap-3\">\n        {[32, 48, 64, 96].map((size) => (\n            <Thumbnail\n                key={size}\n                size={size}\n                src=\"/illustrations/andes-landscape.svg\"\n                alt=\"Logo de ejemplo\"\n            />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"flex items-end gap-3\">\n        {[32, 48, 64, 96].map((size) => (\n            <Thumbnail\n                key={size}\n                size={size}\n                src=\"/illustrations/andes-landscape.svg\"\n                alt=\"Logo de ejemplo\"\n            />\n        ))}\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

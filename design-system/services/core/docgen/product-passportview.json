@@ -1,0 +1,227 @@
+{
+  "components": {
+    "product-passportview": {
+      "id": "product-passportview",
+      "path": "./src/presentation/components/product/athletes/PassportView/PassportView.stories.tsx",
+      "name": "PassportView",
+      "description": "Sports passport: achievements, best times, history with the source of each result, and photos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PassportView",
+        "exportName": "PassportView",
+        "filePath": "src/presentation/components/product/athletes/PassportView/PassportView.tsx",
+        "props": {
+          "passport": {
+            "name": "passport",
+            "required": true,
+            "type": {
+              "name": "Passport | PublicPassport"
+            },
+            "description": "The private passport (my own or a minor's) or the public one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassportViewProps",
+              "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassportViewProps",
+                "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "Thumbnail of a purchased photo (by default, the API's public one).",
+            "defaultValue": {
+              "value": "(photoId, version = 'thumb') =>\n    apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            },
+            "parent": {
+              "name": "PassportViewProps",
+              "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassportViewProps",
+                "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+              }
+            ]
+          },
+          "dependents": {
+            "name": "dependents",
+            "required": false,
+            "type": {
+              "name": "readonly { id: string; name: string; }[]",
+              "element": {
+                "name": "{ id: string; name: string; }"
+              }
+            },
+            "description": "In my passport: my dependents, with a link to their passport.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "PassportViewProps",
+              "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassportViewProps",
+                "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+              }
+            ]
+          },
+          "circuits": {
+            "name": "circuits",
+            "required": false,
+            "type": {
+              "name": "readonly AthleteCircuit[]",
+              "element": {
+                "name": "AthleteCircuit"
+              }
+            },
+            "description": "«Circuitos»: place and points in each published circuit where they ran.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "PassportViewProps",
+              "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassportViewProps",
+                "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+              }
+            ]
+          },
+          "podiums": {
+            "name": "podiums",
+            "required": false,
+            "type": {
+              "name": "readonly PassportPodium[]",
+              "element": {
+                "name": "PassportPodium"
+              }
+            },
+            "description": "«Podios»: the podium places of the public passport.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "PassportViewProps",
+              "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassportViewProps",
+                "fileName": "src/presentation/components/product/athletes/PassportView/PassportView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "passport": {
+          "name": "passport",
+          "description": "The private passport (my own or a minor's) or the public one.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Passport | PublicPassport"
+          },
+          "table": {
+            "type": {
+              "summary": "Passport | PublicPassport"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "Thumbnail of a purchased photo (by default, the API's public one).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "(photoId, version = 'thumb') => apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            }
+          }
+        },
+        "dependents": {
+          "name": "dependents",
+          "description": "In my passport: my dependents, with a link to their passport.",
+          "type": {
+            "required": false,
+            "raw": "readonly { id: string; name: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; name: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; name: string; }[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "circuits": {
+          "name": "circuits",
+          "description": "«Circuitos»: place and points in each published circuit where they ran.",
+          "type": {
+            "required": false,
+            "raw": "readonly AthleteCircuit[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AthleteCircuit"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly AthleteCircuit[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "podiums": {
+          "name": "podiums",
+          "description": "«Podios»: the podium places of the public passport.",
+          "type": {
+            "required": false,
+            "raw": "readonly PassportPodium[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PassportPodium"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PassportPodium[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

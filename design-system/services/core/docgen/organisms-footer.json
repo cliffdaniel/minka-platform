@@ -1,0 +1,130 @@
+{
+  "components": {
+    "organisms-footer": {
+      "id": "organisms-footer",
+      "path": "./src/presentation/components/organisms/Footer/Footer.stories.tsx",
+      "name": "Footer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Footer",
+        "exportName": "Footer",
+        "filePath": "src/presentation/components/organisms/Footer/Footer.tsx",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FooterProps",
+              "fileName": "src/presentation/components/organisms/Footer/Footer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FooterProps",
+                "fileName": "src/presentation/components/organisms/Footer/Footer.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "readonly { title: string; links: readonly { label: string; href: string; }[]; }[]",
+              "element": {
+                "name": "{ title: string; links: readonly { label: string; href: string; }[]; }"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "FooterProps",
+              "fileName": "src/presentation/components/organisms/Footer/Footer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FooterProps",
+                "fileName": "src/presentation/components/organisms/Footer/Footer.tsx"
+              }
+            ]
+          },
+          "legal": {
+            "name": "legal",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FooterProps",
+              "fileName": "src/presentation/components/organisms/Footer/Footer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FooterProps",
+                "fileName": "src/presentation/components/organisms/Footer/Footer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly { title: string; links: readonly { label: string; href: string; }[]; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ title: string; links: readonly { label: string; href: string; }[]; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { title: string; links: readonly { label: string; href: string; }[]; }[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "legal": {
+          "name": "legal",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

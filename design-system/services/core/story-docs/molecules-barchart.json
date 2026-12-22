@@ -1,0 +1,234 @@
+{
+  "components": {
+    "molecules-barchart": {
+      "id": "molecules-barchart",
+      "name": "BarChart",
+      "path": "./src/presentation/components/molecules/BarChart/BarChart.stories.tsx",
+      "import": "import { BarChart } from './BarChart';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "molecules-barchart--default": {
+          "id": "molecules-barchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <BarChart\n    label=\"Reservas por mes\"\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por mes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-barchart--loading": {
+          "id": "molecules-barchart--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <BarChart\n    label=\"Reservas por mes\"\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}\n    status=\"loading\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por mes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "status"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-barchart--empty": {
+          "id": "molecules-barchart--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <BarChart\n    label=\"Reservas por mes\"\n    items={months.map((month) => ({ ...month, value: 0 }))}\n    emptyTitle=\"Sin reservas en estos meses\"\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por mes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={months.map((month) => ({ ...month, value: 0 }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyTitle",
+              "text": "\n    emptyTitle=\"Sin reservas en estos meses\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "emptyTitle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `months` could not be resolved statically."
+        },
+        "molecules-barchart--error-with-retry": {
+          "id": "molecules-barchart--error-with-retry",
+          "name": "Error With Retry",
+          "snippet": "const ErrorWithRetry = () => (\n  <BarChart\n    label=\"Reservas por mes\"\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}\n    status=\"error\"\n    onRetry={fn()}\n  />\n);",
+          "template": [
+            "const ErrorWithRetry = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por mes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "status",
+                "onRetry"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-barchart--narrow": {
+          "id": "molecules-barchart--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => (\n  <BarChart\n    label=\"Reservas por mes\"\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}\n  />\n);",
+          "template": [
+            "const Narrow = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por mes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-barchart--mobile": {
+          "id": "molecules-barchart--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <BarChart\n    label=\"Reservas por mes\"\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <BarChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por mes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '2027-03', label: 'Mar 2027', value: 4 },\n        { id: '2027-04', label: 'Abr 2027', value: 7 },\n        { id: '2027-05', label: 'May 2027', value: 2 },\n        { id: '2027-06', label: 'Jun 2027', value: 0 },\n        { id: '2027-07', label: 'Jul 2027', value: 5 },\n        { id: '2027-08', label: 'Ago 2027', value: 3 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

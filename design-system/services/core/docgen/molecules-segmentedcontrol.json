@@ -1,0 +1,156 @@
+{
+  "components": {
+    "molecules-segmentedcontrol": {
+      "id": "molecules-segmentedcontrol",
+      "path": "./src/presentation/components/molecules/SegmentedControl/SegmentedControl.stories.tsx",
+      "name": "SegmentedControl",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SegmentedControl",
+        "exportName": "SegmentedControl",
+        "filePath": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "readonly { value: string; label: string; }[]",
+              "element": {
+                "name": "{ value: string; label: string; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SegmentedControlProps",
+              "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SegmentedControlProps",
+                "fileName": "src/presentation/components/molecules/SegmentedControl/SegmentedControl.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { value: string; label: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ value: string; label: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { value: string; label: string; }[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

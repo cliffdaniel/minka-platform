@@ -1,0 +1,300 @@
+{
+  "components": {
+    "molecules-panel": {
+      "id": "molecules-panel",
+      "name": "Panel",
+      "path": "./src/presentation/components/molecules/Panel/Panel.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { Panel } from './Panel';\nimport { Select } from '@/src/presentation/components/atoms/Select';\nimport { Text } from '@/src/presentation/components/atoms/Text';",
+      "stories": {
+        "molecules-panel--default": {
+          "id": "molecules-panel--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Panel title=\"Próximas tareas\">\n    <p>Revisa las fechas antes de empezar.</p>\n  </Panel>\n);",
+          "template": [
+            "const Default = () => (\n  <Panel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Próximas tareas\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p>Revisa las fechas antes de empezar.</p>",
+              "space": "\n    "
+            },
+            "\n  </Panel>\n);"
+          ]
+        },
+        "molecules-panel--with-description": {
+          "id": "molecules-panel--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => (\n  <Panel\n    title=\"Próximas tareas\"\n    description=\"Pendientes del equipo esta semana.\"\n  >\n    <p>Revisa las fechas antes de empezar.</p>\n  </Panel>\n);",
+          "template": [
+            "const WithDescription = () => (\n  <Panel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Próximas tareas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Pendientes del equipo esta semana.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p>Revisa las fechas antes de empezar.</p>",
+              "space": "\n    "
+            },
+            "\n  </Panel>\n);"
+          ]
+        },
+        "molecules-panel--with-action": {
+          "id": "molecules-panel--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => (\n  <Panel\n    title=\"Próximas tareas\"\n    action={<Button label=\"Ver todas\" size=\"sm\" variant=\"outline\" />}\n  >\n    <p>Revisa las fechas antes de empezar.</p>\n  </Panel>\n);",
+          "template": [
+            "const WithAction = () => (\n  <Panel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Próximas tareas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button label=\"Ver todas\" size=\"sm\" variant=\"outline\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "action",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p>Revisa las fechas antes de empezar.</p>",
+              "space": "\n    "
+            },
+            "\n  </Panel>\n);"
+          ]
+        },
+        "molecules-panel--with-selector": {
+          "id": "molecules-panel--with-selector",
+          "name": "With Selector",
+          "snippet": "const WithSelector = () => (\n  <Panel\n    title=\"Resumen\"\n    action={<Select\n        aria-label=\"Periodo\"\n        defaultValue=\"mes\"\n        options={[\n            { value: 'mes', label: 'Este mes' },\n            { value: 'ano', label: 'Este año' },\n        ]}\n    />}\n  >\n    <p>Revisa las fechas antes de empezar.</p>\n  </Panel>\n);",
+          "template": [
+            "const WithSelector = () => (\n  <Panel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Resumen\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Select\n        aria-label=\"Periodo\"\n        defaultValue=\"mes\"\n        options={[\n            { value: 'mes', label: 'Este mes' },\n            { value: 'ano', label: 'Este año' },\n        ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "action",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p>Revisa las fechas antes de empezar.</p>",
+              "space": "\n    "
+            },
+            "\n  </Panel>\n);"
+          ]
+        },
+        "molecules-panel--with-metrics": {
+          "id": "molecules-panel--with-metrics",
+          "name": "With Metrics",
+          "snippet": "const WithMetrics = () => (\n  <Panel\n    title=\"Ingresos\"\n    metrics={[\n        { label: 'Total', value: '1 280' },\n        { label: 'Pendiente', value: '96' },\n    ]}\n  >\n    <Text tone=\"muted\">Detalle por semana.</Text>\n  </Panel>\n);",
+          "template": [
+            "const WithMetrics = () => (\n  <Panel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Ingresos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    metrics={[\n        { label: 'Total', value: '1 280' },\n        { label: 'Pendiente', value: '96' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "metrics",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text tone=\"muted\">Detalle por semana.</Text>",
+              "space": "\n    "
+            },
+            "\n  </Panel>\n);"
+          ]
+        },
+        "molecules-panel--with-footer": {
+          "id": "molecules-panel--with-footer",
+          "name": "With Footer",
+          "snippet": "const WithFooter = () => (\n  <Panel title=\"Tareas\" footer={{ label: 'Ver todo', href: '#todo' }}>\n    <p>Revisa las fechas antes de empezar.</p>\n  </Panel>\n);",
+          "template": [
+            "const WithFooter = () => (\n  <Panel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Tareas\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": " footer={{ label: 'Ver todo', href: '#todo' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "footer",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p>Revisa las fechas antes de empezar.</p>",
+              "space": "\n    "
+            },
+            "\n  </Panel>\n);"
+          ]
+        },
+        "molecules-panel--full-anatomy": {
+          "id": "molecules-panel--full-anatomy",
+          "name": "Full Anatomy",
+          "snippet": "const FullAnatomy = () => (\n  <Panel\n    title=\"Proyectos activos\"\n    action={<Button label=\"Nuevo\" size=\"sm\" variant=\"outline\" />}\n    metrics={[\n        { label: 'Activos', value: 8 },\n        { label: 'Atrasados', value: 2 },\n    ]}\n    footer={{ label: 'Ver todos', href: '#proyectos' }}\n  >\n    <Text tone=\"muted\">Contenido de la tarjeta.</Text>\n  </Panel>\n);",
+          "template": [
+            "const FullAnatomy = () => (\n  <Panel",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyectos activos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button label=\"Nuevo\" size=\"sm\" variant=\"outline\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": "\n    metrics={[\n        { label: 'Activos', value: 8 },\n        { label: 'Atrasados', value: 2 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": "\n    footer={{ label: 'Ver todos', href: '#proyectos' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "action",
+                "metrics",
+                "footer",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text tone=\"muted\">Contenido de la tarjeta.</Text>",
+              "space": "\n    "
+            },
+            "\n  </Panel>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

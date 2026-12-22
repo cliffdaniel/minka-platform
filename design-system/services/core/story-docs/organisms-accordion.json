@@ -1,0 +1,166 @@
+{
+  "components": {
+    "organisms-accordion": {
+      "id": "organisms-accordion",
+      "name": "Accordion",
+      "path": "./src/presentation/components/organisms/Accordion/Accordion.stories.tsx",
+      "import": "import { Accordion } from './Accordion';",
+      "stories": {
+        "organisms-accordion--default": {
+          "id": "organisms-accordion--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Accordion\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-accordion--open-by-default": {
+          "id": "organisms-accordion--open-by-default",
+          "name": "Open By Default",
+          "snippet": "const OpenByDefault = () => (\n  <Accordion\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}\n    defaultOpen={['b']}\n  />\n);",
+          "template": [
+            "const OpenByDefault = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n    defaultOpen={['b']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "defaultOpen"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-accordion--multiple": {
+          "id": "organisms-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <Accordion\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}\n    multiple\n    defaultOpen={['a', 'c']}\n  />\n);",
+          "template": [
+            "const Multiple = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n    multiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n    defaultOpen={['a', 'c']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "multiple",
+                "defaultOpen"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-accordion--single-mode": {
+          "id": "organisms-accordion--single-mode",
+          "name": "Single Mode",
+          "snippet": "const SingleMode = () => (\n  <Accordion\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}\n  />\n);",
+          "template": [
+            "const SingleMode = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-accordion--multiple-mode": {
+          "id": "organisms-accordion--multiple-mode",
+          "name": "Multiple Mode",
+          "snippet": "const MultipleMode = () => (\n  <Accordion\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}\n    multiple\n  />\n);",
+          "template": [
+            "const MultipleMode = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'a',\n            title: 'Primera pregunta',\n            content: 'La respuesta a la primera pregunta, con algo de texto.',\n        },\n        { id: 'b', title: 'Segunda pregunta', content: 'La respuesta a la segunda pregunta.' },\n        { id: 'c', title: 'Tercera pregunta', content: 'La respuesta a la tercera pregunta.' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n    multiple",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "multiple"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,71 @@
+{
+  "components": {
+    "atoms-disciplinebadge": {
+      "id": "atoms-disciplinebadge",
+      "name": "DisciplineBadge",
+      "path": "./src/presentation/components/atoms/DisciplineBadge/DisciplineBadge.stories.tsx",
+      "import": "import { DisciplineBadge } from './DisciplineBadge';",
+      "stories": {
+        "atoms-disciplinebadge--running": {
+          "id": "atoms-disciplinebadge--running",
+          "name": "Running",
+          "snippet": "const Running = () => <DisciplineBadge discipline=\"running\" />;",
+          "template": [
+            "const Running = () => <DisciplineBadge",
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": " discipline=\"running\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "discipline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-disciplinebadge--all": {
+          "id": "atoms-disciplinebadge--all",
+          "name": "All",
+          "snippet": "const All = () => (\n    <div className=\"flex flex-wrap gap-2\">\n        {(Object.keys(disciplines) as Discipline[]).map((discipline) => (\n            <DisciplineBadge key={discipline} discipline={discipline} />\n        ))}\n    </div>\n);",
+          "template": [
+            "const All = () => (\n    <div className=\"flex flex-wrap gap-2\">\n        {(Object.keys(disciplines) as Discipline[]).map((discipline) => (\n            <DisciplineBadge key={discipline} discipline={discipline} />\n        ))}\n    </div>\n);"
+          ]
+        },
+        "atoms-disciplinebadge--icon-is-visible": {
+          "id": "atoms-disciplinebadge--icon-is-visible",
+          "name": "Icon Is Visible",
+          "snippet": "const IconIsVisible = () => <DisciplineBadge discipline=\"trail\" />;",
+          "template": [
+            "const IconIsVisible = () => <DisciplineBadge",
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": " discipline=\"trail\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "discipline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

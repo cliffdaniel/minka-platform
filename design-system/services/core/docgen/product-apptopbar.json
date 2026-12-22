@@ -1,0 +1,150 @@
+{
+  "components": {
+    "product-apptopbar": {
+      "id": "product-apptopbar",
+      "path": "./src/presentation/components/product/navigation/TopBar/AppTopBar.stories.tsx",
+      "name": "AppTopBar",
+      "description": "The dashboard top bar: the `Navbar` organism with back, the brand (mobile only: on large\nscreens the Sidebar shows it), the main action, the notification bell and the account menu.\nEach screen's title goes in its `PageHeader`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AppTopBar",
+        "exportName": "AppTopBar",
+        "filePath": "src/presentation/components/product/navigation/TopBar/TopBar.tsx",
+        "props": {
+          "account": {
+            "name": "account",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TopBarProps",
+              "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TopBarProps",
+                "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+              }
+            ]
+          },
+          "notifications": {
+            "name": "notifications",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The notification bell, before the account menu.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TopBarProps",
+              "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TopBarProps",
+                "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+              }
+            ]
+          },
+          "canPublish": {
+            "name": "canPublish",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TopBarProps",
+              "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TopBarProps",
+                "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+              }
+            ]
+          },
+          "backHref": {
+            "name": "backHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TopBarProps",
+              "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TopBarProps",
+                "fileName": "src/presentation/components/product/navigation/TopBar/TopBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "account": {
+          "name": "account",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "notifications": {
+          "name": "notifications",
+          "description": "The notification bell, before the account menu.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "canPublish": {
+          "name": "canPublish",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "backHref": {
+          "name": "backHref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

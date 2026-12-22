@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t,n;function r(){return(r=e((()=>{t=e=>typeof e==`number`?`var(--runkay-space-${e})`:e,n=e=>e===`stretch`?`stretch`:`flex-${e}`.replace(`flex-center`,`center`)})))()}export{r as n,t as r,n as t};

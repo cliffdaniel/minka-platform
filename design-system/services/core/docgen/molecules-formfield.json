@@ -1,0 +1,212 @@
+{
+  "components": {
+    "molecules-formfield": {
+      "id": "molecules-formfield",
+      "path": "./src/presentation/components/molecules/FormField/FormField.stories.tsx",
+      "name": "FormField",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormField",
+        "exportName": "FormField",
+        "filePath": "src/presentation/components/molecules/FormField/FormField.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFieldProps",
+                "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+              }
+            ]
+          },
+          "helper": {
+            "name": "helper",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFieldProps",
+                "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFieldProps",
+                "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFieldProps",
+                "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+              }
+            ]
+          },
+          "optional": {
+            "name": "optional",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFieldProps",
+                "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactElement<HTMLAttributes<HTMLElement> & { id?: string | undefined; invalid?: boolean | undefined; }, string | JSXElementConstructor<any>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFieldProps",
+              "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFieldProps",
+                "fileName": "src/presentation/components/molecules/FormField/FormField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "helper": {
+          "name": "helper",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "optional": {
+          "name": "optional",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactElement<HTMLAttributes<HTMLElement> & { id?: string | undefined; invalid?: boolean | undefined; }, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<HTMLAttributes<HTMLElement> & { id?: string | undefined; invalid?: boolean | undefined; }, string | JSXElementConstructor<any>>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

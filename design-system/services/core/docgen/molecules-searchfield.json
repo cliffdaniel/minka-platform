@@ -1,0 +1,135 @@
+{
+  "components": {
+    "molecules-searchfield": {
+      "id": "molecules-searchfield",
+      "path": "./src/presentation/components/molecules/SearchField/SearchField.stories.tsx",
+      "name": "SearchField",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SearchField",
+        "exportName": "SearchField",
+        "filePath": "src/presentation/components/molecules/SearchField/SearchField.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/presentation/components/molecules/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/presentation/components/molecules/SearchField/SearchField.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/presentation/components/molecules/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/presentation/components/molecules/SearchField/SearchField.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchFieldProps",
+              "fileName": "src/presentation/components/molecules/SearchField/SearchField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchFieldProps",
+                "fileName": "src/presentation/components/molecules/SearchField/SearchField.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes"
+            ],
+            "count": 305
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

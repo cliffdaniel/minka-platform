@@ -1,0 +1,78 @@
+{
+  "components": {
+    "product-welcomewizard": {
+      "id": "product-welcomewizard",
+      "name": "WelcomeWizard",
+      "path": "./src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.stories.tsx",
+      "import": "import { WelcomeWizard } from './WelcomeWizard';\nimport { storyNow } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-welcomewizard--first-step": {
+          "id": "product-welcomewizard--first-step",
+          "name": "First Step",
+          "snippet": "const FirstStep = () => (\n  <WelcomeWizard\n    profile={{\n        id: 'p-rosa',\n        own: true,\n        firstName: 'Rosa',\n        lastName: 'Huamán',\n        documentType: null,\n        documentNumber: null,\n        birthDate: null,\n        age: 52,\n        minor: false,\n        sex: 'female',\n        phone: '+51987654320',\n        country: 'PE',\n        region: null,\n        province: null,\n        district: 'Surco',\n        disciplines: [],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: null,\n        emergencyRelationship: null,\n        emergencyPhone: null,\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: null,\n        completion: 45,\n        missingForRegistration: ['document', 'emergency'],\n    }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const FirstStep = () => (\n  <WelcomeWizard",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        id: 'p-rosa',\n        own: true,\n        firstName: 'Rosa',\n        lastName: 'Huamán',\n        documentType: null,\n        documentNumber: null,\n        birthDate: null,\n        age: 52,\n        minor: false,\n        sex: 'female',\n        phone: '+51987654320',\n        country: 'PE',\n        region: null,\n        province: null,\n        district: 'Surco',\n        disciplines: [],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: null,\n        emergencyRelationship: null,\n        emergencyPhone: null,\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: null,\n        completion: 45,\n        missingForRegistration: ['document', 'emergency'],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-welcomewizard--other-discipline-needs-name": {
+          "id": "product-welcomewizard--other-discipline-needs-name",
+          "name": "Other Discipline Needs Name",
+          "snippet": "const OtherDisciplineNeedsName = () => (\n  <WelcomeWizard\n    profile={{\n        id: 'p-rosa',\n        own: true,\n        firstName: 'Rosa',\n        lastName: 'Huamán',\n        documentType: null,\n        documentNumber: null,\n        birthDate: null,\n        age: 52,\n        minor: false,\n        sex: 'female',\n        phone: '+51987654320',\n        country: 'PE',\n        region: null,\n        province: null,\n        district: 'Surco',\n        disciplines: [],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: null,\n        emergencyRelationship: null,\n        emergencyPhone: null,\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: null,\n        completion: 45,\n        missingForRegistration: ['document', 'emergency'],\n    }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const OtherDisciplineNeedsName = () => (\n  <WelcomeWizard",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        id: 'p-rosa',\n        own: true,\n        firstName: 'Rosa',\n        lastName: 'Huamán',\n        documentType: null,\n        documentNumber: null,\n        birthDate: null,\n        age: 52,\n        minor: false,\n        sex: 'female',\n        phone: '+51987654320',\n        country: 'PE',\n        region: null,\n        province: null,\n        district: 'Surco',\n        disciplines: [],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: null,\n        emergencyRelationship: null,\n        emergencyPhone: null,\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: null,\n        completion: 45,\n        missingForRegistration: ['document', 'emergency'],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Otra disciplina» needs its name: until it has 2 to 40 characters the message shows and «Siguiente» waits."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

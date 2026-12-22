@@ -1,0 +1,68 @@
+{
+  "components": {
+    "atoms-statusdot": {
+      "id": "atoms-statusdot",
+      "name": "StatusDot",
+      "path": "./src/presentation/components/atoms/StatusDot/StatusDot.stories.tsx",
+      "import": "import { StatusDot } from './StatusDot';",
+      "stories": {
+        "atoms-statusdot--tones": {
+          "id": "atoms-statusdot--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n    <div className=\"flex items-center gap-4\">\n        {(['neutral', 'brand', 'success', 'warning', 'danger', 'info'] as const).map((tone) => (\n            <StatusDot key={tone} tone={tone} label={tone} />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Tones = () => (\n    <div className=\"flex items-center gap-4\">\n        {(['neutral', 'brand', 'success', 'warning', 'danger', 'info'] as const).map((tone) => (\n            <StatusDot key={tone} tone={tone} label={tone} />\n        ))}\n    </div>\n);"
+          ]
+        },
+        "atoms-statusdot--pulsing": {
+          "id": "atoms-statusdot--pulsing",
+          "name": "Pulsing",
+          "snippet": "const Pulsing = () => <StatusDot tone=\"success\" pulse label=\"En vivo\" />;",
+          "template": [
+            "const Pulsing = () => <StatusDot",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pulse",
+              "text": " pulse",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"En vivo\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "pulse",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-statusdot--with-text": {
+          "id": "atoms-statusdot--with-text",
+          "name": "With Text",
+          "snippet": "const WithText = () => (\n    <p className=\"ds-text flex items-center gap-2\">\n        <StatusDot tone=\"success\" pulse /> Inscripciones abiertas\n    </p>\n);",
+          "template": [
+            "const WithText = () => (\n    <p className=\"ds-text flex items-center gap-2\">\n        <StatusDot tone=\"success\" pulse /> Inscripciones abiertas\n    </p>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

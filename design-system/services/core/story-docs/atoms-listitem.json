@@ -1,0 +1,150 @@
+{
+  "components": {
+    "atoms-listitem": {
+      "id": "atoms-listitem",
+      "name": "ListItem",
+      "path": "./src/presentation/components/atoms/ListItem/ListItem.stories.tsx",
+      "import": "import { Avatar } from '@/src/presentation/components/atoms/Avatar';\nimport { Badge } from '@/src/presentation/components/atoms/Badge';\nimport { ListItem } from './ListItem';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "atoms-listitem--default": {
+          "id": "atoms-listitem--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ListItem>Backyard del Misti</ListItem>;",
+          "template": [
+            "const Default = () => <ListItem",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Backyard del Misti"
+            },
+            "</ListItem>;"
+          ]
+        },
+        "atoms-listitem--with-parts": {
+          "id": "atoms-listitem--with-parts",
+          "name": "With Parts",
+          "snippet": "const WithParts = () => (\n  <ListItem\n    leading={<Avatar name=\"Backyard del Misti\" />}\n    trailing={<Badge tone=\"success\">Publicado</Badge>}\n  >\n    Backyard del Misti\n  </ListItem>\n);",
+          "template": [
+            "const WithParts = () => (\n  <ListItem",
+            {
+              "kind": "attr",
+              "arg": "leading",
+              "text": "\n    leading={<Avatar name=\"Backyard del Misti\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trailing",
+              "text": "\n    trailing={<Badge tone=\"success\">Publicado</Badge>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "leading",
+                "trailing",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Backyard del Misti",
+              "space": "\n    "
+            },
+            "\n  </ListItem>\n);"
+          ]
+        },
+        "atoms-listitem--selected": {
+          "id": "atoms-listitem--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => (\n  <ListItem selected onClick={() => undefined}>\n    Trail de Chiguata\n  </ListItem>\n);",
+          "template": [
+            "const Selected = () => (\n  <ListItem",
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={() => undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selected",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Trail de Chiguata",
+              "space": "\n    "
+            },
+            "\n  </ListItem>\n);"
+          ]
+        },
+        "atoms-listitem--interactive": {
+          "id": "atoms-listitem--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => <ListItem onClick={fn()}>Trail de Chiguata</ListItem>;",
+          "template": [
+            "const Interactive = () => <ListItem",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Trail de Chiguata"
+            },
+            "</ListItem>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

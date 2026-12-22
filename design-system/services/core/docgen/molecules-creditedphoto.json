@@ -1,0 +1,274 @@
+{
+  "components": {
+    "molecules-creditedphoto": {
+      "id": "molecules-creditedphoto",
+      "path": "./src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.stories.tsx",
+      "name": "CreditedPhoto",
+      "description": "A credited photo of the site pack (web redesign, block F): AVIF and WebP in the sizes made at\nupload, `object-fit: cover` on the photo's focal point, a fixed aspect ratio and the photo's own\nblurred LQIP while it loads. The credit is always visible: on the photo over solid ink, or as\nthe caption. «Foto referencial» marks a pack photo standing in for an event without its own.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CreditedPhoto",
+        "exportName": "CreditedPhoto",
+        "filePath": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx",
+        "props": {
+          "photo": {
+            "name": "photo",
+            "required": true,
+            "type": {
+              "name": "PhotoAsset"
+            },
+            "description": "A photo of the site pack (or any credited photo with its sizes and LQIP).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CreditedPhotoProps",
+              "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CreditedPhotoProps",
+                "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+              }
+            ]
+          },
+          "sizes": {
+            "name": "sizes",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "How wide the photo shows, as in `<img sizes>`, for example\n`(min-width: 1024px) 33vw, 100vw`. Required: with it the browser downloads the right file.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CreditedPhotoProps",
+              "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CreditedPhotoProps",
+                "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+              }
+            ]
+          },
+          "ratio": {
+            "name": "ratio",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Fixed aspect ratio of the frame, for example `16 / 10` (event cards), `4 / 5` or `4 / 3`.\nWithout it, the photo fills its parent, which must be positioned and sized.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CreditedPhotoProps",
+              "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CreditedPhotoProps",
+                "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+              }
+            ]
+          },
+          "priority": {
+            "name": "priority",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Only for the page's LCP image: loaded first, with a preload hint.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CreditedPhotoProps",
+              "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CreditedPhotoProps",
+                "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+              }
+            ]
+          },
+          "referential": {
+            "name": "referential",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A pack photo standing in for an event without its own: labelled «Foto referencial».",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CreditedPhotoProps",
+              "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CreditedPhotoProps",
+                "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+              }
+            ]
+          },
+          "credit": {
+            "name": "credit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"overlay\" | \"caption\"",
+              "value": [
+                {
+                  "value": "\"overlay\""
+                },
+                {
+                  "value": "\"caption\""
+                }
+              ]
+            },
+            "description": "Where the credit goes: on the photo (solid ink, readable on any photo) or in a caption under\nit (only with `ratio`).",
+            "defaultValue": {
+              "value": "'overlay'"
+            },
+            "parent": {
+              "name": "CreditedPhotoProps",
+              "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CreditedPhotoProps",
+                "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CreditedPhotoProps",
+              "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CreditedPhotoProps",
+                "fileName": "src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "photo": {
+          "name": "photo",
+          "description": "A photo of the site pack (or any credited photo with its sizes and LQIP).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoAsset"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoAsset"
+            }
+          }
+        },
+        "sizes": {
+          "name": "sizes",
+          "description": "How wide the photo shows, as in `<img sizes>`, for example\n`(min-width: 1024px) 33vw, 100vw`. Required: with it the browser downloads the right file.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ratio": {
+          "name": "ratio",
+          "description": "Fixed aspect ratio of the frame, for example `16 / 10` (event cards), `4 / 5` or `4 / 3`.\nWithout it, the photo fills its parent, which must be positioned and sized.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "priority": {
+          "name": "priority",
+          "description": "Only for the page's LCP image: loaded first, with a preload hint.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "referential": {
+          "name": "referential",
+          "description": "A pack photo standing in for an event without its own: labelled «Foto referencial».",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "credit": {
+          "name": "credit",
+          "description": "Where the credit goes: on the photo (solid ink, readable on any photo) or in a caption under\nit (only with `ratio`).",
+          "type": {
+            "required": false,
+            "raw": "\"overlay\" | \"caption\"",
+            "name": "enum",
+            "value": [
+              "overlay",
+              "caption"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"overlay\" | \"caption\""
+            },
+            "defaultValue": {
+              "summary": "'overlay'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

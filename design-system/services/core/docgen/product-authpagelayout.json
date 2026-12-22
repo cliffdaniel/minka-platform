@@ -1,0 +1,312 @@
+{
+  "components": {
+    "product-authpagelayout": {
+      "id": "product-authpagelayout",
+      "path": "./src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.stories.tsx",
+      "name": "AccessScreen",
+      "description": "Sign-in screen (Design System v1, references in\n`.agents/tasks/archive/access-redesign/reference/`).\nDesktop: on the left, on the cream background and without a card, the logo with the link to\nswitch modes, the 420 px form and, below, the organizer access and «Ver eventos sin cuenta»; on\nthe right, a light green panel with contour lines, disciplines, the headline, an organizer's\nphoto (with the next event's card) and, when signing up, three benefits.\nMobile: the panel is a header with the logo, the mode switch, the headline and the photo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AuthPageLayout",
+        "exportName": "AuthPageLayout",
+        "filePath": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx",
+        "props": {
+          "registering": {
+            "name": "registering",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A different title for a sign-in step, such as «Completa tu registro».",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "subtitle": {
+            "name": "subtitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A different subtitle for that step.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "notice": {
+            "name": "notice",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A notice above the form, such as the error from an attempt with a social network.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "photo": {
+            "name": "photo",
+            "required": false,
+            "type": {
+              "name": "SitePhoto"
+            },
+            "description": "An organizer's authorized photo for the panel. Without it, the Andes landscape.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "switchHref": {
+            "name": "switchHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where the link to switch modes («Crear cuenta» or «Entrar») leads, with the return path if\nthere is one. Without it, the link is not offered (for example, when activating an\ninvitation).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "upcomingEvent": {
+            "name": "upcomingEvent",
+            "required": false,
+            "type": {
+              "name": "Event"
+            },
+            "description": "The next public event, for the panel's card when signing in. Without it, no card.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "organizerContactHref": {
+            "name": "organizerContactHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Contact to request organizer access (the team's email or the home page section).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthPageLayoutProps",
+              "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthPageLayoutProps",
+                "fileName": "src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "registering": {
+          "name": "registering",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "A different title for a sign-in step, such as «Completa tu registro».",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subtitle": {
+          "name": "subtitle",
+          "description": "A different subtitle for that step.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "notice": {
+          "name": "notice",
+          "description": "A notice above the form, such as the error from an attempt with a social network.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "photo": {
+          "name": "photo",
+          "description": "An organizer's authorized photo for the panel. Without it, the Andes landscape.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SitePhoto"
+          },
+          "table": {
+            "type": {
+              "summary": "SitePhoto"
+            }
+          }
+        },
+        "switchHref": {
+          "name": "switchHref",
+          "description": "Where the link to switch modes («Crear cuenta» or «Entrar») leads, with the return path if\nthere is one. Without it, the link is not offered (for example, when activating an\ninvitation).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "upcomingEvent": {
+          "name": "upcomingEvent",
+          "description": "The next public event, for the panel's card when signing in. Without it, no card.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Event"
+          },
+          "table": {
+            "type": {
+              "summary": "Event"
+            }
+          }
+        },
+        "organizerContactHref": {
+          "name": "organizerContactHref",
+          "description": "Contact to request organizer access (the team's email or the home page section).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

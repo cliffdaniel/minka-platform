@@ -1,0 +1,163 @@
+{
+  "components": {
+    "product-eventresultsview": {
+      "id": "product-eventresultsview",
+      "path": "./src/presentation/components/product/results/EventResultsView/EventResultsView.stories.tsx",
+      "name": "EventResultsView",
+      "description": "Public results page of an event: per modality, the official results and, apart, the community\nranking (unofficial). Minors show with initials and without links. It goes inside `PublicShell`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventResultsView",
+        "exportName": "EventResultsView",
+        "filePath": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx",
+        "props": {
+          "results": {
+            "name": "results",
+            "required": true,
+            "type": {
+              "name": "PublicResults"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventResultsViewProps",
+              "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventResultsViewProps",
+                "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+              }
+            ]
+          },
+          "city": {
+            "name": "city",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventResultsViewProps",
+              "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventResultsViewProps",
+                "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+              }
+            ]
+          },
+          "sponsors": {
+            "name": "sponsors",
+            "required": false,
+            "type": {
+              "name": "readonly PublicSponsor[]",
+              "element": {
+                "name": "PublicSponsor"
+              }
+            },
+            "description": "The event's sponsors: the principal ones show under the title.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "EventResultsViewProps",
+              "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventResultsViewProps",
+                "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+              }
+            ]
+          },
+          "rootUrl": {
+            "name": "rootUrl",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "On a brand subdomain (events-brands block G), the root site's origin for «Inicio».",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventResultsViewProps",
+              "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventResultsViewProps",
+                "fileName": "src/presentation/components/product/results/EventResultsView/EventResultsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "results": {
+          "name": "results",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PublicResults"
+          },
+          "table": {
+            "type": {
+              "summary": "PublicResults"
+            }
+          }
+        },
+        "city": {
+          "name": "city",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "sponsors": {
+          "name": "sponsors",
+          "description": "The event's sponsors: the principal ones show under the title.",
+          "type": {
+            "required": false,
+            "raw": "readonly PublicSponsor[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PublicSponsor"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PublicSponsor[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "rootUrl": {
+          "name": "rootUrl",
+          "description": "On a brand subdomain (events-brands block G), the root site's origin for «Inicio».",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

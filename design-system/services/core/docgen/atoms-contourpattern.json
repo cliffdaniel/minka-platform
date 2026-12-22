@@ -1,0 +1,53 @@
+{
+  "components": {
+    "atoms-contourpattern": {
+      "id": "atoms-contourpattern",
+      "path": "./src/presentation/components/atoms/ContourPattern/ContourPattern.stories.tsx",
+      "name": "ContourPattern",
+      "description": "Faint contour lines, like a trail map, for the background of a panel. It is decorative: it\ninherits the text color (`color`), and the caller sets the opacity. It covers its whole\ncontainer.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ContourPattern",
+        "exportName": "ContourPattern",
+        "filePath": "src/presentation/components/atoms/ContourPattern/ContourPattern.tsx",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/ContourPattern/ContourPattern.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

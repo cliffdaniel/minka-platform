@@ -1,0 +1,58 @@
+{
+  "components": {
+    "atoms-container": {
+      "id": "atoms-container",
+      "name": "Container",
+      "path": "./src/presentation/components/atoms/Container/Container.stories.tsx",
+      "import": "import { Container } from './Container';\nimport { Surface } from '@/src/presentation/components/atoms/Surface';",
+      "stories": {
+        "atoms-container--default": {
+          "id": "atoms-container--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Container>\n    <Surface>Contenido centrado con ancho máximo.</Surface>\n</Container>;",
+          "template": [
+            "const Default = () => <Container",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Surface>Contenido centrado con ancho máximo.</Surface>\n</Container>;"
+          ]
+        },
+        "atoms-container--narrow": {
+          "id": "atoms-container--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => <Container maxWidth={480}>\n    <Surface>Ancho máximo de 480 px.</Surface>\n</Container>;",
+          "template": [
+            "const Narrow = () => <Container",
+            {
+              "kind": "attr",
+              "arg": "maxWidth",
+              "text": " maxWidth={480}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Surface>Ancho máximo de 480 px.</Surface>\n</Container>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

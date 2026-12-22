@@ -1,0 +1,223 @@
+{
+  "components": {
+    "product-albumgallery": {
+      "id": "product-albumgallery",
+      "path": "./src/presentation/components/product/photos/AlbumGallery/AlbumGallery.stories.tsx",
+      "name": "AlbumGallery",
+      "description": "Public gallery of an album: watermarked thumbnails that load page by page while scrolling down,\na large view of each photo, selection of single photos or a bib's package, and the order without\nan account.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AlbumGallery",
+        "exportName": "AlbumGallery",
+        "filePath": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx",
+        "props": {
+          "album": {
+            "name": "album",
+            "required": true,
+            "type": {
+              "name": "GalleryAlbum"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumGalleryProps",
+              "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumGalleryProps",
+                "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+              }
+            ]
+          },
+          "initial": {
+            "name": "initial",
+            "required": true,
+            "type": {
+              "name": "GalleryPhotoPage"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumGalleryProps",
+              "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumGalleryProps",
+                "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+              }
+            ]
+          },
+          "bib": {
+            "name": "bib",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "Searched bib: the gallery then shows only its photos and offers the package.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumGalleryProps",
+              "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumGalleryProps",
+                "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+              }
+            ]
+          },
+          "bibError": {
+            "name": "bibError",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Why what came in `?dorsal=` was not searched (it was not a bib): a notice shows instead of\njust showing everything.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumGalleryProps",
+              "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumGalleryProps",
+                "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+              }
+            ]
+          },
+          "match": {
+            "name": "match",
+            "required": false,
+            "type": {
+              "name": "GallerySelfieMatch"
+            },
+            "description": "Result of a selfie search: the gallery shows only those photos and offers their package with\nthe `token` signature (it expires at `expiresAt`). `onReset` searches again with another\nselfie.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumGalleryProps",
+              "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumGalleryProps",
+                "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(photoId, version = 'thumb') =>\n    apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            },
+            "parent": {
+              "name": "AlbumGalleryProps",
+              "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumGalleryProps",
+                "fileName": "src/presentation/components/product/photos/AlbumGallery/AlbumGallery.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "album": {
+          "name": "album",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "GalleryAlbum"
+          },
+          "table": {
+            "type": {
+              "summary": "GalleryAlbum"
+            }
+          }
+        },
+        "initial": {
+          "name": "initial",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "GalleryPhotoPage"
+          },
+          "table": {
+            "type": {
+              "summary": "GalleryPhotoPage"
+            }
+          }
+        },
+        "bib": {
+          "name": "bib",
+          "description": "Searched bib: the gallery then shows only its photos and offers the package.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "bibError": {
+          "name": "bibError",
+          "description": "Why what came in `?dorsal=` was not searched (it was not a bib): a notice shows instead of\njust showing everything.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "match": {
+          "name": "match",
+          "description": "Result of a selfie search: the gallery shows only those photos and offers their package with\nthe `token` signature (it expires at `expiresAt`). `onReset` searches again with another\nselfie.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "GallerySelfieMatch"
+          },
+          "table": {
+            "type": {
+              "summary": "GallerySelfieMatch"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "(photoId, version = 'thumb') => apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

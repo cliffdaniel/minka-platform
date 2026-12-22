@@ -1,0 +1,167 @@
+{
+  "components": {
+    "product-activateaccountform": {
+      "id": "product-activateaccountform",
+      "path": "./src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.stories.tsx",
+      "name": "ActivateAccountForm",
+      "description": "Activation of an invited organizer's or photographer's account: they choose their password, with\nthe sign-up rule, and go into their dashboard.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ActivateAccountForm",
+        "exportName": "ActivateAccountForm",
+        "filePath": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx",
+        "props": {
+          "token": {
+            "name": "token",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Token from the invitation link. It goes to the server action, never anywhere else.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivateAccountFormProps",
+              "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivateAccountFormProps",
+                "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivateAccountFormProps",
+              "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivateAccountFormProps",
+                "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+              }
+            ]
+          },
+          "email": {
+            "name": "email",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ActivateAccountFormProps",
+              "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivateAccountFormProps",
+                "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"organizer\" | \"photographer\"",
+              "value": [
+                {
+                  "value": "\"organizer\""
+                },
+                {
+                  "value": "\"photographer\""
+                }
+              ]
+            },
+            "description": "Which account is activated. By default, an organizer's.",
+            "defaultValue": {
+              "value": "'organizer'"
+            },
+            "parent": {
+              "name": "ActivateAccountFormProps",
+              "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ActivateAccountFormProps",
+                "fileName": "src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "token": {
+          "name": "token",
+          "description": "Token from the invitation link. It goes to the server action, never anywhere else.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "email": {
+          "name": "email",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "Which account is activated. By default, an organizer's.",
+          "type": {
+            "required": false,
+            "raw": "\"organizer\" | \"photographer\"",
+            "name": "enum",
+            "value": [
+              "organizer",
+              "photographer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"organizer\" | \"photographer\""
+            },
+            "defaultValue": {
+              "summary": "'organizer'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

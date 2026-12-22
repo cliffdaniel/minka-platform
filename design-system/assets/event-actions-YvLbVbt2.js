@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{r as t,u as n}from"./demo-CiShVsz7.js";import{a as r}from"./account-actions-CXRr7YTs.js";async function i(){return await t(),{message:`Cambios guardados.`}}async function a(){return await t(),{message:`Evento cancelado.`}}function o(){return(o=e((()=>{n(),r()})))()}export{o as n,i as r,a as t};

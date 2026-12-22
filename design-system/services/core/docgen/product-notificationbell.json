@@ -1,0 +1,53 @@
+{
+  "components": {
+    "product-notificationbell": {
+      "id": "product-notificationbell",
+      "path": "./src/presentation/components/product/navigation/NotificationBell/NotificationBell.stories.tsx",
+      "name": "NotificationBell",
+      "description": "The panel's bell: a `DropdownMenu` with the notices (event reminders and payment reviews), each\nwith its title and its detail. Opening a notice marks it as read; «Marcar todo como leído» clears\nthe counter. It refreshes when the panel loads or when notices are marked as read.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NotificationBell",
+        "exportName": "NotificationBell",
+        "filePath": "src/presentation/components/product/navigation/NotificationBell/NotificationBell.tsx",
+        "props": {
+          "inbox": {
+            "name": "inbox",
+            "required": true,
+            "type": {
+              "name": "NotificationInbox"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationBellProps",
+              "fileName": "src/presentation/components/product/navigation/NotificationBell/NotificationBell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NotificationBellProps",
+                "fileName": "src/presentation/components/product/navigation/NotificationBell/NotificationBell.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "inbox": {
+          "name": "inbox",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "NotificationInbox"
+          },
+          "table": {
+            "type": {
+              "summary": "NotificationInbox"
+            }
+          }
+        }
+      }
+    }
+  }
+}

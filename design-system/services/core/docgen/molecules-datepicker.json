@@ -1,0 +1,14 @@
+{
+  "components": {
+    "molecules-datepicker": {
+      "id": "molecules-datepicker",
+      "path": "./src/presentation/components/molecules/CalendarPicker/DatePicker.stories.tsx",
+      "name": "Demo",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Demo\" component.\nsrc/presentation/components/molecules/CalendarPicker/DatePicker.stories.tsx: (20:0)\n> 20 | const meta = {\n     | ^\n\n./src/presentation/components/molecules/CalendarPicker/DatePicker.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/nextjs-vite';\nimport { useState } from 'react';\nimport { expect, userEvent, within } from 'storybook/test';\n\nimport { CalendarPicker } from './CalendarPicker';\n\nconst Demo = ({ initial }: { initial: string }) => {\n    const [value, setValue] = useState(initial);\n\n    return (\n        <div className=\"grid gap-3\" style={{ maxWidth: 360 }}>\n            <CalendarPicker value={value} onSelect={setValue} />\n            <p className=\"ds-caption\" role=\"status\">\n                Elegido: {value || 'nada'}\n            </p>\n        </div>\n    );\n};\n\nconst meta = {\n    title: 'Molecules/DatePicker',\n    component: Demo,\n    tags: ['autodocs'],\n    args: { initial: '2027-03-20' },\n} satisfies Meta<typeof Demo>;\n\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Default: Story = {};\nexport const Empty: Story = { args: { initial: '' } };\nexport const PickDay: Story = {\n    play: async ({ canvasElement }) => {\n        const canvas = within(canvasElement);\n\n        await userEvent.click(canvas.getByRole('button', { name: /21 de marzo/i }));\n        await expect(canvas.getByRole('status')).toHaveTextContent('2027-03-21');\n    },\n};\n"
+      }
+    }
+  }
+}

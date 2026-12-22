@@ -1,0 +1,442 @@
+{
+  "components": {
+    "product-albumgallery": {
+      "id": "product-albumgallery",
+      "name": "AlbumGallery",
+      "path": "./src/presentation/components/product/photos/AlbumGallery/AlbumGallery.stories.tsx",
+      "import": "import { AlbumGallery } from './AlbumGallery';\nimport { galleryAlbum, galleryPhotos, storyPhoto } from '@/src/presentation/fixtures/photos';",
+      "stories": {
+        "product-albumgallery--default": {
+          "id": "product-albumgallery--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--more-pages": {
+          "id": "product-albumgallery--more-pages",
+          "name": "More Pages",
+          "snippet": "const MorePages = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: galleryPhotos, total: 24 }}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const MorePages = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: galleryPhotos, total: 24 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--bib-with-package": {
+          "id": "product-albumgallery--bib-with-package",
+          "name": "Bib With Package",
+          "snippet": "const BibWithPackage = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: galleryPhotos.slice(0, 4), total: 4 }}\n    bib=\"1234\"\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const BibWithPackage = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: galleryPhotos.slice(0, 4), total: 4 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib=\"1234\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--bib-without-photos": {
+          "id": "product-albumgallery--bib-without-photos",
+          "name": "Bib Without Photos",
+          "snippet": "const BibWithoutPhotos = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: [], total: 0 }}\n    bib=\"999\"\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const BibWithoutPhotos = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: [], total: 0 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib=\"999\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--preview": {
+          "id": "product-albumgallery--preview",
+          "name": "Preview",
+          "snippet": "const Preview = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Preview = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--selfie-match": {
+          "id": "product-albumgallery--selfie-match",
+          "name": "Selfie Match",
+          "snippet": "const SelfieMatch = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: galleryPhotos.slice(0, 3), total: 3 }}\n    bib={null}\n    photoUrl={() => storyPhoto}\n    match={{\n        token: 'firma-de-demostracion',\n        expiresAt: '2027-03-15T14:00:00.000Z',\n        onReset: () => undefined,\n    }}\n  />\n);",
+          "template": [
+            "const SelfieMatch = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: galleryPhotos.slice(0, 3), total: 3 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "match",
+              "text": "\n    match={{\n        token: 'firma-de-demostracion',\n        expiresAt: '2027-03-15T14:00:00.000Z',\n        onReset: () => undefined,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl",
+                "match"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--selfie-without-results": {
+          "id": "product-albumgallery--selfie-without-results",
+          "name": "Selfie Without Results",
+          "snippet": "const SelfieWithoutResults = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: [], total: 0 }}\n    bib={null}\n    photoUrl={() => storyPhoto}\n    match={{ token: null, expiresAt: '2027-03-15T14:00:00.000Z', onReset: () => undefined }}\n  />\n);",
+          "template": [
+            "const SelfieWithoutResults = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: [], total: 0 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "match",
+              "text": "\n    match={{ token: null, expiresAt: '2027-03-15T14:00:00.000Z', onReset: () => undefined }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl",
+                "match"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--removal-request": {
+          "id": "product-albumgallery--removal-request",
+          "name": "Removal Request",
+          "snippet": "const RemovalRequest = () => (\n  <AlbumGallery\n    album={galleryAlbum()}\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const RemovalRequest = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumgallery--not-for-sale": {
+          "id": "product-albumgallery--not-for-sale",
+          "name": "Not For Sale",
+          "snippet": "const NotForSale = () => (\n  <AlbumGallery\n    album={galleryAlbum({ forSale: false })}\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const NotForSale = () => (\n  <AlbumGallery",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum({ forSale: false })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: galleryPhotos, total: galleryPhotos.length }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The photographer has not registered their Yape yet: the photos show, but cannot be bought."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

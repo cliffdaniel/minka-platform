@@ -1,0 +1,204 @@
+{
+  "components": {
+    "molecules-formfield": {
+      "id": "molecules-formfield",
+      "name": "FormField",
+      "path": "./src/presentation/components/molecules/FormField/FormField.stories.tsx",
+      "import": "import { FormField } from './FormField';\nimport { Select } from '@/src/presentation/components/atoms/Select';\nimport { Textarea } from '@/src/presentation/components/atoms/Textarea';",
+      "stories": {
+        "molecules-formfield--with-input": {
+          "id": "molecules-formfield--with-input",
+          "name": "With Input",
+          "snippet": "const WithInput = () => <FormField label=\"Nombre del evento\">\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;",
+          "template": [
+            "const WithInput = () => <FormField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Nombre del evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;"
+          ]
+        },
+        "molecules-formfield--with-helper": {
+          "id": "molecules-formfield--with-helper",
+          "name": "With Helper",
+          "snippet": "const WithHelper = () => <FormField\n  label=\"Nombre del evento\"\n  helper=\"Usa el nombre con el que te conoce tu comunidad.\"\n>\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;",
+          "template": [
+            "const WithHelper = () => <FormField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Nombre del evento\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "helper",
+              "text": "\n  helper=\"Usa el nombre con el que te conoce tu comunidad.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helper",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;"
+          ]
+        },
+        "molecules-formfield--with-error": {
+          "id": "molecules-formfield--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => <FormField\n  label=\"Nombre del evento\"\n  error=\"Completa este campo.\"\n  required\n>\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;",
+          "template": [
+            "const WithError = () => <FormField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Nombre del evento\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n  error=\"Completa este campo.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n  required",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "error",
+                "required",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;"
+          ]
+        },
+        "molecules-formfield--with-textarea": {
+          "id": "molecules-formfield--with-textarea",
+          "name": "With Textarea",
+          "snippet": "const WithTextarea = () => <FormField label=\"Descripción\" optional>\n    <Textarea rows={3} />\n</FormField>;",
+          "template": [
+            "const WithTextarea = () => <FormField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Descripción\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "optional",
+              "text": " optional",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "optional",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Textarea rows={3} />\n</FormField>;"
+          ]
+        },
+        "molecules-formfield--with-select": {
+          "id": "molecules-formfield--with-select",
+          "name": "With Select",
+          "snippet": "const WithSelect = () => <FormField label=\"Disciplina\">\n    <Select options={options} defaultValue=\"running\" />\n</FormField>;",
+          "template": [
+            "const WithSelect = () => <FormField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Disciplina\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Select options={options} defaultValue=\"running\" />\n</FormField>;"
+          ]
+        },
+        "molecules-formfield--links-error": {
+          "id": "molecules-formfield--links-error",
+          "name": "Links Error",
+          "snippet": "const LinksError = () => <FormField\n  label=\"Nombre del evento\"\n  error=\"Completa este campo.\"\n>\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;",
+          "template": [
+            "const LinksError = () => <FormField",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Nombre del evento\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n  error=\"Completa este campo.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "error",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n    <input className=\"ds-textarea\" style={{ minHeight: 48 }} />\n</FormField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1974 @@
+{
+  "components": {
+    "atoms-errortext": {
+      "id": "atoms-errortext",
+      "path": "./src/presentation/components/atoms/ErrorText/ErrorText.stories.tsx",
+      "name": "ErrorText",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ErrorText",
+        "exportName": "ErrorText",
+        "filePath": "src/presentation/components/atoms/ErrorText/ErrorText.tsx",
+        "props": {
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | number | readonly string[] | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "suppressContentEditableWarning": {
+            "name": "suppressContentEditableWarning",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "suppressHydrationWarning": {
+            "name": "suppressHydrationWarning",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "accessKey": {
+            "name": "accessKey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "autoCapitalize": {
+            "name": "autoCapitalize",
+            "required": false,
+            "type": {
+              "name": "(string & {}) | \"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "contentEditable": {
+            "name": "contentEditable",
+            "required": false,
+            "type": {
+              "name": "\"inherit\" | Booleanish | \"plaintext-only\" | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "contextMenu": {
+            "name": "contextMenu",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "dir": {
+            "name": "dir",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "draggable": {
+            "name": "draggable",
+            "required": false,
+            "type": {
+              "name": "Booleanish | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "enterKeyHint": {
+            "name": "enterKeyHint",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+              "value": [
+                {
+                  "value": "\"enter\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"go\""
+                },
+                {
+                  "value": "\"next\""
+                },
+                {
+                  "value": "\"previous\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"send\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "hidden": {
+            "name": "hidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "lang": {
+            "name": "lang",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "nonce": {
+            "name": "nonce",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "slot": {
+            "name": "slot",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "spellCheck": {
+            "name": "spellCheck",
+            "required": false,
+            "type": {
+              "name": "Booleanish | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "tabIndex": {
+            "name": "tabIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "translate": {
+            "name": "translate",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"yes\" | \"no\"",
+              "value": [
+                {
+                  "value": "\"yes\""
+                },
+                {
+                  "value": "\"no\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "radioGroup": {
+            "name": "radioGroup",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "AriaRole | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "about": {
+            "name": "about",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "content": {
+            "name": "content",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "datatype": {
+            "name": "datatype",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "inlist": {
+            "name": "inlist",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "prefix": {
+            "name": "prefix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "property": {
+            "name": "property",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "rel": {
+            "name": "rel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "resource": {
+            "name": "resource",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "rev": {
+            "name": "rev",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "typeof": {
+            "name": "typeof",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "vocab": {
+            "name": "vocab",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "autoCorrect": {
+            "name": "autoCorrect",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "autoSave": {
+            "name": "autoSave",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "itemProp": {
+            "name": "itemProp",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "itemScope": {
+            "name": "itemScope",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "itemType": {
+            "name": "itemType",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "itemID": {
+            "name": "itemID",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "itemRef": {
+            "name": "itemRef",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "results": {
+            "name": "results",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "security": {
+            "name": "security",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "unselectable": {
+            "name": "unselectable",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"on\" | \"off\"",
+              "value": [
+                {
+                  "value": "\"on\""
+                },
+                {
+                  "value": "\"off\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "popover": {
+            "name": "popover",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"\" | \"auto\" | \"manual\" | \"hint\"",
+              "value": [
+                {
+                  "value": "\"\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"manual\""
+                },
+                {
+                  "value": "\"hint\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "popoverTargetAction": {
+            "name": "popoverTargetAction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"toggle\" | \"show\" | \"hide\"",
+              "value": [
+                {
+                  "value": "\"toggle\""
+                },
+                {
+                  "value": "\"show\""
+                },
+                {
+                  "value": "\"hide\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "popoverTarget": {
+            "name": "popoverTarget",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "inert": {
+            "name": "inert",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "inputMode": {
+            "name": "inputMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"tel\""
+                },
+                {
+                  "value": "\"url\""
+                },
+                {
+                  "value": "\"email\""
+                },
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"decimal\""
+                },
+                {
+                  "value": "\"search\""
+                }
+              ]
+            },
+            "description": "Hints at the type of data that might be entered by the user while editing the element or its contents",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "is": {
+            "name": "is",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Specify that a standard HTML element should behave like a defined custom built-in element",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "exportparts": {
+            "name": "exportparts",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "part": {
+            "name": "part",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "tw": {
+            "name": "tw",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Specify styles using Tailwind CSS classes. This feature is currently experimental.\nIf `style` prop is also specified, styles generated with `tw` prop will be overridden.\n\nExample:\n- `tw='w-full h-full bg-blue-200'`\n- `tw='text-9xl'`\n- `tw='text-[80px]'`",
+            "defaultValue": null,
+            "parent": {
+              "name": "HTMLAttributes",
+              "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "HTMLAttributes",
+                "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "AriaAttributes"
+            ],
+            "count": 223
+          }
+        ]
+      },
+      "argTypes": {
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | readonly string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | readonly string[] | undefined"
+            }
+          }
+        },
+        "suppressContentEditableWarning": {
+          "name": "suppressContentEditableWarning",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "suppressHydrationWarning": {
+          "name": "suppressHydrationWarning",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "accessKey": {
+          "name": "accessKey",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "autoCapitalize": {
+          "name": "autoCapitalize",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "(string & {}) | \"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(string & {}) | \"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\" | undefined"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "contentEditable": {
+          "name": "contentEditable",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"inherit\" | Booleanish | \"plaintext-only\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"inherit\" | Booleanish | \"plaintext-only\" | undefined"
+            }
+          }
+        },
+        "contextMenu": {
+          "name": "contextMenu",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dir": {
+          "name": "dir",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "draggable": {
+          "name": "draggable",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Booleanish | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Booleanish | undefined"
+            }
+          }
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+            "name": "enum",
+            "value": [
+              "enter",
+              "done",
+              "go",
+              "next",
+              "previous",
+              "search",
+              "send"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\""
+            }
+          }
+        },
+        "hidden": {
+          "name": "hidden",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "lang": {
+          "name": "lang",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "nonce": {
+          "name": "nonce",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "slot": {
+          "name": "slot",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "spellCheck": {
+          "name": "spellCheck",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Booleanish | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Booleanish | undefined"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "tabIndex": {
+          "name": "tabIndex",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "translate": {
+          "name": "translate",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"yes\" | \"no\"",
+            "name": "enum",
+            "value": [
+              "yes",
+              "no"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"yes\" | \"no\""
+            }
+          }
+        },
+        "radioGroup": {
+          "name": "radioGroup",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "AriaRole | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "AriaRole | undefined"
+            }
+          }
+        },
+        "about": {
+          "name": "about",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "content": {
+          "name": "content",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "datatype": {
+          "name": "datatype",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "inlist": {
+          "name": "inlist",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "prefix": {
+          "name": "prefix",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "property": {
+          "name": "property",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "resource": {
+          "name": "resource",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rev": {
+          "name": "rev",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "typeof": {
+          "name": "typeof",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "vocab": {
+          "name": "vocab",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "autoCorrect": {
+          "name": "autoCorrect",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "autoSave": {
+          "name": "autoSave",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "itemProp": {
+          "name": "itemProp",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "itemScope": {
+          "name": "itemScope",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "itemType": {
+          "name": "itemType",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "itemID": {
+          "name": "itemID",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "itemRef": {
+          "name": "itemRef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "results": {
+          "name": "results",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "security": {
+          "name": "security",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "unselectable": {
+          "name": "unselectable",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"on\" | \"off\"",
+            "name": "enum",
+            "value": [
+              "on",
+              "off"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"on\" | \"off\""
+            }
+          }
+        },
+        "popover": {
+          "name": "popover",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"\" | \"auto\" | \"manual\" | \"hint\"",
+            "name": "enum",
+            "value": [
+              "",
+              "auto",
+              "manual",
+              "hint"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | \"auto\" | \"manual\" | \"hint\""
+            }
+          }
+        },
+        "popoverTargetAction": {
+          "name": "popoverTargetAction",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"toggle\" | \"show\" | \"hide\"",
+            "name": "enum",
+            "value": [
+              "toggle",
+              "show",
+              "hide"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"toggle\" | \"show\" | \"hide\""
+            }
+          }
+        },
+        "popoverTarget": {
+          "name": "popoverTarget",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "inert": {
+          "name": "inert",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "description": "Hints at the type of data that might be entered by the user while editing the element or its contents",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "text",
+              "tel",
+              "url",
+              "email",
+              "numeric",
+              "decimal",
+              "search"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\""
+            }
+          }
+        },
+        "is": {
+          "name": "is",
+          "description": "Specify that a standard HTML element should behave like a defined custom built-in element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "exportparts": {
+          "name": "exportparts",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "part": {
+          "name": "part",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tw": {
+          "name": "tw",
+          "description": "Specify styles using Tailwind CSS classes. This feature is currently experimental.\nIf `style` prop is also specified, styles generated with `tw` prop will be overridden.\n\nExample:\n- `tw='w-full h-full bg-blue-200'`\n- `tw='text-9xl'`\n- `tw='text-[80px]'`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

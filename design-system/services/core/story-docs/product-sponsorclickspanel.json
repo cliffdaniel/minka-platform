@@ -1,0 +1,110 @@
+{
+  "components": {
+    "product-sponsorclickspanel": {
+      "id": "product-sponsorclickspanel",
+      "name": "SponsorClicksPanel",
+      "path": "./src/presentation/components/product/sponsors/SponsorClicksPanel/SponsorClicksPanel.stories.tsx",
+      "import": "import { SponsorClicksPanel } from './SponsorClicksPanel';\nimport { sponsorClicks } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-sponsorclickspanel--with-clicks": {
+          "id": "product-sponsorclickspanel--with-clicks",
+          "name": "With Clicks",
+          "snippet": "const WithClicks = () => (\n  <SponsorClicksPanel\n    clicks={sponsorClicks}\n    eventTitle=\"Trail del Valle 2027\"\n  />\n);",
+          "template": [
+            "const WithClicks = () => (\n  <SponsorClicksPanel",
+            {
+              "kind": "attr",
+              "arg": "clicks",
+              "text": "\n    clicks={sponsorClicks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "clicks",
+                "eventTitle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-sponsorclickspanel--no-sponsors": {
+          "id": "product-sponsorclickspanel--no-sponsors",
+          "name": "No Sponsors",
+          "snippet": "const NoSponsors = () => (\n  <SponsorClicksPanel\n    clicks={{ ...sponsorClicks, sponsors: [] }}\n    eventTitle=\"Trail del Valle 2027\"\n  />\n);",
+          "template": [
+            "const NoSponsors = () => (\n  <SponsorClicksPanel",
+            {
+              "kind": "attr",
+              "arg": "clicks",
+              "text": "\n    clicks={{ ...sponsorClicks, sponsors: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "clicks",
+                "eventTitle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...sponsorClicks` could not be resolved statically."
+        },
+        "product-sponsorclickspanel--mobile": {
+          "id": "product-sponsorclickspanel--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <SponsorClicksPanel\n    clicks={sponsorClicks}\n    eventTitle=\"Trail del Valle 2027\"\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <SponsorClicksPanel",
+            {
+              "kind": "attr",
+              "arg": "clicks",
+              "text": "\n    clicks={sponsorClicks}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "clicks",
+                "eventTitle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

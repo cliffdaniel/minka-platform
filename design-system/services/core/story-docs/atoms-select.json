@@ -1,0 +1,285 @@
+{
+  "components": {
+    "atoms-select": {
+      "id": "atoms-select",
+      "name": "Select",
+      "path": "./src/presentation/components/atoms/Select/Select.stories.tsx",
+      "import": "import { Select } from './Select';",
+      "stories": {
+        "atoms-select--default": {
+          "id": "atoms-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Select\n    aria-label=\"Disciplina\"\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}\n    defaultValue=\"running\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"running\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "options",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-select--with-placeholder": {
+          "id": "atoms-select--with-placeholder",
+          "name": "With Placeholder",
+          "snippet": "const WithPlaceholder = () => (\n  <Select\n    aria-label=\"Disciplina\"\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}\n    placeholder=\"Elige una disciplina\"\n    defaultValue=\"\"\n  />\n);",
+          "template": [
+            "const WithPlaceholder = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Elige una disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "options",
+                "placeholder",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-select--invalid": {
+          "id": "atoms-select--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Select\n    aria-label=\"Disciplina\"\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}\n    invalid\n    placeholder=\"Elige una disciplina\"\n    defaultValue=\"\"\n  />\n);",
+          "template": [
+            "const Invalid = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": "\n    invalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Elige una disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "options",
+                "invalid",
+                "placeholder",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-select--disabled": {
+          "id": "atoms-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Select\n    aria-label=\"Disciplina\"\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}\n    disabled\n    defaultValue=\"trail\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "options",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-select--choose": {
+          "id": "atoms-select--choose",
+          "name": "Choose",
+          "snippet": "const Choose = () => (\n  <Select\n    aria-label=\"Disciplina\"\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}\n    defaultValue=\"running\"\n  />\n);",
+          "template": [
+            "const Choose = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"running\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "options",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-select--choose-with-keyboard": {
+          "id": "atoms-select--choose-with-keyboard",
+          "name": "Choose With Keyboard",
+          "snippet": "const ChooseWithKeyboard = () => (\n  <Select\n    aria-label=\"Disciplina\"\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}\n    defaultValue=\"running\"\n  />\n);",
+          "template": [
+            "const ChooseWithKeyboard = () => (\n  <Select",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={[\n        { value: 'running', label: 'Running' },\n        { value: 'trail', label: 'Trail' },\n        { value: 'cycling', label: 'Ciclismo' },\n        { value: 'swimming', label: 'Natación', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"running\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "options",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With the keyboard: ↓ opens on the chosen option, skips the disabled one, Enter chooses and\nEscape closes without changing."
+        },
+        "atoms-select--follows-default-value": {
+          "id": "atoms-select--follows-default-value",
+          "name": "Follows Default Value",
+          "snippet": "const FollowsDefaultValue = () => <FollowsDefault />;",
+          "template": [
+            "const FollowsDefaultValue = () => <FollowsDefault />;"
+          ],
+          "description": "With no external control: when another `defaultValue` arrives while the component is mounted,\nthe button and the submitted value follow it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

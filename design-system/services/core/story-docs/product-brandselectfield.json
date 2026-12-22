@@ -1,0 +1,145 @@
+{
+  "components": {
+    "product-brandselectfield": {
+      "id": "product-brandselectfield",
+      "name": "BrandSelectField",
+      "path": "./src/presentation/components/product/brands/BrandSelectField/BrandSelectField.stories.tsx",
+      "import": "import { BrandSelectField } from './BrandSelectField';\nimport { brandOptions } from '@/src/presentation/fixtures/brands';",
+      "stories": {
+        "product-brandselectfield--new-event": {
+          "id": "product-brandselectfield--new-event",
+          "name": "New Event",
+          "snippet": "const NewEvent = () => (\n  <BrandSelectField id=\"event-brand\" brands={brandOptions} what=\"event\" />\n);",
+          "template": [
+            "const NewEvent = () => (\n  <BrandSelectField",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": " id=\"event-brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": " brands={brandOptions}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "what",
+              "text": " what=\"event\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "brands",
+                "what"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "A new event starts with the only visible brand."
+        },
+        "product-brandselectfield--without-brand": {
+          "id": "product-brandselectfield--without-brand",
+          "name": "Without Brand",
+          "snippet": "const WithoutBrand = () => (\n  <BrandSelectField\n    id=\"event-brand\"\n    brands={brandOptions}\n    what=\"event\"\n    value={null}\n  />\n);",
+          "template": [
+            "const WithoutBrand = () => (\n  <BrandSelectField",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"event-brand\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": "\n    brands={brandOptions}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "what",
+              "text": "\n    what=\"event\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "brands",
+                "what",
+                "value"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-brandselectfield--circuit": {
+          "id": "product-brandselectfield--circuit",
+          "name": "Circuit",
+          "snippet": "const Circuit = () => (\n  <BrandSelectField\n    id=\"event-brand\"\n    brands={brandOptions}\n    what=\"circuit\"\n    value={brandOptions[1].id}\n  />\n);",
+          "template": [
+            "const Circuit = () => (\n  <BrandSelectField",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"event-brand\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": "\n    brands={brandOptions}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "what",
+              "text": "\n    what=\"circuit\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={brandOptions[1].id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "brands",
+                "what",
+                "value"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

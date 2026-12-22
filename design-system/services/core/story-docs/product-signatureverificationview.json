@@ -1,0 +1,135 @@
+{
+  "components": {
+    "product-signatureverificationview": {
+      "id": "product-signatureverificationview",
+      "name": "SignatureVerificationView",
+      "path": "./src/presentation/components/product/documents/SignatureVerificationView/SignatureVerificationView.stories.tsx",
+      "import": "import { SignatureVerificationView } from './SignatureVerificationView';\nimport { signatureVerification } from '@/src/presentation/fixtures/documents';",
+      "stories": {
+        "product-signatureverificationview--valid": {
+          "id": "product-signatureverificationview--valid",
+          "name": "Valid",
+          "snippet": "const Valid = () => (\n  <SignatureVerificationView\n    code=\"K7M2Q9W4XA\"\n    verification={signatureVerification}\n  />\n);",
+          "template": [
+            "const Valid = () => (\n  <SignatureVerificationView",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"K7M2Q9W4XA\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "verification",
+              "text": "\n    verification={signatureVerification}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "verification"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Valid code: title, event, date, fingerprint of the signed PDF and only the initials."
+        },
+        "product-signatureverificationview--invalid": {
+          "id": "product-signatureverificationview--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <SignatureVerificationView code=\"ZZZZZ22222\" verification={null} />\n);",
+          "template": [
+            "const Invalid = () => (\n  <SignatureVerificationView",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": " code=\"ZZZZZ22222\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "verification",
+              "text": " verification={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "verification"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-signatureverificationview--form": {
+          "id": "product-signatureverificationview--form",
+          "name": "Form",
+          "snippet": "const Form = () => <SignatureVerificationView />;",
+          "template": [
+            "const Form = () => <SignatureVerificationView",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-signatureverificationview--unavailable": {
+          "id": "product-signatureverificationview--unavailable",
+          "name": "Unavailable",
+          "snippet": "const Unavailable = () => (\n  <SignatureVerificationView\n    code=\"K7M2Q9W4XA\"\n    verification={null}\n    unavailable\n  />\n);",
+          "template": [
+            "const Unavailable = () => (\n  <SignatureVerificationView",
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"K7M2Q9W4XA\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "verification",
+              "text": "\n    verification={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "unavailable",
+              "text": "\n    unavailable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "code",
+                "verification",
+                "unavailable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Too many lookups in one minute, or the API did not respond."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

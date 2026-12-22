@@ -1,0 +1,31 @@
+{
+  "components": {
+    "foundations-photography": {
+      "id": "foundations-photography",
+      "name": "PhotoScrimDemo",
+      "path": "./src/presentation/components/foundations/doc-blocks/Photography.stories.tsx",
+      "import": "import { PhotoScrimDemo } from './PhotoScrimDemo';",
+      "stories": {
+        "foundations-photography--text-on-a-photo": {
+          "id": "foundations-photography--text-on-a-photo",
+          "name": "Text On A Photo",
+          "snippet": "const TextOnAPhoto = () => <PhotoScrimDemo />;",
+          "template": [
+            "const TextOnAPhoto = () => <PhotoScrimDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Text on the brightest photo of the pack, over the photo scrim."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

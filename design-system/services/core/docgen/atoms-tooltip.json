@@ -1,0 +1,123 @@
+{
+  "components": {
+    "atoms-tooltip": {
+      "id": "atoms-tooltip",
+      "path": "./src/presentation/components/atoms/Tooltip/Tooltip.stories.tsx",
+      "name": "Tooltip",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tooltip",
+        "exportName": "Tooltip",
+        "filePath": "src/presentation/components/atoms/Tooltip/Tooltip.tsx",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'top'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/Tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/Tooltip/Tooltip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\""
+            },
+            "defaultValue": {
+              "summary": "'top'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

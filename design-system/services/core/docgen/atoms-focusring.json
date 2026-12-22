@@ -1,0 +1,48 @@
+{
+  "components": {
+    "atoms-focusring": {
+      "id": "atoms-focusring",
+      "path": "./src/presentation/components/atoms/FocusRing/FocusRing.stories.tsx",
+      "name": "FocusRing",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FocusRing",
+        "exportName": "FocusRing",
+        "filePath": "src/presentation/components/atoms/FocusRing/FocusRing.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/FocusRing/FocusRing.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

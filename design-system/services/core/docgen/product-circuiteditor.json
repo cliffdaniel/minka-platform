@@ -1,0 +1,93 @@
+{
+  "components": {
+    "product-circuiteditor": {
+      "id": "product-circuiteditor",
+      "path": "./src/presentation/components/product/circuits/CircuitEditor/CircuitEditor.stories.tsx",
+      "name": "CircuitEditor",
+      "description": "A circuit for its organizer (ESC-05): publication, details, stages, standings groups, the mapping\nof each stage, the points rules and a preview of the standings with every stage. Each section\nsaves on its own and the screen shows the circuit as the API returns it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CircuitEditor",
+        "exportName": "CircuitEditor",
+        "filePath": "src/presentation/components/product/circuits/CircuitEditor/CircuitEditor.tsx",
+        "props": {
+          "circuit": {
+            "name": "circuit",
+            "required": true,
+            "type": {
+              "name": "ManagedCircuit"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitEditorProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitEditor/CircuitEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitEditorProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitEditor/CircuitEditor.tsx"
+              }
+            ]
+          },
+          "brands": {
+            "name": "brands",
+            "required": false,
+            "type": {
+              "name": "readonly BrandOption[]",
+              "element": {
+                "name": "BrandOption"
+              }
+            },
+            "description": "The brands of its organizer, to choose the brand of the circuit.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitEditorProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitEditor/CircuitEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitEditorProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitEditor/CircuitEditor.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "circuit": {
+          "name": "circuit",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ManagedCircuit"
+          },
+          "table": {
+            "type": {
+              "summary": "ManagedCircuit"
+            }
+          }
+        },
+        "brands": {
+          "name": "brands",
+          "description": "The brands of its organizer, to choose the brand of the circuit.",
+          "type": {
+            "required": false,
+            "raw": "readonly BrandOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BrandOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly BrandOption[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

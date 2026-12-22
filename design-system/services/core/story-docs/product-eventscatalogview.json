@@ -1,0 +1,623 @@
+{
+  "components": {
+    "product-eventscatalogview": {
+      "id": "product-eventscatalogview",
+      "name": "EventsCatalogView",
+      "path": "./src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.stories.tsx",
+      "import": "import { EventsCatalogView } from './EventsCatalogView';\nimport { publicEvents } from '@/src/presentation/fixtures/demo';\nimport { citiesOf } from '@/src/presentation/components/product/public-site/event-filters';\nimport { catalogNow, manyEvents, manyMarathons } from '@/src/presentation/fixtures/event-catalog-data';",
+      "stories": {
+        "product-eventscatalogview--default": {
+          "id": "product-eventscatalogview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--load-more": {
+          "id": "product-eventscatalogview--load-more",
+          "name": "Load More",
+          "snippet": "const LoadMore = () => (\n  <EventsCatalogView\n    events={manyEvents}\n    cities={citiesOf(manyEvents)}\n    year={2026}\n    now={catalogNow}\n  />\n);",
+          "template": [
+            "const LoadMore = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={manyEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(manyEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Cargar más eventos» brings the next 12 in place, until every event is on screen."
+        },
+        "product-eventscatalogview--load-more-with-filters": {
+          "id": "product-eventscatalogview--load-more-with-filters",
+          "name": "Load More With Filters",
+          "snippet": "const LoadMoreWithFilters = () => (\n  <EventsCatalogView\n    events={manyMarathons}\n    cities={citiesOf(manyMarathons)}\n    year={2026}\n    now={catalogNow}\n    filters={{ discipline: 'running', query: 'maratón' }}\n  />\n);",
+          "template": [
+            "const LoadMoreWithFilters = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={manyMarathons}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(manyMarathons)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ discipline: 'running', query: 'maratón' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The next page's address keeps the search and the discipline."
+        },
+        "product-eventscatalogview--searched": {
+          "id": "product-eventscatalogview--searched",
+          "name": "Searched",
+          "snippet": "const Searched = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n    filters={{ query: 'titicaca' }}\n  />\n);",
+          "template": [
+            "const Searched = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ query: 'titicaca' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--no-results": {
+          "id": "product-eventscatalogview--no-results",
+          "name": "No Results",
+          "snippet": "const NoResults = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n    filters={{ query: 'kayak' }}\n  />\n);",
+          "template": [
+            "const NoResults = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ query: 'kayak' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--filtered-by-discipline": {
+          "id": "product-eventscatalogview--filtered-by-discipline",
+          "name": "Filtered By Discipline",
+          "snippet": "const FilteredByDiscipline = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n    filters={{ discipline: 'running' }}\n  />\n);",
+          "template": [
+            "const FilteredByDiscipline = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ discipline: 'running' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--filtered-by-city": {
+          "id": "product-eventscatalogview--filtered-by-city",
+          "name": "Filtered By City",
+          "snippet": "const FilteredByCity = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n    filters={{ city: 'Lima' }}\n  />\n);",
+          "template": [
+            "const FilteredByCity = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ city: 'Lima' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--no-events-for-discipline": {
+          "id": "product-eventscatalogview--no-events-for-discipline",
+          "name": "No Events For Discipline",
+          "snippet": "const NoEventsForDiscipline = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n    filters={{ discipline: 'fitness' }}\n  />\n);",
+          "template": [
+            "const NoEventsForDiscipline = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{ discipline: 'fitness' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "filters"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--empty": {
+          "id": "product-eventscatalogview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EventsCatalogView events={[]} cities={[]} year={2026} now={catalogNow} />\n);",
+          "template": [
+            "const Empty = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": " cities={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": " year={2026}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={catalogNow}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventscatalogview--load-failed": {
+          "id": "product-eventscatalogview--load-failed",
+          "name": "Load Failed",
+          "snippet": "const LoadFailed = () => (\n  <EventsCatalogView\n    events={[]}\n    cities={[]}\n    year={2026}\n    now={catalogNow}\n    loadFailed\n  />\n);",
+          "template": [
+            "const LoadFailed = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadFailed",
+              "text": "\n    loadFailed",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "loadFailed"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--signed-in": {
+          "id": "product-eventscatalogview--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n    signedIn\n  />\n);",
+          "template": [
+            "const SignedIn = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now",
+                "signedIn"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventscatalogview--mobile": {
+          "id": "product-eventscatalogview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <EventsCatalogView\n    events={publicEvents}\n    cities={citiesOf(publicEvents)}\n    year={2026}\n    now={catalogNow}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <EventsCatalogView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={publicEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cities",
+              "text": "\n    cities={citiesOf(publicEvents)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={catalogNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "cities",
+                "year",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

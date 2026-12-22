@@ -1,0 +1,140 @@
+{
+  "components": {
+    "molecules-toast": {
+      "id": "molecules-toast",
+      "path": "./src/presentation/components/molecules/Toast/Toast.stories.tsx",
+      "name": "Toast",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Toast",
+        "exportName": "Toast",
+        "filePath": "src/presentation/components/molecules/Toast/Toast.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"info\" | \"success\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'info'"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/presentation/components/molecules/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/presentation/components/molecules/Toast/Toast.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/presentation/components/molecules/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/presentation/components/molecules/Toast/Toast.tsx"
+              }
+            ]
+          },
+          "onDismiss": {
+            "name": "onDismiss",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "src/presentation/components/molecules/Toast/Toast.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToastProps",
+                "fileName": "src/presentation/components/molecules/Toast/Toast.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"info\" | \"success\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "info",
+              "success",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"info\" | \"success\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'info'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onDismiss": {
+          "name": "onDismiss",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

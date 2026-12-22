@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";var n,r;function i(){return(i=e((()=>{n=t(),r=({ratio:e=`16 / 9`,fit:t=`cover`,alt:r,className:i=``,style:a,...o})=>(0,n.jsx)(`img`,{alt:r,className:`ds-image ${i}`.trim(),style:{aspectRatio:e,objectFit:t,...a},...o})})))()}export{i as n,r as t};

@@ -1,0 +1,66 @@
+{
+  "components": {
+    "atoms-togglebutton": {
+      "id": "atoms-togglebutton",
+      "path": "./src/presentation/components/atoms/ToggleButton/ToggleButton.stories.tsx",
+      "name": "ToggleButton",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ToggleButton",
+        "exportName": "ToggleButton",
+        "filePath": "src/presentation/components/atoms/ToggleButton/ToggleButton.tsx",
+        "props": {
+          "pressed": {
+            "name": "pressed",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/ToggleButton/ToggleButton.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes"
+            ],
+            "count": 288
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "pressed": {
+          "name": "pressed",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

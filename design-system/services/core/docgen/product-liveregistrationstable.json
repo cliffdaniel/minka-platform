@@ -1,0 +1,124 @@
+{
+  "components": {
+    "product-liveregistrationstable": {
+      "id": "product-liveregistrationstable",
+      "path": "./src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.stories.tsx",
+      "name": "LiveRegistrationsTable",
+      "description": "The registrants table on `/panel/eventos/:id/inscritos`, fed by `registrationQueries.event`: the\npage prefetches it on the server and the table polls every 30 seconds. Here `parameters.data`\nanswers it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LiveRegistrationsTable",
+        "exportName": "LiveRegistrationsTable",
+        "filePath": "src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LiveRegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiveRegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.tsx"
+              }
+            ]
+          },
+          "eventTitle": {
+            "name": "eventTitle",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LiveRegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiveRegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.tsx"
+              }
+            ]
+          },
+          "modalities": {
+            "name": "modalities",
+            "required": true,
+            "type": {
+              "name": "readonly Pick<EventModality, \"name\" | \"id\">[]",
+              "element": {
+                "name": "Pick<EventModality, \"name\" | \"id\">"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LiveRegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LiveRegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "eventTitle": {
+          "name": "eventTitle",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "modalities": {
+          "name": "modalities",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Pick<EventModality, \"name\" | \"id\">[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Pick<EventModality, \"name\" | \"id\">"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Pick<EventModality, \"name\" | \"id\">[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

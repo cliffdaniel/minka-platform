@@ -1,0 +1,180 @@
+{
+  "components": {
+    "product-eventform": {
+      "id": "product-eventform",
+      "name": "EventFormFields",
+      "path": "./src/presentation/components/product/dashboard/EventFormFields/EventForm.stories.tsx",
+      "import": "import { EventForm } from '@/src/presentation/components/product/account/ClientForms/EventForm';\nimport { EventFormFields } from './EventFormFields';\nimport { Stack } from '@/src/presentation/components/atoms/Stack';\nimport { eventTimes, modalityDrafts } from '@/src/presentation/fixtures/demo';\nimport { brandOptions } from '@/src/presentation/fixtures/brands';",
+      "stories": {
+        "product-eventform--default": {
+          "id": "product-eventform--default",
+          "name": "Default",
+          "snippet": "const Default = () => <EventFormFields />;",
+          "template": [
+            "const Default = () => <EventFormFields",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventform--loading": {
+          "id": "product-eventform--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <EventFormFields pending />;",
+          "template": [
+            "const Loading = () => <EventFormFields",
+            {
+              "kind": "attr",
+              "arg": "pending",
+              "text": " pending",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "pending"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventform--error": {
+          "id": "product-eventform--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <EventFormFields error=\"Revisa los datos del evento y elige una fecha futura.\" />\n);",
+          "template": [
+            "const Error = () => (\n  <EventFormFields",
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error=\"Revisa los datos del evento y elige una fecha futura.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "error"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventform--populated": {
+          "id": "product-eventform--populated",
+          "name": "Populated",
+          "snippet": "const Populated = () => (\n  <EventFormFields\n    values={{\n        title: 'Backyard del Misti',\n        city: 'Arequipa',\n        location: 'Parque Selva Alegre',\n        finishLocation: 'Mirador de Carmen Alto',\n        sport: 'trail',\n        times: eventTimes,\n        modalities: modalityDrafts,\n    }}\n  />\n);",
+          "template": [
+            "const Populated = () => (\n  <EventFormFields",
+            {
+              "kind": "attr",
+              "arg": "values",
+              "text": "\n    values={{\n        title: 'Backyard del Misti',\n        city: 'Arequipa',\n        location: 'Parque Selva Alegre',\n        finishLocation: 'Mirador de Carmen Alto',\n        sport: 'trail',\n        times: eventTimes,\n        modalities: modalityDrafts,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "values"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventform--published": {
+          "id": "product-eventform--published",
+          "name": "Published",
+          "snippet": "const Published = () => <EventFormFields message=\"Evento publicado.\" />;",
+          "template": [
+            "const Published = () => <EventFormFields",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Evento publicado.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventform--add-and-remove-modality": {
+          "id": "product-eventform--add-and-remove-modality",
+          "name": "Add And Remove Modality",
+          "snippet": "const AddAndRemoveModality = () => <FullForm />;",
+          "template": [
+            "const AddAndRemoveModality = () => <FullForm />;"
+          ]
+        },
+        "product-eventform--publish-event": {
+          "id": "product-eventform--publish-event",
+          "name": "Publish Event",
+          "snippet": "const PublishEvent = () => <FullForm />;",
+          "template": [
+            "const PublishEvent = () => <FullForm />;"
+          ]
+        },
+        "product-eventform--sections-and-footer": {
+          "id": "product-eventform--sections-and-footer",
+          "name": "Sections And Footer",
+          "snippet": "const SectionsAndFooter = () => <FullForm />;",
+          "template": [
+            "const SectionsAndFooter = () => <FullForm />;"
+          ]
+        },
+        "product-eventform--with-brands": {
+          "id": "product-eventform--with-brands",
+          "name": "With Brands",
+          "snippet": "const WithBrands = () => <EventFormFields brands={brandOptions} />;",
+          "template": [
+            "const WithBrands = () => <EventFormFields",
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": " brands={brandOptions}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brands"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "An organizer with brands chooses the brand of the event; a hidden brand says so."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

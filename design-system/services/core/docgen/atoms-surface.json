@@ -1,0 +1,230 @@
+{
+  "components": {
+    "atoms-surface": {
+      "id": "atoms-surface",
+      "path": "./src/presentation/components/atoms/Surface/Surface.stories.tsx",
+      "name": "Surface",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Surface",
+        "exportName": "Surface",
+        "filePath": "src/presentation/components/atoms/Surface/Surface.tsx",
+        "props": {
+          "elevation": {
+            "name": "elevation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outlined\" | \"raised\" | \"flat\"",
+              "value": [
+                {
+                  "value": "\"outlined\""
+                },
+                {
+                  "value": "\"raised\""
+                },
+                {
+                  "value": "\"flat\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'outlined'"
+            },
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/presentation/components/atoms/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/presentation/components/atoms/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "10"
+                },
+                {
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "4"
+            },
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/presentation/components/atoms/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/presentation/components/atoms/Surface/Surface.tsx"
+              }
+            ]
+          },
+          "radius": {
+            "name": "radius",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"compact\" | \"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Design System v1 radii (`compact` for small pieces).",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "SurfaceProps",
+              "fileName": "src/presentation/components/atoms/Surface/Surface.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SurfaceProps",
+                "fileName": "src/presentation/components/atoms/Surface/Surface.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "elevation": {
+          "name": "elevation",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"outlined\" | \"raised\" | \"flat\"",
+            "name": "enum",
+            "value": [
+              "outlined",
+              "raised",
+              "flat"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outlined\" | \"raised\" | \"flat\""
+            },
+            "defaultValue": {
+              "summary": "'outlined'"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "radius": {
+          "name": "radius",
+          "description": "Design System v1 radii (`compact` for small pieces).",
+          "type": {
+            "required": false,
+            "raw": "\"compact\" | \"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "compact",
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"compact\" | \"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

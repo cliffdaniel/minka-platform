@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-radius--docs": {
+      "id": "foundations-radius--docs",
+      "name": "foundations-radius--docs",
+      "docs": {
+        "foundations-radius--docs": {
+          "id": "foundations-radius--docs",
+          "name": "Docs",
+          "path": "./src/presentation/components/foundations/Radius.mdx",
+          "title": "Foundations/Radius",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\n\nimport { RetiredTokens } from './doc-blocks/RetiredTokens';\nimport { TokenTable } from './doc-blocks/TokenTable';\nimport { tokensOf } from './doc-blocks/token-data';\n\n<Meta title=\"Foundations/Radius\" />\n\n# Radius\n\nCorners are soft and generous, and they grow with the size of the element: small controls get the small radii, cards and bands the large ones. Every radius is a token named after its size in px (`radius.14`, `radius.24`), plus `radius.pill` for fully rounded ends.\n\n<TokenTable\n    caption=\"Corner radii\"\n    tokens={tokensOf('radius')}\n    preview=\"radius\"\n    notes={{\n        10: 'Checkboxes, small tags and menu items.',\n        14: 'Fields, filters and small buttons.',\n        18: 'Popovers, menus and small cards.',\n        24: 'Cards and panels.',\n        28: 'Large cards and dialogs.',\n        32: 'Bands and hero panels.',\n        40: 'The largest blocks: hero tickets and feature bands.',\n    }}\n/>\n\n## How to choose\n\n- **Pill** for buttons, chips, status pills, the search box and segmented controls.\n- **Nested corners shrink.** An element inside a rounded container uses a smaller radius than its container (roughly the container's radius minus the padding between them), so the two curves stay parallel.\n- **Photos follow their card.** A photo at the top of a card takes the card's radius on its top corners only.\n- Never round only one corner of a card, and never mix radii between cards of the same grid.\n\n<RetiredTokens groups={['radius']} />\n",
+          "summary": "# Radius Corners are soft and generous, and they grow with the size of the element: small ..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-platformmetricspanel": {
+      "id": "product-platformmetricspanel",
+      "path": "./src/presentation/components/product/dashboard/PlatformMetricsPanel/PlatformMetricsPanel.stories.tsx",
+      "name": "PlatformMetricsPanel",
+      "description": "Platform totals for the super administrator: read-only and figures only (no data about\nregistered athletes). The ranking shows the events with the most registered athletes.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PlatformMetricsPanel",
+        "exportName": "PlatformMetricsPanel",
+        "filePath": "src/presentation/components/product/dashboard/PlatformMetricsPanel/PlatformMetricsPanel.tsx",
+        "props": {
+          "metrics": {
+            "name": "metrics",
+            "required": true,
+            "type": {
+              "name": "PlatformMetrics"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/dashboard/PlatformMetricsPanel/PlatformMetricsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "metrics": {
+          "name": "metrics",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PlatformMetrics"
+          },
+          "table": {
+            "type": {
+              "summary": "PlatformMetrics"
+            }
+          }
+        }
+      }
+    }
+  }
+}

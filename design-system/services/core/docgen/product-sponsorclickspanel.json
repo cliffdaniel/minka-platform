@@ -1,0 +1,77 @@
+{
+  "components": {
+    "product-sponsorclickspanel": {
+      "id": "product-sponsorclickspanel",
+      "path": "./src/presentation/components/product/sponsors/SponsorClicksPanel/SponsorClicksPanel.stories.tsx",
+      "name": "SponsorClicksPanel",
+      "description": "«Clics por auspiciador» in the event metrics: counts per sponsor, nothing about who clicked.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SponsorClicksPanel",
+        "exportName": "SponsorClicksPanel",
+        "filePath": "src/presentation/components/product/sponsors/SponsorClicksPanel/SponsorClicksPanel.tsx",
+        "props": {
+          "clicks": {
+            "name": "clicks",
+            "required": true,
+            "type": {
+              "name": "SponsorClicks"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/sponsors/SponsorClicksPanel/SponsorClicksPanel.tsx"
+              }
+            ]
+          },
+          "eventTitle": {
+            "name": "eventTitle",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/sponsors/SponsorClicksPanel/SponsorClicksPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "clicks": {
+          "name": "clicks",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SponsorClicks"
+          },
+          "table": {
+            "type": {
+              "summary": "SponsorClicks"
+            }
+          }
+        },
+        "eventTitle": {
+          "name": "eventTitle",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

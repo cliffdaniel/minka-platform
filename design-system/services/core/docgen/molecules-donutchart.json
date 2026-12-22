@@ -1,0 +1,378 @@
+{
+  "components": {
+    "molecules-donutchart": {
+      "id": "molecules-donutchart",
+      "path": "./src/presentation/components/molecules/DonutChart/DonutChart.stories.tsx",
+      "name": "DonutChart",
+      "description": "Donut with a legend (color, label, value and percentage) and its equivalent table.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DonutChart",
+        "exportName": "DonutChart",
+        "filePath": "src/presentation/components/molecules/DonutChart/DonutChart.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly ChartDatum[]",
+              "element": {
+                "name": "ChartDatum"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "centerValue": {
+            "name": "centerValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Large text in the center, for example the total.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "centerLabel": {
+            "name": "centerLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "160"
+            },
+            "parent": {
+              "name": "DonutChartProps",
+              "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DonutChartProps",
+                "fileName": "src/presentation/components/molecules/DonutChart/DonutChart.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ready\" | \"loading\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"ready\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "With `status=\"error\"`, shows «Reintentar».",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "errorTitle": {
+            "name": "errorTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly ChartDatum[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartDatum"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ChartDatum[]"
+            }
+          }
+        },
+        "centerValue": {
+          "name": "centerValue",
+          "description": "Large text in the center, for example the total.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "centerLabel": {
+          "name": "centerLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "160"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"ready\" | \"loading\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "ready",
+              "loading",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ready\" | \"loading\" | \"error\""
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "With `status=\"error\"`, shows «Reintentar».",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "errorTitle": {
+          "name": "errorTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

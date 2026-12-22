@@ -1,0 +1,183 @@
+{
+  "components": {
+    "product-circuitstandings": {
+      "id": "product-circuitstandings",
+      "path": "./src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.stories.tsx",
+      "name": "CircuitStandings",
+      "description": "The standings of a circuit, one table per group: position, name, club, points per stage (the ones\nthat do not count are struck through), total and stages counted. Minors and people not in Runkay\ncome from the API with initials and without club.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CircuitStandings",
+        "exportName": "CircuitStandings",
+        "filePath": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx",
+        "props": {
+          "circuitName": {
+            "name": "circuitName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitStandingsProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitStandingsProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+              }
+            ]
+          },
+          "standings": {
+            "name": "standings",
+            "required": true,
+            "type": {
+              "name": "readonly CircuitGroupStandings[]",
+              "element": {
+                "name": "CircuitGroupStandings"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitStandingsProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitStandingsProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+              }
+            ]
+          },
+          "stages": {
+            "name": "stages",
+            "required": true,
+            "type": {
+              "name": "readonly Pick<CircuitStage, \"number\" | \"stageId\" | \"final\">[]",
+              "element": {
+                "name": "Pick<CircuitStage, \"number\" | \"stageId\" | \"final\">"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitStandingsProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitStandingsProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+              }
+            ]
+          },
+          "groupHeading": {
+            "name": "groupHeading",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h3\" | \"h4\"",
+              "value": [
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                }
+              ]
+            },
+            "description": "Heading level of each group title: `h3` under a level-2 title (the page's «Clasificación» or a\npanel's title), `h4` one level deeper.",
+            "defaultValue": {
+              "value": "'h3'"
+            },
+            "parent": {
+              "name": "CircuitStandingsProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitStandingsProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "circuitName": {
+          "name": "circuitName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "standings": {
+          "name": "standings",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly CircuitGroupStandings[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CircuitGroupStandings"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly CircuitGroupStandings[]"
+            }
+          }
+        },
+        "stages": {
+          "name": "stages",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Pick<CircuitStage, \"number\" | \"stageId\" | \"final\">[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Pick<CircuitStage, \"number\" | \"stageId\" | \"final\">"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Pick<CircuitStage, \"number\" | \"stageId\" | \"final\">[]"
+            }
+          }
+        },
+        "groupHeading": {
+          "name": "groupHeading",
+          "description": "Heading level of each group title: `h3` under a level-2 title (the page's «Clasificación» or a\npanel's title), `h4` one level deeper.",
+          "type": {
+            "required": false,
+            "raw": "\"h3\" | \"h4\"",
+            "name": "enum",
+            "value": [
+              "h3",
+              "h4"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h3\" | \"h4\""
+            },
+            "defaultValue": {
+              "summary": "'h3'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

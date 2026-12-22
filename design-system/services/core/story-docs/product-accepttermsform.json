@@ -1,0 +1,57 @@
+{
+  "components": {
+    "product-accepttermsform": {
+      "id": "product-accepttermsform",
+      "name": "AcceptTermsForm",
+      "path": "./src/presentation/components/product/legal/AcceptTermsForm/AcceptTermsForm.stories.tsx",
+      "import": "import { AcceptTermsForm } from './AcceptTermsForm';",
+      "stories": {
+        "product-accepttermsform--first-time": {
+          "id": "product-accepttermsform--first-time",
+          "name": "First Time",
+          "snippet": "const FirstTime = () => <AcceptTermsForm />;",
+          "template": [
+            "const FirstTime = () => <AcceptTermsForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Account created with a social network: the user never accepted the texts."
+        },
+        "product-accepttermsform--renewal": {
+          "id": "product-accepttermsform--renewal",
+          "name": "Renewal",
+          "snippet": "const Renewal = () => <AcceptTermsForm renewal />;",
+          "template": [
+            "const Renewal = () => <AcceptTermsForm",
+            {
+              "kind": "attr",
+              "arg": "renewal",
+              "text": " renewal",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "renewal"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The user had already accepted an earlier version."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

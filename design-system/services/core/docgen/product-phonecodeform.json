@@ -1,0 +1,249 @@
+{
+  "components": {
+    "product-phonecodeform": {
+      "id": "product-phonecodeform",
+      "path": "./src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.stories.tsx",
+      "name": "PhoneCodeForm",
+      "description": "Fixture: `000000` is a wrong code, `111111` an expired one; a number ending in 000 has hit the\nhourly limit.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhoneCodeForm",
+        "exportName": "PhoneCodeForm",
+        "filePath": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx",
+        "props": {
+          "purpose": {
+            "name": "purpose",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"sign_in\" | \"link\"",
+              "value": [
+                {
+                  "value": "\"sign_in\""
+                },
+                {
+                  "value": "\"link\""
+                }
+              ]
+            },
+            "description": "`sign_in`: sign in or sign up. `link`: link the phone number to the session's account\n(«Mi cuenta»).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneCodeFormProps",
+              "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhoneCodeFormProps",
+                "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+              }
+            ]
+          },
+          "channels": {
+            "name": "channels",
+            "required": true,
+            "type": {
+              "name": "readonly (\"whatsapp\" | \"sms\")[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"sms\" | \"whatsapp\"",
+                "value": [
+                  {
+                    "value": "\"sms\""
+                  },
+                  {
+                    "value": "\"whatsapp\""
+                  }
+                ]
+              }
+            },
+            "description": "The channels the API can use. Empty: not possible yet (no provider configured).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneCodeFormProps",
+              "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhoneCodeFormProps",
+                "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+              }
+            ]
+          },
+          "returnTo": {
+            "name": "returnTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "When signing in: where to return (for example, the registration for an event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneCodeFormProps",
+              "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhoneCodeFormProps",
+                "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+              }
+            ]
+          },
+          "backHref": {
+            "name": "backHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "When signing in: «Volver a otras opciones».",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneCodeFormProps",
+              "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhoneCodeFormProps",
+                "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "In «Mi cuenta»: «Cancelar».",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneCodeFormProps",
+              "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhoneCodeFormProps",
+                "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+              }
+            ]
+          },
+          "onLinked": {
+            "name": "onLinked",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "In «Mi cuenta»: when the phone number has been linked.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneCodeFormProps",
+              "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhoneCodeFormProps",
+                "fileName": "src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "purpose": {
+          "name": "purpose",
+          "description": "`sign_in`: sign in or sign up. `link`: link the phone number to the session's account\n(«Mi cuenta»).",
+          "type": {
+            "required": true,
+            "raw": "\"sign_in\" | \"link\"",
+            "name": "enum",
+            "value": [
+              "sign_in",
+              "link"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sign_in\" | \"link\""
+            }
+          }
+        },
+        "channels": {
+          "name": "channels",
+          "description": "The channels the API can use. Empty: not possible yet (no provider configured).",
+          "type": {
+            "required": true,
+            "raw": "readonly (\"whatsapp\" | \"sms\")[]",
+            "name": "array",
+            "value": {
+              "raw": "\"sms\" | \"whatsapp\"",
+              "name": "enum",
+              "value": [
+                "sms",
+                "whatsapp"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly (\"whatsapp\" | \"sms\")[]"
+            }
+          }
+        },
+        "returnTo": {
+          "name": "returnTo",
+          "description": "When signing in: where to return (for example, the registration for an event).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "backHref": {
+          "name": "backHref",
+          "description": "When signing in: «Volver a otras opciones».",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "In «Mi cuenta»: «Cancelar».",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onLinked": {
+          "name": "onLinked",
+          "description": "In «Mi cuenta»: when the phone number has been linked.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

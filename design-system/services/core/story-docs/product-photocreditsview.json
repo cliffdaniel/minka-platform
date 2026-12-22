@@ -1,0 +1,91 @@
+{
+  "components": {
+    "product-photocreditsview": {
+      "id": "product-photocreditsview",
+      "name": "PhotoCreditsView",
+      "path": "./src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.stories.tsx",
+      "import": "import { PhotoCreditsView } from './PhotoCreditsView';\nimport { storyLibrary } from '@/src/presentation/components/molecules/CreditedPhoto/fixtures/story-photos';",
+      "stories": {
+        "product-photocreditsview--site-photo-pack": {
+          "id": "product-photocreditsview--site-photo-pack",
+          "name": "Site Photo Pack",
+          "snippet": "const SitePhotoPack = () => (\n  <PhotoCreditsView year={2026} sitePhotos={storyLibrary.photos} photos={[]} />\n);",
+          "template": [
+            "const SitePhotoPack = () => (\n  <PhotoCreditsView",
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": " year={2026}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sitePhotos",
+              "text": " sitePhotos={storyLibrary.photos}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": " photos={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "year",
+                "sitePhotos",
+                "photos"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-photocreditsview--nothing-published-yet": {
+          "id": "product-photocreditsview--nothing-published-yet",
+          "name": "Nothing Published Yet",
+          "snippet": "const NothingPublishedYet = () => (\n  <PhotoCreditsView year={2026} sitePhotos={[]} photos={[]} />\n);",
+          "template": [
+            "const NothingPublishedYet = () => (\n  <PhotoCreditsView",
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": " year={2026}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sitePhotos",
+              "text": " sitePhotos={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": " photos={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "year",
+                "sitePhotos",
+                "photos"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

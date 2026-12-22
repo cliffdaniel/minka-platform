@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{l as t,u as n}from"./iframe-DAaGlq5u.js";var r,i;function a(){return(a=e((()=>{t(),r=(e,t=!1)=>n.login({signUp:t,returnTo:e}),i=({registering:e=!1,returnTo:t,phone:r=!1})=>n.login({signUp:e,returnTo:t,phone:r})})))()}export{a as n,r,i as t};

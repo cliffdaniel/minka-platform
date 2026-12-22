@@ -1,0 +1,258 @@
+{
+  "components": {
+    "templates-dashboardlayout": {
+      "id": "templates-dashboardlayout",
+      "path": "./src/presentation/components/templates/DashboardLayout/DashboardLayout.stories.tsx",
+      "name": "Demo",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DashboardLayout",
+        "exportName": "DashboardLayout",
+        "filePath": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx",
+        "props": {
+          "sidebar": {
+            "name": "sidebar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Side navigation (for example `Sidebar`). Hidden on mobile.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardLayoutProps",
+              "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardLayoutProps",
+                "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+              }
+            ]
+          },
+          "topbar": {
+            "name": "topbar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Top bar (for example `Navbar`). It stays fixed while scrolling.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardLayoutProps",
+              "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardLayoutProps",
+                "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+              }
+            ]
+          },
+          "tabbar": {
+            "name": "tabbar",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Destinations on mobile (for example `TabBar`). Only visible on small screens.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardLayoutProps",
+              "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardLayoutProps",
+                "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+              }
+            ]
+          },
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The screen header (for example `PageHeader`), at the start of the content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardLayoutProps",
+              "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardLayoutProps",
+                "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+              }
+            ]
+          },
+          "contentId": {
+            "name": "contentId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'contenido'"
+            },
+            "parent": {
+              "name": "DashboardLayoutProps",
+              "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardLayoutProps",
+                "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+              }
+            ]
+          },
+          "skipLabel": {
+            "name": "skipLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Ir al contenido'"
+            },
+            "parent": {
+              "name": "DashboardLayoutProps",
+              "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardLayoutProps",
+                "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardLayoutProps",
+              "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardLayoutProps",
+                "fileName": "src/presentation/components/templates/DashboardLayout/DashboardLayout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "sidebar": {
+          "name": "sidebar",
+          "description": "Side navigation (for example `Sidebar`). Hidden on mobile.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "topbar": {
+          "name": "topbar",
+          "description": "Top bar (for example `Navbar`). It stays fixed while scrolling.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tabbar": {
+          "name": "tabbar",
+          "description": "Destinations on mobile (for example `TabBar`). Only visible on small screens.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "The screen header (for example `PageHeader`), at the start of the content.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "contentId": {
+          "name": "contentId",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'contenido'"
+            }
+          }
+        },
+        "skipLabel": {
+          "name": "skipLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Ir al contenido'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

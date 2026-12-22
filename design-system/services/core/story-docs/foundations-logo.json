@@ -1,0 +1,173 @@
+{
+  "components": {
+    "foundations-logo": {
+      "id": "foundations-logo",
+      "name": "Logo",
+      "path": "./src/presentation/components/foundations/Logo/Logo.stories.tsx",
+      "import": "import { BrandMark } from '@/src/presentation/components/foundations/BrandMark';\nimport { Logo } from './Logo';",
+      "stories": {
+        "foundations-logo--full": {
+          "id": "foundations-logo--full",
+          "name": "Full",
+          "snippet": "const Full = () => <Logo />;",
+          "template": [
+            "const Full = () => <Logo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "foundations-logo--mark": {
+          "id": "foundations-logo--mark",
+          "name": "Mark",
+          "snippet": "const Mark = () => <Logo variant=\"mark\" />;",
+          "template": [
+            "const Mark = () => <Logo",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"mark\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "foundations-logo--large": {
+          "id": "foundations-logo--large",
+          "name": "Large",
+          "snippet": "const Large = () => <Logo size={56} />;",
+          "template": [
+            "const Large = () => <Logo",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={56}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "foundations-logo--on-dark": {
+          "id": "foundations-logo--on-dark",
+          "name": "On Dark",
+          "snippet": "const OnDark = () => <Logo surface=\"dark\" size={40} />;",
+          "template": [
+            "const OnDark = () => <Logo",
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": " surface=\"dark\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={40}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "surface",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Cream R and wordmark on the ink background."
+        },
+        "foundations-logo--on-brand": {
+          "id": "foundations-logo--on-brand",
+          "name": "On Brand",
+          "snippet": "const OnBrand = () => <Logo surface=\"brand\" size={40} />;",
+          "template": [
+            "const OnBrand = () => <Logo",
+            {
+              "kind": "attr",
+              "arg": "surface",
+              "text": " surface=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={40}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "surface",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Lime R and cream wordmark on the brand green."
+        },
+        "foundations-logo--app-icon": {
+          "id": "foundations-logo--app-icon",
+          "name": "App Icon",
+          "snippet": "const AppIcon = () => (\n    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--runkay-space-4)' }}>\n        {[32, 64, 128].map((size) => (\n            <BrandMark key={size} size={size} paint={brandIconPaint} />\n        ))}\n    </div>\n);",
+          "template": [
+            "const AppIcon = () => (\n    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--runkay-space-4)' }}>\n        {[32, 64, 128].map((size) => (\n            <BrandMark key={size} size={size} paint={brandIconPaint} />\n        ))}\n    </div>\n);"
+          ],
+          "description": "The app icon as the favicon, PWA and launcher icons draw it: ink R on a lime tile."
+        },
+        "foundations-logo--clear-space": {
+          "id": "foundations-logo--clear-space",
+          "name": "Clear Space",
+          "snippet": "const ClearSpace = ({ size = 48, ...args }) => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--runkay-space-8)' }}>\n        {(['full', 'mark'] as const).map((variant) => (\n            <span\n                key={variant}\n                style={{\n                    display: 'inline-flex',\n                    padding: size * CLEAR_SPACE,\n                    outline: 'var(--runkay-border-hairline) dashed var(--runkay-color-green)',\n                    background: 'var(--runkay-color-brand-soft)',\n                }}\n            >\n                <Logo {...args} size={size} variant={variant} />\n            </span>\n        ))}\n    </div>\n);",
+          "template": [
+            "const ClearSpace = ({ size = 48, ...args }) => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--runkay-space-8)' }}>\n        {(['full', 'mark'] as const).map((variant) => (\n            <span\n                key={variant}\n                style={{\n                    display: 'inline-flex',\n                    padding: size * CLEAR_SPACE,\n                    outline: 'var(--runkay-border-hairline) dashed var(--runkay-color-green)',\n                    background: 'var(--runkay-color-brand-soft)',\n                }}\n            >\n                <Logo {...args} size={size} variant={variant} />\n            </span>\n        ))}\n    </div>\n);"
+          ],
+          "description": "The clear space (dashed): a quarter of the mark's side free on every side; nothing enters it."
+        },
+        "foundations-logo--minimum-sizes": {
+          "id": "foundations-logo--minimum-sizes",
+          "name": "Minimum Sizes",
+          "snippet": "const MinimumSizes = () => (\n    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--runkay-space-8)' }}>\n        <Logo variant=\"mark\" size={16} />\n        <Logo size={24} />\n    </div>\n);",
+          "template": [
+            "const MinimumSizes = () => (\n    <div style={{ display: 'flex', alignItems: 'end', gap: 'var(--runkay-space-8)' }}>\n        <Logo variant=\"mark\" size={16} />\n        <Logo size={24} />\n    </div>\n);"
+          ],
+          "description": "The smallest sizes: 16 for the mark alone (the favicon), 24 with the wordmark."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

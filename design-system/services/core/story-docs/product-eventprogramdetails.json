@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-eventprogramdetails": {
+      "id": "product-eventprogramdetails",
+      "name": "EventProgramDetails",
+      "path": "./src/presentation/components/product/dashboard/EventProgramDetails/EventProgramDetails.stories.tsx",
+      "import": "import { EventProgramDetails } from './EventProgramDetails';\nimport { shortEvent, backyard } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-eventprogramdetails--single-day": {
+          "id": "product-eventprogramdetails--single-day",
+          "name": "Single Day",
+          "snippet": "const SingleDay = () => <EventProgramDetails event={shortEvent} />;",
+          "template": [
+            "const SingleDay = () => <EventProgramDetails",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": " event={shortEvent}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventprogramdetails--multi-day": {
+          "id": "product-eventprogramdetails--multi-day",
+          "name": "Multi Day",
+          "snippet": "const MultiDay = () => <EventProgramDetails event={backyard} />;",
+          "template": [
+            "const MultiDay = () => <EventProgramDetails",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": " event={backyard}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventprogramdetails--expand-modalities": {
+          "id": "product-eventprogramdetails--expand-modalities",
+          "name": "Expand Modalities",
+          "snippet": "const ExpandModalities = () => <EventProgramDetails event={backyard} />;",
+          "template": [
+            "const ExpandModalities = () => <EventProgramDetails",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": " event={backyard}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

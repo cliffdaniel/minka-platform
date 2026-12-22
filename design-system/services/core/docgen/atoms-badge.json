@@ -1,0 +1,155 @@
+{
+  "components": {
+    "atoms-badge": {
+      "id": "atoms-badge",
+      "path": "./src/presentation/components/atoms/Badge/Badge.stories.tsx",
+      "name": "Badge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/presentation/components/atoms/Badge/Badge.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/presentation/components/atoms/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/presentation/components/atoms/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'sm'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/presentation/components/atoms/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/presentation/components/atoms/Badge/Badge.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "brand",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\""
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\""
+            },
+            "defaultValue": {
+              "summary": "'sm'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

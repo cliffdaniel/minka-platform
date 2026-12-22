@@ -1,0 +1,231 @@
+{
+  "components": {
+    "molecules-creditedphoto": {
+      "id": "molecules-creditedphoto",
+      "name": "CreditedPhoto",
+      "path": "./src/presentation/components/molecules/CreditedPhoto/CreditedPhoto.stories.tsx",
+      "import": "import { CreditedPhoto } from './CreditedPhoto';\nimport { brightPhoto, darkPhoto } from './fixtures/story-photos';",
+      "stories": {
+        "molecules-creditedphoto--on-the-brightest-photo": {
+          "id": "molecules-creditedphoto--on-the-brightest-photo",
+          "name": "On The Brightest Photo",
+          "snippet": "const OnTheBrightestPhoto = () => (\n  <CreditedPhoto\n    photo={brightPhoto}\n    sizes=\"(min-width: 640px) 400px, 100vw\"\n    ratio=\"16 / 10\"\n  />\n);",
+          "template": [
+            "const OnTheBrightestPhoto = () => (\n  <CreditedPhoto",
+            {
+              "kind": "attr",
+              "arg": "photo",
+              "text": "\n    photo={brightPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sizes",
+              "text": "\n    sizes=\"(min-width: 640px) 400px, 100vw\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "ratio",
+              "text": "\n    ratio=\"16 / 10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "photo",
+                "sizes",
+                "ratio"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The credit over the brightest photo of the pack: solid ink, at least 4.5:1 (WCAG AA)."
+        },
+        "molecules-creditedphoto--referential": {
+          "id": "molecules-creditedphoto--referential",
+          "name": "Referential",
+          "snippet": "const Referential = () => (\n  <CreditedPhoto\n    photo={darkPhoto}\n    sizes=\"(min-width: 640px) 400px, 100vw\"\n    ratio=\"16 / 10\"\n    referential\n  />\n);",
+          "template": [
+            "const Referential = () => (\n  <CreditedPhoto",
+            {
+              "kind": "attr",
+              "arg": "photo",
+              "text": "\n    photo={darkPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sizes",
+              "text": "\n    sizes=\"(min-width: 640px) 400px, 100vw\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "ratio",
+              "text": "\n    ratio=\"16 / 10\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "referential",
+              "text": "\n    referential",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "photo",
+                "sizes",
+                "ratio",
+                "referential"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-creditedphoto--caption-under-the-photo": {
+          "id": "molecules-creditedphoto--caption-under-the-photo",
+          "name": "Caption Under The Photo",
+          "snippet": "const CaptionUnderThePhoto = () => (\n  <CreditedPhoto\n    photo={brightPhoto}\n    sizes=\"(min-width: 640px) 400px, 100vw\"\n    ratio=\"3 / 2\"\n    credit=\"caption\"\n  />\n);",
+          "template": [
+            "const CaptionUnderThePhoto = () => (\n  <CreditedPhoto",
+            {
+              "kind": "attr",
+              "arg": "photo",
+              "text": "\n    photo={brightPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sizes",
+              "text": "\n    sizes=\"(min-width: 640px) 400px, 100vw\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "ratio",
+              "text": "\n    ratio=\"3 / 2\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "credit",
+              "text": "\n    credit=\"caption\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "photo",
+                "sizes",
+                "ratio",
+                "credit"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-creditedphoto--portrait-card": {
+          "id": "molecules-creditedphoto--portrait-card",
+          "name": "Portrait Card",
+          "snippet": "const PortraitCard = () => (\n  <CreditedPhoto photo={brightPhoto} sizes=\"280px\" ratio=\"4 / 5\" />\n);",
+          "template": [
+            "const PortraitCard = () => (\n  <CreditedPhoto",
+            {
+              "kind": "attr",
+              "arg": "photo",
+              "text": " photo={brightPhoto}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sizes",
+              "text": " sizes=\"280px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ratio",
+              "text": " ratio=\"4 / 5\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "photo",
+                "sizes",
+                "ratio"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-creditedphoto--fills-its-frame": {
+          "id": "molecules-creditedphoto--fills-its-frame",
+          "name": "Fills Its Frame",
+          "snippet": "const FillsItsFrame = () => (\n  <CreditedPhoto photo={brightPhoto} sizes=\"100vw\" ratio={undefined} priority />\n);",
+          "template": [
+            "const FillsItsFrame = () => (\n  <CreditedPhoto",
+            {
+              "kind": "attr",
+              "arg": "photo",
+              "text": " photo={brightPhoto}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sizes",
+              "text": " sizes=\"100vw\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "ratio",
+              "text": " ratio={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "priority",
+              "text": " priority",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "photo",
+                "sizes",
+                "ratio",
+                "priority"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Filling a hero: the page's LCP image, loaded first."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

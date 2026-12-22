@@ -1,0 +1,89 @@
+{
+  "components": {
+    "atoms-disciplinebadge": {
+      "id": "atoms-disciplinebadge",
+      "path": "./src/presentation/components/atoms/DisciplineBadge/DisciplineBadge.stories.tsx",
+      "name": "DisciplineBadge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisciplineBadge",
+        "exportName": "DisciplineBadge",
+        "filePath": "src/presentation/components/atoms/DisciplineBadge/DisciplineBadge.tsx",
+        "props": {
+          "discipline": {
+            "name": "discipline",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+              "value": [
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"triathlon\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/DisciplineBadge/DisciplineBadge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "discipline": {
+          "name": "discipline",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+            "name": "enum",
+            "value": [
+              "athletics",
+              "cycling",
+              "duathlon",
+              "fitness",
+              "other",
+              "running",
+              "swimming",
+              "trail",
+              "triathlon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

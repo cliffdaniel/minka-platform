@@ -1,0 +1,279 @@
+{
+  "components": {
+    "molecules-pagination": {
+      "id": "molecules-pagination",
+      "name": "Pagination",
+      "path": "./src/presentation/components/molecules/Pagination/Pagination.stories.tsx",
+      "import": "import { Pagination } from './Pagination';\nimport { publicQuery } from '@/src/presentation/public-query';",
+      "stories": {
+        "molecules-pagination--default": {
+          "id": "molecules-pagination--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo\n  page={5}\n  pageCount={12}\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={5}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={12}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-pagination--first-page": {
+          "id": "molecules-pagination--first-page",
+          "name": "First Page",
+          "snippet": "const FirstPage = () => <Demo\n  page={1}\n  pageCount={12}\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const FirstPage = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={1}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={12}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-pagination--last-page": {
+          "id": "molecules-pagination--last-page",
+          "name": "Last Page",
+          "snippet": "const LastPage = () => <Demo\n  page={12}\n  pageCount={12}\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const LastPage = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={12}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={12}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-pagination--few-pages": {
+          "id": "molecules-pagination--few-pages",
+          "name": "Few Pages",
+          "snippet": "const FewPages = () => <Demo\n  page={1}\n  pageCount={3}\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const FewPages = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={1}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={3}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-pagination--navigate": {
+          "id": "molecules-pagination--navigate",
+          "name": "Navigate",
+          "snippet": "const Navigate = () => <Demo\n  page={5}\n  pageCount={12}\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const Navigate = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={5}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={12}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-pagination--with-page-size": {
+          "id": "molecules-pagination--with-page-size",
+          "name": "With Page Size",
+          "snippet": "const WithPageSize = () => <SizedDemo total={47} />;",
+          "template": [
+            "const WithPageSize = () => <SizedDemo total={47} />;"
+          ]
+        },
+        "molecules-pagination--with-page-size-on-mobile": {
+          "id": "molecules-pagination--with-page-size-on-mobile",
+          "name": "With Page Size On Mobile",
+          "snippet": "const WithPageSizeOnMobile = () => <SizedDemo total={47} />;",
+          "template": [
+            "const WithPageSizeOnMobile = () => <SizedDemo total={47} />;"
+          ]
+        },
+        "molecules-pagination--single-page": {
+          "id": "molecules-pagination--single-page",
+          "name": "Single Page",
+          "snippet": "const SinglePage = () => <SizedDemo total={4} />;",
+          "template": [
+            "const SinglePage = () => <SizedDemo total={4} />;"
+          ]
+        },
+        "molecules-pagination--as-links": {
+          "id": "molecules-pagination--as-links",
+          "name": "As Links",
+          "snippet": "const AsLinks = () => <Pagination\n  page={2}\n  pageCount={4}\n  onChange={() => undefined}\n  hrefTemplate={`?${publicQuery.page}={page}`}\n/>;",
+          "template": [
+            "const AsLinks = () => <Pagination",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={2}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={4}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hrefTemplate",
+              "text": "\n  hrefTemplate={`?${publicQuery.page}={page}`}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "onChange",
+                "hrefTemplate"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "description": "With links: works without JavaScript. The first page has no «anterior» and the last page has no\n«siguiente»."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,60 @@
+{
+  "components": {
+    "product-passportpodiumspanel": {
+      "id": "product-passportpodiumspanel",
+      "path": "./src/presentation/components/product/podiums/PassportPodiumsPanel/PassportPodiumsPanel.stories.tsx",
+      "name": "PassportPodiumsPanel",
+      "description": "«Podios» in the public passport: every podium the athlete reached.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PassportPodiumsPanel",
+        "exportName": "PassportPodiumsPanel",
+        "filePath": "src/presentation/components/product/podiums/PassportPodiumsPanel/PassportPodiumsPanel.tsx",
+        "props": {
+          "podiums": {
+            "name": "podiums",
+            "required": true,
+            "type": {
+              "name": "readonly PassportPodium[]",
+              "element": {
+                "name": "PassportPodium"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PassportPodiumsPanelProps",
+              "fileName": "src/presentation/components/product/podiums/PassportPodiumsPanel/PassportPodiumsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PassportPodiumsPanelProps",
+                "fileName": "src/presentation/components/product/podiums/PassportPodiumsPanel/PassportPodiumsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "podiums": {
+          "name": "podiums",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly PassportPodium[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PassportPodium"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PassportPodium[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

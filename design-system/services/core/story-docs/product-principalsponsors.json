@@ -1,0 +1,63 @@
+{
+  "components": {
+    "product-principalsponsors": {
+      "id": "product-principalsponsors",
+      "name": "PrincipalSponsors",
+      "path": "./src/presentation/components/product/sponsors/PrincipalSponsors/PrincipalSponsors.stories.tsx",
+      "import": "import { PrincipalSponsors } from './PrincipalSponsors';\nimport { publicSponsors } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-principalsponsors--only-principal": {
+          "id": "product-principalsponsors--only-principal",
+          "name": "Only Principal",
+          "snippet": "const OnlyPrincipal = () => <PrincipalSponsors sponsors={publicSponsors} />;",
+          "template": [
+            "const OnlyPrincipal = () => <PrincipalSponsors",
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": " sponsors={publicSponsors}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sponsors"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-principalsponsors--mobile": {
+          "id": "product-principalsponsors--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <PrincipalSponsors sponsors={publicSponsors} />;",
+          "template": [
+            "const Mobile = () => <PrincipalSponsors",
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": " sponsors={publicSponsors}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sponsors"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

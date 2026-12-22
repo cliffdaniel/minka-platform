@@ -1,0 +1,90 @@
+{
+  "components": {
+    "product-kitscanner": {
+      "id": "product-kitscanner",
+      "path": "./src/presentation/components/product/athletes/KitScanner/KitScanner.stories.tsx",
+      "name": "KitScanner",
+      "description": "Scans the athlete's kit QR with the phone camera, in the browser. Big buttons for one hand at\n390 px; typing the code stays available next to it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "KitScanner",
+        "exportName": "KitScanner",
+        "filePath": "src/presentation/components/product/athletes/KitScanner/KitScanner.tsx",
+        "props": {
+          "onCode": {
+            "name": "onCode",
+            "required": true,
+            "type": {
+              "name": "(code: string) => void"
+            },
+            "description": "A kit code was read: the page looks it up.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KitScannerProps",
+              "fileName": "src/presentation/components/product/athletes/KitScanner/KitScanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitScannerProps",
+                "fileName": "src/presentation/components/product/athletes/KitScanner/KitScanner.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Opens the camera right away (Storybook and tests start closed).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "KitScannerProps",
+              "fileName": "src/presentation/components/product/athletes/KitScanner/KitScanner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "KitScannerProps",
+                "fileName": "src/presentation/components/product/athletes/KitScanner/KitScanner.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onCode": {
+          "name": "onCode",
+          "description": "A kit code was read: the page looks it up.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(code: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(code: string) => void"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Opens the camera right away (Storybook and tests start closed).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-B1GINMZG.js";import{n as r,t as i}from"./Switch-XXoqcfnO.js";var a,o,s,c,l,u,d,f,p,m;function h(){return(h=e((()=>{n(),r(),t(),{expect:a,userEvent:o,within:s}=__STORYBOOK_MODULE_TEST__,c={title:`Atoms/Switch`,component:i,tags:[`autodocs`]},l={args:{label:`Recibir avisos`}},u={args:{label:`Recibir avisos`,defaultChecked:!0}},d={args:{label:`Compacto`,size:`sm`,defaultChecked:!0}},f={args:{label:`No disponible`,disabled:!0}},p={args:{label:`Recibir avisos`},play:async({canvasElement:e})=>{let t=s(e).getByRole(`switch`,{name:`Recibir avisos`});await o.click(t),await a(t).toBeChecked()}},m=[`Off`,`On`,`Small`,`Disabled`,`Toggle`],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{ args: { label: 'Recibir avisos' } }`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{ args: { label: 'Recibir avisos', defaultChecked: true } }`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{ args: { label: 'Compacto', size: 'sm', defaultChecked: true } }`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{ args: { label: 'No disponible', disabled: true } }`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
+    args: { label: 'Recibir avisos' },
+    play: async ({ canvasElement }) => {
+        const toggle = within(canvasElement).getByRole('switch', { name: 'Recibir avisos' });
+
+        await userEvent.click(toggle);
+        await expect(toggle).toBeChecked();
+    },
+}`,...p.parameters?.docs?.source}}}})))()}h();export{f as Disabled,l as Off,u as On,d as Small,p as Toggle,m as __namedExportsOrder,c as default};

@@ -1,0 +1,130 @@
+{
+  "components": {
+    "product-bibtagger": {
+      "id": "product-bibtagger",
+      "name": "BibTagger",
+      "path": "./src/presentation/components/product/photos/BibTagger/BibTagger.stories.tsx",
+      "import": "import { BibTagger } from './BibTagger';\nimport { album, bibQueue, storyPhoto } from '@/src/presentation/fixtures/photos';",
+      "stories": {
+        "product-bibtagger--suggested": {
+          "id": "product-bibtagger--suggested",
+          "name": "Suggested",
+          "snippet": "const Suggested = () => (\n  <BibTagger\n    album={album({ status: 'published', state: 'published' })}\n    initial={{ items: bibQueue, total: bibQueue.length, confidenceThreshold: 0.95 }}\n    previewUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Suggested = () => (\n  <BibTagger",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({ status: 'published', state: 'published' })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: bibQueue, total: bibQueue.length, confidenceThreshold: 0.95 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "previewUrl",
+              "text": "\n    previewUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "previewUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-bibtagger--invalid-bib": {
+          "id": "product-bibtagger--invalid-bib",
+          "name": "Invalid Bib",
+          "snippet": "const InvalidBib = () => (\n  <BibTagger\n    album={album({ status: 'published', state: 'published' })}\n    initial={{ items: bibQueue, total: bibQueue.length, confidenceThreshold: 0.95 }}\n    previewUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const InvalidBib = () => (\n  <BibTagger",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({ status: 'published', state: 'published' })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: bibQueue, total: bibQueue.length, confidenceThreshold: 0.95 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "previewUrl",
+              "text": "\n    previewUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "previewUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-bibtagger--nothing-to-review": {
+          "id": "product-bibtagger--nothing-to-review",
+          "name": "Nothing To Review",
+          "snippet": "const NothingToReview = () => (\n  <BibTagger\n    album={album({ status: 'published', state: 'published' })}\n    initial={{ items: [], total: 0, confidenceThreshold: 0.95 }}\n    previewUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const NothingToReview = () => (\n  <BibTagger",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({ status: 'published', state: 'published' })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{ items: [], total: 0, confidenceThreshold: 0.95 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "previewUrl",
+              "text": "\n    previewUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "initial",
+                "previewUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

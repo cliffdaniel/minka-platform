@@ -1,0 +1,137 @@
+{
+  "components": {
+    "molecules-emptystate": {
+      "id": "molecules-emptystate",
+      "name": "EmptyState",
+      "path": "./src/presentation/components/molecules/EmptyState/EmptyState.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { EmptyState } from './EmptyState';",
+      "stories": {
+        "molecules-emptystate--default": {
+          "id": "molecules-emptystate--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EmptyState\n    icon=\"calendar\"\n    title=\"Aún no hay eventos\"\n    description=\"Cuando publiques uno, aparecerá aquí.\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"calendar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Aún no hay eventos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Cuando publiques uno, aparecerá aquí.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-emptystate--with-action": {
+          "id": "molecules-emptystate--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => (\n  <EmptyState\n    icon=\"calendar\"\n    title=\"Aún no hay eventos\"\n    description=\"Cuando publiques uno, aparecerá aquí.\"\n    action={<Button label=\"Nuevo evento\" leadingIcon=\"plus\" size=\"sm\" />}\n  />\n);",
+          "template": [
+            "const WithAction = () => (\n  <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"calendar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Aún no hay eventos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Cuando publiques uno, aparecerá aquí.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button label=\"Nuevo evento\" leadingIcon=\"plus\" size=\"sm\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description",
+                "action"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-emptystate--search": {
+          "id": "molecules-emptystate--search",
+          "name": "Search",
+          "snippet": "const Search = () => (\n  <EmptyState\n    icon=\"search\"\n    title=\"Sin resultados\"\n    description=\"Prueba con otra palabra o quita los filtros.\"\n  />\n);",
+          "template": [
+            "const Search = () => (\n  <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"search\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Sin resultados\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Prueba con otra palabra o quita los filtros.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

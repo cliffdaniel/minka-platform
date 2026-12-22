@@ -1,0 +1,49 @@
+{
+  "components": {
+    "foundations-animation-tokens": {
+      "id": "foundations-animation-tokens",
+      "name": "MotionTokens",
+      "path": "./src/presentation/motion/MotionTokens.stories.tsx",
+      "import": "import { motion } from 'motion/react';",
+      "stories": {
+        "foundations-animation-tokens--default": {
+          "id": "foundations-animation-tokens--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MotionTokens />;",
+          "template": [
+            "const Default = () => <MotionTokens",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Press «Reproducir»: `snappy` for controls, `soft` for layout, `bounce` for celebrations."
+        },
+        "foundations-animation-tokens--reduced-motion": {
+          "id": "foundations-animation-tokens--reduced-motion",
+          "name": "Reduced Motion",
+          "snippet": "const ReducedMotion = () => <MotionTokens />;",
+          "template": [
+            "const ReducedMotion = () => <MotionTokens",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "With «reduce motion» on: Motion skips the movement and keeps only opacity changes."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

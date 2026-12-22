@@ -1,0 +1,131 @@
+{
+  "components": {
+    "product-organizerpublicprofile": {
+      "id": "product-organizerpublicprofile",
+      "path": "./src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.stories.tsx",
+      "name": "OrganizerPublicProfile",
+      "description": "The organizer's public page with Design System v1: the profile in a soft band and their events\nin `EventCard`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OrganizerPublicProfile",
+        "exportName": "OrganizerPublicProfile",
+        "filePath": "src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.tsx",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "OrganizerPage"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerPublicProfileProps",
+              "fileName": "src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerPublicProfileProps",
+                "fileName": "src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.tsx"
+              }
+            ]
+          },
+          "photos": {
+            "name": "photos",
+            "required": false,
+            "type": {
+              "name": "SitePhotos"
+            },
+            "description": "Photos registered per organizer for the cards; without them, the landscapes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerPublicProfileProps",
+              "fileName": "src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerPublicProfileProps",
+                "fileName": "src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.tsx"
+              }
+            ]
+          },
+          "circuits": {
+            "name": "circuits",
+            "required": false,
+            "type": {
+              "name": "readonly CircuitSummary[]",
+              "element": {
+                "name": "CircuitSummary"
+              }
+            },
+            "description": "Its published circuits; the section is hidden without any.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "OrganizerPublicProfileProps",
+              "fileName": "src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerPublicProfileProps",
+                "fileName": "src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "OrganizerPage"
+          },
+          "table": {
+            "type": {
+              "summary": "OrganizerPage"
+            }
+          }
+        },
+        "photos": {
+          "name": "photos",
+          "description": "Photos registered per organizer for the cards; without them, the landscapes.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SitePhotos"
+          },
+          "table": {
+            "type": {
+              "summary": "SitePhotos"
+            }
+          }
+        },
+        "circuits": {
+          "name": "circuits",
+          "description": "Its published circuits; the section is hidden without any.",
+          "type": {
+            "required": false,
+            "raw": "readonly CircuitSummary[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CircuitSummary"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly CircuitSummary[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

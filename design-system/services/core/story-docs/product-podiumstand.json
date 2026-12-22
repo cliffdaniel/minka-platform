@@ -1,0 +1,260 @@
+{
+  "components": {
+    "product-podiumstand": {
+      "id": "product-podiumstand",
+      "name": "PodiumStand",
+      "path": "./src/presentation/components/product/podiums/PodiumStand/PodiumStand.stories.tsx",
+      "import": "import { PodiumStand } from './PodiumStand';\nimport { SharePodiumButton } from '@/src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton';\nimport { womenPodium, podiumPhotoUrl, menPodium, publicPodiums } from '@/src/presentation/fixtures/podiums';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "product-podiumstand--stand": {
+          "id": "product-podiumstand--stand",
+          "name": "Stand",
+          "snippet": "const Stand = () => (\n  <PodiumStand\n    podium={womenPodium}\n    heading=\"General Damas · 21K\"\n    id=\"general-damas\"\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const Stand = () => (\n  <PodiumStand",
+            {
+              "kind": "attr",
+              "arg": "podium",
+              "text": "\n    podium={womenPodium}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "heading",
+              "text": "\n    heading=\"General Damas · 21K\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"general-damas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podium",
+                "heading",
+                "id",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Adults with a photo and a link to their passport; a minor with initials, no photo and no link."
+        },
+        "product-podiumstand--tie": {
+          "id": "product-podiumstand--tie",
+          "name": "Tie",
+          "snippet": "const Tie = () => (\n  <PodiumStand\n    podium={menPodium}\n    heading=\"General Varones · 21K\"\n    id=\"general-varones\"\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const Tie = () => (\n  <PodiumStand",
+            {
+              "kind": "attr",
+              "arg": "podium",
+              "text": "\n    podium={menPodium}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "heading",
+              "text": "\n    heading=\"General Varones · 21K\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"general-varones\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podium",
+                "heading",
+                "id",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A tie for 2.º: both share the position and there is no 3.º."
+        },
+        "product-podiumstand--with-share": {
+          "id": "product-podiumstand--with-share",
+          "name": "With Share",
+          "snippet": "const WithShare = () => (\n  <PodiumStand\n    podium={womenPodium}\n    heading=\"General Damas · 21K\"\n    id=\"general-damas\"\n    photoUrl={podiumPhotoUrl}\n    action={<SharePodiumButton\n        path={`${routes.eventPodiums('demo', { podium: 'general-damas' })}#general-damas`}\n        title=\"General Damas · 21K\"\n        text=\"Podio de la carrera\"\n    />}\n  />\n);",
+          "template": [
+            "const WithShare = () => (\n  <PodiumStand",
+            {
+              "kind": "attr",
+              "arg": "podium",
+              "text": "\n    podium={womenPodium}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "heading",
+              "text": "\n    heading=\"General Damas · 21K\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"general-damas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<SharePodiumButton\n        path={`${routes.eventPodiums('demo', { podium: 'general-damas' })}#general-damas`}\n        title=\"General Damas · 21K\"\n        text=\"Podio de la carrera\"\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podium",
+                "heading",
+                "id",
+                "photoUrl",
+                "action"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-podiumstand--compact": {
+          "id": "product-podiumstand--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => (\n  <PodiumStand\n    podium={publicPodiums.modalities[0].podiums[2]}\n    heading=\"Damas 18-29\"\n    id=\"general-damas\"\n    photoUrl={podiumPhotoUrl}\n    compact\n  />\n);",
+          "template": [
+            "const Compact = () => (\n  <PodiumStand",
+            {
+              "kind": "attr",
+              "arg": "podium",
+              "text": "\n    podium={publicPodiums.modalities[0].podiums[2]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "heading",
+              "text": "\n    heading=\"Damas 18-29\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"general-damas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "compact",
+              "text": "\n    compact",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podium",
+                "heading",
+                "id",
+                "photoUrl",
+                "compact"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A category: a short ranked list."
+        },
+        "product-podiumstand--mobile": {
+          "id": "product-podiumstand--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <PodiumStand\n    podium={womenPodium}\n    heading=\"General Damas · 21K\"\n    id=\"general-damas\"\n    photoUrl={podiumPhotoUrl}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <PodiumStand",
+            {
+              "kind": "attr",
+              "arg": "podium",
+              "text": "\n    podium={womenPodium}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "heading",
+              "text": "\n    heading=\"General Damas · 21K\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"general-damas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={podiumPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podium",
+                "heading",
+                "id",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

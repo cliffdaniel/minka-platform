@@ -1,0 +1,342 @@
+{
+  "components": {
+    "atoms-skiplink": {
+      "id": "atoms-skiplink",
+      "path": "./src/presentation/components/atoms/SkipLink/SkipLink.stories.tsx",
+      "name": "SkipLink",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SkipLink",
+        "exportName": "SkipLink",
+        "filePath": "src/presentation/components/atoms/SkipLink/SkipLink.tsx",
+        "props": {
+          "download": {
+            "name": "download",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "anchorHash('content')"
+            },
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "hrefLang": {
+            "name": "hrefLang",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "media": {
+            "name": "media",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "ping": {
+            "name": "ping",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "HTMLAttributeAnchorTarget | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "referrerPolicy": {
+            "name": "referrerPolicy",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+              "value": [
+                {
+                  "value": "\"\""
+                },
+                {
+                  "value": "\"no-referrer\""
+                },
+                {
+                  "value": "\"no-referrer-when-downgrade\""
+                },
+                {
+                  "value": "\"origin\""
+                },
+                {
+                  "value": "\"origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"same-origin\""
+                },
+                {
+                  "value": "\"strict-origin\""
+                },
+                {
+                  "value": "\"strict-origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"unsafe-url\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnchorHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AnchorHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "download": {
+          "name": "download",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "anchorHash('content')"
+            }
+          }
+        },
+        "hrefLang": {
+          "name": "hrefLang",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "media": {
+          "name": "media",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ping": {
+          "name": "ping",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLAttributeAnchorTarget | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLAttributeAnchorTarget | undefined"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "referrerPolicy": {
+          "name": "referrerPolicy",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+            "name": "enum",
+            "value": [
+              "",
+              "no-referrer",
+              "no-referrer-when-downgrade",
+              "origin",
+              "origin-when-cross-origin",
+              "same-origin",
+              "strict-origin",
+              "strict-origin-when-cross-origin",
+              "unsafe-url"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

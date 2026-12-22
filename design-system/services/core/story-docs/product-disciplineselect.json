@@ -1,0 +1,55 @@
+{
+  "components": {
+    "product-disciplineselect": {
+      "id": "product-disciplineselect",
+      "name": "EventSportField",
+      "path": "./src/presentation/components/product/dashboard/EventSportField/DisciplineSelect.stories.tsx",
+      "import": "import { EventSportField } from './EventSportField';",
+      "stories": {
+        "product-disciplineselect--running": {
+          "id": "product-disciplineselect--running",
+          "name": "Running",
+          "snippet": "const Running = () => <EventSportField />;",
+          "template": [
+            "const Running = () => <EventSportField",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-disciplineselect--triathlon": {
+          "id": "product-disciplineselect--triathlon",
+          "name": "Triathlon",
+          "snippet": "const Triathlon = () => <EventSportField initial=\"triathlon\" />;",
+          "template": [
+            "const Triathlon = () => <EventSportField",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"triathlon\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,119 @@
+{
+  "components": {
+    "atoms-tooltip": {
+      "id": "atoms-tooltip",
+      "name": "Tooltip",
+      "path": "./src/presentation/components/atoms/Tooltip/Tooltip.stories.tsx",
+      "import": "import { IconButton } from '@/src/presentation/components/atoms/IconButton';\nimport { Tooltip } from './Tooltip';",
+      "stories": {
+        "atoms-tooltip--top": {
+          "id": "atoms-tooltip--top",
+          "name": "Top",
+          "snippet": "const Top = () => (\n  <Tooltip content=\"Editar evento\">\n    <IconButton icon=\"edit\" label=\"Editar\" />\n  </Tooltip>\n);",
+          "template": [
+            "const Top = () => (\n  <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Editar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <IconButton icon=\"edit\" label=\"Editar\" />",
+              "space": "\n    "
+            },
+            "\n  </Tooltip>\n);"
+          ]
+        },
+        "atoms-tooltip--bottom": {
+          "id": "atoms-tooltip--bottom",
+          "name": "Bottom",
+          "snippet": "const Bottom = () => (\n  <Tooltip content=\"Eliminar evento\" placement=\"bottom\">\n    <IconButton icon=\"trash\" label=\"Eliminar\" />\n  </Tooltip>\n);",
+          "template": [
+            "const Bottom = () => (\n  <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Eliminar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placement",
+              "text": " placement=\"bottom\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <IconButton icon=\"trash\" label=\"Eliminar\" />",
+              "space": "\n    "
+            },
+            "\n  </Tooltip>\n);"
+          ]
+        },
+        "atoms-tooltip--linked": {
+          "id": "atoms-tooltip--linked",
+          "name": "Linked",
+          "snippet": "const Linked = () => (\n  <Tooltip content=\"Editar evento\">\n    <IconButton icon=\"edit\" label=\"Editar\" />\n  </Tooltip>\n);",
+          "template": [
+            "const Linked = () => (\n  <Tooltip",
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Editar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <IconButton icon=\"edit\" label=\"Editar\" />",
+              "space": "\n    "
+            },
+            "\n  </Tooltip>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

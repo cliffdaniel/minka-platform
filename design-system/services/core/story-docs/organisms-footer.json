@@ -1,0 +1,130 @@
+{
+  "components": {
+    "organisms-footer": {
+      "id": "organisms-footer",
+      "name": "Footer",
+      "path": "./src/presentation/components/organisms/Footer/Footer.stories.tsx",
+      "import": "import { Footer } from './Footer';\nimport { Logo } from '@/src/presentation/components/foundations/Logo';\nimport { Text } from '@/src/presentation/components/atoms/Text';",
+      "stories": {
+        "organisms-footer--default": {
+          "id": "organisms-footer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Footer\n    brand={<>\n        <Logo />\n        <Text tone=\"muted\" style={{ marginTop: 8 }}>\n            Herramientas simples para equipos.\n        </Text>\n    </>}\n    columns={[\n        {\n            title: 'Producto',\n            links: [\n                { label: 'Novedades', href: '#novedades' },\n                { label: 'Precios', href: '#precios' },\n            ],\n        },\n        {\n            title: 'Empresa',\n            links: [\n                { label: 'Nosotros', href: '#nosotros' },\n                { label: 'Contacto', href: '#contacto' },\n            ],\n        },\n    ]}\n    legal=\"© 2027 Empresa de ejemplo. Todos los derechos reservados.\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Footer",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<>\n        <Logo />\n        <Text tone=\"muted\" style={{ marginTop: 8 }}>\n            Herramientas simples para equipos.\n        </Text>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n        {\n            title: 'Producto',\n            links: [\n                { label: 'Novedades', href: '#novedades' },\n                { label: 'Precios', href: '#precios' },\n            ],\n        },\n        {\n            title: 'Empresa',\n            links: [\n                { label: 'Nosotros', href: '#nosotros' },\n                { label: 'Contacto', href: '#contacto' },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "legal",
+              "text": "\n    legal=\"© 2027 Empresa de ejemplo. Todos los derechos reservados.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "columns",
+                "legal"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-footer--minimal": {
+          "id": "organisms-footer--minimal",
+          "name": "Minimal",
+          "snippet": "const Minimal = () => (\n  <Footer\n    brand={<>\n        <Logo />\n        <Text tone=\"muted\" style={{ marginTop: 8 }}>\n            Herramientas simples para equipos.\n        </Text>\n    </>}\n    columns={[]}\n    legal=\"© 2027 Empresa de ejemplo. Todos los derechos reservados.\"\n  />\n);",
+          "template": [
+            "const Minimal = () => (\n  <Footer",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<>\n        <Logo />\n        <Text tone=\"muted\" style={{ marginTop: 8 }}>\n            Herramientas simples para equipos.\n        </Text>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "legal",
+              "text": "\n    legal=\"© 2027 Empresa de ejemplo. Todos los derechos reservados.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "columns",
+                "legal"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-footer--without-brand": {
+          "id": "organisms-footer--without-brand",
+          "name": "Without Brand",
+          "snippet": "const WithoutBrand = () => (\n  <Footer\n    brand={undefined}\n    columns={[\n        {\n            title: 'Producto',\n            links: [\n                { label: 'Novedades', href: '#novedades' },\n                { label: 'Precios', href: '#precios' },\n            ],\n        },\n        {\n            title: 'Empresa',\n            links: [\n                { label: 'Nosotros', href: '#nosotros' },\n                { label: 'Contacto', href: '#contacto' },\n            ],\n        },\n    ]}\n    legal=\"© 2027 Empresa de ejemplo. Todos los derechos reservados.\"\n  />\n);",
+          "template": [
+            "const WithoutBrand = () => (\n  <Footer",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n        {\n            title: 'Producto',\n            links: [\n                { label: 'Novedades', href: '#novedades' },\n                { label: 'Precios', href: '#precios' },\n            ],\n        },\n        {\n            title: 'Empresa',\n            links: [\n                { label: 'Nosotros', href: '#nosotros' },\n                { label: 'Contacto', href: '#contacto' },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "legal",
+              "text": "\n    legal=\"© 2027 Empresa de ejemplo. Todos los derechos reservados.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "columns",
+                "legal"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,88 @@
+{
+  "components": {
+    "organisms-timeline": {
+      "id": "organisms-timeline",
+      "name": "Timeline",
+      "path": "./src/presentation/components/organisms/Timeline/Timeline.stories.tsx",
+      "import": "import { Timeline } from './Timeline';",
+      "stories": {
+        "organisms-timeline--default": {
+          "id": "organisms-timeline--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Timeline\n    items={[\n        {\n            id: '1',\n            title: 'Se creó el proyecto',\n            description: 'Ana Pérez lo creó desde la plantilla base.',\n            time: 'Hoy, 9:00',\n            icon: 'flag',\n        },\n        {\n            id: '2',\n            title: 'Se asignó al equipo',\n            description: 'Quedó a cargo del equipo de Diseño.',\n            time: 'Hoy, 10:30',\n            icon: 'users',\n        },\n        { id: '3', title: 'Primera entrega', time: 'Ayer', icon: 'check', tone: 'success' },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Timeline",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: '1',\n            title: 'Se creó el proyecto',\n            description: 'Ana Pérez lo creó desde la plantilla base.',\n            time: 'Hoy, 9:00',\n            icon: 'flag',\n        },\n        {\n            id: '2',\n            title: 'Se asignó al equipo',\n            description: 'Quedó a cargo del equipo de Diseño.',\n            time: 'Hoy, 10:30',\n            icon: 'users',\n        },\n        { id: '3', title: 'Primera entrega', time: 'Ayer', icon: 'check', tone: 'success' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-timeline--short": {
+          "id": "organisms-timeline--short",
+          "name": "Short",
+          "snippet": "const Short = () => (\n  <Timeline items={[{ id: '1', title: 'Se creó el proyecto', time: 'Hoy, 9:00' }]} />\n);",
+          "template": [
+            "const Short = () => (\n  <Timeline",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={[{ id: '1', title: 'Se creó el proyecto', time: 'Hoy, 9:00' }]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "organisms-timeline--tones": {
+          "id": "organisms-timeline--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n  <Timeline\n    items={[\n        { id: '1', title: 'Aprobado', icon: 'check-circle', tone: 'success', time: 'Hoy' },\n        { id: '2', title: 'En revisión', icon: 'clock', tone: 'warning', time: 'Ayer' },\n        { id: '3', title: 'Rechazado', icon: 'x-circle', tone: 'danger', time: 'Hace 2 días' },\n        { id: '4', title: 'Comentario', icon: 'info', tone: 'info', time: 'Hace 3 días' },\n    ]}\n  />\n);",
+          "template": [
+            "const Tones = () => (\n  <Timeline",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: '1', title: 'Aprobado', icon: 'check-circle', tone: 'success', time: 'Hoy' },\n        { id: '2', title: 'En revisión', icon: 'clock', tone: 'warning', time: 'Ayer' },\n        { id: '3', title: 'Rechazado', icon: 'x-circle', tone: 'danger', time: 'Hace 2 días' },\n        { id: '4', title: 'Comentario', icon: 'info', tone: 'info', time: 'Hace 3 días' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

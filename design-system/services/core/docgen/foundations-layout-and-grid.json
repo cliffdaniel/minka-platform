@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-layout-and-grid": {
+      "id": "foundations-layout-and-grid",
+      "path": "./src/presentation/components/foundations/doc-blocks/LayoutAndGrid.stories.tsx",
+      "name": "UniformCardGrid",
+      "description": "The demo of the Layout and grid page (`Foundations/Layout and grid`, `LayoutAndGrid.mdx`): cards\nwith one-, two- and three-line titles that still line up. Hidden from the sidebar (`!dev`); the\nVitest runner still renders and checks it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UniformCardGrid",
+        "exportName": "UniformCardGrid",
+        "filePath": "src/presentation/components/foundations/doc-blocks/UniformCardGrid.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

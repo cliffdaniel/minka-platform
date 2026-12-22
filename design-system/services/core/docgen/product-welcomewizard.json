@@ -1,0 +1,117 @@
+{
+  "components": {
+    "product-welcomewizard": {
+      "id": "product-welcomewizard",
+      "path": "./src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.stories.tsx",
+      "name": "WelcomeWizard",
+      "description": "The athlete's welcome in 3 steps: you, your sports and your emergency contact. Everything can be\nleft for later.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WelcomeWizard",
+        "exportName": "WelcomeWizard",
+        "filePath": "src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "AthleteProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WelcomeWizardProps",
+              "fileName": "src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WelcomeWizardProps",
+                "fileName": "src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.tsx"
+              }
+            ]
+          },
+          "returnTo": {
+            "name": "returnTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where to return when done (for example, the registration in progress).",
+            "defaultValue": null,
+            "parent": {
+              "name": "WelcomeWizardProps",
+              "fileName": "src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WelcomeWizardProps",
+                "fileName": "src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WelcomeWizardProps",
+              "fileName": "src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WelcomeWizardProps",
+                "fileName": "src/presentation/components/product/athletes/WelcomeWizard/WelcomeWizard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "AthleteProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "AthleteProfile"
+            }
+          }
+        },
+        "returnTo": {
+          "name": "returnTo",
+          "description": "Where to return when done (for example, the registration in progress).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

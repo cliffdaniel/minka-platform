@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";var n,r;function i(){return(i=e((()=>{n=t(),r=({level:e=2,tone:t=`default`,className:r=``,...i})=>{let a=`h${e}`;return(0,n.jsx)(a,{"data-level":e,"data-tone":t,className:`ds-heading ${r}`.trim(),...i})}})))()}export{i as n,r as t};

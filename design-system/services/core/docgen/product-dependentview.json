@@ -1,0 +1,117 @@
+{
+  "components": {
+    "product-dependentview": {
+      "id": "product-dependentview",
+      "path": "./src/presentation/components/product/athletes/DependentView/DependentView.stories.tsx",
+      "name": "DependentView",
+      "description": "The profile of one of my dependents (minor in care): their data, their health, their guardians.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DependentView",
+        "exportName": "DependentView",
+        "filePath": "src/presentation/components/product/athletes/DependentView/DependentView.tsx",
+        "props": {
+          "dependent": {
+            "name": "dependent",
+            "required": true,
+            "type": {
+              "name": "Dependent"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DependentViewProps",
+              "fileName": "src/presentation/components/product/athletes/DependentView/DependentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DependentViewProps",
+                "fileName": "src/presentation/components/product/athletes/DependentView/DependentView.tsx"
+              }
+            ]
+          },
+          "accountId": {
+            "name": "accountId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DependentViewProps",
+              "fileName": "src/presentation/components/product/athletes/DependentView/DependentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DependentViewProps",
+                "fileName": "src/presentation/components/product/athletes/DependentView/DependentView.tsx"
+              }
+            ]
+          },
+          "added": {
+            "name": "added",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Just added: a welcome notice.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DependentViewProps",
+              "fileName": "src/presentation/components/product/athletes/DependentView/DependentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DependentViewProps",
+                "fileName": "src/presentation/components/product/athletes/DependentView/DependentView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "dependent": {
+          "name": "dependent",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Dependent"
+          },
+          "table": {
+            "type": {
+              "summary": "Dependent"
+            }
+          }
+        },
+        "accountId": {
+          "name": "accountId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "added": {
+          "name": "added",
+          "description": "Just added: a welcome notice.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

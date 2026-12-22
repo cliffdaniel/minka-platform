@@ -1,0 +1,36 @@
+{
+  "components": {
+    "atoms-slider": {
+      "id": "atoms-slider",
+      "path": "./src/presentation/components/atoms/Slider/Slider.stories.tsx",
+      "name": "Slider",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Slider",
+        "exportName": "Slider",
+        "filePath": "src/presentation/components/atoms/Slider/Slider.tsx",
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes"
+            ],
+            "count": 307
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {}
+    }
+  }
+}

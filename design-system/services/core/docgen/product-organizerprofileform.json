@@ -1,0 +1,104 @@
+{
+  "components": {
+    "product-organizerprofileform": {
+      "id": "product-organizerprofileform",
+      "path": "./src/presentation/components/product/organizers/OrganizerProfileForm/OrganizerProfileForm.stories.tsx",
+      "name": "ProfilePreview",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProfilePreview",
+        "exportName": "ProfilePreview",
+        "filePath": "src/presentation/fixtures/ProfilePreview.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "OrganizerProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/fixtures/ProfilePreview.tsx"
+              }
+            ]
+          },
+          "yapeQrPreview": {
+            "name": "yapeQrPreview",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/fixtures/ProfilePreview.tsx"
+              }
+            ]
+          },
+          "yapeQrEditable": {
+            "name": "yapeQrEditable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/fixtures/ProfilePreview.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "OrganizerProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "OrganizerProfile"
+            }
+          }
+        },
+        "yapeQrPreview": {
+          "name": "yapeQrPreview",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "yapeQrEditable": {
+          "name": "yapeQrEditable",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{m as t,x as n}from"./blocks-Cx5e9uPt.js";import{t as r}from"./jsx-runtime-mpJRzLmx.js";import{i,r as a}from"./react-Dccvczgi.js";import{a as o,p as s}from"./token-data-fD6YYFiL.js";import{n as c,t as l}from"./RetiredTokens-BbGxR2R7.js";import{n as u,t as d}from"./TokenTable-C9etaSUq.js";function f(e){let n={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...i(),...e.components};return(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(t,{title:`Foundations/Radius`}),`
+`,(0,m.jsx)(n.h1,{id:`radius`,children:`Radius`}),`
+`,(0,m.jsxs)(n.p,{children:[`Corners are soft and generous, and they grow with the size of the element: small controls get the small radii, cards and bands the large ones. Every radius is a token named after its size in px (`,(0,m.jsx)(n.code,{children:`radius.14`}),`, `,(0,m.jsx)(n.code,{children:`radius.24`}),`), plus `,(0,m.jsx)(n.code,{children:`radius.pill`}),` for fully rounded ends.`]}),`
+`,(0,m.jsx)(d,{caption:`Corner radii`,tokens:s(`radius`),preview:`radius`,notes:{10:`Checkboxes, small tags and menu items.`,14:`Fields, filters and small buttons.`,18:`Popovers, menus and small cards.`,24:`Cards and panels.`,28:`Large cards and dialogs.`,32:`Bands and hero panels.`,40:`The largest blocks: hero tickets and feature bands.`}}),`
+`,(0,m.jsx)(n.h2,{id:`how-to-choose`,children:`How to choose`}),`
+`,(0,m.jsxs)(n.ul,{children:[`
+`,(0,m.jsxs)(n.li,{children:[(0,m.jsx)(n.strong,{children:`Pill`}),` for buttons, chips, status pills, the search box and segmented controls.`]}),`
+`,(0,m.jsxs)(n.li,{children:[(0,m.jsx)(n.strong,{children:`Nested corners shrink.`}),` An element inside a rounded container uses a smaller radius than its container (roughly the container's radius minus the padding between them), so the two curves stay parallel.`]}),`
+`,(0,m.jsxs)(n.li,{children:[(0,m.jsx)(n.strong,{children:`Photos follow their card.`}),` A photo at the top of a card takes the card's radius on its top corners only.`]}),`
+`,(0,m.jsx)(n.li,{children:`Never round only one corner of a card, and never mix radii between cards of the same grid.`}),`
+`]}),`
+`,(0,m.jsx)(l,{groups:[`radius`]})]})}function p(e={}){let{wrapper:t}={...i(),...e.components};return t?(0,m.jsx)(t,{...e,children:(0,m.jsx)(f,{...e})}):f(e)}var m;function h(){return(h=e((()=>{m=r(),a(),n(),c(),u(),o()})))()}h();export{p as default};

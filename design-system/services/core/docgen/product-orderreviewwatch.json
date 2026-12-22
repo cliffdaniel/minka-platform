@@ -1,0 +1,52 @@
+{
+  "components": {
+    "product-orderreviewwatch": {
+      "id": "product-orderreviewwatch",
+      "path": "./src/presentation/components/product/athletes/OrderReviewWatch/OrderReviewWatch.stories.tsx",
+      "name": "OrderReviewWatch",
+      "description": "The notice of a Yape payment in review on «Mis inscripciones». It polls the order every 5 seconds\n(`orderQueries.registration`) and refreshes the page once the organizer decides.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OrderReviewWatch",
+        "exportName": "OrderReviewWatch",
+        "filePath": "src/presentation/components/product/athletes/OrderReviewWatch/OrderReviewWatch.tsx",
+        "props": {
+          "orderId": {
+            "name": "orderId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrderReviewWatchProps",
+              "fileName": "src/presentation/components/product/athletes/OrderReviewWatch/OrderReviewWatch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrderReviewWatchProps",
+                "fileName": "src/presentation/components/product/athletes/OrderReviewWatch/OrderReviewWatch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orderId": {
+          "name": "orderId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

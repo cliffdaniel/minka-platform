@@ -1,0 +1,201 @@
+{
+  "components": {
+    "molecules-searchselect": {
+      "id": "molecules-searchselect",
+      "name": "SearchSelect<string>",
+      "path": "./src/presentation/components/molecules/SearchSelect/SearchSelect.stories.tsx",
+      "import": "import { SearchSelect } from './SearchSelect';\nimport { locations, loadLocations, loadWithError } from '@/src/presentation/fixtures/select';",
+      "stories": {
+        "molecules-searchselect--local": {
+          "id": "molecules-searchselect--local",
+          "name": "Local",
+          "snippet": "const Local = () => <SearchSelect label=\"Distrito\" options={locations} />;",
+          "template": [
+            "const Local = () => <SearchSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Distrito\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={locations}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-searchselect--remote-paginated": {
+          "id": "molecules-searchselect--remote-paginated",
+          "name": "Remote Paginated",
+          "snippet": "const RemotePaginated = () => (\n  <SearchSelect label=\"Distrito\" options={[]} loadOptions={loadLocations} />\n);",
+          "template": [
+            "const RemotePaginated = () => (\n  <SearchSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Distrito\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadOptions",
+              "text": " loadOptions={loadLocations}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "loadOptions"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-searchselect--no-results": {
+          "id": "molecules-searchselect--no-results",
+          "name": "No Results",
+          "snippet": "const NoResults = () => <SearchSelect label=\"Distrito\" options={locations} />;",
+          "template": [
+            "const NoResults = () => <SearchSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Distrito\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={locations}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-searchselect--remote-error": {
+          "id": "molecules-searchselect--remote-error",
+          "name": "Remote Error",
+          "snippet": "const RemoteError = () => (\n  <SearchSelect label=\"Distrito\" options={[]} loadOptions={loadWithError} />\n);",
+          "template": [
+            "const RemoteError = () => (\n  <SearchSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Distrito\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": " options={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadOptions",
+              "text": " loadOptions={loadWithError}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "loadOptions"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-searchselect--disabled": {
+          "id": "molecules-searchselect--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <SearchSelect\n    label=\"Distrito\"\n    options={locations}\n    disabled\n    initial={locations[0]}\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <SearchSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Distrito\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n    options={locations}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={locations[0]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "options",
+                "disabled",
+                "initial"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

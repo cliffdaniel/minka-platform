@@ -1,0 +1,237 @@
+{
+  "components": {
+    "product-userstable": {
+      "id": "product-userstable",
+      "name": "UsersTable",
+      "path": "./src/presentation/components/product/dashboard/UsersTable/UsersTable.stories.tsx",
+      "import": "import { UsersTable } from './UsersTable';\nimport { dashboardUsers } from '@/src/presentation/fixtures/demo-dashboard';\nimport { previewTime } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-userstable--default": {
+          "id": "product-userstable--default",
+          "name": "Default",
+          "snippet": "const Default = () => <UsersTable users={dashboardUsers} now={previewTime} />;",
+          "template": [
+            "const Default = () => <UsersTable",
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": " users={dashboardUsers}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={previewTime}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "users",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-userstable--mobile": {
+          "id": "product-userstable--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <UsersTable users={dashboardUsers} now={previewTime} />;",
+          "template": [
+            "const Mobile = () => <UsersTable",
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": " users={dashboardUsers}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={previewTime}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "users",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-userstable--filter-by-role": {
+          "id": "product-userstable--filter-by-role",
+          "name": "Filter By Role",
+          "snippet": "const FilterByRole = () => (\n  <UsersTable users={dashboardUsers} now={previewTime} />\n);",
+          "template": [
+            "const FilterByRole = () => (\n  <UsersTable",
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": " users={dashboardUsers}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={previewTime}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "users",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-userstable--opens-new-organizer-dialog": {
+          "id": "product-userstable--opens-new-organizer-dialog",
+          "name": "Opens New Organizer Dialog",
+          "snippet": "const OpensNewOrganizerDialog = () => (\n  <UsersTable users={dashboardUsers} now={previewTime} />\n);",
+          "template": [
+            "const OpensNewOrganizerDialog = () => (\n  <UsersTable",
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": " users={dashboardUsers}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={previewTime}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "users",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-userstable--deactivates-organizer": {
+          "id": "product-userstable--deactivates-organizer",
+          "name": "Deactivates Organizer",
+          "snippet": "const DeactivatesOrganizer = () => (\n  <UsersTable users={dashboardUsers} now={previewTime} />\n);",
+          "template": [
+            "const DeactivatesOrganizer = () => (\n  <UsersTable",
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": " users={dashboardUsers}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={previewTime}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "users",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-userstable--reactivates-organizer": {
+          "id": "product-userstable--reactivates-organizer",
+          "name": "Reactivates Organizer",
+          "snippet": "const ReactivatesOrganizer = () => (\n  <UsersTable users={dashboardUsers} now={previewTime} />\n);",
+          "template": [
+            "const ReactivatesOrganizer = () => (\n  <UsersTable",
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": " users={dashboardUsers}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={previewTime}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "users",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-userstable--resends-invitation": {
+          "id": "product-userstable--resends-invitation",
+          "name": "Resends Invitation",
+          "snippet": "const ResendsInvitation = () => (\n  <UsersTable users={dashboardUsers} now={previewTime} />\n);",
+          "template": [
+            "const ResendsInvitation = () => (\n  <UsersTable",
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": " users={dashboardUsers}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={previewTime}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "users",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

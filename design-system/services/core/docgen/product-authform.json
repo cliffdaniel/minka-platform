@@ -1,0 +1,84 @@
+{
+  "components": {
+    "product-authform": {
+      "id": "product-authform",
+      "path": "./src/presentation/components/product/account/AuthForm/AuthForm.stories.tsx",
+      "name": "AuthForm",
+      "description": "Signing in or signing up with email and password (it goes below «o con tu correo»). The mode\nswitch is on the screen (`AuthPageLayout`). When signing up, the strength bar measures the real\nrule from `@runkay/rules`. API errors appear above the button.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AuthForm",
+        "exportName": "AuthForm",
+        "filePath": "src/presentation/components/product/account/AuthForm/AuthForm.tsx",
+        "props": {
+          "registering": {
+            "name": "registering",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthFormProps",
+              "fileName": "src/presentation/components/product/account/AuthForm/AuthForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthFormProps",
+                "fileName": "src/presentation/components/product/account/AuthForm/AuthForm.tsx"
+              }
+            ]
+          },
+          "returnTo": {
+            "name": "returnTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where to return after signing in or up (a path of this site); without it, the dashboard.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthFormProps",
+              "fileName": "src/presentation/components/product/account/AuthForm/AuthForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthFormProps",
+                "fileName": "src/presentation/components/product/account/AuthForm/AuthForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "registering": {
+          "name": "registering",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "returnTo": {
+          "name": "returnTo",
+          "description": "Where to return after signing in or up (a path of this site); without it, the dashboard.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

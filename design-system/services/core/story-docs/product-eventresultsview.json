@@ -1,0 +1,254 @@
+{
+  "components": {
+    "product-eventresultsview": {
+      "id": "product-eventresultsview",
+      "name": "EventResultsView",
+      "path": "./src/presentation/components/product/results/EventResultsView/EventResultsView.stories.tsx",
+      "import": "import { EventResultsView } from './EventResultsView';\nimport { publicResults, publicResultsWithClubs } from '@/src/presentation/fixtures/results';\nimport { publicSponsors } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-eventresultsview--official-and-community": {
+          "id": "product-eventresultsview--official-and-community",
+          "name": "Official And Community",
+          "snippet": "const OfficialAndCommunity = () => (\n  <EventResultsView results={publicResults} city=\"Arequipa\" />\n);",
+          "template": [
+            "const OfficialAndCommunity = () => (\n  <EventResultsView",
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": " results={publicResults}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": " city=\"Arequipa\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "results",
+                "city"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventresultsview--empty": {
+          "id": "product-eventresultsview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EventResultsView\n    results={{\n        eventId: 'e-pasado',\n        title: 'Media Maratón de Arequipa',\n        date: '2026-11-22T06:30:00-05:00',\n        modalities: publicResults.modalities.map((modality) => ({\n            ...modality,\n            official: [],\n            community: [],\n        })),\n    }}\n    city=\"Arequipa\"\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <EventResultsView",
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": "\n    results={{\n        eventId: 'e-pasado',\n        title: 'Media Maratón de Arequipa',\n        date: '2026-11-22T06:30:00-05:00',\n        modalities: publicResults.modalities.map((modality) => ({\n            ...modality,\n            official: [],\n            community: [],\n        })),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "results",
+                "city"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventresultsview--mobile": {
+          "id": "product-eventresultsview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <EventResultsView results={publicResults} city=\"Arequipa\" />\n);",
+          "template": [
+            "const Mobile = () => (\n  <EventResultsView",
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": " results={publicResults}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": " city=\"Arequipa\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "results",
+                "city"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-eventresultsview--with-principal-sponsors": {
+          "id": "product-eventresultsview--with-principal-sponsors",
+          "name": "With Principal Sponsors",
+          "snippet": "const WithPrincipalSponsors = () => (\n  <EventResultsView\n    results={publicResults}\n    city=\"Arequipa\"\n    sponsors={publicSponsors}\n  />\n);",
+          "template": [
+            "const WithPrincipalSponsors = () => (\n  <EventResultsView",
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": "\n    results={publicResults}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "results",
+                "city",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The principal sponsors under the title (fictional logos); the other tiers stay on the event page."
+        },
+        "product-eventresultsview--with-principal-sponsors-mobile": {
+          "id": "product-eventresultsview--with-principal-sponsors-mobile",
+          "name": "With Principal Sponsors Mobile",
+          "snippet": "const WithPrincipalSponsorsMobile = () => (\n  <EventResultsView\n    results={publicResults}\n    city=\"Arequipa\"\n    sponsors={publicSponsors}\n  />\n);",
+          "template": [
+            "const WithPrincipalSponsorsMobile = () => (\n  <EventResultsView",
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": "\n    results={publicResults}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "results",
+                "city",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventresultsview--with-clubs": {
+          "id": "product-eventresultsview--with-clubs",
+          "name": "With Clubs",
+          "snippet": "const WithClubs = () => (\n  <EventResultsView results={publicResultsWithClubs} city=\"Arequipa\" />\n);",
+          "template": [
+            "const WithClubs = () => (\n  <EventResultsView",
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": " results={publicResultsWithClubs}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": " city=\"Arequipa\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "results",
+                "city"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Results imported from the organizer's site with clubs: the «Club» column shows; minors keep initials and no club."
+        },
+        "product-eventresultsview--without-clubs": {
+          "id": "product-eventresultsview--without-clubs",
+          "name": "Without Clubs",
+          "snippet": "const WithoutClubs = () => (\n  <EventResultsView results={publicResults} city=\"Arequipa\" />\n);",
+          "template": [
+            "const WithoutClubs = () => (\n  <EventResultsView",
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": " results={publicResults}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": " city=\"Arequipa\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "results",
+                "city"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Without clubs the column is left out."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

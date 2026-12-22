@@ -1,0 +1,182 @@
+{
+  "components": {
+    "templates-authlayout": {
+      "id": "templates-authlayout",
+      "path": "./src/presentation/components/templates/AuthLayout/AuthLayout.stories.tsx",
+      "name": "AuthLayout",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AuthLayout",
+        "exportName": "AuthLayout",
+        "filePath": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthLayoutProps",
+              "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthLayoutProps",
+                "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthLayoutProps",
+              "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthLayoutProps",
+                "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthLayoutProps",
+              "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthLayoutProps",
+                "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+              }
+            ]
+          },
+          "media": {
+            "name": "media",
+            "required": false,
+            "type": {
+              "name": "{ src: string; alt?: string | undefined; }"
+            },
+            "description": "Decorative image on the right side on medium and large screens.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthLayoutProps",
+              "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthLayoutProps",
+                "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthLayoutProps",
+              "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthLayoutProps",
+                "fileName": "src/presentation/components/templates/AuthLayout/AuthLayout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "media": {
+          "name": "media",
+          "description": "Decorative image on the right side on medium and large screens.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ src: string; alt?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ src: string; alt?: string | undefined; }"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "components": {
+    "organisms-accordion": {
+      "id": "organisms-accordion",
+      "path": "./src/presentation/components/organisms/Accordion/Accordion.stories.tsx",
+      "name": "Accordion",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Accordion",
+        "exportName": "Accordion",
+        "filePath": "src/presentation/components/organisms/Accordion/Accordion.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly { id: string; title: string; content: ReactNode; }[]",
+              "element": {
+                "name": "{ id: string; title: string; content: ReactNode; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/presentation/components/organisms/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/presentation/components/organisms/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/presentation/components/organisms/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/presentation/components/organisms/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/presentation/components/organisms/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/presentation/components/organisms/Accordion/Accordion.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { id: string; title: string; content: ReactNode; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; title: string; content: ReactNode; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; title: string; content: ReactNode; }[]"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

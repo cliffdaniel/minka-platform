@@ -1,0 +1,91 @@
+{
+  "components": {
+    "product-activateaccountform": {
+      "id": "product-activateaccountform",
+      "name": "ActivateAccountForm",
+      "path": "./src/presentation/components/product/account/ActivateAccountForm/ActivateAccountForm.stories.tsx",
+      "import": "import { ActivateAccountForm } from './ActivateAccountForm';\nimport { Panel } from '@/src/presentation/components/product/dashboard/Panel/Panel';",
+      "stories": {
+        "product-activateaccountform--default": {
+          "id": "product-activateaccountform--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ActivateAccountForm\n    token=\"demo-token-de-43-caracteres-para-storybook-0\"\n    name=\"Club Misti Runners\"\n    email=\"club@example.test\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ActivateAccountForm",
+            {
+              "kind": "attr",
+              "arg": "token",
+              "text": "\n    token=\"demo-token-de-43-caracteres-para-storybook-0\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"Club Misti Runners\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "email",
+              "text": "\n    email=\"club@example.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "token",
+                "name",
+                "email"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-activateaccountform--passwords-do-not-match": {
+          "id": "product-activateaccountform--passwords-do-not-match",
+          "name": "Passwords Do Not Match",
+          "snippet": "const PasswordsDoNotMatch = () => (\n  <ActivateAccountForm\n    token=\"demo-token-de-43-caracteres-para-storybook-0\"\n    name=\"Club Misti Runners\"\n    email=\"club@example.test\"\n  />\n);",
+          "template": [
+            "const PasswordsDoNotMatch = () => (\n  <ActivateAccountForm",
+            {
+              "kind": "attr",
+              "arg": "token",
+              "text": "\n    token=\"demo-token-de-43-caracteres-para-storybook-0\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"Club Misti Runners\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "email",
+              "text": "\n    email=\"club@example.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "token",
+                "name",
+                "email"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,200 @@
+{
+  "components": {
+    "organisms-hero": {
+      "id": "organisms-hero",
+      "path": "./src/presentation/components/organisms/Hero/Hero.stories.tsx",
+      "name": "Hero",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Hero",
+        "exportName": "Hero",
+        "filePath": "src/presentation/components/organisms/Hero/Hero.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "media": {
+            "name": "media",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'start'"
+            },
+            "parent": {
+              "name": "HeroProps",
+              "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeroProps",
+                "fileName": "src/presentation/components/organisms/Hero/Hero.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "media": {
+          "name": "media",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\""
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

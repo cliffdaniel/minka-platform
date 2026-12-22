@@ -1,0 +1,91 @@
+{
+  "components": {
+    "product-saveeventbutton": {
+      "id": "product-saveeventbutton",
+      "name": "SaveEventButton",
+      "path": "./src/presentation/components/product/public-site/SaveEventButton/SaveEventButton.stories.tsx",
+      "import": "import { SaveEventButton } from './SaveEventButton';",
+      "stories": {
+        "product-saveeventbutton--not-saved": {
+          "id": "product-saveeventbutton--not-saved",
+          "name": "Not Saved",
+          "snippet": "const NotSaved = () => (\n  <SaveEventButton\n    eventId=\"e-familia\"\n    title=\"Corre en Familia Lima\"\n    saved={false}\n  />\n);",
+          "template": [
+            "const NotSaved = () => (\n  <SaveEventButton",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-familia\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Corre en Familia Lima\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "saved",
+              "text": "\n    saved={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "title",
+                "saved"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-saveeventbutton--saved": {
+          "id": "product-saveeventbutton--saved",
+          "name": "Saved",
+          "snippet": "const Saved = () => (\n  <SaveEventButton eventId=\"e-familia\" title=\"Corre en Familia Lima\" saved />\n);",
+          "template": [
+            "const Saved = () => (\n  <SaveEventButton",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": " eventId=\"e-familia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Corre en Familia Lima\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "saved",
+              "text": " saved",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "title",
+                "saved"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

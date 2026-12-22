@@ -1,0 +1,322 @@
+{
+  "components": {
+    "product-eventstable": {
+      "id": "product-eventstable",
+      "name": "EventsTable",
+      "path": "./src/presentation/components/product/dashboard/EventsTable/EventsTable.stories.tsx",
+      "import": "import { EventsTable } from './EventsTable';\nimport { dashboardEvents } from '@/src/presentation/fixtures/demo-dashboard';\nimport { demoOrganizer, previewTime } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-eventstable--organizer": {
+          "id": "product-eventstable--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => (\n  <EventsTable\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}\n    canPublish\n  />\n);",
+          "template": [
+            "const Organizer = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventstable--athlete": {
+          "id": "product-eventstable--athlete",
+          "name": "Athlete",
+          "snippet": "const Athlete = () => (\n  <EventsTable\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}\n    canPublish={false}\n  />\n);",
+          "template": [
+            "const Athlete = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventstable--mobile": {
+          "id": "product-eventstable--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <EventsTable\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}\n    canPublish\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventstable--empty": {
+          "id": "product-eventstable--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <EventsTable events={[]} canPublish />;",
+          "template": [
+            "const Empty = () => <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": " canPublish",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventstable--search-and-paginate": {
+          "id": "product-eventstable--search-and-paginate",
+          "name": "Search And Paginate",
+          "snippet": "const SearchAndPaginate = () => (\n  <EventsTable\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}\n    canPublish\n  />\n);",
+          "template": [
+            "const SearchAndPaginate = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventstable--opens-program": {
+          "id": "product-eventstable--opens-program",
+          "name": "Opens Program",
+          "snippet": "const OpensProgram = () => (\n  <EventsTable\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}\n    canPublish\n  />\n);",
+          "template": [
+            "const OpensProgram = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={Array.from({ length: 14 }, (_, index) => {\n        const base = dashboardEvents[index % dashboardEvents.length];\n\n        return {\n            ...base,\n            id: `e${index}`,\n            title: `${base.title} ${index + 1}`,\n            organizer: demoOrganizer,\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventstable--manages-own-events": {
+          "id": "product-eventstable--manages-own-events",
+          "name": "Manages Own Events",
+          "snippet": "const ManagesOwnEvents = () => (\n  <EventsTable\n    events={dashboardEvents.map((event) => ({\n        ...event,\n        organizerId: demoOrganizer.id,\n        organizer: demoOrganizer,\n    }))}\n    canPublish\n    manager={{ id: demoOrganizer.id, role: 'organizer', now: previewTime }}\n  />\n);",
+          "template": [
+            "const ManagesOwnEvents = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents.map((event) => ({\n        ...event,\n        organizerId: demoOrganizer.id,\n        organizer: demoOrganizer,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "manager",
+              "text": "\n    manager={{ id: demoOrganizer.id, role: 'organizer', now: previewTime }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish",
+                "manager"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventstable--unpublishes-event": {
+          "id": "product-eventstable--unpublishes-event",
+          "name": "Unpublishes Event",
+          "snippet": "const UnpublishesEvent = () => (\n  <EventsTable\n    events={dashboardEvents.map((event) => ({\n        ...event,\n        organizerId: demoOrganizer.id,\n        organizer: demoOrganizer,\n    }))}\n    canPublish\n    manager={{ id: demoOrganizer.id, role: 'organizer', now: previewTime }}\n  />\n);",
+          "template": [
+            "const UnpublishesEvent = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents.map((event) => ({\n        ...event,\n        organizerId: demoOrganizer.id,\n        organizer: demoOrganizer,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "manager",
+              "text": "\n    manager={{ id: demoOrganizer.id, role: 'organizer', now: previewTime }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish",
+                "manager"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventstable--finished-event-only-duplicates": {
+          "id": "product-eventstable--finished-event-only-duplicates",
+          "name": "Finished Event Only Duplicates",
+          "snippet": "const FinishedEventOnlyDuplicates = () => (\n  <EventsTable\n    events={dashboardEvents.map((event) => ({\n        ...event,\n        organizerId: demoOrganizer.id,\n        organizer: demoOrganizer,\n    }))}\n    canPublish\n    manager={{ id: demoOrganizer.id, role: 'organizer', now: previewTime }}\n  />\n);",
+          "template": [
+            "const FinishedEventOnlyDuplicates = () => (\n  <EventsTable",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents.map((event) => ({\n        ...event,\n        organizerId: demoOrganizer.id,\n        organizer: demoOrganizer,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "manager",
+              "text": "\n    manager={{ id: demoOrganizer.id, role: 'organizer', now: previewTime }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events",
+                "canPublish",
+                "manager"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

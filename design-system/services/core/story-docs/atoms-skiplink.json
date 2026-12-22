@@ -1,0 +1,21 @@
+{
+  "components": {
+    "atoms-skiplink": {
+      "id": "atoms-skiplink",
+      "name": "SkipLink",
+      "path": "./src/presentation/components/atoms/SkipLink/SkipLink.stories.tsx",
+      "import": "import { SkipLink } from './SkipLink';",
+      "stories": {
+        "atoms-skiplink--default": {
+          "id": "atoms-skiplink--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <div style={{ minHeight: 80 }}>\n        <SkipLink href=\"#contenido\" />\n        <p className=\"ds-text\">Pulsa Tab para ver el enlace de salto.</p>\n        <main id=\"contenido\" tabIndex={-1} />\n    </div>\n);",
+          "template": [
+            "const Default = () => (\n    <div style={{ minHeight: 80 }}>\n        <SkipLink href=\"#contenido\" />\n        <p className=\"ds-text\">Pulsa Tab para ver el enlace de salto.</p>\n        <main id=\"contenido\" tabIndex={-1} />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

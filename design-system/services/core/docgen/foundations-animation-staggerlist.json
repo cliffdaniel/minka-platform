@@ -1,0 +1,321 @@
+{
+  "components": {
+    "foundations-animation-staggerlist": {
+      "id": "foundations-animation-staggerlist",
+      "path": "./src/presentation/motion/StaggerList.stories.tsx",
+      "name": "StaggerList",
+      "description": "Results that appear one by one (section 5: selfie search, bib search). Its items start hidden,\nso use it for content that arrives on the client, never for what the server renders on first load.\nItems added later appear on their own. With reduced motion each item only fades in.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StaggerList",
+        "exportName": "StaggerList",
+        "filePath": "src/presentation/motion/StaggerList.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`StaggerItem` children.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaggerListProps",
+              "fileName": "src/presentation/motion/StaggerList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaggerListProps",
+                "fileName": "src/presentation/motion/StaggerList.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ul\" | \"ol\"",
+              "value": [
+                {
+                  "value": "\"ul\""
+                },
+                {
+                  "value": "\"ol\""
+                }
+              ]
+            },
+            "description": "`ul` (the default) or `ol`.",
+            "defaultValue": {
+              "value": "'ul'"
+            },
+            "parent": {
+              "name": "StaggerListProps",
+              "fileName": "src/presentation/motion/StaggerList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaggerListProps",
+                "fileName": "src/presentation/motion/StaggerList.tsx"
+              }
+            ]
+          },
+          "when": {
+            "name": "when",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"mount\" | \"visible\"",
+              "value": [
+                {
+                  "value": "\"mount\""
+                },
+                {
+                  "value": "\"visible\""
+                }
+              ]
+            },
+            "description": "`mount`: as soon as it renders (results that just arrived); `visible`: when scrolled into view.",
+            "defaultValue": {
+              "value": "'mount'"
+            },
+            "parent": {
+              "name": "StaggerListProps",
+              "fileName": "src/presentation/motion/StaggerList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaggerListProps",
+                "fileName": "src/presentation/motion/StaggerList.tsx"
+              }
+            ]
+          },
+          "stagger": {
+            "name": "stagger",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The delay between two items, in seconds.",
+            "defaultValue": {
+              "value": "0.06"
+            },
+            "parent": {
+              "name": "StaggerListProps",
+              "fileName": "src/presentation/motion/StaggerList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaggerListProps",
+                "fileName": "src/presentation/motion/StaggerList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaggerListProps",
+              "fileName": "src/presentation/motion/StaggerList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaggerListProps",
+                "fileName": "src/presentation/motion/StaggerList.tsx"
+              }
+            ]
+          },
+          "aria-busy": {
+            "name": "aria-busy",
+            "required": false,
+            "type": {
+              "name": "Booleanish | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "`StaggerItem` children.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "`ul` (the default) or `ol`.",
+          "type": {
+            "required": false,
+            "raw": "\"ul\" | \"ol\"",
+            "name": "enum",
+            "value": [
+              "ul",
+              "ol"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ul\" | \"ol\""
+            },
+            "defaultValue": {
+              "summary": "'ul'"
+            }
+          }
+        },
+        "when": {
+          "name": "when",
+          "description": "`mount`: as soon as it renders (results that just arrived); `visible`: when scrolled into view.",
+          "type": {
+            "required": false,
+            "raw": "\"mount\" | \"visible\"",
+            "name": "enum",
+            "value": [
+              "mount",
+              "visible"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"mount\" | \"visible\""
+            },
+            "defaultValue": {
+              "summary": "'mount'"
+            }
+          }
+        },
+        "stagger": {
+          "name": "stagger",
+          "description": "The delay between two items, in seconds.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.06"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-busy": {
+          "name": "aria-busy",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Booleanish | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Booleanish | undefined"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

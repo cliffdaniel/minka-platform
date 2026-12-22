@@ -1,0 +1,89 @@
+{
+  "components": {
+    "product-organizerform": {
+      "id": "product-organizerform",
+      "name": "OrganizerForm",
+      "path": "./src/presentation/components/product/dashboard/OrganizerForm/OrganizerForm.stories.tsx",
+      "import": "import { OrganizerForm } from './OrganizerForm';\nimport { Panel } from '@/src/presentation/components/product/dashboard/Panel/Panel';",
+      "stories": {
+        "product-organizerform--default": {
+          "id": "product-organizerform--default",
+          "name": "Default",
+          "snippet": "const Default = () => <OrganizerForm />;",
+          "template": [
+            "const Default = () => <OrganizerForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerform--invited": {
+          "id": "product-organizerform--invited",
+          "name": "Invited",
+          "snippet": "const Invited = () => <OrganizerForm />;",
+          "template": [
+            "const Invited = () => <OrganizerForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerform--photographer": {
+          "id": "product-organizerform--photographer",
+          "name": "Photographer",
+          "snippet": "const Photographer = () => <OrganizerForm role=\"photographer\" />;",
+          "template": [
+            "const Photographer = () => <OrganizerForm",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"photographer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerform--duplicate-email": {
+          "id": "product-organizerform--duplicate-email",
+          "name": "Duplicate Email",
+          "snippet": "const DuplicateEmail = () => <OrganizerForm />;",
+          "template": [
+            "const DuplicateEmail = () => <OrganizerForm",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

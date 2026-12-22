@@ -1,0 +1,132 @@
+{
+  "components": {
+    "product-liveregistrationstable": {
+      "id": "product-liveregistrationstable",
+      "name": "LiveRegistrationsTable",
+      "path": "./src/presentation/components/product/dashboard/LiveRegistrationsTable/LiveRegistrationsTable.stories.tsx",
+      "import": "import { LiveRegistrationsTable } from './LiveRegistrationsTable';",
+      "stories": {
+        "product-liveregistrationstable--default": {
+          "id": "product-liveregistrationstable--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <LiveRegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <LiveRegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-liveregistrationstable--refetches-after-confirming": {
+          "id": "product-liveregistrationstable--refetches-after-confirming",
+          "name": "Refetches After Confirming",
+          "snippet": "const RefetchesAfterConfirming = () => (\n  <LiveRegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n  />\n);",
+          "template": [
+            "const RefetchesAfterConfirming = () => (\n  <LiveRegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Confirming a payment refetches the registrations: the row and the figures update in place."
+        },
+        "product-liveregistrationstable--load-failed": {
+          "id": "product-liveregistrationstable--load-failed",
+          "name": "Load Failed",
+          "snippet": "const LoadFailed = () => (\n  <LiveRegistrationsTable\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}\n  />\n);",
+          "template": [
+            "const LoadFailed = () => (\n  <LiveRegistrationsTable",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { id: 'm-21k', name: '21K' },\n        { id: 'm-5k', name: '5K' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The registrations did not load: a notice with a retry."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

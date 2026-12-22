@@ -1,0 +1,96 @@
+{
+  "components": {
+    "product-photographerprofileform": {
+      "id": "product-photographerprofileform",
+      "name": "PhotographerProfileForm",
+      "path": "./src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.stories.tsx",
+      "import": "import { PhotographerProfileForm } from './PhotographerProfileForm';\nimport { photographerProfile } from '@/src/presentation/fixtures/photos';\nimport { demoYapeQr } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-photographerprofileform--default": {
+          "id": "product-photographerprofileform--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PhotographerProfileForm profile={photographerProfile} />;",
+          "template": [
+            "const Default = () => <PhotographerProfileForm",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": " profile={photographerProfile}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-photographerprofileform--empty": {
+          "id": "product-photographerprofileform--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <PhotographerProfileForm\n    profile={{\n        photographerId: 'runkay-photographer',\n        displayName: 'Foto Andina',\n        city: null,\n        bio: null,\n        instagram: null,\n        website: null,\n        contactEmail: null,\n        whatsapp: null,\n        yape: null,\n        yapeHolder: null,\n        paymentAccount: null,\n        logoVersion: null,\n    }}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <PhotographerProfileForm",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        photographerId: 'runkay-photographer',\n        displayName: 'Foto Andina',\n        city: null,\n        bio: null,\n        instagram: null,\n        website: null,\n        contactEmail: null,\n        whatsapp: null,\n        yape: null,\n        yapeHolder: null,\n        paymentAccount: null,\n        logoVersion: null,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-photographerprofileform--with-yape-qr": {
+          "id": "product-photographerprofileform--with-yape-qr",
+          "name": "With Yape Qr",
+          "snippet": "const WithYapeQr = () => (\n  <PhotographerProfileForm\n    profile={{\n        photographerId: 'runkay-photographer',\n        displayName: 'Foto Andina',\n        city: 'Arequipa',\n        bio: 'Fotografía deportiva en carreras de montaña y ruta del sur del Perú.',\n        instagram: 'https://www.instagram.com/fotoandina',\n        website: 'https://fotoandina.example.test',\n        contactEmail: 'fotos@example.test',\n        whatsapp: '+51987654321',\n        yape: '+51987654321',\n        yapeHolder: 'Foto Andina',\n        paymentAccount: null,\n        logoVersion: null,\n        yapeQr: true,\n    }}\n    yapeQrPreview={demoYapeQr}\n  />\n);",
+          "template": [
+            "const WithYapeQr = () => (\n  <PhotographerProfileForm",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        photographerId: 'runkay-photographer',\n        displayName: 'Foto Andina',\n        city: 'Arequipa',\n        bio: 'Fotografía deportiva en carreras de montaña y ruta del sur del Perú.',\n        instagram: 'https://www.instagram.com/fotoandina',\n        website: 'https://fotoandina.example.test',\n        contactEmail: 'fotos@example.test',\n        whatsapp: '+51987654321',\n        yape: '+51987654321',\n        yapeHolder: 'Foto Andina',\n        paymentAccount: null,\n        logoVersion: null,\n        yapeQr: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "yapeQrPreview",
+              "text": "\n    yapeQrPreview={demoYapeQr}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "yapeQrPreview"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With their Yape QR, to collect payment for their photos."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

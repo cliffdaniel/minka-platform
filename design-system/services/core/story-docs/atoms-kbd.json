@@ -1,0 +1,46 @@
+{
+  "components": {
+    "atoms-kbd": {
+      "id": "atoms-kbd",
+      "name": "Kbd",
+      "path": "./src/presentation/components/atoms/Kbd/Kbd.stories.tsx",
+      "import": "import { Kbd } from './Kbd';",
+      "stories": {
+        "atoms-kbd--single": {
+          "id": "atoms-kbd--single",
+          "name": "Single",
+          "snippet": "const Single = () => <Kbd>Esc</Kbd>;",
+          "template": [
+            "const Single = () => <Kbd",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Esc"
+            },
+            "</Kbd>;"
+          ]
+        },
+        "atoms-kbd--combo": {
+          "id": "atoms-kbd--combo",
+          "name": "Combo",
+          "snippet": "const Combo = () => (\n    <p className=\"ds-text\">\n        <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> abre la búsqueda\n    </p>\n);",
+          "template": [
+            "const Combo = () => (\n    <p className=\"ds-text\">\n        <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> abre la búsqueda\n    </p>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

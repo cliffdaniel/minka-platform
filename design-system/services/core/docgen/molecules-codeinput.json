@@ -1,0 +1,353 @@
+{
+  "components": {
+    "molecules-codeinput": {
+      "id": "molecules-codeinput",
+      "path": "./src/presentation/components/molecules/CodeInput/CodeInput.stories.tsx",
+      "name": "CodeInput",
+      "description": "One-time code in one-digit boxes. Pasting the whole code (or the phone suggesting it with\n`autocomplete=\"one-time-code\"`) fills every box; Backspace goes back to the previous one.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CodeInput",
+        "exportName": "CodeInput",
+        "filePath": "src/presentation/components/molecules/CodeInput/CodeInput.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the hidden field that carries the full code in the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The group's title, such as «Código de 6 dígitos».",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "length": {
+            "name": "length",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many boxes.",
+            "defaultValue": {
+              "value": "6"
+            },
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "hint": {
+            "name": "hint",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(code: string) => void"
+            },
+            "description": "Every time the code changes (digits only).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "onComplete": {
+            "name": "onComplete",
+            "required": false,
+            "type": {
+              "name": "(code: string) => void"
+            },
+            "description": "When every box is filled, for example to submit the form.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CodeInputProps",
+              "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CodeInputProps",
+                "fileName": "src/presentation/components/molecules/CodeInput/CodeInput.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<CodeInputHandle> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "Name of the hidden field that carries the full code in the form.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The group's title, such as «Código de 6 dígitos».",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "length": {
+          "name": "length",
+          "description": "How many boxes.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "6"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hint": {
+          "name": "hint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Every time the code changes (digits only).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(code: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(code: string) => void"
+            }
+          }
+        },
+        "onComplete": {
+          "name": "onComplete",
+          "description": "When every box is filled, for example to submit the form.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(code: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(code: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

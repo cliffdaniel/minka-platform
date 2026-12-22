@@ -1,0 +1,60 @@
+{
+  "components": {
+    "product-athletecircuitspanel": {
+      "id": "product-athletecircuitspanel",
+      "path": "./src/presentation/components/product/circuits/AthleteCircuitsPanel/AthleteCircuitsPanel.stories.tsx",
+      "name": "AthleteCircuitsPanel",
+      "description": "«Circuitos» of the athlete passport: position and points in each published circuit they ran. Hidden when empty.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AthleteCircuitsPanel",
+        "exportName": "AthleteCircuitsPanel",
+        "filePath": "src/presentation/components/product/circuits/AthleteCircuitsPanel/AthleteCircuitsPanel.tsx",
+        "props": {
+          "circuits": {
+            "name": "circuits",
+            "required": true,
+            "type": {
+              "name": "readonly AthleteCircuit[]",
+              "element": {
+                "name": "AthleteCircuit"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AthleteCircuitsPanelProps",
+              "fileName": "src/presentation/components/product/circuits/AthleteCircuitsPanel/AthleteCircuitsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AthleteCircuitsPanelProps",
+                "fileName": "src/presentation/components/product/circuits/AthleteCircuitsPanel/AthleteCircuitsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "circuits": {
+          "name": "circuits",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly AthleteCircuit[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AthleteCircuit"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly AthleteCircuit[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

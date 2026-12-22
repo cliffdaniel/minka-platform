@@ -1,0 +1,121 @@
+{
+  "components": {
+    "molecules-avatargroup": {
+      "id": "molecules-avatargroup",
+      "path": "./src/presentation/components/molecules/AvatarGroup/AvatarGroup.stories.tsx",
+      "name": "AvatarGroup",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AvatarGroup",
+        "exportName": "AvatarGroup",
+        "filePath": "src/presentation/components/molecules/AvatarGroup/AvatarGroup.tsx",
+        "props": {
+          "people": {
+            "name": "people",
+            "required": true,
+            "type": {
+              "name": "readonly { name: string; src?: string | undefined; }[]",
+              "element": {
+                "name": "{ name: string; src?: string | undefined; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "4"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "36"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "people": {
+          "name": "people",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { name: string; src?: string | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ name: string; src?: string | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { name: string; src?: string | undefined; }[]"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "36"
+            }
+          }
+        }
+      }
+    }
+  }
+}

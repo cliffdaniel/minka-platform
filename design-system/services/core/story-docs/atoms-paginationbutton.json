@@ -1,0 +1,110 @@
+{
+  "components": {
+    "atoms-paginationbutton": {
+      "id": "atoms-paginationbutton",
+      "name": "PaginationButton",
+      "path": "./src/presentation/components/atoms/PaginationButton/PaginationButton.stories.tsx",
+      "import": "import { PaginationButton } from './PaginationButton';",
+      "stories": {
+        "atoms-paginationbutton--default": {
+          "id": "atoms-paginationbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PaginationButton page={2} />;",
+          "template": [
+            "const Default = () => <PaginationButton",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-paginationbutton--current": {
+          "id": "atoms-paginationbutton--current",
+          "name": "Current",
+          "snippet": "const Current = () => <PaginationButton page={3} current />;",
+          "template": [
+            "const Current = () => <PaginationButton",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-paginationbutton--disabled": {
+          "id": "atoms-paginationbutton--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <PaginationButton page={4} disabled />;",
+          "template": [
+            "const Disabled = () => <PaginationButton",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-paginationbutton--row": {
+          "id": "atoms-paginationbutton--row",
+          "name": "Row",
+          "snippet": "const Row = () => (\n    <div className=\"flex gap-1\">\n        {[1, 2, 3, 4].map((page) => (\n            <PaginationButton key={page} page={page} current={page === 2} />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Row = () => (\n    <div className=\"flex gap-1\">\n        {[1, 2, 3, 4].map((page) => (\n            <PaginationButton key={page} page={page} current={page === 2} />\n        ))}\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

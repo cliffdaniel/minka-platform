@@ -1,0 +1,109 @@
+{
+  "components": {
+    "molecules-formfooter": {
+      "id": "molecules-formfooter",
+      "name": "FormFooter",
+      "path": "./src/presentation/components/molecules/FormFooter/FormFooter.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { FormFooter } from './FormFooter';",
+      "stories": {
+        "molecules-formfooter--default": {
+          "id": "molecules-formfooter--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FormFooter\n    note=\"* Campos obligatorios.\"\n    actions={<>\n        <Button label=\"Descartar\" variant=\"outline\" />\n        <Button label=\"Guardar\" type=\"submit\" />\n    </>}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <FormFooter",
+            {
+              "kind": "attr",
+              "arg": "note",
+              "text": "\n    note=\"* Campos obligatorios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Descartar\" variant=\"outline\" />\n        <Button label=\"Guardar\" type=\"submit\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "note",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-formfooter--without-note": {
+          "id": "molecules-formfooter--without-note",
+          "name": "Without Note",
+          "snippet": "const WithoutNote = () => (\n  <FormFooter\n    note={undefined}\n    actions={<>\n        <Button label=\"Descartar\" variant=\"outline\" />\n        <Button label=\"Guardar\" type=\"submit\" />\n    </>}\n  />\n);",
+          "template": [
+            "const WithoutNote = () => (\n  <FormFooter",
+            {
+              "kind": "attr",
+              "arg": "note",
+              "text": "\n    note={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Descartar\" variant=\"outline\" />\n        <Button label=\"Guardar\" type=\"submit\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "note",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-formfooter--mobile": {
+          "id": "molecules-formfooter--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <FormFooter\n    note=\"* Campos obligatorios.\"\n    actions={<>\n        <Button label=\"Descartar\" variant=\"outline\" />\n        <Button label=\"Guardar\" type=\"submit\" />\n    </>}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <FormFooter",
+            {
+              "kind": "attr",
+              "arg": "note",
+              "text": "\n    note=\"* Campos obligatorios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Descartar\" variant=\"outline\" />\n        <Button label=\"Guardar\" type=\"submit\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "note",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

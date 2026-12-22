@@ -1,0 +1,32 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{m as t,n,o as r,x as i}from"./blocks-Cx5e9uPt.js";import{t as a}from"./jsx-runtime-mpJRzLmx.js";import{i as o,r as s}from"./react-Dccvczgi.js";import{n as c,t as l}from"./DocTable-Zeoh_T-5.js";import{n as u,t as d}from"./TokenColorPalette-CWLg_Sy7.js";import{i as f,n as p,r as m,t as h}from"./Wiku.stories-CZkoJTtc.js";import{r as g,t as _}from"./WikuRunAcross.stories-CuSM6RhX.js";function v(e){let i={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...o(),...e.components};return(0,b.jsxs)(b.Fragment,{children:[(0,b.jsx)(t,{of:m}),`
+`,(0,b.jsx)(i.h1,{id:`mascot`,children:`Mascot`}),`
+`,(0,b.jsxs)(i.p,{children:[(0,b.jsx)(i.strong,{children:`Wiku`}),` is Runkay's mascot: a vicuña from the Andes in full body, «Wiku canchero». He stands with his arms crossed, wearing sport sunglasses, a finisher medal, a white tee, green shorts and dark shoes with lime soles. The owner chose him on December 20, 2026. He is an illustration of the system, not a UI element: he adds warmth to moments that matter and never carries information on his own.`]}),`
+`,(0,b.jsx)(n,{of:h}),`
+`,(0,b.jsx)(r,{of:h}),`
+`,(0,b.jsx)(i.h2,{id:`the-component`,children:`The component`}),`
+`,(0,b.jsxs)(i.p,{children:[(0,b.jsx)(i.code,{children:`Wiku`}),` (`,(0,b.jsx)(i.code,{children:`foundations/Wiku`}),`) is rigged from his three poses (`,(0,b.jsx)(i.code,{children:`idle`}),`, `,(0,b.jsx)(i.code,{children:`run`}),` and `,(0,b.jsx)(i.code,{children:`summit`}),`, source drawing `,(0,b.jsx)(i.code,{children:`docs/brand/wiku-idle.svg`}),`) with named parts (head, ears, eyes, glasses, torso, arms, legs, medal and shadow) and animated with Motion's bounce spring (`,(0,b.jsx)(i.code,{children:`spring.bounce`}),`).`]}),`
+`,(0,b.jsxs)(i.ul,{children:[`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.code,{children:`animation`}),`: `,(0,b.jsx)(i.code,{children:`idle`}),` (default), `,(0,b.jsx)(i.code,{children:`run`}),`, `,(0,b.jsx)(i.code,{children:`jump`}),`, `,(0,b.jsx)(i.code,{children:`celebrate`}),` or `,(0,b.jsx)(i.code,{children:`wave`}),`.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.code,{children:`size`}),` is the height in px; the width keeps the drawing's proportion.`]}),`
+`,(0,b.jsxs)(i.li,{children:[`Without `,(0,b.jsx)(i.code,{children:`decorative`}),`, he is `,(0,b.jsx)(i.code,{children:`role="img"`}),` with the name «Wiku»; with `,(0,b.jsx)(i.code,{children:`decorative`}),`, he is hidden from assistive technology. Use `,(0,b.jsx)(i.code,{children:`decorative`}),` whenever the text next to him already says everything, which is almost always.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.code,{children:`interactive`}),`: on a desktop he follows the pointer with his head, and hovering or tapping him makes him jump.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.code,{children:`still`}),`: holds the pose with no animation (reduced motion does the same on its own).`]}),`
+`]}),`
+`,(0,b.jsx)(n,{of:p}),`
+`,(0,b.jsxs)(i.p,{children:[(0,b.jsx)(i.code,{children:`WikuRunAcross`}),` runs him across the width of its container, for the 404 page («te saliste de la ruta»):`]}),`
+`,(0,b.jsx)(n,{of:_}),`
+`,(0,b.jsx)(i.p,{children:`He appears only where the owner approved: the beta gate, the 404 page and the welcome right after creating an account. Anywhere else needs the owner's approval.`}),`
+`,(0,b.jsx)(i.h2,{id:`animations`,children:`Animations`}),`
+`,(0,b.jsx)(l,{caption:`Wiku's animations and where they go`,columns:[`Animation`,`What it does`,`Where`],rows:[[(0,b.jsx)(i.code,{children:`idle`}),`Canchero pose. Breathes, blinks every 4 to 6 seconds, a glint across the glasses, a small nod. Loops.`,`Welcome, empty states, the beta gate, the footer.`],[(0,b.jsx)(i.code,{children:`run`}),`A real run cycle: legs and arms swing, the body bobs, the headband flutters, speed lines. Loops.`,`Loaders, uploads, selfie search, waiting for a payment, the 404 page («te saliste de la ruta») and expired links.`],[(0,b.jsx)(i.code,{children:`jump`}),`Squash, jump and stretch; lands with a bounce. Plays once, then returns to idle.`,`Success: registration sent, payment confirmed, kit delivered, document signed.`],[(0,b.jsx)(i.code,{children:`celebrate`}),`Summit pose: a fist pump and a wink. Plays once.`,`Results published, the podium, a completed profile.`],[(0,b.jsx)(i.code,{children:`wave`}),`Raises an arm. Plays once.`,`The first visit to a panel.`]]}),`
+`,(0,b.jsx)(i.h2,{id:`rules`,children:`Rules`}),`
+`,(0,b.jsxs)(i.ul,{children:[`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.strong,{children:`Decorative or named, never both.`}),` `,(0,b.jsx)(i.code,{children:`aria-hidden`}),` when the text beside him says everything; `,(0,b.jsx)(i.code,{children:`role="img"`}),` with «Wiku» when he means something on his own.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.strong,{children:`Reduced motion means a still pose.`}),` With `,(0,b.jsx)(i.code,{children:`prefers-reduced-motion`}),` (or «Motion: reduced» in the toolbar), Wiku holds a pose and nothing loops.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.strong,{children:`Nothing flashes`}),` more than three times a second, and no animation blocks input.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.strong,{children:`Off-screen, he stops`}),`: animations pause outside the viewport.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.strong,{children:`He never replaces a message.`}),` An empty state still says what is empty and what to do; Wiku keeps it company.`]}),`
+`,(0,b.jsxs)(i.li,{children:[(0,b.jsx)(i.strong,{children:`Keep the drawing exactly`}),`: the same shapes and colors, never recolored, cropped or redrawn.`]}),`
+`]}),`
+`,(0,b.jsx)(i.h2,{id:`colors`,children:`Colors`}),`
+`,(0,b.jsxs)(i.p,{children:[`Wiku uses the system's `,(0,b.jsx)(i.code,{children:`ink`}),`, `,(0,b.jsx)(i.code,{children:`green`}),`, `,(0,b.jsx)(i.code,{children:`lime`}),` and `,(0,b.jsx)(i.code,{children:`cream`}),`, plus four fur colors that exist only for him. The fur colors are tokens of the `,(0,b.jsx)(i.code,{children:`illustration`}),` group: they are not CSS variables, and they are `,(0,b.jsx)(i.strong,{children:`never used for UI`}),`.`]}),`
+`,(0,b.jsx)(d,{role:`illustration`})]})}function y(e={}){let{wrapper:t}={...o(),...e.components};return t?(0,b.jsx)(t,{...e,children:(0,b.jsx)(v,{...e})}):v(e)}var b;function x(){return(x=e((()=>{b=a(),s(),i(),f(),g(),c(),u()})))()}x();export{y as default};

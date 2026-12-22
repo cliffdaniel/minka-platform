@@ -1,0 +1,214 @@
+{
+  "components": {
+    "product-profilehistory": {
+      "id": "product-profilehistory",
+      "name": "ProfileHistory",
+      "path": "./src/presentation/components/product/organizers/ProfileHistory/ProfileHistory.stories.tsx",
+      "import": "import { ProfileHistory } from './ProfileHistory';",
+      "stories": {
+        "product-profilehistory--populated": {
+          "id": "product-profilehistory--populated",
+          "name": "Populated",
+          "snippet": "const Populated = () => (\n  <ProfileHistory history={{ items: changes, nextCursor: null }} />\n);",
+          "template": [
+            "const Populated = () => (\n  <ProfileHistory",
+            {
+              "kind": "attr",
+              "arg": "history",
+              "text": " history={{ items: changes, nextCursor: null }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "history"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `changes` could not be resolved statically."
+        },
+        "product-profilehistory--empty": {
+          "id": "product-profilehistory--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <ProfileHistory history={{ items: [], nextCursor: null }} />\n);",
+          "template": [
+            "const Empty = () => (\n  <ProfileHistory",
+            {
+              "kind": "attr",
+              "arg": "history",
+              "text": " history={{ items: [], nextCursor: null }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "history"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-profilehistory--load-error": {
+          "id": "product-profilehistory--load-error",
+          "name": "Load Error",
+          "snippet": "const LoadError = () => <ProfileHistory history={undefined} />;",
+          "template": [
+            "const LoadError = () => <ProfileHistory",
+            {
+              "kind": "attr",
+              "arg": "history",
+              "text": " history={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "history"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-profilehistory--mobile": {
+          "id": "product-profilehistory--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <ProfileHistory history={{ items: changes, nextCursor: null }} />\n);",
+          "template": [
+            "const Mobile = () => (\n  <ProfileHistory",
+            {
+              "kind": "attr",
+              "arg": "history",
+              "text": " history={{ items: changes, nextCursor: null }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "history"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `changes` could not be resolved statically."
+        },
+        "product-profilehistory--more-pages": {
+          "id": "product-profilehistory--more-pages",
+          "name": "More Pages",
+          "snippet": "const MorePages = () => (\n  <ProfileHistory\n    history={{ items: changes, nextCursor: '3' }}\n    loadOlder={() =>\n        new Promise((resolve) => {\n            setTimeout(() => {\n                resolve({ page: { items: older, nextCursor: null } });\n            }, 200);\n        })}\n  />\n);",
+          "template": [
+            "const MorePages = () => (\n  <ProfileHistory",
+            {
+              "kind": "attr",
+              "arg": "history",
+              "text": "\n    history={{ items: changes, nextCursor: '3' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadOlder",
+              "text": "\n    loadOlder={() =>\n        new Promise((resolve) => {\n            setTimeout(() => {\n                resolve({ page: { items: older, nextCursor: null } });\n            }, 200);\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "history",
+                "loadOlder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `changes`, `older` could not be resolved statically."
+        },
+        "product-profilehistory--load-more-error": {
+          "id": "product-profilehistory--load-more-error",
+          "name": "Load More Error",
+          "snippet": "const LoadMoreError = () => (\n  <ProfileHistory\n    history={{ items: changes, nextCursor: '3' }}\n    loadOlder={() =>\n        Promise.resolve({\n            error: 'No pudimos cargar los cambios anteriores. Inténtalo de nuevo.',\n        })}\n  />\n);",
+          "template": [
+            "const LoadMoreError = () => (\n  <ProfileHistory",
+            {
+              "kind": "attr",
+              "arg": "history",
+              "text": "\n    history={{ items: changes, nextCursor: '3' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadOlder",
+              "text": "\n    loadOlder={() =>\n        Promise.resolve({\n            error: 'No pudimos cargar los cambios anteriores. Inténtalo de nuevo.',\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "history",
+                "loadOlder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `changes` could not be resolved statically."
+        },
+        "product-profilehistory--last-page": {
+          "id": "product-profilehistory--last-page",
+          "name": "Last Page",
+          "snippet": "const LastPage = () => (\n  <ProfileHistory\n    history={{ items: changes, nextCursor: null }}\n    loadOlder={() => Promise.resolve({ page: { items: [], nextCursor: null } })}\n  />\n);",
+          "template": [
+            "const LastPage = () => (\n  <ProfileHistory",
+            {
+              "kind": "attr",
+              "arg": "history",
+              "text": "\n    history={{ items: changes, nextCursor: null }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadOlder",
+              "text": "\n    loadOlder={() => Promise.resolve({ page: { items: [], nextCursor: null } })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "history",
+                "loadOlder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `changes` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

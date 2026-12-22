@@ -1,0 +1,77 @@
+{
+  "components": {
+    "product-brandcompactheader": {
+      "id": "product-brandcompactheader",
+      "path": "./src/presentation/components/product/brands/BrandCompactHeader/BrandCompactHeader.stories.tsx",
+      "name": "BrandCompactHeader",
+      "description": "The brand on the page of one of its events: logo, name and accent, linking to the brand page.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BrandCompactHeader",
+        "exportName": "BrandCompactHeader",
+        "filePath": "src/presentation/components/product/brands/BrandCompactHeader/BrandCompactHeader.tsx",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": true,
+            "type": {
+              "name": "EventBrand"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/brands/BrandCompactHeader/BrandCompactHeader.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/brands/BrandCompactHeader/BrandCompactHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "EventBrand"
+          },
+          "table": {
+            "type": {
+              "summary": "EventBrand"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "components": {
+    "product-transferslot": {
+      "id": "product-transferslot",
+      "name": "TransferSlot",
+      "path": "./src/presentation/components/product/athletes/TransferSlot/TransferSlot.stories.tsx",
+      "import": "import { TransferSlot } from './TransferSlot';",
+      "stories": {
+        "product-transferslot--offer": {
+          "id": "product-transferslot--offer",
+          "name": "Offer",
+          "snippet": "const Offer = () => (\n  <TransferSlot\n    registrationId=\"r-4\"\n    fullName=\"Jorge Ramos\"\n    modalityName=\"Caminata 6K\"\n    limit=\"2026-12-27T08:00:00-05:00\"\n    offer={null}\n  />\n);",
+          "template": [
+            "const Offer = () => (\n  <TransferSlot",
+            {
+              "kind": "attr",
+              "arg": "registrationId",
+              "text": "\n    registrationId=\"r-4\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullName",
+              "text": "\n    fullName=\"Jorge Ramos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalityName",
+              "text": "\n    modalityName=\"Caminata 6K\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "limit",
+              "text": "\n    limit=\"2026-12-27T08:00:00-05:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "offer",
+              "text": "\n    offer={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registrationId",
+                "fullName",
+                "modalityName",
+                "limit",
+                "offer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Ceder mi cupo» opens the dialog and sends the link to the other person's e-mail."
+        },
+        "product-transferslot--pending-offer": {
+          "id": "product-transferslot--pending-offer",
+          "name": "Pending Offer",
+          "snippet": "const PendingOffer = () => (\n  <TransferSlot\n    registrationId=\"r-4\"\n    fullName=\"Jorge Ramos\"\n    modalityName=\"Caminata 6K\"\n    limit=\"2026-12-27T08:00:00-05:00\"\n    offer={{ email: 'lucia.quispe@runkay.test', expiresAt: '2026-12-23T18:00:00-05:00' }}\n  />\n);",
+          "template": [
+            "const PendingOffer = () => (\n  <TransferSlot",
+            {
+              "kind": "attr",
+              "arg": "registrationId",
+              "text": "\n    registrationId=\"r-4\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullName",
+              "text": "\n    fullName=\"Jorge Ramos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalityName",
+              "text": "\n    modalityName=\"Caminata 6K\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "limit",
+              "text": "\n    limit=\"2026-12-27T08:00:00-05:00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "offer",
+              "text": "\n    offer={{ email: 'lucia.quispe@runkay.test', expiresAt: '2026-12-23T18:00:00-05:00' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registrationId",
+                "fullName",
+                "modalityName",
+                "limit",
+                "offer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With the link sent: to whom, until when and how to cancel it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

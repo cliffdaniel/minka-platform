@@ -1,0 +1,90 @@
+{
+  "components": {
+    "product-earningsview": {
+      "id": "product-earningsview",
+      "path": "./src/presentation/components/product/photos/EarningsView/EarningsView.stories.tsx",
+      "name": "EarningsView",
+      "description": "A photographer's earnings ledger: balance still to be paid out, gross sales, Runkay's commission\nand net, by album and by month, and the payouts the Runkay team recorded. It downloads as CSV.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EarningsView",
+        "exportName": "EarningsView",
+        "filePath": "src/presentation/components/product/photos/EarningsView/EarningsView.tsx",
+        "props": {
+          "earnings": {
+            "name": "earnings",
+            "required": true,
+            "type": {
+              "name": "PhotographerEarnings"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/photos/EarningsView/EarningsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/photos/EarningsView/EarningsView.tsx"
+              }
+            ]
+          },
+          "admin": {
+            "name": "admin",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The super administrator views someone else's ledger: they see who recorded each payout.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/photos/EarningsView/EarningsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/photos/EarningsView/EarningsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "earnings": {
+          "name": "earnings",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotographerEarnings"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotographerEarnings"
+            }
+          }
+        },
+        "admin": {
+          "name": "admin",
+          "description": "The super administrator views someone else's ledger: they see who recorded each payout.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

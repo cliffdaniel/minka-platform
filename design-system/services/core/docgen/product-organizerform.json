@@ -1,0 +1,104 @@
+{
+  "components": {
+    "product-organizerform": {
+      "id": "product-organizerform",
+      "path": "./src/presentation/components/product/dashboard/OrganizerForm/OrganizerForm.stories.tsx",
+      "name": "OrganizerForm",
+      "description": "Creates an organizer or a photographer account: name and e-mail. The API sends them the link to\nchoose their password.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OrganizerForm",
+        "exportName": "OrganizerForm",
+        "filePath": "src/presentation/components/product/dashboard/OrganizerForm/OrganizerForm.tsx",
+        "props": {
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"organizer\" | \"photographer\"",
+              "value": [
+                {
+                  "value": "\"organizer\""
+                },
+                {
+                  "value": "\"photographer\""
+                }
+              ]
+            },
+            "description": "Which account is created. An organizer by default.",
+            "defaultValue": {
+              "value": "'organizer'"
+            },
+            "parent": {
+              "name": "OrganizerFormProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerForm/OrganizerForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerFormProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerForm/OrganizerForm.tsx"
+              }
+            ]
+          },
+          "onCreated": {
+            "name": "onCreated",
+            "required": false,
+            "type": {
+              "name": "(message: string) => void"
+            },
+            "description": "Called with the notice for the super administrator once the account is created, for\nexample to close the dialog and refresh the list.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerFormProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerForm/OrganizerForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerFormProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerForm/OrganizerForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "role": {
+          "name": "role",
+          "description": "Which account is created. An organizer by default.",
+          "type": {
+            "required": false,
+            "raw": "\"organizer\" | \"photographer\"",
+            "name": "enum",
+            "value": [
+              "organizer",
+              "photographer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"organizer\" | \"photographer\""
+            },
+            "defaultValue": {
+              "summary": "'organizer'"
+            }
+          }
+        },
+        "onCreated": {
+          "name": "onCreated",
+          "description": "Called with the notice for the super administrator once the account is created, for\nexample to close the dialog and refresh the list.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(message: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(message: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

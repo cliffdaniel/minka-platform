@@ -1,0 +1,121 @@
+{
+  "components": {
+    "product-signinoptions": {
+      "id": "product-signinoptions",
+      "path": "./src/presentation/components/product/account/SocialSignIn/SignInOptions.stories.tsx",
+      "name": "SignInOptions",
+      "description": "The six ways to sign in, above the email form, in an even 3 × 2 grid: Google, Apple, Facebook,\nStrava, Garmin and «Celular». Owner's request: the five networks are always shown; if one has no\ncredentials yet, its route goes back to sign-in with the notice. Each network is a plain link\n(not `next/link`): a prefetch must not start a sign-in. «Celular» opens the number step right\nhere.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SignInOptions",
+        "exportName": "SignInOptions",
+        "filePath": "src/presentation/components/product/account/SocialSignIn/SocialSignIn.tsx",
+        "props": {
+          "returnTo": {
+            "name": "returnTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Site path to go back to when done (for example, the registration for an event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignInOptionsProps",
+              "fileName": "src/presentation/components/product/account/SocialSignIn/SocialSignIn.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInOptionsProps",
+                "fileName": "src/presentation/components/product/account/SocialSignIn/SocialSignIn.tsx"
+              }
+            ]
+          },
+          "registering": {
+            "name": "registering",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When creating an account: the group's name says so.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SignInOptionsProps",
+              "fileName": "src/presentation/components/product/account/SocialSignIn/SocialSignIn.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInOptionsProps",
+                "fileName": "src/presentation/components/product/account/SocialSignIn/SocialSignIn.tsx"
+              }
+            ]
+          },
+          "phoneHref": {
+            "name": "phoneHref",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where «Celular» leads (the number step on this same screen).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SignInOptionsProps",
+              "fileName": "src/presentation/components/product/account/SocialSignIn/SocialSignIn.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SignInOptionsProps",
+                "fileName": "src/presentation/components/product/account/SocialSignIn/SocialSignIn.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "returnTo": {
+          "name": "returnTo",
+          "description": "Site path to go back to when done (for example, the registration for an event).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "registering": {
+          "name": "registering",
+          "description": "When creating an account: the group's name says so.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "phoneHref": {
+          "name": "phoneHref",
+          "description": "Where «Celular» leads (the number step on this same screen).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

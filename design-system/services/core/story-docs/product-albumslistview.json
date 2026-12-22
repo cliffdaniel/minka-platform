@@ -1,0 +1,173 @@
+{
+  "components": {
+    "product-albumslistview": {
+      "id": "product-albumslistview",
+      "name": "AlbumsListView",
+      "path": "./src/presentation/components/product/photos/AlbumsListView/AlbumsListView.stories.tsx",
+      "import": "import { AlbumsListView } from './AlbumsListView';\nimport { albums, album } from '@/src/presentation/fixtures/photos';",
+      "stories": {
+        "product-albumslistview--photographer": {
+          "id": "product-albumslistview--photographer",
+          "name": "Photographer",
+          "snippet": "const Photographer = () => (\n  <AlbumsListView albums={albums} role=\"photographer\" />\n);",
+          "template": [
+            "const Photographer = () => (\n  <AlbumsListView",
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": " albums={albums}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"photographer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "albums",
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-albumslistview--organizer": {
+          "id": "product-albumslistview--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => (\n  <AlbumsListView\n    albums={albums.map((item) => ({ ...item, can: { edit: false, moderate: true } }))}\n    role=\"organizer\"\n  />\n);",
+          "template": [
+            "const Organizer = () => (\n  <AlbumsListView",
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={albums.map((item) => ({ ...item, can: { edit: false, moderate: true } }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"organizer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "albums",
+                "role"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumslistview--empty-photographer": {
+          "id": "product-albumslistview--empty-photographer",
+          "name": "Empty Photographer",
+          "snippet": "const EmptyPhotographer = () => (\n  <AlbumsListView albums={[]} role=\"photographer\" />\n);",
+          "template": [
+            "const EmptyPhotographer = () => (\n  <AlbumsListView",
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": " albums={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"photographer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "albums",
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-albumslistview--empty-organizer": {
+          "id": "product-albumslistview--empty-organizer",
+          "name": "Empty Organizer",
+          "snippet": "const EmptyOrganizer = () => <AlbumsListView albums={[]} role=\"organizer\" />;",
+          "template": [
+            "const EmptyOrganizer = () => <AlbumsListView",
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": " albums={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "albums",
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-albumslistview--single-draft": {
+          "id": "product-albumslistview--single-draft",
+          "name": "Single Draft",
+          "snippet": "const SingleDraft = () => (\n  <AlbumsListView albums={[album()]} role=\"super_admin\" />\n);",
+          "template": [
+            "const SingleDraft = () => (\n  <AlbumsListView",
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": " albums={[album()]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"super_admin\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "albums",
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

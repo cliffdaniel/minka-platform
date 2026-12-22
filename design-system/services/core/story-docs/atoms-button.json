@@ -1,0 +1,649 @@
+{
+  "components": {
+    "atoms-button": {
+      "id": "atoms-button",
+      "name": "Button",
+      "path": "./src/presentation/components/atoms/Button/Button.stories.tsx",
+      "import": "import Button from './Button';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "atoms-button--primary": {
+          "id": "atoms-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button label=\"Publicar evento\" onClick={fn()} />;",
+          "template": [
+            "const Primary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Publicar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Design System v1: ink for the main action of an area."
+        },
+        "atoms-button--brand": {
+          "id": "atoms-button--brand",
+          "name": "Brand",
+          "snippet": "const Brand = () => <Button label=\"Buscar\" onClick={fn()} variant=\"brand\" />;",
+          "template": [
+            "const Brand = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Buscar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Runkay green for the action of a search bar or a form."
+        },
+        "atoms-button--secondary": {
+          "id": "atoms-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <Button label=\"Publicar evento\" onClick={fn()} variant=\"secondary\" />\n);",
+          "template": [
+            "const Secondary = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Publicar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--outline": {
+          "id": "atoms-button--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => (\n  <Button label=\"Publicar evento\" onClick={fn()} variant=\"outline\" />\n);",
+          "template": [
+            "const Outline = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Publicar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--ghost": {
+          "id": "atoms-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => (\n  <Button label=\"Publicar evento\" onClick={fn()} variant=\"ghost\" />\n);",
+          "template": [
+            "const Ghost = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Publicar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--danger": {
+          "id": "atoms-button--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => (\n  <Button label=\"Eliminar evento\" onClick={fn()} variant=\"danger\" />\n);",
+          "template": [
+            "const Danger = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Eliminar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--with-icon": {
+          "id": "atoms-button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Button label=\"Nuevo evento\" onClick={fn()} leadingIcon=\"plus\" />\n);",
+          "template": [
+            "const WithIcon = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Nuevo evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "leadingIcon",
+              "text": " leadingIcon=\"plus\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "leadingIcon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--loading": {
+          "id": "atoms-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <Button label=\"Guardando\" onClick={fn()} loading />;",
+          "template": [
+            "const Loading = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Guardando\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "loading"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-button--disabled": {
+          "id": "atoms-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Button label=\"Publicar evento\" onClick={fn()} disabled />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Publicar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--full-width": {
+          "id": "atoms-button--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => (\n  <Button label=\"Publicar evento\" onClick={fn()} fullWidth />\n);",
+          "template": [
+            "const FullWidth = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Publicar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "fullWidth"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--sizes": {
+          "id": "atoms-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div className=\"flex flex-wrap items-center gap-3\">\n    <Button onClick={fn()} size=\"sm\" label=\"Pequeño\" />\n    <Button onClick={fn()} size=\"md\" label=\"Mediano\" />\n    <Button onClick={fn()} size=\"lg\" label=\"Grande\" />\n</div>;",
+          "template": [
+            "const Sizes = () => <div className=\"flex flex-wrap items-center gap-3\">\n    <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "onClick"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"sm\" label=\"Pequeño\" />\n    <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "onClick"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"md\" label=\"Mediano\" />\n    <Button",
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "onClick"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"lg\" label=\"Grande\" />\n</div>;"
+          ]
+        },
+        "atoms-button--all-variants": {
+          "id": "atoms-button--all-variants",
+          "name": "All Variants",
+          "snippet": "const AllVariants = (args) => (\n    <div className=\"grid gap-3\">\n        {(['primary', 'brand', 'secondary', 'outline', 'ghost', 'danger'] as const).map(\n            (variant) => (\n                <div key={variant} className=\"flex flex-wrap items-center gap-3\">\n                    <Button {...args} variant={variant} label={variant} />\n                    <Button {...args} variant={variant} label=\"Con ícono\" leadingIcon=\"check\" />\n                    <Button {...args} variant={variant} label=\"Cargando\" loading />\n                    <Button {...args} variant={variant} label=\"Deshabilitado\" disabled />\n                </div>\n            ),\n        )}\n    </div>\n);",
+          "template": [
+            "const AllVariants = (args) => (\n    <div className=\"grid gap-3\">\n        {(['primary', 'brand', 'secondary', 'outline', 'ghost', 'danger'] as const).map(\n            (variant) => (\n                <div key={variant} className=\"flex flex-wrap items-center gap-3\">\n                    <Button {...args} variant={variant} label={variant} />\n                    <Button {...args} variant={variant} label=\"Con ícono\" leadingIcon=\"check\" />\n                    <Button {...args} variant={variant} label=\"Cargando\" loading />\n                    <Button {...args} variant={variant} label=\"Deshabilitado\" disabled />\n                </div>\n            ),\n        )}\n    </div>\n);"
+          ]
+        },
+        "atoms-button--click": {
+          "id": "atoms-button--click",
+          "name": "Click",
+          "snippet": "const Click = () => <Button label=\"Publicar evento\" onClick={fn()} />;",
+          "template": [
+            "const Click = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Publicar evento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-button--as-link": {
+          "id": "atoms-button--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => (\n  <Button\n    label=\"Ver detalle\"\n    onClick={fn()}\n    href=\"#detalle\"\n    variant=\"outline\"\n  />\n);",
+          "template": [
+            "const AsLink = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Ver detalle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href=\"#detalle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"outline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "href",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-button--compact-on-mobile": {
+          "id": "atoms-button--compact-on-mobile",
+          "name": "Compact On Mobile",
+          "snippet": "const CompactOnMobile = () => (\n  <Button label=\"Nuevo\" onClick={fn()} leadingIcon=\"plus\" compact=\"mobile\" />\n);",
+          "template": [
+            "const CompactOnMobile = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Nuevo\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "leadingIcon",
+              "text": " leadingIcon=\"plus\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "compact",
+              "text": " compact=\"mobile\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "leadingIcon",
+                "compact"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-button--with-trailing-icon": {
+          "id": "atoms-button--with-trailing-icon",
+          "name": "With Trailing Icon",
+          "snippet": "const WithTrailingIcon = () => (\n  <Button\n    label=\"Ingresar\"\n    onClick={fn()}\n    trailingIcon=\"arrow-right\"\n    size=\"lg\"\n    fullWidth\n  />\n);",
+          "template": [
+            "const WithTrailingIcon = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Ingresar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trailingIcon",
+              "text": "\n    trailingIcon=\"arrow-right\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onClick",
+                "trailingIcon",
+                "size",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With a trailing arrow, like «Ingresar» and «Crear cuenta» on the sign-in screen."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

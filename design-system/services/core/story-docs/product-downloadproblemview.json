@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-downloadproblemview": {
+      "id": "product-downloadproblemview",
+      "name": "DownloadProblemView",
+      "path": "./src/presentation/components/product/photos/DownloadProblemView/DownloadProblemView.stories.tsx",
+      "import": "import { DownloadProblemView } from './DownloadProblemView';",
+      "stories": {
+        "product-downloadproblemview--expired": {
+          "id": "product-downloadproblemview--expired",
+          "name": "Expired",
+          "snippet": "const Expired = () => <DownloadProblemView reason=\"expired\" />;",
+          "template": [
+            "const Expired = () => <DownloadProblemView",
+            {
+              "kind": "attr",
+              "arg": "reason",
+              "text": " reason=\"expired\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reason"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-downloadproblemview--limit": {
+          "id": "product-downloadproblemview--limit",
+          "name": "Limit",
+          "snippet": "const Limit = () => <DownloadProblemView reason=\"limit\" />;",
+          "template": [
+            "const Limit = () => <DownloadProblemView",
+            {
+              "kind": "attr",
+              "arg": "reason",
+              "text": " reason=\"limit\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reason"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-downloadproblemview--invalid": {
+          "id": "product-downloadproblemview--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <DownloadProblemView reason=\"invalid\" />;",
+          "template": [
+            "const Invalid = () => <DownloadProblemView",
+            {
+              "kind": "attr",
+              "arg": "reason",
+              "text": " reason=\"invalid\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "reason"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

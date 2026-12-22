@@ -1,0 +1,384 @@
+{
+  "components": {
+    "product-eventscatalogview": {
+      "id": "product-eventscatalogview",
+      "path": "./src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.stories.tsx",
+      "name": "EventsCatalogView",
+      "description": "`/eventos` with Design System v1: search, chips, filters and the `EventCard` grid as an infinite\nlist. The page prefetches the list on the server; here `parameters.data` answers it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventsCatalogView",
+        "exportName": "EventsCatalogView",
+        "filePath": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "readonly Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "The upcoming events, by date.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "filters": {
+            "name": "filters",
+            "required": false,
+            "type": {
+              "name": "EventFilters"
+            },
+            "description": "The URL's filters, already validated (see `parseEventFilters`).",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "cities": {
+            "name": "cities",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Cities with events, for the filter.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "region": {
+            "name": "region",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The chosen region (`?region=`), from the links by region.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "loadFailed": {
+            "name": "loadFailed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The API did not respond: a notice shows instead of saying there are no events.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The moment of the request (milliseconds), for the date filter.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "year": {
+            "name": "year",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "personal": {
+            "name": "personal",
+            "required": false,
+            "type": {
+              "name": "{ region?: { id: string; name: string; } | undefined; dependents: boolean; }"
+            },
+            "description": "An athlete with a session: «para ti» filters and the events they saved (`undefined`: no save\nbutton).",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          },
+          "savedIds": {
+            "name": "savedIds",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsCatalogViewProps",
+              "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsCatalogViewProps",
+                "fileName": "src/presentation/components/product/public-site/EventsCatalogView/EventsCatalogView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "The upcoming events, by date.",
+          "type": {
+            "required": true,
+            "raw": "readonly Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Event[]"
+            }
+          }
+        },
+        "filters": {
+          "name": "filters",
+          "description": "The URL's filters, already validated (see `parseEventFilters`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "EventFilters"
+          },
+          "table": {
+            "type": {
+              "summary": "EventFilters"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "cities": {
+          "name": "cities",
+          "description": "Cities with events, for the filter.",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "region": {
+          "name": "region",
+          "description": "The chosen region (`?region=`), from the links by region.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loadFailed": {
+          "name": "loadFailed",
+          "description": "The API did not respond: a notice shows instead of saying there are no events.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "The moment of the request (milliseconds), for the date filter.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "year": {
+          "name": "year",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "personal": {
+          "name": "personal",
+          "description": "An athlete with a session: «para ti» filters and the events they saved (`undefined`: no save\nbutton).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ region?: { id: string; name: string; } | undefined; dependents: boolean; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ region?: { id: string; name: string; } | undefined; dependents: boolean; }"
+            }
+          }
+        },
+        "savedIds": {
+          "name": "savedIds",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

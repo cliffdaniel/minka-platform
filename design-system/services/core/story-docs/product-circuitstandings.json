@@ -1,0 +1,171 @@
+{
+  "components": {
+    "product-circuitstandings": {
+      "id": "product-circuitstandings",
+      "name": "CircuitStandings",
+      "path": "./src/presentation/components/product/circuits/CircuitStandings/CircuitStandings.stories.tsx",
+      "import": "import { CircuitStandings } from './CircuitStandings';\nimport { publicCircuit, emptyPublicCircuit } from '@/src/presentation/fixtures/circuits';",
+      "stories": {
+        "product-circuitstandings--groups": {
+          "id": "product-circuitstandings--groups",
+          "name": "Groups",
+          "snippet": "const Groups = () => (\n  <CircuitStandings\n    circuitName={publicCircuit.name}\n    standings={publicCircuit.standings}\n    stages={publicCircuit.stages}\n  />\n);",
+          "template": [
+            "const Groups = () => (\n  <CircuitStandings",
+            {
+              "kind": "attr",
+              "arg": "circuitName",
+              "text": "\n    circuitName={publicCircuit.name}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "standings",
+              "text": "\n    standings={publicCircuit.standings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stages",
+              "text": "\n    stages={publicCircuit.stages}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuitName",
+                "standings",
+                "stages"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-circuitstandings--best-stages": {
+          "id": "product-circuitstandings--best-stages",
+          "name": "Best Stages",
+          "snippet": "const BestStages = () => (\n  <CircuitStandings\n    circuitName={publicCircuit.name}\n    standings={[{\n        ...publicCircuit.standings[0],\n        rows: publicCircuit.standings[0].rows.map((row, index) =>\n            index === 0\n                ? {\n                      ...row,\n                      total: 100,\n                      stagesCounted: 1,\n                      stages: row.stages.map((stage, position) => ({\n                          ...stage,\n                          counted: position === 0,\n                      })),\n                  }\n                : row,\n        ),\n    }]}\n    stages={publicCircuit.stages}\n  />\n);",
+          "template": [
+            "const BestStages = () => (\n  <CircuitStandings",
+            {
+              "kind": "attr",
+              "arg": "circuitName",
+              "text": "\n    circuitName={publicCircuit.name}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "standings",
+              "text": "\n    standings={[{\n        ...publicCircuit.standings[0],\n        rows: publicCircuit.standings[0].rows.map((row, index) =>\n            index === 0\n                ? {\n                      ...row,\n                      total: 100,\n                      stagesCounted: 1,\n                      stages: row.stages.map((stage, position) => ({\n                          ...stage,\n                          counted: position === 0,\n                      })),\n                  }\n                : row,\n        ),\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stages",
+              "text": "\n    stages={publicCircuit.stages}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuitName",
+                "standings",
+                "stages"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A point that is not in the total (best N stages) is struck through.",
+          "warning": "Incomplete snippet: `...publicCircuit.standings[0]` could not be resolved statically."
+        },
+        "product-circuitstandings--empty": {
+          "id": "product-circuitstandings--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <CircuitStandings\n    circuitName={publicCircuit.name}\n    standings={emptyPublicCircuit.standings}\n    stages={publicCircuit.stages}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <CircuitStandings",
+            {
+              "kind": "attr",
+              "arg": "circuitName",
+              "text": "\n    circuitName={publicCircuit.name}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "standings",
+              "text": "\n    standings={emptyPublicCircuit.standings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stages",
+              "text": "\n    stages={publicCircuit.stages}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuitName",
+                "standings",
+                "stages"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-circuitstandings--mobile": {
+          "id": "product-circuitstandings--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <CircuitStandings\n    circuitName={publicCircuit.name}\n    standings={publicCircuit.standings}\n    stages={publicCircuit.stages}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <CircuitStandings",
+            {
+              "kind": "attr",
+              "arg": "circuitName",
+              "text": "\n    circuitName={publicCircuit.name}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "standings",
+              "text": "\n    standings={publicCircuit.standings}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stages",
+              "text": "\n    stages={publicCircuit.stages}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuitName",
+                "standings",
+                "stages"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

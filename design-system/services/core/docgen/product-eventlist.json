@@ -1,0 +1,253 @@
+{
+  "components": {
+    "product-eventlist": {
+      "id": "product-eventlist",
+      "path": "./src/presentation/components/product/dashboard/EventPanel/EventList.stories.tsx",
+      "name": "EventPanel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventPanel",
+        "exportName": "EventPanel",
+        "filePath": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPanelProps",
+              "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPanelProps",
+                "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+              }
+            ]
+          },
+          "events": {
+            "name": "events",
+            "required": false,
+            "type": {
+              "name": "Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPanelProps",
+              "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPanelProps",
+                "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPanelProps",
+              "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPanelProps",
+                "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPanelProps",
+              "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPanelProps",
+                "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+              }
+            ]
+          },
+          "retry": {
+            "name": "retry",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPanelProps",
+              "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPanelProps",
+                "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPanelProps",
+              "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPanelProps",
+                "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+              }
+            ]
+          },
+          "accountId": {
+            "name": "accountId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPanelProps",
+              "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPanelProps",
+                "fileName": "src/presentation/components/product/dashboard/EventPanel/EventPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Event[]"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "retry": {
+          "name": "retry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "accountId": {
+          "name": "accountId",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

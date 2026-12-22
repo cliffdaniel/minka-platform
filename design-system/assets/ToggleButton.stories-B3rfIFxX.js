@@ -1,0 +1,12 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-B1GINMZG.js";import{t as r}from"./react-Cdudld29.js";import{t as i}from"./jsx-runtime-mpJRzLmx.js";var a,o;function s(){return(s=e((()=>{a=i(),o=({pressed:e,className:t=``,...n})=>(0,a.jsx)(`button`,{type:`button`,"aria-pressed":e,className:`ds-toggle ${t}`.trim(),...n})})))()}var c,l,u,d,f,p,m,h,g,_,v,y;function b(){return(b=e((()=>{n(),c=i(),l=r(),s(),t(),{expect:u,userEvent:d,within:f}=__STORYBOOK_MODULE_TEST__,p={title:`Atoms/ToggleButton`,component:o,tags:[`autodocs`],args:{pressed:!1,children:`Solo gratuitos`}},m={args:{pressed:!1,children:`Solo gratuitos`}},h={args:{pressed:!0,children:`Solo gratuitos`}},g={args:{pressed:!1,disabled:!0,children:`No disponible`}},_=e=>{let[t,n]=(0,l.useState)(!1);return(0,c.jsx)(o,{...e,pressed:t,onClick:()=>{n(!t)}})},v={render:e=>(0,c.jsx)(_,{...e}),args:{children:`Solo gratuitos`},play:async({canvasElement:e})=>{let t=f(e).getByRole(`button`,{name:`Solo gratuitos`});await d.click(t),await u(t).toHaveAttribute(`aria-pressed`,`true`)}},y=[`Off`,`On`,`Disabled`,`Toggle`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{ args: { pressed: false, children: 'Solo gratuitos' } }`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`{ args: { pressed: true, children: 'Solo gratuitos' } }`,...h.parameters?.docs?.source}}},g.parameters={...g.parameters,docs:{...g.parameters?.docs,source:{originalSource:`{
+    args: { pressed: false, disabled: true, children: 'No disponible' },
+}`,...g.parameters?.docs?.source}}},v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+    render: (args) => <ToggleDemo {...args} />,
+    args: { children: 'Solo gratuitos' },
+    play: async ({ canvasElement }) => {
+        const toggle = within(canvasElement).getByRole('button', { name: 'Solo gratuitos' });
+
+        await userEvent.click(toggle);
+        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    },
+}`,...v.parameters?.docs?.source}}}})))()}b();export{g as Disabled,m as Off,h as On,v as Toggle,y as __namedExportsOrder,p as default};

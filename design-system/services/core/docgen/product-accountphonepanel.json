@@ -1,0 +1,106 @@
+{
+  "components": {
+    "product-accountphonepanel": {
+      "id": "product-accountphonepanel",
+      "path": "./src/presentation/components/product/account/AccountPhonePanel/AccountPhonePanel.stories.tsx",
+      "name": "AccountPhonePanel",
+      "description": "«Celular para entrar» in «Mi cuenta».",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AccountPhonePanel",
+        "exportName": "AccountPhonePanel",
+        "filePath": "src/presentation/components/product/account/AccountPhonePanel/AccountPhonePanel.tsx",
+        "props": {
+          "phone": {
+            "name": "phone",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "The account's verified phone number (`+519XXXXXXXX`), or `null`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountPhonePanelProps",
+              "fileName": "src/presentation/components/product/account/AccountPhonePanel/AccountPhonePanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccountPhonePanelProps",
+                "fileName": "src/presentation/components/product/account/AccountPhonePanel/AccountPhonePanel.tsx"
+              }
+            ]
+          },
+          "channels": {
+            "name": "channels",
+            "required": true,
+            "type": {
+              "name": "readonly (\"whatsapp\" | \"sms\")[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"sms\" | \"whatsapp\"",
+                "value": [
+                  {
+                    "value": "\"sms\""
+                  },
+                  {
+                    "value": "\"whatsapp\""
+                  }
+                ]
+              }
+            },
+            "description": "The channels the API can use to send the code; empty if it cannot send it yet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountPhonePanelProps",
+              "fileName": "src/presentation/components/product/account/AccountPhonePanel/AccountPhonePanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccountPhonePanelProps",
+                "fileName": "src/presentation/components/product/account/AccountPhonePanel/AccountPhonePanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "phone": {
+          "name": "phone",
+          "description": "The account's verified phone number (`+519XXXXXXXX`), or `null`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "channels": {
+          "name": "channels",
+          "description": "The channels the API can use to send the code; empty if it cannot send it yet.",
+          "type": {
+            "required": true,
+            "raw": "readonly (\"whatsapp\" | \"sms\")[]",
+            "name": "array",
+            "value": {
+              "raw": "\"sms\" | \"whatsapp\"",
+              "name": "enum",
+              "value": [
+                "sms",
+                "whatsapp"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly (\"whatsapp\" | \"sms\")[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

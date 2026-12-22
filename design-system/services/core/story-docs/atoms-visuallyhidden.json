@@ -1,0 +1,21 @@
+{
+  "components": {
+    "atoms-visuallyhidden": {
+      "id": "atoms-visuallyhidden",
+      "name": "VisuallyHidden",
+      "path": "./src/presentation/components/atoms/VisuallyHidden/VisuallyHidden.stories.tsx",
+      "import": "import { Icon } from '@/src/presentation/components/foundations/Icon';\nimport { VisuallyHidden } from './VisuallyHidden';",
+      "stories": {
+        "atoms-visuallyhidden--default": {
+          "id": "atoms-visuallyhidden--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <button type=\"button\" className=\"ds-btn\" data-variant=\"outline\" data-size=\"sm\">\n        <Icon name=\"trash\" />\n        <VisuallyHidden>Eliminar evento</VisuallyHidden>\n    </button>\n);",
+          "template": [
+            "const Default = () => (\n    <button type=\"button\" className=\"ds-btn\" data-variant=\"outline\" data-size=\"sm\">\n        <Icon name=\"trash\" />\n        <VisuallyHidden>Eliminar evento</VisuallyHidden>\n    </button>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,77 @@
+{
+  "components": {
+    "product-photoremovalstable": {
+      "id": "product-photoremovalstable",
+      "name": "PhotoRemovalsTable",
+      "path": "./src/presentation/components/product/photos/PhotoRemovalsTable/PhotoRemovalsTable.stories.tsx",
+      "import": "import { PhotoRemovalsTable } from './PhotoRemovalsTable';\nimport { photoRemovals, storyPhoto } from '@/src/presentation/fixtures/photos';",
+      "stories": {
+        "product-photoremovalstable--pending": {
+          "id": "product-photoremovalstable--pending",
+          "name": "Pending",
+          "snippet": "const Pending = () => (\n  <PhotoRemovalsTable\n    list={{ items: photoRemovals, total: photoRemovals.length, pending: 1 }}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Pending = () => (\n  <PhotoRemovalsTable",
+            {
+              "kind": "attr",
+              "arg": "list",
+              "text": "\n    list={{ items: photoRemovals, total: photoRemovals.length, pending: 1 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "list",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-photoremovalstable--empty": {
+          "id": "product-photoremovalstable--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <PhotoRemovalsTable\n    list={{ items: [], total: 0, pending: 0 }}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <PhotoRemovalsTable",
+            {
+              "kind": "attr",
+              "arg": "list",
+              "text": "\n    list={{ items: [], total: 0, pending: 0 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "list",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

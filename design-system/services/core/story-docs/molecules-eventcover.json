@@ -1,0 +1,111 @@
+{
+  "components": {
+    "molecules-eventcover": {
+      "id": "molecules-eventcover",
+      "name": "EventCover",
+      "path": "./src/presentation/components/molecules/EventCover/EventCover.stories.tsx",
+      "import": "import { EventCover } from './EventCover';\nimport { Photo } from '@/src/presentation/components/product/public-site/Photo/Photo';",
+      "stories": {
+        "molecules-eventcover--default": {
+          "id": "molecules-eventcover--default",
+          "name": "Default",
+          "snippet": "const Default = () => <EventCover discipline=\"running\" />;",
+          "template": [
+            "const Default = () => <EventCover",
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": " discipline=\"running\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "discipline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-eventcover--all-disciplines": {
+          "id": "molecules-eventcover--all-disciplines",
+          "name": "All Disciplines",
+          "snippet": "const AllDisciplines = () => <EventCover discipline=\"running\" />;",
+          "template": [
+            "const AllDisciplines = () => <EventCover",
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": " discipline=\"running\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "discipline"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-eventcover--hero-with-route": {
+          "id": "molecules-eventcover--hero-with-route",
+          "name": "Hero With Route",
+          "snippet": "const HeroWithRoute = () => (\n  <EventCover discipline=\"running\" palette=\"andes\" route />\n);",
+          "template": [
+            "const HeroWithRoute = () => (\n  <EventCover",
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": " discipline=\"running\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "palette",
+              "text": " palette=\"andes\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "route",
+              "text": " route",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "discipline",
+                "palette",
+                "route"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-eventcover--photo-fallback": {
+          "id": "molecules-eventcover--photo-fallback",
+          "name": "Photo Fallback",
+          "snippet": "const PhotoFallback = () => (\n    <Photo\n        src=\"https://example.com/foto.jpg\"\n        alt=\"Largada de la maratón\"\n        credit=\"Foto: sin permiso\"\n        discipline=\"swimming\"\n    />\n);",
+          "template": [
+            "const PhotoFallback = () => (\n    <Photo\n        src=\"https://example.com/foto.jpg\"\n        alt=\"Largada de la maratón\"\n        credit=\"Foto: sin permiso\"\n        discipline=\"swimming\"\n    />\n);"
+          ],
+          "description": "`Photo` without an allowed path (or without a credit) shows the landscape instead."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

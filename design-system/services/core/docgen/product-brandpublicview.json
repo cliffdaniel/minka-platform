@@ -1,0 +1,184 @@
+{
+  "components": {
+    "product-brandpublicview": {
+      "id": "product-brandpublicview",
+      "path": "./src/presentation/components/product/brands/BrandPublicView/BrandPublicView.stories.tsx",
+      "name": "BrandPublicView",
+      "description": "`/marcas/{slug}`: the brand header, its upcoming and past events, their official results and its circuits.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BrandPublicView",
+        "exportName": "BrandPublicView",
+        "filePath": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "BrandPage"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandPublicViewProps",
+              "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandPublicViewProps",
+                "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+              }
+            ]
+          },
+          "photos": {
+            "name": "photos",
+            "required": false,
+            "type": {
+              "name": "SitePhotos"
+            },
+            "description": "Registered photos per organizer for the cards; without them, the landscapes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandPublicViewProps",
+              "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandPublicViewProps",
+                "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+              }
+            ]
+          },
+          "podiums": {
+            "name": "podiums",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Blocks that other parts of the page fill in later (latest podiums, sponsors). Each one brings\nits own heading and is left out when it has nothing to show, so no empty heading appears.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandPublicViewProps",
+              "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandPublicViewProps",
+                "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+              }
+            ]
+          },
+          "sponsors": {
+            "name": "sponsors",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandPublicViewProps",
+              "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandPublicViewProps",
+                "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+              }
+            ]
+          },
+          "rootUrl": {
+            "name": "rootUrl",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "On the brand's subdomain (events-brands block G), the root site's origin for global links.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandPublicViewProps",
+              "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandPublicViewProps",
+                "fileName": "src/presentation/components/product/brands/BrandPublicView/BrandPublicView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "BrandPage"
+          },
+          "table": {
+            "type": {
+              "summary": "BrandPage"
+            }
+          }
+        },
+        "photos": {
+          "name": "photos",
+          "description": "Registered photos per organizer for the cards; without them, the landscapes.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SitePhotos"
+          },
+          "table": {
+            "type": {
+              "summary": "SitePhotos"
+            }
+          }
+        },
+        "podiums": {
+          "name": "podiums",
+          "description": "Blocks that other parts of the page fill in later (latest podiums, sponsors). Each one brings\nits own heading and is left out when it has nothing to show, so no empty heading appears.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sponsors": {
+          "name": "sponsors",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "rootUrl": {
+          "name": "rootUrl",
+          "description": "On the brand's subdomain (events-brands block G), the root site's origin for global links.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

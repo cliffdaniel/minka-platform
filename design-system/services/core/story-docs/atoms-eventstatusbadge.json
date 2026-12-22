@@ -1,0 +1,113 @@
+{
+  "components": {
+    "atoms-eventstatusbadge": {
+      "id": "atoms-eventstatusbadge",
+      "name": "EventStatusBadge",
+      "path": "./src/presentation/components/atoms/EventStatusBadge/EventStatusBadge.stories.tsx",
+      "import": "import { EventStatusBadge } from './EventStatusBadge';",
+      "stories": {
+        "atoms-eventstatusbadge--draft": {
+          "id": "atoms-eventstatusbadge--draft",
+          "name": "Draft",
+          "snippet": "const Draft = () => <EventStatusBadge status=\"draft\" />;",
+          "template": [
+            "const Draft = () => <EventStatusBadge",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"draft\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-eventstatusbadge--published": {
+          "id": "atoms-eventstatusbadge--published",
+          "name": "Published",
+          "snippet": "const Published = () => <EventStatusBadge status=\"published\" />;",
+          "template": [
+            "const Published = () => <EventStatusBadge",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"published\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-eventstatusbadge--completed": {
+          "id": "atoms-eventstatusbadge--completed",
+          "name": "Completed",
+          "snippet": "const Completed = () => <EventStatusBadge status=\"completed\" />;",
+          "template": [
+            "const Completed = () => <EventStatusBadge",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"completed\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-eventstatusbadge--cancelled": {
+          "id": "atoms-eventstatusbadge--cancelled",
+          "name": "Cancelled",
+          "snippet": "const Cancelled = () => <EventStatusBadge status=\"cancelled\" />;",
+          "template": [
+            "const Cancelled = () => <EventStatusBadge",
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": " status=\"cancelled\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "status"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-icons": {
+      "id": "foundations-icons",
+      "name": "foundations-icons",
+      "docs": {
+        "foundations-icons--docs": {
+          "id": "foundations-icons--docs",
+          "name": "Docs",
+          "path": "./src/presentation/components/foundations/Icons.mdx",
+          "title": "Foundations/Icons",
+          "content": "import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';\n\nimport { iconNames } from './Icon';\nimport * as IconStories from './Icon/Icon.stories';\nimport { IconCatalog } from './doc-blocks/IconCatalog';\n\n<Meta of={IconStories} name=\"Docs\" />\n\n# Icons\n\nRunkay has one icon set: {iconNames.length} stroke icons drawn on a 24 × 24 grid with round caps and joins, rendered by the `Icon` component (`foundations/Icon`). Icons take the color of the text around them, so they always match it and inherit its contrast. There is one icon per discipline, and a test (`icon.test.ts`) fails if a discipline has none.\n\n## The set\n\n<IconCatalog />\n\n## The component\n\n<Canvas of={IconStories.Default} />\n\n<Controls of={IconStories.Default} />\n\n- `name`: the icon, from the set above.\n- `size`: the side in px. Default 20.\n- `tone`: `current` (the text color, the default) or a semantic color: `brand`, `muted`, `success`, `warning`, `danger`, `info`.\n- `label`: the accessible name, only when the icon is the only thing that says something.\n\n## Sizes\n\n<Canvas of={IconStories.Sizes} />\n\n- **16** next to metadata (dates, places, counts) and inside chips.\n- **20** in navigation, menus and inside buttons, next to their label.\n- **24** for main actions and icon-only buttons.\n- **32 and up** only for empty states and illustrations, never as a button.\n\nThe icon is not the target: an icon-only button keeps a target of at least `layout.target-min` (`layout.target-size` for main actions), whatever the icon's size. See [Layout and grid](?path=/docs/foundations-layout-and-grid--docs).\n\n## Color\n\n<Canvas of={IconStories.Tones} />\n\nStatus icons use their status color and always go with a word: the icon is a cue, never the only one. On a colored background, leave the tone as `current` so the icon takes the text color of that surface.\n\n## Accessibility\n\n<Canvas of={IconStories.Labeled} />\n\n- **Decorative by default.** Without `label`, the icon is `aria-hidden`: the text next to it already says everything.\n- **Meaningful icons get a `label`** (in Spanish): the icon becomes `role=\"img\"` with that name, like the «Completado» check above.\n- **Icon-only buttons name the button, not the icon.** Use `IconButton` with its `label`; the icon inside stays decorative.\n- Destinations (menus, tabs, navigation) pair an icon with visible text.\n\n## Adding an icon\n\n- Draw it on the 24 × 24 grid as strokes only: no fills, round caps and joins, the same visual weight as its neighbors.\n- Add its path to `iconPaths` in `foundations/Icon/Icon.tsx` with an English kebab-case name (`map-pin`, `log-out`).\n- That is all: it shows up on this page and in the `name` control by itself.\n",
+          "summary": "# Icons Runkay has one icon set: stroke icons drawn on a 24 × 24 grid with round caps and ..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "components": {
+    "molecules-tabs": {
+      "id": "molecules-tabs",
+      "path": "./src/presentation/components/molecules/Tabs/Tabs.stories.tsx",
+      "name": "Tabs",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tabs",
+        "exportName": "Tabs",
+        "filePath": "src/presentation/components/molecules/Tabs/Tabs.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "tabs": {
+            "name": "tabs",
+            "required": true,
+            "type": {
+              "name": "readonly { id: string; label: string; panel: ReactNode; }[]",
+              "element": {
+                "name": "{ id: string; label: string; panel: ReactNode; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/presentation/components/molecules/Tabs/Tabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "tabs": {
+          "name": "tabs",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { id: string; label: string; panel: ReactNode; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; label: string; panel: ReactNode; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; label: string; panel: ReactNode; }[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

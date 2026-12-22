@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./HelperText-B6zTnAbk.js";var r,i,a;function o(){return(o=e((()=>{t(),r={title:`Atoms/HelperText`,component:n,tags:[`autodocs`]},i={args:{children:`Usa el nombre con el que te conoce tu comunidad.`}},a=[`Default`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+    args: { children: 'Usa el nombre con el que te conoce tu comunidad.' },
+}`,...i.parameters?.docs?.source}}}})))()}o();export{i as Default,a as __namedExportsOrder,r as default};

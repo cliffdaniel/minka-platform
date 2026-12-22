@@ -1,0 +1,125 @@
+{
+  "components": {
+    "product-bibtagger": {
+      "id": "product-bibtagger",
+      "path": "./src/presentation/components/product/photos/BibTagger/BibTagger.stories.tsx",
+      "name": "BibTagger",
+      "description": "Fast bib tagging with the keyboard: one photo at a time, with what the platform read already\ntyped in. Enter saves and moves to the next one; only saved bibs show up in the search.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BibTagger",
+        "exportName": "BibTagger",
+        "filePath": "src/presentation/components/product/photos/BibTagger/BibTagger.tsx",
+        "props": {
+          "album": {
+            "name": "album",
+            "required": true,
+            "type": {
+              "name": "PhotoAlbum"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BibTaggerProps",
+              "fileName": "src/presentation/components/product/photos/BibTagger/BibTagger.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BibTaggerProps",
+                "fileName": "src/presentation/components/product/photos/BibTagger/BibTagger.tsx"
+              }
+            ]
+          },
+          "initial": {
+            "name": "initial",
+            "required": true,
+            "type": {
+              "name": "AlbumPhotoPage"
+            },
+            "description": "First page of ready photos whose bibs have not been reviewed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BibTaggerProps",
+              "fileName": "src/presentation/components/product/photos/BibTagger/BibTagger.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BibTaggerProps",
+                "fileName": "src/presentation/components/product/photos/BibTagger/BibTagger.tsx"
+              }
+            ]
+          },
+          "previewUrl": {
+            "name": "previewUrl",
+            "required": false,
+            "type": {
+              "name": "(photoId: string) => string"
+            },
+            "description": "Panel preview; the stories pass another one.",
+            "defaultValue": {
+              "value": "(photoId) => routes.panel.albumPreview(album.id, photoId)"
+            },
+            "parent": {
+              "name": "BibTaggerProps",
+              "fileName": "src/presentation/components/product/photos/BibTagger/BibTagger.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BibTaggerProps",
+                "fileName": "src/presentation/components/product/photos/BibTagger/BibTagger.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "album": {
+          "name": "album",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoAlbum"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoAlbum"
+            }
+          }
+        },
+        "initial": {
+          "name": "initial",
+          "description": "First page of ready photos whose bibs have not been reviewed.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "AlbumPhotoPage"
+          },
+          "table": {
+            "type": {
+              "summary": "AlbumPhotoPage"
+            }
+          }
+        },
+        "previewUrl": {
+          "name": "previewUrl",
+          "description": "Panel preview; the stories pass another one.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(photoId: string) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(photoId: string) => string"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "photoId => routes.panel.albumPreview(album.id, photoId)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "components": {
+    "product-podiumsdesk": {
+      "id": "product-podiumsdesk",
+      "path": "./src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.stories.tsx",
+      "name": "PodiumsDesk",
+      "description": "The organizer's podiums: hide a modality's podium until it is ready and choose each person's photo.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PodiumsDesk",
+        "exportName": "PodiumsDesk",
+        "filePath": "src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PodiumsDeskProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumsDeskProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "PodiumsManage"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PodiumsDeskProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumsDeskProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(photoId, version = 'thumb') =>\n    apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            },
+            "parent": {
+              "name": "PodiumsDeskProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumsDeskProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumsDesk/PodiumsDesk.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PodiumsManage"
+          },
+          "table": {
+            "type": {
+              "summary": "PodiumsManage"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "(photoId, version = 'thumb') => apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

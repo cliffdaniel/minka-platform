@@ -1,0 +1,304 @@
+{
+  "components": {
+    "molecules-statcard": {
+      "id": "molecules-statcard",
+      "name": "StatCard",
+      "path": "./src/presentation/components/molecules/StatCard/StatCard.stories.tsx",
+      "import": "import { StatCard } from './StatCard';",
+      "stories": {
+        "molecules-statcard--default": {
+          "id": "molecules-statcard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <StatCard\n    label=\"Inscritos\"\n    value=\"348\"\n    trend={{ direction: 'up', label: '+12 %' }}\n    icon=\"users\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Inscritos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"348\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trend",
+              "text": "\n    trend={{ direction: 'up', label: '+12 %' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"users\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "trend",
+                "icon"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-statcard--negative": {
+          "id": "molecules-statcard--negative",
+          "name": "Negative",
+          "snippet": "const Negative = () => (\n  <StatCard\n    label=\"Inscritos\"\n    value=\"348\"\n    trend={{ direction: 'down', label: '−5 %' }}\n    icon=\"users\"\n  />\n);",
+          "template": [
+            "const Negative = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Inscritos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"348\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trend",
+              "text": "\n    trend={{ direction: 'down', label: '−5 %' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"users\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "trend",
+                "icon"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-statcard--neutral": {
+          "id": "molecules-statcard--neutral",
+          "name": "Neutral",
+          "snippet": "const Neutral = () => (\n  <StatCard\n    label=\"Inscritos\"\n    value=\"348\"\n    trend={{ direction: 'flat', label: '0 %' }}\n    icon=\"users\"\n  />\n);",
+          "template": [
+            "const Neutral = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Inscritos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"348\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trend",
+              "text": "\n    trend={{ direction: 'flat', label: '0 %' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"users\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "trend",
+                "icon"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-statcard--without-trend": {
+          "id": "molecules-statcard--without-trend",
+          "name": "Without Trend",
+          "snippet": "const WithoutTrend = () => (\n  <StatCard label=\"Inscritos\" value=\"348\" trend={undefined} icon=\"users\" />\n);",
+          "template": [
+            "const WithoutTrend = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Inscritos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"348\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "trend",
+              "text": " trend={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"users\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "trend",
+                "icon"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-statcard--up-is-bad": {
+          "id": "molecules-statcard--up-is-bad",
+          "name": "Up Is Bad",
+          "snippet": "const UpIsBad = () => (\n  <StatCard\n    label=\"Reclamos\"\n    value=\"7\"\n    trend={{ direction: 'up', label: '+2', tone: 'danger' }}\n    icon=\"alert\"\n  />\n);",
+          "template": [
+            "const UpIsBad = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reclamos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"7\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trend",
+              "text": "\n    trend={{ direction: 'up', label: '+2', tone: 'danger' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"alert\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "trend",
+                "icon"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-statcard--row": {
+          "id": "molecules-statcard--row",
+          "name": "Row",
+          "snippet": "const Row = () => (\n    <div className=\"grid gap-3\" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>\n        <StatCard\n            label=\"Eventos\"\n            value=\"12\"\n            icon=\"calendar\"\n            trend={{ direction: 'up', label: '+2' }}\n        />\n        <StatCard\n            label=\"Inscritos\"\n            value=\"348\"\n            icon=\"users\"\n            trend={{ direction: 'up', label: '+12 %' }}\n        />\n        <StatCard\n            label=\"Cupos libres\"\n            value=\"41\"\n            icon=\"flag\"\n            trend={{ direction: 'down', label: '−5 %' }}\n        />\n    </div>\n);",
+          "template": [
+            "const Row = () => (\n    <div className=\"grid gap-3\" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>\n        <StatCard\n            label=\"Eventos\"\n            value=\"12\"\n            icon=\"calendar\"\n            trend={{ direction: 'up', label: '+2' }}\n        />\n        <StatCard\n            label=\"Inscritos\"\n            value=\"348\"\n            icon=\"users\"\n            trend={{ direction: 'up', label: '+12 %' }}\n        />\n        <StatCard\n            label=\"Cupos libres\"\n            value=\"41\"\n            icon=\"flag\"\n            trend={{ direction: 'down', label: '−5 %' }}\n        />\n    </div>\n);"
+          ]
+        },
+        "molecules-statcard--with-detail": {
+          "id": "molecules-statcard--with-detail",
+          "name": "With Detail",
+          "snippet": "const WithDetail = () => (\n  <StatCard\n    label=\"Próximo evento\"\n    value=\"En 12 días\"\n    trend={undefined}\n    icon=\"flag\"\n    detail=\"Backyard del Misti · 11 dic\"\n  />\n);",
+          "template": [
+            "const WithDetail = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Próximo evento\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"En 12 días\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trend",
+              "text": "\n    trend={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"flag\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "detail",
+              "text": "\n    detail=\"Backyard del Misti · 11 dic\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "trend",
+                "icon",
+                "detail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

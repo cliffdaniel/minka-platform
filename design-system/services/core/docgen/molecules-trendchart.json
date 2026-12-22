@@ -1,0 +1,351 @@
+{
+  "components": {
+    "molecules-trendchart": {
+      "id": "molecules-trendchart",
+      "path": "./src/presentation/components/molecules/TrendChart/TrendChart.stories.tsx",
+      "name": "TrendChart",
+      "description": "Compact columns for a long series (tens or hundreds of data points, such as one per day) that\ndoes not fit in `BarChart`: no value above each column, the maximum as the scale and the first\nand last data points on the axis. It comes with its equivalent table and an accessible summary\n(total, maximum and range).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TrendChart",
+        "exportName": "TrendChart",
+        "filePath": "src/presentation/components/molecules/TrendChart/TrendChart.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the chart and title of its table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrendChartProps",
+              "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrendChartProps",
+                "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly ChartDatum[]",
+              "element": {
+                "name": "ChartDatum"
+              }
+            },
+            "description": "Series in order (for example, one data point per day). The labels of the first and the last\ngo on the axis.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TrendChartProps",
+              "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrendChartProps",
+                "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "TrendChartProps",
+              "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrendChartProps",
+                "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of the column area in pixels.",
+            "defaultValue": {
+              "value": "120"
+            },
+            "parent": {
+              "name": "TrendChartProps",
+              "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrendChartProps",
+                "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Color token of the columns.",
+            "defaultValue": {
+              "value": "'chart-green'"
+            },
+            "parent": {
+              "name": "TrendChartProps",
+              "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TrendChartProps",
+                "fileName": "src/presentation/components/molecules/TrendChart/TrendChart.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ready\" | \"loading\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"ready\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "With `status=\"error\"`, shows «Reintentar».",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "errorTitle": {
+            "name": "errorTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Accessible name of the chart and title of its table.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Series in order (for example, one data point per day). The labels of the first and the last\ngo on the axis.",
+          "type": {
+            "required": true,
+            "raw": "readonly ChartDatum[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartDatum"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ChartDatum[]"
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the column area in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "120"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Color token of the columns.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'chart-green'"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"ready\" | \"loading\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "ready",
+              "loading",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ready\" | \"loading\" | \"error\""
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "With `status=\"error\"`, shows «Reintentar».",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "errorTitle": {
+          "name": "errorTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

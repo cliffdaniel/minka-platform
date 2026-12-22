@@ -1,0 +1,58 @@
+{
+  "components": {
+    "atoms-inline": {
+      "id": "atoms-inline",
+      "name": "Inline",
+      "path": "./src/presentation/components/atoms/Inline/Inline.stories.tsx",
+      "import": "import { Inline } from './Inline';\nimport { Surface } from '@/src/presentation/components/atoms/Surface';",
+      "stories": {
+        "atoms-inline--default": {
+          "id": "atoms-inline--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Inline>\n    <Surface padding={3}>Uno</Surface>\n    <Surface padding={3}>Dos</Surface>\n    <Surface padding={3}>Tres</Surface>\n</Inline>;",
+          "template": [
+            "const Default = () => <Inline",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Surface padding={3}>Uno</Surface>\n    <Surface padding={3}>Dos</Surface>\n    <Surface padding={3}>Tres</Surface>\n</Inline>;"
+          ]
+        },
+        "atoms-inline--wrapping": {
+          "id": "atoms-inline--wrapping",
+          "name": "Wrapping",
+          "snippet": "const Wrapping = () => <div style={{ width: 220 }}>\n    <Inline wrap>\n        {Array.from({ length: 6 }, (_, index) => (\n            <Surface key={index} padding={2}>\n                {index + 1}\n            </Surface>\n        ))}\n    </Inline>\n</div>;",
+          "template": [
+            "const Wrapping = () => <div style={{ width: 220 }}>\n    <Inline",
+            {
+              "kind": "attr",
+              "arg": "wrap",
+              "text": " wrap",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "wrap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        {Array.from({ length: 6 }, (_, index) => (\n            <Surface key={index} padding={2}>\n                {index + 1}\n            </Surface>\n        ))}\n    </Inline>\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

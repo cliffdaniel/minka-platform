@@ -1,0 +1,31 @@
+{
+  "components": {
+    "foundations-animation-successcheck": {
+      "id": "foundations-animation-successcheck",
+      "name": "SuccessCheck",
+      "path": "./src/presentation/motion/SuccessCheck.stories.tsx",
+      "import": "import { SuccessCheck } from './SuccessCheck';",
+      "stories": {
+        "foundations-animation-successcheck--default": {
+          "id": "foundations-animation-successcheck--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Confirmation />;",
+          "template": [
+            "const Default = () => <Confirmation />;"
+          ],
+          "description": "The disc pops in with a spring and the tick draws itself; it is decorative (the text says it)."
+        },
+        "foundations-animation-successcheck--reduced-motion": {
+          "id": "foundations-animation-successcheck--reduced-motion",
+          "name": "Reduced Motion",
+          "snippet": "const ReducedMotion = () => <Confirmation />;",
+          "template": [
+            "const ReducedMotion = () => <Confirmation />;"
+          ],
+          "description": "With «reduce motion» on: the check is already drawn."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

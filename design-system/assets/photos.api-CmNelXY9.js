@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t}from"./api-client-CUAGOj-Z.js";var n,r;function i(){return(i=e((()=>{t(),n=(e,t=`thumb`)=>`/api/photos/${encodeURIComponent(e)}/${t}`,r=(e,t)=>`/api/photographers/${encodeURIComponent(e)}/logo?v=${encodeURIComponent(t)}`})))()}export{r as n,n as r,i as t};

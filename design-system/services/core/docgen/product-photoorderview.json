@@ -1,0 +1,156 @@
+{
+  "components": {
+    "product-photoorderview": {
+      "id": "product-photoorderview",
+      "path": "./src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.stories.tsx",
+      "name": "PhotoOrderView",
+      "description": "Photo order for the buyer (without an account, with the order key): status, photos, total and,\nonce the payment is confirmed, the download of each original until the links expire. With direct\nYape, while it waits for payment, the photographer's QR and number and the screenshot upload.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotoOrderView",
+        "exportName": "PhotoOrderView",
+        "filePath": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx",
+        "props": {
+          "order": {
+            "name": "order",
+            "required": true,
+            "type": {
+              "name": "PhotoOrder"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotoOrderViewProps",
+              "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoOrderViewProps",
+                "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Time of the query, to know whether the links already expired (milliseconds).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotoOrderViewProps",
+              "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoOrderViewProps",
+                "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(photoId, version = 'thumb') =>\n    apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            },
+            "parent": {
+              "name": "PhotoOrderViewProps",
+              "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoOrderViewProps",
+                "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+              }
+            ]
+          },
+          "qrSrc": {
+            "name": "qrSrc",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Catalog only: the Yape QR image without going through the web app.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotoOrderViewProps",
+              "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoOrderViewProps",
+                "fileName": "src/presentation/components/product/photos/PhotoOrderView/PhotoOrderView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "order": {
+          "name": "order",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoOrder"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoOrder"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "Time of the query, to know whether the links already expired (milliseconds).",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "(photoId, version = 'thumb') => apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            }
+          }
+        },
+        "qrSrc": {
+          "name": "qrSrc",
+          "description": "Catalog only: the Yape QR image without going through the web app.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

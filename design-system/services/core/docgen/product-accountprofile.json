@@ -1,0 +1,53 @@
+{
+  "components": {
+    "product-accountprofile": {
+      "id": "product-accountprofile",
+      "path": "./src/presentation/components/product/account/AccountProfile/AccountProfile.stories.tsx",
+      "name": "AccountProfile",
+      "description": "«Tus datos» in «Mi cuenta» (Design System v1): it only shows what the account stores.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AccountProfile",
+        "exportName": "AccountProfile",
+        "filePath": "src/presentation/components/product/account/AccountProfile/AccountProfile.tsx",
+        "props": {
+          "user": {
+            "name": "user",
+            "required": true,
+            "type": {
+              "name": "Pick<User, \"name\" | \"role\" | \"email\" | \"phone\" | \"avatarUrl\"> & { hasPassword?: boolean | undefined; }"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccountProfileProps",
+              "fileName": "src/presentation/components/product/account/AccountProfile/AccountProfile.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccountProfileProps",
+                "fileName": "src/presentation/components/product/account/AccountProfile/AccountProfile.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "user": {
+          "name": "user",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Pick<User, \"name\" | \"role\" | \"email\" | \"phone\" | \"avatarUrl\"> & { hasPassword?: boolean | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "Pick<User, \"name\" | \"role\" | \"email\" | \"phone\" | \"avatarUrl\"> & { hasPassword?: boolean | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "components": {
+    "product-eventstable": {
+      "id": "product-eventstable",
+      "path": "./src/presentation/components/product/dashboard/EventsTable/EventsTable.stories.tsx",
+      "name": "EventsTable",
+      "description": "Event list: toolbar, table with actions per row and pagination (list pattern).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventsTable",
+        "exportName": "EventsTable",
+        "filePath": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "readonly Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+              }
+            ]
+          },
+          "canPublish": {
+            "name": "canPublish",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Organizers and the super admin publish: they see «Nuevo evento» in the toolbar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+              }
+            ]
+          },
+          "manager": {
+            "name": "manager",
+            "required": false,
+            "type": {
+              "name": "EventManager & { now: number; }"
+            },
+            "description": "The account looking at the list and the time of the request: it sees «Editar», «Duplicar»,\n«Publicar», «Despublicar» and «Cancelar evento» on the events it can change.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Eventos'"
+            },
+            "parent": {
+              "name": "EventsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/EventsTable/EventsTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Event[]"
+            }
+          }
+        },
+        "canPublish": {
+          "name": "canPublish",
+          "description": "Organizers and the super admin publish: they see «Nuevo evento» in the toolbar.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "manager": {
+          "name": "manager",
+          "description": "The account looking at the list and the time of the request: it sees «Editar», «Duplicar»,\n«Publicar», «Despublicar» and «Cancelar evento» on the events it can change.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "EventManager & { now: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "EventManager & { now: number; }"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Eventos'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

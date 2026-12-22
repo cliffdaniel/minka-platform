@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t}from"./DisciplineBadge-B61pMW4i.js";function n(){return(n=e((()=>{t()})))()}export{n as t};

@@ -1,0 +1,151 @@
+{
+  "components": {
+    "foundations-logo": {
+      "id": "foundations-logo",
+      "path": "./src/presentation/components/foundations/Logo/Logo.stories.tsx",
+      "name": "Logo",
+      "description": "The stories of `Logo` and `BrandMark`, under the Logo page (`foundations/Logo.mdx`), which\nreplaces their autodocs page.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Logo",
+        "exportName": "Logo",
+        "filePath": "src/presentation/components/foundations/Logo/Logo.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"full\" | \"mark\"",
+              "value": [
+                {
+                  "value": "\"full\""
+                },
+                {
+                  "value": "\"mark\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'full'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/foundations/Logo/Logo.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "32"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/foundations/Logo/Logo.tsx"
+              }
+            ]
+          },
+          "surface": {
+            "name": "surface",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"light\" | \"dark\" | \"brand\"",
+              "value": [
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"dark\""
+                },
+                {
+                  "value": "\"brand\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'light'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/foundations/Logo/Logo.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"full\" | \"mark\"",
+            "name": "enum",
+            "value": [
+              "full",
+              "mark"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | \"mark\""
+            },
+            "defaultValue": {
+              "summary": "'full'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "32"
+            }
+          }
+        },
+        "surface": {
+          "name": "surface",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"light\" | \"dark\" | \"brand\"",
+            "name": "enum",
+            "value": [
+              "light",
+              "dark",
+              "brand"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"light\" | \"dark\" | \"brand\""
+            },
+            "defaultValue": {
+              "summary": "'light'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

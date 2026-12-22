@@ -1,0 +1,282 @@
+{
+  "components": {
+    "product-landingview": {
+      "id": "product-landingview",
+      "path": "./src/presentation/components/product/landing/LandingView/LandingView.stories.tsx",
+      "name": "LandingView",
+      "description": "Home v4 (`docs/design/home-v4.html`): cream, SVG landscapes and real data.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LandingView",
+        "exportName": "LandingView",
+        "filePath": "src/presentation/components/product/landing/LandingView/LandingView.tsx",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": false,
+            "type": {
+              "name": "readonly Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "The upcoming events, by date.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "LandingViewProps",
+              "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LandingViewProps",
+                "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+              }
+            ]
+          },
+          "pastEvents": {
+            "name": "pastEvents",
+            "required": false,
+            "type": {
+              "name": "readonly Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "The most recent past events with the home's discipline and city (filtered by the API), latest\nfirst: they fill «Lo más destacado» when few are coming.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "LandingViewProps",
+              "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LandingViewProps",
+                "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "When the query ran (milliseconds), for «En N días» and the date filter.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LandingViewProps",
+              "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LandingViewProps",
+                "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+              }
+            ]
+          },
+          "filters": {
+            "name": "filters",
+            "required": false,
+            "type": {
+              "name": "HomeFilters"
+            },
+            "description": "The filters from the URL, already validated (see `parseHomeFilters`).",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "LandingViewProps",
+              "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LandingViewProps",
+                "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+              }
+            ]
+          },
+          "contactEmail": {
+            "name": "contactEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "With an email, «Para organizadores» offers to write in; without one, it explains how to ask\nfor an account.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LandingViewProps",
+              "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LandingViewProps",
+                "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LandingViewProps",
+              "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LandingViewProps",
+                "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+              }
+            ]
+          },
+          "photos": {
+            "name": "photos",
+            "required": false,
+            "type": {
+              "name": "SitePhotos"
+            },
+            "description": "Credited photos for the hero and by organizer. Without them, the landscapes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LandingViewProps",
+              "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LandingViewProps",
+                "fileName": "src/presentation/components/product/landing/LandingView/LandingView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "The upcoming events, by date.",
+          "type": {
+            "required": false,
+            "raw": "readonly Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Event[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "pastEvents": {
+          "name": "pastEvents",
+          "description": "The most recent past events with the home's discipline and city (filtered by the API), latest\nfirst: they fill «Lo más destacado» when few are coming.",
+          "type": {
+            "required": false,
+            "raw": "readonly Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Event[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "When the query ran (milliseconds), for «En N días» and the date filter.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "filters": {
+          "name": "filters",
+          "description": "The filters from the URL, already validated (see `parseHomeFilters`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HomeFilters"
+          },
+          "table": {
+            "type": {
+              "summary": "HomeFilters"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "contactEmail": {
+          "name": "contactEmail",
+          "description": "With an email, «Para organizadores» offers to write in; without one, it explains how to ask\nfor an account.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "photos": {
+          "name": "photos",
+          "description": "Credited photos for the hero and by organizer. Without them, the landscapes.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SitePhotos"
+          },
+          "table": {
+            "type": {
+              "summary": "SitePhotos"
+            }
+          }
+        }
+      }
+    }
+  }
+}

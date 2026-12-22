@@ -1,0 +1,241 @@
+{
+  "components": {
+    "product-companionform": {
+      "id": "product-companionform",
+      "name": "CompanionForm",
+      "path": "./src/presentation/components/product/athletes/CompanionForm/CompanionForm.stories.tsx",
+      "import": "import { CompanionForm } from './CompanionForm';\nimport { storyNow, luciaCompanion } from '@/src/presentation/fixtures/athletes';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "product-companionform--empty": {
+          "id": "product-companionform--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <CompanionForm\n    now={storyNow}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n    onSave={() => Promise.resolve({ companion: luciaCompanion })}\n    onCancel={() => undefined}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <CompanionForm",
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={() => Promise.resolve({ companion: luciaCompanion })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "now",
+                "accountEmail",
+                "onSave",
+                "onCancel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-companionform--correcting": {
+          "id": "product-companionform--correcting",
+          "name": "Correcting",
+          "snippet": "const Correcting = () => (\n  <CompanionForm\n    now={storyNow}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n    onSave={() => Promise.resolve({ companion: luciaCompanion })}\n    onCancel={() => undefined}\n    submitLabel=\"Guardar\"\n    initial={{\n        firstName: 'Lucía',\n        lastName: 'Paredes',\n        documentType: 'dni',\n        documentNumber: '45000003',\n        birthDate: '1990-04-12',\n        email: luciaCompanion.email,\n        phone: '+51987222333',\n    }}\n  />\n);",
+          "template": [
+            "const Correcting = () => (\n  <CompanionForm",
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={() => Promise.resolve({ companion: luciaCompanion })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "submitLabel",
+              "text": "\n    submitLabel=\"Guardar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{\n        firstName: 'Lucía',\n        lastName: 'Paredes',\n        documentType: 'dni',\n        documentNumber: '45000003',\n        birthDate: '1990-04-12',\n        email: luciaCompanion.email,\n        phone: '+51987222333',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "now",
+                "accountEmail",
+                "onSave",
+                "onCancel",
+                "submitLabel",
+                "initial"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-companionform--minor": {
+          "id": "product-companionform--minor",
+          "name": "Minor",
+          "snippet": "const Minor = () => (\n  <CompanionForm\n    now={storyNow}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n    onSave={() => Promise.resolve({ companion: luciaCompanion })}\n    onCancel={() => undefined}\n    initial={{\n        firstName: 'Sofía',\n        lastName: 'Paredes',\n        documentType: 'dni',\n        documentNumber: '70000009',\n        birthDate: '2012-02-01',\n        email: 'sofia@runkay.test',\n        phone: '+51987222444',\n    }}\n  />\n);",
+          "template": [
+            "const Minor = () => (\n  <CompanionForm",
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={() => Promise.resolve({ companion: luciaCompanion })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{\n        firstName: 'Sofía',\n        lastName: 'Paredes',\n        documentType: 'dni',\n        documentNumber: '70000009',\n        birthDate: '2012-02-01',\n        email: 'sofia@runkay.test',\n        phone: '+51987222444',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "now",
+                "accountEmail",
+                "onSave",
+                "onCancel",
+                "initial"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "If the date makes the person under 18, the form offers to add them as a dependent."
+        },
+        "product-companionform--double-click-saves-once": {
+          "id": "product-companionform--double-click-saves-once",
+          "name": "Double Click Saves Once",
+          "snippet": "const DoubleClickSavesOnce = () => (\n  <CompanionForm\n    now={storyNow}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n    onSave={fn(async () => {\n        await new Promise((resolve) => {\n            setTimeout(resolve, 300);\n        });\n\n        return { companion: luciaCompanion };\n    })}\n    onCancel={() => undefined}\n    submitLabel=\"Guardar\"\n    initial={{\n        firstName: 'Lucía',\n        lastName: 'Paredes',\n        documentType: 'dni',\n        documentNumber: '45000003',\n        birthDate: '1990-04-12',\n        email: luciaCompanion.email,\n        phone: '+51987222333',\n    }}\n    onSaved={fn()}\n  />\n);",
+          "template": [
+            "const DoubleClickSavesOnce = () => (\n  <CompanionForm",
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={fn(async () => {\n        await new Promise((resolve) => {\n            setTimeout(resolve, 300);\n        });\n\n        return { companion: luciaCompanion };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "submitLabel",
+              "text": "\n    submitLabel=\"Guardar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": "\n    initial={{\n        firstName: 'Lucía',\n        lastName: 'Paredes',\n        documentType: 'dni',\n        documentNumber: '45000003',\n        birthDate: '1990-04-12',\n        email: luciaCompanion.email,\n        phone: '+51987222333',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSaved",
+              "text": "\n    onSaved={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "now",
+                "accountEmail",
+                "onSave",
+                "onCancel",
+                "submitLabel",
+                "initial",
+                "onSaved"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A quick double click saves the person once; while it saves, «Guardar» shows it is loading and «Cancelar» cannot be pressed."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

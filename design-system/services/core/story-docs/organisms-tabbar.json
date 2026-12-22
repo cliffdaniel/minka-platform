@@ -1,0 +1,171 @@
+{
+  "components": {
+    "organisms-tabbar": {
+      "id": "organisms-tabbar",
+      "name": "TabBar",
+      "path": "./src/presentation/components/organisms/TabBar/TabBar.stories.tsx",
+      "import": "import { TabBar } from './TabBar';",
+      "stories": {
+        "organisms-tabbar--default": {
+          "id": "organisms-tabbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo\n  items={[\n      { id: 'home', label: 'Inicio', icon: 'home' as const },\n      { id: 'search', label: 'Buscar', icon: 'search' as const },\n      { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 4 },\n      { id: 'me', label: 'Perfil', icon: 'user' as const },\n  ]}\n  value=\"home\"\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n  items={[\n      { id: 'home', label: 'Inicio', icon: 'home' as const },\n      { id: 'search', label: 'Buscar', icon: 'search' as const },\n      { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 4 },\n      { id: 'me', label: 'Perfil', icon: 'user' as const },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"home\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "organisms-tabbar--three-items": {
+          "id": "organisms-tabbar--three-items",
+          "name": "Three Items",
+          "snippet": "const ThreeItems = () => <Demo\n  items={items.slice(0, 3)}\n  value=\"home\"\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const ThreeItems = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n  items={items.slice(0, 3)}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"home\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ],
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        },
+        "organisms-tabbar--navigate": {
+          "id": "organisms-tabbar--navigate",
+          "name": "Navigate",
+          "snippet": "const Navigate = () => <Demo\n  items={[\n      { id: 'home', label: 'Inicio', icon: 'home' as const },\n      { id: 'search', label: 'Buscar', icon: 'search' as const },\n      { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 4 },\n      { id: 'me', label: 'Perfil', icon: 'user' as const },\n  ]}\n  value=\"home\"\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const Navigate = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n  items={[\n      { id: 'home', label: 'Inicio', icon: 'home' as const },\n      { id: 'search', label: 'Buscar', icon: 'search' as const },\n      { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 4 },\n      { id: 'me', label: 'Perfil', icon: 'user' as const },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"home\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "organisms-tabbar--with-links": {
+          "id": "organisms-tabbar--with-links",
+          "name": "With Links",
+          "snippet": "const WithLinks = () => (\n  <TabBar\n    items={items.map((item) => ({ ...item, href: `#${item.id}` }))}\n    value=\"search\"\n    onChange={() => undefined}\n  />\n);",
+          "template": [
+            "const WithLinks = () => (\n  <TabBar",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={items.map((item) => ({ ...item, href: `#${item.id}` }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value=\"search\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

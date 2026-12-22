@@ -1,0 +1,230 @@
+{
+  "components": {
+    "molecules-eventcover": {
+      "id": "molecules-eventcover",
+      "path": "./src/presentation/components/molecules/EventCover/EventCover.stories.tsx",
+      "name": "EventCover",
+      "description": "Design System v1: landscape covers (Andes, sea and dunes) in SVG, tinted only with tokens, one\nvariant per discipline. No people or cartoon figures.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventCover",
+        "exportName": "EventCover",
+        "filePath": "src/presentation/components/molecules/EventCover/EventCover.tsx",
+        "props": {
+          "discipline": {
+            "name": "discipline",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+              "value": [
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"triathlon\""
+                }
+              ]
+            },
+            "description": "The discipline picks the landscape (Andes, sea or dunes) and its color variant.",
+            "defaultValue": {
+              "value": "'other'"
+            },
+            "parent": {
+              "name": "EventCoverProps",
+              "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCoverProps",
+                "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+              }
+            ]
+          },
+          "palette": {
+            "name": "palette",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"andes\" | \"andes-coral\" | \"dunas\" | \"dunas-menta\" | \"mar\" | \"mar-violeta\"",
+              "value": [
+                {
+                  "value": "\"andes\""
+                },
+                {
+                  "value": "\"andes-coral\""
+                },
+                {
+                  "value": "\"dunas\""
+                },
+                {
+                  "value": "\"dunas-menta\""
+                },
+                {
+                  "value": "\"mar\""
+                },
+                {
+                  "value": "\"mar-violeta\""
+                }
+              ]
+            },
+            "description": "Another palette, for blocks that are not an event's (hero, organizers). It wins over\n`discipline`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCoverProps",
+              "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCoverProps",
+                "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+              }
+            ]
+          },
+          "route": {
+            "name": "route",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The hero's dotted route, from the bottom to the right.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "EventCoverProps",
+              "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCoverProps",
+                "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCoverProps",
+              "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCoverProps",
+                "fileName": "src/presentation/components/molecules/EventCover/EventCover.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "discipline": {
+          "name": "discipline",
+          "description": "The discipline picks the landscape (Andes, sea or dunes) and its color variant.",
+          "type": {
+            "required": false,
+            "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+            "name": "enum",
+            "value": [
+              "athletics",
+              "cycling",
+              "duathlon",
+              "fitness",
+              "other",
+              "running",
+              "swimming",
+              "trail",
+              "triathlon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\""
+            },
+            "defaultValue": {
+              "summary": "'other'"
+            }
+          }
+        },
+        "palette": {
+          "name": "palette",
+          "description": "Another palette, for blocks that are not an event's (hero, organizers). It wins over\n`discipline`.",
+          "type": {
+            "required": false,
+            "raw": "\"andes\" | \"andes-coral\" | \"dunas\" | \"dunas-menta\" | \"mar\" | \"mar-violeta\"",
+            "name": "enum",
+            "value": [
+              "andes",
+              "andes-coral",
+              "dunas",
+              "dunas-menta",
+              "mar",
+              "mar-violeta"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"andes\" | \"andes-coral\" | \"dunas\" | \"dunas-menta\" | \"mar\" | \"mar-violeta\""
+            }
+          }
+        },
+        "route": {
+          "name": "route",
+          "description": "The hero's dotted route, from the bottom to the right.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

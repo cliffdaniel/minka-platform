@@ -1,0 +1,317 @@
+{
+  "components": {
+    "molecules-donutchart": {
+      "id": "molecules-donutchart",
+      "name": "DonutChart",
+      "path": "./src/presentation/components/molecules/DonutChart/DonutChart.stories.tsx",
+      "import": "import { DonutChart } from './DonutChart';\nimport { OTHERS_BREAKDOWN_ID } from '@runkay/rules';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "molecules-donutchart--default": {
+          "id": "molecules-donutchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DonutChart\n    label=\"Reparto por categoría\"\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}\n    centerValue=\"25\"\n    centerLabel=\"en total\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DonutChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reparto por categoría\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerValue",
+              "text": "\n    centerValue=\"25\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerLabel",
+              "text": "\n    centerLabel=\"en total\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "centerValue",
+                "centerLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-donutchart--single-slice": {
+          "id": "molecules-donutchart--single-slice",
+          "name": "Single Slice",
+          "snippet": "const SingleSlice = () => (\n  <DonutChart\n    label=\"Reparto por categoría\"\n    items={[{ id: 'a', label: 'Categoría A', value: 3 }]}\n    centerValue=\"3\"\n    centerLabel=\"en total\"\n  />\n);",
+          "template": [
+            "const SingleSlice = () => (\n  <DonutChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reparto por categoría\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[{ id: 'a', label: 'Categoría A', value: 3 }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerValue",
+              "text": "\n    centerValue=\"3\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerLabel",
+              "text": "\n    centerLabel=\"en total\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "centerValue",
+                "centerLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-donutchart--loading": {
+          "id": "molecules-donutchart--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <DonutChart\n    label=\"Reparto por categoría\"\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}\n    centerValue=\"25\"\n    centerLabel=\"en total\"\n    status=\"loading\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <DonutChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reparto por categoría\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerValue",
+              "text": "\n    centerValue=\"25\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerLabel",
+              "text": "\n    centerLabel=\"en total\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "centerValue",
+                "centerLabel",
+                "status"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-donutchart--empty": {
+          "id": "molecules-donutchart--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <DonutChart\n    label=\"Reparto por categoría\"\n    items={[]}\n    centerValue=\"25\"\n    centerLabel=\"en total\"\n    emptyTitle=\"Todavía no hay datos\"\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <DonutChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reparto por categoría\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerValue",
+              "text": "\n    centerValue=\"25\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerLabel",
+              "text": "\n    centerLabel=\"en total\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyTitle",
+              "text": "\n    emptyTitle=\"Todavía no hay datos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "centerValue",
+                "centerLabel",
+                "emptyTitle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-donutchart--error-with-retry": {
+          "id": "molecules-donutchart--error-with-retry",
+          "name": "Error With Retry",
+          "snippet": "const ErrorWithRetry = () => (\n  <DonutChart\n    label=\"Reparto por categoría\"\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}\n    centerValue=\"25\"\n    centerLabel=\"en total\"\n    status=\"error\"\n    onRetry={fn()}\n  />\n);",
+          "template": [
+            "const ErrorWithRetry = () => (\n  <DonutChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reparto por categoría\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerValue",
+              "text": "\n    centerValue=\"25\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerLabel",
+              "text": "\n    centerLabel=\"en total\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "centerValue",
+                "centerLabel",
+                "status",
+                "onRetry"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-donutchart--narrow": {
+          "id": "molecules-donutchart--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => (\n  <DonutChart\n    label=\"Reparto por categoría\"\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}\n    centerValue=\"25\"\n    centerLabel=\"en total\"\n  />\n);",
+          "template": [
+            "const Narrow = () => (\n  <DonutChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reparto por categoría\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'a', label: 'Categoría A', value: 12 },\n        { id: 'b', label: 'Categoría B', value: 6 },\n        { id: 'c', label: 'Categoría C', value: 4 },\n        { id: 'd', label: 'Categoría D', value: 2 },\n        { id: OTHERS_BREAKDOWN_ID, label: 'Otros', value: 1 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerValue",
+              "text": "\n    centerValue=\"25\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerLabel",
+              "text": "\n    centerLabel=\"en total\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "centerValue",
+                "centerLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

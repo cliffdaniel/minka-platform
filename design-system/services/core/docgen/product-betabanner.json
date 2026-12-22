@@ -1,0 +1,54 @@
+{
+  "components": {
+    "product-betabanner": {
+      "id": "product-betabanner",
+      "path": "./src/presentation/components/product/beta/BetaBanner/BetaBanner.stories.tsx",
+      "name": "BetaBanner",
+      "description": "Thin strip on every page while the private beta is on.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BetaBanner",
+        "exportName": "BetaBanner",
+        "filePath": "src/presentation/components/product/beta/BetaBanner/BetaBanner.tsx",
+        "props": {
+          "env": {
+            "name": "env",
+            "required": false,
+            "type": {
+              "name": "Record<string, string | undefined>"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "process.env"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/beta/BetaBanner/BetaBanner.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "env": {
+          "name": "env",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<string, string | undefined>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<string, string | undefined>"
+            },
+            "defaultValue": {
+              "summary": "process.env"
+            }
+          }
+        }
+      }
+    }
+  }
+}

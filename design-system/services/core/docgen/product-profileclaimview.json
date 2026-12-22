@@ -1,0 +1,181 @@
+{
+  "components": {
+    "product-profileclaimview": {
+      "id": "product-profileclaimview",
+      "path": "./src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.stories.tsx",
+      "name": "ProfileClaimView",
+      "description": "`/reclamar`: the adult someone else registered (or who turned 18) moves their profile, their\nregistrations and their history to their own account.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProfileClaimView",
+        "exportName": "ProfileClaimView",
+        "filePath": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx",
+        "props": {
+          "claimToken": {
+            "name": "claimToken",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileClaimViewProps",
+              "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileClaimViewProps",
+                "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+              }
+            ]
+          },
+          "claim": {
+            "name": "claim",
+            "required": true,
+            "type": {
+              "name": "ProfileClaimPreview | null"
+            },
+            "description": "`null`: the link is not valid (`problem` says why).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileClaimViewProps",
+              "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileClaimViewProps",
+                "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+              }
+            ]
+          },
+          "problem": {
+            "name": "problem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileClaimViewProps",
+              "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileClaimViewProps",
+                "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileClaimViewProps",
+              "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileClaimViewProps",
+                "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The session's email, to warn when it is not the link's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProfileClaimViewProps",
+              "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProfileClaimViewProps",
+                "fileName": "src/presentation/components/product/athletes/ProfileClaimView/ProfileClaimView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "claimToken": {
+          "name": "claimToken",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "claim": {
+          "name": "claim",
+          "description": "`null`: the link is not valid (`problem` says why).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ProfileClaimPreview | null"
+          },
+          "table": {
+            "type": {
+              "summary": "ProfileClaimPreview | null"
+            }
+          }
+        },
+        "problem": {
+          "name": "problem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "The session's email, to warn when it is not the link's.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

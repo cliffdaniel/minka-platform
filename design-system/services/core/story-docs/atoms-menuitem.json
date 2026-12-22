@@ -1,0 +1,150 @@
+{
+  "components": {
+    "atoms-menuitem": {
+      "id": "atoms-menuitem",
+      "name": "MenuItem",
+      "path": "./src/presentation/components/atoms/MenuItem/MenuItem.stories.tsx",
+      "import": "import { MenuItem } from './MenuItem';",
+      "stories": {
+        "atoms-menuitem--default": {
+          "id": "atoms-menuitem--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MenuItem>Perfil de la organización</MenuItem>;",
+          "template": [
+            "const Default = () => <MenuItem",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Perfil de la organización"
+            },
+            "</MenuItem>;"
+          ]
+        },
+        "atoms-menuitem--with-icon": {
+          "id": "atoms-menuitem--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => <MenuItem icon=\"user\">Mi cuenta</MenuItem>;",
+          "template": [
+            "const WithIcon = () => <MenuItem",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"user\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Mi cuenta"
+            },
+            "</MenuItem>;"
+          ]
+        },
+        "atoms-menuitem--danger": {
+          "id": "atoms-menuitem--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => (\n  <MenuItem icon=\"log-out\" tone=\"danger\">\n    Cerrar sesión\n  </MenuItem>\n);",
+          "template": [
+            "const Danger = () => (\n  <MenuItem",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"log-out\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Cerrar sesión",
+              "space": "\n    "
+            },
+            "\n  </MenuItem>\n);"
+          ]
+        },
+        "atoms-menuitem--disabled": {
+          "id": "atoms-menuitem--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <MenuItem disabled>No disponible</MenuItem>;",
+          "template": [
+            "const Disabled = () => <MenuItem",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "No disponible"
+            },
+            "</MenuItem>;"
+          ]
+        },
+        "atoms-menuitem--in-menu": {
+          "id": "atoms-menuitem--in-menu",
+          "name": "In Menu",
+          "snippet": "const InMenu = () => (\n    <>\n        <MenuItem icon=\"user\">Mi cuenta</MenuItem>\n        <MenuItem icon=\"settings\">Ajustes</MenuItem>\n        <MenuItem icon=\"log-out\" tone=\"danger\">\n            Cerrar sesión\n        </MenuItem>\n    </>\n);",
+          "template": [
+            "const InMenu = () => (\n    <>\n        <MenuItem icon=\"user\">Mi cuenta</MenuItem>\n        <MenuItem icon=\"settings\">Ajustes</MenuItem>\n        <MenuItem icon=\"log-out\" tone=\"danger\">\n            Cerrar sesión\n        </MenuItem>\n    </>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

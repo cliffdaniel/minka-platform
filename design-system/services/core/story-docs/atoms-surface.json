@@ -1,0 +1,110 @@
+{
+  "components": {
+    "atoms-surface": {
+      "id": "atoms-surface",
+      "name": "Surface",
+      "path": "./src/presentation/components/atoms/Surface/Surface.stories.tsx",
+      "import": "import { Surface } from './Surface';",
+      "stories": {
+        "atoms-surface--outlined": {
+          "id": "atoms-surface--outlined",
+          "name": "Outlined",
+          "snippet": "const Outlined = () => <Surface>Contenido en una tarjeta con borde.</Surface>;",
+          "template": [
+            "const Outlined = () => <Surface",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Contenido en una tarjeta con borde."
+            },
+            "</Surface>;"
+          ]
+        },
+        "atoms-surface--raised": {
+          "id": "atoms-surface--raised",
+          "name": "Raised",
+          "snippet": "const Raised = () => <Surface elevation=\"raised\">Elemento que flota.</Surface>;",
+          "template": [
+            "const Raised = () => <Surface",
+            {
+              "kind": "attr",
+              "arg": "elevation",
+              "text": " elevation=\"raised\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "elevation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Elemento que flota."
+            },
+            "</Surface>;"
+          ]
+        },
+        "atoms-surface--flat": {
+          "id": "atoms-surface--flat",
+          "name": "Flat",
+          "snippet": "const Flat = () => <Surface elevation=\"flat\">Fondo suave sin borde.</Surface>;",
+          "template": [
+            "const Flat = () => <Surface",
+            {
+              "kind": "attr",
+              "arg": "elevation",
+              "text": " elevation=\"flat\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "elevation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Fondo suave sin borde."
+            },
+            "</Surface>;"
+          ]
+        },
+        "atoms-surface--radii": {
+          "id": "atoms-surface--radii",
+          "name": "Radii",
+          "snippet": "const Radii = () => (\n    <div className=\"flex flex-wrap gap-3\">\n        {(['compact', 'sm', 'md', 'lg'] as const).map((radius) => (\n            <Surface key={radius} radius={radius}>\n                {radius}\n            </Surface>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Radii = () => (\n    <div className=\"flex flex-wrap gap-3\">\n        {(['compact', 'sm', 'md', 'lg'] as const).map((radius) => (\n            <Surface key={radius} radius={radius}>\n                {radius}\n            </Surface>\n        ))}\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

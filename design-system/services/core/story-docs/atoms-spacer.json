@@ -1,0 +1,29 @@
+{
+  "components": {
+    "atoms-spacer": {
+      "id": "atoms-spacer",
+      "name": "Spacer",
+      "path": "./src/presentation/components/atoms/Spacer/Spacer.stories.tsx",
+      "import": "import { Spacer } from './Spacer';\nimport { Surface } from '@/src/presentation/components/atoms/Surface';",
+      "stories": {
+        "atoms-spacer--vertical": {
+          "id": "atoms-spacer--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n    <div>\n        <Surface padding={2}>Arriba</Surface>\n        <Spacer size={8} />\n        <Surface padding={2}>Abajo</Surface>\n    </div>\n);",
+          "template": [
+            "const Vertical = () => (\n    <div>\n        <Surface padding={2}>Arriba</Surface>\n        <Spacer size={8} />\n        <Surface padding={2}>Abajo</Surface>\n    </div>\n);"
+          ]
+        },
+        "atoms-spacer--horizontal": {
+          "id": "atoms-spacer--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n    <div className=\"flex\">\n        <Surface padding={2}>Izquierda</Surface>\n        <Spacer axis=\"horizontal\" size={10} />\n        <Surface padding={2}>Derecha</Surface>\n    </div>\n);",
+          "template": [
+            "const Horizontal = () => (\n    <div className=\"flex\">\n        <Surface padding={2}>Izquierda</Surface>\n        <Spacer axis=\"horizontal\" size={10} />\n        <Surface padding={2}>Derecha</Surface>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

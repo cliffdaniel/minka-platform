@@ -1,0 +1,220 @@
+{
+  "components": {
+    "product-registrationform": {
+      "id": "product-registrationform",
+      "path": "./src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.stories.tsx",
+      "name": "RegistrationForm",
+      "description": "Short registration form: the modality and the participant's minimum data. On submit it shows\nthe confirmation on the same screen and, if it has a price, how to pay.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RegistrationForm",
+        "exportName": "RegistrationForm",
+        "filePath": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationFormProps",
+              "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationFormProps",
+                "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+              }
+            ]
+          },
+          "eventTitle": {
+            "name": "eventTitle",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationFormProps",
+              "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationFormProps",
+                "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+              }
+            ]
+          },
+          "modalities": {
+            "name": "modalities",
+            "required": true,
+            "type": {
+              "name": "readonly SelectOption[]",
+              "element": {
+                "name": "SelectOption"
+              }
+            },
+            "description": "Open modalities: «21K · S/ 80.00».",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationFormProps",
+              "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationFormProps",
+                "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The modality chosen on the event page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationFormProps",
+              "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationFormProps",
+                "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+              }
+            ]
+          },
+          "defaultName": {
+            "name": "defaultName",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The account's name, so it does not have to be typed again.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationFormProps",
+              "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationFormProps",
+                "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+              }
+            ]
+          },
+          "organizerHref": {
+            "name": "organizerHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationFormProps",
+              "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationFormProps",
+                "fileName": "src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "eventTitle": {
+          "name": "eventTitle",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "modalities": {
+          "name": "modalities",
+          "description": "Open modalities: «21K · S/ 80.00».",
+          "type": {
+            "required": true,
+            "raw": "readonly SelectOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SelectOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SelectOption[]"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "The modality chosen on the event page.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultName": {
+          "name": "defaultName",
+          "description": "The account's name, so it does not have to be typed again.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "organizerHref": {
+          "name": "organizerHref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "components": {
+    "foundations-animation-countup": {
+      "id": "foundations-animation-countup",
+      "name": "CountUp",
+      "path": "./src/presentation/motion/CountUp.stories.tsx",
+      "import": "import { CountUp } from './CountUp';",
+      "stories": {
+        "foundations-animation-countup--default": {
+          "id": "foundations-animation-countup--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n    <dl className=\"flex flex-wrap gap-8\">\n        {figures.map(({ label, value }) => (\n            <div key={label} className=\"grid gap-1\">\n                <dt className=\"ds-caption\">{label}</dt>\n                <dd className=\"ds-text\" data-size=\"display\" style={{ margin: 0 }}>\n                    <CountUp value={value} />\n                </dd>\n            </div>\n        ))}\n    </dl>\n);",
+          "template": [
+            "const Default = () => (\n    <dl className=\"flex flex-wrap gap-8\">\n        {figures.map(({ label, value }) => (\n            <div key={label} className=\"grid gap-1\">\n                <dt className=\"ds-caption\">{label}</dt>\n                <dd className=\"ds-text\" data-size=\"display\" style={{ margin: 0 }}>\n                    <CountUp value={value} />\n                </dd>\n            </div>\n        ))}\n    </dl>\n);"
+          ],
+          "description": "A figure counts up once, the first time half of it is on screen. Screen readers read the final\nfigure only."
+        },
+        "foundations-animation-countup--reduced-motion": {
+          "id": "foundations-animation-countup--reduced-motion",
+          "name": "Reduced Motion",
+          "snippet": "const ReducedMotion = () => (\n    <dl className=\"flex flex-wrap gap-8\">\n        {figures.map(({ label, value }) => (\n            <div key={label} className=\"grid gap-1\">\n                <dt className=\"ds-caption\">{label}</dt>\n                <dd className=\"ds-text\" data-size=\"display\" style={{ margin: 0 }}>\n                    <CountUp value={value} />\n                </dd>\n            </div>\n        ))}\n    </dl>\n);",
+          "template": [
+            "const ReducedMotion = () => (\n    <dl className=\"flex flex-wrap gap-8\">\n        {figures.map(({ label, value }) => (\n            <div key={label} className=\"grid gap-1\">\n                <dt className=\"ds-caption\">{label}</dt>\n                <dd className=\"ds-text\" data-size=\"display\" style={{ margin: 0 }}>\n                    <CountUp value={value} />\n                </dd>\n            </div>\n        ))}\n    </dl>\n);"
+          ],
+          "description": "With «reduce motion» on: the final figure, at once."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

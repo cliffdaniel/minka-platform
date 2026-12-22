@@ -1,0 +1,301 @@
+{
+  "components": {
+    "product-passportview": {
+      "id": "product-passportview",
+      "name": "PassportView",
+      "path": "./src/presentation/components/product/athletes/PassportView/PassportView.stories.tsx",
+      "import": "import { PassportView } from './PassportView';\nimport { ownPassport, storyPhotoUrl, minorPassport, publicPassport, emptyPassport } from '@/src/presentation/fixtures/passport';\nimport { athleteCircuits } from '@/src/presentation/fixtures/circuits';\nimport { passportPodiums } from '@/src/presentation/fixtures/podiums';",
+      "stories": {
+        "product-passportview--own": {
+          "id": "product-passportview--own",
+          "name": "Own",
+          "snippet": "const Own = () => (\n  <PassportView\n    passport={ownPassport}\n    photoUrl={storyPhotoUrl}\n    dependents={[\n        { id: 'p-mateo', name: 'Mateo' },\n        { id: 'p-valeria', name: 'Valeria' },\n    ]}\n  />\n);",
+          "template": [
+            "const Own = () => (\n  <PassportView",
+            {
+              "kind": "attr",
+              "arg": "passport",
+              "text": "\n    passport={ownPassport}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={storyPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[\n        { id: 'p-mateo', name: 'Mateo' },\n        { id: 'p-valeria', name: 'Valeria' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "passport",
+                "photoUrl",
+                "dependents"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-passportview--with-circuits": {
+          "id": "product-passportview--with-circuits",
+          "name": "With Circuits",
+          "snippet": "const WithCircuits = () => (\n  <PassportView\n    passport={ownPassport}\n    photoUrl={storyPhotoUrl}\n    dependents={[\n        { id: 'p-mateo', name: 'Mateo' },\n        { id: 'p-valeria', name: 'Valeria' },\n    ]}\n    circuits={athleteCircuits}\n  />\n);",
+          "template": [
+            "const WithCircuits = () => (\n  <PassportView",
+            {
+              "kind": "attr",
+              "arg": "passport",
+              "text": "\n    passport={ownPassport}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={storyPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[\n        { id: 'p-mateo', name: 'Mateo' },\n        { id: 'p-valeria', name: 'Valeria' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": "\n    circuits={athleteCircuits}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "passport",
+                "photoUrl",
+                "dependents",
+                "circuits"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-passportview--minor": {
+          "id": "product-passportview--minor",
+          "name": "Minor",
+          "snippet": "const Minor = () => (\n  <PassportView\n    passport={minorPassport}\n    photoUrl={storyPhotoUrl}\n    dependents={[]}\n  />\n);",
+          "template": [
+            "const Minor = () => (\n  <PassportView",
+            {
+              "kind": "attr",
+              "arg": "passport",
+              "text": "\n    passport={minorPassport}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={storyPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "passport",
+                "photoUrl",
+                "dependents"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-passportview--public": {
+          "id": "product-passportview--public",
+          "name": "Public",
+          "snippet": "const Public = () => (\n  <PassportView\n    passport={publicPassport}\n    photoUrl={storyPhotoUrl}\n    dependents={[]}\n  />\n);",
+          "template": [
+            "const Public = () => (\n  <PassportView",
+            {
+              "kind": "attr",
+              "arg": "passport",
+              "text": "\n    passport={publicPassport}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={storyPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "passport",
+                "photoUrl",
+                "dependents"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-passportview--with-podiums": {
+          "id": "product-passportview--with-podiums",
+          "name": "With Podiums",
+          "snippet": "const WithPodiums = () => (\n  <PassportView\n    passport={publicPassport}\n    photoUrl={storyPhotoUrl}\n    dependents={[]}\n    podiums={passportPodiums}\n  />\n);",
+          "template": [
+            "const WithPodiums = () => (\n  <PassportView",
+            {
+              "kind": "attr",
+              "arg": "passport",
+              "text": "\n    passport={publicPassport}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={storyPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": "\n    podiums={passportPodiums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "passport",
+                "photoUrl",
+                "dependents",
+                "podiums"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Podios» from the official results (fictional races)."
+        },
+        "product-passportview--empty": {
+          "id": "product-passportview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <PassportView\n    passport={emptyPassport}\n    photoUrl={storyPhotoUrl}\n    dependents={[]}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <PassportView",
+            {
+              "kind": "attr",
+              "arg": "passport",
+              "text": "\n    passport={emptyPassport}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={storyPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "passport",
+                "photoUrl",
+                "dependents"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-passportview--mobile": {
+          "id": "product-passportview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <PassportView\n    passport={ownPassport}\n    photoUrl={storyPhotoUrl}\n    dependents={[\n        { id: 'p-mateo', name: 'Mateo' },\n        { id: 'p-valeria', name: 'Valeria' },\n    ]}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <PassportView",
+            {
+              "kind": "attr",
+              "arg": "passport",
+              "text": "\n    passport={ownPassport}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={storyPhotoUrl}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[\n        { id: 'p-mateo', name: 'Mateo' },\n        { id: 'p-valeria', name: 'Valeria' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "passport",
+                "photoUrl",
+                "dependents"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

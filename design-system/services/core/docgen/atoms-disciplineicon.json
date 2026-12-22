@@ -1,0 +1,202 @@
+{
+  "components": {
+    "atoms-disciplineicon": {
+      "id": "atoms-disciplineicon",
+      "path": "./src/presentation/components/atoms/DisciplineIcon/DisciplineIcon.stories.tsx",
+      "name": "DisciplineIcon",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisciplineIcon",
+        "exportName": "DisciplineIcon",
+        "filePath": "src/presentation/components/atoms/DisciplineIcon/DisciplineIcon.tsx",
+        "props": {
+          "discipline": {
+            "name": "discipline",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+              "value": [
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"triathlon\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/DisciplineIcon/DisciplineIcon.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "20"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/DisciplineIcon/DisciplineIcon.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/DisciplineIcon/DisciplineIcon.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"brand\" | \"current\"",
+              "value": [
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"current\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'brand'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/DisciplineIcon/DisciplineIcon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "discipline": {
+          "name": "discipline",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+            "name": "enum",
+            "value": [
+              "athletics",
+              "cycling",
+              "duathlon",
+              "fitness",
+              "other",
+              "running",
+              "swimming",
+              "trail",
+              "triathlon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "20"
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"brand\" | \"current\"",
+            "name": "enum",
+            "value": [
+              "brand",
+              "current"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"brand\" | \"current\""
+            },
+            "defaultValue": {
+              "summary": "'brand'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

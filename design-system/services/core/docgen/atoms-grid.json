@@ -1,0 +1,253 @@
+{
+  "components": {
+    "atoms-grid": {
+      "id": "atoms-grid",
+      "path": "./src/presentation/components/atoms/Grid/Grid.stories.tsx",
+      "name": "Grid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Grid",
+        "exportName": "Grid",
+        "filePath": "src/presentation/components/atoms/Grid/Grid.tsx",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "10"
+                },
+                {
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "4"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"quarters\" | \"thirds\" | \"main-aside\" | \"fields\"",
+              "value": [
+                {
+                  "value": "\"quarters\""
+                },
+                {
+                  "value": "\"thirds\""
+                },
+                {
+                  "value": "\"main-aside\""
+                },
+                {
+                  "value": "\"fields\""
+                }
+              ]
+            },
+            "description": "Page layouts that adapt on their own: `quarters` 4 → 2 → 1, `thirds` 3 → 1, `main-aside`\n2/3 + 1/3 → stacked, `fields` two fields per row (one on small screens). With `layout`,\n`columns` is not used.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"stretch\" | \"start\"",
+              "value": [
+                {
+                  "value": "\"stretch\""
+                },
+                {
+                  "value": "\"start\""
+                }
+              ]
+            },
+            "description": "`start`: each cell keeps its natural height (for example a side card). By default the cells\nstretch to fill the row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/presentation/components/atoms/Grid/Grid.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "Page layouts that adapt on their own: `quarters` 4 → 2 → 1, `thirds` 3 → 1, `main-aside`\n2/3 + 1/3 → stacked, `fields` two fields per row (one on small screens). With `layout`,\n`columns` is not used.",
+          "type": {
+            "required": false,
+            "raw": "\"quarters\" | \"thirds\" | \"main-aside\" | \"fields\"",
+            "name": "enum",
+            "value": [
+              "quarters",
+              "thirds",
+              "main-aside",
+              "fields"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"quarters\" | \"thirds\" | \"main-aside\" | \"fields\""
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "`start`: each cell keeps its natural height (for example a side card). By default the cells\nstretch to fill the row.",
+          "type": {
+            "required": false,
+            "raw": "\"stretch\" | \"start\"",
+            "name": "enum",
+            "value": [
+              "stretch",
+              "start"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"stretch\" | \"start\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

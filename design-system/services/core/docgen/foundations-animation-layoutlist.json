@@ -1,0 +1,200 @@
+{
+  "components": {
+    "foundations-animation-layoutlist": {
+      "id": "foundations-animation-layoutlist",
+      "path": "./src/presentation/motion/LayoutList.stories.tsx",
+      "name": "LayoutList",
+      "description": "A list whose items reflow with Motion `layout` when filters change (section 5, «Filters»): the\nitems that stay glide to their new place, new ones fade in and the ones that go fade out while\nthey leave the flow (`popLayout`). The first render shows everything at once, so server-rendered\nitems are visible before hydration. It works across navigations that only change the query (the\npage keeps its state), which is how the filters in the URL work.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LayoutList",
+        "exportName": "LayoutList",
+        "filePath": "src/presentation/motion/LayoutList.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`LayoutItem` children with a stable `key` (the item's id).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LayoutListProps",
+              "fileName": "src/presentation/motion/LayoutList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LayoutListProps",
+                "fileName": "src/presentation/motion/LayoutList.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ul\" | \"ol\"",
+              "value": [
+                {
+                  "value": "\"ul\""
+                },
+                {
+                  "value": "\"ol\""
+                }
+              ]
+            },
+            "description": "`ul` (the default) or `ol`.",
+            "defaultValue": {
+              "value": "'ul'"
+            },
+            "parent": {
+              "name": "LayoutListProps",
+              "fileName": "src/presentation/motion/LayoutList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LayoutListProps",
+                "fileName": "src/presentation/motion/LayoutList.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LayoutListProps",
+              "fileName": "src/presentation/motion/LayoutList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LayoutListProps",
+                "fileName": "src/presentation/motion/LayoutList.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "`LayoutItem` children with a stable `key` (the item's id).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "`ul` (the default) or `ol`.",
+          "type": {
+            "required": false,
+            "raw": "\"ul\" | \"ol\"",
+            "name": "enum",
+            "value": [
+              "ul",
+              "ol"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ul\" | \"ol\""
+            },
+            "defaultValue": {
+              "summary": "'ul'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

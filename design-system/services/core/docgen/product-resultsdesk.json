@@ -1,0 +1,157 @@
+{
+  "components": {
+    "product-resultsdesk": {
+      "id": "product-resultsdesk",
+      "path": "./src/presentation/components/product/results/ResultsDesk/ResultsDesk.stories.tsx",
+      "name": "ResultsDesk",
+      "description": "An event's results for its organizer: upload the official CSV per modality, link by hand the\nrows that matched no registration and hide fake self-reported times.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ResultsDesk",
+        "exportName": "ResultsDesk",
+        "filePath": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultsDeskProps",
+              "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultsDeskProps",
+                "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+              }
+            ]
+          },
+          "eventTitle": {
+            "name": "eventTitle",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultsDeskProps",
+              "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultsDeskProps",
+                "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+              }
+            ]
+          },
+          "modalities": {
+            "name": "modalities",
+            "required": true,
+            "type": {
+              "name": "readonly ResultsModality[]",
+              "element": {
+                "name": "ResultsModality"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultsDeskProps",
+              "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultsDeskProps",
+                "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "ResultsManage"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ResultsDeskProps",
+              "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ResultsDeskProps",
+                "fileName": "src/presentation/components/product/results/ResultsDesk/ResultsDesk.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "eventTitle": {
+          "name": "eventTitle",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "modalities": {
+          "name": "modalities",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly ResultsModality[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ResultsModality"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ResultsModality[]"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ResultsManage"
+          },
+          "table": {
+            "type": {
+              "summary": "ResultsManage"
+            }
+          }
+        }
+      }
+    }
+  }
+}

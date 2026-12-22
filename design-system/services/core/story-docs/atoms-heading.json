@@ -1,0 +1,149 @@
+{
+  "components": {
+    "atoms-heading": {
+      "id": "atoms-heading",
+      "name": "Heading",
+      "path": "./src/presentation/components/atoms/Heading/Heading.stories.tsx",
+      "import": "import { Heading } from './Heading';",
+      "stories": {
+        "atoms-heading--level-1": {
+          "id": "atoms-heading--level-1",
+          "name": "Level 1",
+          "snippet": "const Level1 = () => <Heading level={1}>Corre con Runkay</Heading>;",
+          "template": [
+            "const Level1 = () => <Heading",
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "level",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Corre con Runkay"
+            },
+            "</Heading>;"
+          ]
+        },
+        "atoms-heading--level-2": {
+          "id": "atoms-heading--level-2",
+          "name": "Level 2",
+          "snippet": "const Level2 = () => <Heading level={2}>Próximos eventos</Heading>;",
+          "template": [
+            "const Level2 = () => <Heading",
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "level",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Próximos eventos"
+            },
+            "</Heading>;"
+          ]
+        },
+        "atoms-heading--level-3": {
+          "id": "atoms-heading--level-3",
+          "name": "Level 3",
+          "snippet": "const Level3 = () => <Heading level={3}>Programa del evento</Heading>;",
+          "template": [
+            "const Level3 = () => <Heading",
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "level",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Programa del evento"
+            },
+            "</Heading>;"
+          ]
+        },
+        "atoms-heading--level-4": {
+          "id": "atoms-heading--level-4",
+          "name": "Level 4",
+          "snippet": "const Level4 = () => <Heading level={4}>Modalidades</Heading>;",
+          "template": [
+            "const Level4 = () => <Heading",
+            {
+              "kind": "attr",
+              "arg": "level",
+              "text": " level={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "level",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Modalidades"
+            },
+            "</Heading>;"
+          ]
+        },
+        "atoms-heading--tones": {
+          "id": "atoms-heading--tones",
+          "name": "Tones",
+          "snippet": "const Tones = () => (\n    <div className=\"grid gap-2\">\n        <Heading level={3}>Principal</Heading>\n        <Heading level={3} tone=\"brand\">\n            De marca\n        </Heading>\n        <Heading level={3} tone=\"muted\">\n            Secundario\n        </Heading>\n    </div>\n);",
+          "template": [
+            "const Tones = () => (\n    <div className=\"grid gap-2\">\n        <Heading level={3}>Principal</Heading>\n        <Heading level={3} tone=\"brand\">\n            De marca\n        </Heading>\n        <Heading level={3} tone=\"muted\">\n            Secundario\n        </Heading>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

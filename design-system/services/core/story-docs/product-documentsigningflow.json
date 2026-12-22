@@ -1,0 +1,210 @@
+{
+  "components": {
+    "product-documentsigningflow": {
+      "id": "product-documentsigningflow",
+      "name": "DocumentSigningFlow",
+      "path": "./src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.stories.tsx",
+      "import": "import { DocumentSigningFlow } from './DocumentSigningFlow';\nimport { signingOverview, demoPdf, waitingOverview, whatsappOverview, signedOverview } from '@/src/presentation/fixtures/documents';",
+      "stories": {
+        "product-documentsigningflow--to-sign": {
+          "id": "product-documentsigningflow--to-sign",
+          "name": "To Sign",
+          "snippet": "const ToSign = () => (\n  <DocumentSigningFlow overview={signingOverview} pdfSrc={demoPdf} />\n);",
+          "template": [
+            "const ToSign = () => (\n  <DocumentSigningFlow",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview={signingOverview}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pdfSrc",
+              "text": " pdfSrc={demoPdf}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "pdfSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "The step before paying: the PDF on the page, «Leí el documento completo», on whose behalf the\nuser signs and the signature."
+        },
+        "product-documentsigningflow--sign-with-typed-name": {
+          "id": "product-documentsigningflow--sign-with-typed-name",
+          "name": "Sign With Typed Name",
+          "snippet": "const SignWithTypedName = () => (\n  <DocumentSigningFlow overview={signingOverview} pdfSrc={demoPdf} />\n);",
+          "template": [
+            "const SignWithTypedName = () => (\n  <DocumentSigningFlow",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview={signingOverview}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pdfSrc",
+              "text": " pdfSrc={demoPdf}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "pdfSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Typed signature and code, on behalf of two of the three: the signed copies appear and the\ndocument stays pending, with a clean form, only for the one still missing."
+        },
+        "product-documentsigningflow--adult-signs-from-own-account": {
+          "id": "product-documentsigningflow--adult-signs-from-own-account",
+          "name": "Adult Signs From Own Account",
+          "snippet": "const AdultSignsFromOwnAccount = () => (\n  <DocumentSigningFlow overview={waitingOverview} pdfSrc={demoPdf} />\n);",
+          "template": [
+            "const AdultSignsFromOwnAccount = () => (\n  <DocumentSigningFlow",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview={waitingOverview}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pdfSrc",
+              "text": " pdfSrc={demoPdf}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "pdfSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "An adult with their own account signs from it; the registrant only signs for the minors."
+        },
+        "product-documentsigningflow--code-by-whatsapp": {
+          "id": "product-documentsigningflow--code-by-whatsapp",
+          "name": "Code By Whatsapp",
+          "snippet": "const CodeByWhatsapp = () => (\n  <DocumentSigningFlow overview={whatsappOverview} pdfSrc={demoPdf} />\n);",
+          "template": [
+            "const CodeByWhatsapp = () => (\n  <DocumentSigningFlow",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview={whatsappOverview}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pdfSrc",
+              "text": " pdfSrc={demoPdf}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "pdfSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "The account has no email: the code goes by WhatsApp."
+        },
+        "product-documentsigningflow--all-signed": {
+          "id": "product-documentsigningflow--all-signed",
+          "name": "All Signed",
+          "snippet": "const AllSigned = () => (\n  <DocumentSigningFlow overview={signedOverview} pdfSrc={demoPdf} />\n);",
+          "template": [
+            "const AllSigned = () => (\n  <DocumentSigningFlow",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview={signedOverview}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pdfSrc",
+              "text": " pdfSrc={demoPdf}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "pdfSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-documentsigningflow--nothing-to-sign": {
+          "id": "product-documentsigningflow--nothing-to-sign",
+          "name": "Nothing To Sign",
+          "snippet": "const NothingToSign = () => (\n  <DocumentSigningFlow\n    overview={{ ...signingOverview, toSign: [], pendingRegistrationIds: [] }}\n    pdfSrc={demoPdf}\n  />\n);",
+          "template": [
+            "const NothingToSign = () => (\n  <DocumentSigningFlow",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": "\n    overview={{ ...signingOverview, toSign: [], pendingRegistrationIds: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pdfSrc",
+              "text": "\n    pdfSrc={demoPdf}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "pdfSrc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...signingOverview` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

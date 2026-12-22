@@ -1,0 +1,339 @@
+{
+  "components": {
+    "molecules-emptystate": {
+      "id": "molecules-emptystate",
+      "path": "./src/presentation/components/molecules/EmptyState/EmptyState.stories.tsx",
+      "name": "EmptyState",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmptyState",
+        "exportName": "EmptyState",
+        "filePath": "src/presentation/components/molecules/EmptyState/EmptyState.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+              "value": [
+                {
+                  "value": "\"alert\""
+                },
+                {
+                  "value": "\"arrow-down\""
+                },
+                {
+                  "value": "\"arrow-right\""
+                },
+                {
+                  "value": "\"arrow-up\""
+                },
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"bell\""
+                },
+                {
+                  "value": "\"calendar\""
+                },
+                {
+                  "value": "\"check\""
+                },
+                {
+                  "value": "\"check-circle\""
+                },
+                {
+                  "value": "\"chevron-down\""
+                },
+                {
+                  "value": "\"chevron-left\""
+                },
+                {
+                  "value": "\"chevron-right\""
+                },
+                {
+                  "value": "\"chevron-up\""
+                },
+                {
+                  "value": "\"clock\""
+                },
+                {
+                  "value": "\"close\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"download\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"edit\""
+                },
+                {
+                  "value": "\"external\""
+                },
+                {
+                  "value": "\"eye\""
+                },
+                {
+                  "value": "\"eye-off\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"flag\""
+                },
+                {
+                  "value": "\"home\""
+                },
+                {
+                  "value": "\"image\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"lock\""
+                },
+                {
+                  "value": "\"log-out\""
+                },
+                {
+                  "value": "\"map-pin\""
+                },
+                {
+                  "value": "\"menu\""
+                },
+                {
+                  "value": "\"minus\""
+                },
+                {
+                  "value": "\"more\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"plus\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"settings\""
+                },
+                {
+                  "value": "\"smartphone\""
+                },
+                {
+                  "value": "\"star\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"trash\""
+                },
+                {
+                  "value": "\"triathlon\""
+                },
+                {
+                  "value": "\"upload\""
+                },
+                {
+                  "value": "\"user\""
+                },
+                {
+                  "value": "\"users\""
+                },
+                {
+                  "value": "\"x-circle\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'calendar'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/EmptyState/EmptyState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+            "name": "enum",
+            "value": [
+              "alert",
+              "arrow-down",
+              "arrow-right",
+              "arrow-up",
+              "athletics",
+              "bell",
+              "calendar",
+              "check",
+              "check-circle",
+              "chevron-down",
+              "chevron-left",
+              "chevron-right",
+              "chevron-up",
+              "clock",
+              "close",
+              "cycling",
+              "download",
+              "duathlon",
+              "edit",
+              "external",
+              "eye",
+              "eye-off",
+              "fitness",
+              "flag",
+              "home",
+              "image",
+              "info",
+              "link",
+              "lock",
+              "log-out",
+              "map-pin",
+              "menu",
+              "minus",
+              "more",
+              "other",
+              "plus",
+              "running",
+              "search",
+              "settings",
+              "smartphone",
+              "star",
+              "swimming",
+              "trail",
+              "trash",
+              "triathlon",
+              "upload",
+              "user",
+              "users",
+              "x-circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\""
+            },
+            "defaultValue": {
+              "summary": "'calendar'"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

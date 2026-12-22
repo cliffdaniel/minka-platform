@@ -1,0 +1,197 @@
+{
+  "components": {
+    "product-registrationstable": {
+      "id": "product-registrationstable",
+      "path": "./src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.stories.tsx",
+      "name": "RegistrationsTable",
+      "description": "An event's registered athletes: the four figures on top; search, status and modality filters, a\ntable with «Confirmar pago» and «Cancelar», pagination and CSV (list pattern).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RegistrationsTable",
+        "exportName": "RegistrationsTable",
+        "filePath": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+              }
+            ]
+          },
+          "eventTitle": {
+            "name": "eventTitle",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+              }
+            ]
+          },
+          "modalities": {
+            "name": "modalities",
+            "required": true,
+            "type": {
+              "name": "readonly ModalityOption[]",
+              "element": {
+                "name": "ModalityOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+              }
+            ]
+          },
+          "summary": {
+            "name": "summary",
+            "required": true,
+            "type": {
+              "name": "RegistrationSummary"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+              }
+            ]
+          },
+          "registrations": {
+            "name": "registrations",
+            "required": true,
+            "type": {
+              "name": "readonly Registration[]",
+              "element": {
+                "name": "Registration"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/RegistrationsTable/RegistrationsTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "eventTitle": {
+          "name": "eventTitle",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "modalities": {
+          "name": "modalities",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly ModalityOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ModalityOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ModalityOption[]"
+            }
+          }
+        },
+        "summary": {
+          "name": "summary",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "RegistrationSummary"
+          },
+          "table": {
+            "type": {
+              "summary": "RegistrationSummary"
+            }
+          }
+        },
+        "registrations": {
+          "name": "registrations",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Registration[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Registration"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Registration[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

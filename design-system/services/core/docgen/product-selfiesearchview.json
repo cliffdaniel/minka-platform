@@ -1,0 +1,124 @@
+{
+  "components": {
+    "product-selfiesearchview": {
+      "id": "product-selfiesearchview",
+      "path": "./src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.stories.tsx",
+      "name": "SelfieSearchView",
+      "description": "Selfie search in an album: first the notice (what is done, what is stored and for how long) with\nthe checkbox unchecked; only after accepting it can the selfie be chosen or taken. The selfie is\nsent, compared with this album's photos and discarded. The result shows like the gallery, with\nthe package of those photos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SelfieSearchView",
+        "exportName": "SelfieSearchView",
+        "filePath": "src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.tsx",
+        "props": {
+          "album": {
+            "name": "album",
+            "required": true,
+            "type": {
+              "name": "GalleryAlbum"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelfieSearchViewProps",
+              "fileName": "src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelfieSearchViewProps",
+                "fileName": "src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.tsx"
+              }
+            ]
+          },
+          "search": {
+            "name": "search",
+            "required": false,
+            "type": {
+              "name": "SelfieSearcher"
+            },
+            "description": "For the stories: another search and other thumbnails.",
+            "defaultValue": {
+              "value": "searchThroughWeb(album)"
+            },
+            "parent": {
+              "name": "SelfieSearchViewProps",
+              "fileName": "src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelfieSearchViewProps",
+                "fileName": "src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelfieSearchViewProps",
+              "fileName": "src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelfieSearchViewProps",
+                "fileName": "src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "album": {
+          "name": "album",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "GalleryAlbum"
+          },
+          "table": {
+            "type": {
+              "summary": "GalleryAlbum"
+            }
+          }
+        },
+        "search": {
+          "name": "search",
+          "description": "For the stories: another search and other thumbnails.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SelfieSearcher"
+          },
+          "table": {
+            "type": {
+              "summary": "SelfieSearcher"
+            },
+            "defaultValue": {
+              "summary": "searchThroughWeb(album)"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "components": {
+    "atoms-errortext": {
+      "id": "atoms-errortext",
+      "name": "ErrorText",
+      "path": "./src/presentation/components/atoms/ErrorText/ErrorText.stories.tsx",
+      "import": "import { ErrorText } from './ErrorText';",
+      "stories": {
+        "atoms-errortext--default": {
+          "id": "atoms-errortext--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ErrorText>Completa este campo.</ErrorText>;",
+          "template": [
+            "const Default = () => <ErrorText",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Completa este campo."
+            },
+            "</ErrorText>;"
+          ]
+        },
+        "atoms-errortext--long": {
+          "id": "atoms-errortext--long",
+          "name": "Long",
+          "snippet": "const Long = () => (\n  <ErrorText>\n    El correo ya está registrado. Usa otro o inicia sesión con esa cuenta.\n  </ErrorText>\n);",
+          "template": [
+            "const Long = () => (\n  <ErrorText",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    El correo ya está registrado. Usa otro o inicia sesión con esa cuenta.",
+              "space": "\n    "
+            },
+            "\n  </ErrorText>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

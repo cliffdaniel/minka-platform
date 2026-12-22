@@ -1,0 +1,53 @@
+{
+  "components": {
+    "product-circuitpublicview": {
+      "id": "product-circuitpublicview",
+      "path": "./src/presentation/components/product/circuits/CircuitPublicView/CircuitPublicView.stories.tsx",
+      "name": "CircuitPublicView",
+      "description": "`/circuitos/{id}`: a published circuit with its stages (date, «Realizada» or «Próxima», «Ver\nresultados»), the standings per group and «Cómo se calculan los puntos». Goes inside `PublicShell`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CircuitPublicView",
+        "exportName": "CircuitPublicView",
+        "filePath": "src/presentation/components/product/circuits/CircuitPublicView/CircuitPublicView.tsx",
+        "props": {
+          "circuit": {
+            "name": "circuit",
+            "required": true,
+            "type": {
+              "name": "PublicCircuit"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitPublicViewProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitPublicView/CircuitPublicView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitPublicViewProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitPublicView/CircuitPublicView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "circuit": {
+          "name": "circuit",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PublicCircuit"
+          },
+          "table": {
+            "type": {
+              "summary": "PublicCircuit"
+            }
+          }
+        }
+      }
+    }
+  }
+}

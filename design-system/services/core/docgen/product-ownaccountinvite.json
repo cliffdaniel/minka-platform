@@ -1,0 +1,84 @@
+{
+  "components": {
+    "product-ownaccountinvite": {
+      "id": "product-ownaccountinvite",
+      "path": "./src/presentation/components/product/athletes/OwnAccountInvite/OwnAccountInvite.stories.tsx",
+      "name": "OwnAccountInvite",
+      "description": "For someone who turned 18: their guardian sends them the invitation to their own account.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OwnAccountInvite",
+        "exportName": "OwnAccountInvite",
+        "filePath": "src/presentation/components/product/athletes/OwnAccountInvite/OwnAccountInvite.tsx",
+        "props": {
+          "profileId": {
+            "name": "profileId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OwnAccountInviteProps",
+              "fileName": "src/presentation/components/product/athletes/OwnAccountInvite/OwnAccountInvite.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OwnAccountInviteProps",
+                "fileName": "src/presentation/components/product/athletes/OwnAccountInvite/OwnAccountInvite.tsx"
+              }
+            ]
+          },
+          "firstName": {
+            "name": "firstName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OwnAccountInviteProps",
+              "fileName": "src/presentation/components/product/athletes/OwnAccountInvite/OwnAccountInvite.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OwnAccountInviteProps",
+                "fileName": "src/presentation/components/product/athletes/OwnAccountInvite/OwnAccountInvite.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profileId": {
+          "name": "profileId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "firstName": {
+          "name": "firstName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "components": {
+    "atoms-caption": {
+      "id": "atoms-caption",
+      "name": "Caption",
+      "path": "./src/presentation/components/atoms/Caption/Caption.stories.tsx",
+      "import": "import { Caption } from './Caption';",
+      "stories": {
+        "atoms-caption--default": {
+          "id": "atoms-caption--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Caption>Actualizado hace 5 minutos</Caption>;",
+          "template": [
+            "const Default = () => <Caption",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Actualizado hace 5 minutos"
+            },
+            "</Caption>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

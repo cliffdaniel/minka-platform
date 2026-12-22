@@ -1,0 +1,108 @@
+{
+  "components": {
+    "product-legaldocumentview": {
+      "id": "product-legaldocumentview",
+      "name": "LegalDocumentView",
+      "path": "./src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.stories.tsx",
+      "import": "import { LegalDocumentView } from './LegalDocumentView';\nimport { termsSections, privacySections } from '@/src/presentation/components/product/legal/legal-content';",
+      "stories": {
+        "product-legaldocumentview--terms-without-company-data": {
+          "id": "product-legaldocumentview--terms-without-company-data",
+          "name": "Terms Without Company Data",
+          "snippet": "const TermsWithoutCompanyData = () => (\n  <LegalDocumentView\n    title=\"Términos y condiciones\"\n    lead=\"Las reglas para usar Runkay.\"\n    sections={termsSections(missing)}\n    year={2026}\n  />\n);",
+          "template": [
+            "const TermsWithoutCompanyData = () => (\n  <LegalDocumentView",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Términos y condiciones\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lead",
+              "text": "\n    lead=\"Las reglas para usar Runkay.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={termsSections(missing)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "lead",
+                "sections",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "No company data configured: «POR COMPLETAR» in view, and the draft notice at the top.",
+          "warning": "Incomplete snippet: `missing` could not be resolved statically."
+        },
+        "product-legaldocumentview--privacy": {
+          "id": "product-legaldocumentview--privacy",
+          "name": "Privacy",
+          "snippet": "const Privacy = () => (\n  <LegalDocumentView\n    title=\"Política de privacidad\"\n    lead=\"Qué datos pide Runkay y para qué.\"\n    sections={privacySections(demoCompany)}\n    year={2026}\n  />\n);",
+          "template": [
+            "const Privacy = () => (\n  <LegalDocumentView",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Política de privacidad\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lead",
+              "text": "\n    lead=\"Qué datos pide Runkay y para qué.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={privacySections(demoCompany)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "lead",
+                "sections",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `demoCompany` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

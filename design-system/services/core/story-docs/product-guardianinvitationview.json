@@ -1,0 +1,204 @@
+{
+  "components": {
+    "product-guardianinvitationview": {
+      "id": "product-guardianinvitationview",
+      "name": "GuardianInvitationView",
+      "path": "./src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.stories.tsx",
+      "import": "import { GuardianInvitationView } from './GuardianInvitationView';",
+      "stories": {
+        "product-guardianinvitationview--signed-in": {
+          "id": "product-guardianinvitationview--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => (\n  <GuardianInvitationView\n    invitationToken=\"demo-token\"\n    invitation={{\n        firstName: 'Valeria',\n        inviterName: 'Carlos Mendoza',\n        email: 'ana.torres@runkay.test',\n        expiresAt: '2026-12-22T12:00:00-05:00',\n    }}\n    signedIn\n    accountEmail=\"ana.torres@runkay.test\"\n  />\n);",
+          "template": [
+            "const SignedIn = () => (\n  <GuardianInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={{\n        firstName: 'Valeria',\n        inviterName: 'Carlos Mendoza',\n        email: 'ana.torres@runkay.test',\n        expiresAt: '2026-12-22T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"ana.torres@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-guardianinvitationview--signed-out": {
+          "id": "product-guardianinvitationview--signed-out",
+          "name": "Signed Out",
+          "snippet": "const SignedOut = () => (\n  <GuardianInvitationView\n    invitationToken=\"demo-token\"\n    invitation={{\n        firstName: 'Valeria',\n        inviterName: 'Carlos Mendoza',\n        email: 'ana.torres@runkay.test',\n        expiresAt: '2026-12-22T12:00:00-05:00',\n    }}\n    signedIn={false}\n    accountEmail={undefined}\n  />\n);",
+          "template": [
+            "const SignedOut = () => (\n  <GuardianInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={{\n        firstName: 'Valeria',\n        inviterName: 'Carlos Mendoza',\n        email: 'ana.torres@runkay.test',\n        expiresAt: '2026-12-22T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-guardianinvitationview--other-account": {
+          "id": "product-guardianinvitationview--other-account",
+          "name": "Other Account",
+          "snippet": "const OtherAccount = () => (\n  <GuardianInvitationView\n    invitationToken=\"demo-token\"\n    invitation={{\n        firstName: 'Valeria',\n        inviterName: 'Carlos Mendoza',\n        email: 'ana.torres@runkay.test',\n        expiresAt: '2026-12-22T12:00:00-05:00',\n    }}\n    signedIn\n    accountEmail=\"otra@runkay.test\"\n  />\n);",
+          "template": [
+            "const OtherAccount = () => (\n  <GuardianInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={{\n        firstName: 'Valeria',\n        inviterName: 'Carlos Mendoza',\n        email: 'ana.torres@runkay.test',\n        expiresAt: '2026-12-22T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"otra@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-guardianinvitationview--expired": {
+          "id": "product-guardianinvitationview--expired",
+          "name": "Expired",
+          "snippet": "const Expired = () => (\n  <GuardianInvitationView\n    invitationToken=\"demo-token\"\n    invitation={null}\n    signedIn\n    accountEmail=\"ana.torres@runkay.test\"\n    problem=\"La invitación venció. Pídele a quien te invitó que te envíe otra.\"\n  />\n);",
+          "template": [
+            "const Expired = () => (\n  <GuardianInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"ana.torres@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "problem",
+              "text": "\n    problem=\"La invitación venció. Pídele a quien te invitó que te envíe otra.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail",
+                "problem"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

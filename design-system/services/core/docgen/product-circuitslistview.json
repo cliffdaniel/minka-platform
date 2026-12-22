@@ -1,0 +1,93 @@
+{
+  "components": {
+    "product-circuitslistview": {
+      "id": "product-circuitslistview",
+      "path": "./src/presentation/components/product/circuits/CircuitsListView/CircuitsListView.stories.tsx",
+      "name": "CircuitsListView",
+      "description": "«Circuitos» of the organizer: their circuits with status and a form to start a new one (a draft\nthat gets its stages, groups and rules on its own page).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CircuitsListView",
+        "exportName": "CircuitsListView",
+        "filePath": "src/presentation/components/product/circuits/CircuitsListView/CircuitsListView.tsx",
+        "props": {
+          "circuits": {
+            "name": "circuits",
+            "required": true,
+            "type": {
+              "name": "readonly CircuitSummary[]",
+              "element": {
+                "name": "CircuitSummary"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitsListViewProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitsListView/CircuitsListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitsListViewProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitsListView/CircuitsListView.tsx"
+              }
+            ]
+          },
+          "create": {
+            "name": "create",
+            "required": true,
+            "type": {
+              "name": "(state: CreateCircuitState, form: FormData) => Promise<CreateCircuitState>"
+            },
+            "description": "`createCircuitAction`; a story passes a fake one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CircuitsListViewProps",
+              "fileName": "src/presentation/components/product/circuits/CircuitsListView/CircuitsListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CircuitsListViewProps",
+                "fileName": "src/presentation/components/product/circuits/CircuitsListView/CircuitsListView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "circuits": {
+          "name": "circuits",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly CircuitSummary[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CircuitSummary"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly CircuitSummary[]"
+            }
+          }
+        },
+        "create": {
+          "name": "create",
+          "description": "`createCircuitAction`; a story passes a fake one.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(state: CreateCircuitState, form: FormData) => Promise<CreateCircuitState>"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: CreateCircuitState, form: FormData) => Promise<CreateCircuitState>"
+            }
+          }
+        }
+      }
+    }
+  }
+}

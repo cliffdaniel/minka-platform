@@ -1,0 +1,121 @@
+{
+  "components": {
+    "product-organizerpublicprofile": {
+      "id": "product-organizerpublicprofile",
+      "name": "OrganizerPublicProfile",
+      "path": "./src/presentation/components/product/organizers/OrganizerPublicProfile/OrganizerPublicProfile.stories.tsx",
+      "import": "import { OrganizerPublicProfile } from './OrganizerPublicProfile';\nimport { organizerPage } from '@/src/presentation/fixtures/demo';\nimport { circuitSummaries } from '@/src/presentation/fixtures/circuits';",
+      "stories": {
+        "product-organizerpublicprofile--complete": {
+          "id": "product-organizerpublicprofile--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => <OrganizerPublicProfile page={organizerPage} />;",
+          "template": [
+            "const Complete = () => <OrganizerPublicProfile",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={organizerPage}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerpublicprofile--name-only": {
+          "id": "product-organizerpublicprofile--name-only",
+          "name": "Name Only",
+          "snippet": "const NameOnly = () => (\n  <OrganizerPublicProfile page={{ id: organizerPage.id, name: 'Triatlón Camaná', upcomingEvents: [] }} />\n);",
+          "template": [
+            "const NameOnly = () => (\n  <OrganizerPublicProfile",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={{ id: organizerPage.id, name: 'Triatlón Camaná', upcomingEvents: [] }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-organizerpublicprofile--mobile": {
+          "id": "product-organizerpublicprofile--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <OrganizerPublicProfile page={organizerPage} />;",
+          "template": [
+            "const Mobile = () => <OrganizerPublicProfile",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={organizerPage}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizerpublicprofile--with-circuits": {
+          "id": "product-organizerpublicprofile--with-circuits",
+          "name": "With Circuits",
+          "snippet": "const WithCircuits = () => (\n  <OrganizerPublicProfile\n    page={organizerPage}\n    circuits={circuitSummaries.filter((circuit) => circuit.status === 'published')}\n  />\n);",
+          "template": [
+            "const WithCircuits = () => (\n  <OrganizerPublicProfile",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n    page={organizerPage}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": "\n    circuits={circuitSummaries.filter((circuit) => circuit.status === 'published')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "circuits"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With published circuits: a «Circuitos» section before the upcoming events."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

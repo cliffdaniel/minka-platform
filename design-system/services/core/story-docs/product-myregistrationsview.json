@@ -1,0 +1,702 @@
+{
+  "components": {
+    "product-myregistrationsview": {
+      "id": "product-myregistrationsview",
+      "name": "MyRegistrationsView",
+      "path": "./src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.stories.tsx",
+      "import": "import { MyRegistrationsView } from './MyRegistrationsView';\nimport { myOrders, yapeOrder, pastOrder } from '@/src/presentation/fixtures/athlete-orders';\nimport { demoQr, storyNow, demoYapeQr } from '@/src/presentation/fixtures/athletes';\nimport { myResults } from '@/src/presentation/fixtures/results';\nimport { signingOverview, signedOverview } from '@/src/presentation/fixtures/documents';",
+      "stories": {
+        "product-myregistrationsview--pending-and-confirmed": {
+          "id": "product-myregistrationsview--pending-and-confirmed",
+          "name": "Pending And Confirmed",
+          "snippet": "const PendingAndConfirmed = () => (\n  <MyRegistrationsView\n    orders={myOrders}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const PendingAndConfirmed = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={myOrders}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-myregistrationsview--pay-with-qr": {
+          "id": "product-myregistrationsview--pay-with-qr",
+          "name": "Pay With Qr",
+          "snippet": "const PayWithQr = () => (\n  <MyRegistrationsView\n    orders={[yapeOrder]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n    qrSrc={demoYapeQr}\n  />\n);",
+          "template": [
+            "const PayWithQr = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[yapeOrder]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "qrSrc",
+              "text": "\n    qrSrc={demoYapeQr}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now",
+                "qrSrc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With the organizer's QR: exact amount, QR to scan or download, number with «Copiar» and the\nthree steps."
+        },
+        "product-myregistrationsview--rejected": {
+          "id": "product-myregistrationsview--rejected",
+          "name": "Rejected",
+          "snippet": "const Rejected = () => (\n  <MyRegistrationsView\n    orders={[{\n        ...myOrders[0],\n        status: 'rejected',\n        rejectionReason: 'El monto de la captura no coincide con el total.',\n    }]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const Rejected = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[{\n        ...myOrders[0],\n        status: 'rejected',\n        rejectionReason: 'El monto de la captura no coincide con el total.',\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...myOrders[0]` could not be resolved statically."
+        },
+        "product-myregistrationsview--past-with-bib": {
+          "id": "product-myregistrationsview--past-with-bib",
+          "name": "Past With Bib",
+          "snippet": "const PastWithBib = () => (\n  <MyRegistrationsView\n    orders={[myOrders[1], pastOrder]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const PastWithBib = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[myOrders[1], pastOrder]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-myregistrationsview--cancellable": {
+          "id": "product-myregistrationsview--cancellable",
+          "name": "Cancellable",
+          "snippet": "const Cancellable = () => (\n  <MyRegistrationsView\n    orders={[{\n        ...myOrders[0],\n        event: {\n            ...myOrders[0].event,\n            allowsCancellation: true,\n            cancellationDeadline: '2026-12-20T23:59:00-05:00',\n            refundPolicy: 'Devolvemos el 50 % hasta 3 días antes, por Yape.',\n        },\n        registrations: [\n            myOrders[0].registrations[0],\n            { ...myOrders[0].registrations[1], status: 'cancelled' },\n        ],\n    }]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const Cancellable = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[{\n        ...myOrders[0],\n        event: {\n            ...myOrders[0].event,\n            allowsCancellation: true,\n            cancellationDeadline: '2026-12-20T23:59:00-05:00',\n            refundPolicy: 'Devolvemos el 50 % hasta 3 días antes, por Yape.',\n        },\n        registrations: [\n            myOrders[0].registrations[0],\n            { ...myOrders[0].registrations[1], status: 'cancelled' },\n        ],\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...myOrders[0]` could not be resolved statically."
+        },
+        "product-myregistrationsview--past-with-official-result": {
+          "id": "product-myregistrationsview--past-with-official-result",
+          "name": "Past With Official Result",
+          "snippet": "const PastWithOfficialResult = () => (\n  <MyRegistrationsView\n    orders={[pastOrder]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n    results={myResults}\n  />\n);",
+          "template": [
+            "const PastWithOfficialResult = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[pastOrder]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": "\n    results={myResults}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now",
+                "results"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-myregistrationsview--past-without-official-result": {
+          "id": "product-myregistrationsview--past-without-official-result",
+          "name": "Past Without Official Result",
+          "snippet": "const PastWithoutOfficialResult = () => (\n  <MyRegistrationsView\n    orders={[pastOrder]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n    results={[\n        {\n            id: 'res-9',\n            registrationId: 'r-5',\n            source: 'self_reported',\n            timeMs: 6_400_000,\n            overallPosition: null,\n            categoryPosition: null,\n            category: null,\n            evidenceUrl: 'https://www.strava.com/activities/1',\n            hidden: false,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const PastWithoutOfficialResult = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[pastOrder]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": "\n    results={[\n        {\n            id: 'res-9',\n            registrationId: 'r-5',\n            source: 'self_reported',\n            timeMs: 6_400_000,\n            overallPosition: null,\n            categoryPosition: null,\n            category: null,\n            evidenceUrl: 'https://www.strava.com/activities/1',\n            hidden: false,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now",
+                "results"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-myregistrationsview--past-official-not-linked": {
+          "id": "product-myregistrationsview--past-official-not-linked",
+          "name": "Past Official Not Linked",
+          "snippet": "const PastOfficialNotLinked = () => (\n  <MyRegistrationsView\n    orders={[pastOrder]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n    results={[]}\n    officialModalityIds={pastOrder.registrations.map((registration) => registration.modalityId)}\n  />\n);",
+          "template": [
+            "const PastOfficialNotLinked = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[pastOrder]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "results",
+              "text": "\n    results={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "officialModalityIds",
+              "text": "\n    officialModalityIds={pastOrder.registrations.map((registration) => registration.modalityId)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now",
+                "results",
+                "officialModalityIds"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The modality already has official results but the person was not linked: they are asked to\nwrite to the organizer."
+        },
+        "product-myregistrationsview--empty": {
+          "id": "product-myregistrationsview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <MyRegistrationsView orders={[]} kitCodes={{}} now={storyNow} />\n);",
+          "template": [
+            "const Empty = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": " orders={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": " kitCodes={{}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={storyNow}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-myregistrationsview--claimed-by-the-participant": {
+          "id": "product-myregistrationsview--claimed-by-the-participant",
+          "name": "Claimed By The Participant",
+          "snippet": "const ClaimedByTheParticipant = () => (\n  <MyRegistrationsView\n    orders={[{\n        ...myOrders[1],\n        registrations: [\n            myOrders[1].registrations[0],\n            {\n                ...myOrders[1].registrations[0],\n                id: 'r-6',\n                participantProfileId: 'p-lucia',\n                fullName: 'Lucía Paredes',\n                bib: null,\n                kitToken: null,\n                claimed: true,\n            },\n        ],\n    }]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const ClaimedByTheParticipant = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[{\n        ...myOrders[1],\n        registrations: [\n            myOrders[1].registrations[0],\n            {\n                ...myOrders[1].registrations[0],\n                id: 'r-6',\n                participantProfileId: 'p-lucia',\n                fullName: 'Lucía Paredes',\n                bib: null,\n                kitToken: null,\n                claimed: true,\n            },\n        ],\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Phase 3b: Lucía now has her account; the payer sees only her name, modality and status.",
+          "warning": "Incomplete snippet: `...myOrders[1]` could not be resolved statically."
+        },
+        "product-myregistrationsview--paid-by-another-person": {
+          "id": "product-myregistrationsview--paid-by-another-person",
+          "name": "Paid By Another Person",
+          "snippet": "const PaidByAnotherPerson = () => (\n  <MyRegistrationsView\n    orders={[{\n        ...myOrders[1],\n        paidByOther: true,\n        registrations: [{ ...myOrders[1].registrations[0], fullName: 'Lucía Paredes' }],\n    }]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const PaidByAnotherPerson = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[{\n        ...myOrders[1],\n        paidByOther: true,\n        registrations: [{ ...myOrders[1].registrations[0], fullName: 'Lucía Paredes' }],\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "What Lucía sees: her registration, paid by someone else, with the kit code but no payments or\ncancellation.",
+          "warning": "Incomplete snippet: `...myOrders[1]` could not be resolved statically."
+        },
+        "product-myregistrationsview--transferable": {
+          "id": "product-myregistrationsview--transferable",
+          "name": "Transferable",
+          "snippet": "const Transferable = () => (\n  <MyRegistrationsView\n    orders={[{\n        ...myOrders[1],\n        event: { ...myOrders[1].event, allowsTransfer: true, transferDeadline: null },\n        registrations: [\n            myOrders[1].registrations[0],\n            {\n                ...myOrders[1].registrations[0],\n                id: 'r-7',\n                fullName: 'Mateo Ramos',\n                transferOffer: {\n                    email: 'lucia.quispe@runkay.test',\n                    expiresAt: '2026-12-23T18:00:00-05:00',\n                },\n            },\n        ],\n    }]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const Transferable = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[{\n        ...myOrders[1],\n        event: { ...myOrders[1].event, allowsTransfer: true, transferDeadline: null },\n        registrations: [\n            myOrders[1].registrations[0],\n            {\n                ...myOrders[1].registrations[0],\n                id: 'r-7',\n                fullName: 'Mateo Ramos',\n                transferOffer: {\n                    email: 'lucia.quispe@runkay.test',\n                    expiresAt: '2026-12-23T18:00:00-05:00',\n                },\n            },\n        ],\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The event allows transferring the spot: «Ceder mi cupo» on each confirmed registration; one is\nalready offered.",
+          "warning": "Incomplete snippet: `...myOrders[1]` could not be resolved statically."
+        },
+        "product-myregistrationsview--gave-away-slot": {
+          "id": "product-myregistrationsview--gave-away-slot",
+          "name": "Gave Away Slot",
+          "snippet": "const GaveAwaySlot = () => (\n  <MyRegistrationsView\n    orders={[{\n        ...myOrders[1],\n        registrations: [\n            {\n                ...myOrders[1].registrations[0],\n                fullName: 'Lucía Quispe',\n                bib: null,\n                kitToken: null,\n                claimed: true,\n                transferred: true,\n            },\n        ],\n    }]}\n    kitCodes={{}}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const GaveAwaySlot = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[{\n        ...myOrders[1],\n        registrations: [\n            {\n                ...myOrders[1].registrations[0],\n                fullName: 'Lucía Quispe',\n                bib: null,\n                kitToken: null,\n                claimed: true,\n                transferred: true,\n            },\n        ],\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Whoever transferred the spot no longer sees the details or the kit code.",
+          "warning": "Incomplete snippet: `...myOrders[1]` could not be resolved statically."
+        },
+        "product-myregistrationsview--transferred-to-me": {
+          "id": "product-myregistrationsview--transferred-to-me",
+          "name": "Transferred To Me",
+          "snippet": "const TransferredToMe = () => (\n  <MyRegistrationsView\n    orders={[{\n        ...myOrders[1],\n        paidByOther: true,\n        registeredByName: 'Jorge Ramos',\n        registrations: [\n            {\n                ...myOrders[1].registrations[0],\n                fullName: 'Lucía Quispe',\n                transferred: true,\n            },\n        ],\n    }]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const TransferredToMe = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[{\n        ...myOrders[1],\n        paidByOther: true,\n        registeredByName: 'Jorge Ramos',\n        registrations: [\n            {\n                ...myOrders[1].registrations[0],\n                fullName: 'Lucía Quispe',\n                transferred: true,\n            },\n        ],\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "What the person who accepted the spot sees: it is theirs, with their own kit code.",
+          "warning": "Incomplete snippet: `...myOrders[1]` could not be resolved statically."
+        },
+        "product-myregistrationsview--signatures-pending": {
+          "id": "product-myregistrationsview--signatures-pending",
+          "name": "Signatures Pending",
+          "snippet": "const SignaturesPending = () => (\n  <MyRegistrationsView\n    orders={[myOrders[0]]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n    signing={signingOverview}\n  />\n);",
+          "template": [
+            "const SignaturesPending = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[myOrders[0]]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signing",
+              "text": "\n    signing={signingOverview}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now",
+                "signing"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The event asks for a signature: «Falta firmar» on each participant and the button to go sign\nbefore paying."
+        },
+        "product-myregistrationsview--documents-signed": {
+          "id": "product-myregistrationsview--documents-signed",
+          "name": "Documents Signed",
+          "snippet": "const DocumentsSigned = () => (\n  <MyRegistrationsView\n    orders={[myOrders[0]]}\n    kitCodes={{ 'r-4': demoQr }}\n    now={storyNow}\n    signing={signedOverview}\n  />\n);",
+          "template": [
+            "const DocumentsSigned = () => (\n  <MyRegistrationsView",
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[myOrders[0]]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "kitCodes",
+              "text": "\n    kitCodes={{ 'r-4': demoQr }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signing",
+              "text": "\n    signing={signedOverview}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orders",
+                "kitCodes",
+                "now",
+                "signing"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Already signed: the copies with «Descargar» and the code to verify them."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

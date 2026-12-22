@@ -1,0 +1,141 @@
+{
+  "components": {
+    "product-appsidebar": {
+      "id": "product-appsidebar",
+      "name": "AppSidebar",
+      "path": "./src/presentation/components/product/navigation/DashboardNavigation/AppSidebar.stories.tsx",
+      "import": "import { AppSidebar } from './DashboardNavigation';",
+      "stories": {
+        "product-appsidebar--organizer": {
+          "id": "product-appsidebar--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => <AppSidebar role=\"organizer\" active=\"home\" />;",
+          "template": [
+            "const Organizer = () => <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active=\"home\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "active"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-appsidebar--athlete": {
+          "id": "product-appsidebar--athlete",
+          "name": "Athlete",
+          "snippet": "const Athlete = () => <AppSidebar role=\"athlete\" active=\"events\" />;",
+          "template": [
+            "const Athlete = () => <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"athlete\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active=\"events\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "active"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-appsidebar--administrator": {
+          "id": "product-appsidebar--administrator",
+          "name": "Administrator",
+          "snippet": "const Administrator = () => <AppSidebar role=\"super_admin\" active=\"users\" />;",
+          "template": [
+            "const Administrator = () => <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"super_admin\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active=\"users\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "active"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-appsidebar--rail": {
+          "id": "product-appsidebar--rail",
+          "name": "Rail",
+          "snippet": "const Rail = () => <AppSidebar role=\"organizer\" active=\"home\" />;",
+          "template": [
+            "const Rail = () => <AppSidebar",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active=\"home\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "active"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

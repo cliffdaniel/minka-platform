@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-photoplatformpanel": {
+      "id": "product-photoplatformpanel",
+      "path": "./src/presentation/components/product/photos/PhotoPlatformPanel/PhotoPlatformPanel.stories.tsx",
+      "name": "PhotoPlatformPanel",
+      "description": "Photos across the whole platform, for the super administrator: photographers, albums and photos,\nsales, Runkay's commission, what is left to pay out and pending removal claims. Figures only.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotoPlatformPanel",
+        "exportName": "PhotoPlatformPanel",
+        "filePath": "src/presentation/components/product/photos/PhotoPlatformPanel/PhotoPlatformPanel.tsx",
+        "props": {
+          "metrics": {
+            "name": "metrics",
+            "required": true,
+            "type": {
+              "name": "PhotoPlatformMetrics"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/PhotoPlatformPanel/PhotoPlatformPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "metrics": {
+          "name": "metrics",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoPlatformMetrics"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoPlatformMetrics"
+            }
+          }
+        }
+      }
+    }
+  }
+}

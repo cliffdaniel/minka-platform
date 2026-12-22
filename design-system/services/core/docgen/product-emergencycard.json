@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-emergencycard": {
+      "id": "product-emergencycard",
+      "path": "./src/presentation/components/product/athletes/EmergencyCard/EmergencyCard.stories.tsx",
+      "name": "EmergencyCard",
+      "description": "Emergency view of a registered athlete: contact and, if they gave consent, their health data.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmergencyCard",
+        "exportName": "EmergencyCard",
+        "filePath": "src/presentation/components/product/athletes/EmergencyCard/EmergencyCard.tsx",
+        "props": {
+          "view": {
+            "name": "view",
+            "required": true,
+            "type": {
+              "name": "EmergencyView"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/athletes/EmergencyCard/EmergencyCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "view": {
+          "name": "view",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "EmergencyView"
+          },
+          "table": {
+            "type": {
+              "summary": "EmergencyView"
+            }
+          }
+        }
+      }
+    }
+  }
+}

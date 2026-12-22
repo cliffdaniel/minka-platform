@@ -1,0 +1,110 @@
+{
+  "components": {
+    "product-socialsignupform": {
+      "id": "product-socialsignupform",
+      "name": "SocialSignUpForm",
+      "path": "./src/presentation/components/product/account/SocialSignUpForm/SocialSignUpForm.stories.tsx",
+      "import": "import { SocialSignUpForm } from './SocialSignUpForm';",
+      "stories": {
+        "product-socialsignupform--strava": {
+          "id": "product-socialsignupform--strava",
+          "name": "Strava",
+          "snippet": "const Strava = () => <SocialSignUpForm provider=\"strava\" name=\"Rosa Mamani\" />;",
+          "template": [
+            "const Strava = () => <SocialSignUpForm",
+            {
+              "kind": "attr",
+              "arg": "provider",
+              "text": " provider=\"strava\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Rosa Mamani\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "provider",
+                "name"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-socialsignupform--email-in-use": {
+          "id": "product-socialsignupform--email-in-use",
+          "name": "Email In Use",
+          "snippet": "const EmailInUse = () => (\n  <SocialSignUpForm provider=\"strava\" name=\"Rosa Mamani\" />\n);",
+          "template": [
+            "const EmailInUse = () => (\n  <SocialSignUpForm",
+            {
+              "kind": "attr",
+              "arg": "provider",
+              "text": " provider=\"strava\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Rosa Mamani\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "provider",
+                "name"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-socialsignupform--facebook-empty-submit": {
+          "id": "product-socialsignupform--facebook-empty-submit",
+          "name": "Facebook Empty Submit",
+          "snippet": "const FacebookEmptySubmit = () => (\n  <SocialSignUpForm provider=\"facebook\" name={undefined} />\n);",
+          "template": [
+            "const FacebookEmptySubmit = () => (\n  <SocialSignUpForm",
+            {
+              "kind": "attr",
+              "arg": "provider",
+              "text": " provider=\"facebook\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "provider",
+                "name"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Facebook with no name or e-mail: both fields are required, as in sign-up."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

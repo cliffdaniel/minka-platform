@@ -1,0 +1,78 @@
+{
+  "components": {
+    "product-eventpodiumscard": {
+      "id": "product-eventpodiumscard",
+      "name": "EventPodiumsCard",
+      "path": "./src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.stories.tsx",
+      "import": "import { EventPodiumsCard } from './EventPodiumsCard';\nimport { podiumEventId, publicPodiums } from '@/src/presentation/fixtures/podiums';",
+      "stories": {
+        "product-eventpodiumscard--default": {
+          "id": "product-eventpodiumscard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EventPodiumsCard\n    eventId={podiumEventId}\n    modalities={publicPodiums.modalities}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <EventPodiumsCard",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={podiumEventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={publicPodiums.modalities}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventpodiumscard--empty": {
+          "id": "product-eventpodiumscard--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EventPodiumsCard eventId={podiumEventId} modalities={[]} />\n);",
+          "template": [
+            "const Empty = () => (\n  <EventPodiumsCard",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": " eventId={podiumEventId}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": " modalities={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Without podiums the card is left out."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

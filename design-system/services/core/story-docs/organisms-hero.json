@@ -1,0 +1,190 @@
+{
+  "components": {
+    "organisms-hero": {
+      "id": "organisms-hero",
+      "name": "Hero",
+      "path": "./src/presentation/components/organisms/Hero/Hero.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { Hero } from './Hero';\nimport { Image } from '@/src/presentation/components/atoms/Image';",
+      "stories": {
+        "organisms-hero--default": {
+          "id": "organisms-hero--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Hero\n    title=\"Todo tu trabajo en un solo lugar\"\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"\n    actions={<>\n        <Button label=\"Empezar\" />\n        <Button label=\"Ver cómo funciona\" variant=\"outline\" />\n    </>}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Hero",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Todo tu trabajo en un solo lugar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Empezar\" />\n        <Button label=\"Ver cómo funciona\" variant=\"outline\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-hero--centered": {
+          "id": "organisms-hero--centered",
+          "name": "Centered",
+          "snippet": "const Centered = () => (\n  <Hero\n    title=\"Todo tu trabajo en un solo lugar\"\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"\n    actions={<>\n        <Button label=\"Empezar\" />\n        <Button label=\"Ver cómo funciona\" variant=\"outline\" />\n    </>}\n    align=\"center\"\n    media={undefined}\n  />\n);",
+          "template": [
+            "const Centered = () => (\n  <Hero",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Todo tu trabajo en un solo lugar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Empezar\" />\n        <Button label=\"Ver cómo funciona\" variant=\"outline\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": "\n    align=\"center\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "media",
+              "text": "\n    media={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions",
+                "align",
+                "media"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-hero--without-actions": {
+          "id": "organisms-hero--without-actions",
+          "name": "Without Actions",
+          "snippet": "const WithoutActions = () => (\n  <Hero\n    title=\"Todo tu trabajo en un solo lugar\"\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"\n    actions={undefined}\n  />\n);",
+          "template": [
+            "const WithoutActions = () => (\n  <Hero",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Todo tu trabajo en un solo lugar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-hero--with-media": {
+          "id": "organisms-hero--with-media",
+          "name": "With Media",
+          "snippet": "const WithMedia = () => (\n  <Hero\n    title=\"Todo tu trabajo en un solo lugar\"\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"\n    actions={<>\n        <Button label=\"Empezar\" />\n        <Button label=\"Ver cómo funciona\" variant=\"outline\" />\n    </>}\n    media={<Image\n        src=\"/illustrations/andes-landscape.svg\"\n        alt=\"Paisaje de los Andes al atardecer\"\n        ratio=\"4 / 3\"\n    />}\n  />\n);",
+          "template": [
+            "const WithMedia = () => (\n  <Hero",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Todo tu trabajo en un solo lugar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Organiza proyectos, tareas y equipos con una herramienta clara y rápida.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Empezar\" />\n        <Button label=\"Ver cómo funciona\" variant=\"outline\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "media",
+              "text": "\n    media={<Image\n        src=\"/illustrations/andes-landscape.svg\"\n        alt=\"Paisaje de los Andes al atardecer\"\n        ratio=\"4 / 3\"\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions",
+                "media"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

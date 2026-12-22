@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-passportpodiumspanel": {
+      "id": "product-passportpodiumspanel",
+      "name": "PassportPodiumsPanel",
+      "path": "./src/presentation/components/product/podiums/PassportPodiumsPanel/PassportPodiumsPanel.stories.tsx",
+      "import": "import { PassportPodiumsPanel } from './PassportPodiumsPanel';\nimport { passportPodiums } from '@/src/presentation/fixtures/podiums';",
+      "stories": {
+        "product-passportpodiumspanel--default": {
+          "id": "product-passportpodiumspanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PassportPodiumsPanel podiums={passportPodiums} />;",
+          "template": [
+            "const Default = () => <PassportPodiumsPanel",
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": " podiums={passportPodiums}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podiums"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-passportpodiumspanel--empty": {
+          "id": "product-passportpodiumspanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <PassportPodiumsPanel podiums={[]} />;",
+          "template": [
+            "const Empty = () => <PassportPodiumsPanel",
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": " podiums={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podiums"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-passportpodiumspanel--mobile": {
+          "id": "product-passportpodiumspanel--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <PassportPodiumsPanel podiums={passportPodiums} />;",
+          "template": [
+            "const Mobile = () => <PassportPodiumsPanel",
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": " podiums={passportPodiums}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "podiums"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

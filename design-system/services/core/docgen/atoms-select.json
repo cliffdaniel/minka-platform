@@ -1,0 +1,176 @@
+{
+  "components": {
+    "atoms-select": {
+      "id": "atoms-select",
+      "path": "./src/presentation/components/atoms/Select/Select.stories.tsx",
+      "name": "Select",
+      "description": "Design System select: a button with the chosen option and a list of its own (not the system's),\nfollowing the ARIA select-only combobox pattern: ↑ ↓ Home End, Enter or Space to choose, Escape\nto close and a letter to jump to the option that starts with it.\n\nUnderneath there is a hidden `<select>` with the same value: it travels with the form (`name`,\n`required`) and fires the usual `onChange` (`event.currentTarget.value`), so it is used just like\na native one.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "src/presentation/components/atoms/Select/Select.tsx",
+        "props": {
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "readonly SelectOption[]",
+              "element": {
+                "name": "SelectOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "When focus leaves the field (for example, to validate it).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/presentation/components/atoms/Select/Select.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "SelectHTMLAttributes"
+            ],
+            "count": 282
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "invalid": {
+          "name": "invalid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly SelectOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SelectOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SelectOption[]"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "When focus leaves the field (for example, to validate it).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

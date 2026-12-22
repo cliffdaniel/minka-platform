@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-organizermetricspanel": {
+      "id": "product-organizermetricspanel",
+      "name": "OrganizerMetricsPanel",
+      "path": "./src/presentation/components/product/dashboard/OrganizerMetricsPanel/OrganizerMetricsPanel.stories.tsx",
+      "import": "import { OrganizerMetricsPanel } from './OrganizerMetricsPanel';\nimport { organizerMetricsDemo, organizerMetricsEmpty } from '@/src/presentation/fixtures/metrics';",
+      "stories": {
+        "product-organizermetricspanel--default": {
+          "id": "product-organizermetricspanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <OrganizerMetricsPanel metrics={organizerMetricsDemo} />;",
+          "template": [
+            "const Default = () => <OrganizerMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={organizerMetricsDemo}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizermetricspanel--empty": {
+          "id": "product-organizermetricspanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <OrganizerMetricsPanel metrics={organizerMetricsEmpty} />;",
+          "template": [
+            "const Empty = () => <OrganizerMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={organizerMetricsEmpty}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-organizermetricspanel--mobile": {
+          "id": "product-organizermetricspanel--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <OrganizerMetricsPanel metrics={organizerMetricsDemo} />;",
+          "template": [
+            "const Mobile = () => <OrganizerMetricsPanel",
+            {
+              "kind": "attr",
+              "arg": "metrics",
+              "text": " metrics={organizerMetricsDemo}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "metrics"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

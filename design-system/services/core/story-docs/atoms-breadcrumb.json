@@ -1,0 +1,93 @@
+{
+  "components": {
+    "atoms-breadcrumb": {
+      "id": "atoms-breadcrumb",
+      "name": "Breadcrumb",
+      "path": "./src/presentation/components/atoms/Breadcrumb/Breadcrumb.stories.tsx",
+      "import": "import { Breadcrumb } from './Breadcrumb';",
+      "stories": {
+        "atoms-breadcrumb--link": {
+          "id": "atoms-breadcrumb--link",
+          "name": "Link",
+          "snippet": "const Link = () => <Breadcrumb href=\"#\">Eventos</Breadcrumb>;",
+          "template": [
+            "const Link = () => <Breadcrumb",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Eventos"
+            },
+            "</Breadcrumb>;"
+          ]
+        },
+        "atoms-breadcrumb--current": {
+          "id": "atoms-breadcrumb--current",
+          "name": "Current",
+          "snippet": "const Current = () => (\n  <Breadcrumb href=\"#\" current>\n    Backyard del Misti\n  </Breadcrumb>\n);",
+          "template": [
+            "const Current = () => (\n  <Breadcrumb",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "current",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Backyard del Misti",
+              "space": "\n    "
+            },
+            "\n  </Breadcrumb>\n);"
+          ]
+        },
+        "atoms-breadcrumb--trail": {
+          "id": "atoms-breadcrumb--trail",
+          "name": "Trail",
+          "snippet": "const Trail = () => (\n    <nav aria-label=\"Ruta\">\n        <ol className=\"flex list-none gap-1 p-0\">\n            <li>\n                <Breadcrumb href=\"#\">Inicio</Breadcrumb>\n            </li>\n            <li>\n                <Breadcrumb href=\"#\">Eventos</Breadcrumb>\n            </li>\n            <li>\n                <Breadcrumb current>Backyard del Misti</Breadcrumb>\n            </li>\n        </ol>\n    </nav>\n);",
+          "template": [
+            "const Trail = () => (\n    <nav aria-label=\"Ruta\">\n        <ol className=\"flex list-none gap-1 p-0\">\n            <li>\n                <Breadcrumb href=\"#\">Inicio</Breadcrumb>\n            </li>\n            <li>\n                <Breadcrumb href=\"#\">Eventos</Breadcrumb>\n            </li>\n            <li>\n                <Breadcrumb current>Backyard del Misti</Breadcrumb>\n            </li>\n        </ol>\n    </nav>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

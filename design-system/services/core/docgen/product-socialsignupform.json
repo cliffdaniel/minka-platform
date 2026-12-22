@@ -1,0 +1,110 @@
+{
+  "components": {
+    "product-socialsignupform": {
+      "id": "product-socialsignupform",
+      "path": "./src/presentation/components/product/account/SocialSignUpForm/SocialSignUpForm.stories.tsx",
+      "name": "SocialSignUpForm",
+      "description": "Last step of signing up with a social network that did not give the email (Strava always,\nFacebook sometimes). It asks for the email with the same rules as signing up with a password. The\nprovider's identity does not travel in the form: the API keeps it and the web only has a token in\na cookie.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SocialSignUpForm",
+        "exportName": "SocialSignUpForm",
+        "filePath": "src/presentation/components/product/account/SocialSignUpForm/SocialSignUpForm.tsx",
+        "props": {
+          "provider": {
+            "name": "provider",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"apple\" | \"facebook\" | \"garmin\" | \"google\" | \"strava\"",
+              "value": [
+                {
+                  "value": "\"apple\""
+                },
+                {
+                  "value": "\"facebook\""
+                },
+                {
+                  "value": "\"garmin\""
+                },
+                {
+                  "value": "\"google\""
+                },
+                {
+                  "value": "\"strava\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SocialSignUpFormProps",
+              "fileName": "src/presentation/components/product/account/SocialSignUpForm/SocialSignUpForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SocialSignUpFormProps",
+                "fileName": "src/presentation/components/product/account/SocialSignUpForm/SocialSignUpForm.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The name the provider gave, to suggest it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SocialSignUpFormProps",
+              "fileName": "src/presentation/components/product/account/SocialSignUpForm/SocialSignUpForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SocialSignUpFormProps",
+                "fileName": "src/presentation/components/product/account/SocialSignUpForm/SocialSignUpForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "provider": {
+          "name": "provider",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"apple\" | \"facebook\" | \"garmin\" | \"google\" | \"strava\"",
+            "name": "enum",
+            "value": [
+              "apple",
+              "facebook",
+              "garmin",
+              "google",
+              "strava"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"apple\" | \"facebook\" | \"garmin\" | \"google\" | \"strava\""
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name the provider gave, to suggest it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

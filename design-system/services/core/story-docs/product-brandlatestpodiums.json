@@ -1,0 +1,109 @@
+{
+  "components": {
+    "product-brandlatestpodiums": {
+      "id": "product-brandlatestpodiums",
+      "name": "BrandLatestPodiums",
+      "path": "./src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums.stories.tsx",
+      "import": "import { BrandLatestPodiums } from './BrandLatestPodiums';\nimport { brandPodiumEvents } from '@/src/presentation/fixtures/podiums';",
+      "stories": {
+        "product-brandlatestpodiums--default": {
+          "id": "product-brandlatestpodiums--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <BrandLatestPodiums brandName=\"Serie Ficticia\" events={brandPodiumEvents} />\n);",
+          "template": [
+            "const Default = () => (\n  <BrandLatestPodiums",
+            {
+              "kind": "attr",
+              "arg": "brandName",
+              "text": " brandName=\"Serie Ficticia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={brandPodiumEvents}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brandName",
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-brandlatestpodiums--empty": {
+          "id": "product-brandlatestpodiums--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <BrandLatestPodiums brandName=\"Serie Ficticia\" events={[]} />\n);",
+          "template": [
+            "const Empty = () => (\n  <BrandLatestPodiums",
+            {
+              "kind": "attr",
+              "arg": "brandName",
+              "text": " brandName=\"Serie Ficticia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brandName",
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-brandlatestpodiums--mobile": {
+          "id": "product-brandlatestpodiums--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <BrandLatestPodiums brandName=\"Serie Ficticia\" events={brandPodiumEvents} />\n);",
+          "template": [
+            "const Mobile = () => (\n  <BrandLatestPodiums",
+            {
+              "kind": "attr",
+              "arg": "brandName",
+              "text": " brandName=\"Serie Ficticia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={brandPodiumEvents}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brandName",
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

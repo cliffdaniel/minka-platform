@@ -1,0 +1,119 @@
+{
+  "components": {
+    "product-providercostspanel": {
+      "id": "product-providercostspanel",
+      "path": "./src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.stories.tsx",
+      "name": "ProviderCostsPanel",
+      "description": "What Runkay spends on the services it pays for, for the super admin: this month's WhatsApp codes\nand selfie search images, and today's WhatsApp notices, with their cost estimated at the\nconfigured rate. These are estimates, not invoices.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProviderCostsPanel",
+        "exportName": "ProviderCostsPanel",
+        "filePath": "src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.tsx",
+        "props": {
+          "phoneCodes": {
+            "name": "phoneCodes",
+            "required": true,
+            "type": {
+              "name": "PhoneCodeUsage | null"
+            },
+            "description": "`null` if they did not load.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.tsx"
+              }
+            ]
+          },
+          "faceImages": {
+            "name": "faceImages",
+            "required": true,
+            "type": {
+              "name": "FaceImageUsage | null"
+            },
+            "description": "`null` if they did not load.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.tsx"
+              }
+            ]
+          },
+          "whatsappNotices": {
+            "name": "whatsappNotices",
+            "required": true,
+            "type": {
+              "name": "WhatsappNoticeUsage | null"
+            },
+            "description": "Today's WhatsApp notices; `null` if they did not load.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "phoneCodes": {
+          "name": "phoneCodes",
+          "description": "`null` if they did not load.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhoneCodeUsage | null"
+          },
+          "table": {
+            "type": {
+              "summary": "PhoneCodeUsage | null"
+            }
+          }
+        },
+        "faceImages": {
+          "name": "faceImages",
+          "description": "`null` if they did not load.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "FaceImageUsage | null"
+          },
+          "table": {
+            "type": {
+              "summary": "FaceImageUsage | null"
+            }
+          }
+        },
+        "whatsappNotices": {
+          "name": "whatsappNotices",
+          "description": "Today's WhatsApp notices; `null` if they did not load.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "WhatsappNoticeUsage | null"
+          },
+          "table": {
+            "type": {
+              "summary": "WhatsappNoticeUsage | null"
+            }
+          }
+        }
+      }
+    }
+  }
+}

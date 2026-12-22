@@ -1,0 +1,105 @@
+{
+  "components": {
+    "molecules-fileupload": {
+      "id": "molecules-fileupload",
+      "name": "Demo",
+      "path": "./src/presentation/components/molecules/FileUpload/FileUpload.stories.tsx",
+      "import": "import { FileUpload } from './FileUpload';",
+      "stories": {
+        "molecules-fileupload--empty": {
+          "id": "molecules-fileupload--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <FileUpload />;",
+          "template": [
+            "const Empty = () => <FileUpload",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-fileupload--with-file": {
+          "id": "molecules-fileupload--with-file",
+          "name": "With File",
+          "snippet": "const WithFile = () => (\n  <FileUpload initial=\"/illustrations/andes-landscape.svg\" />\n);",
+          "template": [
+            "const WithFile = () => (\n  <FileUpload",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"/illustrations/andes-landscape.svg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-fileupload--with-error": {
+          "id": "molecules-fileupload--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => <FileUpload error=\"La imagen debe pesar hasta 2 MB.\" />;",
+          "template": [
+            "const WithError = () => <FileUpload",
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error=\"La imagen debe pesar hasta 2 MB.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "error"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-fileupload--choose-and-remove": {
+          "id": "molecules-fileupload--choose-and-remove",
+          "name": "Choose And Remove",
+          "snippet": "const ChooseAndRemove = () => <FileUpload />;",
+          "template": [
+            "const ChooseAndRemove = () => <FileUpload",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-fileupload--in-narrow-column": {
+          "id": "molecules-fileupload--in-narrow-column",
+          "name": "In Narrow Column",
+          "snippet": "const InNarrowColumn = () => (\n    <div style={{ width: 300 }}>\n        <Demo />\n    </div>\n);",
+          "template": [
+            "const InNarrowColumn = () => (\n    <div style={{ width: 300 }}>\n        <Demo />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

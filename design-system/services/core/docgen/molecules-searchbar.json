@@ -1,0 +1,356 @@
+{
+  "components": {
+    "molecules-searchbar": {
+      "id": "molecules-searchbar",
+      "path": "./src/presentation/components/molecules/SearchBar/SearchBar.stories.tsx",
+      "name": "SearchBar",
+      "description": "Design System v1: pill search bar with a brand button. `float` over a hero; `flat` in bars.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SearchBar",
+        "exportName": "SearchBar",
+        "filePath": "src/presentation/components/molecules/SearchBar/SearchBar.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the search bar and of its field.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where the search goes (a GET form, works without JavaScript).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'q'"
+            },
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Buscar'"
+            },
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "buttonLabel": {
+            "name": "buttonLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Buscar'"
+            },
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "elevation": {
+            "name": "elevation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"float\" | \"flat\"",
+              "value": [
+                {
+                  "value": "\"float\""
+                },
+                {
+                  "value": "\"flat\""
+                }
+              ]
+            },
+            "description": "`float`: floats with a shadow over a hero. `flat`: a compact version, without a shadow, for\nbars and headers.",
+            "defaultValue": {
+              "value": "'float'"
+            },
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "suggestions": {
+            "name": "suggestions",
+            "required": false,
+            "type": {
+              "name": "readonly SearchSuggestion[]",
+              "element": {
+                "name": "SearchSuggestion"
+              }
+            },
+            "description": "Autocomplete: filtered while typing and picked with the mouse or with ↑ ↓ and Enter.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Hidden fields sent with the search, for example a filter already chosen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchBarProps",
+              "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchBarProps",
+                "fileName": "src/presentation/components/molecules/SearchBar/SearchBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Accessible name of the search bar and of its field.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Where the search goes (a GET form, works without JavaScript).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'q'"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Buscar'"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "buttonLabel": {
+          "name": "buttonLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Buscar'"
+            }
+          }
+        },
+        "elevation": {
+          "name": "elevation",
+          "description": "`float`: floats with a shadow over a hero. `flat`: a compact version, without a shadow, for\nbars and headers.",
+          "type": {
+            "required": false,
+            "raw": "\"float\" | \"flat\"",
+            "name": "enum",
+            "value": [
+              "float",
+              "flat"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"float\" | \"flat\""
+            },
+            "defaultValue": {
+              "summary": "'float'"
+            }
+          }
+        },
+        "suggestions": {
+          "name": "suggestions",
+          "description": "Autocomplete: filtered while typing and picked with the mouse or with ↑ ↓ and Enter.",
+          "type": {
+            "required": false,
+            "raw": "readonly SearchSuggestion[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SearchSuggestion"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SearchSuggestion[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Hidden fields sent with the search, for example a filter already chosen.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

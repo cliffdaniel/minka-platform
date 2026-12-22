@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-authupcomingevent": {
+      "id": "product-authupcomingevent",
+      "path": "./src/presentation/components/product/account/AuthUpcomingEvent/AuthUpcomingEvent.stories.tsx",
+      "name": "AuthUpcomingEvent",
+      "description": "The next-event card over the photo of the sign-in panel (when signing in).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AuthUpcomingEvent",
+        "exportName": "AuthUpcomingEvent",
+        "filePath": "src/presentation/components/product/account/AuthUpcomingEvent/AuthUpcomingEvent.tsx",
+        "props": {
+          "event": {
+            "name": "event",
+            "required": true,
+            "type": {
+              "name": "Event"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/account/AuthUpcomingEvent/AuthUpcomingEvent.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "event": {
+          "name": "event",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Event"
+          },
+          "table": {
+            "type": {
+              "summary": "Event"
+            }
+          }
+        }
+      }
+    }
+  }
+}

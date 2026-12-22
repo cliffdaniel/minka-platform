@@ -1,0 +1,326 @@
+{
+  "components": {
+    "molecules-card": {
+      "id": "molecules-card",
+      "name": "Card",
+      "path": "./src/presentation/components/molecules/Card/Card.stories.tsx",
+      "import": "import { Badge } from '@/src/presentation/components/atoms/Badge';\nimport Button from '@/src/presentation/components/atoms/Button';\nimport { Card } from './Card';\nimport { Image } from '@/src/presentation/components/atoms/Image';",
+      "stories": {
+        "molecules-card--default": {
+          "id": "molecules-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Card\n    title=\"Proyecto Alfa\"\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}\n  >\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n  </Card>\n);",
+          "template": [
+            "const Default = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "molecules-card--with-media": {
+          "id": "molecules-card--with-media",
+          "name": "With Media",
+          "snippet": "const WithMedia = () => (\n  <Card\n    title=\"Proyecto Alfa\"\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}\n    media={<Image src=\"/illustrations/andes-landscape.svg\" alt=\"\" />}\n  >\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n  </Card>\n);",
+          "template": [
+            "const WithMedia = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "media",
+              "text": "\n    media={<Image src=\"/illustrations/andes-landscape.svg\" alt=\"\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "media",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "molecules-card--with-badge": {
+          "id": "molecules-card--with-badge",
+          "name": "With Badge",
+          "snippet": "const WithBadge = () => (\n  <Card\n    title=\"Proyecto Alfa\"\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}\n    badge={<Badge tone=\"success\">Nuevo</Badge>}\n  >\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n  </Card>\n);",
+          "template": [
+            "const WithBadge = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "badge",
+              "text": "\n    badge={<Badge tone=\"success\">Nuevo</Badge>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "badge",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "molecules-card--with-actions": {
+          "id": "molecules-card--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <Card\n    title=\"Proyecto Alfa\"\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}\n    actions={<>\n        <Button label=\"Ver detalle\" variant=\"outline\" size=\"sm\" />\n        <Button label=\"Compartir\" variant=\"ghost\" size=\"sm\" />\n    </>}\n  >\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n  </Card>\n);",
+          "template": [
+            "const WithActions = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Ver detalle\" variant=\"outline\" size=\"sm\" />\n        <Button label=\"Compartir\" variant=\"ghost\" size=\"sm\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "actions",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "molecules-card--long-title": {
+          "id": "molecules-card--long-title",
+          "name": "Long Title",
+          "snippet": "const LongTitle = () => (\n  <Card\n    title=\"Un título muy largo que debe ocupar varias líneas sin romper el diseño de la tarjeta\"\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}\n  >\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n  </Card>\n);",
+          "template": [
+            "const LongTitle = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Un título muy largo que debe ocupar varias líneas sin romper el diseño de la tarjeta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n    meta={<>\n        <span>12 tareas</span>\n        <span>Actualizado hoy</span>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "molecules-card--grid": {
+          "id": "molecules-card--grid",
+          "name": "Grid",
+          "snippet": "const Grid = () => <div\n    className=\"grid gap-4\"\n    style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}\n>\n    <Card\n      title=\"Proyecto Alfa\"\n      meta={<>\n          <span>12 tareas</span>\n          <span>Actualizado hoy</span>\n      </>}\n    >\n      <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n    </Card>\n    <Card\n      meta={<>\n          <span>12 tareas</span>\n          <span>Actualizado hoy</span>\n      </>}\n      title=\"Otro proyecto\"\n    >\n      <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n    </Card>\n    <Card\n      meta={<>\n          <span>12 tareas</span>\n          <span>Actualizado hoy</span>\n      </>}\n      title=\"Tercer proyecto\"\n    >\n      <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>\n    </Card>\n</div>;",
+          "template": [
+            "const Grid = () => <div\n    className=\"grid gap-4\"\n    style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}\n>\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n      title=\"Proyecto Alfa\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n      meta={<>\n          <span>12 tareas</span>\n          <span>Actualizado hoy</span>\n      </>}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n    >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n      <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n      "
+            },
+            "\n    </Card>\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n      meta={<>\n          <span>12 tareas</span>\n          <span>Actualizado hoy</span>\n      </>}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      title=\"Otro proyecto\"\n    >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n      <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n      "
+            },
+            "\n    </Card>\n    <Card",
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n      meta={<>\n          <span>12 tareas</span>\n          <span>Actualizado hoy</span>\n      </>}",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "meta",
+                "children"
+              ],
+              "separator": "\n      ",
+              "text": "",
+              "space": "\n      "
+            },
+            "\n      title=\"Tercer proyecto\"\n    >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n      <p style={{ margin: 0 }}>Una descripción corta del contenido de la tarjeta.</p>",
+              "space": "\n      "
+            },
+            "\n    </Card>\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

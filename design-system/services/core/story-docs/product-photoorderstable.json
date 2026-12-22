@@ -1,0 +1,90 @@
+{
+  "components": {
+    "product-photoorderstable": {
+      "id": "product-photoorderstable",
+      "name": "PhotoOrdersTable",
+      "path": "./src/presentation/components/product/photos/PhotoOrdersTable/PhotoOrdersTable.stories.tsx",
+      "import": "import { PhotoOrdersTable } from './PhotoOrdersTable';",
+      "stories": {
+        "product-photoorderstable--simulated-payments": {
+          "id": "product-photoorderstable--simulated-payments",
+          "name": "Simulated Payments",
+          "snippet": "const SimulatedPayments = () => (\n  <PhotoOrdersTable list={{ items: orders, total: orders.length, simulatedPayments: true }} />\n);",
+          "template": [
+            "const SimulatedPayments = () => (\n  <PhotoOrdersTable",
+            {
+              "kind": "attr",
+              "arg": "list",
+              "text": " list={{ items: orders, total: orders.length, simulatedPayments: true }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "list"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `orders` could not be resolved statically."
+        },
+        "product-photoorderstable--without-payments": {
+          "id": "product-photoorderstable--without-payments",
+          "name": "Without Payments",
+          "snippet": "const WithoutPayments = () => (\n  <PhotoOrdersTable list={{ items: orders, total: orders.length, simulatedPayments: false }} />\n);",
+          "template": [
+            "const WithoutPayments = () => (\n  <PhotoOrdersTable",
+            {
+              "kind": "attr",
+              "arg": "list",
+              "text": " list={{ items: orders, total: orders.length, simulatedPayments: false }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "list"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `orders` could not be resolved statically."
+        },
+        "product-photoorderstable--empty": {
+          "id": "product-photoorderstable--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <PhotoOrdersTable list={{ items: [], total: 0, simulatedPayments: false }} />\n);",
+          "template": [
+            "const Empty = () => (\n  <PhotoOrdersTable",
+            {
+              "kind": "attr",
+              "arg": "list",
+              "text": " list={{ items: [], total: 0, simulatedPayments: false }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "list"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,258 @@
+{
+  "components": {
+    "organisms-sidebar": {
+      "id": "organisms-sidebar",
+      "name": "Sidebar",
+      "path": "./src/presentation/components/organisms/Sidebar/Sidebar.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { Logo } from '@/src/presentation/components/foundations/Logo';\nimport { Sidebar } from './Sidebar';",
+      "stories": {
+        "organisms-sidebar--default": {
+          "id": "organisms-sidebar--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Sidebar\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sections"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-sidebar--collapsed": {
+          "id": "organisms-sidebar--collapsed",
+          "name": "Collapsed",
+          "snippet": "const Collapsed = () => (\n  <Sidebar\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}\n    collapsed\n  />\n);",
+          "template": [
+            "const Collapsed = () => (\n  <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsed",
+              "text": "\n    collapsed",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sections",
+                "collapsed"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-sidebar--with-header-and-footer": {
+          "id": "organisms-sidebar--with-header-and-footer",
+          "name": "With Header And Footer",
+          "snippet": "const WithHeaderAndFooter = () => (\n  <Sidebar\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}\n    header={<Logo />}\n    footer={<Button label=\"Cerrar sesión\" variant=\"ghost\" size=\"sm\" />}\n  />\n);",
+          "template": [
+            "const WithHeaderAndFooter = () => (\n  <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n    header={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": "\n    footer={<Button label=\"Cerrar sesión\" variant=\"ghost\" size=\"sm\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sections",
+                "header",
+                "footer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-sidebar--marks-current": {
+          "id": "organisms-sidebar--marks-current",
+          "name": "Marks Current",
+          "snippet": "const MarksCurrent = () => (\n  <Sidebar\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const MarksCurrent = () => (\n  <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sections"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-sidebar--auto-rail": {
+          "id": "organisms-sidebar--auto-rail",
+          "name": "Auto Rail",
+          "snippet": "const AutoRail = () => (\n  <Sidebar\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}\n    collapsed=\"auto\"\n    header={<Logo />}\n  />\n);",
+          "template": [
+            "const AutoRail = () => (\n  <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsed",
+              "text": "\n    collapsed=\"auto\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n    header={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sections",
+                "collapsed",
+                "header"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-sidebar--with-account": {
+          "id": "organisms-sidebar--with-account",
+          "name": "With Account",
+          "snippet": "const WithAccount = () => (\n  <Sidebar\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}\n    header={<Logo />}\n    account={{ name: 'Ana Pérez', detail: 'ana@example.test' }}\n  />\n);",
+          "template": [
+            "const WithAccount = () => (\n  <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n    header={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": "\n    account={{ name: 'Ana Pérez', detail: 'ana@example.test' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sections",
+                "header",
+                "account"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-sidebar--auto-rail-with-account": {
+          "id": "organisms-sidebar--auto-rail-with-account",
+          "name": "Auto Rail With Account",
+          "snippet": "const AutoRailWithAccount = () => (\n  <Sidebar\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}\n    collapsed=\"auto\"\n    header={<Logo />}\n    account={{ name: 'Ana Pérez', detail: 'ana@example.test' }}\n  />\n);",
+          "template": [
+            "const AutoRailWithAccount = () => (\n  <Sidebar",
+            {
+              "kind": "attr",
+              "arg": "sections",
+              "text": "\n    sections={[\n        {\n            items: [\n                { id: 'home', label: 'Inicio', icon: 'home' as const, current: true },\n                { id: 'inbox', label: 'Bandeja', icon: 'bell' as const, badge: 3 },\n            ],\n        },\n        {\n            title: 'Gestión',\n            items: [\n                { id: 'projects', label: 'Proyectos', icon: 'flag' as const },\n                { id: 'team', label: 'Equipo', icon: 'users' as const },\n                { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n            ],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsed",
+              "text": "\n    collapsed=\"auto\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n    header={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": "\n    account={{ name: 'Ana Pérez', detail: 'ana@example.test' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sections",
+                "collapsed",
+                "header",
+                "account"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

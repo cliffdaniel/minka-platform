@@ -1,0 +1,238 @@
+{
+  "components": {
+    "molecules-searchbar": {
+      "id": "molecules-searchbar",
+      "name": "SearchBar",
+      "path": "./src/presentation/components/molecules/SearchBar/SearchBar.stories.tsx",
+      "import": "import { SearchBar } from './SearchBar';",
+      "stories": {
+        "molecules-searchbar--float": {
+          "id": "molecules-searchbar--float",
+          "name": "Float",
+          "snippet": "const Float = () => (\n  <SearchBar\n    label=\"Buscar\"\n    action=\"/buscar\"\n    placeholder=\"Escribe lo que buscas\"\n  />\n);",
+          "template": [
+            "const Float = () => (\n  <SearchBar",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action=\"/buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Escribe lo que buscas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "action",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-searchbar--flat": {
+          "id": "molecules-searchbar--flat",
+          "name": "Flat",
+          "snippet": "const Flat = () => (\n  <SearchBar\n    label=\"Buscar\"\n    action=\"/buscar\"\n    placeholder=\"Escribe lo que buscas\"\n    elevation=\"flat\"\n    defaultValue=\"Arequipa\"\n  />\n);",
+          "template": [
+            "const Flat = () => (\n  <SearchBar",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action=\"/buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Escribe lo que buscas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "elevation",
+              "text": "\n    elevation=\"flat\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "action",
+                "placeholder",
+                "elevation",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-searchbar--with-hidden-filter": {
+          "id": "molecules-searchbar--with-hidden-filter",
+          "name": "With Hidden Filter",
+          "snippet": "const WithHiddenFilter = () => (\n  <SearchBar\n    label=\"Buscar\"\n    action=\"/buscar\"\n    placeholder=\"Escribe lo que buscas\"\n  >\n    <input type=\"hidden\" name=\"kind\" value=\"all\" />\n  </SearchBar>\n);",
+          "template": [
+            "const WithHiddenFilter = () => (\n  <SearchBar",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action=\"/buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Escribe lo que buscas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "action",
+                "placeholder",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <input type=\"hidden\" name=\"kind\" value=\"all\" />",
+              "space": "\n    "
+            },
+            "\n  </SearchBar>\n);"
+          ]
+        },
+        "molecules-searchbar--mobile": {
+          "id": "molecules-searchbar--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <SearchBar\n    label=\"Buscar\"\n    action=\"/buscar\"\n    placeholder=\"Escribe lo que buscas\"\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <SearchBar",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action=\"/buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Escribe lo que buscas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "action",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-searchbar--with-suggestions": {
+          "id": "molecules-searchbar--with-suggestions",
+          "name": "With Suggestions",
+          "snippet": "const WithSuggestions = () => (\n  <SearchBar\n    label=\"Buscar\"\n    action=\"/buscar\"\n    placeholder=\"Escribe lo que buscas\"\n    suggestions={[\n        { id: 'cancion', label: 'Canción', detail: 'Categoría · 4 resultados', icon: 'star' as const },\n        { id: 'arena', label: 'Arena', detail: 'Lugar · 2 resultados', icon: 'map-pin' as const },\n        {\n            id: 'concierto',\n            label: 'Concierto de verano',\n            detail: 'Arena · 10 ene',\n            icon: 'calendar' as const,\n            keywords: ['Arena'],\n        },\n        {\n            id: 'canal',\n            label: 'Paseo del canal',\n            detail: 'Lugar · 1 resultado',\n            icon: 'map-pin' as const,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const WithSuggestions = () => (\n  <SearchBar",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action=\"/buscar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Escribe lo que buscas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": "\n    suggestions={[\n        { id: 'cancion', label: 'Canción', detail: 'Categoría · 4 resultados', icon: 'star' as const },\n        { id: 'arena', label: 'Arena', detail: 'Lugar · 2 resultados', icon: 'map-pin' as const },\n        {\n            id: 'concierto',\n            label: 'Concierto de verano',\n            detail: 'Arena · 10 ene',\n            icon: 'calendar' as const,\n            keywords: ['Arena'],\n        },\n        {\n            id: 'canal',\n            label: 'Paseo del canal',\n            detail: 'Lugar · 1 resultado',\n            icon: 'map-pin' as const,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "action",
+                "placeholder",
+                "suggestions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Autocomplete: filters ignoring accents, lists first what starts the same way and is driven with\n↑ ↓ and Escape."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

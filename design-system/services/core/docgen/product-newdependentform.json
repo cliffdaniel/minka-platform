@@ -1,0 +1,18 @@
+{
+  "components": {
+    "product-newdependentform": {
+      "id": "product-newdependentform",
+      "path": "./src/presentation/components/product/athletes/NewDependentForm/NewDependentForm.stories.tsx",
+      "name": "NewDependentForm",
+      "description": "Add a minor as my dependent: their data, my relationship to them and the declaration.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "NewDependentForm",
+        "exportName": "NewDependentForm",
+        "filePath": "src/presentation/components/product/athletes/NewDependentForm/NewDependentForm.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

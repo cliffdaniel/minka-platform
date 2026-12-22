@@ -1,0 +1,85 @@
+{
+  "components": {
+    "product-payoutsview": {
+      "id": "product-payoutsview",
+      "path": "./src/presentation/components/product/photos/PayoutsView/PayoutsView.stories.tsx",
+      "name": "PayoutsView",
+      "description": "Payouts to photographers, for the super administrator: each one's balance and the latest\npayouts. Recording one only notes it down (the transfer happens outside Runkay).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PayoutsView",
+        "exportName": "PayoutsView",
+        "filePath": "src/presentation/components/product/photos/PayoutsView/PayoutsView.tsx",
+        "props": {
+          "overview": {
+            "name": "overview",
+            "required": true,
+            "type": {
+              "name": "PhotoPayouts"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/photos/PayoutsView/PayoutsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/photos/PayoutsView/PayoutsView.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "For the stories: today's date in Peru time.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "src/presentation/components/product/photos/PayoutsView/PayoutsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "src/presentation/components/product/photos/PayoutsView/PayoutsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "overview": {
+          "name": "overview",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoPayouts"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoPayouts"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "For the stories: today's date in Peru time.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

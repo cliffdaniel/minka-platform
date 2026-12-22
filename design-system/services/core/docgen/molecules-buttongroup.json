@@ -1,0 +1,76 @@
+{
+  "components": {
+    "molecules-buttongroup": {
+      "id": "molecules-buttongroup",
+      "path": "./src/presentation/components/molecules/ButtonGroup/ButtonGroup.stories.tsx",
+      "name": "ButtonGroup",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ButtonGroup",
+        "exportName": "ButtonGroup",
+        "filePath": "src/presentation/components/molecules/ButtonGroup/ButtonGroup.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/ButtonGroup/ButtonGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

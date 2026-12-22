@@ -1,0 +1,31 @@
+{
+  "components": {
+    "foundations-layout-and-grid": {
+      "id": "foundations-layout-and-grid",
+      "name": "UniformCardGrid",
+      "path": "./src/presentation/components/foundations/doc-blocks/LayoutAndGrid.stories.tsx",
+      "import": "import { UniformCardGrid } from './UniformCardGrid';",
+      "stories": {
+        "foundations-layout-and-grid--uniform-cards": {
+          "id": "foundations-layout-and-grid--uniform-cards",
+          "name": "Uniform Cards",
+          "snippet": "const UniformCards = () => <UniformCardGrid />;",
+          "template": [
+            "const UniformCards = () => <UniformCardGrid",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Three cards whose content differs and whose slots still line up."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

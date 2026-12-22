@@ -1,0 +1,158 @@
+{
+  "components": {
+    "atoms-avatar": {
+      "id": "atoms-avatar",
+      "path": "./src/presentation/components/atoms/Avatar/Avatar.stories.tsx",
+      "name": "Avatar",
+      "description": "A person's or a brand's picture: the photo, or else their initials. The initials are part of the\npicture, like the photo, so CSS draws them from `data-initials` and the avatar has no text of its\nown: a button or a link around it keeps the name it is given, and its visible label is not a\npair of letters that name would have to repeat (WCAG 2.5.3).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Avatar",
+        "exportName": "Avatar",
+        "filePath": "src/presentation/components/atoms/Avatar/Avatar.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "40"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When the name is already written next to it, the avatar is not announced.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/presentation/components/atoms/Avatar/Avatar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "40"
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "When the name is already written next to it, the avatar is not announced.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

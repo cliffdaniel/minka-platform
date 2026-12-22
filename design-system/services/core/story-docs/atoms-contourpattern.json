@@ -1,0 +1,31 @@
+{
+  "components": {
+    "atoms-contourpattern": {
+      "id": "atoms-contourpattern",
+      "name": "ContourPattern",
+      "path": "./src/presentation/components/atoms/ContourPattern/ContourPattern.stories.tsx",
+      "import": "import { ContourPattern } from './ContourPattern';",
+      "stories": {
+        "atoms-contourpattern--default": {
+          "id": "atoms-contourpattern--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ContourPattern />;",
+          "template": [
+            "const Default = () => <ContourPattern",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Decorative contour lines for a panel's background. Always the same (no randomness) and hidden\nfrom screen readers."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

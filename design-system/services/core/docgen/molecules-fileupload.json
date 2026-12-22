@@ -1,0 +1,486 @@
+{
+  "components": {
+    "molecules-fileupload": {
+      "id": "molecules-fileupload",
+      "path": "./src/presentation/components/molecules/FileUpload/FileUpload.stories.tsx",
+      "name": "Demo",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FileUpload",
+        "exportName": "FileUpload",
+        "filePath": "src/presentation/components/molecules/FileUpload/FileUpload.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "help": {
+            "name": "help",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "preview": {
+            "name": "preview",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "filename": {
+            "name": "filename",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "chooseLabel": {
+            "name": "chooseLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Subir archivo'"
+            },
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "changeLabel": {
+            "name": "changeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Cambiar archivo'"
+            },
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "removeLabel": {
+            "name": "removeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Quitar archivo'"
+            },
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "onChoose": {
+            "name": "onChoose",
+            "required": true,
+            "type": {
+              "name": "(file?: File | undefined) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileUploadProps",
+              "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileUploadProps",
+                "fileName": "src/presentation/components/molecules/FileUpload/FileUpload.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "help": {
+          "name": "help",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "preview": {
+          "name": "preview",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "filename": {
+          "name": "filename",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "chooseLabel": {
+          "name": "chooseLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Subir archivo'"
+            }
+          }
+        },
+        "changeLabel": {
+          "name": "changeLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Cambiar archivo'"
+            }
+          }
+        },
+        "removeLabel": {
+          "name": "removeLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Quitar archivo'"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "onChoose": {
+          "name": "onChoose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(file?: File | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(file?: File | undefined) => void"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

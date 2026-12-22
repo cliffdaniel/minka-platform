@@ -1,0 +1,192 @@
+{
+  "components": {
+    "product-registrationtransferview": {
+      "id": "product-registrationtransferview",
+      "name": "RegistrationTransferView",
+      "path": "./src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.stories.tsx",
+      "import": "import { RegistrationTransferView } from './RegistrationTransferView';",
+      "stories": {
+        "product-registrationtransferview--signed-out": {
+          "id": "product-registrationtransferview--signed-out",
+          "name": "Signed Out",
+          "snippet": "const SignedOut = () => (\n  <RegistrationTransferView\n    transferToken=\"demo-token\"\n    transfer={{\n        fromName: 'Jorge Ramos',\n        email: 'lucia.quispe@runkay.test',\n        eventId: 'e-caminata',\n        eventTitle: 'Caminata Ecológica Sacsayhuamán',\n        eventDate: '2026-12-27T08:00:00-05:00',\n        modalityName: 'Caminata 6K',\n        expiresAt: '2026-12-23T18:00:00-05:00',\n    }}\n    signedIn={false}\n  />\n);",
+          "template": [
+            "const SignedOut = () => (\n  <RegistrationTransferView",
+            {
+              "kind": "attr",
+              "arg": "transferToken",
+              "text": "\n    transferToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "transfer",
+              "text": "\n    transfer={{\n        fromName: 'Jorge Ramos',\n        email: 'lucia.quispe@runkay.test',\n        eventId: 'e-caminata',\n        eventTitle: 'Caminata Ecológica Sacsayhuamán',\n        eventDate: '2026-12-27T08:00:00-05:00',\n        modalityName: 'Caminata 6K',\n        expiresAt: '2026-12-23T18:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "transferToken",
+                "transfer",
+                "signedIn"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationtransferview--signed-in": {
+          "id": "product-registrationtransferview--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => (\n  <RegistrationTransferView\n    transferToken=\"demo-token\"\n    transfer={{\n        fromName: 'Jorge Ramos',\n        email: 'lucia.quispe@runkay.test',\n        eventId: 'e-caminata',\n        eventTitle: 'Caminata Ecológica Sacsayhuamán',\n        eventDate: '2026-12-27T08:00:00-05:00',\n        modalityName: 'Caminata 6K',\n        expiresAt: '2026-12-23T18:00:00-05:00',\n    }}\n    signedIn\n    accountEmail={transfer.email}\n  />\n);",
+          "template": [
+            "const SignedIn = () => (\n  <RegistrationTransferView",
+            {
+              "kind": "attr",
+              "arg": "transferToken",
+              "text": "\n    transferToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "transfer",
+              "text": "\n    transfer={{\n        fromName: 'Jorge Ramos',\n        email: 'lucia.quispe@runkay.test',\n        eventId: 'e-caminata',\n        eventTitle: 'Caminata Ecológica Sacsayhuamán',\n        eventDate: '2026-12-27T08:00:00-05:00',\n        modalityName: 'Caminata 6K',\n        expiresAt: '2026-12-23T18:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail={transfer.email}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "transferToken",
+                "transfer",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With the e-mail's account: if the profile is missing data, the API says so when accepting.",
+          "warning": "Incomplete snippet: `transfer` could not be resolved statically."
+        },
+        "product-registrationtransferview--other-account": {
+          "id": "product-registrationtransferview--other-account",
+          "name": "Other Account",
+          "snippet": "const OtherAccount = () => (\n  <RegistrationTransferView\n    transferToken=\"demo-token\"\n    transfer={{\n        fromName: 'Jorge Ramos',\n        email: 'lucia.quispe@runkay.test',\n        eventId: 'e-caminata',\n        eventTitle: 'Caminata Ecológica Sacsayhuamán',\n        eventDate: '2026-12-27T08:00:00-05:00',\n        modalityName: 'Caminata 6K',\n        expiresAt: '2026-12-23T18:00:00-05:00',\n    }}\n    signedIn\n    accountEmail=\"carlos.mendoza@runkay.test\"\n  />\n);",
+          "template": [
+            "const OtherAccount = () => (\n  <RegistrationTransferView",
+            {
+              "kind": "attr",
+              "arg": "transferToken",
+              "text": "\n    transferToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "transfer",
+              "text": "\n    transfer={{\n        fromName: 'Jorge Ramos',\n        email: 'lucia.quispe@runkay.test',\n        eventId: 'e-caminata',\n        eventTitle: 'Caminata Ecológica Sacsayhuamán',\n        eventDate: '2026-12-27T08:00:00-05:00',\n        modalityName: 'Caminata 6K',\n        expiresAt: '2026-12-23T18:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "transferToken",
+                "transfer",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationtransferview--withdrawn": {
+          "id": "product-registrationtransferview--withdrawn",
+          "name": "Withdrawn",
+          "snippet": "const Withdrawn = () => (\n  <RegistrationTransferView\n    transferToken=\"demo-token\"\n    transfer={null}\n    signedIn={false}\n    problem=\"Este enlace no es válido: quizás te llegó uno más reciente o quien te cedió el cupo lo anuló.\"\n  />\n);",
+          "template": [
+            "const Withdrawn = () => (\n  <RegistrationTransferView",
+            {
+              "kind": "attr",
+              "arg": "transferToken",
+              "text": "\n    transferToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "transfer",
+              "text": "\n    transfer={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "problem",
+              "text": "\n    problem=\"Este enlace no es válido: quizás te llegó uno más reciente o quien te cedió el cupo lo anuló.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "transferToken",
+                "transfer",
+                "signedIn",
+                "problem"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

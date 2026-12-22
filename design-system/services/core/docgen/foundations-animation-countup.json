@@ -1,0 +1,159 @@
+{
+  "components": {
+    "foundations-animation-countup": {
+      "id": "foundations-animation-countup",
+      "path": "./src/presentation/motion/CountUp.stories.tsx",
+      "name": "CountUp",
+      "description": "A countdown, KPI or counter that counts up once, the first time it is visible (section 5). The\nserver renders the final number, so it is right without JavaScript and for search engines; screen\nreaders always read the final number, never the steps. A number already on screen when the page\nhydrates is not restarted (that would flash), and with reduced motion it never moves. When\n`value` changes later it counts from the number shown to the new one.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CountUp",
+        "exportName": "CountUp",
+        "filePath": "src/presentation/motion/CountUp.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The number to show: the server renders it as it is.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/presentation/motion/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/presentation/motion/CountUp.tsx"
+              }
+            ]
+          },
+          "format": {
+            "name": "format",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "How each step reads (the default: a whole number in es-PE).",
+            "defaultValue": {
+              "value": "(value: number): string => integers.format(Math.round(value))"
+            },
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/presentation/motion/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/presentation/motion/CountUp.tsx"
+              }
+            ]
+          },
+          "from": {
+            "name": "from",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Where the count starts.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/presentation/motion/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/presentation/motion/CountUp.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CountUpProps",
+              "fileName": "src/presentation/motion/CountUp.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CountUpProps",
+                "fileName": "src/presentation/motion/CountUp.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The number to show: the server renders it as it is.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "format": {
+          "name": "format",
+          "description": "How each step reads (the default: a whole number in es-PE).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "(value: number): string => integers.format(Math.round(value))"
+            }
+          }
+        },
+        "from": {
+          "name": "from",
+          "description": "Where the count starts.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

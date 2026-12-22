@@ -1,0 +1,241 @@
+{
+  "components": {
+    "molecules-uploadlist": {
+      "id": "molecules-uploadlist",
+      "name": "UploadList",
+      "path": "./src/presentation/components/molecules/UploadList/UploadList.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { UploadList } from './UploadList';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "molecules-uploadlist--default": {
+          "id": "molecules-uploadlist--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <UploadList\n    label=\"Archivos en subida\"\n    items={[\n        {\n            id: '1',\n            name: 'IMG_4811.jpg',\n            detail: '6,1 MB',\n            status: 'error',\n            error: 'Se cortó la conexión. Reintenta.',\n        },\n        {\n            id: '2',\n            name: 'IMG_4812.gif',\n            detail: '1,2 MB',\n            status: 'error',\n            error: 'Solo se aceptan fotos JPEG, PNG o WebP.',\n            retryable: false,\n        },\n        { id: '3', name: 'IMG_4813.jpg', detail: '5,8 MB', status: 'uploading', progress: 64 },\n        { id: '4', name: 'IMG_4814.jpg', detail: '7,0 MB', status: 'uploading', progress: 12 },\n        {\n            id: '5',\n            name: 'IMG_4815_con_un_nombre_de_archivo_muy_largo_desde_la_camara.jpg',\n            detail: '6,4 MB',\n            status: 'queued',\n        },\n        { id: '6', name: 'IMG_4816.jpg', detail: '6,2 MB', status: 'done', progress: 100 },\n    ]}\n    total={40}\n    onRetry={fn()}\n    onRemove={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <UploadList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Archivos en subida\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: '1',\n            name: 'IMG_4811.jpg',\n            detail: '6,1 MB',\n            status: 'error',\n            error: 'Se cortó la conexión. Reintenta.',\n        },\n        {\n            id: '2',\n            name: 'IMG_4812.gif',\n            detail: '1,2 MB',\n            status: 'error',\n            error: 'Solo se aceptan fotos JPEG, PNG o WebP.',\n            retryable: false,\n        },\n        { id: '3', name: 'IMG_4813.jpg', detail: '5,8 MB', status: 'uploading', progress: 64 },\n        { id: '4', name: 'IMG_4814.jpg', detail: '7,0 MB', status: 'uploading', progress: 12 },\n        {\n            id: '5',\n            name: 'IMG_4815_con_un_nombre_de_archivo_muy_largo_desde_la_camara.jpg',\n            detail: '6,4 MB',\n            status: 'queued',\n        },\n        { id: '6', name: 'IMG_4816.jpg', detail: '6,2 MB', status: 'done', progress: 100 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={40}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n    onRemove={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "total",
+                "onRetry",
+                "onRemove"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-uploadlist--with-actions": {
+          "id": "molecules-uploadlist--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <UploadList\n    label=\"Archivos en subida\"\n    items={[\n        {\n            id: '1',\n            name: 'IMG_4811.jpg',\n            detail: '6,1 MB',\n            status: 'error',\n            error: 'Se cortó la conexión. Reintenta.',\n        },\n        {\n            id: '2',\n            name: 'IMG_4812.gif',\n            detail: '1,2 MB',\n            status: 'error',\n            error: 'Solo se aceptan fotos JPEG, PNG o WebP.',\n            retryable: false,\n        },\n        { id: '3', name: 'IMG_4813.jpg', detail: '5,8 MB', status: 'uploading', progress: 64 },\n        { id: '4', name: 'IMG_4814.jpg', detail: '7,0 MB', status: 'uploading', progress: 12 },\n        {\n            id: '5',\n            name: 'IMG_4815_con_un_nombre_de_archivo_muy_largo_desde_la_camara.jpg',\n            detail: '6,4 MB',\n            status: 'queued',\n        },\n        { id: '6', name: 'IMG_4816.jpg', detail: '6,2 MB', status: 'done', progress: 100 },\n    ]}\n    total={40}\n    onRetry={fn()}\n    onRemove={fn()}\n    actions={<Button label=\"Reintentar 1\" size=\"sm\" variant=\"outline\" />}\n  />\n);",
+          "template": [
+            "const WithActions = () => (\n  <UploadList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Archivos en subida\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: '1',\n            name: 'IMG_4811.jpg',\n            detail: '6,1 MB',\n            status: 'error',\n            error: 'Se cortó la conexión. Reintenta.',\n        },\n        {\n            id: '2',\n            name: 'IMG_4812.gif',\n            detail: '1,2 MB',\n            status: 'error',\n            error: 'Solo se aceptan fotos JPEG, PNG o WebP.',\n            retryable: false,\n        },\n        { id: '3', name: 'IMG_4813.jpg', detail: '5,8 MB', status: 'uploading', progress: 64 },\n        { id: '4', name: 'IMG_4814.jpg', detail: '7,0 MB', status: 'uploading', progress: 12 },\n        {\n            id: '5',\n            name: 'IMG_4815_con_un_nombre_de_archivo_muy_largo_desde_la_camara.jpg',\n            detail: '6,4 MB',\n            status: 'queued',\n        },\n        { id: '6', name: 'IMG_4816.jpg', detail: '6,2 MB', status: 'done', progress: 100 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={40}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n    onRemove={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Button label=\"Reintentar 1\" size=\"sm\" variant=\"outline\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "total",
+                "onRetry",
+                "onRemove",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-uploadlist--partial-list": {
+          "id": "molecules-uploadlist--partial-list",
+          "name": "Partial List",
+          "snippet": "const PartialList = () => (\n  <UploadList\n    label=\"Archivos en subida\"\n    items={items.slice(0, 3)}\n    total={2000}\n    onRetry={fn()}\n    onRemove={fn()}\n    counts={{ done: 1500, error: 2 }}\n  />\n);",
+          "template": [
+            "const PartialList = () => (\n  <UploadList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Archivos en subida\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={items.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={2000}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n    onRemove={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "counts",
+              "text": "\n    counts={{ done: 1500, error: 2 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "total",
+                "onRetry",
+                "onRemove",
+                "counts"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        },
+        "molecules-uploadlist--all-done": {
+          "id": "molecules-uploadlist--all-done",
+          "name": "All Done",
+          "snippet": "const AllDone = () => (\n  <UploadList\n    label=\"Archivos en subida\"\n    items={items.map((item) => ({ ...item, status: 'done' as const, error: undefined }))}\n    total={undefined}\n    onRetry={fn()}\n    onRemove={fn()}\n  />\n);",
+          "template": [
+            "const AllDone = () => (\n  <UploadList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Archivos en subida\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={items.map((item) => ({ ...item, status: 'done' as const, error: undefined }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRetry",
+              "text": "\n    onRetry={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n    onRemove={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "total",
+                "onRetry",
+                "onRemove"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,82 @@
+{
+  "components": {
+    "molecules-stepper": {
+      "id": "molecules-stepper",
+      "path": "./src/presentation/components/molecules/Stepper/Stepper.stories.tsx",
+      "name": "Stepper",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stepper",
+        "exportName": "Stepper",
+        "filePath": "src/presentation/components/molecules/Stepper/Stepper.tsx",
+        "props": {
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/Stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "current": {
+            "name": "current",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/Stepper/Stepper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        },
+        "current": {
+          "name": "current",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

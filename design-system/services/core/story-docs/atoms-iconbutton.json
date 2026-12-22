@@ -1,0 +1,294 @@
+{
+  "components": {
+    "atoms-iconbutton": {
+      "id": "atoms-iconbutton",
+      "name": "IconButton",
+      "path": "./src/presentation/components/atoms/IconButton/IconButton.stories.tsx",
+      "import": "import { IconButton } from './IconButton';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "atoms-iconbutton--ghost": {
+          "id": "atoms-iconbutton--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <IconButton icon=\"menu\" label=\"Abrir menú\" />;",
+          "template": [
+            "const Ghost = () => <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"menu\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Abrir menú\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-iconbutton--soft": {
+          "id": "atoms-iconbutton--soft",
+          "name": "Soft",
+          "snippet": "const Soft = () => <IconButton icon=\"edit\" label=\"Editar\" variant=\"soft\" />;",
+          "template": [
+            "const Soft = () => <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"edit\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Editar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"soft\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-iconbutton--solid": {
+          "id": "atoms-iconbutton--solid",
+          "name": "Solid",
+          "snippet": "const Solid = () => <IconButton icon=\"plus\" label=\"Agregar\" variant=\"solid\" />;",
+          "template": [
+            "const Solid = () => <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"plus\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Agregar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"solid\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-iconbutton--small": {
+          "id": "atoms-iconbutton--small",
+          "name": "Small",
+          "snippet": "const Small = () => <IconButton icon=\"close\" label=\"Cerrar\" size=\"sm\" />;",
+          "template": [
+            "const Small = () => <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"close\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Cerrar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-iconbutton--disabled": {
+          "id": "atoms-iconbutton--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <IconButton icon=\"trash\" label=\"Eliminar\" disabled />;",
+          "template": [
+            "const Disabled = () => <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"trash\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Eliminar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-iconbutton--all-icons": {
+          "id": "atoms-iconbutton--all-icons",
+          "name": "All Icons",
+          "snippet": "const AllIcons = () => (\n    <div className=\"flex gap-2\">\n        {(['menu', 'search', 'bell', 'settings', 'more'] as const).map((icon) => (\n            <IconButton key={icon} icon={icon} label={icon} variant=\"soft\" />\n        ))}\n    </div>\n);",
+          "template": [
+            "const AllIcons = () => (\n    <div className=\"flex gap-2\">\n        {(['menu', 'search', 'bell', 'settings', 'more'] as const).map((icon) => (\n            <IconButton key={icon} icon={icon} label={icon} variant=\"soft\" />\n        ))}\n    </div>\n);"
+          ]
+        },
+        "atoms-iconbutton--click": {
+          "id": "atoms-iconbutton--click",
+          "name": "Click",
+          "snippet": "const Click = () => <IconButton icon=\"plus\" label=\"Agregar\" onClick={fn()} />;",
+          "template": [
+            "const Click = () => <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"plus\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Agregar\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "onClick"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-iconbutton--as-link": {
+          "id": "atoms-iconbutton--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => (\n  <IconButton icon=\"chevron-left\" label=\"Volver\" variant=\"soft\" href=\"#\" />\n);",
+          "template": [
+            "const AsLink = () => (\n  <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"chevron-left\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Volver\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"soft\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "variant",
+                "href"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./react-Cdudld29.js";function n(e){let t=(0,r.useRef)(null);return t.current===null&&(t.current=e()),t.current}var r;function i(){return(i=e((()=>{r=t()})))()}export{n,i as t};

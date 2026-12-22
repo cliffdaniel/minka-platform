@@ -1,0 +1,79 @@
+{
+  "components": {
+    "foundations-mascot-wikurunacross": {
+      "id": "foundations-mascot-wikurunacross",
+      "name": "WikuRunAcross",
+      "path": "./src/presentation/components/foundations/Wiku/WikuRunAcross.stories.tsx",
+      "import": "import { WikuRunAcross } from './WikuRunAcross';",
+      "stories": {
+        "foundations-mascot-wikurunacross--default": {
+          "id": "foundations-mascot-wikurunacross--default",
+          "name": "Default",
+          "snippet": "const Default = () => <WikuRunAcross size={160} decorative />;",
+          "template": [
+            "const Default = () => <WikuRunAcross",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={160}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": " decorative",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "decorative"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The error pages (404, and 403 and 500 when they come): Wiku runs in along a dashed track and\nstops in his idle pose."
+        },
+        "foundations-mascot-wikurunacross--reduced-motion": {
+          "id": "foundations-mascot-wikurunacross--reduced-motion",
+          "name": "Reduced Motion",
+          "snippet": "const ReducedMotion = () => <WikuRunAcross size={160} decorative />;",
+          "template": [
+            "const ReducedMotion = () => <WikuRunAcross",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={160}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": " decorative",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "decorative"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "With «reduce motion» on: he is already standing on the track."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

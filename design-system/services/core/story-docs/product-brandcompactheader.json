@@ -1,0 +1,64 @@
+{
+  "components": {
+    "product-brandcompactheader": {
+      "id": "product-brandcompactheader",
+      "name": "BrandCompactHeader",
+      "path": "./src/presentation/components/product/brands/BrandCompactHeader/BrandCompactHeader.stories.tsx",
+      "import": "import { BrandCompactHeader } from './BrandCompactHeader';\nimport { eventBrand } from '@/src/presentation/fixtures/brands';",
+      "stories": {
+        "product-brandcompactheader--with-logo": {
+          "id": "product-brandcompactheader--with-logo",
+          "name": "With Logo",
+          "snippet": "const WithLogo = () => <BrandCompactHeader brand={eventBrand} />;",
+          "template": [
+            "const WithLogo = () => <BrandCompactHeader",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": " brand={eventBrand}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-brandcompactheader--without-logo": {
+          "id": "product-brandcompactheader--without-logo",
+          "name": "Without Logo",
+          "snippet": "const WithoutLogo = () => (\n  <BrandCompactHeader\n    brand={{\n        ...eventBrand,\n        logoUrl: undefined,\n        accent: 'coral',\n        name: 'Una marca con un nombre bastante largo para la cabecera',\n    }}\n  />\n);",
+          "template": [
+            "const WithoutLogo = () => (\n  <BrandCompactHeader",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={{\n        ...eventBrand,\n        logoUrl: undefined,\n        accent: 'coral',\n        name: 'Una marca con un nombre bastante largo para la cabecera',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...eventBrand` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

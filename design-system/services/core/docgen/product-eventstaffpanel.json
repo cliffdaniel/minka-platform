@@ -1,0 +1,85 @@
+{
+  "components": {
+    "product-eventstaffpanel": {
+      "id": "product-eventstaffpanel",
+      "path": "./src/presentation/components/product/athletes/EventStaffPanel/EventStaffPanel.stories.tsx",
+      "name": "EventStaffPanel",
+      "description": "«Staff del evento» (ROL-12, ESC-09): the organizer invites people by email with only kit\npickup, resends or cancels invitations, removes access and sets how long access lasts.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventStaffPanel",
+        "exportName": "EventStaffPanel",
+        "filePath": "src/presentation/components/product/athletes/EventStaffPanel/EventStaffPanel.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventStaffPanelProps",
+              "fileName": "src/presentation/components/product/athletes/EventStaffPanel/EventStaffPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventStaffPanelProps",
+                "fileName": "src/presentation/components/product/athletes/EventStaffPanel/EventStaffPanel.tsx"
+              }
+            ]
+          },
+          "staff": {
+            "name": "staff",
+            "required": true,
+            "type": {
+              "name": "EventStaffList"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventStaffPanelProps",
+              "fileName": "src/presentation/components/product/athletes/EventStaffPanel/EventStaffPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventStaffPanelProps",
+                "fileName": "src/presentation/components/product/athletes/EventStaffPanel/EventStaffPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "staff": {
+          "name": "staff",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "EventStaffList"
+          },
+          "table": {
+            "type": {
+              "summary": "EventStaffList"
+            }
+          }
+        }
+      }
+    }
+  }
+}

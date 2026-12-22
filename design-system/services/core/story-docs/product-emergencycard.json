@@ -1,0 +1,63 @@
+{
+  "components": {
+    "product-emergencycard": {
+      "id": "product-emergencycard",
+      "name": "EmergencyCard",
+      "path": "./src/presentation/components/product/athletes/EmergencyCard/EmergencyCard.stories.tsx",
+      "import": "import { EmergencyCard } from './EmergencyCard';",
+      "stories": {
+        "product-emergencycard--with-health": {
+          "id": "product-emergencycard--with-health",
+          "name": "With Health",
+          "snippet": "const WithHealth = () => (\n  <EmergencyCard\n    view={{\n        fullName: 'Valeria Mendoza Torres',\n        emergencyName: 'Carlos Mendoza',\n        emergencyRelationship: 'Padre',\n        emergencyPhone: '+51987654320',\n        health: { bloodType: 'O+', allergies: 'Penicilina' },\n    }}\n  />\n);",
+          "template": [
+            "const WithHealth = () => (\n  <EmergencyCard",
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view={{\n        fullName: 'Valeria Mendoza Torres',\n        emergencyName: 'Carlos Mendoza',\n        emergencyRelationship: 'Padre',\n        emergencyPhone: '+51987654320',\n        health: { bloodType: 'O+', allergies: 'Penicilina' },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "view"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-emergencycard--without-health": {
+          "id": "product-emergencycard--without-health",
+          "name": "Without Health",
+          "snippet": "const WithoutHealth = () => (\n  <EmergencyCard\n    view={{\n        fullName: 'Rosa Huamán',\n        emergencyName: null,\n        emergencyRelationship: null,\n        emergencyPhone: null,\n        health: null,\n    }}\n  />\n);",
+          "template": [
+            "const WithoutHealth = () => (\n  <EmergencyCard",
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view={{\n        fullName: 'Rosa Huamán',\n        emergencyName: null,\n        emergencyRelationship: null,\n        emergencyPhone: null,\n        health: null,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "view"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

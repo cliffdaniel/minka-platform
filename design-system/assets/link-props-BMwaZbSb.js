@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t,n;function r(){return(r=e((()=>{t=new Set([`type`,`disabled`,`form`,`formAction`,`value`,`name`]),n=e=>Object.fromEntries(Object.entries(e).filter(([e])=>!t.has(e)))})))()}export{n,r as t};

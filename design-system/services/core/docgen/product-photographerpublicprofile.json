@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-photographerpublicprofile": {
+      "id": "product-photographerpublicprofile",
+      "path": "./src/presentation/components/product/photos/PhotographerPublicProfile/PhotographerPublicProfile.stories.tsx",
+      "name": "PhotographerPublicProfile",
+      "description": "A photographer's public page: their profile, contact and published albums. No payment details.\nIt goes inside `PublicShell`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotographerPublicProfile",
+        "exportName": "PhotographerPublicProfile",
+        "filePath": "src/presentation/components/product/photos/PhotographerPublicProfile/PhotographerPublicProfile.tsx",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "PhotographerPage"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/PhotographerPublicProfile/PhotographerPublicProfile.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotographerPage"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotographerPage"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "components": {
+    "molecules-dropdownmenu": {
+      "id": "molecules-dropdownmenu",
+      "name": "DropdownMenu",
+      "path": "./src/presentation/components/molecules/DropdownMenu/DropdownMenu.stories.tsx",
+      "import": "import { Avatar } from '@/src/presentation/components/atoms/Avatar';\nimport { Caption } from '@/src/presentation/components/atoms/Caption';\nimport { DropdownMenu } from './DropdownMenu';\nimport { Text } from '@/src/presentation/components/atoms/Text';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "molecules-dropdownmenu--default": {
+          "id": "molecules-dropdownmenu--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DropdownMenu\n    label=\"Cuenta\"\n    onSelect={() => undefined}\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}\n    trigger={<Avatar name=\"Ana Pérez\" />}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DropdownMenu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Cuenta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n    onSelect={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onSelect",
+                "items",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-dropdownmenu--with-disabled": {
+          "id": "molecules-dropdownmenu--with-disabled",
+          "name": "With Disabled",
+          "snippet": "const WithDisabled = () => (\n  <DropdownMenu\n    label=\"Cuenta\"\n    onSelect={() => undefined}\n    items={[...items.slice(0, 2), { id: 'x', label: 'No disponible', disabled: true }]}\n    trigger={<Avatar name=\"Ana Pérez\" />}\n  />\n);",
+          "template": [
+            "const WithDisabled = () => (\n  <DropdownMenu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Cuenta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n    onSelect={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[...items.slice(0, 2), { id: 'x', label: 'No disponible', disabled: true }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onSelect",
+                "items",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        },
+        "molecules-dropdownmenu--align-start": {
+          "id": "molecules-dropdownmenu--align-start",
+          "name": "Align Start",
+          "snippet": "const AlignStart = () => (\n  <DropdownMenu\n    label=\"Cuenta\"\n    onSelect={() => undefined}\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}\n    trigger={<Avatar name=\"Ana Pérez\" />}\n    align=\"start\"\n  />\n);",
+          "template": [
+            "const AlignStart = () => (\n  <DropdownMenu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Cuenta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n    onSelect={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": "\n    align=\"start\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onSelect",
+                "items",
+                "trigger",
+                "align"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-dropdownmenu--opens-and-selects": {
+          "id": "molecules-dropdownmenu--opens-and-selects",
+          "name": "Opens And Selects",
+          "snippet": "const OpensAndSelects = () => (\n  <DropdownMenu\n    label=\"Cuenta\"\n    onSelect={fn()}\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}\n    trigger={<Avatar name=\"Ana Pérez\" />}\n  />\n);",
+          "template": [
+            "const OpensAndSelects = () => (\n  <DropdownMenu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Cuenta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n    onSelect={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onSelect",
+                "items",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-dropdownmenu--closes-with-escape": {
+          "id": "molecules-dropdownmenu--closes-with-escape",
+          "name": "Closes With Escape",
+          "snippet": "const ClosesWithEscape = () => (\n  <DropdownMenu\n    label=\"Cuenta\"\n    onSelect={() => undefined}\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}\n    trigger={<Avatar name=\"Ana Pérez\" />}\n  />\n);",
+          "template": [
+            "const ClosesWithEscape = () => (\n  <DropdownMenu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Cuenta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n    onSelect={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user' as const },\n        { id: 'settings', label: 'Ajustes', icon: 'settings' as const },\n        { id: 'out', label: 'Cerrar sesión', icon: 'log-out' as const, tone: 'danger' as const },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onSelect",
+                "items",
+                "trigger"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-dropdownmenu--with-header-and-link": {
+          "id": "molecules-dropdownmenu--with-header-and-link",
+          "name": "With Header And Link",
+          "snippet": "const WithHeaderAndLink = () => (\n  <DropdownMenu\n    label=\"Cuenta\"\n    onSelect={() => undefined}\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user', href: '#perfil' },\n        ...items.slice(1),\n    ]}\n    trigger={<Avatar name=\"Ana Pérez\" />}\n    header={<>\n        <Text weight=\"bold\">Ana Pérez</Text>\n        <Caption>Administradora</Caption>\n    </>}\n  />\n);",
+          "template": [
+            "const WithHeaderAndLink = () => (\n  <DropdownMenu",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Cuenta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n    onSelect={() => undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'profile', label: 'Mi perfil', icon: 'user', href: '#perfil' },\n        ...items.slice(1),\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "trigger",
+              "text": "\n    trigger={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n    header={<>\n        <Text weight=\"bold\">Ana Pérez</Text>\n        <Caption>Administradora</Caption>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onSelect",
+                "items",
+                "trigger",
+                "header"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `items` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

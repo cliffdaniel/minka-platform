@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";var n,r;function i(){return(i=e((()=>{n=t(),r=({span:e,className:t=``,...r})=>(0,n.jsx)(`div`,{className:`ds-grid-item ${t}`.trim(),"data-span":e,...r})})))()}function a(){return(a=e((()=>{i()})))()}export{r as n,i as r,a as t};

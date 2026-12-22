@@ -1,0 +1,112 @@
+{
+  "components": {
+    "product-publicheader": {
+      "id": "product-publicheader",
+      "name": "PublicHeader",
+      "path": "./src/presentation/components/product/public-site/PublicHeader/PublicHeader.stories.tsx",
+      "import": "import { PublicHeader } from './PublicHeader';",
+      "stories": {
+        "product-publicheader--plain": {
+          "id": "product-publicheader--plain",
+          "name": "Plain",
+          "snippet": "const Plain = () => <PublicHeader current=\"events\" />;",
+          "template": [
+            "const Plain = () => <PublicHeader",
+            {
+              "kind": "attr",
+              "arg": "current",
+              "text": " current=\"events\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "current"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-publicheader--signed-in": {
+          "id": "product-publicheader--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => <PublicHeader signedIn />;",
+          "template": [
+            "const SignedIn = () => <PublicHeader",
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": " signedIn",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "signedIn"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-publicheader--floating": {
+          "id": "product-publicheader--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => <PublicHeader variant=\"floating\" onHome />;",
+          "template": [
+            "const Floating = () => <PublicHeader",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"floating\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onHome",
+              "text": " onHome",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "onHome"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-publicheader--mobile": {
+          "id": "product-publicheader--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <PublicHeader />;",
+          "template": [
+            "const Mobile = () => <PublicHeader",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,39 @@
+{
+  "components": {
+    "atoms-helpertext": {
+      "id": "atoms-helpertext",
+      "name": "HelperText",
+      "path": "./src/presentation/components/atoms/HelperText/HelperText.stories.tsx",
+      "import": "import { HelperText } from './HelperText';",
+      "stories": {
+        "atoms-helpertext--default": {
+          "id": "atoms-helpertext--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <HelperText>\n    Usa el nombre con el que te conoce tu comunidad.\n  </HelperText>\n);",
+          "template": [
+            "const Default = () => (\n  <HelperText",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Usa el nombre con el que te conoce tu comunidad.",
+              "space": "\n    "
+            },
+            "\n  </HelperText>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

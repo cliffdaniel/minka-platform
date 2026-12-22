@@ -1,0 +1,146 @@
+{
+  "components": {
+    "product-accountmenu": {
+      "id": "product-accountmenu",
+      "name": "AccountPreview",
+      "path": "./src/presentation/components/product/navigation/AccountMenu/AccountMenu.stories.tsx",
+      "import": "import { AccountMenu } from './AccountMenu';\nimport { AccountPreview } from '@/src/presentation/fixtures/AccountPreview';",
+      "stories": {
+        "product-accountmenu--organizer": {
+          "id": "product-accountmenu--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => <AccountPreview role=\"organizer\" />;",
+          "template": [
+            "const Organizer = () => <AccountPreview",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-accountmenu--athlete": {
+          "id": "product-accountmenu--athlete",
+          "name": "Athlete",
+          "snippet": "const Athlete = () => <AccountPreview role=\"athlete\" />;",
+          "template": [
+            "const Athlete = () => <AccountPreview",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"athlete\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-accountmenu--administrator": {
+          "id": "product-accountmenu--administrator",
+          "name": "Administrator",
+          "snippet": "const Administrator = () => <AccountPreview role=\"super_admin\" />;",
+          "template": [
+            "const Administrator = () => <AccountPreview",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"super_admin\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-accountmenu--sign-out-error": {
+          "id": "product-accountmenu--sign-out-error",
+          "name": "Sign Out Error",
+          "snippet": "const SignOutError = () => (\n    <AccountMenu\n        name=\"Lucía Rivera\"\n        // eslint-disable-next-line jsx-a11y/aria-role -- `role` is AccountMenu's account role label, not an ARIA role.\n        role=\"Organizador\"\n        onSignOut={() => undefined}\n        error=\"No pudimos cerrar la sesión. Intenta otra vez.\"\n    />\n);",
+          "template": [
+            "const SignOutError = () => (\n    <AccountMenu\n        name=\"Lucía Rivera\"\n        // eslint-disable-next-line jsx-a11y/aria-role -- `role` is AccountMenu's account role label, not an ARIA role.\n        role=\"Organizador\"\n        onSignOut={() => undefined}\n        error=\"No pudimos cerrar la sesión. Intenta otra vez.\"\n    />\n);"
+          ]
+        },
+        "product-accountmenu--keyboard-dismissal": {
+          "id": "product-accountmenu--keyboard-dismissal",
+          "name": "Keyboard Dismissal",
+          "snippet": "const KeyboardDismissal = () => <AccountPreview role=\"organizer\" />;",
+          "template": [
+            "const KeyboardDismissal = () => <AccountPreview",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-accountmenu--signs-out": {
+          "id": "product-accountmenu--signs-out",
+          "name": "Signs Out",
+          "snippet": "const SignsOut = () => <AccountPreview role=\"athlete\" />;",
+          "template": [
+            "const SignsOut = () => <AccountPreview",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"athlete\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

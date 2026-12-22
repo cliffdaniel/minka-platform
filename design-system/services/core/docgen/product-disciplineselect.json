@@ -1,0 +1,94 @@
+{
+  "components": {
+    "product-disciplineselect": {
+      "id": "product-disciplineselect",
+      "path": "./src/presentation/components/product/dashboard/EventSportField/DisciplineSelect.stories.tsx",
+      "name": "EventSportField",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventSportField",
+        "exportName": "EventSportField",
+        "filePath": "src/presentation/components/product/dashboard/EventSportField/EventSportField.tsx",
+        "props": {
+          "initial": {
+            "name": "initial",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+              "value": [
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"triathlon\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'running'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/dashboard/EventSportField/EventSportField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "initial": {
+          "name": "initial",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+            "name": "enum",
+            "value": [
+              "athletics",
+              "cycling",
+              "duathlon",
+              "fitness",
+              "other",
+              "running",
+              "swimming",
+              "trail",
+              "triathlon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\""
+            },
+            "defaultValue": {
+              "summary": "'running'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

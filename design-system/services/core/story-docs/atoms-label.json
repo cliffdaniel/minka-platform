@@ -1,0 +1,102 @@
+{
+  "components": {
+    "atoms-label": {
+      "id": "atoms-label",
+      "name": "Label",
+      "path": "./src/presentation/components/atoms/Label/Label.stories.tsx",
+      "import": "import { Label } from './Label';",
+      "stories": {
+        "atoms-label--default": {
+          "id": "atoms-label--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Label>Nombre del evento</Label>;",
+          "template": [
+            "const Default = () => <Label",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Nombre del evento"
+            },
+            "</Label>;"
+          ]
+        },
+        "atoms-label--required": {
+          "id": "atoms-label--required",
+          "name": "Required",
+          "snippet": "const Required = () => <Label required>Nombre del evento</Label>;",
+          "template": [
+            "const Required = () => <Label",
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": " required",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "required",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Nombre del evento"
+            },
+            "</Label>;"
+          ]
+        },
+        "atoms-label--optional": {
+          "id": "atoms-label--optional",
+          "name": "Optional",
+          "snippet": "const Optional = () => <Label optional>Lugar de fin</Label>;",
+          "template": [
+            "const Optional = () => <Label",
+            {
+              "kind": "attr",
+              "arg": "optional",
+              "text": " optional",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "optional",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Lugar de fin"
+            },
+            "</Label>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

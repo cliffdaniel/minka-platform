@@ -1,0 +1,225 @@
+{
+  "components": {
+    "product-registrationform": {
+      "id": "product-registrationform",
+      "name": "RegistrationForm",
+      "path": "./src/presentation/components/product/public-site/RegistrationForm/RegistrationForm.stories.tsx",
+      "import": "import { Panel } from '@/src/presentation/components/product/dashboard/Panel/Panel';\nimport { RegistrationForm } from './RegistrationForm';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "product-registrationform--default": {
+          "id": "product-registrationform--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <RegistrationForm\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}\n    defaultName=\"Ana Quispe\"\n    organizerHref={routes.organizer('demo')}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <RegistrationForm",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultName",
+              "text": "\n    defaultName=\"Ana Quispe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "organizerHref",
+              "text": "\n    organizerHref={routes.organizer('demo')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "defaultName",
+                "organizerHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationform--pending-payment": {
+          "id": "product-registrationform--pending-payment",
+          "name": "Pending Payment",
+          "snippet": "const PendingPayment = () => (\n  <RegistrationForm\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}\n    defaultName=\"Ana Quispe\"\n    organizerHref={routes.organizer('demo')}\n  />\n);",
+          "template": [
+            "const PendingPayment = () => (\n  <RegistrationForm",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultName",
+              "text": "\n    defaultName=\"Ana Quispe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "organizerHref",
+              "text": "\n    organizerHref={routes.organizer('demo')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "defaultName",
+                "organizerHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationform--wrong-document": {
+          "id": "product-registrationform--wrong-document",
+          "name": "Wrong Document",
+          "snippet": "const WrongDocument = () => (\n  <RegistrationForm\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}\n    defaultName=\"Ana Quispe\"\n    organizerHref={routes.organizer('demo')}\n  />\n);",
+          "template": [
+            "const WrongDocument = () => (\n  <RegistrationForm",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultName",
+              "text": "\n    defaultName=\"Ana Quispe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "organizerHref",
+              "text": "\n    organizerHref={routes.organizer('demo')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "defaultName",
+                "organizerHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationform--requires-consent": {
+          "id": "product-registrationform--requires-consent",
+          "name": "Requires Consent",
+          "snippet": "const RequiresConsent = () => (\n  <RegistrationForm\n    eventId=\"e-demo\"\n    eventTitle=\"Trail de demostración\"\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}\n    defaultName=\"Ana Quispe\"\n    organizerHref={routes.organizer('demo')}\n  />\n);",
+          "template": [
+            "const RequiresConsent = () => (\n  <RegistrationForm",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId=\"e-demo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail de demostración\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[\n        { value: 'm-21k', label: '21K · S/ 80.00' },\n        { value: 'm-5k', label: '5K · Gratis' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultName",
+              "text": "\n    defaultName=\"Ana Quispe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "organizerHref",
+              "text": "\n    organizerHref={routes.organizer('demo')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "modalities",
+                "defaultName",
+                "organizerHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

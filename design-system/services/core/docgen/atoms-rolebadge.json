@@ -1,0 +1,69 @@
+{
+  "components": {
+    "atoms-rolebadge": {
+      "id": "atoms-rolebadge",
+      "path": "./src/presentation/components/atoms/RoleBadge/RoleBadge.stories.tsx",
+      "name": "RoleBadge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RoleBadge",
+        "exportName": "RoleBadge",
+        "filePath": "src/presentation/components/atoms/RoleBadge/RoleBadge.tsx",
+        "props": {
+          "role": {
+            "name": "role",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"athlete\" | \"organizer\" | \"photographer\" | \"super_admin\"",
+              "value": [
+                {
+                  "value": "\"athlete\""
+                },
+                {
+                  "value": "\"organizer\""
+                },
+                {
+                  "value": "\"photographer\""
+                },
+                {
+                  "value": "\"super_admin\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/RoleBadge/RoleBadge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "role": {
+          "name": "role",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"athlete\" | \"organizer\" | \"photographer\" | \"super_admin\"",
+            "name": "enum",
+            "value": [
+              "athlete",
+              "organizer",
+              "photographer",
+              "super_admin"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"athlete\" | \"organizer\" | \"photographer\" | \"super_admin\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

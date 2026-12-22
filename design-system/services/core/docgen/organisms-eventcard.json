@@ -1,0 +1,233 @@
+{
+  "components": {
+    "organisms-eventcard": {
+      "id": "organisms-eventcard",
+      "path": "./src/presentation/components/organisms/EventCard/EventCard.stories.tsx",
+      "name": "EventCard",
+      "description": "Design System v1: event card for lists and grids. `EventCover` cover with the date and the\ndiscipline, name, city and time, distances and organizer. A single link: the title.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventCard",
+        "exportName": "EventCard",
+        "filePath": "src/presentation/components/organisms/EventCard/EventCard.tsx",
+        "props": {
+          "event": {
+            "name": "event",
+            "required": true,
+            "type": {
+              "name": "Event"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCardProps",
+              "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCardProps",
+                "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+              }
+            ]
+          },
+          "photo": {
+            "name": "photo",
+            "required": false,
+            "type": {
+              "name": "SitePhoto"
+            },
+            "description": "The organizer's registered photo; without it, the discipline's landscape.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCardProps",
+              "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCardProps",
+                "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"li\" | \"article\"",
+              "value": [
+                {
+                  "value": "\"li\""
+                },
+                {
+                  "value": "\"article\""
+                }
+              ]
+            },
+            "description": "The wrapping element: `li` inside a list (the default) or a standalone `article`.",
+            "defaultValue": {
+              "value": "'li'"
+            },
+            "parent": {
+              "name": "EventCardProps",
+              "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCardProps",
+                "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+              }
+            ]
+          },
+          "saved": {
+            "name": "saved",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "With an athlete session: whether it is in «Guardados» (shows the button to save or remove\nit).",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCardProps",
+              "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCardProps",
+                "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where the card leads; by default the event page (an absolute address from a brand subdomain\nto another brand's event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCardProps",
+              "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCardProps",
+                "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+              }
+            ]
+          },
+          "morph": {
+            "name": "morph",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Its photo and title turn into the event page's cover and title when the link is followed\n(`SharedElement`). Only where the event shows once on the page: two cards of the same event\nwith `morph` would break the transition.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCardProps",
+              "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCardProps",
+                "fileName": "src/presentation/components/organisms/EventCard/EventCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "event": {
+          "name": "event",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Event"
+          },
+          "table": {
+            "type": {
+              "summary": "Event"
+            }
+          }
+        },
+        "photo": {
+          "name": "photo",
+          "description": "The organizer's registered photo; without it, the discipline's landscape.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SitePhoto"
+          },
+          "table": {
+            "type": {
+              "summary": "SitePhoto"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The wrapping element: `li` inside a list (the default) or a standalone `article`.",
+          "type": {
+            "required": false,
+            "raw": "\"li\" | \"article\"",
+            "name": "enum",
+            "value": [
+              "li",
+              "article"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"li\" | \"article\""
+            },
+            "defaultValue": {
+              "summary": "'li'"
+            }
+          }
+        },
+        "saved": {
+          "name": "saved",
+          "description": "With an athlete session: whether it is in «Guardados» (shows the button to save or remove\nit).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "Where the card leads; by default the event page (an absolute address from a brand subdomain\nto another brand's event).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "morph": {
+          "name": "morph",
+          "description": "Its photo and title turn into the event page's cover and title when the link is followed\n(`SharedElement`). Only where the event shows once on the page: two cards of the same event\nwith `morph` would break the transition.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

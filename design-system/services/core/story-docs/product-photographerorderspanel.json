@@ -1,0 +1,79 @@
+{
+  "components": {
+    "product-photographerorderspanel": {
+      "id": "product-photographerorderspanel",
+      "name": "PhotographerOrdersPanel",
+      "path": "./src/presentation/components/product/photos/PhotographerOrdersPanel/PhotographerOrdersPanel.stories.tsx",
+      "import": "import { PhotographerOrdersPanel } from './PhotographerOrdersPanel';\nimport { photographerOrders } from '@/src/presentation/fixtures/photo-orders';\nimport { demoProof } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-photographerorderspanel--to-review": {
+          "id": "product-photographerorderspanel--to-review",
+          "name": "To Review",
+          "snippet": "const ToReview = () => (\n  <PhotographerOrdersPanel list={photographerOrders} proofSrc={demoProof} />\n);",
+          "template": [
+            "const ToReview = () => (\n  <PhotographerOrdersPanel",
+            {
+              "kind": "attr",
+              "arg": "list",
+              "text": " list={photographerOrders}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "proofSrc",
+              "text": " proofSrc={demoProof}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "list",
+                "proofSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Two screenshots to review: one matches, the other asks to check it in Yape before confirming."
+        },
+        "product-photographerorderspanel--empty": {
+          "id": "product-photographerorderspanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <PhotographerOrdersPanel\n    list={{ items: [], total: 0, toReview: 0 }}\n    proofSrc={demoProof}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <PhotographerOrdersPanel",
+            {
+              "kind": "attr",
+              "arg": "list",
+              "text": "\n    list={{ items: [], total: 0, toReview: 0 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "proofSrc",
+              "text": "\n    proofSrc={demoProof}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "list",
+                "proofSrc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "No orders yet."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

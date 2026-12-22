@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{r as t}from"./dist-C6EDL9hm.js";var n,r,i;function a(){return(a=e((()=>{t(),n={}.NEXT_PUBLIC_API_URL??`http://127.0.0.1:4000`,r=`/media`,i=e=>{if(e)return/^(https?:|data:)/i.test(e)?e:e.startsWith(`/api/`)?`${r}${e.slice(4)}`:`${n.replace(/\/+$/,``)}${e}`}})))()}export{a as n,i as t};

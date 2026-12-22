@@ -1,0 +1,252 @@
+{
+  "components": {
+    "atoms-badge": {
+      "id": "atoms-badge",
+      "name": "Badge",
+      "path": "./src/presentation/components/atoms/Badge/Badge.stories.tsx",
+      "import": "import { Badge } from './Badge';",
+      "stories": {
+        "atoms-badge--neutral": {
+          "id": "atoms-badge--neutral",
+          "name": "Neutral",
+          "snippet": "const Neutral = () => <Badge tone=\"neutral\">Publicado</Badge>;",
+          "template": [
+            "const Neutral = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"neutral\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Publicado"
+            },
+            "</Badge>;"
+          ]
+        },
+        "atoms-badge--brand": {
+          "id": "atoms-badge--brand",
+          "name": "Brand",
+          "snippet": "const Brand = () => <Badge tone=\"brand\">Publicado</Badge>;",
+          "template": [
+            "const Brand = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Publicado"
+            },
+            "</Badge>;"
+          ]
+        },
+        "atoms-badge--success": {
+          "id": "atoms-badge--success",
+          "name": "Success",
+          "snippet": "const Success = () => <Badge tone=\"success\">Publicado</Badge>;",
+          "template": [
+            "const Success = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Publicado"
+            },
+            "</Badge>;"
+          ]
+        },
+        "atoms-badge--warning": {
+          "id": "atoms-badge--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => <Badge tone=\"warning\">Publicado</Badge>;",
+          "template": [
+            "const Warning = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Publicado"
+            },
+            "</Badge>;"
+          ]
+        },
+        "atoms-badge--danger": {
+          "id": "atoms-badge--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Badge tone=\"danger\">Publicado</Badge>;",
+          "template": [
+            "const Danger = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Publicado"
+            },
+            "</Badge>;"
+          ]
+        },
+        "atoms-badge--info": {
+          "id": "atoms-badge--info",
+          "name": "Info",
+          "snippet": "const Info = () => <Badge tone=\"info\">Publicado</Badge>;",
+          "template": [
+            "const Info = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Publicado"
+            },
+            "</Badge>;"
+          ]
+        },
+        "atoms-badge--medium": {
+          "id": "atoms-badge--medium",
+          "name": "Medium",
+          "snippet": "const Medium = () => <Badge tone=\"brand\" size=\"md\">Publicado</Badge>;",
+          "template": [
+            "const Medium = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"brand\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Publicado"
+            },
+            "</Badge>;"
+          ]
+        },
+        "atoms-badge--all-tones": {
+          "id": "atoms-badge--all-tones",
+          "name": "All Tones",
+          "snippet": "const AllTones = () => (\n    <div className=\"flex flex-wrap gap-2\">\n        {(['neutral', 'brand', 'success', 'warning', 'danger', 'info'] as const).map((tone) => (\n            <Badge key={tone} tone={tone}>\n                {tone}\n            </Badge>\n        ))}\n    </div>\n);",
+          "template": [
+            "const AllTones = () => (\n    <div className=\"flex flex-wrap gap-2\">\n        {(['neutral', 'brand', 'success', 'warning', 'danger', 'info'] as const).map((tone) => (\n            <Badge key={tone} tone={tone}>\n                {tone}\n            </Badge>\n        ))}\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,279 @@
+{
+  "components": {
+    "product-authpagelayout": {
+      "id": "product-authpagelayout",
+      "name": "AccessScreen",
+      "path": "./src/presentation/components/product/account/AuthPageLayout/AuthPageLayout.stories.tsx",
+      "import": "import { Alert } from '@/src/presentation/components/molecules/Alert';\nimport { AuthForm } from '@/src/presentation/components/product/account/AuthForm/AuthForm';\nimport { AuthPageLayout } from './AuthPageLayout';\nimport { Divider } from '@/src/presentation/components/atoms/Divider';\nimport { PhoneCodeForm } from '@/src/presentation/components/product/account/PhoneCodeForm/PhoneCodeForm';\nimport { SignInOptions } from '@/src/presentation/components/product/account/SocialSignIn/SocialSignIn';\nimport { socialSignInErrorMessage } from '@/src/presentation/components/product/account/social-sign-in-messages';",
+      "stories": {
+        "product-authpagelayout--login": {
+          "id": "product-authpagelayout--login",
+          "name": "Login",
+          "snippet": "const Login = () => <AuthPageLayout registering={false} />;",
+          "template": [
+            "const Login = () => <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "«Hola de nuevo»: sign-in options on top, email below and, in the panel, the next event."
+        },
+        "product-authpagelayout--register": {
+          "id": "product-authpagelayout--register",
+          "name": "Register",
+          "snippet": "const Register = () => <AuthPageLayout registering />;",
+          "template": [
+            "const Register = () => <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "«Crea tu cuenta»: name, email, password with its strength bar and the consent; three benefits in\nthe panel."
+        },
+        "product-authpagelayout--login-without-event": {
+          "id": "product-authpagelayout--login-without-event",
+          "name": "Login Without Event",
+          "snippet": "const LoginWithoutEvent = () => (\n  <AuthPageLayout registering={false} withEvent={false} />\n);",
+          "template": [
+            "const LoginWithoutEvent = () => (\n  <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "withEvent",
+              "text": " withEvent={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering",
+                "withEvent"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "With no upcoming events (or no API), the panel shows only the photo."
+        },
+        "product-authpagelayout--with-social-error": {
+          "id": "product-authpagelayout--with-social-error",
+          "name": "With Social Error",
+          "snippet": "const WithSocialError = () => (\n  <AuthPageLayout\n    registering={false}\n    error={socialSignInErrorMessage('email_in_use')}\n  />\n);",
+          "template": [
+            "const WithSocialError = () => (\n  <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": "\n    registering={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error={socialSignInErrorMessage('email_in_use')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Came back from a social network with an error: the notice goes above the options."
+        },
+        "product-authpagelayout--password-changed": {
+          "id": "product-authpagelayout--password-changed",
+          "name": "Password Changed",
+          "snippet": "const PasswordChanged = () => (\n  <AuthPageLayout registering={false} passwordChanged />\n);",
+          "template": [
+            "const PasswordChanged = () => (\n  <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "passwordChanged",
+              "text": " passwordChanged",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering",
+                "passwordChanged"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "After choosing a new password with the email link."
+        },
+        "product-authpagelayout--phone": {
+          "id": "product-authpagelayout--phone",
+          "name": "Phone",
+          "snippet": "const Phone = () => <AuthPageLayout registering={false} phone />;",
+          "template": [
+            "const Phone = () => <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering",
+                "phone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "«Celular»: the number and the channel on the same screen."
+        },
+        "product-authpagelayout--login-mobile": {
+          "id": "product-authpagelayout--login-mobile",
+          "name": "Login Mobile",
+          "snippet": "const LoginMobile = () => <AuthPageLayout registering={false} />;",
+          "template": [
+            "const LoginMobile = () => <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-authpagelayout--register-mobile": {
+          "id": "product-authpagelayout--register-mobile",
+          "name": "Register Mobile",
+          "snippet": "const RegisterMobile = () => <AuthPageLayout registering />;",
+          "template": [
+            "const RegisterMobile = () => <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-authpagelayout--phone-mobile": {
+          "id": "product-authpagelayout--phone-mobile",
+          "name": "Phone Mobile",
+          "snippet": "const PhoneMobile = () => <AuthPageLayout registering={false} phone />;",
+          "template": [
+            "const PhoneMobile = () => <AuthPageLayout",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering",
+                "phone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

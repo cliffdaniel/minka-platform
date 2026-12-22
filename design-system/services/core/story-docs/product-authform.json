@@ -1,0 +1,164 @@
+{
+  "components": {
+    "product-authform": {
+      "id": "product-authform",
+      "name": "AuthForm",
+      "path": "./src/presentation/components/product/account/AuthForm/AuthForm.stories.tsx",
+      "import": "import { AuthForm } from './AuthForm';",
+      "stories": {
+        "product-authform--sign-in": {
+          "id": "product-authform--sign-in",
+          "name": "Sign In",
+          "snippet": "const SignIn = () => <AuthForm registering={false} />;",
+          "template": [
+            "const SignIn = () => <AuthForm",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-authform--register-athlete": {
+          "id": "product-authform--register-athlete",
+          "name": "Register Athlete",
+          "snippet": "const RegisterAthlete = () => <AuthForm registering />;",
+          "template": [
+            "const RegisterAthlete = () => <AuthForm",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-authform--empty-submit": {
+          "id": "product-authform--empty-submit",
+          "name": "Empty Submit",
+          "snippet": "const EmptySubmit = () => <AuthForm registering={false} />;",
+          "template": [
+            "const EmptySubmit = () => <AuthForm",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-authform--incorrect-credentials": {
+          "id": "product-authform--incorrect-credentials",
+          "name": "Incorrect Credentials",
+          "snippet": "const IncorrectCredentials = () => <AuthForm registering={false} />;",
+          "template": [
+            "const IncorrectCredentials = () => <AuthForm",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-authform--password-strength-while-typing": {
+          "id": "product-authform--password-strength-while-typing",
+          "name": "Password Strength While Typing",
+          "snippet": "const PasswordStrengthWhileTyping = () => <AuthForm registering />;",
+          "template": [
+            "const PasswordStrengthWhileTyping = () => <AuthForm",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The strength bar measures the real rule: 12 characters or more."
+        },
+        "product-authform--register-requires-consent": {
+          "id": "product-authform--register-requires-consent",
+          "name": "Register Requires Consent",
+          "snippet": "const RegisterRequiresConsent = () => <AuthForm registering />;",
+          "template": [
+            "const RegisterRequiresConsent = () => <AuthForm",
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": " registering",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "registering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

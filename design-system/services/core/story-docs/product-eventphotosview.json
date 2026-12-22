@@ -1,0 +1,350 @@
+{
+  "components": {
+    "product-eventphotosview": {
+      "id": "product-eventphotosview",
+      "name": "EventPhotosView",
+      "path": "./src/presentation/components/product/photos/EventPhotosView/EventPhotosView.stories.tsx",
+      "import": "import { EventPhotosView } from './EventPhotosView';\nimport { galleryAlbums, storyPhoto, galleryAlbum } from '@/src/presentation/fixtures/photos';",
+      "stories": {
+        "product-eventphotosview--albums": {
+          "id": "product-eventphotosview--albums",
+          "name": "Albums",
+          "snippet": "const Albums = () => (\n  <EventPhotosView\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}\n    albums={galleryAlbums}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Albums = () => (\n  <EventPhotosView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={galleryAlbums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "albums",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventphotosview--with-cover": {
+          "id": "product-eventphotosview--with-cover",
+          "name": "With Cover",
+          "snippet": "const WithCover = () => (\n  <EventPhotosView\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}\n    albums={[galleryAlbum({ coverPhotoId: 'g-1' })]}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const WithCover = () => (\n  <EventPhotosView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={[galleryAlbum({ coverPhotoId: 'g-1' })]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "albums",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventphotosview--bib-found": {
+          "id": "product-eventphotosview--bib-found",
+          "name": "Bib Found",
+          "snippet": "const BibFound = () => (\n  <EventPhotosView\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}\n    albums={[\n        galleryAlbum({ matches: 6 }),\n        galleryAlbum({ id: 'a2', matches: 0, photographer: { id: 'f2', name: 'Lente Sur' } }),\n    ]}\n    bib=\"1234\"\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const BibFound = () => (\n  <EventPhotosView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={[\n        galleryAlbum({ matches: 6 }),\n        galleryAlbum({ id: 'a2', matches: 0, photographer: { id: 'f2', name: 'Lente Sur' } }),\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib=\"1234\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "albums",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventphotosview--bib-not-found": {
+          "id": "product-eventphotosview--bib-not-found",
+          "name": "Bib Not Found",
+          "snippet": "const BibNotFound = () => (\n  <EventPhotosView\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}\n    albums={galleryAlbums.map((album) => ({ ...album, matches: 0 }))}\n    bib=\"999\"\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const BibNotFound = () => (\n  <EventPhotosView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={galleryAlbums.map((album) => ({ ...album, matches: 0 }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib=\"999\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "albums",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventphotosview--invalid-bib": {
+          "id": "product-eventphotosview--invalid-bib",
+          "name": "Invalid Bib",
+          "snippet": "const InvalidBib = () => (\n  <EventPhotosView\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}\n    albums={galleryAlbums}\n    bib={null}\n    photoUrl={() => storyPhoto}\n    typed=\"hola\"\n    bibError=\"Escribe un número de dorsal, por ejemplo 1234.\"\n  />\n);",
+          "template": [
+            "const InvalidBib = () => (\n  <EventPhotosView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={galleryAlbums}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "typed",
+              "text": "\n    typed=\"hola\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bibError",
+              "text": "\n    bibError=\"Escribe un número de dorsal, por ejemplo 1234.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "albums",
+                "bib",
+                "photoUrl",
+                "typed",
+                "bibError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventphotosview--no-albums": {
+          "id": "product-eventphotosview--no-albums",
+          "name": "No Albums",
+          "snippet": "const NoAlbums = () => (\n  <EventPhotosView\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}\n    albums={[]}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const NoAlbums = () => (\n  <EventPhotosView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "albums",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventphotosview--not-for-sale": {
+          "id": "product-eventphotosview--not-for-sale",
+          "name": "Not For Sale",
+          "snippet": "const NotForSale = () => (\n  <EventPhotosView\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}\n    albums={[galleryAlbum({ forSale: false })]}\n    bib={null}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const NotForSale = () => (\n  <EventPhotosView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        id: 'evento-1',\n        title: 'Maratón de los Andes',\n        date: '2027-03-10T12:00:00.000Z',\n        city: 'Arequipa',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "albums",
+              "text": "\n    albums={[galleryAlbum({ forSale: false })]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bib",
+              "text": "\n    bib={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "albums",
+                "bib",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An album by a photographer without Yape: it shows, but its photos are not for sale yet."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

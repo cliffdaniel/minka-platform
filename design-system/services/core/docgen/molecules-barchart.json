@@ -1,0 +1,314 @@
+{
+  "components": {
+    "molecules-barchart": {
+      "id": "molecules-barchart",
+      "path": "./src/presentation/components/molecules/BarChart/BarChart.stories.tsx",
+      "name": "BarChart",
+      "description": "Vertical bars scaled against the largest value, with their equivalent table.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BarChart",
+        "exportName": "BarChart",
+        "filePath": "src/presentation/components/molecules/BarChart/BarChart.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the chart and title of its table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly ChartDatum[]",
+              "element": {
+                "name": "ChartDatum"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "formatValue": {
+            "name": "formatValue",
+            "required": false,
+            "type": {
+              "name": "(value: number) => string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "String"
+            },
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height of the bar area in pixels.",
+            "defaultValue": {
+              "value": "180"
+            },
+            "parent": {
+              "name": "BarChartProps",
+              "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BarChartProps",
+                "fileName": "src/presentation/components/molecules/BarChart/BarChart.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ready\" | \"loading\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"ready\""
+                },
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "With `status=\"error\"`, shows «Reintentar».",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          },
+          "errorTitle": {
+            "name": "errorTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ChartStateProps",
+              "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChartStateProps",
+                "fileName": "src/presentation/components/molecules/ChartState/ChartState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Accessible name of the chart and title of its table.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly ChartDatum[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ChartDatum"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ChartDatum[]"
+            }
+          }
+        },
+        "formatValue": {
+          "name": "formatValue",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => string"
+            },
+            "defaultValue": {
+              "summary": "String"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the bar area in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "180"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"ready\" | \"loading\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "ready",
+              "loading",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ready\" | \"loading\" | \"error\""
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "With `status=\"error\"`, shows «Reintentar».",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "errorTitle": {
+          "name": "errorTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

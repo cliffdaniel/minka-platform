@@ -1,0 +1,135 @@
+{
+  "components": {
+    "atoms-avatar": {
+      "id": "atoms-avatar",
+      "name": "Avatar",
+      "path": "./src/presentation/components/atoms/Avatar/Avatar.stories.tsx",
+      "import": "import { Avatar } from './Avatar';",
+      "stories": {
+        "atoms-avatar--initials": {
+          "id": "atoms-avatar--initials",
+          "name": "Initials",
+          "snippet": "const Initials = () => <Avatar name=\"Lucía Rivera\" />;",
+          "template": [
+            "const Initials = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Lucía Rivera\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-avatar--photo": {
+          "id": "atoms-avatar--photo",
+          "name": "Photo",
+          "snippet": "const Photo = () => (\n  <Avatar name=\"Lucía Rivera\" src=\"/illustrations/andes-landscape.svg\" />\n);",
+          "template": [
+            "const Photo = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Lucía Rivera\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": " src=\"/illustrations/andes-landscape.svg\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "src"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-avatar--sizes": {
+          "id": "atoms-avatar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"flex items-end gap-3\">\n        {[24, 32, 40, 56, 72].map((size) => (\n            <Avatar key={size} name=\"Lucía Rivera\" size={size} />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"flex items-end gap-3\">\n        {[24, 32, 40, 56, 72].map((size) => (\n            <Avatar key={size} name=\"Lucía Rivera\" size={size} />\n        ))}\n    </div>\n);"
+          ]
+        },
+        "atoms-avatar--single-name": {
+          "id": "atoms-avatar--single-name",
+          "name": "Single Name",
+          "snippet": "const SingleName = () => <Avatar name=\"Runkay\" />;",
+          "template": [
+            "const SingleName = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Runkay\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-avatar--decorative": {
+          "id": "atoms-avatar--decorative",
+          "name": "Decorative",
+          "snippet": "const Decorative = () => <Avatar name=\"Lucía Rivera\" decorative />;",
+          "template": [
+            "const Decorative = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"Lucía Rivera\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": " decorative",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "decorative"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,129 @@
+{
+  "components": {
+    "atoms-thumbnail": {
+      "id": "atoms-thumbnail",
+      "path": "./src/presentation/components/atoms/Thumbnail/Thumbnail.stories.tsx",
+      "name": "Thumbnail",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Thumbnail",
+        "exportName": "Thumbnail",
+        "filePath": "src/presentation/components/atoms/Thumbnail/Thumbnail.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "64"
+            },
+            "parent": {
+              "name": "ThumbnailProps",
+              "fileName": "src/presentation/components/atoms/Thumbnail/Thumbnail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThumbnailProps",
+                "fileName": "src/presentation/components/atoms/Thumbnail/Thumbnail.tsx"
+              }
+            ]
+          },
+          "fetchPriority": {
+            "name": "fetchPriority",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"high\" | \"low\" | \"auto\"",
+              "value": [
+                {
+                  "value": "\"high\""
+                },
+                {
+                  "value": "\"low\""
+                },
+                {
+                  "value": "\"auto\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImgHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "../node_modules/next/dist/types.d.ts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ImgHTMLAttributes"
+            ],
+            "count": 289
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "64"
+            }
+          }
+        },
+        "fetchPriority": {
+          "name": "fetchPriority",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"high\" | \"low\" | \"auto\"",
+            "name": "enum",
+            "value": [
+              "high",
+              "low",
+              "auto"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"high\" | \"low\" | \"auto\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

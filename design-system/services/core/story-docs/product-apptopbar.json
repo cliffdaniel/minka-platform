@@ -1,0 +1,187 @@
+{
+  "components": {
+    "product-apptopbar": {
+      "id": "product-apptopbar",
+      "name": "AppTopBar",
+      "path": "./src/presentation/components/product/navigation/TopBar/AppTopBar.stories.tsx",
+      "import": "import { AccountPreview } from '@/src/presentation/fixtures/AccountPreview';\nimport { AppTopBar } from './TopBar';\nimport { NotificationBell } from '@/src/presentation/components/product/navigation/NotificationBell/NotificationBell';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "product-apptopbar--organizer": {
+          "id": "product-apptopbar--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => (\n  <AppTopBar account={<AccountPreview role=\"organizer\" />} canPublish />\n);",
+          "template": [
+            "const Organizer = () => (\n  <AppTopBar",
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": " account={<AccountPreview role=\"organizer\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": " canPublish",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "account",
+                "canPublish"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-apptopbar--athlete": {
+          "id": "product-apptopbar--athlete",
+          "name": "Athlete",
+          "snippet": "const Athlete = () => (\n  <AppTopBar account={<AccountPreview role=\"athlete\" />} canPublish={false} />\n);",
+          "template": [
+            "const Athlete = () => (\n  <AppTopBar",
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": " account={<AccountPreview role=\"athlete\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": " canPublish={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "account",
+                "canPublish"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-apptopbar--detail": {
+          "id": "product-apptopbar--detail",
+          "name": "Detail",
+          "snippet": "const Detail = () => (\n  <AppTopBar\n    account={null}\n    canPublish={false}\n    backHref={routes.panel.events()}\n  />\n);",
+          "template": [
+            "const Detail = () => (\n  <AppTopBar",
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": "\n    account={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "backHref",
+              "text": "\n    backHref={routes.panel.events()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "account",
+                "canPublish",
+                "backHref"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-apptopbar--mobile": {
+          "id": "product-apptopbar--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <AppTopBar account={<AccountPreview role=\"organizer\" />} canPublish />\n);",
+          "template": [
+            "const Mobile = () => (\n  <AppTopBar",
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": " account={<AccountPreview role=\"organizer\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": " canPublish",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "account",
+                "canPublish"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-apptopbar--with-notifications": {
+          "id": "product-apptopbar--with-notifications",
+          "name": "With Notifications",
+          "snippet": "const WithNotifications = () => (\n  <AppTopBar\n    account={<AccountPreview role=\"athlete\" />}\n    canPublish={false}\n    notifications={<NotificationBell inbox={{ unread: 3, items: [] }} />}\n  />\n);",
+          "template": [
+            "const WithNotifications = () => (\n  <AppTopBar",
+            {
+              "kind": "attr",
+              "arg": "account",
+              "text": "\n    account={<AccountPreview role=\"athlete\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canPublish",
+              "text": "\n    canPublish={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "notifications",
+              "text": "\n    notifications={<NotificationBell inbox={{ unread: 3, items: [] }} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "account",
+                "canPublish",
+                "notifications"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

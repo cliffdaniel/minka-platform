@@ -1,0 +1,124 @@
+{
+  "components": {
+    "product-companionspanel": {
+      "id": "product-companionspanel",
+      "path": "./src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.stories.tsx",
+      "name": "CompanionsPanel",
+      "description": "«Otras personas que inscribes»: adults without an account I registered who have not claimed their registration yet.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CompanionsPanel",
+        "exportName": "CompanionsPanel",
+        "filePath": "src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.tsx",
+        "props": {
+          "companions": {
+            "name": "companions",
+            "required": true,
+            "type": {
+              "name": "readonly Companion[]",
+              "element": {
+                "name": "Companion"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionsPanelProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionsPanelProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionsPanelProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionsPanelProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionsPanelProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionsPanelProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "companions": {
+          "name": "companions",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Companion[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Companion"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Companion[]"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

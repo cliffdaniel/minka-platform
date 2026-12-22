@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t;function n(){return(n=e((()=>{t={captionSide:`top`,paddingBottom:`var(--runkay-space-2)`,color:`var(--runkay-color-ink)`,fontWeight:`var(--runkay-weight-semibold)`,textAlign:`start`}})))()}export{n,t};

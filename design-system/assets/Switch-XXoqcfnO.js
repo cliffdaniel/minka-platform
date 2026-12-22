@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";var n,r;function i(){return(i=e((()=>{n=t(),r=({label:e,size:t=`md`,className:r=``,...i})=>(0,n.jsxs)(`label`,{className:`ds-choice`,children:[(0,n.jsx)(`input`,{type:`checkbox`,role:`switch`,"data-size":t,className:`ds-switch ${r}`.trim(),...i}),e]})})))()}export{i as n,r as t};

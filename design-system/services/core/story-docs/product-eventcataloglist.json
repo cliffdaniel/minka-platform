@@ -1,0 +1,151 @@
+{
+  "components": {
+    "product-eventcataloglist": {
+      "id": "product-eventcataloglist",
+      "name": "EventCatalogList",
+      "path": "./src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.stories.tsx",
+      "import": "import { EventCatalogList } from './EventCatalogList';\nimport { publicEvents } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-eventcataloglist--default": {
+          "id": "product-eventcataloglist--default",
+          "name": "Default",
+          "snippet": "const Default = () => <EventCatalogList filters={{}} filtering={false} />;",
+          "template": [
+            "const Default = () => <EventCatalogList",
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": " filters={{}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "filtering",
+              "text": " filtering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "filters",
+                "filtering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventcataloglist--with-saved-events": {
+          "id": "product-eventcataloglist--with-saved-events",
+          "name": "With Saved Events",
+          "snippet": "const WithSavedEvents = () => (\n  <EventCatalogList\n    filters={{}}\n    filtering={false}\n    savedIds={[publicEvents[0].id]}\n  />\n);",
+          "template": [
+            "const WithSavedEvents = () => (\n  <EventCatalogList",
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": "\n    filters={{}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "filtering",
+              "text": "\n    filtering={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "savedIds",
+              "text": "\n    savedIds={[publicEvents[0].id]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "filters",
+                "filtering",
+                "savedIds"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With a session: each card offers to save the event."
+        },
+        "product-eventcataloglist--load-failed": {
+          "id": "product-eventcataloglist--load-failed",
+          "name": "Load Failed",
+          "snippet": "const LoadFailed = () => (\n  <EventCatalogList filters={{ discipline: 'running' }} filtering />\n);",
+          "template": [
+            "const LoadFailed = () => (\n  <EventCatalogList",
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": " filters={{ discipline: 'running' }}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "filtering",
+              "text": " filtering",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "filters",
+                "filtering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "The first page failed: a notice with a retry that loads the list."
+        },
+        "product-eventcataloglist--next-page-failed": {
+          "id": "product-eventcataloglist--next-page-failed",
+          "name": "Next Page Failed",
+          "snippet": "const NextPageFailed = () => (\n  <EventCatalogList filters={{}} filtering={false} />\n);",
+          "template": [
+            "const NextPageFailed = () => (\n  <EventCatalogList",
+            {
+              "kind": "attr",
+              "arg": "filters",
+              "text": " filters={{}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "filtering",
+              "text": " filtering={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "filters",
+                "filtering"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "The next page failed: the loaded cards stay and the button can try again."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

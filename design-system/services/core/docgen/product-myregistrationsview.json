@@ -1,0 +1,279 @@
+{
+  "components": {
+    "product-myregistrationsview": {
+      "id": "product-myregistrationsview",
+      "path": "./src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.stories.tsx",
+      "name": "MyRegistrationsView",
+      "description": "`/dashboard/inscripciones`: my orders with their status, how to pay, the kit QR and the calendar.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MyRegistrationsView",
+        "exportName": "MyRegistrationsView",
+        "filePath": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx",
+        "props": {
+          "orders": {
+            "name": "orders",
+            "required": true,
+            "type": {
+              "name": "readonly MyOrder[]",
+              "element": {
+                "name": "MyOrder"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MyRegistrationsViewProps",
+              "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MyRegistrationsViewProps",
+                "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+              }
+            ]
+          },
+          "kitCodes": {
+            "name": "kitCodes",
+            "required": true,
+            "type": {
+              "name": "Readonly<Record<string, string>>"
+            },
+            "description": "Kit QR (SVG) per confirmed registration.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MyRegistrationsViewProps",
+              "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MyRegistrationsViewProps",
+                "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MyRegistrationsViewProps",
+              "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MyRegistrationsViewProps",
+                "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+              }
+            ]
+          },
+          "results": {
+            "name": "results",
+            "required": false,
+            "type": {
+              "name": "readonly MyResult[]",
+              "element": {
+                "name": "MyResult"
+              }
+            },
+            "description": "Results (official and self-reported) of the account's registrations.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "MyRegistrationsViewProps",
+              "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MyRegistrationsViewProps",
+                "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+              }
+            ]
+          },
+          "officialModalityIds": {
+            "name": "officialModalityIds",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Modalities of those registrations that already have official results.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "MyRegistrationsViewProps",
+              "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MyRegistrationsViewProps",
+                "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+              }
+            ]
+          },
+          "qrSrc": {
+            "name": "qrSrc",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Catalog only: the Yape QR image, without going through the web.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MyRegistrationsViewProps",
+              "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MyRegistrationsViewProps",
+                "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+              }
+            ]
+          },
+          "signing": {
+            "name": "signing",
+            "required": false,
+            "type": {
+              "name": "SigningOverview | null | undefined"
+            },
+            "description": "The account's documents to sign; without them (they did not load), the list still shows.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MyRegistrationsViewProps",
+              "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MyRegistrationsViewProps",
+                "fileName": "src/presentation/components/product/athletes/MyRegistrationsView/MyRegistrationsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orders": {
+          "name": "orders",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly MyOrder[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MyOrder"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MyOrder[]"
+            }
+          }
+        },
+        "kitCodes": {
+          "name": "kitCodes",
+          "description": "Kit QR (SVG) per confirmed registration.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Readonly<Record<string, string>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Readonly<Record<string, string>>"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "results": {
+          "name": "results",
+          "description": "Results (official and self-reported) of the account's registrations.",
+          "type": {
+            "required": false,
+            "raw": "readonly MyResult[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MyResult"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MyResult[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "officialModalityIds": {
+          "name": "officialModalityIds",
+          "description": "Modalities of those registrations that already have official results.",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "qrSrc": {
+          "name": "qrSrc",
+          "description": "Catalog only: the Yape QR image, without going through the web.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "signing": {
+          "name": "signing",
+          "description": "The account's documents to sign; without them (they did not load), the list still shows.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SigningOverview | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SigningOverview | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

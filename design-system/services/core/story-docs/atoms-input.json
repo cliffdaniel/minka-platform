@@ -1,0 +1,324 @@
+{
+  "components": {
+    "atoms-input": {
+      "id": "atoms-input",
+      "name": "Input",
+      "path": "./src/presentation/components/atoms/Input/Input.stories.tsx",
+      "import": "import Input from './Input';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "atoms-input--default": {
+          "id": "atoms-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Input label=\"Correo electrónico\" placeholder=\"tu@correo.com\" type=\"email\" />\n);",
+          "template": [
+            "const Default = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Correo electrónico\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"tu@correo.com\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"email\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "type"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-input--with-hint": {
+          "id": "atoms-input--with-hint",
+          "name": "With Hint",
+          "snippet": "const WithHint = () => (\n  <Input\n    label=\"Nombre de usuario\"\n    placeholder=\"ej. daniel_deporte\"\n    hint=\"Solo letras, números y guiones bajos.\"\n  />\n);",
+          "template": [
+            "const WithHint = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Nombre de usuario\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"ej. daniel_deporte\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Solo letras, números y guiones bajos.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "hint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-input--with-error": {
+          "id": "atoms-input--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <Input\n    label=\"Correo electrónico\"\n    placeholder=\"tu@correo.com\"\n    defaultValue=\"correo_invalido\"\n    error=\"Ingresa un correo electrónico válido.\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Correo electrónico\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"tu@correo.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"correo_invalido\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Ingresa un correo electrónico válido.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "defaultValue",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-input--disabled": {
+          "id": "atoms-input--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Input label=\"Correo electrónico\" value=\"admin@runkay.test\" disabled />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Correo electrónico\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"admin@runkay.test\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-input--large": {
+          "id": "atoms-input--large",
+          "name": "Large",
+          "snippet": "const Large = () => (\n  <Input\n    label=\"Correo electrónico\"\n    placeholder=\"tu@correo.com\"\n    type=\"email\"\n    fieldSize=\"lg\"\n  />\n);",
+          "template": [
+            "const Large = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Correo electrónico\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"tu@correo.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"email\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fieldSize",
+              "text": "\n    fieldSize=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "type",
+                "fieldSize"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The large size from the sign-in screen: 54 px tall, with a brand focus ring."
+        },
+        "atoms-input--with-label-aside": {
+          "id": "atoms-input--with-label-aside",
+          "name": "With Label Aside",
+          "snippet": "const WithLabelAside = () => (\n  <Input\n    label=\"Contraseña\"\n    type=\"password\"\n    fieldSize=\"lg\"\n    labelAside={<a href={routes.forgotPassword()}>¿La olvidaste?</a>}\n  />\n);",
+          "template": [
+            "const WithLabelAside = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Contraseña\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"password\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fieldSize",
+              "text": "\n    fieldSize=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "labelAside",
+              "text": "\n    labelAside={<a href={routes.forgotPassword()}>¿La olvidaste?</a>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "type",
+                "fieldSize",
+                "labelAside"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A link or a detail beside the label, like «¿La olvidaste?»."
+        },
+        "atoms-input--with-leading": {
+          "id": "atoms-input--with-leading",
+          "name": "With Leading",
+          "snippet": "const WithLeading = () => (\n  <Input\n    label=\"Número de celular\"\n    placeholder=\"987 654 321\"\n    inputMode=\"tel\"\n    leading=\"+51\"\n    fieldSize=\"lg\"\n  />\n);",
+          "template": [
+            "const WithLeading = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Número de celular\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"987 654 321\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "inputMode",
+              "text": "\n    inputMode=\"tel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "leading",
+              "text": "\n    leading=\"+51\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fieldSize",
+              "text": "\n    fieldSize=\"lg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "inputMode",
+                "leading",
+                "fieldSize"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A fixed prefix inside the field, like the country code."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

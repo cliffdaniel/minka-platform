@@ -1,0 +1,95 @@
+{
+  "components": {
+    "product-publicfooter": {
+      "id": "product-publicfooter",
+      "name": "PublicFooter",
+      "path": "./src/presentation/components/product/public-site/PublicFooter/PublicFooter.stories.tsx",
+      "import": "import { PublicFooter } from './PublicFooter';",
+      "stories": {
+        "product-publicfooter--default": {
+          "id": "product-publicfooter--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PublicFooter year={2026} />;",
+          "template": [
+            "const Default = () => <PublicFooter",
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": " year={2026}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "year"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-publicfooter--signed-in": {
+          "id": "product-publicfooter--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => <PublicFooter year={2026} signedIn />;",
+          "template": [
+            "const SignedIn = () => <PublicFooter",
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": " year={2026}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": " signedIn",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "year",
+                "signedIn"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-publicfooter--mobile": {
+          "id": "product-publicfooter--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <PublicFooter year={2026} />;",
+          "template": [
+            "const Mobile = () => <PublicFooter",
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": " year={2026}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "year"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

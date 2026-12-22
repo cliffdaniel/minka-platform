@@ -1,0 +1,92 @@
+{
+  "components": {
+    "product-brandlatestpodiums": {
+      "id": "product-brandlatestpodiums",
+      "path": "./src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums.stories.tsx",
+      "name": "BrandLatestPodiums",
+      "description": "«Últimos podios» on the brand page: the general podiums of its latest events, without photos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BrandLatestPodiums",
+        "exportName": "BrandLatestPodiums",
+        "filePath": "src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums.tsx",
+        "props": {
+          "brandName": {
+            "name": "brandName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandLatestPodiumsProps",
+              "fileName": "src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandLatestPodiumsProps",
+                "fileName": "src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums.tsx"
+              }
+            ]
+          },
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "readonly BrandPodiumEvent[]",
+              "element": {
+                "name": "BrandPodiumEvent"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandLatestPodiumsProps",
+              "fileName": "src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandLatestPodiumsProps",
+                "fileName": "src/presentation/components/product/podiums/BrandLatestPodiums/BrandLatestPodiums.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brandName": {
+          "name": "brandName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly BrandPodiumEvent[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BrandPodiumEvent"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly BrandPodiumEvent[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

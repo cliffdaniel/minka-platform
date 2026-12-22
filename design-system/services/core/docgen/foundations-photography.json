@@ -1,0 +1,18 @@
+{
+  "components": {
+    "foundations-photography": {
+      "id": "foundations-photography",
+      "path": "./src/presentation/components/foundations/doc-blocks/Photography.stories.tsx",
+      "name": "PhotoScrimDemo",
+      "description": "The demo of the Photography page (`Foundations/Photography`, `Photography.mdx`). Hidden from the\nsidebar (`!dev`); the Vitest runner still renders and checks it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotoScrimDemo",
+        "exportName": "PhotoScrimDemo",
+        "filePath": "src/presentation/components/foundations/doc-blocks/PhotoScrimDemo.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "components": {
+    "molecules-breakdownlist": {
+      "id": "molecules-breakdownlist",
+      "path": "./src/presentation/components/molecules/BreakdownList/BreakdownList.stories.tsx",
+      "name": "BreakdownList",
+      "description": "Breakdown inside a card (by city, by category, ranking): icon or avatar, label, value and\npercentage of the total on the right, and a bar scaled against the largest value.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BreakdownList",
+        "exportName": "BreakdownList",
+        "filePath": "src/presentation/components/molecules/BreakdownList/BreakdownList.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/BreakdownList/BreakdownList.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly BreakdownItem[]",
+              "element": {
+                "name": "BreakdownItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/BreakdownList/BreakdownList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly BreakdownItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BreakdownItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly BreakdownItem[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "components": {
+    "product-principalsponsors": {
+      "id": "product-principalsponsors",
+      "path": "./src/presentation/components/product/sponsors/PrincipalSponsors/PrincipalSponsors.stories.tsx",
+      "name": "PrincipalSponsors",
+      "description": "The principal sponsors of an event, under the title of its results (and later its podiums). Fictional logos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PrincipalSponsors",
+        "exportName": "PrincipalSponsors",
+        "filePath": "src/presentation/components/product/sponsors/PrincipalSponsors/PrincipalSponsors.tsx",
+        "props": {
+          "sponsors": {
+            "name": "sponsors",
+            "required": true,
+            "type": {
+              "name": "readonly PublicSponsor[]",
+              "element": {
+                "name": "PublicSponsor"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PrincipalSponsorsProps",
+              "fileName": "src/presentation/components/product/sponsors/PrincipalSponsors/PrincipalSponsors.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PrincipalSponsorsProps",
+                "fileName": "src/presentation/components/product/sponsors/PrincipalSponsors/PrincipalSponsors.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The line before the logos.",
+            "defaultValue": {
+              "value": "'Con el apoyo de'"
+            },
+            "parent": {
+              "name": "PrincipalSponsorsProps",
+              "fileName": "src/presentation/components/product/sponsors/PrincipalSponsors/PrincipalSponsors.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PrincipalSponsorsProps",
+                "fileName": "src/presentation/components/product/sponsors/PrincipalSponsors/PrincipalSponsors.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "sponsors": {
+          "name": "sponsors",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly PublicSponsor[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PublicSponsor"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PublicSponsor[]"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The line before the logos.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Con el apoyo de'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

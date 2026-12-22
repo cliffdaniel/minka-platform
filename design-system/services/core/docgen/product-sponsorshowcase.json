@@ -1,0 +1,156 @@
+{
+  "components": {
+    "product-sponsorshowcase": {
+      "id": "product-sponsorshowcase",
+      "path": "./src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.stories.tsx",
+      "name": "SponsorShowcase",
+      "description": "Sponsors by tier on the event page and the brand page: principal first and larger. Fictional logos.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SponsorShowcase",
+        "exportName": "SponsorShowcase",
+        "filePath": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx",
+        "props": {
+          "sponsors": {
+            "name": "sponsors",
+            "required": true,
+            "type": {
+              "name": "readonly PublicSponsor[]",
+              "element": {
+                "name": "PublicSponsor"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SponsorShowcaseProps",
+              "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SponsorShowcaseProps",
+                "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Heading of the section, for example «Auspiciadores».",
+            "defaultValue": null,
+            "parent": {
+              "name": "SponsorShowcaseProps",
+              "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SponsorShowcaseProps",
+                "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+              }
+            ]
+          },
+          "headingId": {
+            "name": "headingId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "`id` of the heading, unique on the page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SponsorShowcaseProps",
+              "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SponsorShowcaseProps",
+                "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A line under the heading.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SponsorShowcaseProps",
+              "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SponsorShowcaseProps",
+                "fileName": "src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "sponsors": {
+          "name": "sponsors",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly PublicSponsor[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PublicSponsor"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PublicSponsor[]"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Heading of the section, for example «Auspiciadores».",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "headingId": {
+          "name": "headingId",
+          "description": "`id` of the heading, unique on the page.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "A line under the heading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

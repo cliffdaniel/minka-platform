@@ -1,0 +1,149 @@
+{
+  "components": {
+    "atoms-togglebutton": {
+      "id": "atoms-togglebutton",
+      "name": "ToggleButton",
+      "path": "./src/presentation/components/atoms/ToggleButton/ToggleButton.stories.tsx",
+      "import": "import { ToggleButton } from './ToggleButton';",
+      "stories": {
+        "atoms-togglebutton--off": {
+          "id": "atoms-togglebutton--off",
+          "name": "Off",
+          "snippet": "const Off = () => <ToggleButton pressed={false}>Solo gratuitos</ToggleButton>;",
+          "template": [
+            "const Off = () => <ToggleButton",
+            {
+              "kind": "attr",
+              "arg": "pressed",
+              "text": " pressed={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "pressed",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Solo gratuitos"
+            },
+            "</ToggleButton>;"
+          ]
+        },
+        "atoms-togglebutton--on": {
+          "id": "atoms-togglebutton--on",
+          "name": "On",
+          "snippet": "const On = () => <ToggleButton pressed>Solo gratuitos</ToggleButton>;",
+          "template": [
+            "const On = () => <ToggleButton",
+            {
+              "kind": "attr",
+              "arg": "pressed",
+              "text": " pressed",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "pressed",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Solo gratuitos"
+            },
+            "</ToggleButton>;"
+          ]
+        },
+        "atoms-togglebutton--disabled": {
+          "id": "atoms-togglebutton--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <ToggleButton pressed={false} disabled>\n    No disponible\n  </ToggleButton>\n);",
+          "template": [
+            "const Disabled = () => (\n  <ToggleButton",
+            {
+              "kind": "attr",
+              "arg": "pressed",
+              "text": " pressed={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "pressed",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    No disponible",
+              "space": "\n    "
+            },
+            "\n  </ToggleButton>\n);"
+          ]
+        },
+        "atoms-togglebutton--toggle": {
+          "id": "atoms-togglebutton--toggle",
+          "name": "Toggle",
+          "snippet": "const Toggle = () => <ToggleDemo pressed={false}>Solo gratuitos</ToggleDemo>;",
+          "template": [
+            "const Toggle = () => <ToggleDemo",
+            {
+              "kind": "attr",
+              "arg": "pressed",
+              "text": " pressed={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "pressed",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Solo gratuitos"
+            },
+            "</ToggleDemo>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

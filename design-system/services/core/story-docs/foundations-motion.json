@@ -1,0 +1,114 @@
+{
+  "components": {
+    "foundations-motion": {
+      "id": "foundations-motion",
+      "name": "MotionDemo",
+      "path": "./src/presentation/components/foundations/doc-blocks/Motion.stories.tsx",
+      "import": "import { MotionDemo } from './MotionDemo';\nimport { tokensOf, token, cubicBezier, springStyles } from './token-data';",
+      "stories": {
+        "foundations-motion--durations": {
+          "id": "foundations-motion--durations",
+          "name": "Durations",
+          "snippet": "const Durations = () => (\n  <MotionDemo\n    rows={tokensOf('duration').map((duration) => ({\n        label: duration.name,\n        detail: `${String(duration.css)}, easing.out`,\n        transition: { duration: Number(duration.value) / 1000, ease: easeOut },\n    }))}\n    shape=\"bar\"\n  />\n);",
+          "template": [
+            "const Durations = () => (\n  <MotionDemo",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={tokensOf('duration').map((duration) => ({\n        label: duration.name,\n        detail: `${String(duration.css)}, easing.out`,\n        transition: { duration: Number(duration.value) / 1000, ease: easeOut },\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"bar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "shape"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The four durations, each filling its bar with `easing.out`.",
+          "warning": "Incomplete snippet: `easeOut` could not be resolved statically."
+        },
+        "foundations-motion--easings": {
+          "id": "foundations-motion--easings",
+          "name": "Easings",
+          "snippet": "const Easings = () => (\n  <MotionDemo\n    rows={tokensOf('easing').map((easing) => ({\n        label: easing.name,\n        detail: `${String(token('duration.hero').css)}, ${easing.description ?? ''}`,\n        transition: { duration: seconds('duration.hero'), ease: cubicBezier(easing) },\n    }))}\n    shape=\"dot\"\n  />\n);",
+          "template": [
+            "const Easings = () => (\n  <MotionDemo",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={tokensOf('easing').map((easing) => ({\n        label: easing.name,\n        detail: `${String(token('duration.hero').css)}, ${easing.description ?? ''}`,\n        transition: { duration: seconds('duration.hero'), ease: cubicBezier(easing) },\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"dot\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "shape"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The two easings over `duration.hero`, so the curves are easy to compare.",
+          "warning": "Incomplete snippet: `seconds` could not be resolved statically."
+        },
+        "foundations-motion--springs": {
+          "id": "foundations-motion--springs",
+          "name": "Springs",
+          "snippet": "const Springs = () => (\n  <MotionDemo\n    rows={springStyles.map((spring) => ({\n        label: `spring.${spring.name}`,\n        detail: `stiffness ${String(spring.stiffness.css)}, damping ${String(spring.damping.css)}`,\n        transition: {\n            type: 'spring',\n            stiffness: Number(spring.stiffness.value),\n            damping: Number(spring.damping.value),\n        },\n    }))}\n    shape=\"dot\"\n  />\n);",
+          "template": [
+            "const Springs = () => (\n  <MotionDemo",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={springStyles.map((spring) => ({\n        label: `spring.${spring.name}`,\n        detail: `stiffness ${String(spring.stiffness.css)}, damping ${String(spring.damping.css)}`,\n        transition: {\n            type: 'spring',\n            stiffness: Number(spring.stiffness.value),\n            damping: Number(spring.damping.value),\n        },\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": "\n    shape=\"dot\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "shape"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The three springs: `bounce` overshoots and settles, the way Wiku lands."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

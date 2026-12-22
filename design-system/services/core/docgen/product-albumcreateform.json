@@ -1,0 +1,98 @@
+{
+  "components": {
+    "product-albumcreateform": {
+      "id": "product-albumcreateform",
+      "path": "./src/presentation/components/product/photos/AlbumCreateForm/AlbumCreateForm.stories.tsx",
+      "name": "AlbumCreateForm",
+      "description": "«Nuevo álbum»: the published event, the optional title and the prices. It starts as a draft.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AlbumCreateForm",
+        "exportName": "AlbumCreateForm",
+        "filePath": "src/presentation/components/product/photos/AlbumCreateForm/AlbumCreateForm.tsx",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "readonly Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "Published events, upcoming and past.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AlbumCreateFormProps",
+              "fileName": "src/presentation/components/product/photos/AlbumCreateForm/AlbumCreateForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumCreateFormProps",
+                "fileName": "src/presentation/components/product/photos/AlbumCreateForm/AlbumCreateForm.tsx"
+              }
+            ]
+          },
+          "save": {
+            "name": "save",
+            "required": false,
+            "type": {
+              "name": "(_state: AlbumFormState, form: FormData) => Promise<AlbumFormState>"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "submitAlbum"
+            },
+            "parent": {
+              "name": "AlbumCreateFormProps",
+              "fileName": "src/presentation/components/product/photos/AlbumCreateForm/AlbumCreateForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlbumCreateFormProps",
+                "fileName": "src/presentation/components/product/photos/AlbumCreateForm/AlbumCreateForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "Published events, upcoming and past.",
+          "type": {
+            "required": true,
+            "raw": "readonly Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Event[]"
+            }
+          }
+        },
+        "save": {
+          "name": "save",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(_state: AlbumFormState, form: FormData) => Promise<AlbumFormState>"
+          },
+          "table": {
+            "type": {
+              "summary": "(_state: AlbumFormState, form: FormData) => Promise<AlbumFormState>"
+            },
+            "defaultValue": {
+              "summary": "submitAlbum"
+            }
+          }
+        }
+      }
+    }
+  }
+}

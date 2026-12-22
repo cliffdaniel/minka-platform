@@ -1,0 +1,106 @@
+{
+  "components": {
+    "foundations-motion": {
+      "id": "foundations-motion",
+      "path": "./src/presentation/components/foundations/doc-blocks/Motion.stories.tsx",
+      "name": "MotionDemo",
+      "description": "The live demos of the Motion page (`Foundations/Motion`, `Motion.mdx`), drawn from the motion\ntokens. They are stories so Storybook wraps them in the preview's `MotionConfig`: the toolbar's\nMotion global reaches them. Hidden from the sidebar (`!dev`); the Vitest runner still renders and\nchecks them.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MotionDemo",
+        "exportName": "MotionDemo",
+        "filePath": "src/presentation/components/foundations/doc-blocks/MotionDemo.tsx",
+        "props": {
+          "rows": {
+            "name": "rows",
+            "required": true,
+            "type": {
+              "name": "readonly MotionDemoRow[]",
+              "element": {
+                "name": "MotionDemoRow"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MotionDemoProps",
+              "fileName": "src/presentation/components/foundations/doc-blocks/MotionDemo.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionDemoProps",
+                "fileName": "src/presentation/components/foundations/doc-blocks/MotionDemo.tsx"
+              }
+            ]
+          },
+          "shape": {
+            "name": "shape",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"bar\" | \"dot\"",
+              "value": [
+                {
+                  "value": "\"bar\""
+                },
+                {
+                  "value": "\"dot\""
+                }
+              ]
+            },
+            "description": "A bar that fills its track (durations), or a dot that crosses it (easings, springs).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MotionDemoProps",
+              "fileName": "src/presentation/components/foundations/doc-blocks/MotionDemo.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MotionDemoProps",
+                "fileName": "src/presentation/components/foundations/doc-blocks/MotionDemo.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "rows": {
+          "name": "rows",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly MotionDemoRow[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MotionDemoRow"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MotionDemoRow[]"
+            }
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "A bar that fills its track (durations), or a dot that crosses it (easings, springs).",
+          "type": {
+            "required": true,
+            "raw": "\"bar\" | \"dot\"",
+            "name": "enum",
+            "value": [
+              "bar",
+              "dot"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bar\" | \"dot\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

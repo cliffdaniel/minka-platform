@@ -1,0 +1,264 @@
+{
+  "components": {
+    "atoms-grid": {
+      "id": "atoms-grid",
+      "name": "Grid",
+      "path": "./src/presentation/components/atoms/Grid/Grid.stories.tsx",
+      "import": "import { Grid } from './Grid';\nimport { GridItem } from '@/src/presentation/components/atoms/GridItem';\nimport { Surface } from '@/src/presentation/components/atoms/Surface';",
+      "stories": {
+        "atoms-grid--two-columns": {
+          "id": "atoms-grid--two-columns",
+          "name": "Two Columns",
+          "snippet": "const TwoColumns = () => <Grid>\n    {Array.from({ length: 4 }, (_, index) => (\n        <Surface key={index} padding={4}>\n            {index + 1}\n        </Surface>\n    ))}\n</Grid>;",
+          "template": [
+            "const TwoColumns = () => <Grid",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    {Array.from({ length: 4 }, (_, index) => (\n        <Surface key={index} padding={4}>\n            {index + 1}\n        </Surface>\n    ))}\n</Grid>;"
+          ]
+        },
+        "atoms-grid--three-columns": {
+          "id": "atoms-grid--three-columns",
+          "name": "Three Columns",
+          "snippet": "const ThreeColumns = () => <Grid columns={3}>\n    {Array.from({ length: 6 }, (_, index) => (\n        <Surface key={index} padding={4}>\n            {index + 1}\n        </Surface>\n    ))}\n</Grid>;",
+          "template": [
+            "const ThreeColumns = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    {Array.from({ length: 6 }, (_, index) => (\n        <Surface key={index} padding={4}>\n            {index + 1}\n        </Surface>\n    ))}\n</Grid>;"
+          ]
+        },
+        "atoms-grid--quarters": {
+          "id": "atoms-grid--quarters",
+          "name": "Quarters",
+          "snippet": "const Quarters = () => <Grid layout=\"quarters\">{cells(4)}</Grid>;",
+          "template": [
+            "const Quarters = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"quarters\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{cells(4)}</Grid>;"
+          ]
+        },
+        "atoms-grid--quarters-tablet": {
+          "id": "atoms-grid--quarters-tablet",
+          "name": "Quarters Tablet",
+          "snippet": "const QuartersTablet = () => <Grid layout=\"quarters\">{cells(4)}</Grid>;",
+          "template": [
+            "const QuartersTablet = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"quarters\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{cells(4)}</Grid>;"
+          ]
+        },
+        "atoms-grid--quarters-compact": {
+          "id": "atoms-grid--quarters-compact",
+          "name": "Quarters Compact",
+          "snippet": "const QuartersCompact = () => <Grid layout=\"quarters\">{cells(4)}</Grid>;",
+          "template": [
+            "const QuartersCompact = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"quarters\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{cells(4)}</Grid>;"
+          ]
+        },
+        "atoms-grid--thirds": {
+          "id": "atoms-grid--thirds",
+          "name": "Thirds",
+          "snippet": "const Thirds = () => <Grid layout=\"thirds\">{cells(3)}</Grid>;",
+          "template": [
+            "const Thirds = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"thirds\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{cells(3)}</Grid>;"
+          ]
+        },
+        "atoms-grid--thirds-compact": {
+          "id": "atoms-grid--thirds-compact",
+          "name": "Thirds Compact",
+          "snippet": "const ThirdsCompact = () => <Grid layout=\"thirds\">{cells(3)}</Grid>;",
+          "template": [
+            "const ThirdsCompact = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"thirds\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{cells(3)}</Grid>;"
+          ]
+        },
+        "atoms-grid--main-aside": {
+          "id": "atoms-grid--main-aside",
+          "name": "Main Aside",
+          "snippet": "const MainAside = () => <Grid layout=\"main-aside\">{cells(2)}</Grid>;",
+          "template": [
+            "const MainAside = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"main-aside\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{cells(2)}</Grid>;"
+          ]
+        },
+        "atoms-grid--main-aside-tablet": {
+          "id": "atoms-grid--main-aside-tablet",
+          "name": "Main Aside Tablet",
+          "snippet": "const MainAsideTablet = () => <Grid layout=\"main-aside\">{cells(2)}</Grid>;",
+          "template": [
+            "const MainAsideTablet = () => <Grid",
+            {
+              "kind": "attr",
+              "arg": "layout",
+              "text": " layout=\"main-aside\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "layout",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">{cells(2)}</Grid>;"
+          ]
+        },
+        "atoms-grid--fields": {
+          "id": "atoms-grid--fields",
+          "name": "Fields",
+          "snippet": "const Fields = () => (\n    <Grid layout=\"fields\" gap={4}>\n        <GridItem span=\"full\">\n            <Cell label=\"Nombre (todo el ancho)\" />\n        </GridItem>\n        <Cell label=\"Ciudad\" />\n        <Cell label=\"Lugar\" />\n        <GridItem span=\"full\">\n            <Cell label=\"Descripción (todo el ancho)\" />\n        </GridItem>\n    </Grid>\n);",
+          "template": [
+            "const Fields = () => (\n    <Grid layout=\"fields\" gap={4}>\n        <GridItem span=\"full\">\n            <Cell label=\"Nombre (todo el ancho)\" />\n        </GridItem>\n        <Cell label=\"Ciudad\" />\n        <Cell label=\"Lugar\" />\n        <GridItem span=\"full\">\n            <Cell label=\"Descripción (todo el ancho)\" />\n        </GridItem>\n    </Grid>\n);"
+          ]
+        },
+        "atoms-grid--fields-on-mobile": {
+          "id": "atoms-grid--fields-on-mobile",
+          "name": "Fields On Mobile",
+          "snippet": "const FieldsOnMobile = () => (\n    <Grid layout=\"fields\" gap={4}>\n        <GridItem span=\"full\">\n            <Cell label=\"Nombre (todo el ancho)\" />\n        </GridItem>\n        <Cell label=\"Ciudad\" />\n        <Cell label=\"Lugar\" />\n        <GridItem span=\"full\">\n            <Cell label=\"Descripción (todo el ancho)\" />\n        </GridItem>\n    </Grid>\n);",
+          "template": [
+            "const FieldsOnMobile = () => (\n    <Grid layout=\"fields\" gap={4}>\n        <GridItem span=\"full\">\n            <Cell label=\"Nombre (todo el ancho)\" />\n        </GridItem>\n        <Cell label=\"Ciudad\" />\n        <Cell label=\"Lugar\" />\n        <GridItem span=\"full\">\n            <Cell label=\"Descripción (todo el ancho)\" />\n        </GridItem>\n    </Grid>\n);"
+          ]
+        },
+        "atoms-grid--align-start": {
+          "id": "atoms-grid--align-start",
+          "name": "Align Start",
+          "snippet": "const AlignStart = () => (\n    <Grid layout=\"main-aside\" align=\"start\" gap={4}>\n        <Surface padding={6}>\n            Contenido largo\n            <br />\n            con varias líneas\n            <br />\n            de alto\n        </Surface>\n        <Cell label=\"Tarjeta lateral con su altura\" />\n    </Grid>\n);",
+          "template": [
+            "const AlignStart = () => (\n    <Grid layout=\"main-aside\" align=\"start\" gap={4}>\n        <Surface padding={6}>\n            Contenido largo\n            <br />\n            con varias líneas\n            <br />\n            de alto\n        </Surface>\n        <Cell label=\"Tarjeta lateral con su altura\" />\n    </Grid>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

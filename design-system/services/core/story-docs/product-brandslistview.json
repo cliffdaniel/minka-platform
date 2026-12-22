@@ -1,0 +1,146 @@
+{
+  "components": {
+    "product-brandslistview": {
+      "id": "product-brandslistview",
+      "name": "BrandsListView",
+      "path": "./src/presentation/components/product/brands/BrandsListView/BrandsListView.stories.tsx",
+      "import": "import { BrandsListView } from './BrandsListView';\nimport { managedBrands, managedBrand } from '@/src/presentation/fixtures/brands';",
+      "stories": {
+        "product-brandslistview--with-brands": {
+          "id": "product-brandslistview--with-brands",
+          "name": "With Brands",
+          "snippet": "const WithBrands = () => <BrandsListView brands={managedBrands} />;",
+          "template": [
+            "const WithBrands = () => <BrandsListView",
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": " brands={managedBrands}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brands"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-brandslistview--empty": {
+          "id": "product-brandslistview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <BrandsListView brands={[]} />;",
+          "template": [
+            "const Empty = () => <BrandsListView",
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": " brands={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brands"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-brandslistview--at-the-limit": {
+          "id": "product-brandslistview--at-the-limit",
+          "name": "At The Limit",
+          "snippet": "const AtTheLimit = () => (\n  <BrandsListView\n    brands={Array.from({ length: 5 }, (_, index) => ({\n        ...managedBrand,\n        id: `brand-${index}`,\n        name: `Marca ${index + 1}`,\n        slug: `marca-${index + 1}`,\n    }))}\n  />\n);",
+          "template": [
+            "const AtTheLimit = () => (\n  <BrandsListView",
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": "\n    brands={Array.from({ length: 5 }, (_, index) => ({\n        ...managedBrand,\n        id: `brand-${index}`,\n        name: `Marca ${index + 1}`,\n        slug: `marca-${index + 1}`,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brands"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "At the limit of five the button to create another one is gone."
+        },
+        "product-brandslistview--super-admin": {
+          "id": "product-brandslistview--super-admin",
+          "name": "Super Admin",
+          "snippet": "const SuperAdmin = () => (\n  <BrandsListView brands={managedBrands} showOrganizer />\n);",
+          "template": [
+            "const SuperAdmin = () => (\n  <BrandsListView",
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": " brands={managedBrands}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showOrganizer",
+              "text": " showOrganizer",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brands",
+                "showOrganizer"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-brandslistview--mobile": {
+          "id": "product-brandslistview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <BrandsListView brands={managedBrands} />;",
+          "template": [
+            "const Mobile = () => <BrandsListView",
+            {
+              "kind": "attr",
+              "arg": "brands",
+              "text": " brands={managedBrands}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brands"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

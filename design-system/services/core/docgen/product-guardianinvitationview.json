@@ -1,0 +1,181 @@
+{
+  "components": {
+    "product-guardianinvitationview": {
+      "id": "product-guardianinvitationview",
+      "path": "./src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.stories.tsx",
+      "name": "GuardianInvitationView",
+      "description": "`/apoderados/invitacion`: another guardian agrees to take charge of a minor.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GuardianInvitationView",
+        "exportName": "GuardianInvitationView",
+        "filePath": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx",
+        "props": {
+          "invitationToken": {
+            "name": "invitationToken",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuardianInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuardianInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+              }
+            ]
+          },
+          "invitation": {
+            "name": "invitation",
+            "required": true,
+            "type": {
+              "name": "GuardianInvitationPreview | null"
+            },
+            "description": "`null`: the link is not valid (`problem` says why).",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuardianInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuardianInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+              }
+            ]
+          },
+          "problem": {
+            "name": "problem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuardianInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuardianInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuardianInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuardianInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The session's email, to warn if it is not the invited one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GuardianInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GuardianInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/GuardianInvitationView/GuardianInvitationView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "invitationToken": {
+          "name": "invitationToken",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "invitation": {
+          "name": "invitation",
+          "description": "`null`: the link is not valid (`problem` says why).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "GuardianInvitationPreview | null"
+          },
+          "table": {
+            "type": {
+              "summary": "GuardianInvitationPreview | null"
+            }
+          }
+        },
+        "problem": {
+          "name": "problem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "The session's email, to warn if it is not the invited one.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "components": {
+    "product-eventpodiumsview": {
+      "id": "product-eventpodiumsview",
+      "path": "./src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.stories.tsx",
+      "name": "EventPodiumsView",
+      "description": "`/eventos/{id}/podios`: General Damas and Varones, then each category, from official results only (fictional race).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventPodiumsView",
+        "exportName": "EventPodiumsView",
+        "filePath": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx",
+        "props": {
+          "podiums": {
+            "name": "podiums",
+            "required": true,
+            "type": {
+              "name": "PublicPodiums"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPodiumsViewProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsViewProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+              }
+            ]
+          },
+          "city": {
+            "name": "city",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPodiumsViewProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsViewProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+              }
+            ]
+          },
+          "sponsors": {
+            "name": "sponsors",
+            "required": false,
+            "type": {
+              "name": "readonly PublicSponsor[]",
+              "element": {
+                "name": "PublicSponsor"
+              }
+            },
+            "description": "The event's sponsors: the principal ones show under the podium.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "EventPodiumsViewProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsViewProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPodiumsViewProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsViewProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+              }
+            ]
+          },
+          "rootUrl": {
+            "name": "rootUrl",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "On a brand subdomain (events-brands block G), the root site's origin for «Inicio».",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPodiumsViewProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsViewProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsView/EventPodiumsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "podiums": {
+          "name": "podiums",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PublicPodiums"
+          },
+          "table": {
+            "type": {
+              "summary": "PublicPodiums"
+            }
+          }
+        },
+        "city": {
+          "name": "city",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "sponsors": {
+          "name": "sponsors",
+          "description": "The event's sponsors: the principal ones show under the podium.",
+          "type": {
+            "required": false,
+            "raw": "readonly PublicSponsor[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PublicSponsor"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PublicSponsor[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            }
+          }
+        },
+        "rootUrl": {
+          "name": "rootUrl",
+          "description": "On a brand subdomain (events-brands block G), the root site's origin for «Inicio».",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

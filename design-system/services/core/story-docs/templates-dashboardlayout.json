@@ -1,0 +1,126 @@
+{
+  "components": {
+    "templates-dashboardlayout": {
+      "id": "templates-dashboardlayout",
+      "name": "Demo",
+      "path": "./src/presentation/components/templates/DashboardLayout/DashboardLayout.stories.tsx",
+      "import": "import { Avatar } from '@/src/presentation/components/atoms/Avatar';\nimport Button from '@/src/presentation/components/atoms/Button';\nimport { DashboardLayout } from './DashboardLayout';\nimport { Logo } from '@/src/presentation/components/foundations/Logo';\nimport { Navbar } from '@/src/presentation/components/organisms/Navbar';\nimport { PageHeader } from '@/src/presentation/components/organisms/PageHeader';\nimport { Panel } from '@/src/presentation/components/molecules/Panel';\nimport { Sidebar } from '@/src/presentation/components/organisms/Sidebar';\nimport { TabBar } from '@/src/presentation/components/organisms/TabBar';\nimport { Text } from '@/src/presentation/components/atoms/Text';",
+      "stories": {
+        "templates-dashboardlayout--desktop": {
+          "id": "templates-dashboardlayout--desktop",
+          "name": "Desktop",
+          "snippet": "const Desktop = () => <DashboardLayout />;",
+          "template": [
+            "const Desktop = () => <DashboardLayout",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "templates-dashboardlayout--tablet-rail": {
+          "id": "templates-dashboardlayout--tablet-rail",
+          "name": "Tablet Rail",
+          "snippet": "const TabletRail = () => (\n  <DashboardLayout active=\"projects\" title=\"Proyectos\" />\n);",
+          "template": [
+            "const TabletRail = () => (\n  <DashboardLayout",
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active=\"projects\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Proyectos\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "active",
+                "title"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "templates-dashboardlayout--mobile": {
+          "id": "templates-dashboardlayout--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <DashboardLayout active=\"team\" title=\"Equipo\" />;",
+          "template": [
+            "const Mobile = () => <DashboardLayout",
+            {
+              "kind": "attr",
+              "arg": "active",
+              "text": " active=\"team\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Equipo\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "active",
+                "title"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "templates-dashboardlayout--mobile-detail": {
+          "id": "templates-dashboardlayout--mobile-detail",
+          "name": "Mobile Detail",
+          "snippet": "const MobileDetail = () => (\n  <DashboardLayout title=\"Detalle\" withTabBar={false} />\n);",
+          "template": [
+            "const MobileDetail = () => (\n  <DashboardLayout",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Detalle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "withTabBar",
+              "text": " withTabBar={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "withTabBar"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

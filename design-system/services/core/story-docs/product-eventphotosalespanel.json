@@ -1,0 +1,63 @@
+{
+  "components": {
+    "product-eventphotosalespanel": {
+      "id": "product-eventphotosalespanel",
+      "name": "EventPhotoSalesPanel",
+      "path": "./src/presentation/components/product/photos/EventPhotoSalesPanel/EventPhotoSalesPanel.stories.tsx",
+      "import": "import { EventPhotoSalesPanel } from './EventPhotoSalesPanel';\nimport { eventPhotoSales } from '@/src/presentation/fixtures/photo-sales';",
+      "stories": {
+        "product-eventphotosalespanel--organizer-view": {
+          "id": "product-eventphotosalespanel--organizer-view",
+          "name": "Organizer View",
+          "snippet": "const OrganizerView = () => <EventPhotoSalesPanel sales={eventPhotoSales} />;",
+          "template": [
+            "const OrganizerView = () => <EventPhotoSalesPanel",
+            {
+              "kind": "attr",
+              "arg": "sales",
+              "text": " sales={eventPhotoSales}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sales"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-eventphotosalespanel--no-albums": {
+          "id": "product-eventphotosalespanel--no-albums",
+          "name": "No Albums",
+          "snippet": "const NoAlbums = () => (\n  <EventPhotoSalesPanel\n    sales={{\n        event: eventPhotoSales.event,\n        totals: { albums: 0, published: 0, orders: 0, gross: 0 },\n        albums: [],\n    }}\n  />\n);",
+          "template": [
+            "const NoAlbums = () => (\n  <EventPhotoSalesPanel",
+            {
+              "kind": "attr",
+              "arg": "sales",
+              "text": "\n    sales={{\n        event: eventPhotoSales.event,\n        totals: { albums: 0, published: 0, orders: 0, gross: 0 },\n        albums: [],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sales"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

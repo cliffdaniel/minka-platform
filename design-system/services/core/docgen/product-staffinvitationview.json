@@ -1,0 +1,181 @@
+{
+  "components": {
+    "product-staffinvitationview": {
+      "id": "product-staffinvitationview",
+      "path": "./src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.stories.tsx",
+      "name": "StaffInvitationView",
+      "description": "`/staff/invitacion`: a person accepts helping with kit pickup on one event.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StaffInvitationView",
+        "exportName": "StaffInvitationView",
+        "filePath": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx",
+        "props": {
+          "invitationToken": {
+            "name": "invitationToken",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaffInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaffInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+              }
+            ]
+          },
+          "invitation": {
+            "name": "invitation",
+            "required": true,
+            "type": {
+              "name": "StaffInvitationPreview | null"
+            },
+            "description": "`null`: the link does not work (`problem` says why).",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaffInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaffInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+              }
+            ]
+          },
+          "problem": {
+            "name": "problem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaffInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaffInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaffInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaffInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Email of the session, to warn when it is not the invited one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaffInvitationViewProps",
+              "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaffInvitationViewProps",
+                "fileName": "src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "invitationToken": {
+          "name": "invitationToken",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "invitation": {
+          "name": "invitation",
+          "description": "`null`: the link does not work (`problem` says why).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "StaffInvitationPreview | null"
+          },
+          "table": {
+            "type": {
+              "summary": "StaffInvitationPreview | null"
+            }
+          }
+        },
+        "problem": {
+          "name": "problem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "Email of the session, to warn when it is not the invited one.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

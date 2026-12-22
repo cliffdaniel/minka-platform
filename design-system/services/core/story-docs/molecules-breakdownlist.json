@@ -1,0 +1,141 @@
+{
+  "components": {
+    "molecules-breakdownlist": {
+      "id": "molecules-breakdownlist",
+      "name": "BreakdownList",
+      "path": "./src/presentation/components/molecules/BreakdownList/BreakdownList.stories.tsx",
+      "import": "import { Avatar } from '@/src/presentation/components/atoms/Avatar';\nimport { BreakdownList } from './BreakdownList';\nimport { DisciplineIcon } from '@/src/presentation/components/atoms/DisciplineIcon';",
+      "stories": {
+        "molecules-breakdownlist--default": {
+          "id": "molecules-breakdownlist--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <BreakdownList\n    label=\"Ventas por canal\"\n    items={[\n        { id: 'web', label: 'Sitio web', value: '450', percent: 45 },\n        { id: 'app', label: 'Aplicación', value: '250', percent: 25 },\n        { id: 'social', label: 'Redes sociales', value: '200', percent: 20 },\n        { id: 'store', label: 'Tienda', value: '100', percent: 10 },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <BreakdownList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Ventas por canal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { id: 'web', label: 'Sitio web', value: '450', percent: 45 },\n        { id: 'app', label: 'Aplicación', value: '250', percent: 25 },\n        { id: 'social', label: 'Redes sociales', value: '200', percent: 20 },\n        { id: 'store', label: 'Tienda', value: '100', percent: 10 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-breakdownlist--with-icons": {
+          "id": "molecules-breakdownlist--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => (\n  <BreakdownList\n    label=\"Eventos por disciplina\"\n    items={[\n        {\n            id: 'trail',\n            label: 'Trail',\n            value: 6,\n            percent: 50,\n            leading: <DisciplineIcon discipline=\"trail\" size={18} />,\n        },\n        {\n            id: 'running',\n            label: 'Running',\n            value: 4,\n            percent: 33.3,\n            leading: <DisciplineIcon discipline=\"running\" size={18} />,\n        },\n        {\n            id: 'cycling',\n            label: 'Ciclismo',\n            value: 2,\n            percent: 16.7,\n            leading: <DisciplineIcon discipline=\"cycling\" size={18} />,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const WithIcons = () => (\n  <BreakdownList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Eventos por disciplina\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'trail',\n            label: 'Trail',\n            value: 6,\n            percent: 50,\n            leading: <DisciplineIcon discipline=\"trail\" size={18} />,\n        },\n        {\n            id: 'running',\n            label: 'Running',\n            value: 4,\n            percent: 33.3,\n            leading: <DisciplineIcon discipline=\"running\" size={18} />,\n        },\n        {\n            id: 'cycling',\n            label: 'Ciclismo',\n            value: 2,\n            percent: 16.7,\n            leading: <DisciplineIcon discipline=\"cycling\" size={18} />,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-breakdownlist--ranking": {
+          "id": "molecules-breakdownlist--ranking",
+          "name": "Ranking",
+          "snippet": "const Ranking = () => (\n  <BreakdownList\n    label=\"Personas con más tareas\"\n    items={[\n        {\n            id: 'ana',\n            label: 'Ana Pérez',\n            detail: 'Diseño',\n            value: 24,\n            percent: 60,\n            leading: <Avatar name=\"Ana Pérez\" size={36} decorative />,\n        },\n        {\n            id: 'luis',\n            label: 'Luis Rojas',\n            detail: 'Desarrollo',\n            value: 16,\n            percent: 40,\n            leading: <Avatar name=\"Luis Rojas\" size={36} decorative />,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const Ranking = () => (\n  <BreakdownList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Personas con más tareas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'ana',\n            label: 'Ana Pérez',\n            detail: 'Diseño',\n            value: 24,\n            percent: 60,\n            leading: <Avatar name=\"Ana Pérez\" size={36} decorative />,\n        },\n        {\n            id: 'luis',\n            label: 'Luis Rojas',\n            detail: 'Desarrollo',\n            value: 16,\n            percent: 40,\n            leading: <Avatar name=\"Luis Rojas\" size={36} decorative />,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-breakdownlist--long-labels": {
+          "id": "molecules-breakdownlist--long-labels",
+          "name": "Long Labels",
+          "snippet": "const LongLabels = () => (\n  <BreakdownList\n    label=\"Ventas por canal\"\n    items={[\n        {\n            id: 'x',\n            label: 'Una etiqueta muy larga que no entra en una sola línea de la tarjeta',\n            value: '1 234 567',\n            percent: 100,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const LongLabels = () => (\n  <BreakdownList",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Ventas por canal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        {\n            id: 'x',\n            label: 'Una etiqueta muy larga que no entra en una sola línea de la tarjeta',\n            value: '1 234 567',\n            percent: 100,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

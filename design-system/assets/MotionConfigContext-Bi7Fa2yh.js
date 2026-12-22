@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./react-Cdudld29.js";var n,r;function i(){return(i=e((()=>{n=t(),r=(0,n.createContext)({transformPagePoint:e=>e,isStatic:!1,reducedMotion:`never`})})))()}export{i as n,r as t};

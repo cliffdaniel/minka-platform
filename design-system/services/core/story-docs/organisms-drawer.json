@@ -1,0 +1,208 @@
+{
+  "components": {
+    "organisms-drawer": {
+      "id": "organisms-drawer",
+      "name": "Drawer",
+      "path": "./src/presentation/components/organisms/Drawer/Drawer.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { Drawer } from './Drawer';",
+      "stories": {
+        "organisms-drawer--end": {
+          "id": "organisms-drawer--end",
+          "name": "End",
+          "snippet": "const End = () => <Demo\n  open={false}\n  title=\"Filtros\"\n  onClose={() => undefined}\n>\n  Elige cómo quieres ver la lista.\n</Demo>;",
+          "template": [
+            "const End = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n  open={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Filtros\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n  onClose={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "title",
+                "onClose",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  Elige cómo quieres ver la lista.",
+              "space": "\n  "
+            },
+            "\n</Demo>;"
+          ]
+        },
+        "organisms-drawer--start": {
+          "id": "organisms-drawer--start",
+          "name": "Start",
+          "snippet": "const Start = () => <Demo\n  open={false}\n  title=\"Filtros\"\n  onClose={() => undefined}\n  side=\"start\"\n>\n  Elige cómo quieres ver la lista.\n</Demo>;",
+          "template": [
+            "const Start = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n  open={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Filtros\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n  onClose={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": "\n  side=\"start\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "title",
+                "onClose",
+                "side",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  Elige cómo quieres ver la lista.",
+              "space": "\n  "
+            },
+            "\n</Demo>;"
+          ]
+        },
+        "organisms-drawer--open-and-close": {
+          "id": "organisms-drawer--open-and-close",
+          "name": "Open And Close",
+          "snippet": "const OpenAndClose = () => <Demo\n  open={false}\n  title=\"Filtros\"\n  onClose={() => undefined}\n>\n  Elige cómo quieres ver la lista.\n</Demo>;",
+          "template": [
+            "const OpenAndClose = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n  open={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Filtros\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n  onClose={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "title",
+                "onClose",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  Elige cómo quieres ver la lista.",
+              "space": "\n  "
+            },
+            "\n</Demo>;"
+          ]
+        },
+        "organisms-drawer--sits-at-the-edge": {
+          "id": "organisms-drawer--sits-at-the-edge",
+          "name": "Sits At The Edge",
+          "snippet": "const SitsAtTheEdge = () => <Demo\n  open={false}\n  title=\"Filtros\"\n  onClose={() => undefined}\n>\n  Elige cómo quieres ver la lista.\n</Demo>;",
+          "template": [
+            "const SitsAtTheEdge = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n  open={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Filtros\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n  onClose={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "title",
+                "onClose",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  Elige cómo quieres ver la lista.",
+              "space": "\n  "
+            },
+            "\n</Demo>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

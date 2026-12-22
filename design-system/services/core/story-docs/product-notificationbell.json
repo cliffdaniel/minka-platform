@@ -1,0 +1,114 @@
+{
+  "components": {
+    "product-notificationbell": {
+      "id": "product-notificationbell",
+      "name": "NotificationBell",
+      "path": "./src/presentation/components/product/navigation/NotificationBell/NotificationBell.stories.tsx",
+      "import": "import { NotificationBell } from './NotificationBell';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "product-notificationbell--unread": {
+          "id": "product-notificationbell--unread",
+          "name": "Unread",
+          "snippet": "const Unread = () => (\n  <NotificationBell\n    inbox={{\n        unread: 2,\n        items: [\n            {\n                id: 'n1',\n                kind: 'event_reminder',\n                title: 'Corre en Familia Lima es en 4 días',\n                body: 'Miércoles, 23 de diciembre, 7:00 a. m. en Parque de la Exposición, Lima. Inscritos: Carlos, Mateo y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T15:00:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n2',\n                kind: 'payment_confirmed',\n                title: 'Pago confirmado: Corre en Familia Lima',\n                body: 'Tus inscripciones están confirmadas. El QR para recoger el kit está en «Mis inscripciones».',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T14:40:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n3',\n                kind: 'event_reminder',\n                title: 'Rodada Familiar Costa Verde es mañana',\n                body: 'Domingo, 6 de diciembre, 7:00 a. m. en Costa Verde, Lima. Inscritos: Carlos y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-05T15:00:00.000Z',\n                readAt: '2026-12-05T16:00:00.000Z',\n            },\n        ],\n    }}\n  />\n);",
+          "template": [
+            "const Unread = () => (\n  <NotificationBell",
+            {
+              "kind": "attr",
+              "arg": "inbox",
+              "text": "\n    inbox={{\n        unread: 2,\n        items: [\n            {\n                id: 'n1',\n                kind: 'event_reminder',\n                title: 'Corre en Familia Lima es en 4 días',\n                body: 'Miércoles, 23 de diciembre, 7:00 a. m. en Parque de la Exposición, Lima. Inscritos: Carlos, Mateo y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T15:00:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n2',\n                kind: 'payment_confirmed',\n                title: 'Pago confirmado: Corre en Familia Lima',\n                body: 'Tus inscripciones están confirmadas. El QR para recoger el kit está en «Mis inscripciones».',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T14:40:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n3',\n                kind: 'event_reminder',\n                title: 'Rodada Familiar Costa Verde es mañana',\n                body: 'Domingo, 6 de diciembre, 7:00 a. m. en Costa Verde, Lima. Inscritos: Carlos y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-05T15:00:00.000Z',\n                readAt: '2026-12-05T16:00:00.000Z',\n            },\n        ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "inbox"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-notificationbell--all-read": {
+          "id": "product-notificationbell--all-read",
+          "name": "All Read",
+          "snippet": "const AllRead = () => (\n  <NotificationBell\n    inbox={{\n        unread: 0,\n        items: inbox.items.map((item) => ({\n            ...item,\n            readAt: item.readAt ?? '2026-12-19T16:00:00.000Z',\n        })),\n    }}\n  />\n);",
+          "template": [
+            "const AllRead = () => (\n  <NotificationBell",
+            {
+              "kind": "attr",
+              "arg": "inbox",
+              "text": "\n    inbox={{\n        unread: 0,\n        items: inbox.items.map((item) => ({\n            ...item,\n            readAt: item.readAt ?? '2026-12-19T16:00:00.000Z',\n        })),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "inbox"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `inbox` could not be resolved statically."
+        },
+        "product-notificationbell--empty": {
+          "id": "product-notificationbell--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <NotificationBell inbox={{ unread: 0, items: [] }} />;",
+          "template": [
+            "const Empty = () => <NotificationBell",
+            {
+              "kind": "attr",
+              "arg": "inbox",
+              "text": " inbox={{ unread: 0, items: [] }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "inbox"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-notificationbell--mobile": {
+          "id": "product-notificationbell--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <NotificationBell\n    inbox={{\n        unread: 2,\n        items: [\n            {\n                id: 'n1',\n                kind: 'event_reminder',\n                title: 'Corre en Familia Lima es en 4 días',\n                body: 'Miércoles, 23 de diciembre, 7:00 a. m. en Parque de la Exposición, Lima. Inscritos: Carlos, Mateo y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T15:00:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n2',\n                kind: 'payment_confirmed',\n                title: 'Pago confirmado: Corre en Familia Lima',\n                body: 'Tus inscripciones están confirmadas. El QR para recoger el kit está en «Mis inscripciones».',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T14:40:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n3',\n                kind: 'event_reminder',\n                title: 'Rodada Familiar Costa Verde es mañana',\n                body: 'Domingo, 6 de diciembre, 7:00 a. m. en Costa Verde, Lima. Inscritos: Carlos y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-05T15:00:00.000Z',\n                readAt: '2026-12-05T16:00:00.000Z',\n            },\n        ],\n    }}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <NotificationBell",
+            {
+              "kind": "attr",
+              "arg": "inbox",
+              "text": "\n    inbox={{\n        unread: 2,\n        items: [\n            {\n                id: 'n1',\n                kind: 'event_reminder',\n                title: 'Corre en Familia Lima es en 4 días',\n                body: 'Miércoles, 23 de diciembre, 7:00 a. m. en Parque de la Exposición, Lima. Inscritos: Carlos, Mateo y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T15:00:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n2',\n                kind: 'payment_confirmed',\n                title: 'Pago confirmado: Corre en Familia Lima',\n                body: 'Tus inscripciones están confirmadas. El QR para recoger el kit está en «Mis inscripciones».',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-19T14:40:00.000Z',\n                readAt: null,\n            },\n            {\n                id: 'n3',\n                kind: 'event_reminder',\n                title: 'Rodada Familiar Costa Verde es mañana',\n                body: 'Domingo, 6 de diciembre, 7:00 a. m. en Costa Verde, Lima. Inscritos: Carlos y Valeria.',\n                link: routes.panel.registrations(),\n                createdAt: '2026-12-05T15:00:00.000Z',\n                readAt: '2026-12-05T16:00:00.000Z',\n            },\n        ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "inbox"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

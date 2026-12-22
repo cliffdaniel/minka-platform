@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";var t;function n(){return(n=e((()=>{t={running:`Running`,athletics:`Atletismo`,trail:`Trail`,triathlon:`Triatlón`,duathlon:`Duatlón`,cycling:`Ciclismo`,swimming:`Natación`,fitness:`Fitness competitivo`,other:`Otra disciplina`}})))()}export{n,t};

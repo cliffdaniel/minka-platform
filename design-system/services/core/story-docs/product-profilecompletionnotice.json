@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-profilecompletionnotice": {
+      "id": "product-profilecompletionnotice",
+      "name": "ProfileCompletionNotice",
+      "path": "./src/presentation/components/product/organizers/ProfileCompletionNotice/ProfileCompletionNotice.stories.tsx",
+      "import": "import { ProfileCompletionNotice } from './ProfileCompletionNotice';",
+      "stories": {
+        "product-profilecompletionnotice--several-missing": {
+          "id": "product-profilecompletionnotice--several-missing",
+          "name": "Several Missing",
+          "snippet": "const SeveralMissing = () => (\n  <ProfileCompletionNotice missing={['description', 'logo', 'contact']} />\n);",
+          "template": [
+            "const SeveralMissing = () => (\n  <ProfileCompletionNotice",
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": " missing={['description', 'logo', 'contact']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "missing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-profilecompletionnotice--only-logo": {
+          "id": "product-profilecompletionnotice--only-logo",
+          "name": "Only Logo",
+          "snippet": "const OnlyLogo = () => <ProfileCompletionNotice missing={['logo']} />;",
+          "template": [
+            "const OnlyLogo = () => <ProfileCompletionNotice",
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": " missing={['logo']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "missing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-profilecompletionnotice--complete": {
+          "id": "product-profilecompletionnotice--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => <ProfileCompletionNotice missing={[]} />;",
+          "template": [
+            "const Complete = () => <ProfileCompletionNotice",
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": " missing={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "missing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

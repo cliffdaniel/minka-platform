@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";var n,r,i;function a(){return(a=e((()=>{n=t(),r=(e,t=99)=>e>t?`${t}+`:String(Math.max(0,Math.trunc(e))),i=({value:e,max:t=99,label:i})=>(0,n.jsx)(`span`,{className:`ds-count`,"aria-label":i??`${e} elementos`,children:r(e,t)})})))()}export{a as n,i as t};

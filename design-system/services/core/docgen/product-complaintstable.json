@@ -1,0 +1,92 @@
+{
+  "components": {
+    "product-complaintstable": {
+      "id": "product-complaintstable",
+      "path": "./src/presentation/components/product/dashboard/ComplaintsTable/ComplaintsTable.stories.tsx",
+      "name": "ComplaintsTable",
+      "description": "«Libro de Reclamaciones» for the super administrator: the latest sheets, with their code, type\nand whether the receipt went out. «Ver» opens the full sheet. Read-only.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ComplaintsTable",
+        "exportName": "ComplaintsTable",
+        "filePath": "src/presentation/components/product/dashboard/ComplaintsTable/ComplaintsTable.tsx",
+        "props": {
+          "complaints": {
+            "name": "complaints",
+            "required": true,
+            "type": {
+              "name": "readonly Complaint[]",
+              "element": {
+                "name": "Complaint"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplaintsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/ComplaintsTable/ComplaintsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplaintsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/ComplaintsTable/ComplaintsTable.tsx"
+              }
+            ]
+          },
+          "total": {
+            "name": "total",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComplaintsTableProps",
+              "fileName": "src/presentation/components/product/dashboard/ComplaintsTable/ComplaintsTable.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplaintsTableProps",
+                "fileName": "src/presentation/components/product/dashboard/ComplaintsTable/ComplaintsTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "complaints": {
+          "name": "complaints",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Complaint[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Complaint"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Complaint[]"
+            }
+          }
+        },
+        "total": {
+          "name": "total",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

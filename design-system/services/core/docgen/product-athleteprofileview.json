@@ -1,0 +1,202 @@
+{
+  "components": {
+    "product-athleteprofileview": {
+      "id": "product-athleteprofileview",
+      "path": "./src/presentation/components/product/athletes/AthleteProfileView/AthleteProfile.stories.tsx",
+      "name": "AthleteProfileView",
+      "description": "`/dashboard/perfil`: my data by section, my optional health, my passport and my dependents.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AthleteProfileView",
+        "exportName": "AthleteProfileView",
+        "filePath": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "AthleteProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AthleteProfileViewProps",
+              "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AthleteProfileViewProps",
+                "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+              }
+            ]
+          },
+          "dependents": {
+            "name": "dependents",
+            "required": true,
+            "type": {
+              "name": "readonly Dependent[]",
+              "element": {
+                "name": "Dependent"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AthleteProfileViewProps",
+              "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AthleteProfileViewProps",
+                "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+              }
+            ]
+          },
+          "companions": {
+            "name": "companions",
+            "required": false,
+            "type": {
+              "name": "readonly Companion[]",
+              "element": {
+                "name": "Companion"
+              }
+            },
+            "description": "Other adults I registered who have not claimed their registration yet.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AthleteProfileViewProps",
+              "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AthleteProfileViewProps",
+                "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AthleteProfileViewProps",
+              "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AthleteProfileViewProps",
+                "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AthleteProfileViewProps",
+              "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AthleteProfileViewProps",
+                "fileName": "src/presentation/components/product/athletes/AthleteProfileView/AthleteProfileView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "AthleteProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "AthleteProfile"
+            }
+          }
+        },
+        "dependents": {
+          "name": "dependents",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Dependent[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Dependent"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Dependent[]"
+            }
+          }
+        },
+        "companions": {
+          "name": "companions",
+          "description": "Other adults I registered who have not claimed their registration yet.",
+          "type": {
+            "required": false,
+            "raw": "readonly Companion[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Companion"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Companion[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

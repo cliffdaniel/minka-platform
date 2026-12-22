@@ -1,0 +1,592 @@
+{
+  "components": {
+    "product-organizereventcard": {
+      "id": "product-organizereventcard",
+      "name": "OrganizerEventCard",
+      "path": "./src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { OrganizerEventCard } from './OrganizerEventCard';\nimport { Stack } from '@/src/presentation/components/atoms/Stack';\nimport { routes } from '@/src/presentation/routes';\nimport { demoLogo } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-organizereventcard--published": {
+          "id": "product-organizereventcard--published",
+          "name": "Published",
+          "snippet": "const Published = () => (\n  <OrganizerEventCard\n    title=\"Backyard del Misti\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"published\"\n    modalities={2}\n  />\n);",
+          "template": [
+            "const Published = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Backyard del Misti\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"published\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizereventcard--draft": {
+          "id": "product-organizereventcard--draft",
+          "name": "Draft",
+          "snippet": "const Draft = () => (\n  <OrganizerEventCard\n    title=\"Backyard del Misti\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"draft\"\n    modalities={0}\n  />\n);",
+          "template": [
+            "const Draft = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Backyard del Misti\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"draft\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizereventcard--cancelled": {
+          "id": "product-organizereventcard--cancelled",
+          "name": "Cancelled",
+          "snippet": "const Cancelled = () => (\n  <OrganizerEventCard\n    title=\"Backyard del Misti\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"cancelled\"\n    modalities={2}\n  />\n);",
+          "template": [
+            "const Cancelled = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Backyard del Misti\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"cancelled\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizereventcard--with-action": {
+          "id": "product-organizereventcard--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => (\n  <OrganizerEventCard\n    title=\"Backyard del Misti\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"published\"\n    modalities={2}\n    action={<Button label=\"Ver programa\" variant=\"outline\" size=\"sm\" />}\n  />\n);",
+          "template": [
+            "const WithAction = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Backyard del Misti\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"published\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button label=\"Ver programa\" variant=\"outline\" size=\"sm\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities",
+                "action"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizereventcard--with-end": {
+          "id": "product-organizereventcard--with-end",
+          "name": "With End",
+          "snippet": "const WithEnd = () => (\n  <OrganizerEventCard\n    title=\"Backyard del Misti\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"published\"\n    modalities={2}\n    endsAt=\"2027-03-21T23:00:00Z\"\n    finishLocation=\"Plaza de Armas\"\n  />\n);",
+          "template": [
+            "const WithEnd = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Backyard del Misti\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"published\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "endsAt",
+              "text": "\n    endsAt=\"2027-03-21T23:00:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "finishLocation",
+              "text": "\n    finishLocation=\"Plaza de Armas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities",
+                "endsAt",
+                "finishLocation"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizereventcard--long-title": {
+          "id": "product-organizereventcard--long-title",
+          "name": "Long Title",
+          "snippet": "const LongTitle = () => (\n  <OrganizerEventCard\n    title=\"Gran carrera nocturna por los cuatro volcanes de la ciudad de Arequipa\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"published\"\n    modalities={2}\n  />\n);",
+          "template": [
+            "const LongTitle = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Gran carrera nocturna por los cuatro volcanes de la ciudad de Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"published\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizereventcard--list": {
+          "id": "product-organizereventcard--list",
+          "name": "List",
+          "snippet": "const List = () => (\n    <Stack gap={3}>\n        <OrganizerEventCard\n            title=\"Backyard del Misti\"\n            discipline=\"trail\"\n            startsAt=\"2027-03-20T12:30:00Z\"\n            city=\"Arequipa\"\n            status=\"published\"\n        />\n        <OrganizerEventCard\n            title=\"Triatlón de Camaná\"\n            discipline=\"triathlon\"\n            startsAt=\"2027-04-11T11:00:00Z\"\n            city=\"Camaná\"\n            status=\"draft\"\n        />\n    </Stack>\n);",
+          "template": [
+            "const List = () => (\n    <Stack gap={3}>\n        <OrganizerEventCard\n            title=\"Backyard del Misti\"\n            discipline=\"trail\"\n            startsAt=\"2027-03-20T12:30:00Z\"\n            city=\"Arequipa\"\n            status=\"published\"\n        />\n        <OrganizerEventCard\n            title=\"Triatlón de Camaná\"\n            discipline=\"triathlon\"\n            startsAt=\"2027-04-11T11:00:00Z\"\n            city=\"Camaná\"\n            status=\"draft\"\n        />\n    </Stack>\n);"
+          ]
+        },
+        "product-organizereventcard--with-organizer": {
+          "id": "product-organizereventcard--with-organizer",
+          "name": "With Organizer",
+          "snippet": "const WithOrganizer = () => (\n  <OrganizerEventCard\n    title=\"Backyard del Misti\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"published\"\n    modalities={2}\n    organizer={{\n        name: 'Club Misti Runners',\n        href: routes.organizer('2f0c6f3e-8d0b-4a37-9a51-3c1f2b7d9e10'),\n        logoUrl: demoLogo,\n    }}\n  />\n);",
+          "template": [
+            "const WithOrganizer = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Backyard del Misti\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"published\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "organizer",
+              "text": "\n    organizer={{\n        name: 'Club Misti Runners',\n        href: routes.organizer('2f0c6f3e-8d0b-4a37-9a51-3c1f2b7d9e10'),\n        logoUrl: demoLogo,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities",
+                "organizer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-organizereventcard--organizer-without-logo": {
+          "id": "product-organizereventcard--organizer-without-logo",
+          "name": "Organizer Without Logo",
+          "snippet": "const OrganizerWithoutLogo = () => (\n  <OrganizerEventCard\n    title=\"Backyard del Misti\"\n    discipline=\"trail\"\n    startsAt=\"2027-03-20T12:30:00Z\"\n    city=\"Arequipa\"\n    location=\"Parque Selva Alegre\"\n    status=\"published\"\n    modalities={2}\n    organizer={{\n        name: 'Club Misti Runners',\n        href: routes.organizer('2f0c6f3e-8d0b-4a37-9a51-3c1f2b7d9e10'),\n    }}\n  />\n);",
+          "template": [
+            "const OrganizerWithoutLogo = () => (\n  <OrganizerEventCard",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Backyard del Misti\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "discipline",
+              "text": "\n    discipline=\"trail\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "startsAt",
+              "text": "\n    startsAt=\"2027-03-20T12:30:00Z\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "city",
+              "text": "\n    city=\"Arequipa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "location",
+              "text": "\n    location=\"Parque Selva Alegre\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"published\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "organizer",
+              "text": "\n    organizer={{\n        name: 'Club Misti Runners',\n        href: routes.organizer('2f0c6f3e-8d0b-4a37-9a51-3c1f2b7d9e10'),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "discipline",
+                "startsAt",
+                "city",
+                "location",
+                "status",
+                "modalities",
+                "organizer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

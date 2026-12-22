@@ -1,0 +1,290 @@
+{
+  "components": {
+    "product-companionform": {
+      "id": "product-companionform",
+      "path": "./src/presentation/components/product/athletes/CompanionForm/CompanionForm.stories.tsx",
+      "name": "CompanionForm",
+      "description": "«Otra persona»: an adult without a Runkay account whom you register (phase 3b). It asks for just\nenough to register them, and their email, where they get the link to claim the registration in\ntheir own account.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CompanionForm",
+        "exportName": "CompanionForm",
+        "filePath": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx",
+        "props": {
+          "initial": {
+            "name": "initial",
+            "required": false,
+            "type": {
+              "name": "Partial<CompanionInput>"
+            },
+            "description": "Current data when correcting; empty when adding.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": true,
+            "type": {
+              "name": "(input: CompanionInput) => Promise<CompanionResult>"
+            },
+            "description": "Saves to the API (server action) and returns the person or the errors.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          },
+          "onSaved": {
+            "name": "onSaved",
+            "required": false,
+            "type": {
+              "name": "(result: { companion: Companion; }) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          },
+          "submitLabel": {
+            "name": "submitLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Agregar'"
+            },
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The account's email, so it is not accepted as the other person's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          },
+          "idPrefix": {
+            "name": "idPrefix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'companion-'"
+            },
+            "parent": {
+              "name": "CompanionFormProps",
+              "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CompanionFormProps",
+                "fileName": "src/presentation/components/product/athletes/CompanionForm/CompanionForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "initial": {
+          "name": "initial",
+          "description": "Current data when correcting; empty when adding.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<CompanionInput>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<CompanionInput>"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "Saves to the API (server action) and returns the person or the errors.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(input: CompanionInput) => Promise<CompanionResult>"
+          },
+          "table": {
+            "type": {
+              "summary": "(input: CompanionInput) => Promise<CompanionResult>"
+            }
+          }
+        },
+        "onSaved": {
+          "name": "onSaved",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(result: { companion: Companion; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(result: { companion: Companion; }) => void"
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "submitLabel": {
+          "name": "submitLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Agregar'"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "The account's email, so it is not accepted as the other person's.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "idPrefix": {
+          "name": "idPrefix",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'companion-'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "components": {
+    "atoms-divider": {
+      "id": "atoms-divider",
+      "name": "Divider",
+      "path": "./src/presentation/components/atoms/Divider/Divider.stories.tsx",
+      "import": "import { Divider } from './Divider';",
+      "stories": {
+        "atoms-divider--horizontal": {
+          "id": "atoms-divider--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <Divider />;",
+          "template": [
+            "const Horizontal = () => <Divider",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-divider--with-label": {
+          "id": "atoms-divider--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => <Divider label=\"o\" />;",
+          "template": [
+            "const WithLabel = () => <Divider",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"o\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-divider--vertical": {
+          "id": "atoms-divider--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n    <div className=\"flex h-12 items-center gap-3\">\n        <span>Inicio</span>\n        <Divider orientation=\"vertical\" />\n        <span>Eventos</span>\n    </div>\n);",
+          "template": [
+            "const Vertical = () => (\n    <div className=\"flex h-12 items-center gap-3\">\n        <span>Inicio</span>\n        <Divider orientation=\"vertical\" />\n        <span>Eventos</span>\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

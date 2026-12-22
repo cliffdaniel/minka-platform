@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-circuitpublicview": {
+      "id": "product-circuitpublicview",
+      "name": "CircuitPublicView",
+      "path": "./src/presentation/components/product/circuits/CircuitPublicView/CircuitPublicView.stories.tsx",
+      "import": "import { CircuitPublicView } from './CircuitPublicView';\nimport { publicCircuit, emptyPublicCircuit } from '@/src/presentation/fixtures/circuits';",
+      "stories": {
+        "product-circuitpublicview--with-standings": {
+          "id": "product-circuitpublicview--with-standings",
+          "name": "With Standings",
+          "snippet": "const WithStandings = () => <CircuitPublicView circuit={publicCircuit} />;",
+          "template": [
+            "const WithStandings = () => <CircuitPublicView",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={publicCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-circuitpublicview--no-results-yet": {
+          "id": "product-circuitpublicview--no-results-yet",
+          "name": "No Results Yet",
+          "snippet": "const NoResultsYet = () => <CircuitPublicView circuit={emptyPublicCircuit} />;",
+          "template": [
+            "const NoResultsYet = () => <CircuitPublicView",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={emptyPublicCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-circuitpublicview--mobile": {
+          "id": "product-circuitpublicview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <CircuitPublicView circuit={publicCircuit} />;",
+          "template": [
+            "const Mobile = () => <CircuitPublicView",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={publicCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

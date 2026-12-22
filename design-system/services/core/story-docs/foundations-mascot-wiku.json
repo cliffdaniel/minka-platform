@@ -1,0 +1,400 @@
+{
+  "components": {
+    "foundations-mascot-wiku": {
+      "id": "foundations-mascot-wiku",
+      "name": "Wiku",
+      "path": "./src/presentation/components/foundations/Wiku/Wiku.stories.tsx",
+      "import": "import { Wiku } from './Wiku';",
+      "stories": {
+        "foundations-mascot-wiku--idle": {
+          "id": "foundations-mascot-wiku--idle",
+          "name": "Idle",
+          "snippet": "const Idle = () => (\n  <Wiku\n    animation=\"idle\"\n    size={240}\n    decorative={false}\n    interactive\n    still={false}\n  />\n);",
+          "template": [
+            "const Idle = () => (\n  <Wiku",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": "\n    animation=\"idle\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size={240}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": "\n    decorative={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n    interactive",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "still",
+              "text": "\n    still={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "size",
+                "decorative",
+                "interactive",
+                "still"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Idle: he breathes, nods, blinks and the light runs across his glasses. On a desktop he follows\nthe pointer with his head; hover or tap him and he jumps."
+        },
+        "foundations-mascot-wiku--run": {
+          "id": "foundations-mascot-wiku--run",
+          "name": "Run",
+          "snippet": "const Run = () => (\n  <Wiku\n    animation=\"run\"\n    size={240}\n    decorative={false}\n    interactive\n    still={false}\n  />\n);",
+          "template": [
+            "const Run = () => (\n  <Wiku",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": "\n    animation=\"run\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size={240}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": "\n    decorative={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n    interactive",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "still",
+              "text": "\n    still={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "size",
+                "decorative",
+                "interactive",
+                "still"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Run: the stride, the bobbing body, the headband's tail and the speed lines, in a loop."
+        },
+        "foundations-mascot-wiku--jump": {
+          "id": "foundations-mascot-wiku--jump",
+          "name": "Jump",
+          "snippet": "const Jump = () => (\n  <Wiku\n    animation=\"jump\"\n    size={240}\n    decorative={false}\n    interactive\n    still={false}\n  />\n);",
+          "template": [
+            "const Jump = () => (\n  <Wiku",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": "\n    animation=\"jump\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size={240}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": "\n    decorative={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n    interactive",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "still",
+              "text": "\n    still={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "size",
+                "decorative",
+                "interactive",
+                "still"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Jump: a crouch, a hop and a springy landing, once; then back to idle."
+        },
+        "foundations-mascot-wiku--celebrate": {
+          "id": "foundations-mascot-wiku--celebrate",
+          "name": "Celebrate",
+          "snippet": "const Celebrate = () => (\n  <Wiku\n    animation=\"celebrate\"\n    size={240}\n    decorative={false}\n    interactive\n    still={false}\n  />\n);",
+          "template": [
+            "const Celebrate = () => (\n  <Wiku",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": "\n    animation=\"celebrate\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size={240}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": "\n    decorative={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n    interactive",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "still",
+              "text": "\n    still={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "size",
+                "decorative",
+                "interactive",
+                "still"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Celebrate: the summit pose, a hop, the fist pumped up and a wink, once."
+        },
+        "foundations-mascot-wiku--wave": {
+          "id": "foundations-mascot-wiku--wave",
+          "name": "Wave",
+          "snippet": "const Wave = () => (\n  <Wiku\n    animation=\"wave\"\n    size={240}\n    decorative={false}\n    interactive\n    still={false}\n  />\n);",
+          "template": [
+            "const Wave = () => (\n  <Wiku",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": "\n    animation=\"wave\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size={240}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": "\n    decorative={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n    interactive",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "still",
+              "text": "\n    still={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "size",
+                "decorative",
+                "interactive",
+                "still"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Wave: the arm swings up from the crossed arms and waves hello, once."
+        },
+        "foundations-mascot-wiku--decorative": {
+          "id": "foundations-mascot-wiku--decorative",
+          "name": "Decorative",
+          "snippet": "const Decorative = () => (\n  <Wiku animation=\"idle\" size={240} decorative interactive still={false} />\n);",
+          "template": [
+            "const Decorative = () => (\n  <Wiku",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": " animation=\"idle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={240}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": " decorative",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": " interactive",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "still",
+              "text": " still={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "size",
+                "decorative",
+                "interactive",
+                "still"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Next to text that already says everything: hidden from screen readers."
+        },
+        "foundations-mascot-wiku--reduced-motion": {
+          "id": "foundations-mascot-wiku--reduced-motion",
+          "name": "Reduced Motion",
+          "snippet": "const ReducedMotion = () => (\n  <Wiku\n    animation=\"run\"\n    size={240}\n    decorative={false}\n    interactive\n    still={false}\n  />\n);",
+          "template": [
+            "const ReducedMotion = () => (\n  <Wiku",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": "\n    animation=\"run\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size={240}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": "\n    decorative={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "interactive",
+              "text": "\n    interactive",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "still",
+              "text": "\n    still={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "size",
+                "decorative",
+                "interactive",
+                "still"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With «reduce motion» on: the same drawing, still, with no loops and no jumps."
+        },
+        "foundations-mascot-wiku--sizes": {
+          "id": "foundations-mascot-wiku--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = (args) => (\n    <div className=\"flex flex-wrap items-end gap-8\">\n        {[72, 160, 360].map((size) => (\n            <Wiku key={size} {...args} size={size} decorative />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Sizes = (args) => (\n    <div className=\"flex flex-wrap items-end gap-8\">\n        {[72, 160, 360].map((size) => (\n            <Wiku key={size} {...args} size={size} decorative />\n        ))}\n    </div>\n);"
+          ],
+          "description": "Every size keeps the drawing's proportions (340 × 460); `size` is the height."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

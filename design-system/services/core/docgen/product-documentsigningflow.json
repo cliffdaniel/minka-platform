@@ -1,0 +1,155 @@
+{
+  "components": {
+    "product-documentsigningflow": {
+      "id": "product-documentsigningflow",
+      "path": "./src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.stories.tsx",
+      "name": "DocumentSigningFlow",
+      "description": "The «Firma los documentos» step: after choosing the participants and before paying, and also\nfrom «Mis inscripciones» while something is left to sign. The adult signs for their own\nregistration and the guardian for each minor's.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DocumentSigningFlow",
+        "exportName": "DocumentSigningFlow",
+        "filePath": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx",
+        "props": {
+          "overview": {
+            "name": "overview",
+            "required": true,
+            "type": {
+              "name": "SigningOverview"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentSigningFlowProps",
+              "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentSigningFlowProps",
+                "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+              }
+            ]
+          },
+          "orderId": {
+            "name": "orderId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Only what belongs to this order (it comes from the registration wizard).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentSigningFlowProps",
+              "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentSigningFlowProps",
+                "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+              }
+            ]
+          },
+          "pdfSrc": {
+            "name": "pdfSrc",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "For the catalog only: the PDF without going through the web app.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentSigningFlowProps",
+              "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentSigningFlowProps",
+                "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": false,
+            "type": {
+              "name": "() => number"
+            },
+            "description": "The current time in seconds, for the resend countdown (injectable in tests).",
+            "defaultValue": {
+              "value": "Date.now"
+            },
+            "parent": {
+              "name": "DocumentSigningFlowProps",
+              "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentSigningFlowProps",
+                "fileName": "src/presentation/components/product/documents/DocumentSigningFlow/DocumentSigningFlow.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "overview": {
+          "name": "overview",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SigningOverview"
+          },
+          "table": {
+            "type": {
+              "summary": "SigningOverview"
+            }
+          }
+        },
+        "orderId": {
+          "name": "orderId",
+          "description": "Only what belongs to this order (it comes from the registration wizard).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "pdfSrc": {
+          "name": "pdfSrc",
+          "description": "For the catalog only: the PDF without going through the web app.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "The current time in seconds, for the resend countdown (injectable in tests).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => number"
+          },
+          "table": {
+            "type": {
+              "summary": "() => number"
+            },
+            "defaultValue": {
+              "summary": "Date.now"
+            }
+          }
+        }
+      }
+    }
+  }
+}

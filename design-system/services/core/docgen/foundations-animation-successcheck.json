@@ -1,0 +1,57 @@
+{
+  "components": {
+    "foundations-animation-successcheck": {
+      "id": "foundations-animation-successcheck",
+      "path": "./src/presentation/motion/SuccessCheck.stories.tsx",
+      "name": "SuccessCheck",
+      "description": "The success mark (kit delivered, payment confirmed, document signed): the disc pops in with\n`spring-bounce` and the tick draws itself. It is decorative: the text next to it says what\nhappened. Pair it with `successHaptic()` when the person caused it. With reduced motion only the\ndisc fades in and the tick appears drawn.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SuccessCheck",
+        "exportName": "SuccessCheck",
+        "filePath": "src/presentation/motion/SuccessCheck.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width and height in px.",
+            "defaultValue": {
+              "value": "48"
+            },
+            "parent": {
+              "name": "SuccessCheckProps",
+              "fileName": "src/presentation/motion/SuccessCheck.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SuccessCheckProps",
+                "fileName": "src/presentation/motion/SuccessCheck.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Width and height in px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "48"
+            }
+          }
+        }
+      }
+    }
+  }
+}

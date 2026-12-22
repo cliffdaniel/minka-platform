@@ -1,0 +1,143 @@
+{
+  "components": {
+    "atoms-banner": {
+      "id": "atoms-banner",
+      "name": "Banner",
+      "path": "./src/presentation/components/atoms/Banner/Banner.stories.tsx",
+      "import": "import { Banner } from './Banner';",
+      "stories": {
+        "atoms-banner--info": {
+          "id": "atoms-banner--info",
+          "name": "Info",
+          "snippet": "const Info = () => (\n  <Banner tone=\"info\">\n    Los horarios están en hora de Perú.\n  </Banner>\n);",
+          "template": [
+            "const Info = () => (\n  <Banner",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Los horarios están en hora de Perú.",
+              "space": "\n    "
+            },
+            "\n  </Banner>\n);"
+          ]
+        },
+        "atoms-banner--success": {
+          "id": "atoms-banner--success",
+          "name": "Success",
+          "snippet": "const Success = () => <Banner tone=\"success\">Evento publicado.</Banner>;",
+          "template": [
+            "const Success = () => <Banner",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Evento publicado."
+            },
+            "</Banner>;"
+          ]
+        },
+        "atoms-banner--warning": {
+          "id": "atoms-banner--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => <Banner tone=\"warning\">Faltan pocos cupos.</Banner>;",
+          "template": [
+            "const Warning = () => <Banner",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Faltan pocos cupos."
+            },
+            "</Banner>;"
+          ]
+        },
+        "atoms-banner--danger": {
+          "id": "atoms-banner--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => (\n  <Banner tone=\"danger\">\n    No pudimos guardar los cambios.\n  </Banner>\n);",
+          "template": [
+            "const Danger = () => (\n  <Banner",
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    No pudimos guardar los cambios.",
+              "space": "\n    "
+            },
+            "\n  </Banner>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

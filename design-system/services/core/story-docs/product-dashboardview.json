@@ -1,0 +1,581 @@
+{
+  "components": {
+    "product-dashboardview": {
+      "id": "product-dashboardview",
+      "name": "DashboardView",
+      "path": "./src/presentation/components/product/dashboard/DashboardView/DashboardView.stories.tsx",
+      "import": "import { DashboardView } from './DashboardView';\nimport { previewTime } from '@/src/presentation/fixtures/demo';\nimport { dashboardEvents, dashboardUsers } from '@/src/presentation/fixtures/demo-dashboard';",
+      "stories": {
+        "product-dashboardview--organizer": {
+          "id": "product-dashboardview--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => (\n  <DashboardView\n    role=\"organizer\"\n    period=\"all\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={['logo']}\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const Organizer = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"organizer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={['logo']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--super-admin": {
+          "id": "product-dashboardview--super-admin",
+          "name": "Super Admin",
+          "snippet": "const SuperAdmin = () => (\n  <DashboardView\n    role=\"super_admin\"\n    period=\"all\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={[]}\n    profileHistory={[]}\n    users={dashboardUsers}\n  />\n);",
+          "template": [
+            "const SuperAdmin = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"super_admin\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": "\n    users={dashboardUsers}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory",
+                "users"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--athlete": {
+          "id": "product-dashboardview--athlete",
+          "name": "Athlete",
+          "snippet": "const Athlete = () => (\n  <DashboardView\n    role=\"athlete\"\n    period=\"all\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={[]}\n    profileHistory={[]}\n  />\n);",
+          "template": [
+            "const Athlete = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"athlete\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--with-trends": {
+          "id": "product-dashboardview--with-trends",
+          "name": "With Trends",
+          "snippet": "const WithTrends = () => (\n  <DashboardView\n    role=\"organizer\"\n    period=\"year\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={['logo']}\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}\n    stats={{\n        period: 'year',\n        events: { current: 6, previous: 4 },\n        organizers: { current: 3, previous: 3 },\n        cities: { current: 5, previous: 6 },\n    }}\n  />\n);",
+          "template": [
+            "const WithTrends = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"organizer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"year\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={['logo']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stats",
+              "text": "\n    stats={{\n        period: 'year',\n        events: { current: 6, previous: 4 },\n        organizers: { current: 3, previous: 3 },\n        cities: { current: 5, previous: 6 },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory",
+                "stats"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--super-admin-with-stats": {
+          "id": "product-dashboardview--super-admin-with-stats",
+          "name": "Super Admin With Stats",
+          "snippet": "const SuperAdminWithStats = () => (\n  <DashboardView\n    role=\"super_admin\"\n    period=\"all\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={[]}\n    profileHistory={[]}\n    users={dashboardUsers}\n    stats={{\n        period: 'all',\n        events: { current: 6, previous: 4 },\n        organizers: { current: 3, previous: 3 },\n        cities: { current: 5, previous: 6 },\n        incompleteProfiles: 1,\n    }}\n  />\n);",
+          "template": [
+            "const SuperAdminWithStats = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"super_admin\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "users",
+              "text": "\n    users={dashboardUsers}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stats",
+              "text": "\n    stats={{\n        period: 'all',\n        events: { current: 6, previous: 4 },\n        organizers: { current: 3, previous: 3 },\n        cities: { current: 5, previous: 6 },\n        incompleteProfiles: 1,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory",
+                "users",
+                "stats"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--next-thirty-days": {
+          "id": "product-dashboardview--next-thirty-days",
+          "name": "Next Thirty Days",
+          "snippet": "const NextThirtyDays = () => (\n  <DashboardView\n    role=\"organizer\"\n    period=\"30d\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={['logo']}\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const NextThirtyDays = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"organizer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"30d\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={['logo']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--empty": {
+          "id": "product-dashboardview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <DashboardView\n    role=\"organizer\"\n    period=\"all\"\n    now={previewTime}\n    events={[]}\n    missing={['description', 'city', 'logo', 'contact']}\n    profileHistory={[]}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"organizer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={['description', 'city', 'logo', 'contact']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--tablet": {
+          "id": "product-dashboardview--tablet",
+          "name": "Tablet",
+          "snippet": "const Tablet = () => (\n  <DashboardView\n    role=\"organizer\"\n    period=\"all\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={['logo']}\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const Tablet = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"organizer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={['logo']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-dashboardview--mobile": {
+          "id": "product-dashboardview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <DashboardView\n    role=\"organizer\"\n    period=\"all\"\n    now={previewTime}\n    events={dashboardEvents}\n    missing={['logo']}\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <DashboardView",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": "\n    role=\"organizer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "period",
+              "text": "\n    period=\"all\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={previewTime}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={dashboardEvents}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": "\n    missing={['logo']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profileHistory",
+              "text": "\n    profileHistory={[\n        {\n            id: 'h1',\n            changedAt: new Date(previewTime - 3_600_000).toISOString(),\n            editor: { id: 'org', name: 'Lucía Rivera', role: 'organizer' },\n            changes: [{ field: 'city', before: null, after: 'Arequipa' }],\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "period",
+                "now",
+                "events",
+                "missing",
+                "profileHistory"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

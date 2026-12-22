@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";import{n,t as r}from"./Text-z5p241Lp.js";var i,a,o,s,c,l,u,d;function f(){return(f=e((()=>{i=t(),n(),a={title:`Atoms/Text`,component:r,tags:[`autodocs`],args:{children:`Consulta horarios y lugares de salida.`}},o={args:{children:`Consulta horarios y lugares de salida.`}},s={args:{size:`label`,children:`Nombre del evento`}},c={args:{size:`caption`,children:`Horario de Perú · UTC−5`}},l={args:{weight:`bold`,children:`Inscripciones abiertas`}},u={render:()=>(0,i.jsxs)(`div`,{className:`grid gap-1`,children:[(0,i.jsx)(r,{children:`Principal`}),(0,i.jsx)(r,{tone:`muted`,children:`Secundario`}),(0,i.jsx)(r,{tone:`brand`,children:`De marca`}),(0,i.jsx)(r,{tone:`danger`,children:`Error`})]})},d=[`Body`,`Label`,`Caption`,`Bold`,`Tones`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{ args: { children: 'Consulta horarios y lugares de salida.' } }`,...o.parameters?.docs?.source}}},s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{ args: { size: 'label', children: 'Nombre del evento' } }`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{ args: { size: 'caption', children: 'Horario de Perú · UTC−5' } }`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{ args: { weight: 'bold', children: 'Inscripciones abiertas' } }`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+    render: () => (
+        <div className="grid gap-1">
+            <Text>Principal</Text>
+            <Text tone="muted">Secundario</Text>
+            <Text tone="brand">De marca</Text>
+            <Text tone="danger">Error</Text>
+        </div>
+    ),
+}`,...u.parameters?.docs?.source}}}})))()}f();export{o as Body,l as Bold,c as Caption,s as Label,u as Tones,d as __namedExportsOrder,a as default};

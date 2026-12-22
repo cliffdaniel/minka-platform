@@ -1,0 +1,179 @@
+{
+  "components": {
+    "atoms-progressbar": {
+      "id": "atoms-progressbar",
+      "path": "./src/presentation/components/atoms/ProgressBar/ProgressBar.stories.tsx",
+      "name": "ProgressBar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressBar",
+        "exportName": "ProgressBar",
+        "filePath": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"brand\" | \"success\" | \"warning\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'brand'"
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/presentation/components/atoms/ProgressBar/ProgressBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"brand\" | \"success\" | \"warning\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "brand",
+              "success",
+              "warning",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"brand\" | \"success\" | \"warning\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'brand'"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

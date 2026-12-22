@@ -1,0 +1,85 @@
+{
+  "components": {
+    "molecules-breadcrumbs": {
+      "id": "molecules-breadcrumbs",
+      "path": "./src/presentation/components/molecules/Breadcrumbs/Breadcrumbs.stories.tsx",
+      "name": "Breadcrumbs",
+      "description": "The trail above a page title. Only from three steps on: «Inicio › Mis inscripciones» above the heading\n«Mis inscripciones» only repeats it (owner, 2026-12-21), so with one or two steps nothing is drawn.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Breadcrumbs",
+        "exportName": "Breadcrumbs",
+        "filePath": "src/presentation/components/molecules/Breadcrumbs/Breadcrumbs.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly { label: string; href?: string | undefined; }[]",
+              "element": {
+                "name": "{ label: string; href?: string | undefined; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/Breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/molecules/Breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { label: string; href?: string | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ label: string; href?: string | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { label: string; href?: string | undefined; }[]"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

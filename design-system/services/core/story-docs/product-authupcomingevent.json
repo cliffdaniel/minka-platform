@@ -1,0 +1,64 @@
+{
+  "components": {
+    "product-authupcomingevent": {
+      "id": "product-authupcomingevent",
+      "name": "AuthUpcomingEvent",
+      "path": "./src/presentation/components/product/account/AuthUpcomingEvent/AuthUpcomingEvent.stories.tsx",
+      "import": "import { AuthUpcomingEvent, nextUpcomingEvent } from './AuthUpcomingEvent';\nimport { backyard, publicEvents, previewTime } from '@/src/presentation/fixtures/demo';",
+      "stories": {
+        "product-authupcomingevent--default": {
+          "id": "product-authupcomingevent--default",
+          "name": "Default",
+          "snippet": "const Default = () => <AuthUpcomingEvent event={backyard} />;",
+          "template": [
+            "const Default = () => <AuthUpcomingEvent",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": " event={backyard}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-authupcomingevent--next-of-catalog": {
+          "id": "product-authupcomingevent--next-of-catalog",
+          "name": "Next Of Catalog",
+          "snippet": "const NextOfCatalog = () => (\n  <AuthUpcomingEvent event={nextUpcomingEvent(publicEvents, previewTime)} />\n);",
+          "template": [
+            "const NextOfCatalog = () => (\n  <AuthUpcomingEvent",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": " event={nextUpcomingEvent(publicEvents, previewTime)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "The nearest of the public events that have not started yet."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

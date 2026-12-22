@@ -1,0 +1,119 @@
+{
+  "components": {
+    "product-yapeqrfield": {
+      "id": "product-yapeqrfield",
+      "name": "YapeQrField",
+      "path": "./src/presentation/components/product/dashboard/YapeQrField/YapeQrField.stories.tsx",
+      "import": "import { YapeQrField } from './YapeQrField';\nimport { demoYapeQr } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-yapeqrfield--empty": {
+          "id": "product-yapeqrfield--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <YapeQrField role=\"organizer\" saved={false} />;",
+          "template": [
+            "const Empty = () => <YapeQrField",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "saved",
+              "text": " saved={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "saved"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "No QR: it explains where to get one in Yape."
+        },
+        "product-yapeqrfield--saved": {
+          "id": "product-yapeqrfield--saved",
+          "name": "Saved",
+          "snippet": "const Saved = () => (\n  <YapeQrField role=\"photographer\" saved previewSrc={demoYapeQr} />\n);",
+          "template": [
+            "const Saved = () => (\n  <YapeQrField",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"photographer\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "saved",
+              "text": " saved",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "previewSrc",
+              "text": " previewSrc={demoYapeQr}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "saved",
+                "previewSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "With a saved QR: it can be changed or removed."
+        },
+        "product-yapeqrfield--wrong-type": {
+          "id": "product-yapeqrfield--wrong-type",
+          "name": "Wrong Type",
+          "snippet": "const WrongType = () => <YapeQrField role=\"organizer\" saved={false} />;",
+          "template": [
+            "const WrongType = () => <YapeQrField",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "saved",
+              "text": " saved={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role",
+                "saved"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A file that is not PNG or JPG is rejected before it is uploaded."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,6 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-B1GINMZG.js";import{a as r,t as i}from"./Time-Cl-i-reE.js";var a,o,s,c,l,u,d;function f(){return(f=e((()=>{n(),r(),t(),{expect:a,within:o}=__STORYBOOK_MODULE_TEST__,s={title:`Atoms/Time`,component:i,tags:[`autodocs`],args:{value:`2027-03-20T12:30:00Z`}},c={args:{value:`2027-03-20T12:30:00Z`}},l={args:{value:`2027-03-20T12:30:00Z`,withTime:!1}},u={args:{value:`2027-01-01T04:59:00Z`},play:async({canvasElement:e})=>{await a(o(e).getByText(/31 de diciembre de 2026/)).toBeVisible()}},d=[`DateAndTime`,`DateOnly`,`PeruTimezone`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{ args: { value: '2027-03-20T12:30:00Z' } }`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{ args: { value: '2027-03-20T12:30:00Z', withTime: false } }`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+    args: { value: '2027-01-01T04:59:00Z' },
+    play: async ({ canvasElement }) => {
+        await expect(within(canvasElement).getByText(/31 de diciembre de 2026/)).toBeVisible();
+    },
+}`,...u.parameters?.docs?.source}}}})))()}f();export{c as DateAndTime,l as DateOnly,u as PeruTimezone,d as __namedExportsOrder,s as default};

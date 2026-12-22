@@ -1,0 +1,64 @@
+{
+  "components": {
+    "product-athletecircuitspanel": {
+      "id": "product-athletecircuitspanel",
+      "name": "AthleteCircuitsPanel",
+      "path": "./src/presentation/components/product/circuits/AthleteCircuitsPanel/AthleteCircuitsPanel.stories.tsx",
+      "import": "import { AthleteCircuitsPanel } from './AthleteCircuitsPanel';\nimport { athleteCircuits } from '@/src/presentation/fixtures/circuits';",
+      "stories": {
+        "product-athletecircuitspanel--two-groups": {
+          "id": "product-athletecircuitspanel--two-groups",
+          "name": "Two Groups",
+          "snippet": "const TwoGroups = () => (\n  <AthleteCircuitsPanel\n    circuits={[...athleteCircuits, {\n        ...athleteCircuits[0],\n        groupId: 'g-10k-damas',\n        groupLabel: '10K · Damas',\n        position: 1,\n        ranked: 2,\n    }]}\n  />\n);",
+          "template": [
+            "const TwoGroups = () => (\n  <AthleteCircuitsPanel",
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": "\n    circuits={[...athleteCircuits, {\n        ...athleteCircuits[0],\n        groupId: 'g-10k-damas',\n        groupLabel: '10K · Damas',\n        position: 1,\n        ranked: 2,\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuits"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...athleteCircuits[0]` could not be resolved statically."
+        },
+        "product-athletecircuitspanel--mobile": {
+          "id": "product-athletecircuitspanel--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <AthleteCircuitsPanel circuits={athleteCircuits} />;",
+          "template": [
+            "const Mobile = () => <AthleteCircuitsPanel",
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": " circuits={athleteCircuits}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuits"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

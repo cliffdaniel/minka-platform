@@ -1,0 +1,198 @@
+{
+  "components": {
+    "templates-authlayout": {
+      "id": "templates-authlayout",
+      "name": "AuthLayout",
+      "path": "./src/presentation/components/templates/AuthLayout/AuthLayout.stories.tsx",
+      "import": "import { AuthLayout } from './AuthLayout';\nimport { Form } from '@/src/presentation/components/organisms/Form';\nimport { Logo } from '@/src/presentation/components/foundations/Logo';",
+      "stories": {
+        "templates-authlayout--default": {
+          "id": "templates-authlayout--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <AuthLayout brand={<Logo size={40} />} title=\"Iniciar sesión\">\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />\n  </AuthLayout>\n);",
+          "template": [
+            "const Default = () => (\n  <AuthLayout",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": " brand={<Logo size={40} />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Iniciar sesión\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />",
+              "space": "\n    "
+            },
+            "\n  </AuthLayout>\n);"
+          ],
+          "warning": "Incomplete snippet: `fields` could not be resolved statically."
+        },
+        "templates-authlayout--with-description": {
+          "id": "templates-authlayout--with-description",
+          "name": "With Description",
+          "snippet": "const WithDescription = () => (\n  <AuthLayout\n    brand={<Logo size={40} />}\n    title=\"Crear cuenta\"\n    description=\"Completa tus datos para empezar.\"\n  >\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />\n  </AuthLayout>\n);",
+          "template": [
+            "const WithDescription = () => (\n  <AuthLayout",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo size={40} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Crear cuenta\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Completa tus datos para empezar.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "title",
+                "description",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />",
+              "space": "\n    "
+            },
+            "\n  </AuthLayout>\n);"
+          ],
+          "warning": "Incomplete snippet: `fields` could not be resolved statically."
+        },
+        "templates-authlayout--with-media": {
+          "id": "templates-authlayout--with-media",
+          "name": "With Media",
+          "snippet": "const WithMedia = () => (\n  <AuthLayout\n    brand={<Logo size={40} />}\n    title=\"Iniciar sesión\"\n    media={{ src: '/illustrations/andes-landscape.svg' }}\n  >\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />\n  </AuthLayout>\n);",
+          "template": [
+            "const WithMedia = () => (\n  <AuthLayout",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo size={40} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Iniciar sesión\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "media",
+              "text": "\n    media={{ src: '/illustrations/andes-landscape.svg' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "title",
+                "media",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />",
+              "space": "\n    "
+            },
+            "\n  </AuthLayout>\n);"
+          ],
+          "warning": "Incomplete snippet: `fields` could not be resolved statically."
+        },
+        "templates-authlayout--mobile": {
+          "id": "templates-authlayout--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <AuthLayout\n    brand={<Logo size={40} />}\n    title=\"Iniciar sesión\"\n    media={{ src: '/illustrations/andes-landscape.svg' }}\n  >\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />\n  </AuthLayout>\n);",
+          "template": [
+            "const Mobile = () => (\n  <AuthLayout",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo size={40} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Iniciar sesión\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "media",
+              "text": "\n    media={{ src: '/illustrations/andes-landscape.svg' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "title",
+                "media",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Form fields={fields} submitLabel=\"Ingresar\" onSubmit={() => undefined} />",
+              "space": "\n    "
+            },
+            "\n  </AuthLayout>\n);"
+          ],
+          "warning": "Incomplete snippet: `fields` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,249 @@
+{
+  "components": {
+    "atoms-chip": {
+      "id": "atoms-chip",
+      "name": "Chip",
+      "path": "./src/presentation/components/atoms/Chip/Chip.stories.tsx",
+      "import": "import { Chip } from './Chip';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "atoms-chip--default": {
+          "id": "atoms-chip--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Chip>Running</Chip>;",
+          "template": [
+            "const Default = () => <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Running"
+            },
+            "</Chip>;"
+          ]
+        },
+        "atoms-chip--selected": {
+          "id": "atoms-chip--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => <Chip selected>Trail</Chip>;",
+          "template": [
+            "const Selected = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selected",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Trail"
+            },
+            "</Chip>;"
+          ]
+        },
+        "atoms-chip--removable": {
+          "id": "atoms-chip--removable",
+          "name": "Removable",
+          "snippet": "const Removable = () => <Chip onRemove={fn()}>Arequipa</Chip>;",
+          "template": [
+            "const Removable = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": " onRemove={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onRemove",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Arequipa"
+            },
+            "</Chip>;"
+          ]
+        },
+        "atoms-chip--disabled": {
+          "id": "atoms-chip--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Chip disabled>Ciclismo</Chip>;",
+          "template": [
+            "const Disabled = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Ciclismo"
+            },
+            "</Chip>;"
+          ]
+        },
+        "atoms-chip--filter": {
+          "id": "atoms-chip--filter",
+          "name": "Filter",
+          "snippet": "const Filter = () => <Chip variant=\"filter\">Ciudad: Todas</Chip>;",
+          "template": [
+            "const Filter = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"filter\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Ciudad: Todas"
+            },
+            "</Chip>;"
+          ],
+          "description": "Filter (sm radius) for city or date."
+        },
+        "atoms-chip--as-links": {
+          "id": "atoms-chip--as-links",
+          "name": "As Links",
+          "snippet": "const AsLinks = () => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--runkay-space-2)' }}>\n        <Chip href={`?${publicQuery.discipline}=`} selected>\n            Todos\n        </Chip>\n        <Chip href={queryString({ discipline: 'running' })}>Running</Chip>\n        <Chip href={queryString({ discipline: 'cycling' })}>Ciclismo</Chip>\n        <Chip href={queryString({ discipline: 'triathlon' })}>Triatlón</Chip>\n    </div>\n);",
+          "template": [
+            "const AsLinks = () => (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--runkay-space-2)' }}>\n        <Chip href={`?${publicQuery.discipline}=`} selected>\n            Todos\n        </Chip>\n        <Chip href={queryString({ discipline: 'running' })}>Running</Chip>\n        <Chip href={queryString({ discipline: 'cycling' })}>Ciclismo</Chip>\n        <Chip href={queryString({ discipline: 'triathlon' })}>Triatlón</Chip>\n    </div>\n);"
+          ],
+          "description": "As a link: the active one is announced with `aria-current`."
+        },
+        "atoms-chip--select": {
+          "id": "atoms-chip--select",
+          "name": "Select",
+          "snippet": "const Select = () => <SelectableChip selected={false}>Running</SelectableChip>;",
+          "template": [
+            "const Select = () => <SelectableChip",
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selected",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Running"
+            },
+            "</SelectableChip>;"
+          ]
+        },
+        "atoms-chip--remove": {
+          "id": "atoms-chip--remove",
+          "name": "Remove",
+          "snippet": "const Remove = () => <Chip onRemove={fn()}>Arequipa</Chip>;",
+          "template": [
+            "const Remove = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": " onRemove={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onRemove",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Arequipa"
+            },
+            "</Chip>;"
+          ]
+        },
+        "atoms-chip--static": {
+          "id": "atoms-chip--static",
+          "name": "Static",
+          "snippet": "const Static = () => (\n    <div className=\"flex flex-wrap gap-2\">\n        {['Trail', 'Running', 'Ciclismo'].map((sport) => (\n            <Chip key={sport} as=\"span\">\n                {sport}\n            </Chip>\n        ))}\n    </div>\n);",
+          "template": [
+            "const Static = () => (\n    <div className=\"flex flex-wrap gap-2\">\n        {['Trail', 'Running', 'Ciclismo'].map((sport) => (\n            <Chip key={sport} as=\"span\">\n                {sport}\n            </Chip>\n        ))}\n    </div>\n);"
+          ],
+          "description": "Static label (no action), like the sports on the sign-in panel."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

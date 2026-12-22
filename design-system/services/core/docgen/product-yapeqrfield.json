@@ -1,0 +1,130 @@
+{
+  "components": {
+    "product-yapeqrfield": {
+      "id": "product-yapeqrfield",
+      "path": "./src/presentation/components/product/dashboard/YapeQrField/YapeQrField.stories.tsx",
+      "name": "YapeQrField",
+      "description": "The organizer's or the photographer's Yape QR. It is saved when chosen (apart from the profile\nform) and the API checks that it has a readable QR. It is private: only someone with a pending\npayment sees it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "YapeQrField",
+        "exportName": "YapeQrField",
+        "filePath": "src/presentation/components/product/dashboard/YapeQrField/YapeQrField.tsx",
+        "props": {
+          "role": {
+            "name": "role",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"organizer\" | \"photographer\"",
+              "value": [
+                {
+                  "value": "\"organizer\""
+                },
+                {
+                  "value": "\"photographer\""
+                }
+              ]
+            },
+            "description": "Whose QR it is: only the route changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "YapeQrFieldProps",
+              "fileName": "src/presentation/components/product/dashboard/YapeQrField/YapeQrField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "YapeQrFieldProps",
+                "fileName": "src/presentation/components/product/dashboard/YapeQrField/YapeQrField.tsx"
+              }
+            ]
+          },
+          "saved": {
+            "name": "saved",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A QR is already saved.",
+            "defaultValue": null,
+            "parent": {
+              "name": "YapeQrFieldProps",
+              "fileName": "src/presentation/components/product/dashboard/YapeQrField/YapeQrField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "YapeQrFieldProps",
+                "fileName": "src/presentation/components/product/dashboard/YapeQrField/YapeQrField.tsx"
+              }
+            ]
+          },
+          "previewSrc": {
+            "name": "previewSrc",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "For the catalog only: the image without going through the web app.",
+            "defaultValue": null,
+            "parent": {
+              "name": "YapeQrFieldProps",
+              "fileName": "src/presentation/components/product/dashboard/YapeQrField/YapeQrField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "YapeQrFieldProps",
+                "fileName": "src/presentation/components/product/dashboard/YapeQrField/YapeQrField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "role": {
+          "name": "role",
+          "description": "Whose QR it is: only the route changes.",
+          "type": {
+            "required": true,
+            "raw": "\"organizer\" | \"photographer\"",
+            "name": "enum",
+            "value": [
+              "organizer",
+              "photographer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"organizer\" | \"photographer\""
+            }
+          }
+        },
+        "saved": {
+          "name": "saved",
+          "description": "A QR is already saved.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "previewSrc": {
+          "name": "previewSrc",
+          "description": "For the catalog only: the image without going through the web app.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,583 @@
+{
+  "components": {
+    "product-kitdesk": {
+      "id": "product-kitdesk",
+      "name": "KitDesk",
+      "path": "./src/presentation/components/product/athletes/KitDesk/KitDesk.stories.tsx",
+      "import": "import { KitDesk } from './KitDesk';\nimport { familyEvent, kitRoster, kitCode, staffKitRoster } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-kitdesk--roster": {
+          "id": "product-kitdesk--roster",
+          "name": "Roster",
+          "snippet": "const Roster = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n  />\n);",
+          "template": [
+            "const Roster = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-kitdesk--found-to-deliver": {
+          "id": "product-kitdesk--found-to-deliver",
+          "name": "Found To Deliver",
+          "snippet": "const FoundToDeliver = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n    code={kitCode}\n    found={kitRoster.registrations[1]}\n  />\n);",
+          "template": [
+            "const FoundToDeliver = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={kitCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "found",
+              "text": "\n    found={kitRoster.registrations[1]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster",
+                "code",
+                "found"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-kitdesk--found-with-signatures-pending": {
+          "id": "product-kitdesk--found-with-signatures-pending",
+          "name": "Found With Signatures Pending",
+          "snippet": "const FoundWithSignaturesPending = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n    code={kitCode}\n    found={{ ...kitRoster.registrations[1], signaturesPending: true }}\n  />\n);",
+          "template": [
+            "const FoundWithSignaturesPending = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={kitCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "found",
+              "text": "\n    found={{ ...kitRoster.registrations[1], signaturesPending: true }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster",
+                "code",
+                "found"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "They still have to sign the event documents: kit pickup warns (it does not block).",
+          "warning": "Incomplete snippet: `...kitRoster.registrations[1]` could not be resolved statically."
+        },
+        "product-kitdesk--already-delivered": {
+          "id": "product-kitdesk--already-delivered",
+          "name": "Already Delivered",
+          "snippet": "const AlreadyDelivered = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n    code={kitCode}\n    found={kitRoster.registrations[2]}\n  />\n);",
+          "template": [
+            "const AlreadyDelivered = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={kitCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "found",
+              "text": "\n    found={kitRoster.registrations[2]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster",
+                "code",
+                "found"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-kitdesk--payment-pending": {
+          "id": "product-kitdesk--payment-pending",
+          "name": "Payment Pending",
+          "snippet": "const PaymentPending = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n    code={kitCode}\n    found={kitRoster.registrations[3]}\n  />\n);",
+          "template": [
+            "const PaymentPending = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={kitCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "found",
+              "text": "\n    found={kitRoster.registrations[3]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster",
+                "code",
+                "found"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-kitdesk--not-found": {
+          "id": "product-kitdesk--not-found",
+          "name": "Not Found",
+          "snippet": "const NotFound = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n    code=\"kit-otro-evento-000000\"\n    lookupError=\"No encontramos una inscripción de este evento con ese código.\"\n  />\n);",
+          "template": [
+            "const NotFound = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code=\"kit-otro-evento-000000\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "lookupError",
+              "text": "\n    lookupError=\"No encontramos una inscripción de este evento con ese código.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster",
+                "code",
+                "lookupError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-kitdesk--no-registrations": {
+          "id": "product-kitdesk--no-registrations",
+          "name": "No Registrations",
+          "snippet": "const NoRegistrations = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={{ ...kitRoster, delivered: 0, confirmed: 0, registrations: [] }}\n  />\n);",
+          "template": [
+            "const NoRegistrations = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={{ ...kitRoster, delivered: 0, confirmed: 0, registrations: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...kitRoster` could not be resolved statically."
+        },
+        "product-kitdesk--import-bibs-from-csv": {
+          "id": "product-kitdesk--import-bibs-from-csv",
+          "name": "Import Bibs From Csv",
+          "snippet": "const ImportBibsFromCsv = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n  />\n);",
+          "template": [
+            "const ImportBibsFromCsv = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The list of registered athletes with the «Dorsal» column filled: what was applied and the rows\nthat were not applied."
+        },
+        "product-kitdesk--staff": {
+          "id": "product-kitdesk--staff",
+          "name": "Staff",
+          "snippet": "const Staff = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={[]}\n    roster={{ ...staffKitRoster, registrations: [] }}\n  />\n);",
+          "template": [
+            "const Staff = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={{ ...staffKitRoster, registrations: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Kit pickup staff: finds, scans and delivers; no bibs, no registrations CSV, no counts per person.",
+          "warning": "Incomplete snippet: `...staffKitRoster` could not be resolved statically."
+        },
+        "product-kitdesk--staff-search": {
+          "id": "product-kitdesk--staff-search",
+          "name": "Staff Search",
+          "snippet": "const StaffSearch = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={[]}\n    roster={{ ...staffKitRoster, registrations: [kitRoster.registrations[2]] }}\n    search=\"quispe\"\n  />\n);",
+          "template": [
+            "const StaffSearch = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={{ ...staffKitRoster, registrations: [kitRoster.registrations[2]] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "search",
+              "text": "\n    search=\"quispe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster",
+                "search"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Staff searched a name: only its matches come from the API.",
+          "warning": "Incomplete snippet: `...staffKitRoster` could not be resolved statically."
+        },
+        "product-kitdesk--just-delivered-can-undo": {
+          "id": "product-kitdesk--just-delivered-can-undo",
+          "name": "Just Delivered Can Undo",
+          "snippet": "const JustDeliveredCanUndo = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={[]}\n    roster={staffKitRoster}\n    code={kitCode}\n    found={{\n        ...kitRoster.registrations[0],\n        deliveredAt: '2026-12-22T15:30:00-05:00',\n        deliveredTo: 'Carlos Mendoza',\n        deliveredBy: 'Voluntaria Ana',\n        canUndo: true,\n    }}\n  />\n);",
+          "template": [
+            "const JustDeliveredCanUndo = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={staffKitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "code",
+              "text": "\n    code={kitCode}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "found",
+              "text": "\n    found={{\n        ...kitRoster.registrations[0],\n        deliveredAt: '2026-12-22T15:30:00-05:00',\n        deliveredTo: 'Carlos Mendoza',\n        deliveredBy: 'Voluntaria Ana',\n        canUndo: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster",
+                "code",
+                "found"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Just delivered: «Deshacer» for 5 minutes, with who marked it.",
+          "warning": "Incomplete snippet: `...kitRoster.registrations[0]` could not be resolved statically."
+        },
+        "product-kitdesk--organizer-with-staff-counts": {
+          "id": "product-kitdesk--organizer-with-staff-counts",
+          "name": "Organizer With Staff Counts",
+          "snippet": "const OrganizerWithStaffCounts = () => (\n  <KitDesk\n    eventId={familyEvent.id}\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}\n    roster={kitRoster}\n  />\n);",
+          "template": [
+            "const OrganizerWithStaffCounts = () => (\n  <KitDesk",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "modalities",
+              "text": "\n    modalities={(familyEvent.modalities ?? []).map(({ id, name }) => ({ id, name }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "roster",
+              "text": "\n    roster={kitRoster}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "modalities",
+                "roster"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The organizer sees who delivered each kit and can download the delivery log."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

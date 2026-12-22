@@ -1,0 +1,80 @@
+{
+  "components": {
+    "molecules-dropzone": {
+      "id": "molecules-dropzone",
+      "name": "Demo",
+      "path": "./src/presentation/components/molecules/Dropzone/Dropzone.stories.tsx",
+      "import": "import { Dropzone } from './Dropzone';\nimport { Text } from '@/src/presentation/components/atoms/Text';",
+      "stories": {
+        "molecules-dropzone--default": {
+          "id": "molecules-dropzone--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Dropzone />;",
+          "template": [
+            "const Default = () => <Dropzone",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-dropzone--with-error": {
+          "id": "molecules-dropzone--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <Dropzone error=\"Puedes subir hasta 2000 archivos por tanda.\" />\n);",
+          "template": [
+            "const WithError = () => (\n  <Dropzone",
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error=\"Puedes subir hasta 2000 archivos por tanda.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "error"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "molecules-dropzone--disabled": {
+          "id": "molecules-dropzone--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Dropzone disabled />;",
+          "template": [
+            "const Disabled = () => <Dropzone",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

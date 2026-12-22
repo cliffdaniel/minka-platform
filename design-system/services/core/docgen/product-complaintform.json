@@ -1,0 +1,58 @@
+{
+  "components": {
+    "product-complaintform": {
+      "id": "product-complaintform",
+      "path": "./src/presentation/components/product/legal/ComplaintForm/ComplaintForm.stories.tsx",
+      "name": "ComplaintForm",
+      "description": "The sheet of the virtual «Libro de Reclamaciones»: the type, the details of the person filing,\nthe service and the details of the complaint. Once saved, it shows the code and says that the\nreceipt went out by email.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ComplaintForm",
+        "exportName": "ComplaintForm",
+        "filePath": "src/presentation/components/product/legal/ComplaintForm/ComplaintForm.tsx",
+        "props": {
+          "fileComplaint": {
+            "name": "fileComplaint",
+            "required": false,
+            "type": {
+              "name": "(state: ComplaintState, form: FormData) => Promise<ComplaintState>"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "fileComplaintAction"
+            },
+            "parent": {
+              "name": "ComplaintFormProps",
+              "fileName": "src/presentation/components/product/legal/ComplaintForm/ComplaintForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComplaintFormProps",
+                "fileName": "src/presentation/components/product/legal/ComplaintForm/ComplaintForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fileComplaint": {
+          "name": "fileComplaint",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(state: ComplaintState, form: FormData) => Promise<ComplaintState>"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: ComplaintState, form: FormData) => Promise<ComplaintState>"
+            },
+            "defaultValue": {
+              "summary": "fileComplaintAction"
+            }
+          }
+        }
+      }
+    }
+  }
+}

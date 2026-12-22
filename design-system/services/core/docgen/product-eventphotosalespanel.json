@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-eventphotosalespanel": {
+      "id": "product-eventphotosalespanel",
+      "path": "./src/presentation/components/product/photos/EventPhotoSalesPanel/EventPhotoSalesPanel.stories.tsx",
+      "name": "EventPhotoSalesPanel",
+      "description": "Photos of an event for its organizer: each album with its photographer, published photos, orders\nand sales (no buyer data). The organizer can hide an album, never delete it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventPhotoSalesPanel",
+        "exportName": "EventPhotoSalesPanel",
+        "filePath": "src/presentation/components/product/photos/EventPhotoSalesPanel/EventPhotoSalesPanel.tsx",
+        "props": {
+          "sales": {
+            "name": "sales",
+            "required": true,
+            "type": {
+              "name": "EventPhotoSales"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/EventPhotoSalesPanel/EventPhotoSalesPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "sales": {
+          "name": "sales",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "EventPhotoSales"
+          },
+          "table": {
+            "type": {
+              "summary": "EventPhotoSales"
+            }
+          }
+        }
+      }
+    }
+  }
+}

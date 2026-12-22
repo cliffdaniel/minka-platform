@@ -1,0 +1,132 @@
+{
+  "components": {
+    "atoms-link": {
+      "id": "atoms-link",
+      "name": "Link",
+      "path": "./src/presentation/components/atoms/Link/Link.stories.tsx",
+      "import": "import { Link } from './Link';",
+      "stories": {
+        "atoms-link--brand": {
+          "id": "atoms-link--brand",
+          "name": "Brand",
+          "snippet": "const Brand = () => <Link href=\"#\">Ver el programa del evento</Link>;",
+          "template": [
+            "const Brand = () => <Link",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Ver el programa del evento"
+            },
+            "</Link>;"
+          ]
+        },
+        "atoms-link--muted": {
+          "id": "atoms-link--muted",
+          "name": "Muted",
+          "snippet": "const Muted = () => <Link href=\"#\" tone=\"muted\">Política de privacidad</Link>;",
+          "template": [
+            "const Muted = () => <Link",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"muted\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "tone",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Política de privacidad"
+            },
+            "</Link>;"
+          ]
+        },
+        "atoms-link--external": {
+          "id": "atoms-link--external",
+          "name": "External",
+          "snippet": "const External = () => (\n  <Link href=\"https://connect.garmin.com\" external>\n    Ruta en Garmin Connect\n  </Link>\n);",
+          "template": [
+            "const External = () => (\n  <Link",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"https://connect.garmin.com\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "external",
+              "text": " external",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "external",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Ruta en Garmin Connect",
+              "space": "\n    "
+            },
+            "\n  </Link>\n);"
+          ]
+        },
+        "atoms-link--in-text": {
+          "id": "atoms-link--in-text",
+          "name": "In Text",
+          "snippet": "const InText = () => (\n    <p className=\"ds-text\">\n        Revisa las <Link href=\"#\">bases del evento</Link> antes de inscribirte.\n    </p>\n);",
+          "template": [
+            "const InText = () => (\n    <p className=\"ds-text\">\n        Revisa las <Link href=\"#\">bases del evento</Link> antes de inscribirte.\n    </p>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,159 @@
+{
+  "components": {
+    "atoms-link": {
+      "id": "atoms-link",
+      "path": "./src/presentation/components/atoms/Link/Link.stories.tsx",
+      "name": "Link",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Link",
+        "exportName": "Link",
+        "filePath": "src/presentation/components/atoms/Link/Link.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"brand\" | \"muted\"",
+              "value": [
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"muted\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'brand'"
+            },
+            "parent": {
+              "name": "LinkProps",
+              "fileName": "src/presentation/components/atoms/Link/Link.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LinkProps",
+                "fileName": "src/presentation/components/atoms/Link/Link.tsx"
+              }
+            ]
+          },
+          "external": {
+            "name": "external",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkProps",
+              "fileName": "src/presentation/components/atoms/Link/Link.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LinkProps",
+                "fileName": "src/presentation/components/atoms/Link/Link.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "The router's link component, for example `next/link`.",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "LinkProps",
+              "fileName": "src/presentation/components/atoms/Link/Link.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LinkProps",
+                "fileName": "src/presentation/components/atoms/Link/Link.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "AnchorHTMLAttributes"
+            ],
+            "count": 286
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"brand\" | \"muted\"",
+            "name": "enum",
+            "value": [
+              "brand",
+              "muted"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"brand\" | \"muted\""
+            },
+            "defaultValue": {
+              "summary": "'brand'"
+            }
+          }
+        },
+        "external": {
+          "name": "external",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "The router's link component, for example `next/link`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

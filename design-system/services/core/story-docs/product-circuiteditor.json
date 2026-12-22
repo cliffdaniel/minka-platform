@@ -1,0 +1,194 @@
+{
+  "components": {
+    "product-circuiteditor": {
+      "id": "product-circuiteditor",
+      "name": "CircuitEditor",
+      "path": "./src/presentation/components/product/circuits/CircuitEditor/CircuitEditor.stories.tsx",
+      "import": "import { CircuitEditor } from './CircuitEditor';\nimport { managedCircuit, newManagedCircuit, publishedManagedCircuit } from '@/src/presentation/fixtures/circuits';",
+      "stories": {
+        "product-circuiteditor--draft": {
+          "id": "product-circuiteditor--draft",
+          "name": "Draft",
+          "snippet": "const Draft = () => <CircuitEditor circuit={managedCircuit} />;",
+          "template": [
+            "const Draft = () => <CircuitEditor",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={managedCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-circuiteditor--suggestions": {
+          "id": "product-circuiteditor--suggestions",
+          "name": "Suggestions",
+          "snippet": "const Suggestions = () => <CircuitEditor circuit={managedCircuit} />;",
+          "template": [
+            "const Suggestions = () => <CircuitEditor",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={managedCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A suggestion by name is only a hint: the row stays on «No cuenta» until the organizer uses it and saves."
+        },
+        "product-circuiteditor--keeps-unsaved-edits": {
+          "id": "product-circuiteditor--keeps-unsaved-edits",
+          "name": "Keeps Unsaved Edits",
+          "snippet": "const KeepsUnsavedEdits = () => <CircuitEditor circuit={managedCircuit} />;",
+          "template": [
+            "const KeepsUnsavedEdits = () => <CircuitEditor",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={managedCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Saving one section keeps the unsaved edits of the others."
+        },
+        "product-circuiteditor--new": {
+          "id": "product-circuiteditor--new",
+          "name": "New",
+          "snippet": "const New = () => <CircuitEditor circuit={newManagedCircuit} />;",
+          "template": [
+            "const New = () => <CircuitEditor",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={newManagedCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Fewer than two stages: publishing is disabled with the reason."
+        },
+        "product-circuiteditor--draft-events": {
+          "id": "product-circuiteditor--draft-events",
+          "name": "Draft Events",
+          "snippet": "const DraftEvents = () => (\n  <CircuitEditor\n    circuit={{\n        ...managedCircuit,\n        stages: managedCircuit.stages.map((stage, index) =>\n            index ? { ...stage, eventStatus: 'draft' as const } : stage,\n        ),\n    }}\n  />\n);",
+          "template": [
+            "const DraftEvents = () => (\n  <CircuitEditor",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": "\n    circuit={{\n        ...managedCircuit,\n        stages: managedCircuit.stages.map((stage, index) =>\n            index ? { ...stage, eventStatus: 'draft' as const } : stage,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Three stages but only one with a public event: publishing is disabled and the draft events say so.",
+          "warning": "Incomplete snippet: `...managedCircuit` could not be resolved statically."
+        },
+        "product-circuiteditor--published": {
+          "id": "product-circuiteditor--published",
+          "name": "Published",
+          "snippet": "const Published = () => <CircuitEditor circuit={publishedManagedCircuit} />;",
+          "template": [
+            "const Published = () => <CircuitEditor",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={publishedManagedCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Editing the rules of a published circuit warns that the standings recompute."
+        },
+        "product-circuiteditor--mobile": {
+          "id": "product-circuiteditor--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => <CircuitEditor circuit={managedCircuit} />;",
+          "template": [
+            "const Mobile = () => <CircuitEditor",
+            {
+              "kind": "attr",
+              "arg": "circuit",
+              "text": " circuit={managedCircuit}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

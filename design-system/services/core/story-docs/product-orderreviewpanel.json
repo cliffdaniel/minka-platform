@@ -1,0 +1,132 @@
+{
+  "components": {
+    "product-orderreviewpanel": {
+      "id": "product-orderreviewpanel",
+      "name": "OrderReviewPanel",
+      "path": "./src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.stories.tsx",
+      "import": "import { OrderReviewPanel } from './OrderReviewPanel';\nimport { familyEvent, demoProof } from '@/src/presentation/fixtures/athletes';\nimport { eventOrders, ordersToCheck } from '@/src/presentation/fixtures/athlete-orders';",
+      "stories": {
+        "product-orderreviewpanel--to-review": {
+          "id": "product-orderreviewpanel--to-review",
+          "name": "To Review",
+          "snippet": "const ToReview = () => (\n  <OrderReviewPanel\n    eventId={familyEvent.id}\n    orders={eventOrders}\n    proofSrc={demoProof}\n  />\n);",
+          "template": [
+            "const ToReview = () => (\n  <OrderReviewPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={eventOrders}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "proofSrc",
+              "text": "\n    proofSrc={demoProof}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "orders",
+                "proofSrc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The reading matches: the security code in large type and one-tap confirmation."
+        },
+        "product-orderreviewpanel--needs-check": {
+          "id": "product-orderreviewpanel--needs-check",
+          "name": "Needs Check",
+          "snippet": "const NeedsCheck = () => (\n  <OrderReviewPanel\n    eventId={familyEvent.id}\n    orders={ordersToCheck}\n    proofSrc={demoProof}\n  />\n);",
+          "template": [
+            "const NeedsCheck = () => (\n  <OrderReviewPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={familyEvent.id}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={ordersToCheck}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "proofSrc",
+              "text": "\n    proofSrc={demoProof}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "orders",
+                "proofSrc"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Something does not match, could not be read or is reviewed by hand: confirming asks for\n«Ya lo comprobé en mi Yape»."
+        },
+        "product-orderreviewpanel--nothing-to-review": {
+          "id": "product-orderreviewpanel--nothing-to-review",
+          "name": "Nothing To Review",
+          "snippet": "const NothingToReview = () => (\n  <OrderReviewPanel eventId={familyEvent.id} orders={[]} proofSrc={demoProof} />\n);",
+          "template": [
+            "const NothingToReview = () => (\n  <OrderReviewPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": " eventId={familyEvent.id}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": " orders={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "proofSrc",
+              "text": " proofSrc={demoProof}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "orders",
+                "proofSrc"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

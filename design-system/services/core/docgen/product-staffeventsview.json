@@ -1,0 +1,60 @@
+{
+  "components": {
+    "product-staffeventsview": {
+      "id": "product-staffeventsview",
+      "path": "./src/presentation/components/product/athletes/StaffEventsView/StaffEventsView.stories.tsx",
+      "name": "StaffEventsView",
+      "description": "«Entrega de kits» for staff: today's and upcoming events, and those within the access window.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StaffEventsView",
+        "exportName": "StaffEventsView",
+        "filePath": "src/presentation/components/product/athletes/StaffEventsView/StaffEventsView.tsx",
+        "props": {
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "StaffEvent[]",
+              "element": {
+                "name": "StaffEvent"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StaffEventsViewProps",
+              "fileName": "src/presentation/components/product/athletes/StaffEventsView/StaffEventsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StaffEventsViewProps",
+                "fileName": "src/presentation/components/product/athletes/StaffEventsView/StaffEventsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "StaffEvent[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StaffEvent"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "StaffEvent[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

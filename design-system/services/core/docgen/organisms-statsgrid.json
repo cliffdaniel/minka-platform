@@ -1,0 +1,123 @@
+{
+  "components": {
+    "organisms-statsgrid": {
+      "id": "organisms-statsgrid",
+      "path": "./src/presentation/components/organisms/StatsGrid/StatsGrid.stories.tsx",
+      "name": "StatsGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatsGrid",
+        "exportName": "StatsGrid",
+        "filePath": "src/presentation/components/organisms/StatsGrid/StatsGrid.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatsGridProps",
+              "fileName": "src/presentation/components/organisms/StatsGrid/StatsGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatsGridProps",
+                "fileName": "src/presentation/components/organisms/StatsGrid/StatsGrid.tsx"
+              }
+            ]
+          },
+          "stats": {
+            "name": "stats",
+            "required": true,
+            "type": {
+              "name": "readonly StatCardProps[]",
+              "element": {
+                "name": "StatCardProps"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatsGridProps",
+              "fileName": "src/presentation/components/organisms/StatsGrid/StatsGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatsGridProps",
+                "fileName": "src/presentation/components/organisms/StatsGrid/StatsGrid.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatsGridProps",
+              "fileName": "src/presentation/components/organisms/StatsGrid/StatsGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatsGridProps",
+                "fileName": "src/presentation/components/organisms/StatsGrid/StatsGrid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "stats": {
+          "name": "stats",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly StatCardProps[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "StatCardProps"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly StatCardProps[]"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "components": {
+    "product-brandform": {
+      "id": "product-brandform",
+      "path": "./src/presentation/components/product/brands/BrandForm/BrandForm.stories.tsx",
+      "name": "BrandForm",
+      "description": "«Nueva marca» and «Editar marca»: identity, links, accent, logo, cover and visibility.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BrandForm",
+        "exportName": "BrandForm",
+        "filePath": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": false,
+            "type": {
+              "name": "ManagedBrand"
+            },
+            "description": "The brand to edit; without it the form creates one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandFormProps",
+              "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandFormProps",
+                "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+              }
+            ]
+          },
+          "organizers": {
+            "name": "organizers",
+            "required": false,
+            "type": {
+              "name": "readonly { id: string; name: string; }[]",
+              "element": {
+                "name": "{ id: string; name: string; }"
+              }
+            },
+            "description": "Only for a super administrator creating a brand: the organizers to choose the owner from.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandFormProps",
+              "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandFormProps",
+                "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+              }
+            ]
+          },
+          "save": {
+            "name": "save",
+            "required": true,
+            "type": {
+              "name": "(state: BrandFormState, form: FormData) => Promise<BrandFormState>"
+            },
+            "description": "`createBrandAction`, or `saveBrandAction` bound to the brand; a story passes a fake one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandFormProps",
+              "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandFormProps",
+                "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+              }
+            ]
+          },
+          "setStatus": {
+            "name": "setStatus",
+            "required": false,
+            "type": {
+              "name": "(status: \"hidden\" | \"active\") => Promise<BrandFormState>"
+            },
+            "description": "`setBrandStatusAction` bound to the brand (only when editing).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandFormProps",
+              "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandFormProps",
+                "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+              }
+            ]
+          },
+          "notice": {
+            "name": "notice",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A message to show on arrival, for example after creating the brand.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandFormProps",
+              "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandFormProps",
+                "fileName": "src/presentation/components/product/brands/BrandForm/BrandForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "The brand to edit; without it the form creates one.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ManagedBrand"
+          },
+          "table": {
+            "type": {
+              "summary": "ManagedBrand"
+            }
+          }
+        },
+        "organizers": {
+          "name": "organizers",
+          "description": "Only for a super administrator creating a brand: the organizers to choose the owner from.",
+          "type": {
+            "required": false,
+            "raw": "readonly { id: string; name: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ id: string; name: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { id: string; name: string; }[]"
+            }
+          }
+        },
+        "save": {
+          "name": "save",
+          "description": "`createBrandAction`, or `saveBrandAction` bound to the brand; a story passes a fake one.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(state: BrandFormState, form: FormData) => Promise<BrandFormState>"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: BrandFormState, form: FormData) => Promise<BrandFormState>"
+            }
+          }
+        },
+        "setStatus": {
+          "name": "setStatus",
+          "description": "`setBrandStatusAction` bound to the brand (only when editing).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(status: \"hidden\" | \"active\") => Promise<BrandFormState>"
+          },
+          "table": {
+            "type": {
+              "summary": "(status: \"hidden\" | \"active\") => Promise<BrandFormState>"
+            }
+          }
+        },
+        "notice": {
+          "name": "notice",
+          "description": "A message to show on arrival, for example after creating the brand.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "components": {
+    "molecules-timepicker": {
+      "id": "molecules-timepicker",
+      "name": "Demo",
+      "path": "./src/presentation/components/molecules/ClockPicker/TimePicker.stories.tsx",
+      "import": "import { ClockPicker } from './ClockPicker';",
+      "stories": {
+        "molecules-timepicker--default": {
+          "id": "molecules-timepicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Demo initial=\"07:30\" />;",
+          "template": [
+            "const Default = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"07:30\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-timepicker--empty": {
+          "id": "molecules-timepicker--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <Demo initial=\"\" />;",
+          "template": [
+            "const Empty = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "molecules-timepicker--pick-hour": {
+          "id": "molecules-timepicker--pick-hour",
+          "name": "Pick Hour",
+          "snippet": "const PickHour = () => <Demo initial=\"07:30\" />;",
+          "template": [
+            "const PickHour = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "initial",
+              "text": " initial=\"07:30\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "initial"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

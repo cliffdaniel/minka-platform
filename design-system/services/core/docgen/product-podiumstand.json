@@ -1,0 +1,226 @@
+{
+  "components": {
+    "product-podiumstand": {
+      "id": "product-podiumstand",
+      "path": "./src/presentation/components/product/podiums/PodiumStand/PodiumStand.stories.tsx",
+      "name": "PodiumStand",
+      "description": "One podium (fictional people; the photo is a drawn landscape): 2.º, 1.º, 3.º side by side, stacked on phones.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PodiumStand",
+        "exportName": "PodiumStand",
+        "filePath": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx",
+        "props": {
+          "podium": {
+            "name": "podium",
+            "required": true,
+            "type": {
+              "name": "PublicPodium"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PodiumStandProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumStandProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+              }
+            ]
+          },
+          "heading": {
+            "name": "heading",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Heading over the stand, e.g. «General Damas · 13K».",
+            "defaultValue": null,
+            "parent": {
+              "name": "PodiumStandProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumStandProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id of the section, so a share link opens on it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PodiumStandProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumStandProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Next to the heading, e.g. «Compartir podio».",
+            "defaultValue": null,
+            "parent": {
+              "name": "PodiumStandProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumStandProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+              }
+            ]
+          },
+          "compact": {
+            "name": "compact",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Category podiums: a short ranked list instead of the stand.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PodiumStandProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumStandProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "Watermarked preview of a photo (stories pass another).",
+            "defaultValue": {
+              "value": "(photoId, version = 'thumb') =>\n    apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            },
+            "parent": {
+              "name": "PodiumStandProps",
+              "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PodiumStandProps",
+                "fileName": "src/presentation/components/product/podiums/PodiumStand/PodiumStand.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "podium": {
+          "name": "podium",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PublicPodium"
+          },
+          "table": {
+            "type": {
+              "summary": "PublicPodium"
+            }
+          }
+        },
+        "heading": {
+          "name": "heading",
+          "description": "Heading over the stand, e.g. «General Damas · 13K».",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id of the section, so a share link opens on it.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Next to the heading, e.g. «Compartir podio».",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "compact": {
+          "name": "compact",
+          "description": "Category podiums: a short ranked list instead of the stand.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "Watermarked preview of a photo (stories pass another).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "(photoId, version = 'thumb') => apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "components": {
+    "product-betabanner": {
+      "id": "product-betabanner",
+      "name": "BetaBanner",
+      "path": "./src/presentation/components/product/beta/BetaBanner/BetaBanner.stories.tsx",
+      "import": "import { BetaBanner } from './BetaBanner';",
+      "stories": {
+        "product-betabanner--on": {
+          "id": "product-betabanner--on",
+          "name": "On",
+          "snippet": "const On = () => <BetaBanner env={{ RUNKAY_BETA_MODE: 'true' }} />;",
+          "template": [
+            "const On = () => <BetaBanner",
+            {
+              "kind": "attr",
+              "arg": "env",
+              "text": " env={{ RUNKAY_BETA_MODE: 'true' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "env"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-betabanner--off": {
+          "id": "product-betabanner--off",
+          "name": "Off",
+          "snippet": "const Off = () => <BetaBanner env={{}} />;",
+          "template": [
+            "const Off = () => <BetaBanner",
+            {
+              "kind": "attr",
+              "arg": "env",
+              "text": " env={{}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "env"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "With the beta off nothing is shown."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

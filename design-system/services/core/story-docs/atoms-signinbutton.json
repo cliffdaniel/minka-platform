@@ -1,0 +1,107 @@
+{
+  "components": {
+    "atoms-signinbutton": {
+      "id": "atoms-signinbutton",
+      "name": "SignInButton",
+      "path": "./src/presentation/components/atoms/SignInButton/SignInButton.stories.tsx",
+      "import": "import { Icon } from '@/src/presentation/components/foundations/Icon';\nimport { SignInButton } from './SignInButton';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "atoms-signinbutton--as-link": {
+          "id": "atoms-signinbutton--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => (\n  <SignInButton\n    label=\"Celular\"\n    accessibleLabel=\"Continuar con tu celular\"\n    icon={<Icon name=\"smartphone\" size={20} />}\n    href={routes.login({ phone: true })}\n  />\n);",
+          "template": [
+            "const AsLink = () => (\n  <SignInButton",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Celular\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accessibleLabel",
+              "text": "\n    accessibleLabel=\"Continuar con tu celular\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<Icon name=\"smartphone\" size={20} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href={routes.login({ phone: true })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "accessibleLabel",
+                "icon",
+                "href"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "One way to sign in: the icon on top and a short name below, in an even grid."
+        },
+        "atoms-signinbutton--as-button": {
+          "id": "atoms-signinbutton--as-button",
+          "name": "As Button",
+          "snippet": "const AsButton = () => (\n  <SignInButton\n    label=\"Celular\"\n    accessibleLabel=\"Continuar con tu celular\"\n    icon={<Icon name=\"smartphone\" size={20} />}\n    href={undefined}\n  />\n);",
+          "template": [
+            "const AsButton = () => (\n  <SignInButton",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Celular\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accessibleLabel",
+              "text": "\n    accessibleLabel=\"Continuar con tu celular\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<Icon name=\"smartphone\" size={20} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": "\n    href={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "accessibleLabel",
+                "icon",
+                "href"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Without `href` it is a button."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

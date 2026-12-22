@@ -1,0 +1,112 @@
+{
+  "components": {
+    "product-accountphonepanel": {
+      "id": "product-accountphonepanel",
+      "name": "AccountPhonePanel",
+      "path": "./src/presentation/components/product/account/AccountPhonePanel/AccountPhonePanel.stories.tsx",
+      "import": "import { AccountPhonePanel } from './AccountPhonePanel';",
+      "stories": {
+        "product-accountphonepanel--without-phone": {
+          "id": "product-accountphonepanel--without-phone",
+          "name": "Without Phone",
+          "snippet": "const WithoutPhone = () => (\n  <AccountPhonePanel phone={null} channels={['whatsapp', 'sms']} />\n);",
+          "template": [
+            "const WithoutPhone = () => (\n  <AccountPhonePanel",
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone={null}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": " channels={['whatsapp', 'sms']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phone",
+                "channels"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Without a phone: «Agregar celular» opens the same code flow."
+        },
+        "product-accountphonepanel--with-phone": {
+          "id": "product-accountphonepanel--with-phone",
+          "name": "With Phone",
+          "snippet": "const WithPhone = () => (\n  <AccountPhonePanel phone=\"+51987654321\" channels={['whatsapp', 'sms']} />\n);",
+          "template": [
+            "const WithPhone = () => (\n  <AccountPhonePanel",
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone=\"+51987654321\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": " channels={['whatsapp', 'sms']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phone",
+                "channels"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "With a verified phone: it shows in full and can be removed, after a confirmation."
+        },
+        "product-accountphonepanel--unavailable": {
+          "id": "product-accountphonepanel--unavailable",
+          "name": "Unavailable",
+          "snippet": "const Unavailable = () => <AccountPhonePanel phone={null} channels={[]} />;",
+          "template": [
+            "const Unavailable = () => <AccountPhonePanel",
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone={null}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "channels",
+              "text": " channels={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phone",
+                "channels"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "No provider configured in the API."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

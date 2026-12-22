@@ -1,0 +1,31 @@
+{
+  "components": {
+    "foundations-animation-layoutlist": {
+      "id": "foundations-animation-layoutlist",
+      "name": "LayoutList",
+      "path": "./src/presentation/motion/LayoutList.stories.tsx",
+      "import": "import { LayoutItem } from './LayoutItem';\nimport { LayoutList } from './LayoutList';",
+      "stories": {
+        "foundations-animation-layoutlist--filters": {
+          "id": "foundations-animation-layoutlist--filters",
+          "name": "Filters",
+          "snippet": "const Filters = () => <FilteredList />;",
+          "template": [
+            "const Filters = () => <FilteredList />;"
+          ],
+          "description": "Choose a discipline: the cards that stay move to their place, the rest fade out."
+        },
+        "foundations-animation-layoutlist--reduced-motion": {
+          "id": "foundations-animation-layoutlist--reduced-motion",
+          "name": "Reduced Motion",
+          "snippet": "const ReducedMotion = () => <FilteredList />;",
+          "template": [
+            "const ReducedMotion = () => <FilteredList />;"
+          ],
+          "description": "With «reduce motion» on: the items change in place with a fade, without moving."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,231 @@
+{
+  "components": {
+    "organisms-form": {
+      "id": "organisms-form",
+      "path": "./src/presentation/components/organisms/Form/Form.stories.tsx",
+      "name": "Form",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Form",
+        "exportName": "Form",
+        "filePath": "src/presentation/components/organisms/Form/Form.tsx",
+        "props": {
+          "fields": {
+            "name": "fields",
+            "required": true,
+            "type": {
+              "name": "readonly FieldSpec[]",
+              "element": {
+                "name": "FieldSpec"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+              }
+            ]
+          },
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": true,
+            "type": {
+              "name": "(values: FormValues) => void | Promise<void>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+              }
+            ]
+          },
+          "submitLabel": {
+            "name": "submitLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Guardar'"
+            },
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+              }
+            ]
+          },
+          "pending": {
+            "name": "pending",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+              }
+            ]
+          },
+          "cancel": {
+            "name": "cancel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "src/presentation/components/organisms/Form/Form.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fields": {
+          "name": "fields",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly FieldSpec[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FieldSpec"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly FieldSpec[]"
+            }
+          }
+        },
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(values: FormValues) => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "(values: FormValues) => void | Promise<void>"
+            }
+          }
+        },
+        "submitLabel": {
+          "name": "submitLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Guardar'"
+            }
+          }
+        },
+        "pending": {
+          "name": "pending",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "cancel": {
+          "name": "cancel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

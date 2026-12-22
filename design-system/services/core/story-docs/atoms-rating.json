@@ -1,0 +1,120 @@
+{
+  "components": {
+    "atoms-rating": {
+      "id": "atoms-rating",
+      "name": "Rating",
+      "path": "./src/presentation/components/atoms/Rating/Rating.stories.tsx",
+      "import": "import { Rating } from './Rating';",
+      "stories": {
+        "atoms-rating--default": {
+          "id": "atoms-rating--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Rating value={4} />;",
+          "template": [
+            "const Default = () => <Rating",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-rating--full": {
+          "id": "atoms-rating--full",
+          "name": "Full",
+          "snippet": "const Full = () => <Rating value={5} />;",
+          "template": [
+            "const Full = () => <Rating",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={5}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-rating--empty": {
+          "id": "atoms-rating--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <Rating value={0} />;",
+          "template": [
+            "const Empty = () => <Rating",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-rating--out-of-ten": {
+          "id": "atoms-rating--out-of-ten",
+          "name": "Out Of Ten",
+          "snippet": "const OutOfTen = () => <Rating value={7} max={10} />;",
+          "template": [
+            "const OutOfTen = () => <Rating",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={7}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "max"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

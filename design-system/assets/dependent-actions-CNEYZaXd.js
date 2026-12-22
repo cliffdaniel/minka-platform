@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{s as t}from"./athlete-actions-1-BWhMyQ.js";function n(){return(n=e((()=>{t()})))()}export{n as t};

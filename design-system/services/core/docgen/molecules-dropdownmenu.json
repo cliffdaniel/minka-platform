@@ -1,0 +1,274 @@
+{
+  "components": {
+    "molecules-dropdownmenu": {
+      "id": "molecules-dropdownmenu",
+      "path": "./src/presentation/components/molecules/DropdownMenu/DropdownMenu.stories.tsx",
+      "name": "DropdownMenu",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DropdownMenu",
+        "exportName": "DropdownMenu",
+        "filePath": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "trigger": {
+            "name": "trigger",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly DropdownMenuItem[]",
+              "element": {
+                "name": "DropdownMenuItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'end'"
+            },
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Fixed content above the options, for example the account name.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuProps",
+              "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuProps",
+                "fileName": "src/presentation/components/molecules/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "trigger": {
+          "name": "trigger",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly DropdownMenuItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DropdownMenuItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly DropdownMenuItem[]"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'end'"
+            }
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "Fixed content above the options, for example the account name.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "components": {
+    "product-complaintstable": {
+      "id": "product-complaintstable",
+      "name": "ComplaintsTable",
+      "path": "./src/presentation/components/product/dashboard/ComplaintsTable/ComplaintsTable.stories.tsx",
+      "import": "import { ComplaintsTable } from './ComplaintsTable';",
+      "stories": {
+        "product-complaintstable--default": {
+          "id": "product-complaintstable--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ComplaintsTable\n    complaints={[base, {\n        id: 'c2',\n        code: 'LR-2026-000001',\n        createdAt: '2026-12-06T15:00:00Z',\n        kind: 'grievance',\n        fullName: 'Rosa Mamani (demo)',\n        documentType: 'dni',\n        documentNumber: '12345678',\n        address: 'Av. Demostración 123, Lima',\n        phone: '+51987654321',\n        email: 'ana@example.test',\n        minor: false,\n        guardianName: null,\n        service: 'Inscripción a un evento',\n        amount: null,\n        detail: 'No recibí la confirmación de mi inscripción.',\n        request: 'Que revisen mi inscripción.',\n        receiptSent: false,\n        dueAt: '2026-12-29T04:59:59.999Z',\n        answeredAt: null,\n        answeredByName: null,\n        status: 'pending',\n    }]}\n    total={2}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ComplaintsTable",
+            {
+              "kind": "attr",
+              "arg": "complaints",
+              "text": "\n    complaints={[base, {\n        id: 'c2',\n        code: 'LR-2026-000001',\n        createdAt: '2026-12-06T15:00:00Z',\n        kind: 'grievance',\n        fullName: 'Rosa Mamani (demo)',\n        documentType: 'dni',\n        documentNumber: '12345678',\n        address: 'Av. Demostración 123, Lima',\n        phone: '+51987654321',\n        email: 'ana@example.test',\n        minor: false,\n        guardianName: null,\n        service: 'Inscripción a un evento',\n        amount: null,\n        detail: 'No recibí la confirmación de mi inscripción.',\n        request: 'Que revisen mi inscripción.',\n        receiptSent: false,\n        dueAt: '2026-12-29T04:59:59.999Z',\n        answeredAt: null,\n        answeredByName: null,\n        status: 'pending',\n    }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": "\n    total={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "complaints",
+                "total"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `base` could not be resolved statically."
+        },
+        "product-complaintstable--empty": {
+          "id": "product-complaintstable--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <ComplaintsTable complaints={[]} total={0} />;",
+          "template": [
+            "const Empty = () => <ComplaintsTable",
+            {
+              "kind": "attr",
+              "arg": "complaints",
+              "text": " complaints={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "total",
+              "text": " total={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "complaints",
+                "total"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

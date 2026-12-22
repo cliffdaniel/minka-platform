@@ -1,0 +1,430 @@
+{
+  "components": {
+    "product-albumdetailview": {
+      "id": "product-albumdetailview",
+      "name": "AlbumDetailView",
+      "path": "./src/presentation/components/product/photos/AlbumDetailView/AlbumDetailView.stories.tsx",
+      "import": "import { AlbumDetailView } from './AlbumDetailView';\nimport { album, albumPhotos, storyPhoto } from '@/src/presentation/fixtures/photos';",
+      "stories": {
+        "product-albumdetailview--photographer-draft": {
+          "id": "product-albumdetailview--photographer-draft",
+          "name": "Photographer Draft",
+          "snippet": "const PhotographerDraft = () => (\n  <AlbumDetailView\n    album={album()}\n    photos={albumPhotos}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const PhotographerDraft = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumdetailview--no-ready-photos": {
+          "id": "product-albumdetailview--no-ready-photos",
+          "name": "No Ready Photos",
+          "snippet": "const NoReadyPhotos = () => (\n  <AlbumDetailView\n    album={album({ photos: { total: 2, ready: 0, processing: 2, error: 0, hidden: 0 } })}\n    photos={albumPhotos\n        .slice(4, 5)\n        .concat(albumPhotos.slice(4, 5).map((photo) => ({ ...photo, id: 'p-9' })))}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const NoReadyPhotos = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({ photos: { total: 2, ready: 0, processing: 2, error: 0, hidden: 0 } })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos\n        .slice(4, 5)\n        .concat(albumPhotos.slice(4, 5).map((photo) => ({ ...photo, id: 'p-9' })))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumdetailview--empty-album": {
+          "id": "product-albumdetailview--empty-album",
+          "name": "Empty Album",
+          "snippet": "const EmptyAlbum = () => (\n  <AlbumDetailView\n    album={album({\n        photos: { total: 0, ready: 0, processing: 0, error: 0, hidden: 0 },\n        coverPhotoId: null,\n    })}\n    photos={[]}\n    totalPhotos={0}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const EmptyAlbum = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({\n        photos: { total: 0, ready: 0, processing: 0, error: 0, hidden: 0 },\n        coverPhotoId: null,\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumdetailview--organizer-view": {
+          "id": "product-albumdetailview--organizer-view",
+          "name": "Organizer View",
+          "snippet": "const OrganizerView = () => (\n  <AlbumDetailView\n    album={album({\n        status: 'published',\n        state: 'published',\n        can: { edit: false, moderate: true },\n        photos: { total: 4, ready: 4, processing: 0, error: 0, hidden: 0 },\n    })}\n    photos={albumPhotos.slice(0, 4)}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const OrganizerView = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({\n        status: 'published',\n        state: 'published',\n        can: { edit: false, moderate: true },\n        photos: { total: 4, ready: 4, processing: 0, error: 0, hidden: 0 },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos.slice(0, 4)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumdetailview--hidden-for-photographer": {
+          "id": "product-albumdetailview--hidden-for-photographer",
+          "name": "Hidden For Photographer",
+          "snippet": "const HiddenForPhotographer = () => (\n  <AlbumDetailView\n    album={album({\n        status: 'published',\n        state: 'hidden',\n        hiddenAt: '2027-03-12T12:00:00.000Z',\n        photos: { total: 4, ready: 4, processing: 0, error: 0, hidden: 0 },\n    })}\n    photos={albumPhotos.slice(0, 4)}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const HiddenForPhotographer = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({\n        status: 'published',\n        state: 'hidden',\n        hiddenAt: '2027-03-12T12:00:00.000Z',\n        photos: { total: 4, ready: 4, processing: 0, error: 0, hidden: 0 },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos.slice(0, 4)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumdetailview--selfie-on": {
+          "id": "product-albumdetailview--selfie-on",
+          "name": "Selfie On",
+          "snippet": "const SelfieOn = () => (\n  <AlbumDetailView\n    album={album({\n        faceSearchEnabled: true,\n        faceSearch: {\n            status: 'on',\n            minors: false,\n            adultsOnly: false,\n            adultMinAge: 21,\n            indexedPhotos: 3,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n        },\n        photos: { total: 6, ready: 4, processing: 1, error: 1, hidden: 1 },\n    })}\n    photos={albumPhotos.map((photo, index) =>\n        index === 3 ? { ...photo, hiddenAt: '2027-03-12T16:30:00.000Z' } : photo,\n    )}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const SelfieOn = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({\n        faceSearchEnabled: true,\n        faceSearch: {\n            status: 'on',\n            minors: false,\n            adultsOnly: false,\n            adultMinAge: 21,\n            indexedPhotos: 3,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n        },\n        photos: { total: 6, ready: 4, processing: 1, error: 1, hidden: 1 },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos.map((photo, index) =>\n        index === 3 ? { ...photo, hiddenAt: '2027-03-12T16:30:00.000Z' } : photo,\n    )}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-albumdetailview--selfie-paused-at-limit": {
+          "id": "product-albumdetailview--selfie-paused-at-limit",
+          "name": "Selfie Paused At Limit",
+          "snippet": "const SelfiePausedAtLimit = () => (\n  <AlbumDetailView\n    album={album({\n        faceSearchEnabled: true,\n        faceSearch: {\n            status: 'on',\n            minors: false,\n            adultsOnly: false,\n            adultMinAge: 21,\n            indexedPhotos: 3,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n            paused: true,\n        },\n    })}\n    photos={albumPhotos}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const SelfiePausedAtLimit = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({\n        faceSearchEnabled: true,\n        faceSearch: {\n            status: 'on',\n            minors: false,\n            adultsOnly: false,\n            adultMinAge: 21,\n            indexedPhotos: 3,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n            paused: true,\n        },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Runkay reached the monthly image cap: selfie search stays on, but paused."
+        },
+        "product-albumdetailview--selfie-blocked-by-minors": {
+          "id": "product-albumdetailview--selfie-blocked-by-minors",
+          "name": "Selfie Blocked By Minors",
+          "snippet": "const SelfieBlockedByMinors = () => (\n  <AlbumDetailView\n    album={album({\n        faceSearch: {\n            status: 'minors',\n            minors: true,\n            adultsOnly: false,\n            adultMinAge: 21,\n            indexedPhotos: 0,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n        },\n    })}\n    photos={albumPhotos}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const SelfieBlockedByMinors = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({\n        faceSearch: {\n            status: 'minors',\n            minors: true,\n            adultsOnly: false,\n            adultMinAge: 21,\n            indexedPhotos: 0,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n        },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An event with minors: blocked unless the album turns on «solo para adultos», which the form offers."
+        },
+        "product-albumdetailview--selfie-adults-only": {
+          "id": "product-albumdetailview--selfie-adults-only",
+          "name": "Selfie Adults Only",
+          "snippet": "const SelfieAdultsOnly = () => (\n  <AlbumDetailView\n    album={album({\n        faceSearchEnabled: true,\n        faceSearchAdultsOnly: true,\n        faceSearch: {\n            status: 'on',\n            minors: true,\n            adultsOnly: true,\n            adultMinAge: 21,\n            indexedPhotos: 3,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n        },\n    })}\n    photos={albumPhotos}\n    totalPhotos={albumPhotos.length}\n    thumbUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const SelfieAdultsOnly = () => (\n  <AlbumDetailView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={album({\n        faceSearchEnabled: true,\n        faceSearchAdultsOnly: true,\n        faceSearch: {\n            status: 'on',\n            minors: true,\n            adultsOnly: true,\n            adultMinAge: 21,\n            indexedPhotos: 3,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            deletedAt: null,\n        },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photos",
+              "text": "\n    photos={albumPhotos}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPhotos",
+              "text": "\n    totalPhotos={albumPhotos.length}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "thumbUrl",
+              "text": "\n    thumbUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "photos",
+                "totalPhotos",
+                "thumbUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An event with a kids race and adult-only selfie search on: only adults' faces are indexed."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

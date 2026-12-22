@@ -1,0 +1,88 @@
+{
+  "components": {
+    "product-accountprofile": {
+      "id": "product-accountprofile",
+      "name": "AccountProfile",
+      "path": "./src/presentation/components/product/account/AccountProfile/AccountProfile.stories.tsx",
+      "import": "import { AccountProfile } from './AccountProfile';",
+      "stories": {
+        "product-accountprofile--athlete": {
+          "id": "product-accountprofile--athlete",
+          "name": "Athlete",
+          "snippet": "const Athlete = () => (\n  <AccountProfile user={{ name: 'Ana Quispe', email: 'ana@correo.test', role: 'athlete', hasPassword: true }} />\n);",
+          "template": [
+            "const Athlete = () => (\n  <AccountProfile",
+            {
+              "kind": "attr",
+              "arg": "user",
+              "text": " user={{ name: 'Ana Quispe', email: 'ana@correo.test', role: 'athlete', hasPassword: true }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "user"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-accountprofile--with-social-account": {
+          "id": "product-accountprofile--with-social-account",
+          "name": "With Social Account",
+          "snippet": "const WithSocialAccount = () => (\n  <AccountProfile\n    user={{\n        name: 'Luis Rojas',\n        email: 'luis@correo.test',\n        role: 'athlete',\n        hasPassword: false,\n    }}\n  />\n);",
+          "template": [
+            "const WithSocialAccount = () => (\n  <AccountProfile",
+            {
+              "kind": "attr",
+              "arg": "user",
+              "text": "\n    user={{\n        name: 'Luis Rojas',\n        email: 'luis@correo.test',\n        role: 'athlete',\n        hasPassword: false,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "user"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-accountprofile--organizer": {
+          "id": "product-accountprofile--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => (\n  <AccountProfile\n    user={{\n        name: 'Club Misti Runners',\n        email: 'contacto@mistirunners.test',\n        role: 'organizer',\n    }}\n  />\n);",
+          "template": [
+            "const Organizer = () => (\n  <AccountProfile",
+            {
+              "kind": "attr",
+              "arg": "user",
+              "text": "\n    user={{\n        name: 'Club Misti Runners',\n        email: 'contacto@mistirunners.test',\n        role: 'organizer',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "user"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

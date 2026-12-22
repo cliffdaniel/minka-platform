@@ -1,0 +1,467 @@
+{
+  "components": {
+    "product-dashboardshell": {
+      "id": "product-dashboardshell",
+      "path": "./src/presentation/components/product/navigation/DashboardShell/DashboardShell.stories.tsx",
+      "name": "ShellPreview",
+      "description": "The full shell with its header, in a single component: Storybook and the tests use it.\nIn the app, the shell is in `app/(panel)/panel/layout.tsx` (`DashboardChrome`) and each\npage puts its own `AppPageHeader`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DashboardShell",
+        "exportName": "DashboardShell",
+        "filePath": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx",
+        "props": {
+          "user": {
+            "name": "user",
+            "required": true,
+            "type": {
+              "name": "User"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"home\" | \"website\" | \"kits\" | \"events\" | \"users\" | \"complaints\" | \"profile\" | \"account\" | \"photos\" | \"orders\" | \"removals\" | \"earnings\" | \"payouts\" | \"registrations\" | \"saved\" | \"passport\" | \"circuits\" | \"brands\"",
+              "value": [
+                {
+                  "value": "\"home\""
+                },
+                {
+                  "value": "\"website\""
+                },
+                {
+                  "value": "\"kits\""
+                },
+                {
+                  "value": "\"events\""
+                },
+                {
+                  "value": "\"users\""
+                },
+                {
+                  "value": "\"complaints\""
+                },
+                {
+                  "value": "\"profile\""
+                },
+                {
+                  "value": "\"account\""
+                },
+                {
+                  "value": "\"photos\""
+                },
+                {
+                  "value": "\"orders\""
+                },
+                {
+                  "value": "\"removals\""
+                },
+                {
+                  "value": "\"earnings\""
+                },
+                {
+                  "value": "\"payouts\""
+                },
+                {
+                  "value": "\"registrations\""
+                },
+                {
+                  "value": "\"saved\""
+                },
+                {
+                  "value": "\"passport\""
+                },
+                {
+                  "value": "\"circuits\""
+                },
+                {
+                  "value": "\"brands\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "breadcrumbs": {
+            "name": "breadcrumbs",
+            "required": false,
+            "type": {
+              "name": "Crumb[]",
+              "element": {
+                "name": "Crumb"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "headerActions": {
+            "name": "headerActions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "detail": {
+            "name": "detail",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "backHref": {
+            "name": "backHref",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "showPublish": {
+            "name": "showPublish",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          },
+          "account": {
+            "name": "account",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ShellProps",
+              "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ShellProps",
+                "fileName": "src/presentation/components/product/navigation/DashboardShell/DashboardShell.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "user": {
+          "name": "user",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "User"
+          },
+          "table": {
+            "type": {
+              "summary": "User"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"home\" | \"website\" | \"kits\" | \"events\" | \"users\" | \"complaints\" | \"profile\" | \"account\" | \"photos\" | \"orders\" | \"removals\" | \"earnings\" | \"payouts\" | \"registrations\" | \"saved\" | \"passport\" | \"circuits\" | \"brands\"",
+            "name": "enum",
+            "value": [
+              "home",
+              "website",
+              "kits",
+              "events",
+              "users",
+              "complaints",
+              "profile",
+              "account",
+              "photos",
+              "orders",
+              "removals",
+              "earnings",
+              "payouts",
+              "registrations",
+              "saved",
+              "passport",
+              "circuits",
+              "brands"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"home\" | \"website\" | \"kits\" | \"events\" | \"users\" | \"complaints\" | \"profile\" | \"account\" | \"photos\" | \"orders\" | \"removals\" | \"earnings\" | \"payouts\" | \"registrations\" | \"saved\" | \"passport\" | \"circuits\" | \"brands\""
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "breadcrumbs": {
+          "name": "breadcrumbs",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "Crumb[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Crumb"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Crumb[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "headerActions": {
+          "name": "headerActions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "detail": {
+          "name": "detail",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "backHref": {
+          "name": "backHref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showPublish": {
+          "name": "showPublish",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "account": {
+          "name": "account",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

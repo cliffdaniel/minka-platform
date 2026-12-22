@@ -1,0 +1,124 @@
+{
+  "components": {
+    "product-eventcataloglist": {
+      "id": "product-eventcataloglist",
+      "path": "./src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.stories.tsx",
+      "name": "EventCatalogList",
+      "description": "The catalog's infinite list (`eventQueries.catalog`): the `EventCard` grid, the progress line and\n«Cargar más eventos». On `/eventos` the server prefetches it; here `parameters.data` answers it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventCatalogList",
+        "exportName": "EventCatalogList",
+        "filePath": "src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.tsx",
+        "props": {
+          "filters": {
+            "name": "filters",
+            "required": true,
+            "type": {
+              "name": "EventCatalogFilters"
+            },
+            "description": "The URL's filters (without the page): the query key.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCatalogListProps",
+              "fileName": "src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCatalogListProps",
+                "fileName": "src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.tsx"
+              }
+            ]
+          },
+          "filtering": {
+            "name": "filtering",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether some filter narrows the events: the heading says «Resultados».",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCatalogListProps",
+              "fileName": "src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCatalogListProps",
+                "fileName": "src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.tsx"
+              }
+            ]
+          },
+          "savedIds": {
+            "name": "savedIds",
+            "required": false,
+            "type": {
+              "name": "readonly string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "The ids the athlete saved (`undefined`: no save button).",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventCatalogListProps",
+              "fileName": "src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventCatalogListProps",
+                "fileName": "src/presentation/components/product/public-site/EventCatalogList/EventCatalogList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "filters": {
+          "name": "filters",
+          "description": "The URL's filters (without the page): the query key.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "EventCatalogFilters"
+          },
+          "table": {
+            "type": {
+              "summary": "EventCatalogFilters"
+            }
+          }
+        },
+        "filtering": {
+          "name": "filtering",
+          "description": "Whether some filter narrows the events: the heading says «Resultados».",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "savedIds": {
+          "name": "savedIds",
+          "description": "The ids the athlete saved (`undefined`: no save button).",
+          "type": {
+            "required": false,
+            "raw": "readonly string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly string[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

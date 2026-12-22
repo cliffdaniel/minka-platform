@@ -1,0 +1,93 @@
+{
+  "components": {
+    "product-orderreviewwatch": {
+      "id": "product-orderreviewwatch",
+      "name": "OrderReviewWatch",
+      "path": "./src/presentation/components/product/athletes/OrderReviewWatch/OrderReviewWatch.stories.tsx",
+      "import": "import { OrderReviewWatch } from './OrderReviewWatch';",
+      "stories": {
+        "product-orderreviewwatch--in-review": {
+          "id": "product-orderreviewwatch--in-review",
+          "name": "In Review",
+          "snippet": "const InReview = () => <OrderReviewWatch orderId={inReview.id} />;",
+          "template": [
+            "const InReview = () => <OrderReviewWatch",
+            {
+              "kind": "attr",
+              "arg": "orderId",
+              "text": " orderId={inReview.id}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orderId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `inReview` could not be resolved statically."
+        },
+        "product-orderreviewwatch--confirmed": {
+          "id": "product-orderreviewwatch--confirmed",
+          "name": "Confirmed",
+          "snippet": "const Confirmed = () => <OrderReviewWatch orderId={inReview.id} />;",
+          "template": [
+            "const Confirmed = () => <OrderReviewWatch",
+            {
+              "kind": "attr",
+              "arg": "orderId",
+              "text": " orderId={inReview.id}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orderId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The organizer confirmed it: the notice says so while the page refreshes.",
+          "warning": "Incomplete snippet: `inReview` could not be resolved statically."
+        },
+        "product-orderreviewwatch--rejected": {
+          "id": "product-orderreviewwatch--rejected",
+          "name": "Rejected",
+          "snippet": "const Rejected = () => <OrderReviewWatch orderId={inReview.id} />;",
+          "template": [
+            "const Rejected = () => <OrderReviewWatch",
+            {
+              "kind": "attr",
+              "arg": "orderId",
+              "text": " orderId={inReview.id}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orderId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The organizer rejected it: the card will show the reason after the refresh.",
+          "warning": "Incomplete snippet: `inReview` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

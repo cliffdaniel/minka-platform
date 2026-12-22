@@ -1,0 +1,109 @@
+{
+  "components": {
+    "product-circuitslistview": {
+      "id": "product-circuitslistview",
+      "name": "CircuitsListView",
+      "path": "./src/presentation/components/product/circuits/CircuitsListView/CircuitsListView.stories.tsx",
+      "import": "import { CircuitsListView } from './CircuitsListView';\nimport { circuitSummaries } from '@/src/presentation/fixtures/circuits';\nimport { createCircuitAction } from '@/src/presentation/fixtures/circuit-actions';",
+      "stories": {
+        "product-circuitslistview--with-circuits": {
+          "id": "product-circuitslistview--with-circuits",
+          "name": "With Circuits",
+          "snippet": "const WithCircuits = () => (\n  <CircuitsListView circuits={circuitSummaries} create={createCircuitAction} />\n);",
+          "template": [
+            "const WithCircuits = () => (\n  <CircuitsListView",
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": " circuits={circuitSummaries}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "create",
+              "text": " create={createCircuitAction}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuits",
+                "create"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-circuitslistview--empty": {
+          "id": "product-circuitslistview--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <CircuitsListView circuits={[]} create={createCircuitAction} />\n);",
+          "template": [
+            "const Empty = () => (\n  <CircuitsListView",
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": " circuits={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "create",
+              "text": " create={createCircuitAction}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuits",
+                "create"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-circuitslistview--invalid-form": {
+          "id": "product-circuitslistview--invalid-form",
+          "name": "Invalid Form",
+          "snippet": "const InvalidForm = () => (\n  <CircuitsListView\n    circuits={circuitSummaries}\n    create={() =>\n        Promise.resolve({\n            fields: {\n                season: 'Escribe la temporada, por ejemplo «2025-2026» (hasta 20 caracteres).',\n            },\n            values: { name: 'Circuito de trail', season: '', description: '' },\n        })}\n  />\n);",
+          "template": [
+            "const InvalidForm = () => (\n  <CircuitsListView",
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": "\n    circuits={circuitSummaries}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "create",
+              "text": "\n    create={() =>\n        Promise.resolve({\n            fields: {\n                season: 'Escribe la temporada, por ejemplo «2025-2026» (hasta 20 caracteres).',\n            },\n            values: { name: 'Circuito de trail', season: '', description: '' },\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "circuits",
+                "create"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

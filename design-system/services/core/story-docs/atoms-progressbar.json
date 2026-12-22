@@ -1,0 +1,194 @@
+{
+  "components": {
+    "atoms-progressbar": {
+      "id": "atoms-progressbar",
+      "name": "ProgressBar",
+      "path": "./src/presentation/components/atoms/ProgressBar/ProgressBar.stories.tsx",
+      "import": "import { ProgressBar } from './ProgressBar';",
+      "stories": {
+        "atoms-progressbar--default": {
+          "id": "atoms-progressbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ProgressBar value={40} label=\"Inscripciones\" />;",
+          "template": [
+            "const Default = () => <ProgressBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={40}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Inscripciones\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-progressbar--complete": {
+          "id": "atoms-progressbar--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => (\n  <ProgressBar value={100} label=\"Inscripciones\" tone=\"success\" />\n);",
+          "template": [
+            "const Complete = () => (\n  <ProgressBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Inscripciones\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label",
+                "tone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-progressbar--warning": {
+          "id": "atoms-progressbar--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => (\n  <ProgressBar value={85} label=\"Cupos ocupados\" tone=\"warning\" />\n);",
+          "template": [
+            "const Warning = () => (\n  <ProgressBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={85}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Cupos ocupados\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label",
+                "tone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-progressbar--danger": {
+          "id": "atoms-progressbar--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => (\n  <ProgressBar value={98} label=\"Cupos ocupados\" tone=\"danger\" />\n);",
+          "template": [
+            "const Danger = () => (\n  <ProgressBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={98}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Cupos ocupados\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tone",
+              "text": " tone=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label",
+                "tone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-progressbar--empty": {
+          "id": "atoms-progressbar--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <ProgressBar value={0} label=\"Inscripciones\" />;",
+          "template": [
+            "const Empty = () => <ProgressBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Inscripciones\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

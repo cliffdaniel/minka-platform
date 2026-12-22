@@ -1,0 +1,138 @@
+{
+  "components": {
+    "atoms-statusdot": {
+      "id": "atoms-statusdot",
+      "path": "./src/presentation/components/atoms/StatusDot/StatusDot.stories.tsx",
+      "name": "StatusDot",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatusDot",
+        "exportName": "StatusDot",
+        "filePath": "src/presentation/components/atoms/StatusDot/StatusDot.tsx",
+        "props": {
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+              "value": [
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"danger\""
+                },
+                {
+                  "value": "\"info\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/StatusDot/StatusDot.tsx"
+              }
+            ]
+          },
+          "pulse": {
+            "name": "pulse",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/StatusDot/StatusDot.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/StatusDot/StatusDot.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+            "name": "enum",
+            "value": [
+              "neutral",
+              "brand",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\""
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        },
+        "pulse": {
+          "name": "pulse",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

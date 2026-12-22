@@ -1,0 +1,124 @@
+{
+  "components": {
+    "atoms-skeleton": {
+      "id": "atoms-skeleton",
+      "name": "Skeleton",
+      "path": "./src/presentation/components/atoms/Skeleton/Skeleton.stories.tsx",
+      "import": "import { Skeleton } from './Skeleton';",
+      "stories": {
+        "atoms-skeleton--line": {
+          "id": "atoms-skeleton--line",
+          "name": "Line",
+          "snippet": "const Line = () => <Skeleton shape=\"line\" width={240} />;",
+          "template": [
+            "const Line = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"line\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={240}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-skeleton--block": {
+          "id": "atoms-skeleton--block",
+          "name": "Block",
+          "snippet": "const Block = () => <Skeleton shape=\"block\" width={320} height={120} />;",
+          "template": [
+            "const Block = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"block\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={320}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={120}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "width",
+                "height"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-skeleton--circle": {
+          "id": "atoms-skeleton--circle",
+          "name": "Circle",
+          "snippet": "const Circle = () => <Skeleton shape=\"circle\" width={56} />;",
+          "template": [
+            "const Circle = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"circle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={56}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "shape",
+                "width"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-skeleton--card-placeholder": {
+          "id": "atoms-skeleton--card-placeholder",
+          "name": "Card Placeholder",
+          "snippet": "const CardPlaceholder = () => (\n    <div className=\"grid w-full gap-3\" style={{ maxWidth: 320 }}>\n        <Skeleton shape=\"block\" height={120} />\n        <Skeleton width=\"70%\" />\n        <Skeleton width=\"45%\" />\n    </div>\n);",
+          "template": [
+            "const CardPlaceholder = () => (\n    <div className=\"grid w-full gap-3\" style={{ maxWidth: 320 }}>\n        <Skeleton shape=\"block\" height={120} />\n        <Skeleton width=\"70%\" />\n        <Skeleton width=\"45%\" />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,89 @@
+{
+  "components": {
+    "product-phonesignupform": {
+      "id": "product-phonesignupform",
+      "name": "PhoneSignUpForm",
+      "path": "./src/presentation/components/product/account/PhoneSignUpForm/PhoneSignUpForm.stories.tsx",
+      "import": "import { PhoneSignUpForm } from './PhoneSignUpForm';",
+      "stories": {
+        "product-phonesignupform--default": {
+          "id": "product-phonesignupform--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PhoneSignUpForm phone=\"+51 9•• ••• 321\" />;",
+          "template": [
+            "const Default = () => <PhoneSignUpForm",
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone=\"+51 9•• ••• 321\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-phonesignupform--requires-consent": {
+          "id": "product-phonesignupform--requires-consent",
+          "name": "Requires Consent",
+          "snippet": "const RequiresConsent = () => <PhoneSignUpForm phone=\"+51 9•• ••• 321\" />;",
+          "template": [
+            "const RequiresConsent = () => <PhoneSignUpForm",
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone=\"+51 9•• ••• 321\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-phonesignupform--email-in-use": {
+          "id": "product-phonesignupform--email-in-use",
+          "name": "Email In Use",
+          "snippet": "const EmailInUse = () => <PhoneSignUpForm phone=\"+51 9•• ••• 321\" />;",
+          "template": [
+            "const EmailInUse = () => <PhoneSignUpForm",
+            {
+              "kind": "attr",
+              "arg": "phone",
+              "text": " phone=\"+51 9•• ••• 321\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phone"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The email already belongs to another account: it offers to sign in with it or leave it empty."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

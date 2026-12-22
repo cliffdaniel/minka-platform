@@ -1,0 +1,222 @@
+{
+  "components": {
+    "organisms-pageheader": {
+      "id": "organisms-pageheader",
+      "path": "./src/presentation/components/organisms/PageHeader/PageHeader.stories.tsx",
+      "name": "PageHeader",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PageHeader",
+        "exportName": "PageHeader",
+        "filePath": "src/presentation/components/organisms/PageHeader/PageHeader.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "breadcrumbs": {
+            "name": "breadcrumbs",
+            "required": false,
+            "type": {
+              "name": "readonly { label: string; href?: string | undefined; }[]",
+              "element": {
+                "name": "{ label: string; href?: string | undefined; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "To the right of the title: a period picker or the screen's actions.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PageHeaderProps",
+              "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PageHeaderProps",
+                "fileName": "src/presentation/components/organisms/PageHeader/PageHeader.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "breadcrumbs": {
+          "name": "breadcrumbs",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly { label: string; href?: string | undefined; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ label: string; href?: string | undefined; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { label: string; href?: string | undefined; }[]"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "To the right of the title: a period picker or the screen's actions.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

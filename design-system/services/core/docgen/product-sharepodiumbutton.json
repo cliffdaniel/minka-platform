@@ -1,0 +1,116 @@
+{
+  "components": {
+    "product-sharepodiumbutton": {
+      "id": "product-sharepodiumbutton",
+      "path": "./src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.stories.tsx",
+      "name": "SharePodiumButton",
+      "description": "Shares the podium link with the phone's share sheet, or copies it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SharePodiumButton",
+        "exportName": "SharePodiumButton",
+        "filePath": "src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.tsx",
+        "props": {
+          "path": {
+            "name": "path",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Path of the podium link (`/eventos/{id}/podios?…`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharePodiumButtonProps",
+              "fileName": "src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharePodiumButtonProps",
+                "fileName": "src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Title and text of the share sheet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharePodiumButtonProps",
+              "fileName": "src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharePodiumButtonProps",
+                "fileName": "src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.tsx"
+              }
+            ]
+          },
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharePodiumButtonProps",
+              "fileName": "src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharePodiumButtonProps",
+                "fileName": "src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "path": {
+          "name": "path",
+          "description": "Path of the podium link (`/eventos/{id}/podios?…`).",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Title and text of the share sheet.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "text": {
+          "name": "text",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

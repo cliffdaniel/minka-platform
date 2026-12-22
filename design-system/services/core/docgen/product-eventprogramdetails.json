@@ -1,0 +1,89 @@
+{
+  "components": {
+    "product-eventprogramdetails": {
+      "id": "product-eventprogramdetails",
+      "path": "./src/presentation/components/product/dashboard/EventProgramDetails/EventProgramDetails.stories.tsx",
+      "name": "EventProgramDetails",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventProgramDetails",
+        "exportName": "EventProgramDetails",
+        "filePath": "src/presentation/components/product/dashboard/EventProgramDetails/EventProgramDetails.tsx",
+        "props": {
+          "event": {
+            "name": "event",
+            "required": true,
+            "type": {
+              "name": "Event"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventProgramDetailsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventProgramDetails/EventProgramDetails.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventProgramDetailsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventProgramDetails/EventProgramDetails.tsx"
+              }
+            ]
+          },
+          "withEventTiming": {
+            "name": "withEventTiming",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the event's start and end. Turn it off when the card already shows them.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "EventProgramDetailsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventProgramDetails/EventProgramDetails.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventProgramDetailsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventProgramDetails/EventProgramDetails.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "event": {
+          "name": "event",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Event"
+          },
+          "table": {
+            "type": {
+              "summary": "Event"
+            }
+          }
+        },
+        "withEventTiming": {
+          "name": "withEventTiming",
+          "description": "Shows the event's start and end. Turn it off when the card already shows them.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

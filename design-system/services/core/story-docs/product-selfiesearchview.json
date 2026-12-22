@@ -1,0 +1,209 @@
+{
+  "components": {
+    "product-selfiesearchview": {
+      "id": "product-selfiesearchview",
+      "name": "SelfieSearchView",
+      "path": "./src/presentation/components/product/photos/SelfieSearchView/SelfieSearchView.stories.tsx",
+      "import": "import { SelfieSearchView } from './SelfieSearchView';\nimport { galleryAlbum, galleryPhotos, storyPhoto } from '@/src/presentation/fixtures/photos';\nimport { faceSearchMessages } from '@runkay/rules';",
+      "stories": {
+        "product-selfiesearchview--consent": {
+          "id": "product-selfiesearchview--consent",
+          "name": "Consent",
+          "snippet": "const Consent = () => (\n  <SelfieSearchView\n    album={galleryAlbum()}\n    search={() =>\n        Promise.resolve({\n            items: galleryPhotos.slice(0, 3),\n            total: 3,\n            matchToken: 'firma-de-demostracion',\n            expiresAt: '2027-03-15T14:00:00.000Z',\n        })}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Consent = () => (\n  <SelfieSearchView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "search",
+              "text": "\n    search={() =>\n        Promise.resolve({\n            items: galleryPhotos.slice(0, 3),\n            total: 3,\n            matchToken: 'firma-de-demostracion',\n            expiresAt: '2027-03-15T14:00:00.000Z',\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "search",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-selfiesearchview--results": {
+          "id": "product-selfiesearchview--results",
+          "name": "Results",
+          "snippet": "const Results = () => (\n  <SelfieSearchView\n    album={galleryAlbum()}\n    search={() =>\n        Promise.resolve({\n            items: galleryPhotos.slice(0, 3),\n            total: 3,\n            matchToken: 'firma-de-demostracion',\n            expiresAt: '2027-03-15T14:00:00.000Z',\n        })}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Results = () => (\n  <SelfieSearchView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "search",
+              "text": "\n    search={() =>\n        Promise.resolve({\n            items: galleryPhotos.slice(0, 3),\n            total: 3,\n            matchToken: 'firma-de-demostracion',\n            expiresAt: '2027-03-15T14:00:00.000Z',\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "search",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-selfiesearchview--refused": {
+          "id": "product-selfiesearchview--refused",
+          "name": "Refused",
+          "snippet": "const Refused = () => (\n  <SelfieSearchView\n    album={galleryAlbum()}\n    search={() => Promise.resolve({ error: faceSearchMessages.limit })}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Refused = () => (\n  <SelfieSearchView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "search",
+              "text": "\n    search={() => Promise.resolve({ error: faceSearchMessages.limit })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "search",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-selfiesearchview--unavailable": {
+          "id": "product-selfiesearchview--unavailable",
+          "name": "Unavailable",
+          "snippet": "const Unavailable = () => (\n  <SelfieSearchView\n    album={galleryAlbum({\n        selfie: {\n            available: false,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            adultsOnly: false,\n            adultMinAge: 21,\n        },\n    })}\n    search={() =>\n        Promise.resolve({\n            items: galleryPhotos.slice(0, 3),\n            total: 3,\n            matchToken: 'firma-de-demostracion',\n            expiresAt: '2027-03-15T14:00:00.000Z',\n        })}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const Unavailable = () => (\n  <SelfieSearchView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum({\n        selfie: {\n            available: false,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            adultsOnly: false,\n            adultMinAge: 21,\n        },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "search",
+              "text": "\n    search={() =>\n        Promise.resolve({\n            items: galleryPhotos.slice(0, 3),\n            total: 3,\n            matchToken: 'firma-de-demostracion',\n            expiresAt: '2027-03-15T14:00:00.000Z',\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "search",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-selfiesearchview--adults-only": {
+          "id": "product-selfiesearchview--adults-only",
+          "name": "Adults Only",
+          "snippet": "const AdultsOnly = () => (\n  <SelfieSearchView\n    album={galleryAlbum({\n        selfie: {\n            available: true,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            adultsOnly: true,\n            adultMinAge: 21,\n        },\n    })}\n    search={() => Promise.resolve({ error: faceSearchMessages.adultsOnly })}\n    photoUrl={() => storyPhoto}\n  />\n);",
+          "template": [
+            "const AdultsOnly = () => (\n  <SelfieSearchView",
+            {
+              "kind": "attr",
+              "arg": "album",
+              "text": "\n    album={galleryAlbum({\n        selfie: {\n            available: true,\n            deleteAt: '2027-06-08T12:00:00.000Z',\n            retentionDays: 90,\n            adultsOnly: true,\n            adultMinAge: 21,\n        },\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "search",
+              "text": "\n    search={() => Promise.resolve({ error: faceSearchMessages.adultsOnly })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "photoUrl",
+              "text": "\n    photoUrl={() => storyPhoto}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "album",
+                "search",
+                "photoUrl"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An event with a kids race: the notice says the search is adults only, and a selfie that does not look adult is refused."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

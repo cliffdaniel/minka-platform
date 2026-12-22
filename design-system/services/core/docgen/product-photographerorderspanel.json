@@ -1,0 +1,85 @@
+{
+  "components": {
+    "product-photographerorderspanel": {
+      "id": "product-photographerorderspanel",
+      "path": "./src/presentation/components/product/photos/PhotographerOrdersPanel/PhotographerOrdersPanel.stories.tsx",
+      "name": "PhotographerOrdersPanel",
+      "description": "Orders of the photographer's albums: first the ones waiting for them to confirm the Yape payment,\nwith the same screenshot review the organizers use (large security code, confirm or reject with a\nreason, one at a time). Only the buyer's name is shown.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotographerOrdersPanel",
+        "exportName": "PhotographerOrdersPanel",
+        "filePath": "src/presentation/components/product/photos/PhotographerOrdersPanel/PhotographerOrdersPanel.tsx",
+        "props": {
+          "list": {
+            "name": "list",
+            "required": true,
+            "type": {
+              "name": "PhotographerPhotoOrderList"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotographerOrdersPanelProps",
+              "fileName": "src/presentation/components/product/photos/PhotographerOrdersPanel/PhotographerOrdersPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotographerOrdersPanelProps",
+                "fileName": "src/presentation/components/product/photos/PhotographerOrdersPanel/PhotographerOrdersPanel.tsx"
+              }
+            ]
+          },
+          "proofSrc": {
+            "name": "proofSrc",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Catalog only: the screenshots' image without going through the web app.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotographerOrdersPanelProps",
+              "fileName": "src/presentation/components/product/photos/PhotographerOrdersPanel/PhotographerOrdersPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotographerOrdersPanelProps",
+                "fileName": "src/presentation/components/product/photos/PhotographerOrdersPanel/PhotographerOrdersPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "list": {
+          "name": "list",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotographerPhotoOrderList"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotographerPhotoOrderList"
+            }
+          }
+        },
+        "proofSrc": {
+          "name": "proofSrc",
+          "description": "Catalog only: the screenshots' image without going through the web app.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

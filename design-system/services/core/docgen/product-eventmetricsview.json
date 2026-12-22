@@ -1,0 +1,86 @@
+{
+  "components": {
+    "product-eventmetricsview": {
+      "id": "product-eventmetricsview",
+      "path": "./src/presentation/components/product/dashboard/EventMetricsView/EventMetricsView.stories.tsx",
+      "name": "EventMetricsView",
+      "description": "An event's summary for its organizer: figures by status and income, capacity by modality,\nregistrations per day and the most chosen modalities. Figures only: the people's data is in\n«Inscritos».",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventMetricsView",
+        "exportName": "EventMetricsView",
+        "filePath": "src/presentation/components/product/dashboard/EventMetricsView/EventMetricsView.tsx",
+        "props": {
+          "metrics": {
+            "name": "metrics",
+            "required": true,
+            "type": {
+              "name": "EventMetrics"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventMetricsViewProps",
+              "fileName": "src/presentation/components/product/dashboard/EventMetricsView/EventMetricsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventMetricsViewProps",
+                "fileName": "src/presentation/components/product/dashboard/EventMetricsView/EventMetricsView.tsx"
+              }
+            ]
+          },
+          "kits": {
+            "name": "kits",
+            "required": false,
+            "type": {
+              "name": "{ delivered: number; confirmed: number; }"
+            },
+            "description": "«Kits entregados X de Y», when the kits load.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventMetricsViewProps",
+              "fileName": "src/presentation/components/product/dashboard/EventMetricsView/EventMetricsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventMetricsViewProps",
+                "fileName": "src/presentation/components/product/dashboard/EventMetricsView/EventMetricsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "metrics": {
+          "name": "metrics",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "EventMetrics"
+          },
+          "table": {
+            "type": {
+              "summary": "EventMetrics"
+            }
+          }
+        },
+        "kits": {
+          "name": "kits",
+          "description": "«Kits entregados X de Y», when the kits load.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ delivered: number; confirmed: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ delivered: number; confirmed: number; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

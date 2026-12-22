@@ -1,0 +1,215 @@
+{
+  "components": {
+    "atoms-textarea": {
+      "id": "atoms-textarea",
+      "name": "Textarea",
+      "path": "./src/presentation/components/atoms/Textarea/Textarea.stories.tsx",
+      "import": "import { Textarea } from './Textarea';",
+      "stories": {
+        "atoms-textarea--default": {
+          "id": "atoms-textarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Textarea\n    aria-label=\"Descripción\"\n    placeholder=\"Cuenta de qué trata el evento\"\n    rows={4}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Descripción\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Cuenta de qué trata el evento\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "placeholder",
+                "rows"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-textarea--with-counter": {
+          "id": "atoms-textarea--with-counter",
+          "name": "With Counter",
+          "snippet": "const WithCounter = () => (\n  <Textarea\n    aria-label=\"Descripción\"\n    maxLength={200}\n    showCount\n    defaultValue=\"Salida desde el Parque Selva Alegre.\"\n  />\n);",
+          "template": [
+            "const WithCounter = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Descripción\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLength",
+              "text": "\n    maxLength={200}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCount",
+              "text": "\n    showCount",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"Salida desde el Parque Selva Alegre.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "maxLength",
+                "showCount",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-textarea--invalid": {
+          "id": "atoms-textarea--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <Textarea aria-label=\"Descripción\" invalid defaultValue=\"\" />\n);",
+          "template": [
+            "const Invalid = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Descripción\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": " invalid",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "invalid",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-textarea--disabled": {
+          "id": "atoms-textarea--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Textarea aria-label=\"Descripción\" disabled defaultValue=\"No editable\" />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Descripción\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"No editable\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-textarea--typing": {
+          "id": "atoms-textarea--typing",
+          "name": "Typing",
+          "snippet": "const Typing = () => (\n  <Textarea aria-label=\"Descripción\" maxLength={50} showCount />\n);",
+          "template": [
+            "const Typing = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Descripción\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxLength",
+              "text": " maxLength={50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCount",
+              "text": " showCount",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "maxLength",
+                "showCount"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

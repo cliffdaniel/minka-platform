@@ -1,0 +1,69 @@
+{
+  "components": {
+    "atoms-eventstatusbadge": {
+      "id": "atoms-eventstatusbadge",
+      "path": "./src/presentation/components/atoms/EventStatusBadge/EventStatusBadge.stories.tsx",
+      "name": "EventStatusBadge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventStatusBadge",
+        "exportName": "EventStatusBadge",
+        "filePath": "src/presentation/components/atoms/EventStatusBadge/EventStatusBadge.tsx",
+        "props": {
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"cancelled\" | \"completed\" | \"draft\" | \"published\"",
+              "value": [
+                {
+                  "value": "\"cancelled\""
+                },
+                {
+                  "value": "\"completed\""
+                },
+                {
+                  "value": "\"draft\""
+                },
+                {
+                  "value": "\"published\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/EventStatusBadge/EventStatusBadge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"cancelled\" | \"completed\" | \"draft\" | \"published\"",
+            "name": "enum",
+            "value": [
+              "cancelled",
+              "completed",
+              "draft",
+              "published"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"cancelled\" | \"completed\" | \"draft\" | \"published\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

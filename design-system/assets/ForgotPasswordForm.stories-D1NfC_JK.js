@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{n as t,t as n}from"./runtime-B1GINMZG.js";import{t as r}from"./jsx-runtime-mpJRzLmx.js";import{t as i}from"./Panel-DALVJ1Od.js";import{t as a}from"./Panel-DU80WgyL.js";import{r as o,t as s}from"./ForgotPasswordForm-DrihJHZ_.js";var c,l,u,d,f,p,m,h;function g(){return(g=e((()=>{n(),c=r(),a(),o(),t(),{expect:l,userEvent:u,within:d}=__STORYBOOK_MODULE_TEST__,f={title:`Product/ForgotPasswordForm`,component:s,tags:[`autodocs`],decorators:[e=>(0,c.jsx)(`div`,{style:{maxWidth:448},children:(0,c.jsx)(i,{title:`¿Olvidaste tu contraseña?`,children:(0,c.jsx)(e,{})})})],parameters:{nextjs:{appDirectory:!0}}},p={},m={play:async({canvasElement:e})=>{let t=d(e);await u.type(t.getByLabelText(`Correo electrónico`),`ana@example.test`),await u.click(t.getByRole(`button`,{name:`Enviar enlace`})),await l(await t.findByText(/Si hay una cuenta con ese correo/)).toBeVisible(),await l(t.queryByLabelText(`Correo electrónico`)).not.toBeInTheDocument()}},h=[`Default`,`Sent`],p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+
+        await userEvent.type(canvas.getByLabelText('Correo electrónico'), 'ana@example.test');
+        await userEvent.click(canvas.getByRole('button', { name: 'Enviar enlace' }));
+        await expect(await canvas.findByText(/Si hay una cuenta con ese correo/)).toBeVisible();
+        await expect(canvas.queryByLabelText('Correo electrónico')).not.toBeInTheDocument();
+    },
+}`,...m.parameters?.docs?.source}}}})))()}g();export{p as Default,m as Sent,h as __namedExportsOrder,f as default};

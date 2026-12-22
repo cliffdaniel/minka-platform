@@ -1,0 +1,231 @@
+{
+  "components": {
+    "product-legaldocumentview": {
+      "id": "product-legaldocumentview",
+      "path": "./src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.stories.tsx",
+      "name": "LegalDocumentView",
+      "description": "The page of a legal text (`/terminos`, `/privacidad`): the draft notice, the version, the table\nof contents and the sections. Until a lawyer reviews it, the notice stays visible at the top.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LegalDocumentView",
+        "exportName": "LegalDocumentView",
+        "filePath": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegalDocumentViewProps",
+              "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegalDocumentViewProps",
+                "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+              }
+            ]
+          },
+          "lead": {
+            "name": "lead",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegalDocumentViewProps",
+              "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegalDocumentViewProps",
+                "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+              }
+            ]
+          },
+          "sections": {
+            "name": "sections",
+            "required": true,
+            "type": {
+              "name": "readonly LegalSection[]",
+              "element": {
+                "name": "LegalSection"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegalDocumentViewProps",
+              "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegalDocumentViewProps",
+                "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LegalDocumentViewProps",
+              "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegalDocumentViewProps",
+                "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+              }
+            ]
+          },
+          "version": {
+            "name": "version",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The text's version; by default, the one of the terms and the privacy policy.",
+            "defaultValue": {
+              "value": "\"2026-12-20\""
+            },
+            "parent": {
+              "name": "LegalDocumentViewProps",
+              "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegalDocumentViewProps",
+                "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+              }
+            ]
+          },
+          "year": {
+            "name": "year",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LegalDocumentViewProps",
+              "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LegalDocumentViewProps",
+                "fileName": "src/presentation/components/product/legal/LegalDocumentView/LegalDocumentView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "lead": {
+          "name": "lead",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sections": {
+          "name": "sections",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly LegalSection[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "LegalSection"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly LegalSection[]"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "version": {
+          "name": "version",
+          "description": "The text's version; by default, the one of the terms and the privacy policy.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"2026-12-20\""
+            }
+          }
+        },
+        "year": {
+          "name": "year",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

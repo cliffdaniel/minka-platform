@@ -1,0 +1,124 @@
+{
+  "components": {
+    "product-orderreviewpanel": {
+      "id": "product-orderreviewpanel",
+      "path": "./src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.stories.tsx",
+      "name": "OrderReviewPanel",
+      "description": "The event's orders, grouped: screenshots to review first, each with what was read from it, to\nconfirm or reject with a reason one at a time (there is no «confirmar todo»).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OrderReviewPanel",
+        "exportName": "OrderReviewPanel",
+        "filePath": "src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrderReviewPanelProps",
+              "fileName": "src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrderReviewPanelProps",
+                "fileName": "src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.tsx"
+              }
+            ]
+          },
+          "orders": {
+            "name": "orders",
+            "required": true,
+            "type": {
+              "name": "readonly RegistrationOrder[]",
+              "element": {
+                "name": "RegistrationOrder"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrderReviewPanelProps",
+              "fileName": "src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrderReviewPanelProps",
+                "fileName": "src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.tsx"
+              }
+            ]
+          },
+          "proofSrc": {
+            "name": "proofSrc",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Catalog only: the image for the screenshots, bypassing the web.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrderReviewPanelProps",
+              "fileName": "src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrderReviewPanelProps",
+                "fileName": "src/presentation/components/product/athletes/OrderReviewPanel/OrderReviewPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "orders": {
+          "name": "orders",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly RegistrationOrder[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "RegistrationOrder"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly RegistrationOrder[]"
+            }
+          }
+        },
+        "proofSrc": {
+          "name": "proofSrc",
+          "description": "Catalog only: the image for the screenshots, bypassing the web.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "components": {
+    "product-userstable": {
+      "id": "product-userstable",
+      "path": "./src/presentation/components/product/dashboard/UsersTable/UsersTable.stories.tsx",
+      "name": "UsersTable",
+      "description": "The super administrator's list of accounts, with organizer and photographer creation in a\ndialog, resending the invitation to whoever has not activated their account yet and the option\nto deactivate or reactivate those accounts.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UsersTable",
+        "exportName": "UsersTable",
+        "filePath": "src/presentation/components/product/dashboard/UsersTable/UsersTable.tsx",
+        "props": {
+          "users": {
+            "name": "users",
+            "required": true,
+            "type": {
+              "name": "readonly User[]",
+              "element": {
+                "name": "User"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/dashboard/UsersTable/UsersTable.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/dashboard/UsersTable/UsersTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "users": {
+          "name": "users",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly User[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "User"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly User[]"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

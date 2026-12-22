@@ -1,0 +1,131 @@
+{
+  "components": {
+    "atoms-radio": {
+      "id": "atoms-radio",
+      "name": "Radio",
+      "path": "./src/presentation/components/atoms/Radio/Radio.stories.tsx",
+      "import": "import { Radio } from './Radio';",
+      "stories": {
+        "atoms-radio--default": {
+          "id": "atoms-radio--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Radio label=\"Distancia 10K\" name=\"distance\" />;",
+          "template": [
+            "const Default = () => <Radio",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Distancia 10K\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"distance\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "name"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-radio--checked": {
+          "id": "atoms-radio--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => (\n  <Radio label=\"Distancia 21K\" name=\"distance\" defaultChecked />\n);",
+          "template": [
+            "const Checked = () => (\n  <Radio",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Distancia 21K\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"distance\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "name",
+                "defaultChecked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-radio--disabled": {
+          "id": "atoms-radio--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Radio label=\"Agotado\" name=\"distance\" disabled />;",
+          "template": [
+            "const Disabled = () => <Radio",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Agotado\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"distance\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "name",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-radio--group": {
+          "id": "atoms-radio--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n    <fieldset className=\"grid gap-2\" style={{ border: 0, padding: 0 }}>\n        <legend className=\"ds-label\">Distancia</legend>\n        <Radio name=\"group\" label=\"5K\" defaultChecked />\n        <Radio name=\"group\" label=\"10K\" />\n        <Radio name=\"group\" label=\"21K\" />\n    </fieldset>\n);",
+          "template": [
+            "const Group = () => (\n    <fieldset className=\"grid gap-2\" style={{ border: 0, padding: 0 }}>\n        <legend className=\"ds-label\">Distancia</legend>\n        <Radio name=\"group\" label=\"5K\" defaultChecked />\n        <Radio name=\"group\" label=\"10K\" />\n        <Radio name=\"group\" label=\"21K\" />\n    </fieldset>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

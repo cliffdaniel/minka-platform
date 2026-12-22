@@ -1,0 +1,39 @@
+{
+  "components": {
+    "molecules-buttongroup": {
+      "id": "molecules-buttongroup",
+      "name": "ButtonGroup",
+      "path": "./src/presentation/components/molecules/ButtonGroup/ButtonGroup.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { ButtonGroup } from './ButtonGroup';",
+      "stories": {
+        "molecules-buttongroup--default": {
+          "id": "molecules-buttongroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ButtonGroup label=\"Vista\">\n    <Button label=\"Día\" variant=\"outline\" size=\"sm\" />\n    <Button label=\"Semana\" variant=\"outline\" size=\"sm\" />\n    <Button label=\"Mes\" size=\"sm\" />\n</ButtonGroup>;",
+          "template": [
+            "const Default = () => <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Vista\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Button label=\"Día\" variant=\"outline\" size=\"sm\" />\n    <Button label=\"Semana\" variant=\"outline\" size=\"sm\" />\n    <Button label=\"Mes\" size=\"sm\" />\n</ButtonGroup>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

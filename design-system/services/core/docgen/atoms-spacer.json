@@ -1,0 +1,141 @@
+{
+  "components": {
+    "atoms-spacer": {
+      "id": "atoms-spacer",
+      "path": "./src/presentation/components/atoms/Spacer/Spacer.stories.tsx",
+      "name": "Spacer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Spacer",
+        "exportName": "Spacer",
+        "filePath": "src/presentation/components/atoms/Spacer/Spacer.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "10"
+                },
+                {
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "4"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/Spacer/Spacer.tsx"
+              }
+            ]
+          },
+          "axis": {
+            "name": "axis",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'vertical'"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/Spacer/Spacer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12"
+            },
+            "defaultValue": {
+              "summary": "4"
+            }
+          }
+        },
+        "axis": {
+          "name": "axis",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "'vertical'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

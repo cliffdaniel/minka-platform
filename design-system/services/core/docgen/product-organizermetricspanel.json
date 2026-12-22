@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-organizermetricspanel": {
+      "id": "product-organizermetricspanel",
+      "path": "./src/presentation/components/product/dashboard/OrganizerMetricsPanel/OrganizerMetricsPanel.stories.tsx",
+      "name": "OrganizerMetricsPanel",
+      "description": "The organizer's registrations and income on the home page: the month and the total, what is\npending confirmation with a shortcut to the registrants, their next events with the capacity used\nand the reports.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OrganizerMetricsPanel",
+        "exportName": "OrganizerMetricsPanel",
+        "filePath": "src/presentation/components/product/dashboard/OrganizerMetricsPanel/OrganizerMetricsPanel.tsx",
+        "props": {
+          "metrics": {
+            "name": "metrics",
+            "required": true,
+            "type": {
+              "name": "OrganizerMetrics"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerMetricsPanel/OrganizerMetricsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "metrics": {
+          "name": "metrics",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "OrganizerMetrics"
+          },
+          "table": {
+            "type": {
+              "summary": "OrganizerMetrics"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "components": {
+    "product-brandselectfield": {
+      "id": "product-brandselectfield",
+      "path": "./src/presentation/components/product/brands/BrandSelectField/BrandSelectField.stories.tsx",
+      "name": "BrandSelectField",
+      "description": "The brand of an event or a circuit: one of its organizer's brands, or none.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BrandSelectField",
+        "exportName": "BrandSelectField",
+        "filePath": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandSelectFieldProps",
+              "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandSelectFieldProps",
+                "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+              }
+            ]
+          },
+          "brands": {
+            "name": "brands",
+            "required": true,
+            "type": {
+              "name": "readonly BrandOption[]",
+              "element": {
+                "name": "BrandOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandSelectFieldProps",
+              "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandSelectFieldProps",
+                "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "The brand: `null` for none. Without `onChange` it is the starting value, and `undefined` (a new\nform) starts with the only visible brand, if there is one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandSelectFieldProps",
+              "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandSelectFieldProps",
+                "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+              }
+            ]
+          },
+          "what": {
+            "name": "what",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"event\" | \"circuit\"",
+              "value": [
+                {
+                  "value": "\"event\""
+                },
+                {
+                  "value": "\"circuit\""
+                }
+              ]
+            },
+            "description": "What carries the brand, for the help text («El evento…», «El circuito…»).",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandSelectFieldProps",
+              "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandSelectFieldProps",
+                "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandSelectFieldProps",
+              "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandSelectFieldProps",
+                "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(brandId: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandSelectFieldProps",
+              "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandSelectFieldProps",
+                "fileName": "src/presentation/components/product/brands/BrandSelectField/BrandSelectField.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "brands": {
+          "name": "brands",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly BrandOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BrandOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly BrandOption[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The brand: `null` for none. Without `onChange` it is the starting value, and `undefined` (a new\nform) starts with the only visible brand, if there is one.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "what": {
+          "name": "what",
+          "description": "What carries the brand, for the help text («El evento…», «El circuito…»).",
+          "type": {
+            "required": true,
+            "raw": "\"event\" | \"circuit\"",
+            "name": "enum",
+            "value": [
+              "event",
+              "circuit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"event\" | \"circuit\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(brandId: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(brandId: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

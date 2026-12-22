@@ -1,0 +1,207 @@
+{
+  "components": {
+    "atoms-stack": {
+      "id": "atoms-stack",
+      "path": "./src/presentation/components/atoms/Stack/Stack.stories.tsx",
+      "name": "Stack",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stack",
+        "exportName": "Stack",
+        "filePath": "src/presentation/components/atoms/Stack/Stack.tsx",
+        "props": {
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "10"
+                },
+                {
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "FlowProps",
+              "fileName": "src/presentation/components/shared/layout-props.ts"
+            },
+            "declarations": [
+              {
+                "name": "FlowProps",
+                "fileName": "src/presentation/components/shared/layout-props.ts"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'stretch'"
+            },
+            "parent": {
+              "name": "FlowProps",
+              "fileName": "src/presentation/components/shared/layout-props.ts"
+            },
+            "declarations": [
+              {
+                "name": "FlowProps",
+                "fileName": "src/presentation/components/shared/layout-props.ts"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlowProps",
+              "fileName": "src/presentation/components/shared/layout-props.ts"
+            },
+            "declarations": [
+              {
+                "name": "FlowProps",
+                "fileName": "src/presentation/components/shared/layout-props.ts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "gap": {
+          "name": "gap",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\""
+            },
+            "defaultValue": {
+              "summary": "'stretch'"
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

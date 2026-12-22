@@ -1,0 +1,250 @@
+{
+  "components": {
+    "product-providercostspanel": {
+      "id": "product-providercostspanel",
+      "name": "ProviderCostsPanel",
+      "path": "./src/presentation/components/product/dashboard/ProviderCostsPanel/ProviderCostsPanel.stories.tsx",
+      "import": "import { ProviderCostsPanel } from './ProviderCostsPanel';",
+      "stories": {
+        "product-providercostspanel--default": {
+          "id": "product-providercostspanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ProviderCostsPanel\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ProviderCostsPanel",
+            {
+              "kind": "attr",
+              "arg": "phoneCodes",
+              "text": "\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "faceImages",
+              "text": "\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "whatsappNotices",
+              "text": "\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneCodes",
+                "faceImages",
+                "whatsappNotices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-providercostspanel--notices-pending-and-failed": {
+          "id": "product-providercostspanel--notices-pending-and-failed",
+          "name": "Notices Pending And Failed",
+          "snippet": "const NoticesPendingAndFailed = () => (\n  <ProviderCostsPanel\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 3,\n        failed: 1,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}\n  />\n);",
+          "template": [
+            "const NoticesPendingAndFailed = () => (\n  <ProviderCostsPanel",
+            {
+              "kind": "attr",
+              "arg": "phoneCodes",
+              "text": "\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "faceImages",
+              "text": "\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "whatsappNotices",
+              "text": "\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 3,\n        failed: 1,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneCodes",
+                "faceImages",
+                "whatsappNotices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Pending or failed notices: counted only when there are any."
+        },
+        "product-providercostspanel--notice-limit-reached": {
+          "id": "product-providercostspanel--notice-limit-reached",
+          "name": "Notice Limit Reached",
+          "snippet": "const NoticeLimitReached = () => (\n  <ProviderCostsPanel\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 200,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 20,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}\n  />\n);",
+          "template": [
+            "const NoticeLimitReached = () => (\n  <ProviderCostsPanel",
+            {
+              "kind": "attr",
+              "arg": "phoneCodes",
+              "text": "\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "faceImages",
+              "text": "\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "whatsappNotices",
+              "text": "\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 200,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 20,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneCodes",
+                "faceImages",
+                "whatsappNotices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The notices reached today's limit."
+        },
+        "product-providercostspanel--face-limit-reached": {
+          "id": "product-providercostspanel--face-limit-reached",
+          "name": "Face Limit Reached",
+          "snippet": "const FaceLimitReached = () => (\n  <ProviderCostsPanel\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}\n    faceImages={{\n        month: '2026-12',\n        images: 5000,\n        pendingImages: 0,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 5,\n    }}\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}\n  />\n);",
+          "template": [
+            "const FaceLimitReached = () => (\n  <ProviderCostsPanel",
+            {
+              "kind": "attr",
+              "arg": "phoneCodes",
+              "text": "\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "faceImages",
+              "text": "\n    faceImages={{\n        month: '2026-12',\n        images: 5000,\n        pendingImages: 0,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 5,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "whatsappNotices",
+              "text": "\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneCodes",
+                "faceImages",
+                "whatsappNotices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Selfie search reached the monthly limit: it pauses until the next month."
+        },
+        "product-providercostspanel--not-loaded": {
+          "id": "product-providercostspanel--not-loaded",
+          "name": "Not Loaded",
+          "snippet": "const NotLoaded = () => (\n  <ProviderCostsPanel\n    phoneCodes={null}\n    faceImages={null}\n    whatsappNotices={null}\n  />\n);",
+          "template": [
+            "const NotLoaded = () => (\n  <ProviderCostsPanel",
+            {
+              "kind": "attr",
+              "arg": "phoneCodes",
+              "text": "\n    phoneCodes={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "faceImages",
+              "text": "\n    faceImages={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "whatsappNotices",
+              "text": "\n    whatsappNotices={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneCodes",
+                "faceImages",
+                "whatsappNotices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-providercostspanel--mobile": {
+          "id": "product-providercostspanel--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <ProviderCostsPanel\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <ProviderCostsPanel",
+            {
+              "kind": "attr",
+              "arg": "phoneCodes",
+              "text": "\n    phoneCodes={{\n        month: '2026-12',\n        sent: 123,\n        today: 8,\n        dailyLimit: 300,\n        costPerCode: 0.1,\n        estimatedCost: 12.3,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "faceImages",
+              "text": "\n    faceImages={{\n        month: '2026-12',\n        images: 1234,\n        pendingImages: 320,\n        monthlyLimit: 5000,\n        costPerImage: 0.001,\n        estimatedCost: 1.23,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "whatsappNotices",
+              "text": "\n    whatsappNotices={{\n        day: '2026-12-17',\n        sent: 42,\n        limit: 200,\n        pending: 0,\n        failed: 0,\n        skipped: 3,\n        costPerNoticePen: 0.1,\n        estimatedCostPen: 4.2,\n        byKind: {\n            registration_received: 20,\n            payment_confirmed: 12,\n            payment_rejected: 1,\n            documents_pending: 4,\n            event_reminder: 5,\n            photos_ready: 0,\n        },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneCodes",
+                "faceImages",
+                "whatsappNotices"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

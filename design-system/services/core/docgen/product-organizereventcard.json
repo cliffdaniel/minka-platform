@@ -1,0 +1,475 @@
+{
+  "components": {
+    "product-organizereventcard": {
+      "id": "product-organizereventcard",
+      "path": "./src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.stories.tsx",
+      "name": "OrganizerEventCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OrganizerEventCard",
+        "exportName": "OrganizerEventCard",
+        "filePath": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "discipline": {
+            "name": "discipline",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+              "value": [
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"triathlon\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "startsAt": {
+            "name": "startsAt",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "city": {
+            "name": "city",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "location": {
+            "name": "location",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "endsAt": {
+            "name": "endsAt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "finishLocation": {
+            "name": "finishLocation",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"cancelled\" | \"completed\" | \"draft\" | \"published\"",
+              "value": [
+                {
+                  "value": "\"cancelled\""
+                },
+                {
+                  "value": "\"completed\""
+                },
+                {
+                  "value": "\"draft\""
+                },
+                {
+                  "value": "\"published\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "modalities": {
+            "name": "modalities",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "organizer": {
+            "name": "organizer",
+            "required": false,
+            "type": {
+              "name": "{ name: string; href: string; logoUrl?: string | undefined; }"
+            },
+            "description": "Who organizes it; links to their public page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "OrganizerEventCardProps",
+              "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OrganizerEventCardProps",
+                "fileName": "src/presentation/components/product/dashboard/OrganizerEventCard/OrganizerEventCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "discipline": {
+          "name": "discipline",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\"",
+            "name": "enum",
+            "value": [
+              "athletics",
+              "cycling",
+              "duathlon",
+              "fitness",
+              "other",
+              "running",
+              "swimming",
+              "trail",
+              "triathlon"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"athletics\" | \"cycling\" | \"duathlon\" | \"fitness\" | \"other\" | \"running\" | \"swimming\" | \"trail\" | \"triathlon\""
+            }
+          }
+        },
+        "startsAt": {
+          "name": "startsAt",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "city": {
+          "name": "city",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "location": {
+          "name": "location",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "endsAt": {
+          "name": "endsAt",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "finishLocation": {
+          "name": "finishLocation",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"cancelled\" | \"completed\" | \"draft\" | \"published\"",
+            "name": "enum",
+            "value": [
+              "cancelled",
+              "completed",
+              "draft",
+              "published"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"cancelled\" | \"completed\" | \"draft\" | \"published\""
+            }
+          }
+        },
+        "modalities": {
+          "name": "modalities",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "organizer": {
+          "name": "organizer",
+          "description": "Who organizes it; links to their public page.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ name: string; href: string; logoUrl?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ name: string; href: string; logoUrl?: string | undefined; }"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

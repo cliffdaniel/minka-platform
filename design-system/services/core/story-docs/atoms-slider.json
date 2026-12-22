@@ -1,0 +1,197 @@
+{
+  "components": {
+    "atoms-slider": {
+      "id": "atoms-slider",
+      "name": "Slider",
+      "path": "./src/presentation/components/atoms/Slider/Slider.stories.tsx",
+      "import": "import { Slider } from './Slider';",
+      "stories": {
+        "atoms-slider--default": {
+          "id": "atoms-slider--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Slider aria-label=\"Distancia\" min={0} max={42} defaultValue={10} />\n);",
+          "template": [
+            "const Default = () => (\n  <Slider",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Distancia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={42}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "min",
+                "max",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-slider--stepped": {
+          "id": "atoms-slider--stepped",
+          "name": "Stepped",
+          "snippet": "const Stepped = () => (\n  <Slider aria-label=\"Cupos\" min={0} max={100} step={10} defaultValue={50} />\n);",
+          "template": [
+            "const Stepped = () => (\n  <Slider",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Cupos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": " step={10}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={50}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "min",
+                "max",
+                "step",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-slider--disabled": {
+          "id": "atoms-slider--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Slider aria-label=\"Distancia\" disabled defaultValue={20} />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Slider",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Distancia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={20}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-slider--change": {
+          "id": "atoms-slider--change",
+          "name": "Change",
+          "snippet": "const Change = () => (\n  <Slider aria-label=\"Distancia\" min={0} max={42} defaultValue={10} />\n);",
+          "template": [
+            "const Change = () => (\n  <Slider",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Distancia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={42}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "min",
+                "max",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,89 @@
+{
+  "components": {
+    "product-accepttermsform": {
+      "id": "product-accepttermsform",
+      "path": "./src/presentation/components/product/legal/AcceptTermsForm/AcceptTermsForm.stories.tsx",
+      "name": "AcceptTermsForm",
+      "description": "Before entering the panel, an account that has not accepted the current version of the terms and\nthe privacy policy (created with a social network, or under an earlier version) accepts them\nhere.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AcceptTermsForm",
+        "exportName": "AcceptTermsForm",
+        "filePath": "src/presentation/components/product/legal/AcceptTermsForm/AcceptTermsForm.tsx",
+        "props": {
+          "returnTo": {
+            "name": "returnTo",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Where to return after accepting (a site path); without it, the panel.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AcceptTermsFormProps",
+              "fileName": "src/presentation/components/product/legal/AcceptTermsForm/AcceptTermsForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AcceptTermsFormProps",
+                "fileName": "src/presentation/components/product/legal/AcceptTermsForm/AcceptTermsForm.tsx"
+              }
+            ]
+          },
+          "renewal": {
+            "name": "renewal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "`true` if the account had already accepted an earlier version.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AcceptTermsFormProps",
+              "fileName": "src/presentation/components/product/legal/AcceptTermsForm/AcceptTermsForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AcceptTermsFormProps",
+                "fileName": "src/presentation/components/product/legal/AcceptTermsForm/AcceptTermsForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "returnTo": {
+          "name": "returnTo",
+          "description": "Where to return after accepting (a site path); without it, the panel.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "renewal": {
+          "name": "renewal",
+          "description": "`true` if the account had already accepted an earlier version.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

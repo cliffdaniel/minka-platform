@@ -1,0 +1,88 @@
+{
+  "components": {
+    "atoms-rolebadge": {
+      "id": "atoms-rolebadge",
+      "name": "RoleBadge",
+      "path": "./src/presentation/components/atoms/RoleBadge/RoleBadge.stories.tsx",
+      "import": "import { RoleBadge } from './RoleBadge';",
+      "stories": {
+        "atoms-rolebadge--super-admin": {
+          "id": "atoms-rolebadge--super-admin",
+          "name": "Super Admin",
+          "snippet": "const SuperAdmin = () => <RoleBadge role=\"super_admin\" />;",
+          "template": [
+            "const SuperAdmin = () => <RoleBadge",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"super_admin\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-rolebadge--organizer": {
+          "id": "atoms-rolebadge--organizer",
+          "name": "Organizer",
+          "snippet": "const Organizer = () => <RoleBadge role=\"organizer\" />;",
+          "template": [
+            "const Organizer = () => <RoleBadge",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"organizer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-rolebadge--athlete": {
+          "id": "atoms-rolebadge--athlete",
+          "name": "Athlete",
+          "snippet": "const Athlete = () => <RoleBadge role=\"athlete\" />;",
+          "template": [
+            "const Athlete = () => <RoleBadge",
+            {
+              "kind": "attr",
+              "arg": "role",
+              "text": " role=\"athlete\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "role"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

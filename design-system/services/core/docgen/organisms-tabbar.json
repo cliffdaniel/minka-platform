@@ -1,0 +1,199 @@
+{
+  "components": {
+    "organisms-tabbar": {
+      "id": "organisms-tabbar",
+      "path": "./src/presentation/components/organisms/TabBar/TabBar.stories.tsx",
+      "name": "TabBar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TabBar",
+        "exportName": "TabBar",
+        "filePath": "src/presentation/components/organisms/TabBar/TabBar.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Destinos'"
+            },
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly TabBarItem[]",
+              "element": {
+                "name": "TabBarItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "TabBarProps",
+              "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabBarProps",
+                "fileName": "src/presentation/components/organisms/TabBar/TabBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Destinos'"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly TabBarItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TabBarItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly TabBarItem[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

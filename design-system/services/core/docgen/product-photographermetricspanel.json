@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-photographermetricspanel": {
+      "id": "product-photographermetricspanel",
+      "path": "./src/presentation/components/product/photos/PhotographerMetricsPanel/PhotographerMetricsPanel.stories.tsx",
+      "name": "PhotographerMetricsPanel",
+      "description": "The photographer's panel on the home screen: photos, views and searches of their albums (counts\nonly: never who searched or which bib), paid orders, what they earned and their unpaid balance.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotographerMetricsPanel",
+        "exportName": "PhotographerMetricsPanel",
+        "filePath": "src/presentation/components/product/photos/PhotographerMetricsPanel/PhotographerMetricsPanel.tsx",
+        "props": {
+          "panel": {
+            "name": "panel",
+            "required": true,
+            "type": {
+              "name": "PhotographerPanel"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/PhotographerMetricsPanel/PhotographerMetricsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "panel": {
+          "name": "panel",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotographerPanel"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotographerPanel"
+            }
+          }
+        }
+      }
+    }
+  }
+}

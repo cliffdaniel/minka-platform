@@ -1,0 +1,66 @@
+{
+  "components": {
+    "atoms-tab": {
+      "id": "atoms-tab",
+      "path": "./src/presentation/components/atoms/Tab/Tab.stories.tsx",
+      "name": "Tab",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tab",
+        "exportName": "Tab",
+        "filePath": "src/presentation/components/atoms/Tab/Tab.tsx",
+        "props": {
+          "selected": {
+            "name": "selected",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/atoms/Tab/Tab.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ButtonHTMLAttributes"
+            ],
+            "count": 288
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "selected": {
+          "name": "selected",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

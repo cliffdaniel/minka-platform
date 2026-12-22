@@ -1,0 +1,181 @@
+{
+  "components": {
+    "product-registrationtransferview": {
+      "id": "product-registrationtransferview",
+      "path": "./src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.stories.tsx",
+      "name": "RegistrationTransferView",
+      "description": "`/ceder-cupo`: the person a spot is transferred to accepts it from their account. The\nregistration moves to their profile with a new kit code; the payment stays with whoever made it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RegistrationTransferView",
+        "exportName": "RegistrationTransferView",
+        "filePath": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx",
+        "props": {
+          "transferToken": {
+            "name": "transferToken",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationTransferViewProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationTransferViewProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+              }
+            ]
+          },
+          "transfer": {
+            "name": "transfer",
+            "required": true,
+            "type": {
+              "name": "RegistrationTransferPreview | null"
+            },
+            "description": "`null`: the link is not valid (`problem` says why).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationTransferViewProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationTransferViewProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+              }
+            ]
+          },
+          "problem": {
+            "name": "problem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationTransferViewProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationTransferViewProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+              }
+            ]
+          },
+          "signedIn": {
+            "name": "signedIn",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationTransferViewProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationTransferViewProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The session's email, to warn when it is not the link's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationTransferViewProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationTransferViewProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationTransferView/RegistrationTransferView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "transferToken": {
+          "name": "transferToken",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "transfer": {
+          "name": "transfer",
+          "description": "`null`: the link is not valid (`problem` says why).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "RegistrationTransferPreview | null"
+          },
+          "table": {
+            "type": {
+              "summary": "RegistrationTransferPreview | null"
+            }
+          }
+        },
+        "problem": {
+          "name": "problem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "The session's email, to warn when it is not the link's.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

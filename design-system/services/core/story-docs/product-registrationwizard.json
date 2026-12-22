@@ -1,0 +1,355 @@
+{
+  "components": {
+    "product-registrationwizard": {
+      "id": "product-registrationwizard",
+      "name": "RegistrationWizard",
+      "path": "./src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.stories.tsx",
+      "import": "import { RegistrationWizard } from './RegistrationWizard';\nimport { familyEvent, carlosProfile, mateo, valeria, storyNow, luciaCompanion } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-registrationwizard--choose-participants": {
+          "id": "product-registrationwizard--choose-participants",
+          "name": "Choose Participants",
+          "snippet": "const ChooseParticipants = () => (\n  <RegistrationWizard\n    event={familyEvent}\n    profile={carlosProfile}\n    dependents={[mateo, valeria]}\n    orders={[]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const ChooseParticipants = () => (\n  <RegistrationWizard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={familyEvent}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "profile",
+                "dependents",
+                "orders",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationwizard--select-family": {
+          "id": "product-registrationwizard--select-family",
+          "name": "Select Family",
+          "snippet": "const SelectFamily = () => (\n  <RegistrationWizard\n    event={familyEvent}\n    profile={carlosProfile}\n    dependents={[mateo, valeria]}\n    orders={[]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const SelectFamily = () => (\n  <RegistrationWizard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={familyEvent}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "profile",
+                "dependents",
+                "orders",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationwizard--with-companion": {
+          "id": "product-registrationwizard--with-companion",
+          "name": "With Companion",
+          "snippet": "const WithCompanion = () => (\n  <RegistrationWizard\n    event={familyEvent}\n    profile={carlosProfile}\n    dependents={[mateo, valeria]}\n    orders={[]}\n    now={storyNow}\n    companions={[luciaCompanion]}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n  />\n);",
+          "template": [
+            "const WithCompanion = () => (\n  <RegistrationWizard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={familyEvent}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "companions",
+              "text": "\n    companions={[luciaCompanion]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "profile",
+                "dependents",
+                "orders",
+                "now",
+                "companions",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Phase 3b: adults without an account whom this account already registered, and the button to\nadd another person."
+        },
+        "product-registrationwizard--add-another-adult": {
+          "id": "product-registrationwizard--add-another-adult",
+          "name": "Add Another Adult",
+          "snippet": "const AddAnotherAdult = () => (\n  <RegistrationWizard\n    event={familyEvent}\n    profile={carlosProfile}\n    dependents={[mateo, valeria]}\n    orders={[]}\n    now={storyNow}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n  />\n);",
+          "template": [
+            "const AddAnotherAdult = () => (\n  <RegistrationWizard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={familyEvent}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "profile",
+                "dependents",
+                "orders",
+                "now",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-registrationwizard--correct-only-document-number": {
+          "id": "product-registrationwizard--correct-only-document-number",
+          "name": "Correct Only Document Number",
+          "snippet": "const CorrectOnlyDocumentNumber = () => (\n  <RegistrationWizard\n    event={familyEvent}\n    profile={carlosProfile}\n    dependents={[]}\n    orders={[]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const CorrectOnlyDocumentNumber = () => (\n  <RegistrationWizard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={familyEvent}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "profile",
+                "dependents",
+                "orders",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Correcting only the document number sends the type with it: the API checks them as a pair and\naccepts the order."
+        },
+        "product-registrationwizard--double-click-places-one-order": {
+          "id": "product-registrationwizard--double-click-places-one-order",
+          "name": "Double Click Places One Order",
+          "snippet": "const DoubleClickPlacesOneOrder = () => (\n  <RegistrationWizard\n    event={familyEvent}\n    profile={carlosProfile}\n    dependents={[]}\n    orders={[]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const DoubleClickPlacesOneOrder = () => (\n  <RegistrationWizard",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={familyEvent}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "orders",
+              "text": "\n    orders={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "profile",
+                "dependents",
+                "orders",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A quick double click places a single order; while it is sent, «Confirmar» shows it is loading\nand «Atrás» cannot be pressed."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

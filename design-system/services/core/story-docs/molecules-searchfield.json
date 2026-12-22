@@ -1,0 +1,130 @@
+{
+  "components": {
+    "molecules-searchfield": {
+      "id": "molecules-searchfield",
+      "name": "SearchField",
+      "path": "./src/presentation/components/molecules/SearchField/SearchField.stories.tsx",
+      "import": "import { SearchField } from './SearchField';",
+      "stories": {
+        "molecules-searchfield--empty": {
+          "id": "molecules-searchfield--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <Demo\n  label=\"Buscar eventos\"\n  value=\"\"\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const Empty = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Buscar eventos\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-searchfield--with-value": {
+          "id": "molecules-searchfield--with-value",
+          "name": "With Value",
+          "snippet": "const WithValue = () => <Demo\n  label=\"Buscar eventos\"\n  value=\"Chiguata\"\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const WithValue = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Buscar eventos\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"Chiguata\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "molecules-searchfield--clear-button": {
+          "id": "molecules-searchfield--clear-button",
+          "name": "Clear Button",
+          "snippet": "const ClearButton = () => <Demo\n  label=\"Buscar eventos\"\n  value=\"Chiguata\"\n  onChange={() => undefined}\n/>;",
+          "template": [
+            "const ClearButton = () => <Demo",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Buscar eventos\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"Chiguata\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => undefined}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

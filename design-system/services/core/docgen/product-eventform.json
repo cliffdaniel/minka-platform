@@ -1,0 +1,221 @@
+{
+  "components": {
+    "product-eventform": {
+      "id": "product-eventform",
+      "path": "./src/presentation/components/product/dashboard/EventFormFields/EventForm.stories.tsx",
+      "name": "EventFormFields",
+      "description": "The event fields in four sections (`Panel` with a title and a help line): general details,\nschedule, modalities and cancellation. Short fields go two per row and the name takes the full\nwidth.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventFormFields",
+        "exportName": "EventFormFields",
+        "filePath": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx",
+        "props": {
+          "pending": {
+            "name": "pending",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventFormFieldsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventFormFieldsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventFormFieldsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventFormFieldsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventFormFieldsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventFormFieldsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+              }
+            ]
+          },
+          "values": {
+            "name": "values",
+            "required": false,
+            "type": {
+              "name": "EventFormValues"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventFormFieldsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventFormFieldsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+              }
+            ]
+          },
+          "programKey": {
+            "name": "programKey",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventFormFieldsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventFormFieldsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+              }
+            ]
+          },
+          "brands": {
+            "name": "brands",
+            "required": false,
+            "type": {
+              "name": "readonly BrandOption[]",
+              "element": {
+                "name": "BrandOption"
+              }
+            },
+            "description": "The brands of the event's organizer; without any, the brand field is not shown.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventFormFieldsProps",
+              "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventFormFieldsProps",
+                "fileName": "src/presentation/components/product/dashboard/EventFormFields/EventFormFields.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "pending": {
+          "name": "pending",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "values": {
+          "name": "values",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "EventFormValues"
+          },
+          "table": {
+            "type": {
+              "summary": "EventFormValues"
+            }
+          }
+        },
+        "programKey": {
+          "name": "programKey",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "brands": {
+          "name": "brands",
+          "description": "The brands of the event's organizer; without any, the brand field is not shown.",
+          "type": {
+            "required": false,
+            "raw": "readonly BrandOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BrandOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly BrandOption[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

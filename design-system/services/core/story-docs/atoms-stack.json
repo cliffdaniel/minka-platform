@@ -1,0 +1,58 @@
+{
+  "components": {
+    "atoms-stack": {
+      "id": "atoms-stack",
+      "name": "Stack",
+      "path": "./src/presentation/components/atoms/Stack/Stack.stories.tsx",
+      "import": "import { Stack } from './Stack';\nimport { Surface } from '@/src/presentation/components/atoms/Surface';",
+      "stories": {
+        "atoms-stack--default": {
+          "id": "atoms-stack--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Stack>\n    <Surface padding={3}>Uno</Surface>\n    <Surface padding={3}>Dos</Surface>\n    <Surface padding={3}>Tres</Surface>\n</Stack>;",
+          "template": [
+            "const Default = () => <Stack",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Surface padding={3}>Uno</Surface>\n    <Surface padding={3}>Dos</Surface>\n    <Surface padding={3}>Tres</Surface>\n</Stack>;"
+          ]
+        },
+        "atoms-stack--large-gap": {
+          "id": "atoms-stack--large-gap",
+          "name": "Large Gap",
+          "snippet": "const LargeGap = () => <Stack gap={8}>\n    <Surface padding={3}>Uno</Surface>\n    <Surface padding={3}>Dos</Surface>\n</Stack>;",
+          "template": [
+            "const LargeGap = () => <Stack",
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={8}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Surface padding={3}>Uno</Surface>\n    <Surface padding={3}>Dos</Surface>\n</Stack>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

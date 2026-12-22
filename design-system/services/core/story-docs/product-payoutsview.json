@@ -1,0 +1,109 @@
+{
+  "components": {
+    "product-payoutsview": {
+      "id": "product-payoutsview",
+      "name": "PayoutsView",
+      "path": "./src/presentation/components/product/photos/PayoutsView/PayoutsView.stories.tsx",
+      "import": "import { PayoutsView } from './PayoutsView';\nimport { photoPayouts } from '@/src/presentation/fixtures/photo-sales';",
+      "stories": {
+        "product-payoutsview--balances": {
+          "id": "product-payoutsview--balances",
+          "name": "Balances",
+          "snippet": "const Balances = () => (\n  <PayoutsView overview={photoPayouts} today=\"2027-04-30\" />\n);",
+          "template": [
+            "const Balances = () => (\n  <PayoutsView",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview={photoPayouts}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": " today=\"2027-04-30\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "today"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-payoutsview--record-payout": {
+          "id": "product-payoutsview--record-payout",
+          "name": "Record Payout",
+          "snippet": "const RecordPayout = () => (\n  <PayoutsView overview={photoPayouts} today=\"2027-04-30\" />\n);",
+          "template": [
+            "const RecordPayout = () => (\n  <PayoutsView",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": " overview={photoPayouts}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": " today=\"2027-04-30\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "today"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-payoutsview--no-photographers": {
+          "id": "product-payoutsview--no-photographers",
+          "name": "No Photographers",
+          "snippet": "const NoPhotographers = () => (\n  <PayoutsView\n    overview={{\n        totals: { balance: 0, paidOut: 0, photographersWithBalance: 0 },\n        photographers: [],\n        payouts: [],\n        commissionPercent: 0,\n    }}\n    today=\"2027-04-30\"\n  />\n);",
+          "template": [
+            "const NoPhotographers = () => (\n  <PayoutsView",
+            {
+              "kind": "attr",
+              "arg": "overview",
+              "text": "\n    overview={{\n        totals: { balance: 0, paidOut: 0, photographersWithBalance: 0 },\n        photographers: [],\n        payouts: [],\n        commissionPercent: 0,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": "\n    today=\"2027-04-30\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "overview",
+                "today"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

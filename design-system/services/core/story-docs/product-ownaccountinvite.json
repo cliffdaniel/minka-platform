@@ -1,0 +1,45 @@
+{
+  "components": {
+    "product-ownaccountinvite": {
+      "id": "product-ownaccountinvite",
+      "name": "OwnAccountInvite",
+      "path": "./src/presentation/components/product/athletes/OwnAccountInvite/OwnAccountInvite.stories.tsx",
+      "import": "import { OwnAccountInvite } from './OwnAccountInvite';",
+      "stories": {
+        "product-ownaccountinvite--default": {
+          "id": "product-ownaccountinvite--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <OwnAccountInvite profileId=\"p-diego\" firstName=\"Diego\" />\n);",
+          "template": [
+            "const Default = () => (\n  <OwnAccountInvite",
+            {
+              "kind": "attr",
+              "arg": "profileId",
+              "text": " profileId=\"p-diego\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "firstName",
+              "text": " firstName=\"Diego\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profileId",
+                "firstName"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

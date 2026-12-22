@@ -1,0 +1,49 @@
+{
+  "components": {
+    "product-photoorderstable": {
+      "id": "product-photoorderstable",
+      "path": "./src/presentation/components/product/photos/PhotoOrdersTable/PhotoOrdersTable.stories.tsx",
+      "name": "PhotoOrdersTable",
+      "description": "Photo orders for the super administrator: buyer, photos, total, applied commission and status.\nWith simulated payments (development only) they can mark them as paid or cancel them.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotoOrdersTable",
+        "exportName": "PhotoOrdersTable",
+        "filePath": "src/presentation/components/product/photos/PhotoOrdersTable/PhotoOrdersTable.tsx",
+        "props": {
+          "list": {
+            "name": "list",
+            "required": true,
+            "type": {
+              "name": "PhotoOrderList"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/PhotoOrdersTable/PhotoOrdersTable.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "list": {
+          "name": "list",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotoOrderList"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoOrderList"
+            }
+          }
+        }
+      }
+    }
+  }
+}

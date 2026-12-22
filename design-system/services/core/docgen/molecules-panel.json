@@ -1,0 +1,293 @@
+{
+  "components": {
+    "molecules-panel": {
+      "id": "molecules-panel",
+      "path": "./src/presentation/components/molecules/Panel/Panel.stories.tsx",
+      "name": "Panel",
+      "description": "Card with a fixed anatomy: a header (title and action) separated by a line, optional key\nfigures, content and an optional footer link. Padding and spacing come from the tokens.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Panel",
+        "exportName": "Panel",
+        "filePath": "src/presentation/components/molecules/Panel/Panel.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "To the right of the title: a button, a link or a picker.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "metrics": {
+            "name": "metrics",
+            "required": false,
+            "type": {
+              "name": "readonly PanelMetric[]",
+              "element": {
+                "name": "PanelMetric"
+              }
+            },
+            "description": "Key figures under the header, before the content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "{ label: string; href: string; }"
+            },
+            "description": "Footer link, for example «Ver todo».",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "With `id` the panel takes focus and works as a link target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PanelProps",
+              "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PanelProps",
+                "fileName": "src/presentation/components/molecules/Panel/Panel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "To the right of the title: a button, a link or a picker.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "metrics": {
+          "name": "metrics",
+          "description": "Key figures under the header, before the content.",
+          "type": {
+            "required": false,
+            "raw": "readonly PanelMetric[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PanelMetric"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PanelMetric[]"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "Footer link, for example «Ver todo».",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ label: string; href: string; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ label: string; href: string; }"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "With `id` the panel takes focus and works as a link target.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

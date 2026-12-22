@@ -1,0 +1,168 @@
+{
+  "components": {
+    "atoms-listitem": {
+      "id": "atoms-listitem",
+      "path": "./src/presentation/components/atoms/ListItem/ListItem.stories.tsx",
+      "name": "ListItem",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ListItem",
+        "exportName": "ListItem",
+        "filePath": "src/presentation/components/atoms/ListItem/ListItem.tsx",
+        "props": {
+          "leading": {
+            "name": "leading",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListItemProps",
+              "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListItemProps",
+                "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+              }
+            ]
+          },
+          "trailing": {
+            "name": "trailing",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListItemProps",
+              "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListItemProps",
+                "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListItemProps",
+              "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListItemProps",
+                "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListItemProps",
+              "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListItemProps",
+                "fileName": "src/presentation/components/atoms/ListItem/ListItem.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 277
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "leading": {
+          "name": "leading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "trailing": {
+          "name": "trailing",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

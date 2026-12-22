@@ -1,0 +1,151 @@
+{
+  "components": {
+    "product-dependentview": {
+      "id": "product-dependentview",
+      "name": "DependentView",
+      "path": "./src/presentation/components/product/athletes/DependentView/DependentView.stories.tsx",
+      "import": "import { DependentView } from './DependentView';\nimport { valeria, mateo } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-dependentview--primary-guardian": {
+          "id": "product-dependentview--primary-guardian",
+          "name": "Primary Guardian",
+          "snippet": "const PrimaryGuardian = () => (\n  <DependentView dependent={valeria} accountId=\"u-carlos\" />\n);",
+          "template": [
+            "const PrimaryGuardian = () => (\n  <DependentView",
+            {
+              "kind": "attr",
+              "arg": "dependent",
+              "text": " dependent={valeria}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountId",
+              "text": " accountId=\"u-carlos\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dependent",
+                "accountId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-dependentview--just-added": {
+          "id": "product-dependentview--just-added",
+          "name": "Just Added",
+          "snippet": "const JustAdded = () => (\n  <DependentView dependent={mateo} accountId=\"u-carlos\" added />\n);",
+          "template": [
+            "const JustAdded = () => (\n  <DependentView",
+            {
+              "kind": "attr",
+              "arg": "dependent",
+              "text": " dependent={mateo}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountId",
+              "text": " accountId=\"u-carlos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "added",
+              "text": " added",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dependent",
+                "accountId",
+                "added"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-dependentview--secondary-guardian": {
+          "id": "product-dependentview--secondary-guardian",
+          "name": "Secondary Guardian",
+          "snippet": "const SecondaryGuardian = () => (\n  <DependentView dependent={{ ...valeria, primary: false }} accountId=\"u-ana\" />\n);",
+          "template": [
+            "const SecondaryGuardian = () => (\n  <DependentView",
+            {
+              "kind": "attr",
+              "arg": "dependent",
+              "text": " dependent={{ ...valeria, primary: false }}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountId",
+              "text": " accountId=\"u-ana\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dependent",
+                "accountId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `...valeria` could not be resolved statically."
+        },
+        "product-dependentview--turned-adult": {
+          "id": "product-dependentview--turned-adult",
+          "name": "Turned Adult",
+          "snippet": "const TurnedAdult = () => (\n  <DependentView\n    dependent={{\n        ...valeria,\n        firstName: 'Diego',\n        birthDate: '2008-11-02',\n        age: 18,\n        minor: false,\n        turnedAdult: true,\n    }}\n    accountId=\"u-carlos\"\n  />\n);",
+          "template": [
+            "const TurnedAdult = () => (\n  <DependentView",
+            {
+              "kind": "attr",
+              "arg": "dependent",
+              "text": "\n    dependent={{\n        ...valeria,\n        firstName: 'Diego',\n        birthDate: '2008-11-02',\n        age: 18,\n        minor: false,\n        turnedAdult: true,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountId",
+              "text": "\n    accountId=\"u-carlos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "dependent",
+                "accountId"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Turned 18: the guardian sends them an invitation to have their profile in their own account.\n«Sus datos» still saves: the unchanged birth date is not sent, so the API does not reject it.",
+          "warning": "Incomplete snippet: `...valeria` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

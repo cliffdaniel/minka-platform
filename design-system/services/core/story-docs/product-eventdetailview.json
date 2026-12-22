@@ -1,0 +1,779 @@
+{
+  "components": {
+    "product-eventdetailview": {
+      "id": "product-eventdetailview",
+      "name": "EventDetailView",
+      "path": "./src/presentation/components/product/public-site/EventDetailView/EventDetailView.stories.tsx",
+      "import": "import { EventDetailView } from './EventDetailView';\nimport { publicPodiums } from '@/src/presentation/fixtures/podiums';\nimport { publicEvents } from '@/src/presentation/fixtures/demo';\nimport { eventBrand } from '@/src/presentation/fixtures/brands';\nimport { publicSponsors } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-eventdetailview--default": {
+          "id": "product-eventdetailview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--signed-in": {
+          "id": "product-eventdetailview--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n    signedIn\n    mine={[\n        {\n            id: 'r1',\n            eventId: base.id,\n            modalityId: base.modalities?.[0]?.id ?? '',\n            modalityName: '42K',\n            status: 'pending',\n            amount: 120,\n            fullName: 'Ana (demo)',\n            documentType: 'dni',\n            documentNumber: '12345678',\n            phone: '+51987654321',\n            birthDate: '1990-05-14',\n            emergencyContactName: 'Luis',\n            emergencyContactPhone: '+51987111222',\n            createdAt: '2027-01-10T15:00:00Z',\n            statusChangedAt: null,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const SignedIn = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "mine",
+              "text": "\n    mine={[\n        {\n            id: 'r1',\n            eventId: base.id,\n            modalityId: base.modalities?.[0]?.id ?? '',\n            modalityName: '42K',\n            status: 'pending',\n            amount: 120,\n            fullName: 'Ana (demo)',\n            documentType: 'dni',\n            documentNumber: '12345678',\n            phone: '+51987654321',\n            birthDate: '1990-05-14',\n            emergencyContactName: 'Luis',\n            emergencyContactPhone: '+51987111222',\n            createdAt: '2027-01-10T15:00:00Z',\n            statusChangedAt: null,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year",
+                "signedIn",
+                "mine"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--signed-in-as-organizer": {
+          "id": "product-eventdetailview--signed-in-as-organizer",
+          "name": "Signed In As Organizer",
+          "snippet": "const SignedInAsOrganizer = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n    signedIn\n    canRegister={false}\n  />\n);",
+          "template": [
+            "const SignedInAsOrganizer = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canRegister",
+              "text": "\n    canRegister={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year",
+                "signedIn",
+                "canRegister"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--finished": {
+          "id": "product-eventdetailview--finished",
+          "name": "Finished",
+          "snippet": "const Finished = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-02-02T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const Finished = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-02-02T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--finished-with-podiums": {
+          "id": "product-eventdetailview--finished-with-podiums",
+          "name": "Finished With Podiums",
+          "snippet": "const FinishedWithPodiums = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-02-02T12:00:00-05:00')}\n    year={2026}\n    podiums={publicPodiums.modalities}\n  />\n);",
+          "template": [
+            "const FinishedWithPodiums = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-02-02T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "podiums",
+              "text": "\n    podiums={publicPodiums.modalities}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year",
+                "podiums"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "After the race, the «Podios» card with the winners (fictional people).",
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--without-modalities": {
+          "id": "product-eventdetailview--without-modalities",
+          "name": "Without Modalities",
+          "snippet": "const WithoutModalities = () => (\n  <EventDetailView\n    event={publicEvents[6]}\n    related={[]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const WithoutModalities = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={publicEvents[6]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventdetailview--mobile": {
+          "id": "product-eventdetailview--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--circuit-stage": {
+          "id": "product-eventdetailview--circuit-stage",
+          "name": "Circuit Stage",
+          "snippet": "const CircuitStage = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n    circuits={[\n        {\n            circuitId: 'c-1',\n            name: 'Circuito de demostración',\n            season: '2026-2027',\n            number: 3,\n            final: true,\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const CircuitStage = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "circuits",
+              "text": "\n    circuits={[\n        {\n            circuitId: 'c-1',\n            name: 'Circuito de demostración',\n            season: '2026-2027',\n            number: 3,\n            final: true,\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year",
+                "circuits"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A stage of a published circuit: «Fecha N de <circuito>» under the title.",
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--with-brand": {
+          "id": "product-eventdetailview--with-brand",
+          "name": "With Brand",
+          "snippet": "const WithBrand = () => (\n  <EventDetailView\n    event={{ ...marathon, brand: eventBrand }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const WithBrand = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{ ...marathon, brand: eventBrand }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An event of an active brand: the compact brand header above the title, linking to the brand page.",
+          "warning": "Incomplete snippet: `...marathon`, `marathon`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--with-sponsors": {
+          "id": "product-eventdetailview--with-sponsors",
+          "name": "With Sponsors",
+          "snippet": "const WithSponsors = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n    sponsors={publicSponsors}\n  />\n);",
+          "template": [
+            "const WithSponsors = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Its sponsors by tier, principal larger, after the details (fictional logos).",
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--with-sponsors-mobile": {
+          "id": "product-eventdetailview--with-sponsors-mobile",
+          "name": "With Sponsors Mobile",
+          "snippet": "const WithSponsorsMobile = () => (\n  <EventDetailView\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n    sponsors={publicSponsors}\n  />\n);",
+          "template": [
+            "const WithSponsorsMobile = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...base,\n        modalities: base.modalities?.map(\n            (modality, index) =>\n                [\n                    { ...modality, price: 120, capacity: 300, spotsLeft: 12 },\n                    { ...modality, price: 0 },\n                    modality,\n                ][index] ?? modality,\n        ),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...base`, `base`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--official-site-registration": {
+          "id": "product-eventdetailview--official-site-registration",
+          "name": "Official Site Registration",
+          "snippet": "const OfficialSiteRegistration = () => (\n  <EventDetailView\n    event={{\n        ...marathon,\n        externalRegistration: true,\n        registrationUrl: 'https://carrera.example.test/inscripciones',\n        description:\n            'Próxima edición: el 31 de enero de 2027, salida 06:00 (hora de Perú).\\n\\nModalidades publicadas:\\n• 42K: 42.195 km. Precio publicado: S/ 120.00.',\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const OfficialSiteRegistration = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...marathon,\n        externalRegistration: true,\n        registrationUrl: 'https://carrera.example.test/inscripciones',\n        description:\n            'Próxima edición: el 31 de enero de 2027, salida 06:00 (hora de Perú).\\n\\nModalidades publicadas:\\n• 42K: 42.195 km. Precio publicado: S/ 120.00.',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...marathon`, `marathon`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--official-site-past": {
+          "id": "product-eventdetailview--official-site-past",
+          "name": "Official Site Past",
+          "snippet": "const OfficialSitePast = () => (\n  <EventDetailView\n    event={{\n        ...official,\n        description:\n            'Evento realizado el 31 de enero de 2027. La próxima edición aún no tiene fecha oficial. Revisa la web del organizador.',\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-02-02T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const OfficialSitePast = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...official,\n        description:\n            'Evento realizado el 31 de enero de 2027. La próxima edición aún no tiene fecha oficial. Revisa la web del organizador.',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-02-02T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The same event once held: «Evento realizado el …», the next-edition line and only the link.",
+          "warning": "Incomplete snippet: `...official`, `official`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--official-site-race-day-without-time": {
+          "id": "product-eventdetailview--official-site-race-day-without-time",
+          "name": "Official Site Race Day Without Time",
+          "snippet": "const OfficialSiteRaceDayWithoutTime = () => (\n  <EventDetailView\n    event={{\n        ...official,\n        date: '2027-01-31T05:00:00.000Z',\n        endDate: undefined,\n        timeUnknown: true,\n        modalities: official.modalities?.map((modality) => ({\n            ...modality,\n            date: undefined,\n            endDate: undefined,\n        })),\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-31T08:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const OfficialSiteRaceDayWithoutTime = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...official,\n        date: '2027-01-31T05:00:00.000Z',\n        endDate: undefined,\n        timeUnknown: true,\n        modalities: official.modalities?.map((modality) => ({\n            ...modality,\n            date: undefined,\n            endDate: undefined,\n        })),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-31T08:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Imported without published times (`timeUnknown`): days only, and still on during race day.",
+          "warning": "Incomplete snippet: `...official`, `official`, `titicaca` could not be resolved statically."
+        },
+        "product-eventdetailview--official-site-registration-mobile": {
+          "id": "product-eventdetailview--official-site-registration-mobile",
+          "name": "Official Site Registration Mobile",
+          "snippet": "const OfficialSiteRegistrationMobile = () => (\n  <EventDetailView\n    event={{\n        ...marathon,\n        externalRegistration: true,\n        registrationUrl: 'https://carrera.example.test/inscripciones',\n        description:\n            'Próxima edición: el 31 de enero de 2027, salida 06:00 (hora de Perú).\\n\\nModalidades publicadas:\\n• 42K: 42.195 km. Precio publicado: S/ 120.00.',\n    }}\n    related={[titicaca]}\n    now={Date.parse('2027-01-15T12:00:00-05:00')}\n    year={2026}\n  />\n);",
+          "template": [
+            "const OfficialSiteRegistrationMobile = () => (\n  <EventDetailView",
+            {
+              "kind": "attr",
+              "arg": "event",
+              "text": "\n    event={{\n        ...marathon,\n        externalRegistration: true,\n        registrationUrl: 'https://carrera.example.test/inscripciones',\n        description:\n            'Próxima edición: el 31 de enero de 2027, salida 06:00 (hora de Perú).\\n\\nModalidades publicadas:\\n• 42K: 42.195 km. Precio publicado: S/ 120.00.',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "related",
+              "text": "\n    related={[titicaca]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={Date.parse('2027-01-15T12:00:00-05:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "year",
+              "text": "\n    year={2026}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "event",
+                "related",
+                "now",
+                "year"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...marathon`, `marathon`, `titicaca` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

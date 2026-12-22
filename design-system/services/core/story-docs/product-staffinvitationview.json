@@ -1,0 +1,204 @@
+{
+  "components": {
+    "product-staffinvitationview": {
+      "id": "product-staffinvitationview",
+      "name": "StaffInvitationView",
+      "path": "./src/presentation/components/product/athletes/StaffInvitationView/StaffInvitationView.stories.tsx",
+      "import": "import { StaffInvitationView } from './StaffInvitationView';",
+      "stories": {
+        "product-staffinvitationview--signed-in": {
+          "id": "product-staffinvitationview--signed-in",
+          "name": "Signed In",
+          "snippet": "const SignedIn = () => (\n  <StaffInvitationView\n    invitationToken=\"demo-token\"\n    invitation={{\n        eventId: 'e-1',\n        eventTitle: 'Trail del Valle 2027',\n        eventDate: '2027-03-14T07:00:00-05:00',\n        organizerName: 'Trail Perú',\n        email: 'ana.voluntaria@runkay.test',\n        permissions: ['kit_delivery' as const],\n        expiresAt: '2027-03-01T12:00:00-05:00',\n    }}\n    signedIn\n    accountEmail=\"ana.voluntaria@runkay.test\"\n  />\n);",
+          "template": [
+            "const SignedIn = () => (\n  <StaffInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={{\n        eventId: 'e-1',\n        eventTitle: 'Trail del Valle 2027',\n        eventDate: '2027-03-14T07:00:00-05:00',\n        organizerName: 'Trail Perú',\n        email: 'ana.voluntaria@runkay.test',\n        permissions: ['kit_delivery' as const],\n        expiresAt: '2027-03-01T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"ana.voluntaria@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-staffinvitationview--signed-out": {
+          "id": "product-staffinvitationview--signed-out",
+          "name": "Signed Out",
+          "snippet": "const SignedOut = () => (\n  <StaffInvitationView\n    invitationToken=\"demo-token\"\n    invitation={{\n        eventId: 'e-1',\n        eventTitle: 'Trail del Valle 2027',\n        eventDate: '2027-03-14T07:00:00-05:00',\n        organizerName: 'Trail Perú',\n        email: 'ana.voluntaria@runkay.test',\n        permissions: ['kit_delivery' as const],\n        expiresAt: '2027-03-01T12:00:00-05:00',\n    }}\n    signedIn={false}\n    accountEmail={undefined}\n  />\n);",
+          "template": [
+            "const SignedOut = () => (\n  <StaffInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={{\n        eventId: 'e-1',\n        eventTitle: 'Trail del Valle 2027',\n        eventDate: '2027-03-14T07:00:00-05:00',\n        organizerName: 'Trail Perú',\n        email: 'ana.voluntaria@runkay.test',\n        permissions: ['kit_delivery' as const],\n        expiresAt: '2027-03-01T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-staffinvitationview--other-account": {
+          "id": "product-staffinvitationview--other-account",
+          "name": "Other Account",
+          "snippet": "const OtherAccount = () => (\n  <StaffInvitationView\n    invitationToken=\"demo-token\"\n    invitation={{\n        eventId: 'e-1',\n        eventTitle: 'Trail del Valle 2027',\n        eventDate: '2027-03-14T07:00:00-05:00',\n        organizerName: 'Trail Perú',\n        email: 'ana.voluntaria@runkay.test',\n        permissions: ['kit_delivery' as const],\n        expiresAt: '2027-03-01T12:00:00-05:00',\n    }}\n    signedIn\n    accountEmail=\"otra@runkay.test\"\n  />\n);",
+          "template": [
+            "const OtherAccount = () => (\n  <StaffInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={{\n        eventId: 'e-1',\n        eventTitle: 'Trail del Valle 2027',\n        eventDate: '2027-03-14T07:00:00-05:00',\n        organizerName: 'Trail Perú',\n        email: 'ana.voluntaria@runkay.test',\n        permissions: ['kit_delivery' as const],\n        expiresAt: '2027-03-01T12:00:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"otra@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-staffinvitationview--expired": {
+          "id": "product-staffinvitationview--expired",
+          "name": "Expired",
+          "snippet": "const Expired = () => (\n  <StaffInvitationView\n    invitationToken=\"demo-token\"\n    invitation={null}\n    signedIn\n    accountEmail=\"ana.voluntaria@runkay.test\"\n    problem=\"La invitación venció. Pide al organizador que te la reenvíe.\"\n  />\n);",
+          "template": [
+            "const Expired = () => (\n  <StaffInvitationView",
+            {
+              "kind": "attr",
+              "arg": "invitationToken",
+              "text": "\n    invitationToken=\"demo-token\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invitation",
+              "text": "\n    invitation={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "signedIn",
+              "text": "\n    signedIn",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"ana.voluntaria@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "problem",
+              "text": "\n    problem=\"La invitación venció. Pide al organizador que te la reenvíe.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "invitationToken",
+                "invitation",
+                "signedIn",
+                "accountEmail",
+                "problem"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

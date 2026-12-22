@@ -1,0 +1,266 @@
+{
+  "components": {
+    "molecules-codeinput": {
+      "id": "molecules-codeinput",
+      "name": "CodeInput",
+      "path": "./src/presentation/components/molecules/CodeInput/CodeInput.stories.tsx",
+      "import": "import { CodeInput } from './CodeInput';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "molecules-codeinput--default": {
+          "id": "molecules-codeinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CodeInput\n    name=\"code\"\n    label=\"Código de 6 dígitos\"\n    onChange={fn()}\n    onComplete={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <CodeInput",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"code\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Código de 6 dígitos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onComplete",
+              "text": "\n    onComplete={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "onChange",
+                "onComplete"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Six boxes that advance on their own; the full code goes in a hidden field with the `name`."
+        },
+        "molecules-codeinput--paste": {
+          "id": "molecules-codeinput--paste",
+          "name": "Paste",
+          "snippet": "const Paste = () => (\n  <CodeInput\n    name=\"code\"\n    label=\"Código de 6 dígitos\"\n    onChange={fn()}\n    onComplete={fn()}\n  />\n);",
+          "template": [
+            "const Paste = () => (\n  <CodeInput",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"code\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Código de 6 dígitos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onComplete",
+              "text": "\n    onComplete={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "onChange",
+                "onComplete"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Pasting the whole code spreads it across the boxes."
+        },
+        "molecules-codeinput--with-error": {
+          "id": "molecules-codeinput--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <CodeInput\n    name=\"code\"\n    label=\"Código de 6 dígitos\"\n    onChange={fn()}\n    onComplete={fn()}\n    error=\"El código no es correcto. Te quedan 4 intentos.\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <CodeInput",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"code\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Código de 6 dígitos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onComplete",
+              "text": "\n    onComplete={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"El código no es correcto. Te quedan 4 intentos.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "onChange",
+                "onComplete",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-codeinput--with-hint": {
+          "id": "molecules-codeinput--with-hint",
+          "name": "With Hint",
+          "snippet": "const WithHint = () => (\n  <CodeInput\n    name=\"code\"\n    label=\"Código de 6 dígitos\"\n    onChange={fn()}\n    onComplete={fn()}\n    hint=\"Vence en 10 minutos.\"\n  />\n);",
+          "template": [
+            "const WithHint = () => (\n  <CodeInput",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"code\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Código de 6 dígitos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onComplete",
+              "text": "\n    onComplete={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hint",
+              "text": "\n    hint=\"Vence en 10 minutos.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "onChange",
+                "onComplete",
+                "hint"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-codeinput--disabled": {
+          "id": "molecules-codeinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <CodeInput\n    name=\"code\"\n    label=\"Código de 6 dígitos\"\n    onChange={fn()}\n    onComplete={fn()}\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <CodeInput",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"code\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Código de 6 dígitos\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onComplete",
+              "text": "\n    onComplete={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "onChange",
+                "onComplete",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

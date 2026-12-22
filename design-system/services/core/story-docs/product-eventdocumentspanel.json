@@ -1,0 +1,78 @@
+{
+  "components": {
+    "product-eventdocumentspanel": {
+      "id": "product-eventdocumentspanel",
+      "name": "EventDocumentsPanel",
+      "path": "./src/presentation/components/product/documents/EventDocumentsPanel/EventDocumentsPanel.stories.tsx",
+      "import": "import { EventDocumentsPanel } from './EventDocumentsPanel';\nimport { eventDocuments } from '@/src/presentation/fixtures/documents';",
+      "stories": {
+        "product-eventdocumentspanel--with-signatures": {
+          "id": "product-eventdocumentspanel--with-signatures",
+          "name": "With Signatures",
+          "snippet": "const WithSignatures = () => (\n  <EventDocumentsPanel eventId=\"e-familia\" documents={eventDocuments} />\n);",
+          "template": [
+            "const WithSignatures = () => (\n  <EventDocumentsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": " eventId=\"e-familia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "documents",
+              "text": " documents={eventDocuments}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "documents"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "A document with signatures (changed with a new version) and one without signatures (replaced\nor removed)."
+        },
+        "product-eventdocumentspanel--empty": {
+          "id": "product-eventdocumentspanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <EventDocumentsPanel eventId=\"e-familia\" documents={[]} />;",
+          "template": [
+            "const Empty = () => <EventDocumentsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": " eventId=\"e-familia\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "documents",
+              "text": " documents={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "documents"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

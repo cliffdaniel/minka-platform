@@ -1,0 +1,198 @@
+{
+  "components": {
+    "atoms-checkbox": {
+      "id": "atoms-checkbox",
+      "name": "Checkbox",
+      "path": "./src/presentation/components/atoms/Checkbox/Checkbox.stories.tsx",
+      "import": "import { Checkbox } from './Checkbox';",
+      "stories": {
+        "atoms-checkbox--unchecked": {
+          "id": "atoms-checkbox--unchecked",
+          "name": "Unchecked",
+          "snippet": "const Unchecked = () => <Checkbox label=\"Acepto las bases\" />;",
+          "template": [
+            "const Unchecked = () => <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Acepto las bases\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-checkbox--checked": {
+          "id": "atoms-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => <Checkbox label=\"Acepto las bases\" defaultChecked />;",
+          "template": [
+            "const Checked = () => <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Acepto las bases\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultChecked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-checkbox--indeterminate": {
+          "id": "atoms-checkbox--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => (\n  <Checkbox label=\"Seleccionar todos\" indeterminate />\n);",
+          "template": [
+            "const Indeterminate = () => (\n  <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Seleccionar todos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "indeterminate",
+              "text": " indeterminate",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "indeterminate"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-checkbox--invalid": {
+          "id": "atoms-checkbox--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <Checkbox label=\"Acepto las bases\" invalid />;",
+          "template": [
+            "const Invalid = () => <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Acepto las bases\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": " invalid",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "invalid"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-checkbox--disabled": {
+          "id": "atoms-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <Checkbox label=\"No disponible\" disabled defaultChecked />\n);",
+          "template": [
+            "const Disabled = () => (\n  <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"No disponible\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "defaultChecked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "atoms-checkbox--toggle": {
+          "id": "atoms-checkbox--toggle",
+          "name": "Toggle",
+          "snippet": "const Toggle = () => <Checkbox label=\"Acepto las bases\" />;",
+          "template": [
+            "const Toggle = () => <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Acepto las bases\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,155 @@
+{
+  "components": {
+    "atoms-heading": {
+      "id": "atoms-heading",
+      "path": "./src/presentation/components/atoms/Heading/Heading.stories.tsx",
+      "name": "Heading",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Heading",
+        "exportName": "Heading",
+        "filePath": "src/presentation/components/atoms/Heading/Heading.tsx",
+        "props": {
+          "level": {
+            "name": "level",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "HeadingProps",
+              "fileName": "src/presentation/components/atoms/Heading/Heading.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeadingProps",
+                "fileName": "src/presentation/components/atoms/Heading/Heading.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"muted\" | \"brand\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"muted\""
+                },
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "HeadingProps",
+              "fileName": "src/presentation/components/atoms/Heading/Heading.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeadingProps",
+                "fileName": "src/presentation/components/atoms/Heading/Heading.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "level": {
+          "name": "level",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"muted\" | \"brand\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "muted",
+              "brand",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"muted\" | \"brand\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

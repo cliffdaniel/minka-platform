@@ -1,0 +1,380 @@
+{
+  "components": {
+    "organisms-collectionview": {
+      "id": "organisms-collectionview",
+      "path": "./src/presentation/components/organisms/CollectionView/CollectionView.stories.tsx",
+      "name": "View",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CollectionView",
+        "exportName": "CollectionView",
+        "filePath": "src/presentation/components/organisms/CollectionView/CollectionView.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "readonly Item[]",
+              "element": {
+                "name": "Item"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "renderItem": {
+            "name": "renderItem",
+            "required": true,
+            "type": {
+              "name": "(item: Item) => ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "itemKey": {
+            "name": "itemKey",
+            "required": true,
+            "type": {
+              "name": "(item: Item) => string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"list\" | \"grid\"",
+              "value": [
+                {
+                  "value": "\"list\""
+                },
+                {
+                  "value": "\"grid\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'list'"
+            },
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "onRetry": {
+            "name": "onRetry",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "emptyTitle": {
+            "name": "emptyTitle",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Sin elementos'"
+            },
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "emptyDescription": {
+            "name": "emptyDescription",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionViewProps",
+              "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CollectionViewProps",
+                "fileName": "src/presentation/components/organisms/CollectionView/CollectionView.tsx"
+              }
+            ]
+          }
+        },
+        "typeParams": "Item"
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly Item[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Item"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Item[]"
+            }
+          }
+        },
+        "renderItem": {
+          "name": "renderItem",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(item: Item) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Item) => ReactNode"
+            }
+          }
+        },
+        "itemKey": {
+          "name": "itemKey",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(item: Item) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: Item) => string"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"list\" | \"grid\"",
+            "name": "enum",
+            "value": [
+              "list",
+              "grid"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"list\" | \"grid\""
+            },
+            "defaultValue": {
+              "summary": "'list'"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onRetry": {
+          "name": "onRetry",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "emptyTitle": {
+          "name": "emptyTitle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Sin elementos'"
+            }
+          }
+        },
+        "emptyDescription": {
+          "name": "emptyDescription",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

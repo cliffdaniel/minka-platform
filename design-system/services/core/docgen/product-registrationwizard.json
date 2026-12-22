@@ -1,0 +1,307 @@
+{
+  "components": {
+    "product-registrationwizard": {
+      "id": "product-registrationwizard",
+      "path": "./src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.stories.tsx",
+      "name": "RegistrationWizard",
+      "description": "Register yourself and others in a single order: who, their data (prefilled from the profile),\nthe modality that admits each one, the conditions with the guardian's authorization and the\nsummary.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RegistrationWizard",
+        "exportName": "RegistrationWizard",
+        "filePath": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx",
+        "props": {
+          "event": {
+            "name": "event",
+            "required": true,
+            "type": {
+              "name": "Event"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          },
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "AthleteProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          },
+          "dependents": {
+            "name": "dependents",
+            "required": true,
+            "type": {
+              "name": "readonly AthleteProfile[]",
+              "element": {
+                "name": "AthleteProfile"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          },
+          "companions": {
+            "name": "companions",
+            "required": false,
+            "type": {
+              "name": "readonly Companion[]",
+              "element": {
+                "name": "Companion"
+              }
+            },
+            "description": "Other adults without an account that I already added (phase 3b).",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          },
+          "accountEmail": {
+            "name": "accountEmail",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The account's email: it is not valid as another person's.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          },
+          "orders": {
+            "name": "orders",
+            "required": true,
+            "type": {
+              "name": "readonly MyOrder[]",
+              "element": {
+                "name": "MyOrder"
+              }
+            },
+            "description": "My orders, so that what is already registered is not offered.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          },
+          "preselected": {
+            "name": "preselected",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The modality chosen on the event page.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RegistrationWizardProps",
+              "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RegistrationWizardProps",
+                "fileName": "src/presentation/components/product/athletes/RegistrationWizard/RegistrationWizard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "event": {
+          "name": "event",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Event"
+          },
+          "table": {
+            "type": {
+              "summary": "Event"
+            }
+          }
+        },
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "AthleteProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "AthleteProfile"
+            }
+          }
+        },
+        "dependents": {
+          "name": "dependents",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly AthleteProfile[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AthleteProfile"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly AthleteProfile[]"
+            }
+          }
+        },
+        "companions": {
+          "name": "companions",
+          "description": "Other adults without an account that I already added (phase 3b).",
+          "type": {
+            "required": false,
+            "raw": "readonly Companion[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Companion"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly Companion[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "accountEmail": {
+          "name": "accountEmail",
+          "description": "The account's email: it is not valid as another person's.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "orders": {
+          "name": "orders",
+          "description": "My orders, so that what is already registered is not offered.",
+          "type": {
+            "required": true,
+            "raw": "readonly MyOrder[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "MyOrder"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly MyOrder[]"
+            }
+          }
+        },
+        "preselected": {
+          "name": "preselected",
+          "description": "The modality chosen on the event page.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

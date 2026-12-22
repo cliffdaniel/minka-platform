@@ -1,0 +1,31 @@
+{
+  "components": {
+    "foundations-animation-staggerlist": {
+      "id": "foundations-animation-staggerlist",
+      "name": "StaggerList",
+      "path": "./src/presentation/motion/StaggerList.stories.tsx",
+      "import": "import { StaggerItem } from './StaggerItem';\nimport { StaggerList } from './StaggerList';",
+      "stories": {
+        "foundations-animation-staggerlist--default": {
+          "id": "foundations-animation-staggerlist--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Replay />;",
+          "template": [
+            "const Default = () => <Replay />;"
+          ],
+          "description": "Items that arrive on the client rise one after another (`STAGGER_SECONDS` apart)."
+        },
+        "foundations-animation-staggerlist--reduced-motion": {
+          "id": "foundations-animation-staggerlist--reduced-motion",
+          "name": "Reduced Motion",
+          "snippet": "const ReducedMotion = () => <Replay />;",
+          "template": [
+            "const ReducedMotion = () => <Replay />;"
+          ],
+          "description": "With «reduce motion» on: they appear with a plain fade."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

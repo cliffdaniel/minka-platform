@@ -1,0 +1,39 @@
+{
+  "components": {
+    "product-kitscanner": {
+      "id": "product-kitscanner",
+      "name": "KitScanner",
+      "path": "./src/presentation/components/product/athletes/KitScanner/KitScanner.stories.tsx",
+      "import": "import { KitScanner } from './KitScanner';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "product-kitscanner--closed": {
+          "id": "product-kitscanner--closed",
+          "name": "Closed",
+          "snippet": "const Closed = () => <KitScanner onCode={fn()} />;",
+          "template": [
+            "const Closed = () => <KitScanner",
+            {
+              "kind": "attr",
+              "arg": "onCode",
+              "text": " onCode={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onCode"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Closed: one big button for one hand. The camera opens only when tapped."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

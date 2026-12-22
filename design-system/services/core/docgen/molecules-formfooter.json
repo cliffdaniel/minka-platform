@@ -1,0 +1,86 @@
+{
+  "components": {
+    "molecules-formfooter": {
+      "id": "molecules-formfooter",
+      "path": "./src/presentation/components/molecules/FormFooter/FormFooter.stories.tsx",
+      "name": "FormFooter",
+      "description": "Footer of a form: note on the left and actions on the right; it stacks on mobile.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormFooter",
+        "exportName": "FormFooter",
+        "filePath": "src/presentation/components/molecules/FormFooter/FormFooter.tsx",
+        "props": {
+          "note": {
+            "name": "note",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Note on the left, for example which fields are required.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFooterProps",
+              "fileName": "src/presentation/components/molecules/FormFooter/FormFooter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFooterProps",
+                "fileName": "src/presentation/components/molecules/FormFooter/FormFooter.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Actions on the right: discard (secondary) and save (primary), in that order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormFooterProps",
+              "fileName": "src/presentation/components/molecules/FormFooter/FormFooter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormFooterProps",
+                "fileName": "src/presentation/components/molecules/FormFooter/FormFooter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "note": {
+          "name": "note",
+          "description": "Note on the left, for example which fields are required.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "Actions on the right: discard (secondary) and save (primary), in that order.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

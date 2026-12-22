@@ -1,0 +1,124 @@
+{
+  "components": {
+    "product-eventsponsorspanel": {
+      "id": "product-eventsponsorspanel",
+      "path": "./src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.stories.tsx",
+      "name": "EventSponsorsPanel",
+      "description": "«Auspiciadores» in the event management: add, edit, reorder within a tier and remove. Fictional sponsors.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventSponsorsPanel",
+        "exportName": "EventSponsorsPanel",
+        "filePath": "src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventSponsorsPanelProps",
+              "fileName": "src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventSponsorsPanelProps",
+                "fileName": "src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.tsx"
+              }
+            ]
+          },
+          "eventTitle": {
+            "name": "eventTitle",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventSponsorsPanelProps",
+              "fileName": "src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventSponsorsPanelProps",
+                "fileName": "src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.tsx"
+              }
+            ]
+          },
+          "sponsors": {
+            "name": "sponsors",
+            "required": true,
+            "type": {
+              "name": "readonly ManagedSponsor[]",
+              "element": {
+                "name": "ManagedSponsor"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventSponsorsPanelProps",
+              "fileName": "src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventSponsorsPanelProps",
+                "fileName": "src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "eventTitle": {
+          "name": "eventTitle",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sponsors": {
+          "name": "sponsors",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly ManagedSponsor[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ManagedSponsor"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ManagedSponsor[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

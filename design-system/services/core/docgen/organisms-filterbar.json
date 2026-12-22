@@ -1,0 +1,201 @@
+{
+  "components": {
+    "organisms-filterbar": {
+      "id": "organisms-filterbar",
+      "path": "./src/presentation/components/organisms/FilterBar/FilterBar.stories.tsx",
+      "name": "FilterBar",
+      "description": "Toolbar of a list: search box on the left; filters and actions on the right. It stacks on small\nscreens.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FilterBar",
+        "exportName": "FilterBar",
+        "filePath": "src/presentation/components/organisms/FilterBar/FilterBar.tsx",
+        "props": {
+          "searchLabel": {
+            "name": "searchLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Buscar'"
+            },
+            "parent": {
+              "name": "FilterBarProps",
+              "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterBarProps",
+                "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+              }
+            ]
+          },
+          "filters": {
+            "name": "filters",
+            "required": false,
+            "type": {
+              "name": "readonly FilterSpec[]",
+              "element": {
+                "name": "FilterSpec"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "FilterBarProps",
+              "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterBarProps",
+                "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "FilterValue"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterBarProps",
+              "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterBarProps",
+                "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: FilterValue) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterBarProps",
+              "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterBarProps",
+                "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The list's actions on the right, for example «Exportar» or «Nuevo …».",
+            "defaultValue": null,
+            "parent": {
+              "name": "FilterBarProps",
+              "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FilterBarProps",
+                "fileName": "src/presentation/components/organisms/FilterBar/FilterBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "searchLabel": {
+          "name": "searchLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Buscar'"
+            }
+          }
+        },
+        "filters": {
+          "name": "filters",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly FilterSpec[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FilterSpec"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly FilterSpec[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "FilterValue"
+          },
+          "table": {
+            "type": {
+              "summary": "FilterValue"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: FilterValue) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: FilterValue) => void"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "The list's actions on the right, for example «Exportar» or «Nuevo …».",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

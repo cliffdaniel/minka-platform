@@ -1,0 +1,94 @@
+{
+  "components": {
+    "foundations-mascot-wikurunacross": {
+      "id": "foundations-mascot-wikurunacross",
+      "path": "./src/presentation/components/foundations/Wiku/WikuRunAcross.stories.tsx",
+      "name": "WikuRunAcross",
+      "description": "Wiku runs across a short track and stops (section 6: the 404, 403 and 500 pages). The run is CSS,\nso it starts with the first paint; he stands still in his idle pose once he arrives, even when\nthe page hydrates after the run ended. With reduced motion he is already there, standing.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WikuRunAcross",
+        "exportName": "WikuRunAcross",
+        "filePath": "src/presentation/components/foundations/Wiku/WikuRunAcross.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Wiku's height in px.",
+            "defaultValue": {
+              "value": "160"
+            },
+            "parent": {
+              "name": "WikuRunAcrossProps",
+              "fileName": "src/presentation/components/foundations/Wiku/WikuRunAcross.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuRunAcrossProps",
+                "fileName": "src/presentation/components/foundations/Wiku/WikuRunAcross.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hidden from assistive technology (the default: the page's text says what happened).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "WikuRunAcrossProps",
+              "fileName": "src/presentation/components/foundations/Wiku/WikuRunAcross.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuRunAcrossProps",
+                "fileName": "src/presentation/components/foundations/Wiku/WikuRunAcross.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Wiku's height in px.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "160"
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "Hidden from assistive technology (the default: the page's text says what happened).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

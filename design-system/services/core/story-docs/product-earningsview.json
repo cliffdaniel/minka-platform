@@ -1,0 +1,123 @@
+{
+  "components": {
+    "product-earningsview": {
+      "id": "product-earningsview",
+      "name": "EarningsView",
+      "path": "./src/presentation/components/product/photos/EarningsView/EarningsView.stories.tsx",
+      "import": "import { EarningsView } from './EarningsView';\nimport { photographerEarnings } from '@/src/presentation/fixtures/photo-sales';",
+      "stories": {
+        "product-earningsview--photographer": {
+          "id": "product-earningsview--photographer",
+          "name": "Photographer",
+          "snippet": "const Photographer = () => <EarningsView earnings={photographerEarnings} />;",
+          "template": [
+            "const Photographer = () => <EarningsView",
+            {
+              "kind": "attr",
+              "arg": "earnings",
+              "text": " earnings={photographerEarnings}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "earnings"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "product-earningsview--for-super-admin": {
+          "id": "product-earningsview--for-super-admin",
+          "name": "For Super Admin",
+          "snippet": "const ForSuperAdmin = () => (\n  <EarningsView earnings={photographerEarnings} admin />\n);",
+          "template": [
+            "const ForSuperAdmin = () => (\n  <EarningsView",
+            {
+              "kind": "attr",
+              "arg": "earnings",
+              "text": " earnings={photographerEarnings}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "admin",
+              "text": " admin",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "earnings",
+                "admin"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-earningsview--no-sales-yet": {
+          "id": "product-earningsview--no-sales-yet",
+          "name": "No Sales Yet",
+          "snippet": "const NoSalesYet = () => (\n  <EarningsView\n    earnings={{\n        ...photographerEarnings,\n        totals: {\n            orders: 0,\n            gross: 0,\n            commission: 0,\n            net: 0,\n            paidOut: 0,\n            paidDirect: 0,\n            balance: 0,\n        },\n        albums: [],\n        months: [],\n        payouts: [],\n    }}\n  />\n);",
+          "template": [
+            "const NoSalesYet = () => (\n  <EarningsView",
+            {
+              "kind": "attr",
+              "arg": "earnings",
+              "text": "\n    earnings={{\n        ...photographerEarnings,\n        totals: {\n            orders: 0,\n            gross: 0,\n            commission: 0,\n            net: 0,\n            paidOut: 0,\n            paidDirect: 0,\n            balance: 0,\n        },\n        albums: [],\n        months: [],\n        payouts: [],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "earnings"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...photographerEarnings` could not be resolved statically."
+        },
+        "product-earningsview--paid-by-yape": {
+          "id": "product-earningsview--paid-by-yape",
+          "name": "Paid By Yape",
+          "snippet": "const PaidByYape = () => (\n  <EarningsView\n    earnings={{\n        ...photographerEarnings,\n        totals: { ...photographerEarnings.totals, net: 542.4, paidDirect: 60, balance: 182.4 },\n    }}\n  />\n);",
+          "template": [
+            "const PaidByYape = () => (\n  <EarningsView",
+            {
+              "kind": "attr",
+              "arg": "earnings",
+              "text": "\n    earnings={{\n        ...photographerEarnings,\n        totals: { ...photographerEarnings.totals, net: 542.4, paidDirect: 60, balance: 182.4 },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "earnings"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Sales paid directly through Yape: they count in the net, but the photographer already collected\nthem and they are not left to pay out.",
+          "warning": "Incomplete snippet: `...photographerEarnings` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

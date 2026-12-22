@@ -1,0 +1,166 @@
+{
+  "components": {
+    "atoms-switch": {
+      "id": "atoms-switch",
+      "name": "Switch",
+      "path": "./src/presentation/components/atoms/Switch/Switch.stories.tsx",
+      "import": "import { Switch } from './Switch';",
+      "stories": {
+        "atoms-switch--off": {
+          "id": "atoms-switch--off",
+          "name": "Off",
+          "snippet": "const Off = () => <Switch label=\"Recibir avisos\" />;",
+          "template": [
+            "const Off = () => <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Recibir avisos\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-switch--on": {
+          "id": "atoms-switch--on",
+          "name": "On",
+          "snippet": "const On = () => <Switch label=\"Recibir avisos\" defaultChecked />;",
+          "template": [
+            "const On = () => <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Recibir avisos\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultChecked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-switch--small": {
+          "id": "atoms-switch--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Switch label=\"Compacto\" size=\"sm\" defaultChecked />;",
+          "template": [
+            "const Small = () => <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Compacto\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"sm\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "size",
+                "defaultChecked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-switch--disabled": {
+          "id": "atoms-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Switch label=\"No disponible\" disabled />;",
+          "template": [
+            "const Disabled = () => <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"No disponible\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-switch--toggle": {
+          "id": "atoms-switch--toggle",
+          "name": "Toggle",
+          "snippet": "const Toggle = () => <Switch label=\"Recibir avisos\" />;",
+          "template": [
+            "const Toggle = () => <Switch",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Recibir avisos\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

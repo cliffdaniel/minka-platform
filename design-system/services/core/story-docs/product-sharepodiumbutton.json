@@ -1,0 +1,53 @@
+{
+  "components": {
+    "product-sharepodiumbutton": {
+      "id": "product-sharepodiumbutton",
+      "name": "SharePodiumButton",
+      "path": "./src/presentation/components/product/podiums/SharePodiumButton/SharePodiumButton.stories.tsx",
+      "import": "import { SharePodiumButton } from './SharePodiumButton';",
+      "stories": {
+        "product-sharepodiumbutton--default": {
+          "id": "product-sharepodiumbutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SharePodiumButton\n    path={`${podiumsPath}#general-damas`}\n    title=\"General Damas · 21K\"\n    text=\"Podio de Trail Ficticio del Valle 2026\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SharePodiumButton",
+            {
+              "kind": "attr",
+              "arg": "path",
+              "text": "\n    path={`${podiumsPath}#general-damas`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"General Damas · 21K\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Podio de Trail Ficticio del Valle 2026\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "path",
+                "title",
+                "text"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `podiumsPath` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

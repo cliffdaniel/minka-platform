@@ -1,0 +1,52 @@
+{
+  "components": {
+    "product-phonesignupform": {
+      "id": "product-phonesignupform",
+      "path": "./src/presentation/components/product/account/PhoneSignUpForm/PhoneSignUpForm.stories.tsx",
+      "name": "PhoneSignUpForm",
+      "description": "`/login/completar` after verifying a new phone number: only the name is missing (and the email,\nif they want).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhoneSignUpForm",
+        "exportName": "PhoneSignUpForm",
+        "filePath": "src/presentation/components/product/account/PhoneSignUpForm/PhoneSignUpForm.tsx",
+        "props": {
+          "phone": {
+            "name": "phone",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The verified number, masked (`+51 9•• ••• 123`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhoneSignUpFormProps",
+              "fileName": "src/presentation/components/product/account/PhoneSignUpForm/PhoneSignUpForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhoneSignUpFormProps",
+                "fileName": "src/presentation/components/product/account/PhoneSignUpForm/PhoneSignUpForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "phone": {
+          "name": "phone",
+          "description": "The verified number, masked (`+51 9•• ••• 123`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

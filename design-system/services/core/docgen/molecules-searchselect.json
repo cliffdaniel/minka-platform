@@ -1,0 +1,287 @@
+{
+  "components": {
+    "molecules-searchselect": {
+      "id": "molecules-searchselect",
+      "path": "./src/presentation/components/molecules/SearchSelect/SearchSelect.stories.tsx",
+      "name": "SearchSelect<string>",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SearchSelect",
+        "exportName": "SearchSelect",
+        "filePath": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          },
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "readonly SelectOption<Value>[]",
+              "element": {
+                "name": "SelectOption<Value>"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          },
+          "initial": {
+            "name": "initial",
+            "required": false,
+            "type": {
+              "name": "SelectOption<Value>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(option: SelectOption<Value>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          },
+          "loadOptions": {
+            "name": "loadOptions",
+            "required": false,
+            "type": {
+              "name": "LoadSelectOptions<Value>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchSelectProps",
+              "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SearchSelectProps",
+                "fileName": "src/presentation/components/molecules/SearchSelect/SearchSelect.tsx"
+              }
+            ]
+          }
+        },
+        "typeParams": "Value extends string"
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly SelectOption<Value>[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SelectOption<Value>"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SelectOption<Value>[]"
+            }
+          }
+        },
+        "initial": {
+          "name": "initial",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SelectOption<Value>"
+          },
+          "table": {
+            "type": {
+              "summary": "SelectOption<Value>"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(option: SelectOption<Value>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(option: SelectOption<Value>) => void"
+            }
+          }
+        },
+        "loadOptions": {
+          "name": "loadOptions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LoadSelectOptions<Value>"
+          },
+          "table": {
+            "type": {
+              "summary": "LoadSelectOptions<Value>"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

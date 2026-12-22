@@ -1,0 +1,123 @@
+{
+  "components": {
+    "product-photographerprofileform": {
+      "id": "product-photographerprofileform",
+      "path": "./src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.stories.tsx",
+      "name": "PhotographerProfileForm",
+      "description": "The photographer's profile: the public part (name, photo, city, bio, social networks and contact)\nand their payment details, which are private.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotographerProfileForm",
+        "exportName": "PhotographerProfileForm",
+        "filePath": "src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.tsx",
+        "props": {
+          "profile": {
+            "name": "profile",
+            "required": true,
+            "type": {
+              "name": "PhotographerProfile"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotographerProfileFormProps",
+              "fileName": "src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotographerProfileFormProps",
+                "fileName": "src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.tsx"
+              }
+            ]
+          },
+          "save": {
+            "name": "save",
+            "required": false,
+            "type": {
+              "name": "(state: PhotographerProfileState, form: FormData) => Promise<PhotographerProfileState>"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "submitPhotographerProfile"
+            },
+            "parent": {
+              "name": "PhotographerProfileFormProps",
+              "fileName": "src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotographerProfileFormProps",
+                "fileName": "src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.tsx"
+              }
+            ]
+          },
+          "yapeQrPreview": {
+            "name": "yapeQrPreview",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Catalog only: the Yape QR image without going through the web app.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotographerProfileFormProps",
+              "fileName": "src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotographerProfileFormProps",
+                "fileName": "src/presentation/components/product/photos/PhotographerProfileForm/PhotographerProfileForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "profile": {
+          "name": "profile",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "PhotographerProfile"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotographerProfile"
+            }
+          }
+        },
+        "save": {
+          "name": "save",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(state: PhotographerProfileState, form: FormData) => Promise<PhotographerProfileState>"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: PhotographerProfileState, form: FormData) => Promise<PhotographerProfileState>"
+            },
+            "defaultValue": {
+              "summary": "submitPhotographerProfile"
+            }
+          }
+        },
+        "yapeQrPreview": {
+          "name": "yapeQrPreview",
+          "description": "Catalog only: the Yape QR image without going through the web app.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

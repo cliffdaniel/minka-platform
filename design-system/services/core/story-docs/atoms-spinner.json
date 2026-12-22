@@ -1,0 +1,46 @@
+{
+  "components": {
+    "atoms-spinner": {
+      "id": "atoms-spinner",
+      "name": "Spinner",
+      "path": "./src/presentation/components/atoms/Spinner/Spinner.stories.tsx",
+      "import": "import { Spinner } from './Spinner';",
+      "stories": {
+        "atoms-spinner--default": {
+          "id": "atoms-spinner--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Spinner />;",
+          "template": [
+            "const Default = () => <Spinner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "atoms-spinner--sizes": {
+          "id": "atoms-spinner--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n    <div className=\"flex items-center gap-4\">\n        {[16, 24, 32, 48].map((size) => (\n            <Spinner key={size} size={size} />\n        ))}\n    </div>\n);",
+          "template": [
+            "const Sizes = () => (\n    <div className=\"flex items-center gap-4\">\n        {[16, 24, 32, 48].map((size) => (\n            <Spinner key={size} size={size} />\n        ))}\n    </div>\n);"
+          ]
+        },
+        "atoms-spinner--on-brand": {
+          "id": "atoms-spinner--on-brand",
+          "name": "On Brand",
+          "snippet": "const OnBrand = () => (\n    <div\n        style={{\n            background: 'var(--runkay-color-brand)',\n            padding: 16,\n            display: 'inline-block',\n            borderRadius: 12,\n        }}\n    >\n        <Spinner tone=\"light\" />\n    </div>\n);",
+          "template": [
+            "const OnBrand = () => (\n    <div\n        style={{\n            background: 'var(--runkay-color-brand)',\n            padding: 16,\n            display: 'inline-block',\n            borderRadius: 12,\n        }}\n    >\n        <Spinner tone=\"light\" />\n    </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

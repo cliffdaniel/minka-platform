@@ -1,0 +1,202 @@
+{
+  "components": {
+    "atoms-text": {
+      "id": "atoms-text",
+      "path": "./src/presentation/components/atoms/Text/Text.stories.tsx",
+      "name": "Text",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Text",
+        "exportName": "Text",
+        "filePath": "src/presentation/components/atoms/Text/Text.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"body\" | \"label\" | \"caption\"",
+              "value": [
+                {
+                  "value": "\"body\""
+                },
+                {
+                  "value": "\"label\""
+                },
+                {
+                  "value": "\"caption\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'body'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/presentation/components/atoms/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/presentation/components/atoms/Text/Text.tsx"
+              }
+            ]
+          },
+          "weight": {
+            "name": "weight",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"regular\" | \"bold\"",
+              "value": [
+                {
+                  "value": "\"regular\""
+                },
+                {
+                  "value": "\"bold\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'regular'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/presentation/components/atoms/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/presentation/components/atoms/Text/Text.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"muted\" | \"brand\" | \"danger\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"muted\""
+                },
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"danger\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/presentation/components/atoms/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/presentation/components/atoms/Text/Text.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 278
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"body\" | \"label\" | \"caption\"",
+            "name": "enum",
+            "value": [
+              "body",
+              "label",
+              "caption"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"body\" | \"label\" | \"caption\""
+            },
+            "defaultValue": {
+              "summary": "'body'"
+            }
+          }
+        },
+        "weight": {
+          "name": "weight",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"regular\" | \"bold\"",
+            "name": "enum",
+            "value": [
+              "regular",
+              "bold"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"regular\" | \"bold\""
+            },
+            "defaultValue": {
+              "summary": "'regular'"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"muted\" | \"brand\" | \"danger\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "muted",
+              "brand",
+              "danger"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"muted\" | \"brand\" | \"danger\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

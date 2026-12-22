@@ -1,0 +1,130 @@
+{
+  "components": {
+    "atoms-image": {
+      "id": "atoms-image",
+      "name": "Image",
+      "path": "./src/presentation/components/atoms/Image/Image.stories.tsx",
+      "import": "import { Image } from './Image';",
+      "stories": {
+        "atoms-image--wide": {
+          "id": "atoms-image--wide",
+          "name": "Wide",
+          "snippet": "const Wide = () => (\n  <Image\n    src=\"/illustrations/andes-landscape.svg\"\n    alt=\"Paisaje de los Andes al atardecer, con el sol detrás de las montañas\"\n  />\n);",
+          "template": [
+            "const Wide = () => (\n  <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"/illustrations/andes-landscape.svg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Paisaje de los Andes al atardecer, con el sol detrás de las montañas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-image--square": {
+          "id": "atoms-image--square",
+          "name": "Square",
+          "snippet": "const Square = () => (\n  <Image\n    src=\"/illustrations/andes-landscape.svg\"\n    alt=\"Paisaje de los Andes al atardecer\"\n    ratio=\"1 / 1\"\n  />\n);",
+          "template": [
+            "const Square = () => (\n  <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"/illustrations/andes-landscape.svg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Paisaje de los Andes al atardecer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "ratio",
+              "text": "\n    ratio=\"1 / 1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "ratio"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "atoms-image--contain": {
+          "id": "atoms-image--contain",
+          "name": "Contain",
+          "snippet": "const Contain = () => (\n  <Image\n    src=\"/illustrations/andes-landscape.svg\"\n    alt=\"Paisaje de los Andes al atardecer\"\n    fit=\"contain\"\n    ratio=\"1 / 1\"\n  />\n);",
+          "template": [
+            "const Contain = () => (\n  <Image",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"/illustrations/andes-landscape.svg\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"Paisaje de los Andes al atardecer\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fit",
+              "text": "\n    fit=\"contain\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "ratio",
+              "text": "\n    ratio=\"1 / 1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "fit",
+                "ratio"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

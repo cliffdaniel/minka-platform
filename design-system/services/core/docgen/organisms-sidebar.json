@@ -1,0 +1,271 @@
+{
+  "components": {
+    "organisms-sidebar": {
+      "id": "organisms-sidebar",
+      "path": "./src/presentation/components/organisms/Sidebar/Sidebar.stories.tsx",
+      "name": "Sidebar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Sidebar",
+        "exportName": "Sidebar",
+        "filePath": "src/presentation/components/organisms/Sidebar/Sidebar.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Navegación lateral'"
+            },
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+              }
+            ]
+          },
+          "sections": {
+            "name": "sections",
+            "required": true,
+            "type": {
+              "name": "readonly SidebarSection[]",
+              "element": {
+                "name": "SidebarSection"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+              }
+            ]
+          },
+          "collapsed": {
+            "name": "collapsed",
+            "required": false,
+            "type": {
+              "name": "boolean | \"auto\" | undefined"
+            },
+            "description": "`true`: always a rail; `'auto'` turns into a rail on medium screens and shows the name on\nhover or focus.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+              }
+            ]
+          },
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+              }
+            ]
+          },
+          "account": {
+            "name": "account",
+            "required": false,
+            "type": {
+              "name": "SidebarAccount"
+            },
+            "description": "The signed-in person, fixed at the foot. In the rail only their avatar shows.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "SidebarProps",
+              "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SidebarProps",
+                "fileName": "src/presentation/components/organisms/Sidebar/Sidebar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Navegación lateral'"
+            }
+          }
+        },
+        "sections": {
+          "name": "sections",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly SidebarSection[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SidebarSection"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly SidebarSection[]"
+            }
+          }
+        },
+        "collapsed": {
+          "name": "collapsed",
+          "description": "`true`: always a rail; `'auto'` turns into a rail on medium screens and shows the name on\nhover or focus.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"auto\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"auto\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "account": {
+          "name": "account",
+          "description": "The signed-in person, fixed at the foot. In the rail only their avatar shows.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SidebarAccount"
+          },
+          "table": {
+            "type": {
+              "summary": "SidebarAccount"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

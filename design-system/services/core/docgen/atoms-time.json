@@ -1,0 +1,108 @@
+{
+  "components": {
+    "atoms-time": {
+      "id": "atoms-time",
+      "path": "./src/presentation/components/atoms/Time/Time.stories.tsx",
+      "name": "Time",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Time",
+        "exportName": "Time",
+        "filePath": "src/presentation/components/atoms/Time/Time.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | number | Date"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeProps",
+              "fileName": "src/presentation/components/atoms/Time/Time.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimeProps",
+                "fileName": "src/presentation/components/atoms/Time/Time.tsx"
+              }
+            ]
+          },
+          "withTime": {
+            "name": "withTime",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TimeProps",
+              "fileName": "src/presentation/components/atoms/Time/Time.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimeProps",
+                "fileName": "src/presentation/components/atoms/Time/Time.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "TimeHTMLAttributes"
+            ],
+            "count": 279
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | number | Date"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | Date"
+            }
+          }
+        },
+        "withTime": {
+          "name": "withTime",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

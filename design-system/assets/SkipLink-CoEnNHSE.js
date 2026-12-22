@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";import{n,t as r}from"./public-anchors-CqX4U4-d.js";var i,a;function o(){return(o=e((()=>{i=t(),n(),a=({href:e=r(`content`),children:t=`Saltar al contenido`,className:n=``,...a})=>(0,i.jsx)(`a`,{href:e,className:`ds-skip ${n}`.trim(),...a,children:t})})))()}export{o as n,a as t};

@@ -1,0 +1,154 @@
+{
+  "components": {
+    "organisms-dialog": {
+      "id": "organisms-dialog",
+      "name": "Demo",
+      "path": "./src/presentation/components/organisms/Dialog/Dialog.stories.tsx",
+      "import": "import Button from '@/src/presentation/components/atoms/Button';\nimport { Dialog } from './Dialog';",
+      "stories": {
+        "organisms-dialog--closed": {
+          "id": "organisms-dialog--closed",
+          "name": "Closed",
+          "snippet": "const Closed = () => (\n  <Dialog open={false} title=\"Eliminar elemento\" onClose={() => undefined}>\n    Se quitará de la lista. Esta acción no se puede deshacer.\n  </Dialog>\n);",
+          "template": [
+            "const Closed = () => (\n  <Dialog",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": " open={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Eliminar elemento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "title",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Se quitará de la lista. Esta acción no se puede deshacer.",
+              "space": "\n    "
+            },
+            "\n  </Dialog>\n);"
+          ]
+        },
+        "organisms-dialog--open-and-cancel": {
+          "id": "organisms-dialog--open-and-cancel",
+          "name": "Open And Cancel",
+          "snippet": "const OpenAndCancel = () => (\n  <Dialog open={false} title=\"Eliminar elemento\" onClose={() => undefined}>\n    Se quitará de la lista. Esta acción no se puede deshacer.\n  </Dialog>\n);",
+          "template": [
+            "const OpenAndCancel = () => (\n  <Dialog",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": " open={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Eliminar elemento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "title",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Se quitará de la lista. Esta acción no se puede deshacer.",
+              "space": "\n    "
+            },
+            "\n  </Dialog>\n);"
+          ]
+        },
+        "organisms-dialog--is-centered": {
+          "id": "organisms-dialog--is-centered",
+          "name": "Is Centered",
+          "snippet": "const IsCentered = () => (\n  <Dialog open={false} title=\"Eliminar elemento\" onClose={() => undefined}>\n    Se quitará de la lista. Esta acción no se puede deshacer.\n  </Dialog>\n);",
+          "template": [
+            "const IsCentered = () => (\n  <Dialog",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": " open={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Eliminar elemento\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "title",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Se quitará de la lista. Esta acción no se puede deshacer.",
+              "space": "\n    "
+            },
+            "\n  </Dialog>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-ltQkTZr0.js";import{t}from"./jsx-runtime-mpJRzLmx.js";var n,r;function i(){return(i=e((()=>{n=t(),r=({tone:e=`neutral`,size:t=`sm`,className:r=``,...i})=>(0,n.jsx)(`span`,{"data-tone":e,"data-size":t,className:`ds-badge ${r}`.trim(),...i})})))()}export{i as n,r as t};

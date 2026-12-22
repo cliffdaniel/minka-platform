@@ -1,0 +1,224 @@
+{
+  "components": {
+    "product-photocreditsview": {
+      "id": "product-photocreditsview",
+      "path": "./src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.stories.tsx",
+      "name": "PhotoCreditsView",
+      "description": "`/creditos`: every credited photo the site shows, with its author, source and license.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PhotoCreditsView",
+        "exportName": "PhotoCreditsView",
+        "filePath": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx",
+        "props": {
+          "signedIn": {
+            "name": "signedIn",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PhotoCreditsViewProps",
+              "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoCreditsViewProps",
+                "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+              }
+            ]
+          },
+          "year": {
+            "name": "year",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PhotoCreditsViewProps",
+              "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoCreditsViewProps",
+                "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+              }
+            ]
+          },
+          "sitePhotos": {
+            "name": "sitePhotos",
+            "required": false,
+            "type": {
+              "name": "readonly PhotoAsset[]",
+              "element": {
+                "name": "PhotoAsset"
+              }
+            },
+            "description": "The site photo pack (block F): marketing sections and the events' «Foto referencial».",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "PhotoCreditsViewProps",
+              "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoCreditsViewProps",
+                "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+              }
+            ]
+          },
+          "eventCovers": {
+            "name": "eventCovers",
+            "required": false,
+            "type": {
+              "name": "readonly CreditedEventCover[]",
+              "element": {
+                "name": "CreditedEventCover"
+              }
+            },
+            "description": "The covers of the published events that carry a photo credit.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "PhotoCreditsViewProps",
+              "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoCreditsViewProps",
+                "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+              }
+            ]
+          },
+          "photos": {
+            "name": "photos",
+            "required": false,
+            "type": {
+              "name": "readonly PhotoRecord[]",
+              "element": {
+                "name": "PhotoRecord"
+              }
+            },
+            "description": "Photos in `public/photos/` with their written permission.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "PhotoCreditsViewProps",
+              "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PhotoCreditsViewProps",
+                "fileName": "src/presentation/components/product/public-site/PhotoCreditsView/PhotoCreditsView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "signedIn": {
+          "name": "signedIn",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "year": {
+          "name": "year",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "sitePhotos": {
+          "name": "sitePhotos",
+          "description": "The site photo pack (block F): marketing sections and the events' «Foto referencial».",
+          "type": {
+            "required": false,
+            "raw": "readonly PhotoAsset[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PhotoAsset"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PhotoAsset[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "eventCovers": {
+          "name": "eventCovers",
+          "description": "The covers of the published events that carry a photo credit.",
+          "type": {
+            "required": false,
+            "raw": "readonly CreditedEventCover[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CreditedEventCover"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly CreditedEventCover[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "photos": {
+          "name": "photos",
+          "description": "Photos in `public/photos/` with their written permission.",
+          "type": {
+            "required": false,
+            "raw": "readonly PhotoRecord[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PhotoRecord"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PhotoRecord[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "components": {
+    "organisms-datatable": {
+      "id": "organisms-datatable",
+      "name": "Table",
+      "path": "./src/presentation/components/organisms/DataTable/DataTable.stories.tsx",
+      "import": "import { Badge } from '@/src/presentation/components/atoms/Badge';\nimport Button from '@/src/presentation/components/atoms/Button';\nimport { DataTable } from './DataTable';",
+      "stories": {
+        "organisms-datatable--default": {
+          "id": "organisms-datatable--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DataTable\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-datatable--loading": {
+          "id": "organisms-datatable--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <DataTable\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}\n    loading\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": "\n    loading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "loading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-datatable--empty": {
+          "id": "organisms-datatable--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <DataTable rows={[]} empty=\"Aún no hay proyectos\" />;",
+          "template": [
+            "const Empty = () => <DataTable",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": " rows={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "empty",
+              "text": " empty=\"Aún no hay proyectos\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "empty"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "organisms-datatable--narrow": {
+          "id": "organisms-datatable--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => (\n  <DataTable\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}\n  />\n);",
+          "template": [
+            "const Narrow = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-datatable--sorts-by-column": {
+          "id": "organisms-datatable--sorts-by-column",
+          "name": "Sorts By Column",
+          "snippet": "const SortsByColumn = () => (\n  <DataTable\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}\n  />\n);",
+          "template": [
+            "const SortsByColumn = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-datatable--stacked-on-mobile": {
+          "id": "organisms-datatable--stacked-on-mobile",
+          "name": "Stacked On Mobile",
+          "snippet": "const StackedOnMobile = () => (\n  <DataTable\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}\n    stackOn=\"mobile\"\n  />\n);",
+          "template": [
+            "const StackedOnMobile = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={[\n        { id: '1', name: 'Proyecto Alfa', team: 'Diseño', state: 'Activo', tasks: 12 },\n        { id: '2', name: 'Proyecto Beta', team: 'Ingeniería', state: 'Pausado', tasks: 4 },\n        { id: '3', name: 'Proyecto Gamma', team: 'Diseño', state: 'Activo', tasks: 31 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stackOn",
+              "text": "\n    stackOn=\"mobile\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "rows",
+                "stackOn"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-datatable--with-row-actions": {
+          "id": "organisms-datatable--with-row-actions",
+          "name": "With Row Actions",
+          "snippet": "const WithRowActions = () => (\n    <DataTable\n        caption=\"Proyectos\"\n        rows={rows}\n        rowKey={(row) => row.id}\n        stackOn=\"mobile\"\n        columns={[\n            { key: 'name', header: 'Nombre', render: (row) => row.name },\n            { key: 'team', header: 'Equipo', render: (row) => row.team },\n            {\n                key: 'actions',\n                header: 'Acciones',\n                kind: 'actions',\n                render: (row) => (\n                    <Button\n                        label=\"Abrir\"\n                        aria-label={`Abrir ${row.name}`}\n                        size=\"sm\"\n                        variant=\"ghost\"\n                    />\n                ),\n            },\n        ]}\n    />\n);",
+          "template": [
+            "const WithRowActions = () => (\n    <DataTable\n        caption=\"Proyectos\"\n        rows={rows}\n        rowKey={(row) => row.id}\n        stackOn=\"mobile\"\n        columns={[\n            { key: 'name', header: 'Nombre', render: (row) => row.name },\n            { key: 'team', header: 'Equipo', render: (row) => row.team },\n            {\n                key: 'actions',\n                header: 'Acciones',\n                kind: 'actions',\n                render: (row) => (\n                    <Button\n                        label=\"Abrir\"\n                        aria-label={`Abrir ${row.name}`}\n                        size=\"sm\"\n                        variant=\"ghost\"\n                    />\n                ),\n            },\n        ]}\n    />\n);"
+          ]
+        },
+        "organisms-datatable--row-actions-on-mobile": {
+          "id": "organisms-datatable--row-actions-on-mobile",
+          "name": "Row Actions On Mobile",
+          "snippet": "const RowActionsOnMobile = () => (\n    <DataTable\n        caption=\"Proyectos\"\n        rows={rows}\n        rowKey={(row) => row.id}\n        stackOn=\"mobile\"\n        columns={[\n            { key: 'name', header: 'Nombre', render: (row) => row.name },\n            { key: 'team', header: 'Equipo', render: (row) => row.team },\n            {\n                key: 'actions',\n                header: 'Acciones',\n                kind: 'actions',\n                render: (row) => (\n                    <Button\n                        label=\"Abrir\"\n                        aria-label={`Abrir ${row.name}`}\n                        size=\"sm\"\n                        variant=\"ghost\"\n                    />\n                ),\n            },\n        ]}\n    />\n);",
+          "template": [
+            "const RowActionsOnMobile = () => (\n    <DataTable\n        caption=\"Proyectos\"\n        rows={rows}\n        rowKey={(row) => row.id}\n        stackOn=\"mobile\"\n        columns={[\n            { key: 'name', header: 'Nombre', render: (row) => row.name },\n            { key: 'team', header: 'Equipo', render: (row) => row.team },\n            {\n                key: 'actions',\n                header: 'Acciones',\n                kind: 'actions',\n                render: (row) => (\n                    <Button\n                        label=\"Abrir\"\n                        aria-label={`Abrir ${row.name}`}\n                        size=\"sm\"\n                        variant=\"ghost\"\n                    />\n                ),\n            },\n        ]}\n    />\n);"
+          ]
+        },
+        "organisms-datatable--empty-with-action": {
+          "id": "organisms-datatable--empty-with-action",
+          "name": "Empty With Action",
+          "snippet": "const EmptyWithAction = () => (\n    <DataTable\n        caption=\"Proyectos\"\n        rows={[]}\n        rowKey={() => ''}\n        columns={[{ key: 'name', header: 'Nombre', render: () => null }]}\n        emptyTitle=\"Ningún proyecto coincide con la búsqueda\"\n        emptyAction={<Button label=\"Limpiar filtros\" variant=\"outline\" size=\"sm\" />}\n    />\n);",
+          "template": [
+            "const EmptyWithAction = () => (\n    <DataTable\n        caption=\"Proyectos\"\n        rows={[]}\n        rowKey={() => ''}\n        columns={[{ key: 'name', header: 'Nombre', render: () => null }]}\n        emptyTitle=\"Ningún proyecto coincide con la búsqueda\"\n        emptyAction={<Button label=\"Limpiar filtros\" variant=\"outline\" size=\"sm\" />}\n    />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,73 @@
+{
+  "components": {
+    "product-downloadproblemview": {
+      "id": "product-downloadproblemview",
+      "path": "./src/presentation/components/product/photos/DownloadProblemView/DownloadProblemView.stories.tsx",
+      "name": "DownloadProblemView",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DownloadProblemView",
+        "exportName": "DownloadProblemView",
+        "filePath": "src/presentation/components/product/photos/DownloadProblemView/DownloadProblemView.tsx",
+        "props": {
+          "reason": {
+            "name": "reason",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"error\" | \"expired\" | \"invalid\" | \"limit\" | \"removed\"",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"expired\""
+                },
+                {
+                  "value": "\"invalid\""
+                },
+                {
+                  "value": "\"limit\""
+                },
+                {
+                  "value": "\"removed\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/presentation/components/product/photos/DownloadProblemView/DownloadProblemView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "reason": {
+          "name": "reason",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"error\" | \"expired\" | \"invalid\" | \"limit\" | \"removed\"",
+            "name": "enum",
+            "value": [
+              "error",
+              "expired",
+              "invalid",
+              "limit",
+              "removed"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"error\" | \"expired\" | \"invalid\" | \"limit\" | \"removed\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

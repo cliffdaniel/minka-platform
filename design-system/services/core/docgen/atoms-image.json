@@ -1,0 +1,180 @@
+{
+  "components": {
+    "atoms-image": {
+      "id": "atoms-image",
+      "path": "./src/presentation/components/atoms/Image/Image.stories.tsx",
+      "name": "Image",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Image",
+        "exportName": "Image",
+        "filePath": "src/presentation/components/atoms/Image/Image.tsx",
+        "props": {
+          "ratio": {
+            "name": "ratio",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'16 / 9'"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/presentation/components/atoms/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageProps",
+                "fileName": "src/presentation/components/atoms/Image/Image.tsx"
+              }
+            ]
+          },
+          "fit": {
+            "name": "fit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"cover\" | \"contain\"",
+              "value": [
+                {
+                  "value": "\"cover\""
+                },
+                {
+                  "value": "\"contain\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'cover'"
+            },
+            "parent": {
+              "name": "ImageProps",
+              "fileName": "src/presentation/components/atoms/Image/Image.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageProps",
+                "fileName": "src/presentation/components/atoms/Image/Image.tsx"
+              }
+            ]
+          },
+          "fetchPriority": {
+            "name": "fetchPriority",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"high\" | \"low\" | \"auto\"",
+              "value": [
+                {
+                  "value": "\"high\""
+                },
+                {
+                  "value": "\"low\""
+                },
+                {
+                  "value": "\"auto\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImgHTMLAttributes",
+              "fileName": "../node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "../node_modules/@types/react/index.d.ts"
+              },
+              {
+                "name": "ImgHTMLAttributes",
+                "fileName": "../node_modules/next/dist/types.d.ts"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "../node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "ImgHTMLAttributes"
+            ],
+            "count": 289
+          },
+          {
+            "fileName": "../node_modules/next/dist/compiled/@vercel/og/types.d.ts",
+            "types": [
+              "HTMLAttributes"
+            ],
+            "count": 1
+          }
+        ]
+      },
+      "argTypes": {
+        "ratio": {
+          "name": "ratio",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'16 / 9'"
+            }
+          }
+        },
+        "fit": {
+          "name": "fit",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"cover\" | \"contain\"",
+            "name": "enum",
+            "value": [
+              "cover",
+              "contain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"cover\" | \"contain\""
+            },
+            "defaultValue": {
+              "summary": "'cover'"
+            }
+          }
+        },
+        "fetchPriority": {
+          "name": "fetchPriority",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"high\" | \"low\" | \"auto\"",
+            "name": "enum",
+            "value": [
+              "high",
+              "low",
+              "auto"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"high\" | \"low\" | \"auto\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

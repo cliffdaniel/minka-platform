@@ -1,0 +1,189 @@
+{
+  "components": {
+    "molecules-trendchart": {
+      "id": "molecules-trendchart",
+      "name": "TrendChart",
+      "path": "./src/presentation/components/molecules/TrendChart/TrendChart.stories.tsx",
+      "import": "import { TrendChart } from './TrendChart';",
+      "stories": {
+        "molecules-trendchart--default": {
+          "id": "molecules-trendchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <TrendChart\n    label=\"Reservas por día\"\n    items={Array.from({ length: 45 }, (_, index) => {\n        const date = new Date(Date.UTC(2027, 1, 1 + index));\n\n        return {\n            id: date.toISOString().slice(0, 10),\n            label: new Intl.DateTimeFormat('es-PE', {\n                day: 'numeric',\n                month: 'short',\n                timeZone: 'UTC',\n            }).format(date),\n            value: [0, 1, 3, 0, 2, 5, 8, 4, 0, 1][index % 10] + (index > 38 ? 6 : 0),\n        };\n    })}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <TrendChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por día\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={Array.from({ length: 45 }, (_, index) => {\n        const date = new Date(Date.UTC(2027, 1, 1 + index));\n\n        return {\n            id: date.toISOString().slice(0, 10),\n            label: new Intl.DateTimeFormat('es-PE', {\n                day: 'numeric',\n                month: 'short',\n                timeZone: 'UTC',\n            }).format(date),\n            value: [0, 1, 3, 0, 2, 5, 8, 4, 0, 1][index % 10] + (index > 38 ? 6 : 0),\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-trendchart--few-points": {
+          "id": "molecules-trendchart--few-points",
+          "name": "Few Points",
+          "snippet": "const FewPoints = () => (\n  <TrendChart label=\"Reservas por día\" items={days.slice(0, 3)} />\n);",
+          "template": [
+            "const FewPoints = () => (\n  <TrendChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Reservas por día\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={days.slice(0, 3)}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "warning": "Incomplete snippet: `days` could not be resolved statically."
+        },
+        "molecules-trendchart--loading": {
+          "id": "molecules-trendchart--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <TrendChart\n    label=\"Reservas por día\"\n    items={Array.from({ length: 45 }, (_, index) => {\n        const date = new Date(Date.UTC(2027, 1, 1 + index));\n\n        return {\n            id: date.toISOString().slice(0, 10),\n            label: new Intl.DateTimeFormat('es-PE', {\n                day: 'numeric',\n                month: 'short',\n                timeZone: 'UTC',\n            }).format(date),\n            value: [0, 1, 3, 0, 2, 5, 8, 4, 0, 1][index % 10] + (index > 38 ? 6 : 0),\n        };\n    })}\n    status=\"loading\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <TrendChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por día\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={Array.from({ length: 45 }, (_, index) => {\n        const date = new Date(Date.UTC(2027, 1, 1 + index));\n\n        return {\n            id: date.toISOString().slice(0, 10),\n            label: new Intl.DateTimeFormat('es-PE', {\n                day: 'numeric',\n                month: 'short',\n                timeZone: 'UTC',\n            }).format(date),\n            value: [0, 1, 3, 0, 2, 5, 8, 4, 0, 1][index % 10] + (index > 38 ? 6 : 0),\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "status"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "molecules-trendchart--empty": {
+          "id": "molecules-trendchart--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <TrendChart\n    label=\"Reservas por día\"\n    items={days.map((day) => ({ ...day, value: 0 }))}\n    emptyTitle=\"Todavía no hay reservas\"\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <TrendChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por día\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={days.map((day) => ({ ...day, value: 0 }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "emptyTitle",
+              "text": "\n    emptyTitle=\"Todavía no hay reservas\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items",
+                "emptyTitle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `days` could not be resolved statically."
+        },
+        "molecules-trendchart--mobile": {
+          "id": "molecules-trendchart--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <TrendChart\n    label=\"Reservas por día\"\n    items={Array.from({ length: 45 }, (_, index) => {\n        const date = new Date(Date.UTC(2027, 1, 1 + index));\n\n        return {\n            id: date.toISOString().slice(0, 10),\n            label: new Intl.DateTimeFormat('es-PE', {\n                day: 'numeric',\n                month: 'short',\n                timeZone: 'UTC',\n            }).format(date),\n            value: [0, 1, 3, 0, 2, 5, 8, 4, 0, 1][index % 10] + (index > 38 ? 6 : 0),\n        };\n    })}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <TrendChart",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Reservas por día\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={Array.from({ length: 45 }, (_, index) => {\n        const date = new Date(Date.UTC(2027, 1, 1 + index));\n\n        return {\n            id: date.toISOString().slice(0, 10),\n            label: new Intl.DateTimeFormat('es-PE', {\n                day: 'numeric',\n                month: 'short',\n                timeZone: 'UTC',\n            }).format(date),\n            value: [0, 1, 3, 0, 2, 5, 8, 4, 0, 1][index % 10] + (index > 38 ? 6 : 0),\n        };\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

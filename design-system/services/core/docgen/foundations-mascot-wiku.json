@@ -1,0 +1,263 @@
+{
+  "components": {
+    "foundations-mascot-wiku": {
+      "id": "foundations-mascot-wiku",
+      "path": "./src/presentation/components/foundations/Wiku/Wiku.stories.tsx",
+      "name": "Wiku",
+      "description": "Wiku, Runkay's mascot, animated wherever he appears (section 6): one SVG rig with three\ndrawings and five animations on `spring-bounce`. Announced as «Wiku», or hidden with\n`decorative`. His animations stop while he is off screen; with reduced motion he holds a still\npose and nothing loops. The loops are CSS (they run before hydration and cost no JavaScript per\nframe); this component picks the pose and adds the blink, the pointer and the jump.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Wiku",
+        "exportName": "Wiku",
+        "filePath": "src/presentation/components/foundations/Wiku/Wiku.tsx",
+        "props": {
+          "animation": {
+            "name": "animation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"idle\" | \"run\" | \"jump\" | \"celebrate\" | \"wave\"",
+              "value": [
+                {
+                  "value": "\"idle\""
+                },
+                {
+                  "value": "\"run\""
+                },
+                {
+                  "value": "\"jump\""
+                },
+                {
+                  "value": "\"celebrate\""
+                },
+                {
+                  "value": "\"wave\""
+                }
+              ]
+            },
+            "description": "What he does; a new value plays it (a payment confirmed: `run` → `jump`).",
+            "defaultValue": {
+              "value": "'idle'"
+            },
+            "parent": {
+              "name": "WikuProps",
+              "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuProps",
+                "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Height in px; the width keeps the drawing's 340 × 460 proportion.",
+            "defaultValue": {
+              "value": "160"
+            },
+            "parent": {
+              "name": "WikuProps",
+              "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuProps",
+                "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Next to text that already says everything: hidden from assistive technology.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WikuProps",
+              "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuProps",
+                "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+              }
+            ]
+          },
+          "interactive": {
+            "name": "interactive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether he jumps on hover or tap and his head follows the pointer (desktop).",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "WikuProps",
+              "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuProps",
+                "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+              }
+            ]
+          },
+          "still": {
+            "name": "still",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The still pose, as with `prefers-reduced-motion` (which always gives it).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WikuProps",
+              "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuProps",
+                "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WikuProps",
+              "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WikuProps",
+                "fileName": "src/presentation/components/foundations/Wiku/Wiku.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "animation": {
+          "name": "animation",
+          "description": "What he does; a new value plays it (a payment confirmed: `run` → `jump`).",
+          "type": {
+            "required": false,
+            "raw": "\"idle\" | \"run\" | \"jump\" | \"celebrate\" | \"wave\"",
+            "name": "enum",
+            "value": [
+              "idle",
+              "run",
+              "jump",
+              "celebrate",
+              "wave"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"idle\" | \"run\" | \"jump\" | \"celebrate\" | \"wave\""
+            },
+            "defaultValue": {
+              "summary": "'idle'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Height in px; the width keeps the drawing's 340 × 460 proportion.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "160"
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "Next to text that already says everything: hidden from assistive technology.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "interactive": {
+          "name": "interactive",
+          "description": "Whether he jumps on hover or tap and his head follows the pointer (desktop).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "still": {
+          "name": "still",
+          "description": "The still pose, as with `prefers-reduced-motion` (which always gives it).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

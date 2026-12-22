@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "docs": {
+    "introduction--docs": {
+      "id": "introduction--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/introduction--docs.json#/components/introduction--docs/docs/introduction--docs"
+      },
+      "title": "Introduction",
+      "summary": "# Runkay design system Runkay helps people find, join and organize sports events, from web..."
+    },
+    "foundations-color--docs": {
+      "id": "foundations-color--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-color--docs.json#/components/foundations-color--docs/docs/foundations-color--docs"
+      },
+      "title": "Foundations/Color",
+      "summary": "# Color Runkay's palette is warm and calm: cream pages, white cards, ink text and the fore..."
+    },
+    "foundations-typography--docs": {
+      "id": "foundations-typography--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-typography--docs.json#/components/foundations-typography--docs/docs/foundations-typography--docs"
+      },
+      "title": "Foundations/Typography",
+      "summary": "# Typography Runkay speaks in one typeface: **Geist**, with **Geist Mono** for code, keys ..."
+    },
+    "foundations-spacing--docs": {
+      "id": "foundations-spacing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-spacing--docs.json#/components/foundations-spacing--docs/docs/foundations-spacing--docs"
+      },
+      "title": "Foundations/Spacing",
+      "summary": "# Spacing Space follows a 4-point scale: `space.n` is n × 4 px, so `space.4` is 16 px and ..."
+    },
+    "foundations-radius--docs": {
+      "id": "foundations-radius--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-radius--docs.json#/components/foundations-radius--docs/docs/foundations-radius--docs"
+      },
+      "title": "Foundations/Radius",
+      "summary": "# Radius Corners are soft and generous, and they grow with the size of the element: small ..."
+    },
+    "foundations-elevation--docs": {
+      "id": "foundations-elevation--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-elevation--docs.json#/components/foundations-elevation--docs/docs/foundations-elevation--docs"
+      },
+      "title": "Foundations/Elevation",
+      "summary": "# Elevation Runkay is mostly flat: surfaces separate with a hairline border and a change o..."
+    },
+    "foundations-accessibility--docs": {
+      "id": "foundations-accessibility--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-accessibility--docs.json#/components/foundations-accessibility--docs/docs/foundations-accessibility--docs"
+      },
+      "title": "Foundations/Accessibility",
+      "summary": "# Accessibility Runkay works for everyone who does sport, with a keyboard, a screen reader..."
+    },
+    "foundations-writing--docs": {
+      "id": "foundations-writing--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/foundations-writing--docs.json#/components/foundations-writing--docs/docs/foundations-writing--docs"
+      },
+      "title": "Foundations/Writing",
+      "summary": "# Writing Runkay talks to people who do sport and to the people who organize it, all over ..."
+    }
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "components": {
+    "organisms-navbar": {
+      "id": "organisms-navbar",
+      "name": "Navbar",
+      "path": "./src/presentation/components/organisms/Navbar/Navbar.stories.tsx",
+      "import": "import { Avatar } from '@/src/presentation/components/atoms/Avatar';\nimport Button from '@/src/presentation/components/atoms/Button';\nimport { IconButton } from '@/src/presentation/components/atoms/IconButton';\nimport { Logo } from '@/src/presentation/components/foundations/Logo';\nimport { Navbar } from './Navbar';\nimport { Text } from '@/src/presentation/components/atoms/Text';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "organisms-navbar--default": {
+          "id": "organisms-navbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Navbar\n    brand={<Logo />}\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}\n    actions={<Avatar name=\"Ana Pérez\" />}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-navbar--with-menu-button": {
+          "id": "organisms-navbar--with-menu-button",
+          "name": "With Menu Button",
+          "snippet": "const WithMenuButton = () => (\n  <Navbar\n    brand={<Logo />}\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}\n    actions={<Avatar name=\"Ana Pérez\" />}\n    onMenu={fn()}\n  />\n);",
+          "template": [
+            "const WithMenuButton = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMenu",
+              "text": "\n    onMenu={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions",
+                "onMenu"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-navbar--no-links": {
+          "id": "organisms-navbar--no-links",
+          "name": "No Links",
+          "snippet": "const NoLinks = () => (\n  <Navbar brand={<Logo />} items={[]} actions={<Avatar name=\"Ana Pérez\" />} />\n);",
+          "template": [
+            "const NoLinks = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": " brand={<Logo />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": " items={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": " actions={<Avatar name=\"Ana Pérez\" />}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "organisms-navbar--calls-on-menu": {
+          "id": "organisms-navbar--calls-on-menu",
+          "name": "Calls On Menu",
+          "snippet": "const CallsOnMenu = () => (\n  <Navbar\n    brand={<Logo />}\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}\n    actions={<Avatar name=\"Ana Pérez\" />}\n    onMenu={fn()}\n  />\n);",
+          "template": [
+            "const CallsOnMenu = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMenu",
+              "text": "\n    onMenu={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions",
+                "onMenu"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-navbar--with-back-and-title": {
+          "id": "organisms-navbar--with-back-and-title",
+          "name": "With Back And Title",
+          "snippet": "const WithBackAndTitle = () => (\n  <Navbar\n    brand={<Text weight=\"bold\">Detalle del proyecto</Text>}\n    items={[]}\n    actions={<>\n        <Button label=\"Nuevo\" leadingIcon=\"plus\" size=\"sm\" href=\"#\" />\n        <Avatar name=\"Ana Pérez\" />\n    </>}\n    leading={<IconButton icon=\"chevron-left\" variant=\"soft\" label=\"Volver\" href=\"#\" />}\n  />\n);",
+          "template": [
+            "const WithBackAndTitle = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Text weight=\"bold\">Detalle del proyecto</Text>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Nuevo\" leadingIcon=\"plus\" size=\"sm\" href=\"#\" />\n        <Avatar name=\"Ana Pérez\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "leading",
+              "text": "\n    leading={<IconButton icon=\"chevron-left\" variant=\"soft\" label=\"Volver\" href=\"#\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions",
+                "leading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-navbar--compact-brand": {
+          "id": "organisms-navbar--compact-brand",
+          "name": "Compact Brand",
+          "snippet": "const CompactBrand = () => (\n  <Navbar\n    brand={<Logo />}\n    items={[]}\n    actions={<Avatar name=\"Ana Pérez\" />}\n    brandOn=\"compact\"\n  />\n);",
+          "template": [
+            "const CompactBrand = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Avatar name=\"Ana Pérez\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "brandOn",
+              "text": "\n    brandOn=\"compact\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions",
+                "brandOn"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-navbar--plain": {
+          "id": "organisms-navbar--plain",
+          "name": "Plain",
+          "snippet": "const Plain = () => (\n  <Navbar\n    brand={<Logo />}\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}\n    actions={<>\n        <Button label=\"Ingresar\" variant=\"ghost\" href=\"#\" />\n        <Button label=\"Crear cuenta\" href=\"#\" />\n    </>}\n    variant=\"plain\"\n  />\n);",
+          "template": [
+            "const Plain = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Ingresar\" variant=\"ghost\" href=\"#\" />\n        <Button label=\"Crear cuenta\" href=\"#\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"plain\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Design System v1: on the page background, with the navigation in a pill."
+        },
+        "organisms-navbar--floating": {
+          "id": "organisms-navbar--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => (\n  <Navbar\n    brand={<Logo />}\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}\n    actions={<>\n        <Button label=\"Ingresar\" variant=\"ghost\" href=\"#\" />\n        <Button label=\"Crear cuenta\" href=\"#\" />\n    </>}\n    variant=\"floating\"\n  />\n);",
+          "template": [
+            "const Floating = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Ingresar\" variant=\"ghost\" href=\"#\" />\n        <Button label=\"Crear cuenta\" href=\"#\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"floating\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Floats over a hero; on a phone, the navigation moves to a second row."
+        },
+        "organisms-navbar--floating-mobile": {
+          "id": "organisms-navbar--floating-mobile",
+          "name": "Floating Mobile",
+          "snippet": "const FloatingMobile = () => (\n  <Navbar\n    brand={<Logo />}\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}\n    actions={<>\n        <Button label=\"Ingresar\" variant=\"ghost\" href=\"#\" />\n        <Button label=\"Crear cuenta\" href=\"#\" />\n    </>}\n    variant=\"floating\"\n  />\n);",
+          "template": [
+            "const FloatingMobile = () => (\n  <Navbar",
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={<Logo />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n        { label: 'Inicio', href: '#inicio', current: true },\n        { label: 'Proyectos', href: '#proyectos' },\n        { label: 'Equipo', href: '#equipo' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Ingresar\" variant=\"ghost\" href=\"#\" />\n        <Button label=\"Crear cuenta\" href=\"#\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"floating\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "brand",
+                "items",
+                "actions",
+                "variant"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

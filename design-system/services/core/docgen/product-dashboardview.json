@@ -1,0 +1,385 @@
+{
+  "components": {
+    "product-dashboardview": {
+      "id": "product-dashboardview",
+      "path": "./src/presentation/components/product/dashboard/DashboardView/DashboardView.stories.tsx",
+      "name": "DashboardView",
+      "description": "Dashboard with the reference layout: 4 indicators; main + summary; 3 equal cards; table + recent\nactivity. Everything is built with the catalog.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DashboardView",
+        "exportName": "DashboardView",
+        "filePath": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx",
+        "props": {
+          "role": {
+            "name": "role",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\"",
+              "value": [
+                {
+                  "value": "\"super_admin\""
+                },
+                {
+                  "value": "\"organizer\""
+                },
+                {
+                  "value": "\"athlete\""
+                },
+                {
+                  "value": "\"photographer\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          },
+          "period": {
+            "name": "period",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"30d\" | \"year\" | \"all\"",
+              "value": [
+                {
+                  "value": "\"30d\""
+                },
+                {
+                  "value": "\"year\""
+                },
+                {
+                  "value": "\"all\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          },
+          "now": {
+            "name": "now",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          },
+          "events": {
+            "name": "events",
+            "required": true,
+            "type": {
+              "name": "Event[]",
+              "element": {
+                "name": "Event"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          },
+          "users": {
+            "name": "users",
+            "required": false,
+            "type": {
+              "name": "User[]",
+              "element": {
+                "name": "User"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          },
+          "missing": {
+            "name": "missing",
+            "required": false,
+            "type": {
+              "name": "(\"city\" | \"description\" | \"logo\" | \"contact\")[]",
+              "element": {
+                "name": "enum",
+                "raw": "\"city\" | \"contact\" | \"description\" | \"logo\"",
+                "value": [
+                  {
+                    "value": "\"city\""
+                  },
+                  {
+                    "value": "\"contact\""
+                  },
+                  {
+                    "value": "\"description\""
+                  },
+                  {
+                    "value": "\"logo\""
+                  }
+                ]
+              }
+            },
+            "description": "Organizer only: what the profile is missing.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          },
+          "profileHistory": {
+            "name": "profileHistory",
+            "required": false,
+            "type": {
+              "name": "OrganizerProfileChange[]",
+              "element": {
+                "name": "OrganizerProfileChange"
+              }
+            },
+            "description": "Organizer only: the first page of their profile's history.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          },
+          "stats": {
+            "name": "stats",
+            "required": false,
+            "type": {
+              "name": "DashboardStats"
+            },
+            "description": "Indicators with the previous period; without them, the panel counts on its own and shows no\nvariation.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DashboardViewProps",
+              "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DashboardViewProps",
+                "fileName": "src/presentation/components/product/dashboard/DashboardView/DashboardView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "role": {
+          "name": "role",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\"",
+            "name": "enum",
+            "value": [
+              "super_admin",
+              "organizer",
+              "athlete",
+              "photographer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"super_admin\" | \"organizer\" | \"athlete\" | \"photographer\""
+            }
+          }
+        },
+        "period": {
+          "name": "period",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"30d\" | \"year\" | \"all\"",
+            "name": "enum",
+            "value": [
+              "30d",
+              "year",
+              "all"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"30d\" | \"year\" | \"all\""
+            }
+          }
+        },
+        "now": {
+          "name": "now",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "events": {
+          "name": "events",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "Event[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "Event"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "Event[]"
+            }
+          }
+        },
+        "users": {
+          "name": "users",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "User[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "User"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "User[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "missing": {
+          "name": "missing",
+          "description": "Organizer only: what the profile is missing.",
+          "type": {
+            "required": false,
+            "raw": "(\"city\" | \"description\" | \"logo\" | \"contact\")[]",
+            "name": "array",
+            "value": {
+              "raw": "\"city\" | \"contact\" | \"description\" | \"logo\"",
+              "name": "enum",
+              "value": [
+                "city",
+                "contact",
+                "description",
+                "logo"
+              ]
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "(\"city\" | \"description\" | \"logo\" | \"contact\")[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "profileHistory": {
+          "name": "profileHistory",
+          "description": "Organizer only: the first page of their profile's history.",
+          "type": {
+            "required": false,
+            "raw": "OrganizerProfileChange[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "OrganizerProfileChange"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "OrganizerProfileChange[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "stats": {
+          "name": "stats",
+          "description": "Indicators with the previous period; without them, the panel counts on its own and shows no\nvariation.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DashboardStats"
+          },
+          "table": {
+            "type": {
+              "summary": "DashboardStats"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "components": {
+    "product-staffeventsview": {
+      "id": "product-staffeventsview",
+      "name": "StaffEventsView",
+      "path": "./src/presentation/components/product/athletes/StaffEventsView/StaffEventsView.stories.tsx",
+      "import": "import { StaffEventsView } from './StaffEventsView';",
+      "stories": {
+        "product-staffeventsview--one-event": {
+          "id": "product-staffeventsview--one-event",
+          "name": "One Event",
+          "snippet": "const OneEvent = () => (\n  <StaffEventsView\n    events={[\n        {\n            eventId: 'e-1',\n            title: 'Trail del Valle 2027',\n            date: '2027-03-14T07:00:00-05:00',\n            endDate: null,\n            city: 'Cusco',\n            permissions: ['kit_delivery'],\n            accessEndsAt: '2027-03-16T23:59:59-05:00',\n        },\n    ]}\n  />\n);",
+          "template": [
+            "const OneEvent = () => (\n  <StaffEventsView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": "\n    events={[\n        {\n            eventId: 'e-1',\n            title: 'Trail del Valle 2027',\n            date: '2027-03-14T07:00:00-05:00',\n            endDate: null,\n            city: 'Cusco',\n            permissions: ['kit_delivery'],\n            accessEndsAt: '2027-03-16T23:59:59-05:00',\n        },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-staffeventsview--no-events": {
+          "id": "product-staffeventsview--no-events",
+          "name": "No Events",
+          "snippet": "const NoEvents = () => <StaffEventsView events={[]} />;",
+          "template": [
+            "const NoEvents = () => <StaffEventsView",
+            {
+              "kind": "attr",
+              "arg": "events",
+              "text": " events={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "events"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

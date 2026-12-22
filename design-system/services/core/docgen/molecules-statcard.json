@@ -1,0 +1,489 @@
+{
+  "components": {
+    "molecules-statcard": {
+      "id": "molecules-statcard",
+      "path": "./src/presentation/components/molecules/StatCard/StatCard.stories.tsx",
+      "name": "StatCard",
+      "description": "Indicator: a highlighted icon, label, value, detail and a change with an arrow.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatCard",
+        "exportName": "StatCard",
+        "filePath": "src/presentation/components/molecules/StatCard/StatCard.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+              "value": [
+                {
+                  "value": "\"alert\""
+                },
+                {
+                  "value": "\"arrow-down\""
+                },
+                {
+                  "value": "\"arrow-right\""
+                },
+                {
+                  "value": "\"arrow-up\""
+                },
+                {
+                  "value": "\"athletics\""
+                },
+                {
+                  "value": "\"bell\""
+                },
+                {
+                  "value": "\"calendar\""
+                },
+                {
+                  "value": "\"check\""
+                },
+                {
+                  "value": "\"check-circle\""
+                },
+                {
+                  "value": "\"chevron-down\""
+                },
+                {
+                  "value": "\"chevron-left\""
+                },
+                {
+                  "value": "\"chevron-right\""
+                },
+                {
+                  "value": "\"chevron-up\""
+                },
+                {
+                  "value": "\"clock\""
+                },
+                {
+                  "value": "\"close\""
+                },
+                {
+                  "value": "\"cycling\""
+                },
+                {
+                  "value": "\"download\""
+                },
+                {
+                  "value": "\"duathlon\""
+                },
+                {
+                  "value": "\"edit\""
+                },
+                {
+                  "value": "\"external\""
+                },
+                {
+                  "value": "\"eye\""
+                },
+                {
+                  "value": "\"eye-off\""
+                },
+                {
+                  "value": "\"fitness\""
+                },
+                {
+                  "value": "\"flag\""
+                },
+                {
+                  "value": "\"home\""
+                },
+                {
+                  "value": "\"image\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"lock\""
+                },
+                {
+                  "value": "\"log-out\""
+                },
+                {
+                  "value": "\"map-pin\""
+                },
+                {
+                  "value": "\"menu\""
+                },
+                {
+                  "value": "\"minus\""
+                },
+                {
+                  "value": "\"more\""
+                },
+                {
+                  "value": "\"other\""
+                },
+                {
+                  "value": "\"plus\""
+                },
+                {
+                  "value": "\"running\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"settings\""
+                },
+                {
+                  "value": "\"smartphone\""
+                },
+                {
+                  "value": "\"star\""
+                },
+                {
+                  "value": "\"swimming\""
+                },
+                {
+                  "value": "\"trail\""
+                },
+                {
+                  "value": "\"trash\""
+                },
+                {
+                  "value": "\"triathlon\""
+                },
+                {
+                  "value": "\"upload\""
+                },
+                {
+                  "value": "\"user\""
+                },
+                {
+                  "value": "\"users\""
+                },
+                {
+                  "value": "\"x-circle\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "detail": {
+            "name": "detail",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "trend": {
+            "name": "trend",
+            "required": false,
+            "type": {
+              "name": "StatTrend"
+            },
+            "description": "Change against the previous period.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "trendContext": {
+            "name": "trendContext",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the change is compared against, for screen readers.",
+            "defaultValue": {
+              "value": "'frente al periodo anterior'"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "tone": {
+            "name": "tone",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"brand\" | \"sky\" | \"sun\" | \"coral\" | \"violet\" | \"mint\"",
+              "value": [
+                {
+                  "value": "\"brand\""
+                },
+                {
+                  "value": "\"sky\""
+                },
+                {
+                  "value": "\"sun\""
+                },
+                {
+                  "value": "\"coral\""
+                },
+                {
+                  "value": "\"violet\""
+                },
+                {
+                  "value": "\"mint\""
+                }
+              ]
+            },
+            "description": "Design System v1: soft icon color (a system accent mixed with the surface).",
+            "defaultValue": {
+              "value": "'brand'"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/presentation/components/molecules/StatCard/StatCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\"",
+            "name": "enum",
+            "value": [
+              "alert",
+              "arrow-down",
+              "arrow-right",
+              "arrow-up",
+              "athletics",
+              "bell",
+              "calendar",
+              "check",
+              "check-circle",
+              "chevron-down",
+              "chevron-left",
+              "chevron-right",
+              "chevron-up",
+              "clock",
+              "close",
+              "cycling",
+              "download",
+              "duathlon",
+              "edit",
+              "external",
+              "eye",
+              "eye-off",
+              "fitness",
+              "flag",
+              "home",
+              "image",
+              "info",
+              "link",
+              "lock",
+              "log-out",
+              "map-pin",
+              "menu",
+              "minus",
+              "more",
+              "other",
+              "plus",
+              "running",
+              "search",
+              "settings",
+              "smartphone",
+              "star",
+              "swimming",
+              "trail",
+              "trash",
+              "triathlon",
+              "upload",
+              "user",
+              "users",
+              "x-circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"alert\" | \"arrow-down\" | \"arrow-right\" | \"arrow-up\" | \"athletics\" | \"bell\" | \"calendar\" | \"check\" | \"check-circle\" | \"chevron-down\" | \"chevron-left\" | \"chevron-right\" | \"chevron-up\" | \"clock\" | \"close\" | \"cycling\" | \"download\" | \"duathlon\" | \"edit\" | \"external\" | \"eye\" | \"eye-off\" | \"fitness\" | \"flag\" | \"home\" | \"image\" | \"info\" | \"link\" | \"lock\" | \"log-out\" | \"map-pin\" | \"menu\" | \"minus\" | \"more\" | \"other\" | \"plus\" | \"running\" | \"search\" | \"settings\" | \"smartphone\" | \"star\" | \"swimming\" | \"trail\" | \"trash\" | \"triathlon\" | \"upload\" | \"user\" | \"users\" | \"x-circle\""
+            }
+          }
+        },
+        "detail": {
+          "name": "detail",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "trend": {
+          "name": "trend",
+          "description": "Change against the previous period.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "StatTrend"
+          },
+          "table": {
+            "type": {
+              "summary": "StatTrend"
+            }
+          }
+        },
+        "trendContext": {
+          "name": "trendContext",
+          "description": "What the change is compared against, for screen readers.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'frente al periodo anterior'"
+            }
+          }
+        },
+        "tone": {
+          "name": "tone",
+          "description": "Design System v1: soft icon color (a system accent mixed with the surface).",
+          "type": {
+            "required": false,
+            "raw": "\"brand\" | \"sky\" | \"sun\" | \"coral\" | \"violet\" | \"mint\"",
+            "name": "enum",
+            "value": [
+              "brand",
+              "sky",
+              "sun",
+              "coral",
+              "violet",
+              "mint"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"brand\" | \"sky\" | \"sun\" | \"coral\" | \"violet\" | \"mint\""
+            },
+            "defaultValue": {
+              "summary": "'brand'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2647 @@
+{
+  "v": 1,
+  "components": {
+    "foundations-motion": {
+      "id": "foundations-motion",
+      "name": "MotionDemo",
+      "description": "The live demos of the Motion page (`Foundations/Motion`, `Motion.mdx`), drawn from the motion\ntokens. They are stories so Storybook wraps them in the preview's `MotionConfig`: the toolbar's\nMotion global reaches them. Hidden from the sidebar (`!dev`); the Vitest runner still renders and\nchecks them.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-motion.json#/components/foundations-motion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-motion.json#/components/foundations-motion"
+      },
+      "docs": {
+        "foundations-motion--docs": {
+          "id": "foundations-motion--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/foundations-motion.json#/components/foundations-motion/docs/foundations-motion--docs"
+          },
+          "summary": "# Motion Motion explains what changed: where a sheet came from, that a payment went throug..."
+        }
+      }
+    },
+    "foundations-layout-and-grid": {
+      "id": "foundations-layout-and-grid",
+      "name": "UniformCardGrid",
+      "description": "The demo of the Layout and grid page (`Foundations/Layout and grid`, `LayoutAndGrid.mdx`): cards\nwith one-, two- and three-line titles that still line up. Hidden from the sidebar (`!dev`); the\nVitest runner still renders and checks it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-layout-and-grid.json#/components/foundations-layout-and-grid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-layout-and-grid.json#/components/foundations-layout-and-grid"
+      },
+      "docs": {
+        "foundations-layout-and-grid--docs": {
+          "id": "foundations-layout-and-grid--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/foundations-layout-and-grid.json#/components/foundations-layout-and-grid/docs/foundations-layout-and-grid--docs"
+          },
+          "summary": "# Layout and grid Pages are built on one centered column that stops growing at `layout.pag..."
+        }
+      }
+    },
+    "foundations-icons": {
+      "id": "foundations-icons",
+      "name": "Icon",
+      "description": "The stories of `Icon`, under the Icons page (`foundations/Icons.mdx`), which replaces their\nautodocs page.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-icons.json#/components/foundations-icons"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-icons.json#/components/foundations-icons"
+      },
+      "docs": {
+        "foundations-icons--docs": {
+          "id": "foundations-icons--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/foundations-icons.json#/components/foundations-icons/docs/foundations-icons--docs"
+          },
+          "summary": "# Icons Runkay has one icon set: stroke icons drawn on a 24 × 24 grid with round caps and ..."
+        }
+      }
+    },
+    "foundations-logo": {
+      "id": "foundations-logo",
+      "name": "Logo",
+      "description": "The stories of `Logo` and `BrandMark`, under the Logo page (`foundations/Logo.mdx`), which\nreplaces their autodocs page.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-logo.json#/components/foundations-logo"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-logo.json#/components/foundations-logo"
+      },
+      "docs": {
+        "foundations-logo--docs": {
+          "id": "foundations-logo--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/foundations-logo.json#/components/foundations-logo/docs/foundations-logo--docs"
+          },
+          "summary": "# Logo The Runkay logo is **«La R veloz»**: a heavy italic R with three speed cuts in its ..."
+        }
+      }
+    },
+    "foundations-mascot-wiku": {
+      "id": "foundations-mascot-wiku",
+      "name": "Wiku",
+      "description": "Wiku, Runkay's mascot, animated wherever he appears (section 6): one SVG rig with three\ndrawings and five animations on `spring-bounce`. Announced as «Wiku», or hidden with\n`decorative`. His animations stop while he is off screen; with reduced motion he holds a still\npose and nothing loops. The loops are CSS (they run before hydration and cost no JavaScript per\nframe); this component picks the pose and adds the blink, the pointer and the jump.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-mascot-wiku.json#/components/foundations-mascot-wiku"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-mascot-wiku.json#/components/foundations-mascot-wiku"
+      },
+      "docs": {
+        "foundations-mascot-wiku--mascot": {
+          "id": "foundations-mascot-wiku--mascot",
+          "name": "Mascot",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/foundations-mascot-wiku.json#/components/foundations-mascot-wiku/docs/foundations-mascot-wiku--mascot"
+          },
+          "summary": "# Mascot **Wiku** is Runkay's mascot: a vicuña from the Andes in full body, «Wiku canchero..."
+        }
+      }
+    },
+    "foundations-mascot-wikurunacross": {
+      "id": "foundations-mascot-wikurunacross",
+      "name": "WikuRunAcross",
+      "description": "Wiku runs across a short track and stops (section 6: the 404, 403 and 500 pages). The run is CSS,\nso it starts with the first paint; he stands still in his idle pose once he arrives, even when\nthe page hydrates after the run ended. With reduced motion he is already there, standing.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-mascot-wikurunacross.json#/components/foundations-mascot-wikurunacross"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-mascot-wikurunacross.json#/components/foundations-mascot-wikurunacross"
+      }
+    },
+    "foundations-photography": {
+      "id": "foundations-photography",
+      "name": "PhotoScrimDemo",
+      "description": "The demo of the Photography page (`Foundations/Photography`, `Photography.mdx`). Hidden from the\nsidebar (`!dev`); the Vitest runner still renders and checks it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-photography.json#/components/foundations-photography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-photography.json#/components/foundations-photography"
+      },
+      "docs": {
+        "foundations-photography--docs": {
+          "id": "foundations-photography--docs",
+          "name": "Docs",
+          "mdx": {
+            "$ref": "../services/addon-docs/mdx/foundations-photography.json#/components/foundations-photography/docs/foundations-photography--docs"
+          },
+          "summary": "# Photography Runkay shows sport as it is: real people at real events, in natural light, a..."
+        }
+      }
+    },
+    "foundations-animation-countup": {
+      "id": "foundations-animation-countup",
+      "name": "CountUp",
+      "description": "A countdown, KPI or counter that counts up once, the first time it is visible (section 5). The\nserver renders the final number, so it is right without JavaScript and for search engines; screen\nreaders always read the final number, never the steps. A number already on screen when the page\nhydrates is not restarted (that would flash), and with reduced motion it never moves. When\n`value` changes later it counts from the number shown to the new one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-animation-countup.json#/components/foundations-animation-countup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-animation-countup.json#/components/foundations-animation-countup"
+      }
+    },
+    "foundations-animation-layoutlist": {
+      "id": "foundations-animation-layoutlist",
+      "name": "LayoutList",
+      "description": "A list whose items reflow with Motion `layout` when filters change (section 5, «Filters»): the\nitems that stay glide to their new place, new ones fade in and the ones that go fade out while\nthey leave the flow (`popLayout`). The first render shows everything at once, so server-rendered\nitems are visible before hydration. It works across navigations that only change the query (the\npage keeps its state), which is how the filters in the URL work.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-animation-layoutlist.json#/components/foundations-animation-layoutlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-animation-layoutlist.json#/components/foundations-animation-layoutlist"
+      }
+    },
+    "foundations-animation-tokens": {
+      "id": "foundations-animation-tokens",
+      "name": "MotionTokens",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-animation-tokens.json#/components/foundations-animation-tokens"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-animation-tokens.json#/components/foundations-animation-tokens"
+      }
+    },
+    "foundations-animation-staggerlist": {
+      "id": "foundations-animation-staggerlist",
+      "name": "StaggerList",
+      "description": "Results that appear one by one (section 5: selfie search, bib search). Its items start hidden,\nso use it for content that arrives on the client, never for what the server renders on first load.\nItems added later appear on their own. With reduced motion each item only fades in.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-animation-staggerlist.json#/components/foundations-animation-staggerlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-animation-staggerlist.json#/components/foundations-animation-staggerlist"
+      }
+    },
+    "foundations-animation-successcheck": {
+      "id": "foundations-animation-successcheck",
+      "name": "SuccessCheck",
+      "description": "The success mark (kit delivered, payment confirmed, document signed): the disc pops in with\n`spring-bounce` and the tick draws itself. It is decorative: the text next to it says what\nhappened. Pair it with `successHaptic()` when the person caused it. With reduced motion only the\ndisc fades in and the tick appears drawn.",
+      "docgen": {
+        "$ref": "../services/core/docgen/foundations-animation-successcheck.json#/components/foundations-animation-successcheck"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/foundations-animation-successcheck.json#/components/foundations-animation-successcheck"
+      }
+    },
+    "atoms-avatar": {
+      "id": "atoms-avatar",
+      "name": "Avatar",
+      "description": "A person's or a brand's picture: the photo, or else their initials. The initials are part of the\npicture, like the photo, so CSS draws them from `data-initials` and the avatar has no text of its\nown: a button or a link around it keeps the name it is given, and its visible label is not a\npair of letters that name would have to repeat (WCAG 2.5.3).",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-avatar.json#/components/atoms-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-avatar.json#/components/atoms-avatar"
+      }
+    },
+    "atoms-badge": {
+      "id": "atoms-badge",
+      "name": "Badge",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-badge.json#/components/atoms-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-badge.json#/components/atoms-badge"
+      }
+    },
+    "atoms-banner": {
+      "id": "atoms-banner",
+      "name": "Banner",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-banner.json#/components/atoms-banner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-banner.json#/components/atoms-banner"
+      }
+    },
+    "atoms-breadcrumb": {
+      "id": "atoms-breadcrumb",
+      "name": "Breadcrumb",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-breadcrumb.json#/components/atoms-breadcrumb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-breadcrumb.json#/components/atoms-breadcrumb"
+      }
+    },
+    "atoms-button": {
+      "id": "atoms-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-button.json#/components/atoms-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-button.json#/components/atoms-button"
+      }
+    },
+    "atoms-caption": {
+      "id": "atoms-caption",
+      "name": "Caption",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-caption.json#/components/atoms-caption"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-caption.json#/components/atoms-caption"
+      }
+    },
+    "atoms-checkbox": {
+      "id": "atoms-checkbox",
+      "name": "Checkbox",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-checkbox.json#/components/atoms-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-checkbox.json#/components/atoms-checkbox"
+      }
+    },
+    "atoms-chip": {
+      "id": "atoms-chip",
+      "name": "Chip",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-chip.json#/components/atoms-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-chip.json#/components/atoms-chip"
+      }
+    },
+    "atoms-container": {
+      "id": "atoms-container",
+      "name": "Container",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-container.json#/components/atoms-container"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-container.json#/components/atoms-container"
+      }
+    },
+    "atoms-contourpattern": {
+      "id": "atoms-contourpattern",
+      "name": "ContourPattern",
+      "description": "Faint contour lines, like a trail map, for the background of a panel. It is decorative: it\ninherits the text color (`color`), and the caller sets the opacity. It covers its whole\ncontainer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-contourpattern.json#/components/atoms-contourpattern"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-contourpattern.json#/components/atoms-contourpattern"
+      }
+    },
+    "atoms-counter": {
+      "id": "atoms-counter",
+      "name": "Counter",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-counter.json#/components/atoms-counter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-counter.json#/components/atoms-counter"
+      }
+    },
+    "atoms-disciplinebadge": {
+      "id": "atoms-disciplinebadge",
+      "name": "DisciplineBadge",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-disciplinebadge.json#/components/atoms-disciplinebadge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-disciplinebadge.json#/components/atoms-disciplinebadge"
+      }
+    },
+    "atoms-disciplineicon": {
+      "id": "atoms-disciplineicon",
+      "name": "DisciplineIcon",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-disciplineicon.json#/components/atoms-disciplineicon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-disciplineicon.json#/components/atoms-disciplineicon"
+      }
+    },
+    "atoms-divider": {
+      "id": "atoms-divider",
+      "name": "Divider",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-divider.json#/components/atoms-divider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-divider.json#/components/atoms-divider"
+      }
+    },
+    "atoms-errortext": {
+      "id": "atoms-errortext",
+      "name": "ErrorText",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-errortext.json#/components/atoms-errortext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-errortext.json#/components/atoms-errortext"
+      }
+    },
+    "atoms-eventstatusbadge": {
+      "id": "atoms-eventstatusbadge",
+      "name": "EventStatusBadge",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-eventstatusbadge.json#/components/atoms-eventstatusbadge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-eventstatusbadge.json#/components/atoms-eventstatusbadge"
+      }
+    },
+    "atoms-focusring": {
+      "id": "atoms-focusring",
+      "name": "FocusRing",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-focusring.json#/components/atoms-focusring"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-focusring.json#/components/atoms-focusring"
+      }
+    },
+    "atoms-grid": {
+      "id": "atoms-grid",
+      "name": "Grid",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-grid.json#/components/atoms-grid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-grid.json#/components/atoms-grid"
+      }
+    },
+    "atoms-heading": {
+      "id": "atoms-heading",
+      "name": "Heading",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-heading.json#/components/atoms-heading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-heading.json#/components/atoms-heading"
+      }
+    },
+    "atoms-helpertext": {
+      "id": "atoms-helpertext",
+      "name": "HelperText",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-helpertext.json#/components/atoms-helpertext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-helpertext.json#/components/atoms-helpertext"
+      }
+    },
+    "atoms-iconbutton": {
+      "id": "atoms-iconbutton",
+      "name": "IconButton",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-iconbutton.json#/components/atoms-iconbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-iconbutton.json#/components/atoms-iconbutton"
+      }
+    },
+    "atoms-image": {
+      "id": "atoms-image",
+      "name": "Image",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-image.json#/components/atoms-image"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-image.json#/components/atoms-image"
+      }
+    },
+    "atoms-inline": {
+      "id": "atoms-inline",
+      "name": "Inline",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-inline.json#/components/atoms-inline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-inline.json#/components/atoms-inline"
+      }
+    },
+    "atoms-inlinecode": {
+      "id": "atoms-inlinecode",
+      "name": "InlineCode",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-inlinecode.json#/components/atoms-inlinecode"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-inlinecode.json#/components/atoms-inlinecode"
+      }
+    },
+    "atoms-input": {
+      "id": "atoms-input",
+      "name": "Input",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-input.json#/components/atoms-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-input.json#/components/atoms-input"
+      }
+    },
+    "atoms-kbd": {
+      "id": "atoms-kbd",
+      "name": "Kbd",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-kbd.json#/components/atoms-kbd"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-kbd.json#/components/atoms-kbd"
+      }
+    },
+    "atoms-label": {
+      "id": "atoms-label",
+      "name": "Label",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-label.json#/components/atoms-label"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-label.json#/components/atoms-label"
+      }
+    },
+    "atoms-link": {
+      "id": "atoms-link",
+      "name": "Link",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-link.json#/components/atoms-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-link.json#/components/atoms-link"
+      }
+    },
+    "atoms-listitem": {
+      "id": "atoms-listitem",
+      "name": "ListItem",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-listitem.json#/components/atoms-listitem"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-listitem.json#/components/atoms-listitem"
+      }
+    },
+    "atoms-menuitem": {
+      "id": "atoms-menuitem",
+      "name": "MenuItem",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-menuitem.json#/components/atoms-menuitem"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-menuitem.json#/components/atoms-menuitem"
+      }
+    },
+    "atoms-paginationbutton": {
+      "id": "atoms-paginationbutton",
+      "name": "PaginationButton",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-paginationbutton.json#/components/atoms-paginationbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-paginationbutton.json#/components/atoms-paginationbutton"
+      }
+    },
+    "atoms-progressbar": {
+      "id": "atoms-progressbar",
+      "name": "ProgressBar",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-progressbar.json#/components/atoms-progressbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-progressbar.json#/components/atoms-progressbar"
+      }
+    },
+    "atoms-progresscircle": {
+      "id": "atoms-progresscircle",
+      "name": "ProgressCircle",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-progresscircle.json#/components/atoms-progresscircle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-progresscircle.json#/components/atoms-progresscircle"
+      }
+    },
+    "atoms-radio": {
+      "id": "atoms-radio",
+      "name": "Radio",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-radio.json#/components/atoms-radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-radio.json#/components/atoms-radio"
+      }
+    },
+    "atoms-rating": {
+      "id": "atoms-rating",
+      "name": "Rating",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-rating.json#/components/atoms-rating"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-rating.json#/components/atoms-rating"
+      }
+    },
+    "atoms-rolebadge": {
+      "id": "atoms-rolebadge",
+      "name": "RoleBadge",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-rolebadge.json#/components/atoms-rolebadge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-rolebadge.json#/components/atoms-rolebadge"
+      }
+    },
+    "atoms-select": {
+      "id": "atoms-select",
+      "name": "Select",
+      "description": "Design System select: a button with the chosen option and a list of its own (not the system's),\nfollowing the ARIA select-only combobox pattern: ↑ ↓ Home End, Enter or Space to choose, Escape\nto close and a letter to jump to the option that starts with it.\n\nUnderneath there is a hidden `<select>` with the same value: it travels with the form (`name`,\n`required`) and fires the usual `onChange` (`event.currentTarget.value`), so it is used just like\na native one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-select.json#/components/atoms-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-select.json#/components/atoms-select"
+      }
+    },
+    "atoms-signinbutton": {
+      "id": "atoms-signinbutton",
+      "name": "SignInButton",
+      "description": "Sign-in option: a pill with a soft border, a logo and a name. It goes in an even grid: all the\nsame size, none bigger than another.",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-signinbutton.json#/components/atoms-signinbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-signinbutton.json#/components/atoms-signinbutton"
+      }
+    },
+    "atoms-skeleton": {
+      "id": "atoms-skeleton",
+      "name": "Skeleton",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-skeleton.json#/components/atoms-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-skeleton.json#/components/atoms-skeleton"
+      }
+    },
+    "atoms-skiplink": {
+      "id": "atoms-skiplink",
+      "name": "SkipLink",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-skiplink.json#/components/atoms-skiplink"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-skiplink.json#/components/atoms-skiplink"
+      }
+    },
+    "atoms-slider": {
+      "id": "atoms-slider",
+      "name": "Slider",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-slider.json#/components/atoms-slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-slider.json#/components/atoms-slider"
+      }
+    },
+    "atoms-spacer": {
+      "id": "atoms-spacer",
+      "name": "Spacer",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-spacer.json#/components/atoms-spacer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-spacer.json#/components/atoms-spacer"
+      }
+    },
+    "atoms-spinner": {
+      "id": "atoms-spinner",
+      "name": "Spinner",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-spinner.json#/components/atoms-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-spinner.json#/components/atoms-spinner"
+      }
+    },
+    "atoms-stack": {
+      "id": "atoms-stack",
+      "name": "Stack",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-stack.json#/components/atoms-stack"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-stack.json#/components/atoms-stack"
+      }
+    },
+    "atoms-statusdot": {
+      "id": "atoms-statusdot",
+      "name": "StatusDot",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-statusdot.json#/components/atoms-statusdot"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-statusdot.json#/components/atoms-statusdot"
+      }
+    },
+    "atoms-surface": {
+      "id": "atoms-surface",
+      "name": "Surface",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-surface.json#/components/atoms-surface"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-surface.json#/components/atoms-surface"
+      }
+    },
+    "atoms-switch": {
+      "id": "atoms-switch",
+      "name": "Switch",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-switch.json#/components/atoms-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-switch.json#/components/atoms-switch"
+      }
+    },
+    "atoms-tab": {
+      "id": "atoms-tab",
+      "name": "Tab",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-tab.json#/components/atoms-tab"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-tab.json#/components/atoms-tab"
+      }
+    },
+    "atoms-tag": {
+      "id": "atoms-tag",
+      "name": "Tag",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-tag.json#/components/atoms-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-tag.json#/components/atoms-tag"
+      }
+    },
+    "atoms-text": {
+      "id": "atoms-text",
+      "name": "Text",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-text.json#/components/atoms-text"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-text.json#/components/atoms-text"
+      }
+    },
+    "atoms-textarea": {
+      "id": "atoms-textarea",
+      "name": "Textarea",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-textarea.json#/components/atoms-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-textarea.json#/components/atoms-textarea"
+      }
+    },
+    "atoms-thumbnail": {
+      "id": "atoms-thumbnail",
+      "name": "Thumbnail",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-thumbnail.json#/components/atoms-thumbnail"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-thumbnail.json#/components/atoms-thumbnail"
+      }
+    },
+    "atoms-time": {
+      "id": "atoms-time",
+      "name": "Time",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-time.json#/components/atoms-time"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-time.json#/components/atoms-time"
+      }
+    },
+    "atoms-togglebutton": {
+      "id": "atoms-togglebutton",
+      "name": "ToggleButton",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-togglebutton.json#/components/atoms-togglebutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-togglebutton.json#/components/atoms-togglebutton"
+      }
+    },
+    "atoms-tooltip": {
+      "id": "atoms-tooltip",
+      "name": "Tooltip",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-tooltip.json#/components/atoms-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-tooltip.json#/components/atoms-tooltip"
+      }
+    },
+    "atoms-visuallyhidden": {
+      "id": "atoms-visuallyhidden",
+      "name": "VisuallyHidden",
+      "docgen": {
+        "$ref": "../services/core/docgen/atoms-visuallyhidden.json#/components/atoms-visuallyhidden"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/atoms-visuallyhidden.json#/components/atoms-visuallyhidden"
+      }
+    },
+    "molecules-alert": {
+      "id": "molecules-alert",
+      "name": "Alert",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-alert.json#/components/molecules-alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-alert.json#/components/molecules-alert"
+      }
+    },
+    "molecules-avatargroup": {
+      "id": "molecules-avatargroup",
+      "name": "AvatarGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-avatargroup.json#/components/molecules-avatargroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-avatargroup.json#/components/molecules-avatargroup"
+      }
+    },
+    "molecules-barchart": {
+      "id": "molecules-barchart",
+      "name": "BarChart",
+      "description": "Vertical bars scaled against the largest value, with their equivalent table.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-barchart.json#/components/molecules-barchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-barchart.json#/components/molecules-barchart"
+      }
+    },
+    "molecules-breadcrumbs": {
+      "id": "molecules-breadcrumbs",
+      "name": "Breadcrumbs",
+      "description": "The trail above a page title. Only from three steps on: «Inicio › Mis inscripciones» above the heading\n«Mis inscripciones» only repeats it (owner, 2026-12-21), so with one or two steps nothing is drawn.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-breadcrumbs.json#/components/molecules-breadcrumbs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-breadcrumbs.json#/components/molecules-breadcrumbs"
+      }
+    },
+    "molecules-breakdownlist": {
+      "id": "molecules-breakdownlist",
+      "name": "BreakdownList",
+      "description": "Breakdown inside a card (by city, by category, ranking): icon or avatar, label, value and\npercentage of the total on the right, and a bar scaled against the largest value.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-breakdownlist.json#/components/molecules-breakdownlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-breakdownlist.json#/components/molecules-breakdownlist"
+      }
+    },
+    "molecules-buttongroup": {
+      "id": "molecules-buttongroup",
+      "name": "ButtonGroup",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-buttongroup.json#/components/molecules-buttongroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-buttongroup.json#/components/molecules-buttongroup"
+      }
+    },
+    "molecules-datepicker": {
+      "id": "molecules-datepicker",
+      "name": "Demo",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-datepicker.json#/components/molecules-datepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-datepicker.json#/components/molecules-datepicker"
+      }
+    },
+    "molecules-card": {
+      "id": "molecules-card",
+      "name": "Card",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-card.json#/components/molecules-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-card.json#/components/molecules-card"
+      }
+    },
+    "molecules-timepicker": {
+      "id": "molecules-timepicker",
+      "name": "Demo",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-timepicker.json#/components/molecules-timepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-timepicker.json#/components/molecules-timepicker"
+      }
+    },
+    "molecules-codeinput": {
+      "id": "molecules-codeinput",
+      "name": "CodeInput",
+      "description": "One-time code in one-digit boxes. Pasting the whole code (or the phone suggesting it with\n`autocomplete=\"one-time-code\"`) fills every box; Backspace goes back to the previous one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-codeinput.json#/components/molecules-codeinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-codeinput.json#/components/molecules-codeinput"
+      }
+    },
+    "molecules-creditedphoto": {
+      "id": "molecules-creditedphoto",
+      "name": "CreditedPhoto",
+      "description": "A credited photo of the site pack (web redesign, block F): AVIF and WebP in the sizes made at\nupload, `object-fit: cover` on the photo's focal point, a fixed aspect ratio and the photo's own\nblurred LQIP while it loads. The credit is always visible: on the photo over solid ink, or as\nthe caption. «Foto referencial» marks a pack photo standing in for an event without its own.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-creditedphoto.json#/components/molecules-creditedphoto"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-creditedphoto.json#/components/molecules-creditedphoto"
+      }
+    },
+    "molecules-donutchart": {
+      "id": "molecules-donutchart",
+      "name": "DonutChart",
+      "description": "Donut with a legend (color, label, value and percentage) and its equivalent table.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-donutchart.json#/components/molecules-donutchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-donutchart.json#/components/molecules-donutchart"
+      }
+    },
+    "molecules-dropdownmenu": {
+      "id": "molecules-dropdownmenu",
+      "name": "DropdownMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-dropdownmenu.json#/components/molecules-dropdownmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-dropdownmenu.json#/components/molecules-dropdownmenu"
+      }
+    },
+    "molecules-dropzone": {
+      "id": "molecules-dropzone",
+      "name": "Demo",
+      "description": "Area to drag and drop several files, or pick them with the button (also by keyboard).",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-dropzone.json#/components/molecules-dropzone"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-dropzone.json#/components/molecules-dropzone"
+      }
+    },
+    "molecules-emptystate": {
+      "id": "molecules-emptystate",
+      "name": "EmptyState",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-emptystate.json#/components/molecules-emptystate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-emptystate.json#/components/molecules-emptystate"
+      }
+    },
+    "molecules-eventcover": {
+      "id": "molecules-eventcover",
+      "name": "EventCover",
+      "description": "Design System v1: landscape covers (Andes, sea and dunes) in SVG, tinted only with tokens, one\nvariant per discipline. No people or cartoon figures.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-eventcover.json#/components/molecules-eventcover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-eventcover.json#/components/molecules-eventcover"
+      }
+    },
+    "molecules-fileupload": {
+      "id": "molecules-fileupload",
+      "name": "Demo",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-fileupload.json#/components/molecules-fileupload"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-fileupload.json#/components/molecules-fileupload"
+      }
+    },
+    "molecules-formfield": {
+      "id": "molecules-formfield",
+      "name": "FormField",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-formfield.json#/components/molecules-formfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-formfield.json#/components/molecules-formfield"
+      }
+    },
+    "molecules-formfooter": {
+      "id": "molecules-formfooter",
+      "name": "FormFooter",
+      "description": "Footer of a form: note on the left and actions on the right; it stacks on mobile.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-formfooter.json#/components/molecules-formfooter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-formfooter.json#/components/molecules-formfooter"
+      }
+    },
+    "molecules-pagination": {
+      "id": "molecules-pagination",
+      "name": "Pagination",
+      "description": "Pagination; with a page size, a bar: rows per page on the left and pages on the right.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-pagination.json#/components/molecules-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-pagination.json#/components/molecules-pagination"
+      }
+    },
+    "molecules-panel": {
+      "id": "molecules-panel",
+      "name": "Panel",
+      "description": "Card with a fixed anatomy: a header (title and action) separated by a line, optional key\nfigures, content and an optional footer link. Padding and spacing come from the tokens.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-panel.json#/components/molecules-panel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-panel.json#/components/molecules-panel"
+      }
+    },
+    "molecules-passwordinput": {
+      "id": "molecules-passwordinput",
+      "name": "PasswordInput",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-passwordinput.json#/components/molecules-passwordinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-passwordinput.json#/components/molecules-passwordinput"
+      }
+    },
+    "molecules-passwordstrength": {
+      "id": "molecules-passwordstrength",
+      "name": "PasswordStrength",
+      "description": "A 3-step strength bar and the hint under a new password. It measures the real rule from\n`@runkay/rules` (`passwordStrength`), the same one the API applies.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-passwordstrength.json#/components/molecules-passwordstrength"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-passwordstrength.json#/components/molecules-passwordstrength"
+      }
+    },
+    "molecules-searchbar": {
+      "id": "molecules-searchbar",
+      "name": "SearchBar",
+      "description": "Design System v1: pill search bar with a brand button. `float` over a hero; `flat` in bars.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-searchbar.json#/components/molecules-searchbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-searchbar.json#/components/molecules-searchbar"
+      }
+    },
+    "molecules-searchfield": {
+      "id": "molecules-searchfield",
+      "name": "SearchField",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-searchfield.json#/components/molecules-searchfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-searchfield.json#/components/molecules-searchfield"
+      }
+    },
+    "molecules-searchselect": {
+      "id": "molecules-searchselect",
+      "name": "SearchSelect<string>",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-searchselect.json#/components/molecules-searchselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-searchselect.json#/components/molecules-searchselect"
+      }
+    },
+    "molecules-segmentedcontrol": {
+      "id": "molecules-segmentedcontrol",
+      "name": "SegmentedControl",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-segmentedcontrol.json#/components/molecules-segmentedcontrol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-segmentedcontrol.json#/components/molecules-segmentedcontrol"
+      }
+    },
+    "molecules-statcard": {
+      "id": "molecules-statcard",
+      "name": "StatCard",
+      "description": "Indicator: a highlighted icon, label, value, detail and a change with an arrow.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-statcard.json#/components/molecules-statcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-statcard.json#/components/molecules-statcard"
+      }
+    },
+    "molecules-stepper": {
+      "id": "molecules-stepper",
+      "name": "Stepper",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-stepper.json#/components/molecules-stepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-stepper.json#/components/molecules-stepper"
+      }
+    },
+    "molecules-tabs": {
+      "id": "molecules-tabs",
+      "name": "Tabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-tabs.json#/components/molecules-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-tabs.json#/components/molecules-tabs"
+      }
+    },
+    "molecules-toast": {
+      "id": "molecules-toast",
+      "name": "Toast",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-toast.json#/components/molecules-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-toast.json#/components/molecules-toast"
+      }
+    },
+    "molecules-trendchart": {
+      "id": "molecules-trendchart",
+      "name": "TrendChart",
+      "description": "Compact columns for a long series (tens or hundreds of data points, such as one per day) that\ndoes not fit in `BarChart`: no value above each column, the maximum as the scale and the first\nand last data points on the axis. It comes with its equivalent table and an accessible summary\n(total, maximum and range).",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-trendchart.json#/components/molecules-trendchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-trendchart.json#/components/molecules-trendchart"
+      }
+    },
+    "molecules-uploadlist": {
+      "id": "molecules-uploadlist",
+      "name": "UploadList",
+      "description": "Upload queue: progress per file, plus the error and a retry for the ones that failed.",
+      "docgen": {
+        "$ref": "../services/core/docgen/molecules-uploadlist.json#/components/molecules-uploadlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/molecules-uploadlist.json#/components/molecules-uploadlist"
+      }
+    },
+    "organisms-accordion": {
+      "id": "organisms-accordion",
+      "name": "Accordion",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-accordion.json#/components/organisms-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-accordion.json#/components/organisms-accordion"
+      }
+    },
+    "organisms-collectionview": {
+      "id": "organisms-collectionview",
+      "name": "View",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-collectionview.json#/components/organisms-collectionview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-collectionview.json#/components/organisms-collectionview"
+      }
+    },
+    "organisms-datatable": {
+      "id": "organisms-datatable",
+      "name": "Table",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-datatable.json#/components/organisms-datatable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-datatable.json#/components/organisms-datatable"
+      }
+    },
+    "organisms-dialog": {
+      "id": "organisms-dialog",
+      "name": "Demo",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-dialog.json#/components/organisms-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-dialog.json#/components/organisms-dialog"
+      }
+    },
+    "organisms-drawer": {
+      "id": "organisms-drawer",
+      "name": "Drawer",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-drawer.json#/components/organisms-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-drawer.json#/components/organisms-drawer"
+      }
+    },
+    "organisms-eventcard": {
+      "id": "organisms-eventcard",
+      "name": "EventCard",
+      "description": "Design System v1: event card for lists and grids. `EventCover` cover with the date and the\ndiscipline, name, city and time, distances and organizer. A single link: the title.",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-eventcard.json#/components/organisms-eventcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-eventcard.json#/components/organisms-eventcard"
+      }
+    },
+    "organisms-filterbar": {
+      "id": "organisms-filterbar",
+      "name": "FilterBar",
+      "description": "Toolbar of a list: search box on the left; filters and actions on the right. It stacks on small\nscreens.",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-filterbar.json#/components/organisms-filterbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-filterbar.json#/components/organisms-filterbar"
+      }
+    },
+    "organisms-footer": {
+      "id": "organisms-footer",
+      "name": "Footer",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-footer.json#/components/organisms-footer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-footer.json#/components/organisms-footer"
+      }
+    },
+    "organisms-form": {
+      "id": "organisms-form",
+      "name": "Form",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-form.json#/components/organisms-form"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-form.json#/components/organisms-form"
+      }
+    },
+    "organisms-hero": {
+      "id": "organisms-hero",
+      "name": "Hero",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-hero.json#/components/organisms-hero"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-hero.json#/components/organisms-hero"
+      }
+    },
+    "organisms-navbar": {
+      "id": "organisms-navbar",
+      "name": "Navbar",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-navbar.json#/components/organisms-navbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-navbar.json#/components/organisms-navbar"
+      }
+    },
+    "organisms-pageheader": {
+      "id": "organisms-pageheader",
+      "name": "PageHeader",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-pageheader.json#/components/organisms-pageheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-pageheader.json#/components/organisms-pageheader"
+      }
+    },
+    "organisms-sidebar": {
+      "id": "organisms-sidebar",
+      "name": "Sidebar",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-sidebar.json#/components/organisms-sidebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-sidebar.json#/components/organisms-sidebar"
+      }
+    },
+    "organisms-statsgrid": {
+      "id": "organisms-statsgrid",
+      "name": "StatsGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-statsgrid.json#/components/organisms-statsgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-statsgrid.json#/components/organisms-statsgrid"
+      }
+    },
+    "organisms-tabbar": {
+      "id": "organisms-tabbar",
+      "name": "TabBar",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-tabbar.json#/components/organisms-tabbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-tabbar.json#/components/organisms-tabbar"
+      }
+    },
+    "organisms-timeline": {
+      "id": "organisms-timeline",
+      "name": "Timeline",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-timeline.json#/components/organisms-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-timeline.json#/components/organisms-timeline"
+      }
+    },
+    "organisms-wizard": {
+      "id": "organisms-wizard",
+      "name": "Wizard",
+      "docgen": {
+        "$ref": "../services/core/docgen/organisms-wizard.json#/components/organisms-wizard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/organisms-wizard.json#/components/organisms-wizard"
+      }
+    },
+    "templates-authlayout": {
+      "id": "templates-authlayout",
+      "name": "AuthLayout",
+      "docgen": {
+        "$ref": "../services/core/docgen/templates-authlayout.json#/components/templates-authlayout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/templates-authlayout.json#/components/templates-authlayout"
+      }
+    },
+    "templates-dashboardlayout": {
+      "id": "templates-dashboardlayout",
+      "name": "Demo",
+      "docgen": {
+        "$ref": "../services/core/docgen/templates-dashboardlayout.json#/components/templates-dashboardlayout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/templates-dashboardlayout.json#/components/templates-dashboardlayout"
+      }
+    },
+    "templates-formlayout": {
+      "id": "templates-formlayout",
+      "name": "FormLayout",
+      "docgen": {
+        "$ref": "../services/core/docgen/templates-formlayout.json#/components/templates-formlayout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/templates-formlayout.json#/components/templates-formlayout"
+      }
+    },
+    "product-accountphonepanel": {
+      "id": "product-accountphonepanel",
+      "name": "AccountPhonePanel",
+      "description": "«Celular para entrar» in «Mi cuenta».",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-accountphonepanel.json#/components/product-accountphonepanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-accountphonepanel.json#/components/product-accountphonepanel"
+      }
+    },
+    "product-accountprofile": {
+      "id": "product-accountprofile",
+      "name": "AccountProfile",
+      "description": "«Tus datos» in «Mi cuenta» (Design System v1): it only shows what the account stores.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-accountprofile.json#/components/product-accountprofile"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-accountprofile.json#/components/product-accountprofile"
+      }
+    },
+    "product-activateaccountform": {
+      "id": "product-activateaccountform",
+      "name": "ActivateAccountForm",
+      "description": "Activation of an invited organizer's or photographer's account: they choose their password, with\nthe sign-up rule, and go into their dashboard.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-activateaccountform.json#/components/product-activateaccountform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-activateaccountform.json#/components/product-activateaccountform"
+      }
+    },
+    "product-authform": {
+      "id": "product-authform",
+      "name": "AuthForm",
+      "description": "Signing in or signing up with email and password (it goes below «o con tu correo»). The mode\nswitch is on the screen (`AuthPageLayout`). When signing up, the strength bar measures the real\nrule from `@runkay/rules`. API errors appear above the button.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-authform.json#/components/product-authform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-authform.json#/components/product-authform"
+      }
+    },
+    "product-authpagelayout": {
+      "id": "product-authpagelayout",
+      "name": "AccessScreen",
+      "description": "Sign-in screen (Design System v1, references in\n`.agents/tasks/archive/access-redesign/reference/`).\nDesktop: on the left, on the cream background and without a card, the logo with the link to\nswitch modes, the 420 px form and, below, the organizer access and «Ver eventos sin cuenta»; on\nthe right, a light green panel with contour lines, disciplines, the headline, an organizer's\nphoto (with the next event's card) and, when signing up, three benefits.\nMobile: the panel is a header with the logo, the mode switch, the headline and the photo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-authpagelayout.json#/components/product-authpagelayout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-authpagelayout.json#/components/product-authpagelayout"
+      }
+    },
+    "product-authupcomingevent": {
+      "id": "product-authupcomingevent",
+      "name": "AuthUpcomingEvent",
+      "description": "The next-event card over the photo of the sign-in panel (when signing in).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-authupcomingevent.json#/components/product-authupcomingevent"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-authupcomingevent.json#/components/product-authupcomingevent"
+      }
+    },
+    "product-forgotpasswordform": {
+      "id": "product-forgotpasswordform",
+      "name": "ForgotPasswordForm",
+      "description": "«Olvidé mi contraseña»: asks for the email and always shows the same notice, whether the account\nexists or not. Once sent, the notice replaces the form.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-forgotpasswordform.json#/components/product-forgotpasswordform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-forgotpasswordform.json#/components/product-forgotpasswordform"
+      }
+    },
+    "product-passwordform": {
+      "id": "product-passwordform",
+      "name": "PasswordForm",
+      "description": "Password change for the session's account: the current one and the new one twice. On an error,\nthe fields keep their values; once it changes, they are cleared.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-passwordform.json#/components/product-passwordform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-passwordform.json#/components/product-passwordform"
+      }
+    },
+    "product-phonecodeform": {
+      "id": "product-phonecodeform",
+      "name": "PhoneCodeForm",
+      "description": "Fixture: `000000` is a wrong code, `111111` an expired one; a number ending in 000 has hit the\nhourly limit.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-phonecodeform.json#/components/product-phonecodeform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-phonecodeform.json#/components/product-phonecodeform"
+      }
+    },
+    "product-phonesignupform": {
+      "id": "product-phonesignupform",
+      "name": "PhoneSignUpForm",
+      "description": "`/login/completar` after verifying a new phone number: only the name is missing (and the email,\nif they want).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-phonesignupform.json#/components/product-phonesignupform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-phonesignupform.json#/components/product-phonesignupform"
+      }
+    },
+    "product-resetpasswordform": {
+      "id": "product-resetpasswordform",
+      "name": "ResetPasswordForm",
+      "description": "New password with the email link: the sign-up rule, twice.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-resetpasswordform.json#/components/product-resetpasswordform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-resetpasswordform.json#/components/product-resetpasswordform"
+      }
+    },
+    "product-signinoptions": {
+      "id": "product-signinoptions",
+      "name": "SignInOptions",
+      "description": "The six ways to sign in, above the email form, in an even 3 × 2 grid: Google, Apple, Facebook,\nStrava, Garmin and «Celular». Owner's request: the five networks are always shown; if one has no\ncredentials yet, its route goes back to sign-in with the notice. Each network is a plain link\n(not `next/link`): a prefetch must not start a sign-in. «Celular» opens the number step right\nhere.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-signinoptions.json#/components/product-signinoptions"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-signinoptions.json#/components/product-signinoptions"
+      }
+    },
+    "product-socialsignupform": {
+      "id": "product-socialsignupform",
+      "name": "SocialSignUpForm",
+      "description": "Last step of signing up with a social network that did not give the email (Strava always,\nFacebook sometimes). It asks for the email with the same rules as signing up with a password. The\nprovider's identity does not travel in the form: the API keeps it and the web only has a token in\na cookie.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-socialsignupform.json#/components/product-socialsignupform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-socialsignupform.json#/components/product-socialsignupform"
+      }
+    },
+    "product-athleteprofileview": {
+      "id": "product-athleteprofileview",
+      "name": "AthleteProfileView",
+      "description": "`/dashboard/perfil`: my data by section, my optional health, my passport and my dependents.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-athleteprofileview.json#/components/product-athleteprofileview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-athleteprofileview.json#/components/product-athleteprofileview"
+      }
+    },
+    "product-companionform": {
+      "id": "product-companionform",
+      "name": "CompanionForm",
+      "description": "«Otra persona»: an adult without a Runkay account whom you register (phase 3b). It asks for just\nenough to register them, and their email, where they get the link to claim the registration in\ntheir own account.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-companionform.json#/components/product-companionform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-companionform.json#/components/product-companionform"
+      }
+    },
+    "product-companionspanel": {
+      "id": "product-companionspanel",
+      "name": "CompanionsPanel",
+      "description": "«Otras personas que inscribes»: adults without an account I registered who have not claimed their registration yet.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-companionspanel.json#/components/product-companionspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-companionspanel.json#/components/product-companionspanel"
+      }
+    },
+    "product-dependentview": {
+      "id": "product-dependentview",
+      "name": "DependentView",
+      "description": "The profile of one of my dependents (minor in care): their data, their health, their guardians.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-dependentview.json#/components/product-dependentview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-dependentview.json#/components/product-dependentview"
+      }
+    },
+    "product-emergencycard": {
+      "id": "product-emergencycard",
+      "name": "EmergencyCard",
+      "description": "Emergency view of a registered athlete: contact and, if they gave consent, their health data.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-emergencycard.json#/components/product-emergencycard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-emergencycard.json#/components/product-emergencycard"
+      }
+    },
+    "product-eventstaffpanel": {
+      "id": "product-eventstaffpanel",
+      "name": "EventStaffPanel",
+      "description": "«Staff del evento» (ROL-12, ESC-09): the organizer invites people by email with only kit\npickup, resends or cancels invitations, removes access and sets how long access lasts.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventstaffpanel.json#/components/product-eventstaffpanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventstaffpanel.json#/components/product-eventstaffpanel"
+      }
+    },
+    "product-guardianinvitationview": {
+      "id": "product-guardianinvitationview",
+      "name": "GuardianInvitationView",
+      "description": "`/apoderados/invitacion`: another guardian agrees to take charge of a minor.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-guardianinvitationview.json#/components/product-guardianinvitationview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-guardianinvitationview.json#/components/product-guardianinvitationview"
+      }
+    },
+    "product-kitdesk": {
+      "id": "product-kitdesk",
+      "name": "KitDesk",
+      "description": "Kit pickup: search by the QR code (the phone camera opens this page with the code) and mark the\nkit as delivered; below, the list with how many were delivered and the bibs, in bulk or one by\none.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-kitdesk.json#/components/product-kitdesk"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-kitdesk.json#/components/product-kitdesk"
+      }
+    },
+    "product-kitscanner": {
+      "id": "product-kitscanner",
+      "name": "KitScanner",
+      "description": "Scans the athlete's kit QR with the phone camera, in the browser. Big buttons for one hand at\n390 px; typing the code stays available next to it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-kitscanner.json#/components/product-kitscanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-kitscanner.json#/components/product-kitscanner"
+      }
+    },
+    "product-myregistrationsview": {
+      "id": "product-myregistrationsview",
+      "name": "MyRegistrationsView",
+      "description": "`/dashboard/inscripciones`: my orders with their status, how to pay, the kit QR and the calendar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-myregistrationsview.json#/components/product-myregistrationsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-myregistrationsview.json#/components/product-myregistrationsview"
+      }
+    },
+    "product-newdependentform": {
+      "id": "product-newdependentform",
+      "name": "NewDependentForm",
+      "description": "Add a minor as my dependent: their data, my relationship to them and the declaration.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-newdependentform.json#/components/product-newdependentform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-newdependentform.json#/components/product-newdependentform"
+      }
+    },
+    "product-orderreviewpanel": {
+      "id": "product-orderreviewpanel",
+      "name": "OrderReviewPanel",
+      "description": "The event's orders, grouped: screenshots to review first, each with what was read from it, to\nconfirm or reject with a reason one at a time (there is no «confirmar todo»).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-orderreviewpanel.json#/components/product-orderreviewpanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-orderreviewpanel.json#/components/product-orderreviewpanel"
+      }
+    },
+    "product-orderreviewwatch": {
+      "id": "product-orderreviewwatch",
+      "name": "OrderReviewWatch",
+      "description": "The notice of a Yape payment in review on «Mis inscripciones». It polls the order every 5 seconds\n(`orderQueries.registration`) and refreshes the page once the organizer decides.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-orderreviewwatch.json#/components/product-orderreviewwatch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-orderreviewwatch.json#/components/product-orderreviewwatch"
+      }
+    },
+    "product-ownaccountinvite": {
+      "id": "product-ownaccountinvite",
+      "name": "OwnAccountInvite",
+      "description": "For someone who turned 18: their guardian sends them the invitation to their own account.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-ownaccountinvite.json#/components/product-ownaccountinvite"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-ownaccountinvite.json#/components/product-ownaccountinvite"
+      }
+    },
+    "product-passportview": {
+      "id": "product-passportview",
+      "name": "PassportView",
+      "description": "Sports passport: achievements, best times, history with the source of each result, and photos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-passportview.json#/components/product-passportview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-passportview.json#/components/product-passportview"
+      }
+    },
+    "product-profileclaimview": {
+      "id": "product-profileclaimview",
+      "name": "ProfileClaimView",
+      "description": "`/reclamar`: the adult someone else registered (or who turned 18) moves their profile, their\nregistrations and their history to their own account.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-profileclaimview.json#/components/product-profileclaimview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-profileclaimview.json#/components/product-profileclaimview"
+      }
+    },
+    "product-registrationtransferview": {
+      "id": "product-registrationtransferview",
+      "name": "RegistrationTransferView",
+      "description": "`/ceder-cupo`: the person a spot is transferred to accepts it from their account. The\nregistration moves to their profile with a new kit code; the payment stays with whoever made it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-registrationtransferview.json#/components/product-registrationtransferview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-registrationtransferview.json#/components/product-registrationtransferview"
+      }
+    },
+    "product-registrationwizard": {
+      "id": "product-registrationwizard",
+      "name": "RegistrationWizard",
+      "description": "Register yourself and others in a single order: who, their data (prefilled from the profile),\nthe modality that admits each one, the conditions with the guardian's authorization and the\nsummary.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-registrationwizard.json#/components/product-registrationwizard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-registrationwizard.json#/components/product-registrationwizard"
+      }
+    },
+    "product-staffeventsview": {
+      "id": "product-staffeventsview",
+      "name": "StaffEventsView",
+      "description": "«Entrega de kits» for staff: today's and upcoming events, and those within the access window.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-staffeventsview.json#/components/product-staffeventsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-staffeventsview.json#/components/product-staffeventsview"
+      }
+    },
+    "product-staffinvitationview": {
+      "id": "product-staffinvitationview",
+      "name": "StaffInvitationView",
+      "description": "`/staff/invitacion`: a person accepts helping with kit pickup on one event.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-staffinvitationview.json#/components/product-staffinvitationview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-staffinvitationview.json#/components/product-staffinvitationview"
+      }
+    },
+    "product-transferslot": {
+      "id": "product-transferslot",
+      "name": "TransferSlot",
+      "description": "«Ceder mi cupo»: sends a link to another person so they accept the registration from their\naccount. With a pending offer, it shows to whom and lets you cancel it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-transferslot.json#/components/product-transferslot"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-transferslot.json#/components/product-transferslot"
+      }
+    },
+    "product-welcomewizard": {
+      "id": "product-welcomewizard",
+      "name": "WelcomeWizard",
+      "description": "The athlete's welcome in 3 steps: you, your sports and your emergency contact. Everything can be\nleft for later.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-welcomewizard.json#/components/product-welcomewizard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-welcomewizard.json#/components/product-welcomewizard"
+      }
+    },
+    "product-betabanner": {
+      "id": "product-betabanner",
+      "name": "BetaBanner",
+      "description": "Thin strip on every page while the private beta is on.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-betabanner.json#/components/product-betabanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-betabanner.json#/components/product-betabanner"
+      }
+    },
+    "product-betagateview": {
+      "id": "product-betagateview",
+      "name": "BetaGateView",
+      "description": "Private beta gate: the access code, asked once per browser.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-betagateview.json#/components/product-betagateview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-betagateview.json#/components/product-betagateview"
+      }
+    },
+    "product-brandcompactheader": {
+      "id": "product-brandcompactheader",
+      "name": "BrandCompactHeader",
+      "description": "The brand on the page of one of its events: logo, name and accent, linking to the brand page.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-brandcompactheader.json#/components/product-brandcompactheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-brandcompactheader.json#/components/product-brandcompactheader"
+      }
+    },
+    "product-brandform": {
+      "id": "product-brandform",
+      "name": "BrandForm",
+      "description": "«Nueva marca» and «Editar marca»: identity, links, accent, logo, cover and visibility.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-brandform.json#/components/product-brandform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-brandform.json#/components/product-brandform"
+      }
+    },
+    "product-brandpublicview": {
+      "id": "product-brandpublicview",
+      "name": "BrandPublicView",
+      "description": "`/marcas/{slug}`: the brand header, its upcoming and past events, their official results and its circuits.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-brandpublicview.json#/components/product-brandpublicview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-brandpublicview.json#/components/product-brandpublicview"
+      }
+    },
+    "product-brandselectfield": {
+      "id": "product-brandselectfield",
+      "name": "BrandSelectField",
+      "description": "The brand of an event or a circuit: one of its organizer's brands, or none.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-brandselectfield.json#/components/product-brandselectfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-brandselectfield.json#/components/product-brandselectfield"
+      }
+    },
+    "product-brandslistview": {
+      "id": "product-brandslistview",
+      "name": "BrandsListView",
+      "description": "«Mis marcas»: the organizer's brands with their status and where they are used.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-brandslistview.json#/components/product-brandslistview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-brandslistview.json#/components/product-brandslistview"
+      }
+    },
+    "product-athletecircuitspanel": {
+      "id": "product-athletecircuitspanel",
+      "name": "AthleteCircuitsPanel",
+      "description": "«Circuitos» of the athlete passport: position and points in each published circuit they ran. Hidden when empty.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-athletecircuitspanel.json#/components/product-athletecircuitspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-athletecircuitspanel.json#/components/product-athletecircuitspanel"
+      }
+    },
+    "product-circuiteditor": {
+      "id": "product-circuiteditor",
+      "name": "CircuitEditor",
+      "description": "A circuit for its organizer (ESC-05): publication, details, stages, standings groups, the mapping\nof each stage, the points rules and a preview of the standings with every stage. Each section\nsaves on its own and the screen shows the circuit as the API returns it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-circuiteditor.json#/components/product-circuiteditor"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-circuiteditor.json#/components/product-circuiteditor"
+      }
+    },
+    "product-circuitpublicview": {
+      "id": "product-circuitpublicview",
+      "name": "CircuitPublicView",
+      "description": "`/circuitos/{id}`: a published circuit with its stages (date, «Realizada» or «Próxima», «Ver\nresultados»), the standings per group and «Cómo se calculan los puntos». Goes inside `PublicShell`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-circuitpublicview.json#/components/product-circuitpublicview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-circuitpublicview.json#/components/product-circuitpublicview"
+      }
+    },
+    "product-circuitstandings": {
+      "id": "product-circuitstandings",
+      "name": "CircuitStandings",
+      "description": "The standings of a circuit, one table per group: position, name, club, points per stage (the ones\nthat do not count are struck through), total and stages counted. Minors and people not in Runkay\ncome from the API with initials and without club.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-circuitstandings.json#/components/product-circuitstandings"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-circuitstandings.json#/components/product-circuitstandings"
+      }
+    },
+    "product-circuitslistview": {
+      "id": "product-circuitslistview",
+      "name": "CircuitsListView",
+      "description": "«Circuitos» of the organizer: their circuits with status and a form to start a new one (a draft\nthat gets its stages, groups and rules on its own page).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-circuitslistview.json#/components/product-circuitslistview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-circuitslistview.json#/components/product-circuitslistview"
+      }
+    },
+    "product-complaintstable": {
+      "id": "product-complaintstable",
+      "name": "ComplaintsTable",
+      "description": "«Libro de Reclamaciones» for the super administrator: the latest sheets, with their code, type\nand whether the receipt went out. «Ver» opens the full sheet. Read-only.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-complaintstable.json#/components/product-complaintstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-complaintstable.json#/components/product-complaintstable"
+      }
+    },
+    "product-dashboardview": {
+      "id": "product-dashboardview",
+      "name": "DashboardView",
+      "description": "Dashboard with the reference layout: 4 indicators; main + summary; 3 equal cards; table + recent\nactivity. Everything is built with the catalog.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-dashboardview.json#/components/product-dashboardview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-dashboardview.json#/components/product-dashboardview"
+      }
+    },
+    "product-eventform": {
+      "id": "product-eventform",
+      "name": "EventFormFields",
+      "description": "The event fields in four sections (`Panel` with a title and a help line): general details,\nschedule, modalities and cancellation. Short fields go two per row and the name takes the full\nwidth.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventform.json#/components/product-eventform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventform.json#/components/product-eventform"
+      }
+    },
+    "product-eventmetricsview": {
+      "id": "product-eventmetricsview",
+      "name": "EventMetricsView",
+      "description": "An event's summary for its organizer: figures by status and income, capacity by modality,\nregistrations per day and the most chosen modalities. Figures only: the people's data is in\n«Inscritos».",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventmetricsview.json#/components/product-eventmetricsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventmetricsview.json#/components/product-eventmetricsview"
+      }
+    },
+    "product-eventlist": {
+      "id": "product-eventlist",
+      "name": "EventPanel",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventlist.json#/components/product-eventlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventlist.json#/components/product-eventlist"
+      }
+    },
+    "product-eventprogramdetails": {
+      "id": "product-eventprogramdetails",
+      "name": "EventProgramDetails",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventprogramdetails.json#/components/product-eventprogramdetails"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventprogramdetails.json#/components/product-eventprogramdetails"
+      }
+    },
+    "product-disciplineselect": {
+      "id": "product-disciplineselect",
+      "name": "EventSportField",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-disciplineselect.json#/components/product-disciplineselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-disciplineselect.json#/components/product-disciplineselect"
+      }
+    },
+    "product-eventtimefields": {
+      "id": "product-eventtimefields",
+      "name": "EventTimeFields",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventtimefields.json#/components/product-eventtimefields"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventtimefields.json#/components/product-eventtimefields"
+      }
+    },
+    "product-eventstable": {
+      "id": "product-eventstable",
+      "name": "EventsTable",
+      "description": "Event list: toolbar, table with actions per row and pagination (list pattern).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventstable.json#/components/product-eventstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventstable.json#/components/product-eventstable"
+      }
+    },
+    "product-liveregistrationstable": {
+      "id": "product-liveregistrationstable",
+      "name": "LiveRegistrationsTable",
+      "description": "The registrants table on `/panel/eventos/:id/inscritos`, fed by `registrationQueries.event`: the\npage prefetches it on the server and the table polls every 30 seconds. Here `parameters.data`\nanswers it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-liveregistrationstable.json#/components/product-liveregistrationstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-liveregistrationstable.json#/components/product-liveregistrationstable"
+      }
+    },
+    "product-organizereventcard": {
+      "id": "product-organizereventcard",
+      "name": "OrganizerEventCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-organizereventcard.json#/components/product-organizereventcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-organizereventcard.json#/components/product-organizereventcard"
+      }
+    },
+    "product-organizerform": {
+      "id": "product-organizerform",
+      "name": "OrganizerForm",
+      "description": "Creates an organizer or a photographer account: name and e-mail. The API sends them the link to\nchoose their password.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-organizerform.json#/components/product-organizerform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-organizerform.json#/components/product-organizerform"
+      }
+    },
+    "product-organizermetricspanel": {
+      "id": "product-organizermetricspanel",
+      "name": "OrganizerMetricsPanel",
+      "description": "The organizer's registrations and income on the home page: the month and the total, what is\npending confirmation with a shortcut to the registrants, their next events with the capacity used\nand the reports.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-organizermetricspanel.json#/components/product-organizermetricspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-organizermetricspanel.json#/components/product-organizermetricspanel"
+      }
+    },
+    "product-platformmetricspanel": {
+      "id": "product-platformmetricspanel",
+      "name": "PlatformMetricsPanel",
+      "description": "Platform totals for the super administrator: read-only and figures only (no data about\nregistered athletes). The ranking shows the events with the most registered athletes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-platformmetricspanel.json#/components/product-platformmetricspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-platformmetricspanel.json#/components/product-platformmetricspanel"
+      }
+    },
+    "product-providercostspanel": {
+      "id": "product-providercostspanel",
+      "name": "ProviderCostsPanel",
+      "description": "What Runkay spends on the services it pays for, for the super admin: this month's WhatsApp codes\nand selfie search images, and today's WhatsApp notices, with their cost estimated at the\nconfigured rate. These are estimates, not invoices.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-providercostspanel.json#/components/product-providercostspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-providercostspanel.json#/components/product-providercostspanel"
+      }
+    },
+    "product-registrationstable": {
+      "id": "product-registrationstable",
+      "name": "RegistrationsTable",
+      "description": "An event's registered athletes: the four figures on top; search, status and modality filters, a\ntable with «Confirmar pago» and «Cancelar», pagination and CSV (list pattern).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-registrationstable.json#/components/product-registrationstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-registrationstable.json#/components/product-registrationstable"
+      }
+    },
+    "product-userstable": {
+      "id": "product-userstable",
+      "name": "UsersTable",
+      "description": "The super administrator's list of accounts, with organizer and photographer creation in a\ndialog, resending the invitation to whoever has not activated their account yet and the option\nto deactivate or reactivate those accounts.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-userstable.json#/components/product-userstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-userstable.json#/components/product-userstable"
+      }
+    },
+    "product-yapeqrfield": {
+      "id": "product-yapeqrfield",
+      "name": "YapeQrField",
+      "description": "The organizer's or the photographer's Yape QR. It is saved when chosen (apart from the profile\nform) and the API checks that it has a readable QR. It is private: only someone with a pending\npayment sees it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-yapeqrfield.json#/components/product-yapeqrfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-yapeqrfield.json#/components/product-yapeqrfield"
+      }
+    },
+    "product-documentsigningflow": {
+      "id": "product-documentsigningflow",
+      "name": "DocumentSigningFlow",
+      "description": "The «Firma los documentos» step: after choosing the participants and before paying, and also\nfrom «Mis inscripciones» while something is left to sign. The adult signs for their own\nregistration and the guardian for each minor's.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-documentsigningflow.json#/components/product-documentsigningflow"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-documentsigningflow.json#/components/product-documentsigningflow"
+      }
+    },
+    "product-eventdocumentspanel": {
+      "id": "product-eventdocumentspanel",
+      "name": "EventDocumentsPanel",
+      "description": "An event's documents to sign, for its organizer: upload them, change them (without signatures\nthey are replaced; with signatures a new version is uploaded), see who signed and download what\nwas signed.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventdocumentspanel.json#/components/product-eventdocumentspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventdocumentspanel.json#/components/product-eventdocumentspanel"
+      }
+    },
+    "product-signatureverificationview": {
+      "id": "product-signatureverificationview",
+      "name": "SignatureVerificationView",
+      "description": "The public verification of a document signed on Runkay: if the code is valid, the title, the\nevent, the date, the signed PDF's fingerprint and only the signer's initials. Nothing else.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-signatureverificationview.json#/components/product-signatureverificationview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-signatureverificationview.json#/components/product-signatureverificationview"
+      }
+    },
+    "product-landingview": {
+      "id": "product-landingview",
+      "name": "LandingView",
+      "description": "Home v4 (`docs/design/home-v4.html`): cream, SVG landscapes and real data.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-landingview.json#/components/product-landingview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-landingview.json#/components/product-landingview"
+      }
+    },
+    "product-accepttermsform": {
+      "id": "product-accepttermsform",
+      "name": "AcceptTermsForm",
+      "description": "Before entering the panel, an account that has not accepted the current version of the terms and\nthe privacy policy (created with a social network, or under an earlier version) accepts them\nhere.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-accepttermsform.json#/components/product-accepttermsform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-accepttermsform.json#/components/product-accepttermsform"
+      }
+    },
+    "product-complaintform": {
+      "id": "product-complaintform",
+      "name": "ComplaintForm",
+      "description": "The sheet of the virtual «Libro de Reclamaciones»: the type, the details of the person filing,\nthe service and the details of the complaint. Once saved, it shows the code and says that the\nreceipt went out by email.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-complaintform.json#/components/product-complaintform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-complaintform.json#/components/product-complaintform"
+      }
+    },
+    "product-legaldocumentview": {
+      "id": "product-legaldocumentview",
+      "name": "LegalDocumentView",
+      "description": "The page of a legal text (`/terminos`, `/privacidad`): the draft notice, the version, the table\nof contents and the sections. Until a lawyer reviews it, the notice stays visible at the top.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-legaldocumentview.json#/components/product-legaldocumentview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-legaldocumentview.json#/components/product-legaldocumentview"
+      }
+    },
+    "product-accountmenu": {
+      "id": "product-accountmenu",
+      "name": "AccountPreview",
+      "description": "The account menu without the server action, for Storybook.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-accountmenu.json#/components/product-accountmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-accountmenu.json#/components/product-accountmenu"
+      }
+    },
+    "product-apptabbar": {
+      "id": "product-apptabbar",
+      "name": "AppTabBar",
+      "description": "The dashboard destinations on mobile: the `TabBar` organism with links.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-apptabbar.json#/components/product-apptabbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-apptabbar.json#/components/product-apptabbar"
+      }
+    },
+    "product-appsidebar": {
+      "id": "product-appsidebar",
+      "name": "AppSidebar",
+      "description": "The dashboard side navigation: the `Sidebar` organism with the role's destinations. It turns\ninto a rail on tablet.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-appsidebar.json#/components/product-appsidebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-appsidebar.json#/components/product-appsidebar"
+      }
+    },
+    "product-dashboardshell": {
+      "id": "product-dashboardshell",
+      "name": "ShellPreview",
+      "description": "The full shell with its header, in a single component: Storybook and the tests use it.\nIn the app, the shell is in `app/(panel)/panel/layout.tsx` (`DashboardChrome`) and each\npage puts its own `AppPageHeader`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-dashboardshell.json#/components/product-dashboardshell"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-dashboardshell.json#/components/product-dashboardshell"
+      }
+    },
+    "product-notificationbell": {
+      "id": "product-notificationbell",
+      "name": "NotificationBell",
+      "description": "The panel's bell: a `DropdownMenu` with the notices (event reminders and payment reviews), each\nwith its title and its detail. Opening a notice marks it as read; «Marcar todo como leído» clears\nthe counter. It refreshes when the panel loads or when notices are marked as read.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-notificationbell.json#/components/product-notificationbell"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-notificationbell.json#/components/product-notificationbell"
+      }
+    },
+    "product-apptopbar": {
+      "id": "product-apptopbar",
+      "name": "AppTopBar",
+      "description": "The dashboard top bar: the `Navbar` organism with back, the brand (mobile only: on large\nscreens the Sidebar shows it), the main action, the notification bell and the account menu.\nEach screen's title goes in its `PageHeader`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-apptopbar.json#/components/product-apptopbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-apptopbar.json#/components/product-apptopbar"
+      }
+    },
+    "product-organizerprofileform": {
+      "id": "product-organizerprofileform",
+      "name": "ProfilePreview",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-organizerprofileform.json#/components/product-organizerprofileform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-organizerprofileform.json#/components/product-organizerprofileform"
+      }
+    },
+    "product-organizerpublicprofile": {
+      "id": "product-organizerpublicprofile",
+      "name": "OrganizerPublicProfile",
+      "description": "The organizer's public page with Design System v1: the profile in a soft band and their events\nin `EventCard`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-organizerpublicprofile.json#/components/product-organizerpublicprofile"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-organizerpublicprofile.json#/components/product-organizerpublicprofile"
+      }
+    },
+    "product-profilecompletionnotice": {
+      "id": "product-profilecompletionnotice",
+      "name": "ProfileCompletionNotice",
+      "description": "Notice on the organizer's home while something recommended is missing from their profile.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-profilecompletionnotice.json#/components/product-profilecompletionnotice"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-profilecompletionnotice.json#/components/product-profilecompletionnotice"
+      }
+    },
+    "product-profilehistory": {
+      "id": "product-profilehistory",
+      "name": "ProfileHistory",
+      "description": "The profile's change history: a `Timeline` inside a `Panel`, with «Ver cambios anteriores».",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-profilehistory.json#/components/product-profilehistory"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-profilehistory.json#/components/product-profilehistory"
+      }
+    },
+    "product-albumcreateform": {
+      "id": "product-albumcreateform",
+      "name": "AlbumCreateForm",
+      "description": "«Nuevo álbum»: the published event, the optional title and the prices. It starts as a draft.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-albumcreateform.json#/components/product-albumcreateform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-albumcreateform.json#/components/product-albumcreateform"
+      }
+    },
+    "product-albumdetailview": {
+      "id": "product-albumdetailview",
+      "name": "AlbumDetailView",
+      "description": "An album in the panel. Its photographer uploads and deletes photos, changes prices and publishes\nit; the event's organizer and the super administrator see it and can hide it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-albumdetailview.json#/components/product-albumdetailview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-albumdetailview.json#/components/product-albumdetailview"
+      }
+    },
+    "product-albumgallery": {
+      "id": "product-albumgallery",
+      "name": "AlbumGallery",
+      "description": "Public gallery of an album: watermarked thumbnails that load page by page while scrolling down,\na large view of each photo, selection of single photos or a bib's package, and the order without\nan account.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-albumgallery.json#/components/product-albumgallery"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-albumgallery.json#/components/product-albumgallery"
+      }
+    },
+    "product-albumslistview": {
+      "id": "product-albumslistview",
+      "name": "AlbumsListView",
+      "description": "The panel's albums. The photographer sees their own and creates others; the organizer sees those\nof their events and the super administrator all of them, and both can hide them (never delete them).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-albumslistview.json#/components/product-albumslistview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-albumslistview.json#/components/product-albumslistview"
+      }
+    },
+    "product-bibtagger": {
+      "id": "product-bibtagger",
+      "name": "BibTagger",
+      "description": "Fast bib tagging with the keyboard: one photo at a time, with what the platform read already\ntyped in. Enter saves and moves to the next one; only saved bibs show up in the search.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-bibtagger.json#/components/product-bibtagger"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-bibtagger.json#/components/product-bibtagger"
+      }
+    },
+    "product-downloadproblemview": {
+      "id": "product-downloadproblemview",
+      "name": "DownloadProblemView",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-downloadproblemview.json#/components/product-downloadproblemview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-downloadproblemview.json#/components/product-downloadproblemview"
+      }
+    },
+    "product-earningsview": {
+      "id": "product-earningsview",
+      "name": "EarningsView",
+      "description": "A photographer's earnings ledger: balance still to be paid out, gross sales, Runkay's commission\nand net, by album and by month, and the payouts the Runkay team recorded. It downloads as CSV.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-earningsview.json#/components/product-earningsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-earningsview.json#/components/product-earningsview"
+      }
+    },
+    "product-eventphotosalespanel": {
+      "id": "product-eventphotosalespanel",
+      "name": "EventPhotoSalesPanel",
+      "description": "Photos of an event for its organizer: each album with its photographer, published photos, orders\nand sales (no buyer data). The organizer can hide an album, never delete it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventphotosalespanel.json#/components/product-eventphotosalespanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventphotosalespanel.json#/components/product-eventphotosalespanel"
+      }
+    },
+    "product-eventphotosview": {
+      "id": "product-eventphotosview",
+      "name": "EventPhotosView",
+      "description": "Public photos of an event, without an account: each photographer's published albums and the\nsearch by bib number. It goes inside `PublicShell`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventphotosview.json#/components/product-eventphotosview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventphotosview.json#/components/product-eventphotosview"
+      }
+    },
+    "product-payoutsview": {
+      "id": "product-payoutsview",
+      "name": "PayoutsView",
+      "description": "Payouts to photographers, for the super administrator: each one's balance and the latest\npayouts. Recording one only notes it down (the transfer happens outside Runkay).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-payoutsview.json#/components/product-payoutsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-payoutsview.json#/components/product-payoutsview"
+      }
+    },
+    "product-photoorderview": {
+      "id": "product-photoorderview",
+      "name": "PhotoOrderView",
+      "description": "Photo order for the buyer (without an account, with the order key): status, photos, total and,\nonce the payment is confirmed, the download of each original until the links expire. With direct\nYape, while it waits for payment, the photographer's QR and number and the screenshot upload.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photoorderview.json#/components/product-photoorderview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photoorderview.json#/components/product-photoorderview"
+      }
+    },
+    "product-photoorderstable": {
+      "id": "product-photoorderstable",
+      "name": "PhotoOrdersTable",
+      "description": "Photo orders for the super administrator: buyer, photos, total, applied commission and status.\nWith simulated payments (development only) they can mark them as paid or cancel them.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photoorderstable.json#/components/product-photoorderstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photoorderstable.json#/components/product-photoorderstable"
+      }
+    },
+    "product-photoplatformpanel": {
+      "id": "product-photoplatformpanel",
+      "name": "PhotoPlatformPanel",
+      "description": "Photos across the whole platform, for the super administrator: photographers, albums and photos,\nsales, Runkay's commission, what is left to pay out and pending removal claims. Figures only.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photoplatformpanel.json#/components/product-photoplatformpanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photoplatformpanel.json#/components/product-photoplatformpanel"
+      }
+    },
+    "product-photoremovalstable": {
+      "id": "product-photoremovalstable",
+      "name": "PhotoRemovalsTable",
+      "description": "Requests to take down public photos, for the super administrator: the photo, who asks and why.\n«Ocultar foto» removes it at once from the gallery, the sale, the selfie search and the downloads;\nwho hid it and when is recorded.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photoremovalstable.json#/components/product-photoremovalstable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photoremovalstable.json#/components/product-photoremovalstable"
+      }
+    },
+    "product-photographermetricspanel": {
+      "id": "product-photographermetricspanel",
+      "name": "PhotographerMetricsPanel",
+      "description": "The photographer's panel on the home screen: photos, views and searches of their albums (counts\nonly: never who searched or which bib), paid orders, what they earned and their unpaid balance.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photographermetricspanel.json#/components/product-photographermetricspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photographermetricspanel.json#/components/product-photographermetricspanel"
+      }
+    },
+    "product-photographerorderspanel": {
+      "id": "product-photographerorderspanel",
+      "name": "PhotographerOrdersPanel",
+      "description": "Orders of the photographer's albums: first the ones waiting for them to confirm the Yape payment,\nwith the same screenshot review the organizers use (large security code, confirm or reject with a\nreason, one at a time). Only the buyer's name is shown.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photographerorderspanel.json#/components/product-photographerorderspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photographerorderspanel.json#/components/product-photographerorderspanel"
+      }
+    },
+    "product-photographerprofileform": {
+      "id": "product-photographerprofileform",
+      "name": "PhotographerProfileForm",
+      "description": "The photographer's profile: the public part (name, photo, city, bio, social networks and contact)\nand their payment details, which are private.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photographerprofileform.json#/components/product-photographerprofileform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photographerprofileform.json#/components/product-photographerprofileform"
+      }
+    },
+    "product-photographerpublicprofile": {
+      "id": "product-photographerpublicprofile",
+      "name": "PhotographerPublicProfile",
+      "description": "A photographer's public page: their profile, contact and published albums. No payment details.\nIt goes inside `PublicShell`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photographerpublicprofile.json#/components/product-photographerpublicprofile"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photographerpublicprofile.json#/components/product-photographerpublicprofile"
+      }
+    },
+    "product-selfiesearchview": {
+      "id": "product-selfiesearchview",
+      "name": "SelfieSearchView",
+      "description": "Selfie search in an album: first the notice (what is done, what is stored and for how long) with\nthe checkbox unchecked; only after accepting it can the selfie be chosen or taken. The selfie is\nsent, compared with this album's photos and discarded. The result shows like the gallery, with\nthe package of those photos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-selfiesearchview.json#/components/product-selfiesearchview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-selfiesearchview.json#/components/product-selfiesearchview"
+      }
+    },
+    "product-brandlatestpodiums": {
+      "id": "product-brandlatestpodiums",
+      "name": "BrandLatestPodiums",
+      "description": "«Últimos podios» on the brand page: the general podiums of its latest events, without photos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-brandlatestpodiums.json#/components/product-brandlatestpodiums"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-brandlatestpodiums.json#/components/product-brandlatestpodiums"
+      }
+    },
+    "product-eventpodiumscard": {
+      "id": "product-eventpodiumscard",
+      "name": "EventPodiumsCard",
+      "description": "The «Podios» card on the event page once the race is over: the winners, with a link to every podium.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventpodiumscard.json#/components/product-eventpodiumscard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventpodiumscard.json#/components/product-eventpodiumscard"
+      }
+    },
+    "product-eventpodiumsview": {
+      "id": "product-eventpodiumsview",
+      "name": "EventPodiumsView",
+      "description": "`/eventos/{id}/podios`: General Damas and Varones, then each category, from official results only (fictional race).",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventpodiumsview.json#/components/product-eventpodiumsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventpodiumsview.json#/components/product-eventpodiumsview"
+      }
+    },
+    "product-passportpodiumspanel": {
+      "id": "product-passportpodiumspanel",
+      "name": "PassportPodiumsPanel",
+      "description": "«Podios» in the public passport: every podium the athlete reached.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-passportpodiumspanel.json#/components/product-passportpodiumspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-passportpodiumspanel.json#/components/product-passportpodiumspanel"
+      }
+    },
+    "product-podiumstand": {
+      "id": "product-podiumstand",
+      "name": "PodiumStand",
+      "description": "One podium (fictional people; the photo is a drawn landscape): 2.º, 1.º, 3.º side by side, stacked on phones.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-podiumstand.json#/components/product-podiumstand"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-podiumstand.json#/components/product-podiumstand"
+      }
+    },
+    "product-podiumsdesk": {
+      "id": "product-podiumsdesk",
+      "name": "PodiumsDesk",
+      "description": "The organizer's podiums: hide a modality's podium until it is ready and choose each person's photo.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-podiumsdesk.json#/components/product-podiumsdesk"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-podiumsdesk.json#/components/product-podiumsdesk"
+      }
+    },
+    "product-sharepodiumbutton": {
+      "id": "product-sharepodiumbutton",
+      "name": "SharePodiumButton",
+      "description": "Shares the podium link with the phone's share sheet, or copies it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-sharepodiumbutton.json#/components/product-sharepodiumbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-sharepodiumbutton.json#/components/product-sharepodiumbutton"
+      }
+    },
+    "product-eventcataloglist": {
+      "id": "product-eventcataloglist",
+      "name": "EventCatalogList",
+      "description": "The catalog's infinite list (`eventQueries.catalog`): the `EventCard` grid, the progress line and\n«Cargar más eventos». On `/eventos` the server prefetches it; here `parameters.data` answers it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventcataloglist.json#/components/product-eventcataloglist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventcataloglist.json#/components/product-eventcataloglist"
+      }
+    },
+    "product-eventdetailview": {
+      "id": "product-eventdetailview",
+      "name": "EventDetailView",
+      "description": "`/eventos/:eventId` with Design System v1: date, cover, modalities, schedule, categories, route\nand registration.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventdetailview.json#/components/product-eventdetailview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventdetailview.json#/components/product-eventdetailview"
+      }
+    },
+    "product-eventscatalogview": {
+      "id": "product-eventscatalogview",
+      "name": "EventsCatalogView",
+      "description": "`/eventos` with Design System v1: search, chips, filters and the `EventCard` grid as an infinite\nlist. The page prefetches the list on the server; here `parameters.data` answers it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventscatalogview.json#/components/product-eventscatalogview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventscatalogview.json#/components/product-eventscatalogview"
+      }
+    },
+    "product-photocreditsview": {
+      "id": "product-photocreditsview",
+      "name": "PhotoCreditsView",
+      "description": "`/creditos`: every credited photo the site shows, with its author, source and license.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-photocreditsview.json#/components/product-photocreditsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-photocreditsview.json#/components/product-photocreditsview"
+      }
+    },
+    "product-publicfooter": {
+      "id": "product-publicfooter",
+      "name": "PublicFooter",
+      "description": "Public footer of Design System v1: composes the `Footer` organism with the site links.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-publicfooter.json#/components/product-publicfooter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-publicfooter.json#/components/product-publicfooter"
+      }
+    },
+    "product-publicheader": {
+      "id": "product-publicheader",
+      "name": "PublicHeader",
+      "description": "Public header of Design System v1: composes `Navbar` (plain or floating) with the logo and the\naccount.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-publicheader.json#/components/product-publicheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-publicheader.json#/components/product-publicheader"
+      }
+    },
+    "product-registrationform": {
+      "id": "product-registrationform",
+      "name": "RegistrationForm",
+      "description": "Short registration form: the modality and the participant's minimum data. On submit it shows\nthe confirmation on the same screen and, if it has a price, how to pay.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-registrationform.json#/components/product-registrationform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-registrationform.json#/components/product-registrationform"
+      }
+    },
+    "product-saveeventbutton": {
+      "id": "product-saveeventbutton",
+      "name": "SaveEventButton",
+      "description": "Saves an event in «Guardados» or removes it. The state changes at once and goes back if it fails.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-saveeventbutton.json#/components/product-saveeventbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-saveeventbutton.json#/components/product-saveeventbutton"
+      }
+    },
+    "product-eventresultsview": {
+      "id": "product-eventresultsview",
+      "name": "EventResultsView",
+      "description": "Public results page of an event: per modality, the official results and, apart, the community\nranking (unofficial). Minors show with initials and without links. It goes inside `PublicShell`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventresultsview.json#/components/product-eventresultsview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventresultsview.json#/components/product-eventresultsview"
+      }
+    },
+    "product-resultsdesk": {
+      "id": "product-resultsdesk",
+      "name": "ResultsDesk",
+      "description": "An event's results for its organizer: upload the official CSV per modality, link by hand the\nrows that matched no registration and hide fake self-reported times.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-resultsdesk.json#/components/product-resultsdesk"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-resultsdesk.json#/components/product-resultsdesk"
+      }
+    },
+    "product-eventsponsorspanel": {
+      "id": "product-eventsponsorspanel",
+      "name": "EventSponsorsPanel",
+      "description": "«Auspiciadores» in the event management: add, edit, reorder within a tier and remove. Fictional sponsors.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-eventsponsorspanel.json#/components/product-eventsponsorspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-eventsponsorspanel.json#/components/product-eventsponsorspanel"
+      }
+    },
+    "product-principalsponsors": {
+      "id": "product-principalsponsors",
+      "name": "PrincipalSponsors",
+      "description": "The principal sponsors of an event, under the title of its results (and later its podiums). Fictional logos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-principalsponsors.json#/components/product-principalsponsors"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-principalsponsors.json#/components/product-principalsponsors"
+      }
+    },
+    "product-sponsorclickspanel": {
+      "id": "product-sponsorclickspanel",
+      "name": "SponsorClicksPanel",
+      "description": "«Clics por auspiciador» in the event metrics: counts per sponsor, nothing about who clicked.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-sponsorclickspanel.json#/components/product-sponsorclickspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-sponsorclickspanel.json#/components/product-sponsorclickspanel"
+      }
+    },
+    "product-sponsorshowcase": {
+      "id": "product-sponsorshowcase",
+      "name": "SponsorShowcase",
+      "description": "Sponsors by tier on the event page and the brand page: principal first and larger. Fictional logos.",
+      "docgen": {
+        "$ref": "../services/core/docgen/product-sponsorshowcase.json#/components/product-sponsorshowcase"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/product-sponsorshowcase.json#/components/product-sponsorshowcase"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

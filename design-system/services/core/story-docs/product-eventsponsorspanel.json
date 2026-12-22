@@ -1,0 +1,290 @@
+{
+  "components": {
+    "product-eventsponsorspanel": {
+      "id": "product-eventsponsorspanel",
+      "name": "EventSponsorsPanel",
+      "path": "./src/presentation/components/product/sponsors/EventSponsorsPanel/EventSponsorsPanel.stories.tsx",
+      "import": "import { EventSponsorsPanel } from './EventSponsorsPanel';\nimport { managedSponsors } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-eventsponsorspanel--with-sponsors": {
+          "id": "product-eventsponsorspanel--with-sponsors",
+          "name": "With Sponsors",
+          "snippet": "const WithSponsors = () => (\n  <EventSponsorsPanel\n    eventId={managedSponsors[0].eventId}\n    eventTitle=\"Trail del Valle 2027\"\n    sponsors={managedSponsors}\n  />\n);",
+          "template": [
+            "const WithSponsors = () => (\n  <EventSponsorsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={managedSponsors[0].eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={managedSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventsponsorspanel--empty": {
+          "id": "product-eventsponsorspanel--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EventSponsorsPanel\n    eventId={managedSponsors[0].eventId}\n    eventTitle=\"Trail del Valle 2027\"\n    sponsors={[]}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <EventSponsorsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={managedSponsors[0].eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventsponsorspanel--full": {
+          "id": "product-eventsponsorspanel--full",
+          "name": "Full",
+          "snippet": "const Full = () => (\n  <EventSponsorsPanel\n    eventId={managedSponsors[0].eventId}\n    eventTitle=\"Trail del Valle 2027\"\n    sponsors={Array.from({ length: 30 }, (_, index) => ({\n        ...managedSponsors[index % managedSponsors.length],\n        id: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`,\n        position: index,\n    }))}\n  />\n);",
+          "template": [
+            "const Full = () => (\n  <EventSponsorsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={managedSponsors[0].eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={Array.from({ length: 30 }, (_, index) => ({\n        ...managedSponsors[index % managedSponsors.length],\n        id: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`,\n        position: index,\n    }))}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "At 30 the form is disabled and says why."
+        },
+        "product-eventsponsorspanel--mobile": {
+          "id": "product-eventsponsorspanel--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <EventSponsorsPanel\n    eventId={managedSponsors[0].eventId}\n    eventTitle=\"Trail del Valle 2027\"\n    sponsors={managedSponsors}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <EventSponsorsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={managedSponsors[0].eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={managedSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-eventsponsorspanel--add-failure-keeps-form": {
+          "id": "product-eventsponsorspanel--add-failure-keeps-form",
+          "name": "Add Failure Keeps Form",
+          "snippet": "const AddFailureKeepsForm = () => (\n  <EventSponsorsPanel\n    eventId={managedSponsors[0].eventId}\n    eventTitle=\"Trail del Valle 2027\"\n    sponsors={[]}\n  />\n);",
+          "template": [
+            "const AddFailureKeepsForm = () => (\n  <EventSponsorsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={managedSponsors[0].eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A failed add after a successful one keeps what was typed (the form only empties after an add)."
+        },
+        "product-eventsponsorspanel--refused-logo-blocks-submit": {
+          "id": "product-eventsponsorspanel--refused-logo-blocks-submit",
+          "name": "Refused Logo Blocks Submit",
+          "snippet": "const RefusedLogoBlocksSubmit = () => (\n  <EventSponsorsPanel\n    eventId={managedSponsors[0].eventId}\n    eventTitle=\"Trail del Valle 2027\"\n    sponsors={[]}\n  />\n);",
+          "template": [
+            "const RefusedLogoBlocksSubmit = () => (\n  <EventSponsorsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={managedSponsors[0].eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A logo refused in the browser (too heavy) blocks «Agregar» until it is replaced or discarded."
+        },
+        "product-eventsponsorspanel--edit-logo-fails": {
+          "id": "product-eventsponsorspanel--edit-logo-fails",
+          "name": "Edit Logo Fails",
+          "snippet": "const EditLogoFails = () => (\n  <EventSponsorsPanel\n    eventId={managedSponsors[0].eventId}\n    eventTitle=\"Trail del Valle 2027\"\n    sponsors={managedSponsors}\n  />\n);",
+          "template": [
+            "const EditLogoFails = () => (\n  <EventSponsorsPanel",
+            {
+              "kind": "attr",
+              "arg": "eventId",
+              "text": "\n    eventId={managedSponsors[0].eventId}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "eventTitle",
+              "text": "\n    eventTitle=\"Trail del Valle 2027\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={managedSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "eventId",
+                "eventTitle",
+                "sponsors"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Data saved but the logo refused: the dialog stays open and says what was saved."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

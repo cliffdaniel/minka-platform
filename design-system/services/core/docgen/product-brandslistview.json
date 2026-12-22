@@ -1,0 +1,97 @@
+{
+  "components": {
+    "product-brandslistview": {
+      "id": "product-brandslistview",
+      "path": "./src/presentation/components/product/brands/BrandsListView/BrandsListView.stories.tsx",
+      "name": "BrandsListView",
+      "description": "«Mis marcas»: the organizer's brands with their status and where they are used.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BrandsListView",
+        "exportName": "BrandsListView",
+        "filePath": "src/presentation/components/product/brands/BrandsListView/BrandsListView.tsx",
+        "props": {
+          "brands": {
+            "name": "brands",
+            "required": true,
+            "type": {
+              "name": "readonly ManagedBrand[]",
+              "element": {
+                "name": "ManagedBrand"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BrandsListViewProps",
+              "fileName": "src/presentation/components/product/brands/BrandsListView/BrandsListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandsListViewProps",
+                "fileName": "src/presentation/components/product/brands/BrandsListView/BrandsListView.tsx"
+              }
+            ]
+          },
+          "showOrganizer": {
+            "name": "showOrganizer",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "The super administrator sees every organizer's brands and the owner of each one.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BrandsListViewProps",
+              "fileName": "src/presentation/components/product/brands/BrandsListView/BrandsListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BrandsListViewProps",
+                "fileName": "src/presentation/components/product/brands/BrandsListView/BrandsListView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brands": {
+          "name": "brands",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly ManagedBrand[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ManagedBrand"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly ManagedBrand[]"
+            }
+          }
+        },
+        "showOrganizer": {
+          "name": "showOrganizer",
+          "description": "The super administrator sees every organizer's brands and the owner of each one.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

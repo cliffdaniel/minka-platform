@@ -1,0 +1,91 @@
+{
+  "components": {
+    "product-companionspanel": {
+      "id": "product-companionspanel",
+      "name": "CompanionsPanel",
+      "path": "./src/presentation/components/product/athletes/CompanionsPanel/CompanionsPanel.stories.tsx",
+      "import": "import { CompanionsPanel } from './CompanionsPanel';\nimport { luciaCompanion, jorgeCompanion, storyNow } from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-companionspanel--with-companions": {
+          "id": "product-companionspanel--with-companions",
+          "name": "With Companions",
+          "snippet": "const WithCompanions = () => (\n  <CompanionsPanel\n    companions={[luciaCompanion, jorgeCompanion]}\n    now={storyNow}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n  />\n);",
+          "template": [
+            "const WithCompanions = () => (\n  <CompanionsPanel",
+            {
+              "kind": "attr",
+              "arg": "companions",
+              "text": "\n    companions={[luciaCompanion, jorgeCompanion]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "companions",
+                "now",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-companionspanel--one-sent": {
+          "id": "product-companionspanel--one-sent",
+          "name": "One Sent",
+          "snippet": "const OneSent = () => (\n  <CompanionsPanel\n    companions={[luciaCompanion]}\n    now={storyNow}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n  />\n);",
+          "template": [
+            "const OneSent = () => (\n  <CompanionsPanel",
+            {
+              "kind": "attr",
+              "arg": "companions",
+              "text": "\n    companions={[luciaCompanion]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "companions",
+                "now",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,131 @@
+{
+  "components": {
+    "product-sponsorshowcase": {
+      "id": "product-sponsorshowcase",
+      "name": "SponsorShowcase",
+      "path": "./src/presentation/components/product/sponsors/SponsorShowcase/SponsorShowcase.stories.tsx",
+      "import": "import { SponsorShowcase } from './SponsorShowcase';\nimport { publicSponsors } from '@/src/presentation/fixtures/sponsors';",
+      "stories": {
+        "product-sponsorshowcase--by-tier": {
+          "id": "product-sponsorshowcase--by-tier",
+          "name": "By Tier",
+          "snippet": "const ByTier = () => (\n  <SponsorShowcase\n    sponsors={publicSponsors}\n    title=\"Auspiciadores\"\n    headingId=\"sponsors-title\"\n  />\n);",
+          "template": [
+            "const ByTier = () => (\n  <SponsorShowcase",
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Auspiciadores\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingId",
+              "text": "\n    headingId=\"sponsors-title\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sponsors",
+                "title",
+                "headingId"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-sponsorshowcase--mobile": {
+          "id": "product-sponsorshowcase--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <SponsorShowcase\n    sponsors={publicSponsors}\n    title=\"Auspiciadores\"\n    headingId=\"sponsors-title\"\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <SponsorShowcase",
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Auspiciadores\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingId",
+              "text": "\n    headingId=\"sponsors-title\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sponsors",
+                "title",
+                "headingId"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-sponsorshowcase--only-collaborators": {
+          "id": "product-sponsorshowcase--only-collaborators",
+          "name": "Only Collaborators",
+          "snippet": "const OnlyCollaborators = () => (\n  <SponsorShowcase\n    sponsors={publicSponsors.filter((sponsor) => sponsor.tier === 'collaborator')}\n    title=\"Auspiciadores\"\n    headingId=\"sponsors-title\"\n  />\n);",
+          "template": [
+            "const OnlyCollaborators = () => (\n  <SponsorShowcase",
+            {
+              "kind": "attr",
+              "arg": "sponsors",
+              "text": "\n    sponsors={publicSponsors.filter((sponsor) => sponsor.tier === 'collaborator')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Auspiciadores\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headingId",
+              "text": "\n    headingId=\"sponsors-title\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sponsors",
+                "title",
+                "headingId"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Only collaborators: no empty principal or official headings."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

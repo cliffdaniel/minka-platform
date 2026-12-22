@@ -1,0 +1,229 @@
+{
+  "components": {
+    "product-eventphotosview": {
+      "id": "product-eventphotosview",
+      "path": "./src/presentation/components/product/photos/EventPhotosView/EventPhotosView.stories.tsx",
+      "name": "EventPhotosView",
+      "description": "Public photos of an event, without an account: each photographer's published albums and the\nsearch by bib number. It goes inside `PublicShell`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventPhotosView",
+        "exportName": "EventPhotosView",
+        "filePath": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx",
+        "props": {
+          "event": {
+            "name": "event",
+            "required": true,
+            "type": {
+              "name": "{ id: string; title: string; date: string; city: string | null; }"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPhotosViewProps",
+              "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPhotosViewProps",
+                "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+              }
+            ]
+          },
+          "albums": {
+            "name": "albums",
+            "required": true,
+            "type": {
+              "name": "readonly GalleryAlbum[]",
+              "element": {
+                "name": "GalleryAlbum"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPhotosViewProps",
+              "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPhotosViewProps",
+                "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+              }
+            ]
+          },
+          "bib": {
+            "name": "bib",
+            "required": true,
+            "type": {
+              "name": "string | null"
+            },
+            "description": "Searched bib, already normalized.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPhotosViewProps",
+              "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPhotosViewProps",
+                "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+              }
+            ]
+          },
+          "bibError": {
+            "name": "bibError",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "What the person typed if it was not a bib.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPhotosViewProps",
+              "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPhotosViewProps",
+                "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+              }
+            ]
+          },
+          "typed": {
+            "name": "typed",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPhotosViewProps",
+              "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPhotosViewProps",
+                "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+              }
+            ]
+          },
+          "photoUrl": {
+            "name": "photoUrl",
+            "required": false,
+            "type": {
+              "name": "PhotoUrl"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "(photoId, version = 'thumb') =>\n    apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            },
+            "parent": {
+              "name": "EventPhotosViewProps",
+              "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPhotosViewProps",
+                "fileName": "src/presentation/components/product/photos/EventPhotosView/EventPhotosView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "event": {
+          "name": "event",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "{ id: string; title: string; date: string; city: string | null; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ id: string; title: string; date: string; city: string | null; }"
+            }
+          }
+        },
+        "albums": {
+          "name": "albums",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly GalleryAlbum[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "GalleryAlbum"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly GalleryAlbum[]"
+            }
+          }
+        },
+        "bib": {
+          "name": "bib",
+          "description": "Searched bib, already normalized.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | null"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null"
+            }
+          }
+        },
+        "bibError": {
+          "name": "bibError",
+          "description": "What the person typed if it was not a bib.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "typed": {
+          "name": "typed",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "photoUrl": {
+          "name": "photoUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PhotoUrl"
+          },
+          "table": {
+            "type": {
+              "summary": "PhotoUrl"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "(photoId, version = 'thumb') => apiAssetUrl(publicPhotoPath(photoId, version)) ?? ''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "components": {
+    "atoms-tab": {
+      "id": "atoms-tab",
+      "name": "Tab",
+      "path": "./src/presentation/components/atoms/Tab/Tab.stories.tsx",
+      "import": "import { Tab } from './Tab';",
+      "stories": {
+        "atoms-tab--selected": {
+          "id": "atoms-tab--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => <Tab selected>Próximos</Tab>;",
+          "template": [
+            "const Selected = () => <Tab",
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selected",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Próximos"
+            },
+            "</Tab>;"
+          ]
+        },
+        "atoms-tab--unselected": {
+          "id": "atoms-tab--unselected",
+          "name": "Unselected",
+          "snippet": "const Unselected = () => <Tab selected={false}>Pasados</Tab>;",
+          "template": [
+            "const Unselected = () => <Tab",
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selected",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Pasados"
+            },
+            "</Tab>;"
+          ]
+        },
+        "atoms-tab--disabled": {
+          "id": "atoms-tab--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Tab selected={false} disabled>Borradores</Tab>;",
+          "template": [
+            "const Disabled = () => <Tab",
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selected",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Borradores"
+            },
+            "</Tab>;"
+          ]
+        },
+        "atoms-tab--list": {
+          "id": "atoms-tab--list",
+          "name": "List",
+          "snippet": "const List = () => (\n    <>\n        <Tab selected>Próximos</Tab>\n        <Tab selected={false}>Pasados</Tab>\n        <Tab selected={false} disabled>\n            Borradores\n        </Tab>\n    </>\n);",
+          "template": [
+            "const List = () => (\n    <>\n        <Tab selected>Próximos</Tab>\n        <Tab selected={false}>Pasados</Tab>\n        <Tab selected={false} disabled>\n            Borradores\n        </Tab>\n    </>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,253 @@
+{
+  "components": {
+    "product-brandform": {
+      "id": "product-brandform",
+      "name": "BrandForm",
+      "path": "./src/presentation/components/product/brands/BrandForm/BrandForm.stories.tsx",
+      "import": "import { BrandForm } from './BrandForm';\nimport { delay, demoOrganizer } from '@/src/presentation/fixtures/demo';\nimport { managedBrand } from '@/src/presentation/fixtures/brands';\nimport { brandMessages } from '@runkay/rules';",
+      "stories": {
+        "product-brandform--new": {
+          "id": "product-brandform--new",
+          "name": "New",
+          "snippet": "const New = () => (\n  <BrandForm\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}\n  />\n);",
+          "template": [
+            "const New = () => (\n  <BrandForm",
+            {
+              "kind": "attr",
+              "arg": "save",
+              "text": "\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "save"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-brandform--edit": {
+          "id": "product-brandform--edit",
+          "name": "Edit",
+          "snippet": "const Edit = () => (\n  <BrandForm\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}\n    brand={managedBrand}\n    setStatus={async (status) => {\n        await delay();\n\n        return {\n            brand: { ...managedBrand, status },\n            message:\n                status === 'hidden'\n                    ? 'Marca oculta: su página ya no es pública.'\n                    : 'Marca visible otra vez.',\n        };\n    }}\n  />\n);",
+          "template": [
+            "const Edit = () => (\n  <BrandForm",
+            {
+              "kind": "attr",
+              "arg": "save",
+              "text": "\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={managedBrand}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "setStatus",
+              "text": "\n    setStatus={async (status) => {\n        await delay();\n\n        return {\n            brand: { ...managedBrand, status },\n            message:\n                status === 'hidden'\n                    ? 'Marca oculta: su página ya no es pública.'\n                    : 'Marca visible otra vez.',\n        };\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "save",
+                "brand",
+                "setStatus"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-brandform--hidden": {
+          "id": "product-brandform--hidden",
+          "name": "Hidden",
+          "snippet": "const Hidden = () => (\n  <BrandForm\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}\n    brand={{ ...managedBrand, status: 'hidden' }}\n    setStatus={() => Promise.resolve({})}\n  />\n);",
+          "template": [
+            "const Hidden = () => (\n  <BrandForm",
+            {
+              "kind": "attr",
+              "arg": "save",
+              "text": "\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={{ ...managedBrand, status: 'hidden' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "setStatus",
+              "text": "\n    setStatus={() => Promise.resolve({})}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "save",
+                "brand",
+                "setStatus"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...managedBrand` could not be resolved statically."
+        },
+        "product-brandform--super-admin-chooses-owner": {
+          "id": "product-brandform--super-admin-chooses-owner",
+          "name": "Super Admin Chooses Owner",
+          "snippet": "const SuperAdminChoosesOwner = () => (\n  <BrandForm\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}\n    organizers={[{ id: demoOrganizer.id, name: demoOrganizer.name }]}\n  />\n);",
+          "template": [
+            "const SuperAdminChoosesOwner = () => (\n  <BrandForm",
+            {
+              "kind": "attr",
+              "arg": "save",
+              "text": "\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "organizers",
+              "text": "\n    organizers={[{ id: demoOrganizer.id, name: demoOrganizer.name }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "save",
+                "organizers"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-brandform--with-errors": {
+          "id": "product-brandform--with-errors",
+          "name": "With Errors",
+          "snippet": "const WithErrors = () => (\n  <BrandForm\n    save={() =>\n        Promise.resolve({\n            fields: { slug: brandMessages.slugReserved, website: brandMessages.website },\n            values: {\n                name: 'Admin',\n                slug: 'admin',\n                description: '',\n                website: 'ftp://x',\n                instagram: '',\n                facebook: '',\n                tiktok: '',\n                strava: '',\n                accent: 'coral',\n            },\n        })}\n  />\n);",
+          "template": [
+            "const WithErrors = () => (\n  <BrandForm",
+            {
+              "kind": "attr",
+              "arg": "save",
+              "text": "\n    save={() =>\n        Promise.resolve({\n            fields: { slug: brandMessages.slugReserved, website: brandMessages.website },\n            values: {\n                name: 'Admin',\n                slug: 'admin',\n                description: '',\n                website: 'ftp://x',\n                instagram: '',\n                facebook: '',\n                tiktok: '',\n                strava: '',\n                accent: 'coral',\n            },\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "save"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-brandform--mobile": {
+          "id": "product-brandform--mobile",
+          "name": "Mobile",
+          "snippet": "const Mobile = () => (\n  <BrandForm\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}\n    brand={managedBrand}\n    setStatus={() => Promise.resolve({})}\n  />\n);",
+          "template": [
+            "const Mobile = () => (\n  <BrandForm",
+            {
+              "kind": "attr",
+              "arg": "save",
+              "text": "\n    save={async () => {\n        await delay();\n\n        return { brand: managedBrand, message: 'Cambios guardados.' };\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={managedBrand}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "setStatus",
+              "text": "\n    setStatus={() => Promise.resolve({})}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "save",
+                "brand",
+                "setStatus"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-brandform--hide-show-then-new-address": {
+          "id": "product-brandform--hide-show-then-new-address",
+          "name": "Hide Show Then New Address",
+          "snippet": "const HideShowThenNewAddress = () => (\n  <BrandForm\n    save={(_state, form) => {\n        // The form always sends the address as text.\n        const slug = form.get('slug');\n\n        return Promise.resolve({\n            brand: { ...managedBrand, slug: typeof slug === 'string' ? slug : '' },\n            message: 'Cambios guardados.',\n        });\n    }}\n    brand={managedBrand}\n    setStatus={(status) =>\n        Promise.resolve({\n            brand: { ...managedBrand, status },\n            message:\n                status === 'hidden'\n                    ? 'Marca oculta: su página ya no es pública.'\n                    : 'Marca visible otra vez.',\n        })}\n  />\n);",
+          "template": [
+            "const HideShowThenNewAddress = () => (\n  <BrandForm",
+            {
+              "kind": "attr",
+              "arg": "save",
+              "text": "\n    save={(_state, form) => {\n        // The form always sends the address as text.\n        const slug = form.get('slug');\n\n        return Promise.resolve({\n            brand: { ...managedBrand, slug: typeof slug === 'string' ? slug : '' },\n            message: 'Cambios guardados.',\n        });\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "brand",
+              "text": "\n    brand={managedBrand}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "setStatus",
+              "text": "\n    setStatus={(status) =>\n        Promise.resolve({\n            brand: { ...managedBrand, status },\n            message:\n                status === 'hidden'\n                    ? 'Marca oculta: su página ya no es pública.'\n                    : 'Marca visible otra vez.',\n        })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "save",
+                "brand",
+                "setStatus"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Regression: after hiding and showing again, saving a new address updates «Ver su página»."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

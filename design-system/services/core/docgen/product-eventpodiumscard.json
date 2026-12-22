@@ -1,0 +1,129 @@
+{
+  "components": {
+    "product-eventpodiumscard": {
+      "id": "product-eventpodiumscard",
+      "path": "./src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.stories.tsx",
+      "name": "EventPodiumsCard",
+      "description": "The «Podios» card on the event page once the race is over: the winners, with a link to every podium.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EventPodiumsCard",
+        "exportName": "EventPodiumsCard",
+        "filePath": "src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.tsx",
+        "props": {
+          "eventId": {
+            "name": "eventId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPodiumsCardProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsCardProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.tsx"
+              }
+            ]
+          },
+          "modalities": {
+            "name": "modalities",
+            "required": true,
+            "type": {
+              "name": "readonly PublicModalityPodiums[]",
+              "element": {
+                "name": "PublicModalityPodiums"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EventPodiumsCardProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsCardProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.tsx"
+              }
+            ]
+          },
+          "limit": {
+            "name": "limit",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "How many general podiums to preview.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "EventPodiumsCardProps",
+              "fileName": "src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EventPodiumsCardProps",
+                "fileName": "src/presentation/components/product/podiums/EventPodiumsCard/EventPodiumsCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "eventId": {
+          "name": "eventId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "modalities": {
+          "name": "modalities",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly PublicModalityPodiums[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "PublicModalityPodiums"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly PublicModalityPodiums[]"
+            }
+          }
+        },
+        "limit": {
+          "name": "limit",
+          "description": "How many general podiums to preview.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        }
+      }
+    }
+  }
+}

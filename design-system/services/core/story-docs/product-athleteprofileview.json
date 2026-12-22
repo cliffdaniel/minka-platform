@@ -1,0 +1,345 @@
+{
+  "components": {
+    "product-athleteprofileview": {
+      "id": "product-athleteprofileview",
+      "name": "AthleteProfileView",
+      "path": "./src/presentation/components/product/athletes/AthleteProfileView/AthleteProfile.stories.tsx",
+      "import": "import { AthleteProfileView } from './AthleteProfileView';\nimport {\n  carlosProfile,\n  mateo,\n  valeria,\n  storyNow,\n  rosaProfile,\n  luciaCompanion,\n  jorgeCompanion,\n} from '@/src/presentation/fixtures/athletes';",
+      "stories": {
+        "product-athleteprofileview--with-dependents": {
+          "id": "product-athleteprofileview--with-dependents",
+          "name": "With Dependents",
+          "snippet": "const WithDependents = () => (\n  <AthleteProfileView\n    profile={carlosProfile}\n    dependents={[mateo, valeria]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const WithDependents = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "WhatsApp notices start off."
+        },
+        "product-athleteprofileview--whatsapp-notices-on": {
+          "id": "product-athleteprofileview--whatsapp-notices-on",
+          "name": "Whatsapp Notices On",
+          "snippet": "const WhatsappNoticesOn = () => (\n  <AthleteProfileView\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: '1986-03-10',\n        age: 40,\n        minor: false,\n        sex: 'male',\n        phone: '+51987654320',\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [{ discipline: 'cycling', level: 'intermediate' }],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n        whatsappNotices: true,\n        whatsappNoticesAt: '2026-12-16T09:30:00-05:00',\n    }}\n    dependents={[mateo, valeria]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const WhatsappNoticesOn = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: '1986-03-10',\n        age: 40,\n        minor: false,\n        sex: 'male',\n        phone: '+51987654320',\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [{ discipline: 'cycling', level: 'intermediate' }],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n        whatsappNotices: true,\n        whatsappNoticesAt: '2026-12-16T09:30:00-05:00',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Notices on: shows since when."
+        },
+        "product-athleteprofileview--whatsapp-notices-without-phone": {
+          "id": "product-athleteprofileview--whatsapp-notices-without-phone",
+          "name": "Whatsapp Notices Without Phone",
+          "snippet": "const WhatsappNoticesWithoutPhone = () => (\n  <AthleteProfileView\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: '1986-03-10',\n        age: 40,\n        minor: false,\n        sex: 'male',\n        phone: null,\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [{ discipline: 'cycling', level: 'intermediate' }],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n    }}\n    dependents={[mateo, valeria]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const WhatsappNoticesWithoutPhone = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: '1986-03-10',\n        age: 40,\n        minor: false,\n        sex: 'male',\n        phone: null,\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [{ discipline: 'cycling', level: 'intermediate' }],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Without a phone, the API refuses to turn notices on and says so next to the checkbox."
+        },
+        "product-athleteprofileview--incomplete": {
+          "id": "product-athleteprofileview--incomplete",
+          "name": "Incomplete",
+          "snippet": "const Incomplete = () => (\n  <AthleteProfileView profile={rosaProfile} dependents={[]} now={storyNow} />\n);",
+          "template": [
+            "const Incomplete = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": " profile={rosaProfile}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": " dependents={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": " now={storyNow}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "product-athleteprofileview--with-companions": {
+          "id": "product-athleteprofileview--with-companions",
+          "name": "With Companions",
+          "snippet": "const WithCompanions = () => (\n  <AthleteProfileView\n    profile={carlosProfile}\n    dependents={[mateo, valeria]}\n    now={storyNow}\n    companions={[luciaCompanion, jorgeCompanion]}\n    accountEmail=\"carlos.mendoza@runkay.test\"\n  />\n);",
+          "template": [
+            "const WithCompanions = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "companions",
+              "text": "\n    companions={[luciaCompanion, jorgeCompanion]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "accountEmail",
+              "text": "\n    accountEmail=\"carlos.mendoza@runkay.test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now",
+                "companions",
+                "accountEmail"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "product-athleteprofileview--without-birth-date": {
+          "id": "product-athleteprofileview--without-birth-date",
+          "name": "Without Birth Date",
+          "snippet": "const WithoutBirthDate = () => (\n  <AthleteProfileView\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: null,\n        age: null,\n        minor: false,\n        sex: 'male',\n        phone: null,\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [{ discipline: 'cycling', level: 'intermediate' }],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n    }}\n    dependents={[]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const WithoutBirthDate = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: null,\n        age: null,\n        minor: false,\n        sex: 'male',\n        phone: null,\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [{ discipline: 'cycling', level: 'intermediate' }],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "An adult who skipped the welcome has no birth date: saving the phone sends only the phone and works."
+        },
+        "product-athleteprofileview--other-discipline": {
+          "id": "product-athleteprofileview--other-discipline",
+          "name": "Other Discipline",
+          "snippet": "const OtherDiscipline = () => (\n  <AthleteProfileView\n    profile={carlosProfile}\n    dependents={[mateo, valeria]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const OtherDiscipline = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={carlosProfile}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "«Otra disciplina» asks its name; with it the section saves."
+        },
+        "product-athleteprofileview--several-other-disciplines": {
+          "id": "product-athleteprofileview--several-other-disciplines",
+          "name": "Several Other Disciplines",
+          "snippet": "const SeveralOtherDisciplines = () => (\n  <AthleteProfileView\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: '1986-03-10',\n        age: 40,\n        minor: false,\n        sex: 'male',\n        phone: '+51987654320',\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [\n            { discipline: 'trail', level: 'beginner' },\n            { discipline: 'other', level: 'advanced', name: 'Escalada' },\n            { discipline: 'other', level: 'beginner', name: 'Surf' },\n        ],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n    }}\n    dependents={[mateo, valeria]}\n    now={storyNow}\n  />\n);",
+          "template": [
+            "const SeveralOtherDisciplines = () => (\n  <AthleteProfileView",
+            {
+              "kind": "attr",
+              "arg": "profile",
+              "text": "\n    profile={{\n        id: 'p-carlos',\n        own: true,\n        firstName: 'Carlos',\n        lastName: 'Mendoza',\n        documentType: 'dni',\n        documentNumber: '40000001',\n        birthDate: '1986-03-10',\n        age: 40,\n        minor: false,\n        sex: 'male',\n        phone: '+51987654320',\n        country: 'PE',\n        region: 'Lima',\n        province: null,\n        district: 'Surco',\n        disciplines: [\n            { discipline: 'trail', level: 'beginner' },\n            { discipline: 'other', level: 'advanced', name: 'Escalada' },\n            { discipline: 'other', level: 'beginner', name: 'Surf' },\n        ],\n        club: null,\n        personalBests: [],\n        shirtSize: 'M',\n        shoeSize: '42',\n        emergencyName: 'Ana Torres',\n        emergencyRelationship: 'Esposa',\n        emergencyPhone: '+51987111000',\n        health: null,\n        healthConsentVersion: null,\n        healthConsentAt: null,\n        publicPassport: false,\n        publicSlug: null,\n        onboardedAt: '2026-12-10T10:00:00-05:00',\n        completion: 85,\n        missingForRegistration: [],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependents",
+              "text": "\n    dependents={[mateo, valeria]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "now",
+              "text": "\n    now={storyNow}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "profile",
+                "dependents",
+                "now"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Several saved «Otra disciplina» keep their own row and name; the rules' message shows under the list."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

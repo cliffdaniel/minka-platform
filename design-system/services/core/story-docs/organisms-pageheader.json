@@ -1,0 +1,261 @@
+{
+  "components": {
+    "organisms-pageheader": {
+      "id": "organisms-pageheader",
+      "name": "PageHeader",
+      "path": "./src/presentation/components/organisms/PageHeader/PageHeader.stories.tsx",
+      "import": "import { Badge } from '@/src/presentation/components/atoms/Badge';\nimport Button from '@/src/presentation/components/atoms/Button';\nimport { PageHeader } from './PageHeader';\nimport { Select } from '@/src/presentation/components/atoms/Select';",
+      "stories": {
+        "organisms-pageheader--default": {
+          "id": "organisms-pageheader--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <PageHeader\n    title=\"Proyecto Alfa\"\n    description=\"Resumen del estado y de los últimos cambios.\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Resumen del estado y de los últimos cambios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-pageheader--with-breadcrumbs": {
+          "id": "organisms-pageheader--with-breadcrumbs",
+          "name": "With Breadcrumbs",
+          "snippet": "const WithBreadcrumbs = () => (\n  <PageHeader\n    title=\"Proyecto Alfa\"\n    description=\"Resumen del estado y de los últimos cambios.\"\n    breadcrumbs={[\n        { label: 'Inicio', href: '#' },\n        { label: 'Proyectos', href: '#' },\n        { label: 'Proyecto Alfa' },\n    ]}\n  />\n);",
+          "template": [
+            "const WithBreadcrumbs = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Resumen del estado y de los últimos cambios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumbs",
+              "text": "\n    breadcrumbs={[\n        { label: 'Inicio', href: '#' },\n        { label: 'Proyectos', href: '#' },\n        { label: 'Proyecto Alfa' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "breadcrumbs"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-pageheader--with-status": {
+          "id": "organisms-pageheader--with-status",
+          "name": "With Status",
+          "snippet": "const WithStatus = () => (\n  <PageHeader\n    title=\"Proyecto Alfa\"\n    description=\"Resumen del estado y de los últimos cambios.\"\n    status={<Badge tone=\"success\">Activo</Badge>}\n  />\n);",
+          "template": [
+            "const WithStatus = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Resumen del estado y de los últimos cambios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status={<Badge tone=\"success\">Activo</Badge>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "status"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-pageheader--with-actions": {
+          "id": "organisms-pageheader--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => (\n  <PageHeader\n    title=\"Proyecto Alfa\"\n    description=\"Resumen del estado y de los últimos cambios.\"\n    actions={<>\n        <Button label=\"Editar\" variant=\"outline\" size=\"sm\" />\n        <Button label=\"Nuevo\" size=\"sm\" leadingIcon=\"plus\" />\n    </>}\n  />\n);",
+          "template": [
+            "const WithActions = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Resumen del estado y de los últimos cambios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n        <Button label=\"Editar\" variant=\"outline\" size=\"sm\" />\n        <Button label=\"Nuevo\" size=\"sm\" leadingIcon=\"plus\" />\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-pageheader--full": {
+          "id": "organisms-pageheader--full",
+          "name": "Full",
+          "snippet": "const Full = () => (\n  <PageHeader\n    title=\"Proyecto Alfa\"\n    description=\"Resumen del estado y de los últimos cambios.\"\n    breadcrumbs={[{ label: 'Inicio', href: '#' }, { label: 'Proyecto Alfa' }]}\n    status={<Badge tone=\"info\">En revisión</Badge>}\n    actions={<Button label=\"Nuevo\" size=\"sm\" />}\n  />\n);",
+          "template": [
+            "const Full = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Proyecto Alfa\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Resumen del estado y de los últimos cambios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumbs",
+              "text": "\n    breadcrumbs={[{ label: 'Inicio', href: '#' }, { label: 'Proyecto Alfa' }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status={<Badge tone=\"info\">En revisión</Badge>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Button label=\"Nuevo\" size=\"sm\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "breadcrumbs",
+                "status",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "organisms-pageheader--with-period-selector": {
+          "id": "organisms-pageheader--with-period-selector",
+          "name": "With Period Selector",
+          "snippet": "const WithPeriodSelector = () => (\n  <PageHeader\n    title=\"Resumen\"\n    description=\"Resumen del estado y de los últimos cambios.\"\n    breadcrumbs={[{ label: 'Inicio' }]}\n    actions={<Select\n        aria-label=\"Periodo\"\n        defaultValue=\"30\"\n        options={[\n            { value: '30', label: 'Próximos 30 días' },\n            { value: 'year', label: 'Este año' },\n            { value: 'all', label: 'Todo' },\n        ]}\n    />}\n  />\n);",
+          "template": [
+            "const WithPeriodSelector = () => (\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Resumen\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Resumen del estado y de los últimos cambios.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "breadcrumbs",
+              "text": "\n    breadcrumbs={[{ label: 'Inicio' }]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<Select\n        aria-label=\"Periodo\"\n        defaultValue=\"30\"\n        options={[\n            { value: '30', label: 'Próximos 30 días' },\n            { value: 'year', label: 'Este año' },\n            { value: 'all', label: 'Todo' },\n        ]}\n    />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "breadcrumbs",
+                "actions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

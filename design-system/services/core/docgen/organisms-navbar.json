@@ -1,0 +1,340 @@
+{
+  "components": {
+    "organisms-navbar": {
+      "id": "organisms-navbar",
+      "path": "./src/presentation/components/organisms/Navbar/Navbar.stories.tsx",
+      "name": "Navbar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Navbar",
+        "exportName": "Navbar",
+        "filePath": "src/presentation/components/organisms/Navbar/Navbar.tsx",
+        "props": {
+          "brand": {
+            "name": "brand",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "leading": {
+            "name": "leading",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Goes before the brand, for example a back button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "readonly NavLink[]",
+              "element": {
+                "name": "NavLink"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "actions": {
+            "name": "actions",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "onMenu": {
+            "name": "onMenu",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "linkAs": {
+            "name": "linkAs",
+            "required": false,
+            "type": {
+              "name": "LinkComponent | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'a'"
+            },
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "brandOn": {
+            "name": "brandOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"always\" | \"compact\"",
+              "value": [
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"compact\""
+                }
+              ]
+            },
+            "description": "`compact`: the brand shows only on small screens (when another part, such as the Sidebar,\nalready shows it).",
+            "defaultValue": {
+              "value": "'always'"
+            },
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"solid\" | \"plain\" | \"floating\"",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"plain\""
+                },
+                {
+                  "value": "\"floating\""
+                }
+              ]
+            },
+            "description": "`solid`: a surface bar with a border, for applications. `plain`: on the page background, with\nthe navigation in a pill. `floating`: like `plain`, but it floats over the hero. On the\nphone, the navigation of `plain` and `floating` moves to a second row that scrolls\nhorizontally.",
+            "defaultValue": {
+              "value": "'solid'"
+            },
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/presentation/components/organisms/Navbar/Navbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "brand": {
+          "name": "brand",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "leading": {
+          "name": "leading",
+          "description": "Goes before the brand, for example a back button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "readonly NavLink[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "NavLink"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly NavLink[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "actions": {
+          "name": "actions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onMenu": {
+          "name": "onMenu",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "linkAs": {
+          "name": "linkAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LinkComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "LinkComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "'a'"
+            }
+          }
+        },
+        "brandOn": {
+          "name": "brandOn",
+          "description": "`compact`: the brand shows only on small screens (when another part, such as the Sidebar,\nalready shows it).",
+          "type": {
+            "required": false,
+            "raw": "\"always\" | \"compact\"",
+            "name": "enum",
+            "value": [
+              "always",
+              "compact"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"always\" | \"compact\""
+            },
+            "defaultValue": {
+              "summary": "'always'"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "`solid`: a surface bar with a border, for applications. `plain`: on the page background, with\nthe navigation in a pill. `floating`: like `plain`, but it floats over the hero. On the\nphone, the navigation of `plain` and `floating` moves to a second row that scrolls\nhorizontally.",
+          "type": {
+            "required": false,
+            "raw": "\"solid\" | \"plain\" | \"floating\"",
+            "name": "enum",
+            "value": [
+              "solid",
+              "plain",
+              "floating"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"plain\" | \"floating\""
+            },
+            "defaultValue": {
+              "summary": "'solid'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

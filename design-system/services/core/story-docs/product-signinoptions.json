@@ -1,0 +1,106 @@
+{
+  "components": {
+    "product-signinoptions": {
+      "id": "product-signinoptions",
+      "name": "SignInOptions",
+      "path": "./src/presentation/components/product/account/SocialSignIn/SignInOptions.stories.tsx",
+      "import": "import { SignInOptions } from './SocialSignIn';\nimport { routes } from '@/src/presentation/routes';",
+      "stories": {
+        "product-signinoptions--all-options": {
+          "id": "product-signinoptions--all-options",
+          "name": "All Options",
+          "snippet": "const AllOptions = () => (\n  <SignInOptions phoneHref={routes.login({ phone: true })} />\n);",
+          "template": [
+            "const AllOptions = () => (\n  <SignInOptions",
+            {
+              "kind": "attr",
+              "arg": "phoneHref",
+              "text": " phoneHref={routes.login({ phone: true })}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneHref"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "3 × 2 grid in the reference order: Google, Apple, Facebook, Strava, Garmin and «Celular»."
+        },
+        "product-signinoptions--with-return-path": {
+          "id": "product-signinoptions--with-return-path",
+          "name": "With Return Path",
+          "snippet": "const WithReturnPath = () => (\n  <SignInOptions\n    phoneHref={routes.login({ signUp: true, returnTo: registrationPath, phone: true })}\n    returnTo={routes.eventRegistration('backyard')}\n    registering\n  />\n);",
+          "template": [
+            "const WithReturnPath = () => (\n  <SignInOptions",
+            {
+              "kind": "attr",
+              "arg": "phoneHref",
+              "text": "\n    phoneHref={routes.login({ signUp: true, returnTo: registrationPath, phone: true })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "returnTo",
+              "text": "\n    returnTo={routes.eventRegistration('backyard')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "registering",
+              "text": "\n    registering",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneHref",
+                "returnTo",
+                "registering"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With a return path (for example, an event registration): each network keeps it in `volver`.",
+          "warning": "Incomplete snippet: `registrationPath` could not be resolved statically."
+        },
+        "product-signinoptions--narrow": {
+          "id": "product-signinoptions--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => (\n  <SignInOptions phoneHref={routes.login({ phone: true })} />\n);",
+          "template": [
+            "const Narrow = () => (\n  <SignInOptions",
+            {
+              "kind": "attr",
+              "arg": "phoneHref",
+              "text": " phoneHref={routes.login({ phone: true })}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phoneHref"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "On a narrow phone (under 360 px) the grid switches to two columns."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
