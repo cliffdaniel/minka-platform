@@ -4,7 +4,7 @@ About 15 minutes, on a phone (390 px wide) and repeated quickly on a laptop. Hea
 
 ## Before you start
 
-- **Beta URL:** `BETA_WEB_URL` in `.env.beta`. The first visit asks for the **«Código de acceso»** (`RUNKAY_BETA_ACCESS_CODE`). Each browser keeps it for 30 days. Share it only with demo guests.
+- **Beta URL:** `https://runkay.com` (`BETA_WEB_URL` in `.env.beta`). Public since 2026-12-22: no code, with the beta banner on every page. If the gate is ever turned back on (`RUNKAY_BETA_GATE` removed on Vercel), the first visit asks for the **«Código de acceso»** (`RUNKAY_BETA_ACCESS_CODE`), each browser keeps it for 30 days, and it is shared only with demo guests.
 - **Accounts:** the emails are the `BETA_*_EMAIL` values in `.env.beta`; the password of every demo account is `BETA_DEMO_PASSWORD`. The super administrator signs in with `BETA_ADMIN_EMAIL` and `RUNKAY_ADMIN_PASSWORD`. Nothing here repeats them.
 - **First sign-in of each account:** the app asks to accept the terms and privacy policy. Accept them on screen: the seed never accepts them for anyone.
 - **Do the registrations once.** A person cannot register twice in the same distance. Rehearse on the local demo (`npm run demo`), or rehearse on the beta with the 5K and present with the 10K.

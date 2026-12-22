@@ -8,6 +8,7 @@ import {
     betaAccessCode,
     betaAccessCodeProblem,
     betaMessages,
+    isBetaGateOn,
     isBetaMode,
     normalizeBetaAccessCode,
 } from './beta';
@@ -23,6 +24,19 @@ test('beta mode is on only with RUNKAY_BETA_MODE=true', () => {
     assert.equal(isBetaMode({ RUNKAY_BETA_MODE: 'false' }), false);
     assert.equal(isBetaMode({ RUNKAY_BETA_MODE: '1' }), false);
     assert.equal(isBetaMode({ RUNKAY_BETA_MODE: ' TRUE ' }), true);
+});
+
+test('the gate is on with the beta unless RUNKAY_BETA_GATE=false (public beta)', () => {
+    assert.equal(isBetaGateOn({}), false);
+    assert.equal(isBetaGateOn({ RUNKAY_BETA_GATE: 'true' }), false);
+    assert.equal(isBetaGateOn({ RUNKAY_BETA_MODE: 'true' }), true);
+    assert.equal(isBetaGateOn({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'true' }), true);
+    assert.equal(isBetaGateOn({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: ' FALSE ' }), false);
+    assert.equal(isBetaGateOn({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'no' }), true);
+});
+
+test('the public beta still requires the access code, so the gate can come back', () => {
+    assert.match(betaAccessCodeProblem({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'false' }) ?? '', /RUNKAY_BETA_ACCESS_CODE: falta/);
 });
 
 test('the access code is required, and long enough, only when the beta is on', () => {

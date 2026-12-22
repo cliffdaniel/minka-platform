@@ -617,6 +617,7 @@ Los datos faciales son datos sensibles: todo es opt-in, dentro de un solo álbum
 - **No indexing:** `robots.txt` disallows everything, every page has `noindex` (metadata and `X-Robots-Tag`).
 - **Banner** (`BetaBanner`): «Versión beta de demostración. Los datos pueden cambiar.» on every page.
 - **Deploy:** `render.yaml` (API, auto deploy off), `runkay-web/vercel.json` (Git deploys off) and `scripts/beta/` (deploy, smoke test, promotion with the demo freeze). See [docs/despliegue.md](docs/despliegue.md#private-beta-beta-launch-december-2026).
+- **Public beta (2026-12-22):** `RUNKAY_BETA_GATE=false` on the web opens the beta without a code (`isBetaGateOn` in `@runkay/rules`): pages, actions and images need no cookie, `/beta` returns to the page, images are cacheable again; the banner, `noindex`, `robots.txt` and the API answering only the web stay. The online beta at `runkay.com` runs this way.
 - **Safety:** `seed:demo` refuses to run with `RUNKAY_BETA_MODE=true`.
 
 ## Perú Trail Series import (Backend and Web, beta-launch block C)

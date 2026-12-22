@@ -1,6 +1,7 @@
 /**
- * Private beta: one access code for the whole site, a banner on every page and the product name in a
- * single place. The API and the web read the same switches from the environment.
+ * Beta: a banner on every page, `noindex`, and, unless the owner opens it, one access code for the whole
+ * site; the product name lives in a single place. The API and the web read the same switches from the
+ * environment, except `RUNKAY_BETA_GATE`, which only the web reads.
  */
 
 /** The product name shown to users. The brand will change: keep it here, not spread in the copy. */
@@ -8,6 +9,8 @@ export const BRAND_NAME = 'Runkay';
 
 export const BETA_MODE_ENV = 'RUNKAY_BETA_MODE';
 export const BETA_ACCESS_CODE_ENV = 'RUNKAY_BETA_ACCESS_CODE';
+/** `false` opens the beta to everyone (public beta): no access code, the banner and `noindex` stay. */
+export const BETA_GATE_ENV = 'RUNKAY_BETA_GATE';
 
 /** The gate's httpOnly cookie, signed by the web server. */
 export const BETA_ACCESS_COOKIE = 'runkay_beta';
@@ -27,10 +30,20 @@ import type { Env } from './env';
 
 export const isBetaMode = (env: Env) => readEnv(env, BETA_MODE_ENV)?.trim().toLowerCase() === 'true';
 
+/**
+ * Whether the beta asks for the access code: on with the beta unless `RUNKAY_BETA_GATE=false` (the
+ * public beta, decided by the owner on 2026-12-22). Off whenever the beta is off.
+ */
+export const isBetaGateOn = (env: Env) => isBetaMode(env) && readEnv(env, BETA_GATE_ENV)?.trim().toLowerCase() !== 'false';
+
 /** The configured code, or `undefined` when it is missing. */
 export const betaAccessCode = (env: Env) => readEnv(env, BETA_ACCESS_CODE_ENV)?.trim() || undefined;
 
-/** Why the beta settings cannot start in production; `null` when they can (or the beta is off). */
+/**
+ * Why the beta settings cannot start in production; `null` when they can (or the beta is off). The code
+ * stays required in the public beta too: the API does not read `RUNKAY_BETA_GATE`, and the code is what
+ * turns the gate back on.
+ */
 export const betaAccessCodeProblem = (env: Env) => {
     if (!isBetaMode(env)) return null;
     const code = betaAccessCode(env);
