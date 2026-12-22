@@ -252,6 +252,128 @@ export default async function GuardianInvitationPage({ searchParams }: PageProps
 
 **Block 0** starts with this section (shared config, then the reformat, then the lint fixes in every repository) and continues with section 1b.
 
+## 1d. Storybook is the design system, following Storybook's official recommendations (owner, December 22)
+
+The design system is split in two today:
+- a separate HTML site in Spanish (`docs/design-system/*.html`, `catalogo`, `fundamentos`, `patrones`…);
+- loose stories in `runkay-web/src/stories/`.
+
+That ends. **Storybook becomes the one and only home of the design system:** its foundations, tokens, components, usage guidelines and accessibility notes. Everything is in English except the Spanish text that users read inside the components.
+
+### Setup (Storybook's current official recommendations)
+
+**Storybook version and framework.**
+- The latest stable Storybook, with the framework Storybook recommends for Next.js (`@storybook/nextjs-vite`).
+- Upgrade with `npx storybook@latest upgrade` and run its automigrations.
+
+**Stories.**
+- **CSF 3** stories written in TypeScript, with `satisfies Meta<typeof Component>` and typed `StoryObj`.
+- `args` and `argTypes` for every prop, so Controls work.
+- `tags: ['autodocs']` on every component.
+- **Stories colocated with their component** (`Button/Button.tsx`, `Button/Button.stories.tsx`, `Button/Button.test.tsx`, `Button/Button.mdx` when it needs usage guidelines).
+- Delete the central `src/stories/` folder once every story has moved.
+
+**Sidebar hierarchy**, in this order:
+1. `Introduction`
+2. `Foundations/…`
+3. `Atoms/…`
+4. `Molecules/…`
+5. `Organisms/…`
+6. `Templates/…`
+7. `Product/…`
+
+Set the order in `.storybook/preview.ts` (`storySort`).
+
+**Docs (MDX with the official doc blocks).**
+- `Introduction.mdx`: what Runkay's design system is, its principles, how to use it and how to contribute.
+- **Foundations** pages built from the tokens, never hand-copied:
+  - Color with `ColorPalette` and `ColorItem`, including the contrast ratio of each text and background pair;
+  - Typography with `Typeset`;
+  - Spacing, Radius, Elevation;
+  - Motion: durations, easings and springs, with live demos;
+  - Icons with `IconGallery`;
+  - Logo («La R veloz», usage, clear space, minimum size, do and don't);
+  - Mascot (Wiku, his poses and animations, when to use each);
+  - Photography (sources, credits, focal point, scrims);
+  - Accessibility (rules from section 8);
+  - Layout and grid;
+  - Writing (Spanish UI voice, the words we use).
+- Each component page has `Canvas`, `Controls`, `ArgTypes` and `Stories`, plus usage guidelines: when to use it, when not to, do and don't, and its accessibility notes.
+
+**Addons.**
+- Docs, Controls, Viewport, Backgrounds, Measure and Outline, Interactions.
+- **Accessibility** (`@storybook/addon-a11y`), with `parameters.a11y.test = 'error'`, so a violation fails the tests.
+- **Storybook Test** (`@storybook/addon-vitest`): every story runs as a test in Vitest browser mode. Interaction tests go in `play` functions; for example, a `Select` opens with the keyboard and picks an option, and an `OtpField` accepts a pasted code.
+- Visual tests run locally with screenshot comparisons, because GitHub Actions is paused.
+
+**Global decorators.**
+- Geist (the `.storybook/fonts/` files stay), the tokens CSS and the `es-PE` locale.
+- The React Aria `I18nProvider`, the Motion reduced-motion toggle as a toolbar global, and a `QueryClientProvider` with mocked data.
+- Mocks with MSW (`msw-storybook-addon`) for components that fetch.
+
+**Theme.** A custom Storybook manager theme with Runkay's logo, colors and Geist, so Storybook itself looks like Runkay.
+
+**Published.**
+- `npm run build-storybook` produces a static site, deployed by hand (no GitHub Actions) to **`design.runkay.com`** on Vercel.
+- Add `npm run storybook:deploy` and document it in `docs/deployment.md`.
+- Keep it private while the beta is private (Vercel password protection or the beta access code).
+
+### Tokens: one source, many outputs
+
+- Move the tokens to a new workspace package, **`packages/design-tokens` (`@runkay/design-tokens`)**, written in the W3C Design Tokens format (`.tokens.json`).
+- Build them with **Style Dictionary** into:
+  - CSS variables for web (replacing the generated `tokens.css` and `scripts/sync-tokens.mjs`);
+  - a TypeScript module for mobile, later;
+  - a JSON file that the Storybook Foundations pages read.
+- A test fails if a component uses a value that is not a token.
+
+### The old HTML site
+
+- Delete `docs/design-system/` (`*.html`, `*.js`, `*.css`, `fuente/`, `paisaje-andes.svg` and the rest) once Storybook covers everything it showed.
+- Move its content into the Storybook MDX pages, in English.
+- Leave one `docs/design-system/README.md` that points to `design.runkay.com` and to `packages/design-tokens`.
+- `inventario.md` becomes the Storybook sidebar itself: the inventory is what Storybook lists. Update `AGENTS.md` and `CONTRIBUTING.md`, which point to it.
+
+## 1e. Everything in the repository in English, docs included (owner, December 22)
+
+Section 1b covers code. This section covers everything else in every repository. The only Spanish allowed is what end users read: UI text, emails, WhatsApp messages, legal texts and public URLs.
+
+**Rename to English (folders and files):**
+
+| Today | After |
+| --- | --- |
+| `docs/cobros-firmas/` | `docs/payments-signing/` |
+| `docs/demo-deportista/` | `docs/athlete-demo/` |
+| `docs/rediseno-acceso/` | `docs/access-redesign/` |
+| `docs/diagramas/` | `docs/diagrams/` |
+| `docs/producto/` | `docs/product/` |
+| `docs/portafolio/` | `docs/portfolio/` |
+| `docs/despliegue.md` | `docs/deployment.md` |
+| `docs/PLAN_ROL_DEPORTISTA.md` | `docs/ATHLETE_ROLE_PLAN.md` |
+| every `INSTRUCCIONES.md` | `INSTRUCTIONS.md` |
+| `.claude/commands/cobros-firmas.md`, `demo-deportista.md`, `rediseno-acceso.md` | `payments-signing.md`, `athlete-demo.md`, `access-redesign.md` (the slash commands change name with them) |
+
+The same applies to any other Spanish folder or file name in `runkay-web`, `runkay-backend`, `runkay-mobile` and `packages/`, for example `components/Beta/` → `components/beta/`.
+
+**Translate the content to English:**
+- `AGENTS.md`, `CONTRIBUTING.md` and `CLAUDE.md`;
+- every README;
+- `docs/HANDOFF.md`, `docs/PROJECT_STATUS.md` and `docs/deployment.md`;
+- the old instruction folders, the diagrams' labels;
+- code comments and docstrings, test descriptions;
+- Swagger descriptions;
+- commit messages from now on.
+
+Keep the meaning exactly; do not drop rules while translating.
+
+**Stays in Spanish:**
+- `docs/legal/` content, because it is user-facing legal text (its file names go to English);
+- the product PDFs in `docs/product/`, because they are the owner's documents (their file names go to English).
+
+**Check.** Update every link that pointed to a renamed path. A test in the platform fails on any folder or file name with a Spanish word or an accent; it allow-lists only `docs/legal/` content and the product PDFs' content.
+
+**Blocks.** This work is **Block 0**, together with sections 1b and 1c. Storybook (section 1d) is part of Block A, before any component work.
+
 ## 2. Architecture (performance first)
 
 Stack: Next.js 16 App Router, React 19, Tailwind CSS 4, all already in `runkay-web`.
@@ -324,7 +446,7 @@ Record the numbers in the PR. A route over budget is not done.
 
 The source of truth stays `docs/design-system/` (`tokens.json` → `tokens.css`), plus Storybook in `runkay-web`.
 
-Rewrite `docs/design-system/index.html` and `inventario.md` for the new system. Every value below goes into tokens; no hard-coded colors, sizes or durations in components (a lint rule checks hex colors and px literals in `src/presentation`).
+The design system lives in Storybook (section 1d); the tokens live in `@runkay/design-tokens`. Every value below goes into tokens; no hard-coded colors, sizes or durations in components (a lint rule checks hex colors and px literals in `src/presentation`).
 
 **Starting point.** A design system already exists, and this work rebuilds it rather than starting from zero:
 - `docs/design-system/`: `tokens.json`, `tokens.css`, `inventario.md` and the documentation site;
@@ -726,8 +848,8 @@ Main flows end to end (Playwright, against a local API and a throwaway database)
 
 | Block | What it delivers |
 | --- | --- |
-| 0 | Start here. First section 1c in every repository: the shared Prettier (4 spaces) and ESLint configs, the pre-commit hook, the one-time reformat and the lint fixes. Then section 1b in `runkay-web`: English route folders, rewrites, the typed routes map, English identifiers, the lint rule and the tests |
-| A | Tokens, foundations, ESLint rules (native controls, hard-coded values, a11y), token contrast test, `inventario.md`, `docs/design-system/index.html` |
+| 0 | Start here. Section 1e (English names and translated docs in every repository), then section 1c in every repository: the shared Prettier (4 spaces) and ESLint configs, the pre-commit hook, the one-time reformat and the lint fixes. Then section 1b in `runkay-web`: English route folders, rewrites, the typed routes map, English identifiers, the lint rule and the tests |
+| A | Storybook as the design system (section 1d): upgrade, colocated CSF 3 stories, MDX docs and Foundations pages, addons (a11y, Vitest), theme, `design.runkay.com`; `@runkay/design-tokens` with Style Dictionary. Then tokens, foundations, ESLint rules (native controls, hard-coded values, a11y), token contrast test, `inventario.md`, `docs/design-system/index.html` |
 | B | Atoms and form components on React Aria, with stories (all states, long and short content) |
 | C | Molecules and organisms, `DashboardShell` and templates, with stories |
 | D | Motion system: transitions, view transitions, layout animations, reduced motion; **Wiku rig and animations** |
