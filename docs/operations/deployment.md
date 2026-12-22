@@ -167,6 +167,19 @@ Processing runs inside the API, with a queue in PostgreSQL (`FOR UPDATE SKIP LOC
 
 **With `disk`** (the default) everything goes to `RUNKAY_STORAGE_DIR`: it works with a single instance and a persistent volume that is included in the backup. **With several instances, or hosting without a persistent disk, use `s3`.** Nothing needs to be migrated to start with `s3`, but photos that were already on disk are not copied on their own.
 
+### Site photo pack
+
+The site's own photos (redesign block F) live in the same storage, under `site-photos/`: an AVIF and a WebP file per width (each of 320, 640, 960, 1280 and 1600 px narrower than the original, plus the original's width capped at 1920 px; the pack's 1568 px photos give five widths), named `site-photos/{id}-{hash}-{width}.{avif|webp}`, and the manifest `site-photos/manifest.json` (version 1: credit, author, source, license, Spanish alt text, focal point, 24 px LQIP, disciplines, cities and sections of each photo). The API serves them publicly: `GET /api/site-photos` returns the manifest (`Cache-Control: public, max-age=300`) and `GET /api/site-photos/{file}` a variant (cached one year, `immutable`: a new photo or a new encoding changes the hash in the name); both answer 404 while nothing is uploaded. The web reads the manifest on the server (cached 10 minutes) and the browser loads the files through the web's `/media/site-photos/` proxy. **Until the pack is uploaded, production shows the illustrated landscapes it shows today.**
+
+Upload, from the platform root with the storage variables of the environment (never commit them):
+
+```sh
+node scripts/upload-site-photos.mjs              # dry run: writes everything to runkay-web/public/photos-dev/site-photos/ (gitignored)
+node scripts/upload-site-photos.mjs --apply      # uploads to RUNKAY_STORAGE_PROVIDER (disk: RUNKAY_STORAGE_DIR; s3: S3_*), manifest last
+```
+
+The script reads `.agents/tasks/web-redesign/reference/photos/site-photos.json` and refuses everything if a photo lacks its credit, license, alt text or focal point. It takes about three minutes (AVIF is slow) and can be run again: the same photos give the same file names.
+
 **The web forwards the photos.** The browser uploads each photo to the web (`/dashboard/fotos/{id}/subir`), which streams it to the API with the session token. If there is a proxy in front (nginx, the hosting's load balancer), it must accept bodies of at least 26 MB on the web and on the API (in nginx, `client_max_body_size 30m;`).
 
 ### Volume and estimated cost
