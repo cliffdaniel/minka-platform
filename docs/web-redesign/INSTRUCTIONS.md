@@ -22,7 +22,7 @@ The owner's words, which are the acceptance criteria:
   - its own branch, `feat/web-redesign-<block>`, in `runkay-web` and, when needed, in `runkay-platform`;
   - its own pull request.
 - **Validate locally**: `npm run verify`, `npm run test:stories`, plus the checks in section 10. GitHub Actions is paused; do not wait for GitHub checks. Write the commands and results in each PR description.
-- Merge a block into the default branch only if the owner authorized it in chat or in the prompt that launched this work. Commit, push and open the PRs either way.
+- **The owner authorized the merge of every green block** into its default branch in every repository (December 22), and the work runs without stopping for questions. See `.claude/commands/web-redesign.md` for the rules: merge only when green; record decisions in the report; owner-only steps go in `OWNER_TODO.md` without blocking; stop only before something that cannot be undone.
 - Never `push --force`, `reset --hard` or `clean`.
 - After each block, update `docs/HANDOFF.md` and `docs/PROJECT_STATUS.md`.
 - Tell the owner in chat right away when something needs him.
