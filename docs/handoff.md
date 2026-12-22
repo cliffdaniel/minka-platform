@@ -1,6 +1,20 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, lane A0: toolchain and shared dependencies).
+Last update: 2026-12-22, Claude Code (web redesign, block N: English API values and ids in backend, `@runkay/rules` and mobile).
+
+## Web redesign, block N: English API values and ids in backend, `@runkay/rules` and mobile (2026-12-22)
+
+**The last Spanish values in code are English, and every contract change still accepts the old Spanish form** (branch `feat/web-redesign-n-english-names` in the platform and the three submodules; PRs jdanielarenasv/runkay-backend#57, jdanielarenasv/runkay-web#74, jdanielarenasv/runkay-mobile#30).
+
+- **Contract change for web and mobile (API):**
+    - `PaymentProofCheck` (`proofReading.check`): `match` \| `review` \| `unreadable` (was `coincide` \| `revisar` \| `ilegible`). Migration `RenamePaymentProofChecks1795607000000` rewrites the `proofCheck` rows of `registration_orders` and `photo_orders` (data only, `down` maps back). The API reads old values with `parsePaymentProofCheck` (rows an API still running during the deploy may write) and counts both in the organizer metrics. `paymentProofCheckLabel` and `needsDoubleCheck` accept both.
+    - `DashboardPeriod` (`GET /api/dashboard/stats?period=`): `30d` \| `year` \| `all` (was `30` \| `ano` \| `todo`). The old values are aliases (`parsePeriod`) and the answer repeats the period that was sent, so an old client reads what it expects. Web keeps `?periodo=ano`/`todo`/`30` in the panel URL (`publicChoices.dashboardPeriod`).
+    - PDF endpoints: `GET /api/document-signatures/:id/pdf?expires=&signature=` and `GET /api/document-versions/:id/pdf?download=1`; `vence`, `firma` and `descargar` are deprecated aliases in Swagger. The e-mailed link is the web's public URL and keeps `?vence=&firma=`. New links are signed with the HMAC prefix `signed-document`; links signed with `documento-firmado` (they last 7 days) still verify.
+- **Until when:** every Spanish alias above stays one release; remove them after **January 21, 2027** (same date as the web's legacy order cookie): `LEGACY_PAYMENT_PROOF_CHECKS`, `LEGACY_DASHBOARD_PERIODS`, `LEGACY_DOCUMENT_PDF_QUERY_NAMES`, `LEGACY_LINK_PREFIX` and the `coincide` in the metrics query.
+- **Deploy:** `scripts/beta/promote.sh` as usual (backup, API with its migration, then `vercel promote`). In the seconds between the API restart and the promotion, the old web shows an empty reading label and asks for the extra «Ya lo comprobé» tap on matching proofs; nothing else changes. The published mobile app does not use the beta API.
+- **Other renames:** `@runkay/rules` lists the CSV header words and the result sex words under their English key (`keysByWord`, a `Map`, so a `constructor` header no longer reads the prototype); the breakdown tail is `OTHERS_BREAKDOWN_ID` (`others`, was `otros`), used by web's and mobile's charts. Mobile: profile sections `details`/`minors`, wizard step ids, cover scenes and palettes `sea`, `sea-violet`, `dunes`, `dunes-mint` (none is stored on the device). Backend: the development download secret and the PDF letter map. `runkay/english-identifiers` is on in backend, mobile and `@runkay/rules`.
+- **Left for the web lanes:** web's `PublicSite/cover-palettes.ts` still names the scenes `mar`/`dunas` and the palettes `mar-violeta`/`dunas-menta` (block C redoes `EventCover`; mobile already uses the English names), and `stories/molecules/Panel.stories.tsx` has an `ano` option value.
+- **Kept on purpose:** the WhatsApp sign-in template `runkay_codigo` (registered with Meta; `RUNKAY_META_WA_TEMPLATE` already switches it, see OWNER_TODO), public URL words (`?vence=`, `?firma=`, slugs, reserved brand slugs), data that matches Spanish input (CSV headers, category words, OCR labels) and test fixtures that stand for user input.
 
 ## Web redesign, lane A0: toolchain and shared dependencies (2026-12-22)
 
@@ -27,7 +41,7 @@ Last update: 2026-12-22, Claude Code (web redesign, lane A0: toolchain and share
 - **Guards:** `public-urls.test.ts` (with `public-urls.fixture.ts`, 107 frozen beta URLs) checks that each URL still opens the same file, that each English folder redirects to its URL, that no redirect source is a public URL and that the table covers every route file; `routes.test.ts` checks that each of the 106 builders reaches a page.
 - **Open Graph images:** Next names each image route with a hash of its folder path when it has a route group, so the image names changed with the folders (`opengraph-image-148z4r` → `opengraph-image-1957hv`). The table maps the old names to the new ones so previews shared before the move keep their image; page metadata now gives the English folder path of the image, served without a redirect. The test recomputes every hash with Next's `normalizeMetadataRoute`.
 - **Contract for other sessions (web):** never write a path by hand; a new page or route handler adds its pair to `route-table.ts`; read query values with `readQuery`, which takes the first value when a key repeats (some pages used to ignore a repeated key). The order cookie is `runkay_order_<id>`; the old `runkay_pedido_<id>` is still read until it expires: **remove that fallback after January 21, 2027** (`photo-order-access.ts`).
-- **Still Spanish until block N:** API values shared with backend and mobile (`DashboardPeriod` `'30' | 'ano' | 'todo'`, `PaymentProofCheck` `'coincide' | 'revisar' | 'ilegible'`), `runkay/english-identifiers` off in backend, mobile and `@runkay/rules`, and the Meta-approved WhatsApp template `runkay_codigo`.
+- **Still Spanish until block N:** API values shared with backend and mobile (`DashboardPeriod` `'30' | 'ano' | 'todo'`, `PaymentProofCheck` `'coincide' | 'revisar' | 'ilegible'`), `runkay/english-identifiers` off in backend, mobile and `@runkay/rules`, and the Meta-approved WhatsApp template `runkay_codigo` (done in block N, above, except the template).
 - **Possible bug, for the owner (predates this work):** see part 3 (`missingForRegistration` and the modality date).
 
 ## Web redesign, block 0, part 3: the apps pass the shared lint config (2026-12-22)

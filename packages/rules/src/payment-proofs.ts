@@ -7,6 +7,7 @@
  * notification in their own Yape. The full text is not stored.
  */
 import { fromCents, toCents } from './metrics';
+import type { PaymentProofCheck } from './payment-proof-checks';
 import { parseYapeDate } from './payment-proof-dates';
 import { MILLISECONDS_PER_HOUR, MILLISECONDS_PER_MINUTE } from './units';
 
@@ -38,8 +39,6 @@ export interface PaymentProofReading {
     securityCode: string | null;
 }
 
-export type PaymentProofCheck = 'coincide' | 'revisar' | 'ilegible';
-
 export type PaymentProofReason =
     | 'amount_mismatch'
     | 'amount_unread'
@@ -69,33 +68,6 @@ const reasonOrder = Object.keys(paymentProofReasonLabels) as PaymentProofReason[
 export const isPaymentProofReason = (value: unknown): value is PaymentProofReason =>
     typeof value === 'string' && (reasonOrder as string[]).includes(value);
 
-export const paymentProofCheckLabels: Record<PaymentProofCheck, string> = {
-    coincide: 'Coincide',
-    revisar: 'Revisar',
-    ilegible: 'No se pudo leer',
-};
-
-/** No reading (the reader is off or failed): it is left for manual review. */
-export const PAYMENT_PROOF_MANUAL_LABEL = 'Revisar a mano';
-
-/** The screenshot was uploaded and the reading has not finished yet. */
-export const PAYMENT_PROOF_READING_LABEL = 'Leyendo la captura…';
-
-/** The label of an order with a screenshot, according to its reading. */
-export const paymentProofCheckLabel = (
-    check: PaymentProofCheck | null,
-    readAt: string | Date | null,
-): string => {
-    if (check) {
-        return paymentProofCheckLabels[check];
-    }
-
-    return readAt ? PAYMENT_PROOF_MANUAL_LABEL : PAYMENT_PROOF_READING_LABEL;
-};
-
-export const isPaymentProofCheck = (value: unknown): value is PaymentProofCheck =>
-    value === 'coincide' || value === 'revisar' || value === 'ilegible';
-
 /** What the person who confirms is always reminded of. */
 export const SECURITY_CODE_HINT =
     'Compáralo con la notificación de tu Yape. Si es el mismo, el pago es real.';
@@ -108,13 +80,6 @@ export const PAYMENT_PROOF_DOUBLE_CHECK = 'Ya lo comprobé en mi Yape';
 
 /** Hours after the order during which the screenshot's date is still valid. */
 export const PAYMENT_PROOF_MAX_DELAY_HOURS = 72;
-
-/**
- * Does confirming ask for the extra step? Yes if it does not match, if it was not read or if the
- * reading has not finished.
- */
-export const needsDoubleCheck = (check: PaymentProofCheck | null | undefined): boolean =>
-    check !== 'coincide';
 
 // ── Reading the text ───────────────────────────────────────────────────────────────────────────
 
@@ -414,9 +379,9 @@ const nothingRead = (reading: PaymentProofReading): boolean =>
     reading.amount === null && reading.securityCode === null && reading.operationNumber === null;
 
 /**
- * The result of the reading: `ilegible` if neither the amount, nor the code, nor the operation was
- * read; `coincide` only if everything was checked (amount, recipient, date and code) with no
- * reasons; otherwise `revisar` with its reasons.
+ * The result of the reading: `unreadable` if neither the amount, nor the code, nor the operation
+ * was read; `match` only if everything was checked (amount, recipient, date and code) with no
+ * reasons; otherwise `review` with its reasons.
  */
 export const checkPaymentProof = (
     reading: PaymentProofReading,
@@ -428,7 +393,7 @@ export const checkPaymentProof = (
     ];
 
     if (nothingRead(reading)) {
-        return { check: 'ilegible', reasons: inReasonOrder(reused) };
+        return { check: 'unreadable', reasons: inReasonOrder(reused) };
     }
 
     const reasons = inReasonOrder([
@@ -439,5 +404,5 @@ export const checkPaymentProof = (
         reading.securityCode === null ? 'security_code_missing' : null,
     ]);
 
-    return { check: reasons.length ? 'revisar' : 'coincide', reasons };
+    return { check: reasons.length ? 'review' : 'match', reasons };
 };
