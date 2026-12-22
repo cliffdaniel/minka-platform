@@ -35,6 +35,9 @@ export const eventSportDiscipline = (sport: string): AthleteDiscipline => {
 /** Distances are compared to the hundredth of a kilometer (10 m). */
 const DISTANCE_KEY_STEPS_PER_KM = 100;
 
+/** The passport's kilometers keep one decimal. */
+const KM_TENTHS = 10;
+
 /** Achievements that count: events of three disciplines and five events. */
 const DISCIPLINES_GOAL = 3;
 const EVENTS_GOAL = 5;
@@ -287,6 +290,18 @@ export const passportAchievements = (
         ...earned[key],
     }));
 };
+
+/**
+ * Kilometers the passport adds up: the distance each finished event's modality states
+ * (`modalityDistanceKm`), skipping the ones that state none, rounded to one decimal.
+ */
+export const passportKilometers = (
+    events: readonly Pick<PassportEntry, 'modalityName'>[],
+): number =>
+    Math.round(
+        events.reduce((total, entry) => total + (modalityDistanceKm(entry.modalityName) ?? 0), 0) *
+            KM_TENTHS,
+    ) / KM_TENTHS;
 
 /** Link of the public passport: lowercase letters, numbers and hyphens. */
 export const isPublicPassportSlug = (value: string): boolean =>

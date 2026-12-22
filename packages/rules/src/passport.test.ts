@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { distanceLabel, modalityDistanceKm } from './distances';
-import { bestTimes, entryTime, isPublicPassportSlug, passportAchievements } from './passport';
+import {
+    bestTimes,
+    entryTime,
+    isPublicPassportSlug,
+    passportAchievements,
+    passportKilometers,
+} from './passport';
 import type { PassportEntry } from './passport';
 
 const entry = (overrides: Partial<PassportEntry>): PassportEntry => ({
@@ -149,5 +155,21 @@ describe('passport', () => {
         assert.ok(isPublicPassportSlug('lucia-quispe-mamani-1a2b'));
         assert.ok(!isPublicPassportSlug('Lucia'));
         assert.ok(!isPublicPassportSlug('../x'));
+    });
+});
+
+describe('passport kilometers', () => {
+    it('adds the distance of each finished modality and skips the ones without one', () => {
+        assert.equal(
+            passportKilometers([
+                { modalityName: '13K' },
+                { modalityName: 'Media maratón' },
+                { modalityName: 'Carrera infantil' },
+                { modalityName: '1500 m' },
+            ]),
+            35.6,
+        );
+
+        assert.equal(passportKilometers([]), 0);
     });
 });

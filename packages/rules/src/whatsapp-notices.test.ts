@@ -46,6 +46,7 @@ describe('WhatsApp notice templates', () => {
                 'runkay_documents_pending',
                 'runkay_event_reminder',
                 'runkay_photos_ready',
+                'runkay_new_event',
             ],
         );
 
@@ -159,6 +160,17 @@ describe('WhatsApp notice templates', () => {
             whatsappNoticeVariables(null, { kind: 'photos_ready', eventTitle: 'Evento', link }),
             ['deportista', 'Evento', link],
         );
+
+        assert.deepEqual(
+            whatsappNoticeVariables('Lucía', {
+                kind: 'new_event',
+                eventTitle: 'Ultra Trail Cusco',
+                eventDay: 'domingo 17 de enero',
+                place: 'Plaza de Armas, Cusco',
+                link,
+            }),
+            ['Lucía', 'Ultra Trail Cusco', 'domingo 17 de enero', 'Plaza de Armas, Cusco', link],
+        );
     });
 
     it('matches the variable count of every template', () => {
@@ -185,6 +197,7 @@ describe('WhatsApp notice templates', () => {
             documents_pending: { kind: 'documents_pending', eventTitle: 'E', eventDay: 'D', link },
             event_reminder: { kind: 'event_reminder', eventTitle: 'E', kitPickup: 'K', link },
             photos_ready: { kind: 'photos_ready', eventTitle: 'E', link },
+            new_event: { kind: 'new_event', eventTitle: 'E', eventDay: 'D', place: 'P', link },
         } as const;
 
         for (const kind of WHATSAPP_NOTICE_KINDS) {

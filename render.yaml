@@ -98,6 +98,11 @@ services:
           # sets both to the templates Meta already approved; scripts/beta/api-env.py passes them on.
           - key: RUNKAY_WHATSAPP_NOTICE_TEMPLATE_PREFIX
             sync: false
+          # New event alerts (web redesign lane I): `on` also sends them by WhatsApp, once Meta approves
+          # the marketing template <prefix>_new_event (docs/operations/whatsapp-templates.md, section 7).
+          # Empty (default): the alerts reach the bell only. .env.beta sets it; api-env.py passes it on.
+          - key: RUNKAY_EVENT_ALERTS_WHATSAPP
+            sync: false
           - key: RUNKAY_BIB_READER
             value: rekognition
           # «Confirmar sugerencias con confianza alta» confirms bibs read at 0.95 or more (block D).
