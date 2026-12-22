@@ -1,0 +1,82 @@
+{
+    "duration": {
+        "$type": "duration",
+        "$description": "Durations. Everything respects prefers-reduced-motion.",
+        "fast": {
+            "$value": "120ms",
+            "$description": "Hover, press, small state changes."
+        },
+        "base": {
+            "$value": "220ms",
+            "$description": "Most transitions: menus, tabs, toasts."
+        },
+        "slow": {
+            "$value": "420ms",
+            "$description": "Sheets, dialogs, layout changes."
+        },
+        "hero": {
+            "$value": "700ms",
+            "$description": "Page-level entrances and the hero."
+        }
+    },
+    "easing": {
+        "$type": "cubicBezier",
+        "out": {
+            "$value": [0.2, 0.8, 0.2, 1],
+            "$description": "Entrances and most transitions."
+        },
+        "in-out": {
+            "$value": [0.65, 0, 0.35, 1],
+            "$description": "Movements from one place to another."
+        }
+    },
+    "spring": {
+        "$description": "Motion springs (stiffness and damping), for the motion library.",
+        "snappy": {
+            "$description": "Buttons, toggles, small layout changes.",
+            "stiffness": {
+                "$value": 500,
+                "$type": "number"
+            },
+            "damping": {
+                "$value": 32,
+                "$type": "number"
+            }
+        },
+        "soft": {
+            "$description": "Cards, sheets, larger layout changes.",
+            "stiffness": {
+                "$value": 220,
+                "$type": "number"
+            },
+            "damping": {
+                "$value": 26,
+                "$type": "number"
+            }
+        },
+        "bounce": {
+            "$description": "Wiku only.",
+            "stiffness": {
+                "$value": 380,
+                "$type": "number"
+            },
+            "damping": {
+                "$value": 14,
+                "$type": "number"
+            }
+        }
+    },
+    "motionMs": {
+        "$type": "duration",
+        "$deprecated": "Use the duration group.",
+        "fast": {
+            "$value": "140ms"
+        },
+        "standard": {
+            "$value": "220ms"
+        },
+        "slow": {
+            "$value": "640ms"
+        }
+    }
+}

@@ -40,6 +40,7 @@ JavaScript files (configuration and scripts) are outside every `tsconfig`, so th
 - **Health**: `unicorn/prefer-node-protocol`, `no-array-for-each`, `prefer-string-replace-all`, `no-useless-undefined`, `prefer-at`; `no-console` (allowed in `scripts/` and config files); `eqeqeq`; `prefer-const`; no magic numbers in business logic (0, 1 and -1 are fine).
 - **Names** (`check-file`): files in kebab-case, React components in PascalCase; folders in kebab-case, except a component's own folder under `src/presentation/components/`.
 - **React** (`next` and `reactNative`): every React Hooks rule, the React Compiler ones included; `self-closing-comp`, `jsx-no-useless-fragment`, `jsx-curly-brace-presence`, destructured props, [`runkay/one-component-per-file`](#one-component-per-file).
+- **Design system** (`next`): [`runkay/no-native-controls`](#no-native-controls) in `src/presentation/**/*.tsx` and `app/**/*.tsx` (tests and stories included) and [`runkay/no-hard-coded-values`](#no-hard-coded-values) in `src/presentation/**/*.{ts,tsx}` (stories included; tests, `src/presentation/theme/`, which reads and checks the tokens, `src/presentation/og/`, whose share images are drawn without CSS, and `src/presentation/fixtures/`, whose colors are fake API data, are left out).
 
 ## Runkay's own rules
 
@@ -52,6 +53,16 @@ The same word list feeds the test in `packages/rules` that rejects Spanish file 
 ### max-params
 
 At most 3 parameters; beyond that, an options object. It replaces ESLint's `max-params` with one exception: a constructor whose parameters are all filled by dependency injection (NestJS parameter properties or decorated parameters) does not count, because the framework calls it and an options object cannot carry the injection tokens.
+
+### no-hard-coded-values
+
+Colors and pixel lengths come from the design tokens (`var(--runkay-…)` or `@runkay/design-tokens`), never from literals. A string, a template literal or a JSX attribute fails on its first hex color (`#fff`, `#14231C80`; not `#main` nor `#section-2`), `rgb()`/`rgba()`/`hsl()`/`hsla()` color or `px` length (`12px`, `calc(100% - 8px)`, `0px`). Import and export sources, directives, string literal types, object and type keys, `console.*` arguments and SVG geometry (`d`, `points`, `viewBox`) are not values, so they are not checked. A `sizes` JSX attribute, a string that is an image `sizes` value (`'(min-width: 1280px) 400px, 100vw'`) and a `sizes` or `rootMargin` object key only take px (image media conditions, IntersectionObserver margins), so only their colors are reported.
+
+### no-native-controls
+
+No native form controls in the web UI (owner, December 22, 2026): `<select>` and `<input type="date|time|datetime-local|month|week|range">` fail, with the design-system component to use instead (`Select` or `ComboBox`, `DatePicker`, `TimeField`, `Slider`, all built on React Aria Components). A dynamic `type={kind}` and components named like an element (`<Select>`) are not checked.
+
+If one of these rules truly cannot apply to one line, disable it on that line only, with the reason after `--`: `// eslint-disable-next-line runkay/no-hard-coded-values -- <why the literal has to stay>`.
 
 ### one-component-per-file
 

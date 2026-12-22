@@ -27,12 +27,6 @@ const problems = (path: string): string[] => spanishNameProblems(path, SPANISH_W
  */
 const ROOT = join(__dirname, '..', '..', '..');
 
-/**
- * The old design system site, which Storybook replaces in block A of the web redesign. Block A
- * deletes the folder and this entry with it.
- */
-const RETIRING = ['docs/design-system/'];
-
 /** The submodules, scanned when they are checked out (a clone without them skips that test). */
 const SUBMODULES = ['runkay-backend', 'runkay-web', 'runkay-mobile'];
 
@@ -43,7 +37,7 @@ const trackedFiles = (cwd = ROOT): string[] =>
         maxBuffer: 64 * 1024 * 1024,
     })
         .split('\0')
-        .filter((file) => file !== '' && !RETIRING.some((prefix) => file.startsWith(prefix)));
+        .filter((file) => file !== '');
 
 describe('repository names', () => {
     it('are in English for every folder and file of the platform repository', () => {

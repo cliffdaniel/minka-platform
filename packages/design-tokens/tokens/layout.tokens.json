@@ -1,0 +1,94 @@
+{
+    "layout": {
+        "$type": "dimension",
+        "page-width": {
+            "$value": "1280px",
+            "$description": "Maximum content width."
+        },
+        "gutter": {
+            "$value": "80px",
+            "$description": "Page gutter on desktop."
+        },
+        "gutter-mobile": {
+            "$value": "20px",
+            "$description": "Page gutter below the tablet breakpoint."
+        },
+        "target-min": {
+            "$value": "24px",
+            "$description": "Smallest pointer target (WCAG 2.2)."
+        },
+        "date-badge-width": {
+            "$value": "56px",
+            "$description": "DateBadge, always the same size."
+        },
+        "date-badge-height": {
+            "$value": "60px",
+            "$description": "DateBadge, always the same size."
+        },
+        "sidebar-width": {
+            "$value": "232px"
+        },
+        "rail-width": {
+            "$value": "72px"
+        },
+        "topbar-height": {
+            "$value": "64px"
+        },
+        "mobile-bar-height": {
+            "$value": "56px"
+        },
+        "target-size": {
+            "$value": "48px",
+            "$description": "Main actions aim for this target size."
+        }
+    },
+    "breakpoint": {
+        "$type": "dimension",
+        "$description": "Breakpoints (min-width). CSS media queries cannot read variables: use these values.",
+        "mobile": {
+            "$value": "390px"
+        },
+        "tablet": {
+            "$value": "768px"
+        },
+        "desktop": {
+            "$value": "1024px"
+        },
+        "wide": {
+            "$value": "1280px"
+        },
+        "max": {
+            "$value": "1440px"
+        }
+    },
+    "focus": {
+        "$type": "dimension",
+        "ring": {
+            "$value": "3px",
+            "$description": "Focus outline width (outline: 3px solid ink)."
+        },
+        "halo": {
+            "$value": "4px",
+            "$description": "Lime halo outside the focus outline."
+        },
+        "offset": {
+            "$value": "2px",
+            "$description": "Gap between the element and its focus outline."
+        },
+        "width": {
+            "$value": "2px",
+            "$deprecated": "Use focus.ring."
+        }
+    },
+    "border": {
+        "$type": "dimension",
+        "hairline": {
+            "$value": "1px",
+            "$description": "Default border width: cards, fields, dividers and tables."
+        },
+        "strong": {
+            "$value": "2px",
+            "$description": "Emphasized and selected borders."
+        }
+    }
+}

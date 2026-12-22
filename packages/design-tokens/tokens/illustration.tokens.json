@@ -1,0 +1,30 @@
+{
+    "illustration": {
+        "$type": "color",
+        "$description": "Illustration only (the Wiku drawing), never UI. Not emitted as CSS variables.",
+        "vicuna-fur": {
+            "$value": "#C8894F"
+        },
+        "vicuna-fur-shade": {
+            "$value": "#A56E3C"
+        },
+        "vicuna-fur-light": {
+            "$value": "#F4E6D3"
+        },
+        "vicuna-fur-dark": {
+            "$value": "#6B4426"
+        },
+        "rock": {
+            "$value": "#3B4A42",
+            "$description": "The summit rock under Wiku's summit pose."
+        },
+        "rock-light": {
+            "$value": "#55665C",
+            "$description": "The lit face of the summit rock."
+        },
+        "highlight": {
+            "$value": "#FFFFFF",
+            "$description": "Glints on Wiku's glasses and his teeth."
+        }
+    }
+}

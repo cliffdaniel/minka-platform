@@ -554,6 +554,29 @@ Still to do (owner):
 - **Social sign-in:** when a provider is turned on, add `https://runkay.com/auth/<proveedor>/callback` as its return address in its console (Google, Facebook, Apple, Strava, Garmin). The web always starts sign-in from `RUNKAY_SITE_URL`, and the old address redirects there, so no other callback is needed.
 - **Vercel plan:** the project is on Hobby (non-commercial use only); move to Pro before any public or paid use.
 
+## Design system (Storybook)
+
+The design system is runkay-web's Storybook (web redesign block A): `npm run build-storybook -w runkay-web` writes a static site to `runkay-web/storybook-static`, with no server and no variables. `npm run storybook:deploy` (from the platform root, [scripts/deploy-storybook.mjs](../../scripts/deploy-storybook.mjs)) builds it and publishes it to one of two places:
+
+| Target                   | When                                                                       | Address                                                           |
+| ------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `vercel`                 | `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are set            | `https://design.runkay.com`, once the owner sets it up            |
+| `gh-pages` (the default) | Otherwise, or with `--target gh-pages`; it only pushes when given `--push` | `https://jdanielarenasv.github.io/runkay-platform/design-system/` |
+
+- **Vercel:** it runs `npx --yes vercel deploy runkay-web/storybook-static --prod --yes`, a production deployment of the project that `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` name. The Vercel CLI is fetched by `npx`; it is not a dependency of the repository.
+- **gh-pages:** it clones only the `gh-pages` branch into a temporary folder, replaces its `design-system/` folder with the build, commits and, with `--push`, pushes as a normal fast-forward (`git push git@github.com:jdanielarenasv/runkay-platform.git gh-pages`, so the SSH key must greet `jdanielarenasv`). Everything else on the branch stays, and the branch is never deleted nor force-pushed: GitHub Pages serves it at the address above. Without `--push` it is a dry run that prints where the commit is.
+- `--skip-build` publishes the build already in `runkay-web/storybook-static`; `--remote <url>` publishes the `gh-pages` branch of another repository.
+
+### Setting up design.runkay.com (owner steps)
+
+1. In Vercel (team «cliffdaniel's projects»), create a project named `runkay-design` with no Git repository: from the platform root, `npx vercel link --project runkay-design` and accept creating it. Framework: «Other», no build command (the script uploads the finished build).
+2. Copy `orgId` and `projectId` from `.vercel/project.json` (not versioned) and create a token in Vercel → Account Settings → Tokens, limited to that team.
+3. With `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` exported in the shell (never in a file in the repository), run `npm run storybook:deploy`.
+4. Add the domain: `vercel domains add design.runkay.com runkay-design`. `runkay.com` already uses Vercel's DNS, so the record and the certificate are created by themselves; an explicit `design` subdomain wins over the `*.runkay.com` wildcard of the web, and `design` must stay a reserved brand slug.
+5. Check that `https://design.runkay.com` opens the Introduction page and that a story renders.
+
+Until then, `npm run storybook:deploy -- --target gh-pages --push` publishes it on GitHub Pages.
+
 ## Pending items that depend on the owner
 
 None of this is contracted or decided. Each item blocks the real deployment, except those marked as optional.
@@ -575,3 +598,4 @@ None of this is contracted or decided. Each item blocks the real deployment, exc
 15. **Photo sales (Block E2):** the commission is already decided (0 % since 2026-12-17; `RUNKAY_PHOTO_COMMISSION_PERCENT` changes it), the payment (already decided: Yape directly to the photographer, no commission), whether bibs are read automatically (Rekognition or another; it costs per image) and the legal review of the photo purchase terms (`docs/legal/photo-purchase-terms.md`), including payment methods and refunds. Generate `RUNKAY_DOWNLOAD_SECRET`.
 16. **Selfie search (Block E3):** whether it is used, with which region and the AWS account (steps in [Amazon Rekognition](#amazon-rekognition-owner-steps); the monthly cap is already 5000 images) ([Selfie search](#selfie-search-and-facial-data)); the legal review of the notice, the international transfer and the privacy policy (when it is turned on, the policy must be changed and `LEGAL_VERSION` raised); the retention period (`RUNKAY_FACE_RETENTION_DAYS`, today 90 days), the threshold (90 %), the hourly limit (5) and the maximum number of results (50); what to do with events with minors (blocked unless the album turns on adult-only search, decided on December 19; the lawyer still has to review it) and how long the search and deletion records are kept.
 17. **Brand subdomains (events-brands block G):** done on 2026-12-22 with `runkay.com` ([Brand subdomains](#brand-subdomains-events-brands-block-g)).
+18. **Design system address:** create the Vercel project and the `design.runkay.com` domain ([Setting up design.runkay.com](#setting-up-designrunkaycom-owner-steps)). Until then the design system is published on GitHub Pages with `npm run storybook:deploy -- --target gh-pages --push`.

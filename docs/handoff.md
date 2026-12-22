@@ -1,6 +1,51 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, lane J phase 1: organizer panel contracts).
+Last update: 2026-12-22, Claude Code (web redesign, block A: Storybook as the design system).
+
+## Web redesign, block A: Storybook as the design system (2026-12-22)
+
+**Storybook is the design system and `@runkay/design-tokens` is the only source of tokens; the old HTML site in `docs/design-system/` is retired** (branch `feat/web-redesign-a-design-system` in the platform, web and mobile; PRs [runkay-web#80](https://github.com/jdanielarenasv/runkay-web/pull/80) and [runkay-mobile#31](https://github.com/jdanielarenasv/runkay-mobile/pull/31), merged; platform PR with the tokens package, the lint rules and the deploy script).
+
+- **Tokens (`packages/design-tokens`, `@runkay/design-tokens`):** DTCG files in `tokens/*.tokens.json` built by Style Dictionary 5 into `dist/css/tokens.css` (`--runkay-*` variables), `dist/json/tokens.json` and `dist/js/tokens.js` (+ `.d.ts`). `dist/` is not versioned: `npm ci` (postinstall), Turborepo and the web Dockerfile build it. All section 3.1 groups are there: color and gradients, illustration, typography (font, weights, text styles, sizes, line heights, letter spacing), space, radius, shadows, z-index and layers, layout, breakpoints, focus, border, duration, easing and springs. Where an old name collided with section 3.1, the 3.1 value won and the old name stays as a deprecated alias (listed on each Foundations page under «Retired tokens»). Web imports `@runkay/design-tokens/tokens.css` in `app/globals.css` and the JS values where TypeScript needs them; mobile mirrors them in `src/theme/tokens.ts` and `__tests__/tokens-sync.test.ts` fails on any drift. `scripts/sync-tokens.mjs` and web's generated `tokens.css` are gone.
+- **Motion and Wiku tokens (from block D):** durations, easings and springs live in the package; `motion/tokens.ts` reads them and `motion.css` uses `--runkay-duration-*` / `--runkay-ease-*`. D's compiled spring curves stay as `--motion-spring-*` (they are generated `linear()` strings, not tokens). Wiku's summit colors are illustration tokens (`illustration.rock` #3B4A42, `rock-light` #55665C, `highlight` #FFFFFF); `wiku-colors.ts` builds from the package and its test compares with the package JSON.
+- **Storybook (`runkay-web/.storybook/`):** sidebar order Introduction, Foundations, Atoms, Molecules, Organisms, Templates, Product (`storySorts` in `main.ts`); addons docs, a11y (`parameters.a11y.test = 'error'`), vitest and msw; global decorators for the canvas theme, the reduced-motion toolbar (`MotionConfig`), D's `MotionProvider`, E's `QueryStoryProvider` and React Aria's `I18nProvider` in `es-PE`, plus MSW through `mswLoader`; a Runkay manager theme (`theme.ts`, `manager.ts`) that the docs pages also use; a custom component docs page (`ComponentDocsPage.tsx`) that adds a «Usage» section from `parameters.docs.usage`.
+- **Docs pages:** `components/Introduction.mdx` and 13 Foundations pages in `components/foundations/` (Color, Typography, Spacing, Radius, Elevation, Motion, Layout and grid, Icons, Logo, Mascot, Photography, Accessibility, Writing), built from the tokens with the helpers in `foundations/doc-blocks/`.
+- **Components:** every component lives in `src/presentation/components/{foundations,atoms,molecules,organisms,templates,product}/<Component>/` with its colocated CSF 3 story (`satisfies Meta`, typed `StoryObj`, autodocs); `src/stories/` and the `ui/` barrel are gone. Behaviour did not change, except the accessibility fixes the runner demanded (below).
+- **Usage guidelines:** Button, Link, Badge, Chip, FormField, Alert, EmptyState, Dialog, DataTable and DashboardLayout have them. `usage-guidelines-baseline.json` lists the other 97 generic components and `usage-guidelines.test.ts` only lets it shrink: **blocks B and C write the guidelines of each component they rebuild and remove it from the list**; a new generic component must come with them.
+- **Tests:** `npm run test:stories` is the Vitest runner (`--project=storybook`, Chromium): every story renders, runs its `play`, fails on any axe violation and on any `console.error`. The axe-core pin is gone. `tokens.a11y.test.ts` checks every allowed text/background pair of `color-pairs.ts` at WCAG 2.2 AA and that the forbidden pairs (white on lime, muted on sand, ink on green) really fail.
+- **ESLint (`@runkay/eslint-config`, `next` preset):** `runkay/no-native-controls` (no `<select>` or date, time and range inputs; the existing native `Select` and `Slider` carry a one-line disable until block B), `runkay/no-hard-coded-values` (hex colors, also inside Tailwind arbitrary values, and `px` lengths in TS/TSX; image `sizes` strings may keep their px; `src/presentation/fixtures/**` and `ProviderMark.tsx`, third-party brand colors, are exempt) and jsx-a11y. The CSS files are covered by `css-literals.test.ts`: a baseline of raw colors and px per file that can only go down (`UPDATE_CSS_LITERALS=1` rewrites it after a reduction).
+- **Publishing:** `npm run storybook:deploy` (platform root) builds and publishes to Vercel (`design.runkay.com`) when `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are set, otherwise replaces only `design-system/` on the `gh-pages` branch (`--push` to publish; never deletes or force-pushes). Owner steps: OWNER_TODO A1 and deployment.md «Design system (Storybook)». `design` and `storybook` are reserved brand slugs.
+- **Retired:** `docs/design-system/` keeps only a README; `inventario.md` is replaced by the sidebar; the Geist files the architecture diagrams use moved to `docs/architecture/fonts/`.
+- **Decisions:** the web reads the package CSS directly (no copy); the ratchets (CSS literals, usage guidelines) let blocks B and C clean up as they rebuild instead of rewriting every file now; `ui.css` and the domain CSS files were not split per component (B and C do it with their components); avatar initials are drawn with CSS (`data-initials`), so axe no longer measures them; ClockPicker's button lost the verb «Editar» so its name starts with its visible text (WCAG 2.5.3).
+- **Left for blocks B and C:** usage guidelines of the baseline components; the native `Select` and `Slider` (React Aria, then drop their disables); splitting `shared/ui.css` and the domain CSS; the CSS literal counts; the icon stroke is 1.8 in code and 2 px in section 3.2 (decide in B); `EventCard` is an organism that imports product helpers (approved exception). Mobile Storybook keeps its own catalog with the same names. Backend `mail-layout.ts` still names `docs/design-system/tokens.json` in a comment.
+
+## Web redesign, lane K phase 1: photographer, admin and complaint contracts (2026-12-22)
+
+**The API, `@runkay/rules` and the web data layer now carry what the photographer, admin and complaints pages need; the pages come in K's phase 2** (branch `feat/web-redesign-k-pages` in the platform, backend and web; PRs listed in `docs/project-status.md`).
+
+- **Complaints book (backend + rules):**
+    - Migration `AddComplaintAnswers1795630000000`: `complaints.answeredAt` (timestamptz), `answeredById` (uuid, no FK, like `userId`) and the index `complaints_user_idx`. Additive only.
+    - Rules `packages/rules/src/complaint-replies.ts`: `COMPLAINT_REPLY_BUSINESS_DAYS` (15), `complaintReplyDueAt(createdAt)` (end of the 15th business day after the Lima filing day; Monday–Friday, holidays not modeled), `complaintStatus({ createdAt, answeredAt, dueAt? }, now)` → `pending` \| `overdue` \| `answered`, `complaintStatusLabels`, `complaintReplyDaysLeft`, `complaintDueLabel` («en 3 días hábiles», «vence hoy», «venció hace 2 días»).
+    - `POST /api/complaints` takes an optional Bearer: a valid session links the sheet to the account; an invalid one is ignored (the sheet is still filed).
+    - `GET /api/complaints?status=pending|answered` (overdue counts as pending) returns `{ items, total, pending }`; each sheet adds `dueAt`, `answeredAt`, `answeredByName`, `status`.
+    - `GET /api/complaints/mine` (signed in): `{ items: [{ id, code, createdAt, kind, service, detail, dueAt, answeredAt, status }] }`, up to 50, no personal data.
+    - `POST /api/complaints/:id/answered` (super admin): 200 with the sheet, 404, 409 when already answered.
+- **Photos (backend + rules):**
+    - `AlbumDto`: `previewPhotoIds` (up to 3, cover order); `event.sport`, `event.coverUrl`, `event.coverCredit` (both `null` without a cover).
+    - `GET /api/albums/:id/photos?bibs=with|without` (400 otherwise); each photo adds `sold`, each bib `confidence` (`null` when typed); the page adds `confidenceThreshold`.
+    - `GET /api/metrics/photographer`: `totals.bibsRead`, per-album `bibsRead`, top-level `autoBibReading`. `GET /api/photo-earnings`: `months[].photos`. `GET /api/photo-payouts`: `photographers[].photos` and `commissionPercent`.
+    - New `GET /api/photographers/me/photo-removal-requests` (photographer, `no-store`): `{ items, total, pending }` without `email` or `resolvedByName`. `POST /api/photo-removal-requests/:id/hide` now also accepts the album's photographer (403 for another one); dismiss stays super admin only. Admin and photographer items carry `album.photographerId`.
+    - Rules `photo-removals.ts`: `photoRemovalCode(id)` (`R-` + 6 hex, uppercase) and `photoRemovalStatusLabelsFor('photographer' | 'admin')`; `photoRemovalStatusLabels` is unchanged.
+- **Web data layer (for K/L phase 2 and anyone reusing it):**
+    - `queries/panel-albums.ts`: `panelAlbumQueries.list()`, `.detail(id)` (polls 5 s while `photos.processing > 0`), `.photos(id, { bibs })` (infinite by offset, 60 per page), `.bibQueue(id, offset)`; keys `panelAlbumKeys` (`allPhotos(id)` invalidates every filter).
+    - `queries/photographer.ts`: `photographerQueries.panel()`, `.earnings()`, `.removals(status?)`, `.profile()`, `.navCounts()` (`{ photoOrders, photoRemovals }`, polls 30 s). Orders stay in E's `paymentQueries.photographerOrders()`.
+    - `queries/admin.ts`: `adminQueries.users()`, `.organizerProfile(id)`, `.organizerProfileHistory(id)` (infinite by `nextCursor`), `.payouts()`, `.earnings(photographerId)`, `.complaints({ status, page })` (20 per page; `adminKeys.allComplaints()` invalidates all), `.removals(status?)`, `.photoOrders(status?)`, `.stats(period)`, `.photoPlatform()`, `.providerUsage()` (each provider `null` when it fails), `.navCounts()` (`{ complaints, photoRemovals }`). Platform registration figures stay in E's `metricQueries.platform()`.
+    - Readers `panelAlbums.*`, `photographer.*`, `admin.*` (registered in `readers/index.ts`); shared helper `readers/choice-input.ts` (`optionalChoice`).
+    - Action `markComplaintAnsweredAction(id)` (`src/presentation/actions/complaint-actions.ts`, fixture in `src/stories/fixtures/complaint-actions.ts`; complaint fixtures in `src/stories/fixtures/complaints.ts`).
+    - `publicQuery`: `photo` (`foto`), `status` (`estado`), `view` (`vista`); `publicChoices`: `albumPhotoBibs` (`con`/`sin`), `albumStatus` (`publicados`/`borradores`/`ocultos`), `complaintsView` (`por-responder`/`respondidos`/`todos`), `usersView` (`organizadores`/`fotografos`/`deportistas`/`invitaciones`).
+- **For lane I:** the web `listMyComplaints` client, `complaintQueries.mine()` and the «Mis reclamos» UI are yours, on top of `GET /api/complaints/mine`. **For G12:** `fileComplaint` still sends no token; pass the session token to use the optional Bearer.
+- **For mobile:** all changes are additive; mobile does not read these fields yet. `GET /api/complaints` adds `pending` to its envelope.
+- **Left for K's phase 2:** every page, layout and component (album cards and cover, status badges, removal and complaints tables, the P0 nav split with the sidebar counts); the removal e-mail to the photographer does not link to their requests page yet.
 
 ## Web redesign, lane J phase 1: organizer panel contracts (2026-12-22)
 
@@ -832,7 +877,7 @@ Updated on 2026-11-27 to reflect what was done in the session: own field errors 
 
 ## Complete design system (2026-11-28)
 
-The user asked for a real catalog: before there were 2 atoms and 7 molecules, with no visible palette or typography. Now, in Web and Mobile, with the names from [inventario.md](design-system/inventario.md):
+The user asked for a real catalog: before there were 2 atoms and 7 molecules, with no visible palette or typography. Now, in Web and Mobile, with the names from `docs/design-system/inventario.md` (retired in web redesign block A; Storybook's sidebar replaces it):
 
 - 8 foundations (Colors with hex and WCAG contrast, Typography, Spacing, Radius, Elevation, Layout, Motion, Iconography).
 - 56 atoms, 22 molecules, 16 organisms and 3 templates. The Pages level was removed; its interactions moved to `Organisms/AuthForm`, `OrganizerForm` and `EventForm`.
@@ -1077,7 +1122,7 @@ User's decision: a single `package-lock.json` at the root. Each app's lockfile w
 
 ## Form pattern and closing of the layout task (2026-11-29)
 
-- **Task complete:** the reference's layout (shell, header, dashboard, card, lists, forms and card lists) was replicated in the web screens with the catalog and the tokens, without copying components, colors or code. Guide in [patrones.html](design-system/patrones.html#dist-shell).
+- **Task complete:** the reference's layout (shell, header, dashboard, card, lists, forms and card lists) was replicated in the web screens with the catalog and the tokens, without copying components, colors or code. Guide in `docs/design-system/patrones.html` (retired in web redesign block A; its history is in Git).
 - **New generic components in this step** (with stories):
     - `Grid layout="fields"` (two by two → one below 768 px), `align="start"` and `GridItem span="full"`.
     - Molecule `FormFooter` (`note` and `actions`; on mobile, «Descartar» on top and the main action at the end, full width).
