@@ -1,6 +1,28 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, block B: atoms and form controls on React Aria).
+Last update: 2026-12-22, Claude Code (web redesign, lane P0: panel role dispatchers and per-role navigation).
+
+## Web redesign, lane P0: panel role dispatchers and per-role navigation (2026-12-22)
+
+**The panel pages that serve several roles only dispatch now, and the panel navigation is one file per role, so the page lanes (I, J, K, L) never edit the same panel file** (branch `feat/web-redesign-p0-panel-dispatch` in the platform and web; PR [runkay-web#84](https://github.com/jdanielarenasv/runkay-web/pull/84), merged). No visual or behavior change.
+
+- **Dispatchers** (owner: lane I; nobody else edits them). Each loads the user with the cached `getCurrentUser()`, shows `DashboardUnavailable` without one, and renders the module of the user's role. A role module is an async Server Component typed `RolePage` (`app/(panel)/panel/role-page.ts`: `{ user, searchParams }`) and holds today's code for that role:
+    - `app/(panel)/panel/page.tsx` → `athlete-home.tsx` (I), `organizer-home.tsx` (J), `photographer-home.tsx` (K), `admin-home.tsx` (K);
+    - `claims/page.tsx` → `claims/admin-complaints-book.tsx` (super admin, K), `claims/my-claims.tsx` (everyone else, I; still redirects to «Inicio»);
+    - `photo-orders/page.tsx` → `athlete-photos.tsx` (I; still redirects), `photographer-orders.tsx` (K), `admin-photo-orders.tsx` (K); the organizer is redirected to «Inicio» as before. **Lane L:** switch that branch to `forbidden()` in the PR that adds `app/forbidden.tsx` (without the page Next renders its English built-in 403).
+- **Navigation** in `runkay-web/src/presentation/components/product/navigation/panel-nav/` (the brief's `components/Navigation/` moved there in block A):
+    - `types.ts`: `DashboardRoute`, `DashboardLink`, `DashboardSection`, `DashboardExtras`, `DashboardRouteState`, `RouteRule`, `NavCounts`, `PanelSearch`, `RoleNav`;
+    - `shared.ts`: `dashboardRoles`, `publishesEvents`, `homeLinks`, `generalSection`, `websiteLink`, `circuitsLink`, `brandsLink`, `withStaffSection`, `withStaffTab`, `noCounts`, `crumbs`, `navigationLabel`;
+    - `route-rules.ts`: `isOneOf`, `startsWith`, `listWithDetails`, `kitPickupRule`, `staffEventKitsRule`, `eventRules`, `accountRule`, `welcomeRule`;
+    - `athlete.ts` (I), `organizer.ts` (J), `photographer.ts` (K), `admin.ts` (K): one `RoleNav` each with `sections(extras)`, `tabs(extras)`, `routeRules`, `publish` (`{ hiddenOn }` or `null`), `search` and `loadCounts(token)`;
+    - `index.ts`: `navFor(role)` → `{ role, sections(extras?), links(extras?), route(path), canPublish(state), search, loadCounts(token) }`, plus the old names (`dashboardSections`, `dashboardLinks`, `dashboardRoute(path, role?)`, `canShowPublish`) as wrappers. `dashboard-routes.ts` re-exports all of it, so existing imports compile; `dashboard-route-state.ts` is gone.
+- **Rules per role.** A role's route rules decide its active destination; a path none of them matches is «Inicio» (before, every role shared one list; the only difference is on another role's screens, which redirect that account away). Without a role (`dashboardRoute(path)`, tests and Storybook) every role's rules apply, publishers first.
+- **Staff entry.** Each role file adds «Entrega de kits» with `withStaffSection` / `withStaffTab` (after the first section and the first tab); a test checks it for every role.
+- **Badges.** The panel layout calls `navFor(user.role).loadCounts(token)` in parallel with the bell and the staff check (`{}` on failure) and passes `counts` to `DashboardChrome` → `AppSidebar` / `AppTabBar` (`badge` per destination id). Every loader returns `{}` today. The shell imports the role files on the client too: a loader uses the `*.api.ts` clients with the token it gets, never `next/headers` or `server-only`.
+- **Top-bar search.** `RoleNav.search` (`{ action, param, label, placeholder }`) is `null` for every role and nothing renders it yet; C's `DashboardShell` reads `navFor(role).search`.
+- **`next.config.ts`:** `experimental.authInterrupts: true` (`forbidden()` and `unauthorized()`).
+- **e2e:** the sign-in button reads «Ingresar» since 2026-12-21; `tests/support.ts`, `account-hydration`, `field-validation` and `organizer-event-profile` now click it (every signed-in spec stopped at the login page before).
+- **For the page lanes:** edit only your role modules and your `panel-nav/<role>.ts`; add a new destination id to `DashboardRoute` in `types.ts` (additive); keep each module's `RolePage` signature so the dispatcher stays untouched. `organizer-event-profile.spec.ts` fails on the organizer profile page (`getByLabel('RUC')` also matches «Instrucciones de pago»): lane J.
 
 ## Web redesign, block B: atoms and form controls on React Aria (2026-12-22)
 
