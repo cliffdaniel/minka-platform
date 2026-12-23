@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph clients["Clients"]
+        browser["Browser"]
+        app["Runkay Mobile · React Native · Android and iOS"]
+    end
+
+    subgraph compose["Docker Compose"]
+        web["runkay-web · Next.js · 3000"]
+        api["runkay-backend · NestJS · 4000"]
+        db[("postgres · PostgreSQL 16 · 5432")]
+        volume[("postgres_data · volume")]
+        storage[("backend_storage · volume · logos")]
+        metro["runkay-mobile-metro · 8081 · development"]
+    end
+
+    browser -->|"Pages and forms"| web
+    browser -.->|"Logos"| api
+    web -->|"REST /api · API_URL"| api
+    app -->|"REST /api · Bearer session"| api
+    app -.->|"JavaScript bundle in development"| metro
+    api -->|"TypeORM · reads and writes"| db
+    api -->|"FileStorage · /app/storage"| storage
+    db ---|"Persistence"| volume
