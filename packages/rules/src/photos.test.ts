@@ -150,6 +150,13 @@ describe('albums', () => {
         assert.match(watermarkTextProblem('dos\nlíneas') ?? '', /saltos de línea/);
     });
 
+    it('draws nothing on photos that already carry their own mark', () => {
+        assert.equal(
+            watermarkLabel({ ownWatermark: true, watermarkText: 'Texto', photographerName: 'Ana' }),
+            '',
+        );
+    });
+
     it('never mentions a domain the product does not own', () => {
         assert.doesNotMatch(
             watermarkLabel({ organizerName: 'Org', photographerName: 'Ana' }),

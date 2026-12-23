@@ -508,6 +508,12 @@ After the first API deploy has run the migrations, from the owner's computer: `s
 
 `scripts/beta/import-album-photos.sh <event-slug>` (dry run) and then `--apply` (add `--confirm-high-confidence` to confirm bibs read at 0.95 or more). It needs `BETA_PTS_PHOTOGRAPHER_EMAIL`, the `S3_*` and `REKOGNITION_*` values in `.env.beta`. It runs on the owner's computer: batches of 20 originals (`--batch`, at most about 0.5 GB in memory), processed one at a time, so the API instance's memory is not involved. Each photo uses one Rekognition image of the monthly cap (`RUNKAY_FACE_MONTHLY_IMAGE_LIMIT`, 5000, shared with selfie search); four events of about 2000 photos need two months, or a higher cap approved by the owner. Re-running is safe.
 
+### A photographer's albums
+
+`scripts/beta/import-photographer-albums.sh` (dry run) and then `--apply` loads the photos of `imports/photographer-albums/` (ignored by Git) into events that are already published. The folder has `photographer.json` (`displayName`, `city`, `email`), `albums.json` (each album's `key`, `eventId` and `title`; a title that does not match the event stops it) and `photos/<key>/`. Subfolders that start with `_` are left out, for photos that must not be published (a minor as the subject, for example).
+
+The albums can only be looked at and searched by bib: nothing is drawn over the photos («Mis fotos ya tienen marca»), and there is no sale, selfie search or WhatsApp notice. It refuses a photographer with a Yape number. The account is created with a password nobody knows. Bibs come from `RUNKAY_BIB_READER` (Rekognition, within the monthly cap) or, with `--bibs-from-names`, from file names such as `dorsal-504_01.jpg`. Running it again only adds what is missing. `--remove <key> --apply` deletes one whole album, its photos and their files. It needs the API with the migration `AddAlbumOwnWatermark1795639000000`.
+
 ## Brand subdomains (events-brands block G)
 
 Written in English (owner's language rule of December 17). **On in the private beta since 2026-12-22** with `RUNKAY_BRAND_ROOT_DOMAIN=runkay.com` (owner's decision, once `runkay.com` was bought): `https://timon.runkay.com/` shows Timón's brand space. Before that it stayed off because `*.vercel.app` does not allow wildcard subdomains. Any other web deployment keeps it off unless it sets the variable.

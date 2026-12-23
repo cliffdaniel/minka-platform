@@ -1,10 +1,19 @@
 # Handoff between agents
 
-Last update: 2026-12-23, Claude Code (web redesign closed: block M, the design review and Google sign-in first).
+Last update: 2026-12-23, Claude Code (web redesign published; own-watermark albums ready to publish).
+
+## Next publication: albums with the photographer's own mark (2026-12-23)
+
+**Merged, not deployed:** [runkay-backend#70](https://github.com/jdanielarenasv/runkay-backend/pull/70) (merge `66e4d820`) and [runkay-web#101](https://github.com/jdanielarenasv/runkay-web/pull/101) (merge `eb5f2d5a`). **Deploy the API before the web**, as `scripts/beta/promote.sh` does.
+
+- **«Mis fotos ya tienen marca»** (`ownWatermark` on the album, off by default): Runkay draws nothing on the previews and the web shows each photo whole with «Foto: …». One additive migration, `AddAlbumOwnWatermark1795639000000`.
+- **Skip link:** the two-line beta banner on phones starts the page lower, and the edge of «Saltar al contenido» (`.ds-skip`) peeked out at the top left. It is now transparent until the keyboard reaches it. The banner is off in a normal local run: use `RUNKAY_BETA_MODE=true` on the web to see pages as runkay.com serves them.
+- **Smoke test:** runkay.com is open (`RUNKAY_BETA_GATE=false`), so run `scripts/beta/smoke.mjs --public`; without the flag the access gate checks fail.
+- **Not included:** the branch `kit/photographer-albums`, which waits for the photographer's original files.
 
 ## Web redesign closed: block M, design review and Google sign-in first (2026-12-23)
 
-**The web redesign work order is closed and archived, with its speed budget still open (below)** in [.agents/tasks/archive/web-redesign/](../.agents/tasks/archive/web-redesign/INSTRUCTIONS.md); its `/web-redesign` command is gone. Branch `feat/web-redesign-m` in the platform, web and backend ([runkay-web#99](https://github.com/jdanielarenasv/runkay-web/pull/99), [runkay-backend#68](https://github.com/jdanielarenasv/runkay-backend/pull/68)) joins every block M lane (cleanup, public pages, performance, accessibility, tests, legacy UI) with `fix/category-ages-from-names`, on top of what runkay.com serves since December 23. **Merged is not deployed:** the owner publishes from their computer, the API and the web together.
+**The web redesign work order is closed and archived, with its speed budget still open (below)** in [.agents/tasks/archive/web-redesign/](../.agents/tasks/archive/web-redesign/INSTRUCTIONS.md); its `/web-redesign` command is gone. Branch `feat/web-redesign-m` in the platform, web and backend ([runkay-web#99](https://github.com/jdanielarenasv/runkay-web/pull/99), [runkay-backend#68](https://github.com/jdanielarenasv/runkay-backend/pull/68)) joins every block M lane (cleanup, public pages, performance, accessibility, tests, legacy UI) with `fix/category-ages-from-names`, on top of what runkay.com serves since December 23. **Published on runkay.com on December 23 at 11:14 (Lima)**, the API and the web together, and checked afterwards at 1440 and 390 px.
 
 - **Google first (owner's request):** `/login` shows «Iniciar sesión con Google» above the form, then «o», then the email; the athlete sign-up says «Registrarme con Google» (`SocialSignInOptions`). A wrong password always answers the same text, which points to the Google button, whether the account was made with Google, has a password or does not exist (`sign-in-copy.ts`).
 - **Category ages from names:** `categoryRule` in `@runkay/rules` reads «30 a 39años» and «70 años a más». The API and the web wizard share it, so **deploy both together**. A registration stores its category when it is made and nothing recomputes it: checked by registering people with the old rule, then running the new one on the same database. Only new orders and accepted transfers use the new reading.
