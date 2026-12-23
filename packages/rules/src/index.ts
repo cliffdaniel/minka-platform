@@ -17,6 +17,7 @@ export * from './legal.js';
 export * from './complaint-replies.js';
 export * from './metrics.js';
 export * from './photos.js';
+export * from './upload-parts.js';
 export * from './photo-orders.js';
 export * from './face-search.js';
 export * from './photo-removals.js';
