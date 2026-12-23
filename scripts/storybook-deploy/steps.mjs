@@ -6,8 +6,29 @@
 /** Where the static build ends up, relative to the platform root. */
 export const BUILD_DIR = 'runkay-web/storybook-static';
 
-/** The only folder of the `gh-pages` branch the fallback replaces: the rest of the branch stays. */
+/** The folder of the `gh-pages` branch that holds the design system. */
 export const GH_PAGES_FOLDER = 'design-system';
+
+/** The architecture docs, published next to the design system so the home page can link them. */
+export const ARCHITECTURE_DIR = 'docs/architecture';
+
+export const GH_PAGES_ARCHITECTURE = 'architecture';
+
+/**
+ * The library's other pages, copied on every deploy so they never go stale: the home page (in
+ * Spanish, people read it) and redirects from the old Spanish diagram copy (`diagramas/`) to the
+ * architecture docs, for the links that still point there. Source in the repository → path on
+ * `gh-pages`.
+ */
+export const GH_PAGES_FILES = [
+    ['scripts/storybook-deploy/gh-pages/home.html', 'index.html'],
+    ['scripts/storybook-deploy/gh-pages/old-diagrams.html', 'diagramas/index.html'],
+    ['scripts/storybook-deploy/gh-pages/old-architecture.html', 'diagramas/arquitectura.html'],
+    ['scripts/storybook-deploy/gh-pages/old-database.html', 'diagramas/base-de-datos.html'],
+];
+
+/** Everything the deploy replaces on `gh-pages`; the rest of the branch (`.nojekyll`) stays. */
+export const GH_PAGES_MANAGED = [GH_PAGES_FOLDER, GH_PAGES_ARCHITECTURE, 'diagramas', 'index.html'];
 
 /** The platform repository, pushed only as jdanielarenasv (AGENTS.md). */
 export const DEFAULT_REMOTE = 'git@github.com:jdanielarenasv/runkay-platform.git';
@@ -71,9 +92,10 @@ export const vercelSteps = (env) => {
 };
 
 /**
- * Replaces `design-system/` on the `gh-pages` branch with the build, in a fresh clone of that
- * branch, and commits it. It never deletes the branch nor rewrites its history; the push is a
- * plain fast-forward and only happens with `push`.
+ * Replaces the design system, the architecture docs, the home page and the old `diagramas/`
+ * redirects on the `gh-pages` branch, in a fresh clone of that branch, and commits it. It never
+ * deletes the branch nor rewrites its history; the push is a plain fast-forward and only happens
+ * with `push`.
  *
  * @param {{ cloneDir: string; remote: string; sourceSha: string; push: boolean }} options
  * @returns {Step[]}
@@ -95,11 +117,17 @@ export const ghPagesSteps = ({ cloneDir, remote, sourceSha, push }) => {
         },
         {
             command: 'git',
-            args: ['rm', '-r', '-q', '--ignore-unmatch', GH_PAGES_FOLDER],
+            args: ['rm', '-r', '-q', '--ignore-unmatch', ...GH_PAGES_MANAGED],
             cwd: cloneDir,
         },
         { command: 'cp', args: ['-R', BUILD_DIR, `${cloneDir}/${GH_PAGES_FOLDER}`] },
-        { command: 'git', args: ['add', '--all', GH_PAGES_FOLDER], cwd: cloneDir },
+        { command: 'cp', args: ['-R', ARCHITECTURE_DIR, `${cloneDir}/${GH_PAGES_ARCHITECTURE}`] },
+        { command: 'mkdir', args: ['-p', `${cloneDir}/diagramas`] },
+        ...GH_PAGES_FILES.map(([source, target]) => ({
+            command: 'cp',
+            args: [source, `${cloneDir}/${target}`],
+        })),
+        { command: 'git', args: ['add', '--all', ...GH_PAGES_MANAGED], cwd: cloneDir },
         {
             command: 'git',
             args: [
