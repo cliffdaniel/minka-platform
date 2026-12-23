@@ -27,10 +27,10 @@ const photo = {
 };
 
 describe('site photo manifest', () => {
-    it('never upscales: widths stop at the original, and at 1920 for larger ones', () => {
+    it('never upscales: widths stop at the original, and at 3840 for larger ones', () => {
         assert.deepEqual(variantWidths(1568), [320, 640, 960, 1280, 1568]);
         assert.deepEqual(variantWidths(600), [320, 600]);
-        assert.deepEqual(variantWidths(4000), [320, 640, 960, 1280, 1600, 1920]);
+        assert.deepEqual(variantWidths(5000), [320, 640, 960, 1280, 1600, 1920, 2560, 3840]);
     });
 
     it('names each variant after the photo, a hash of its bytes and its width', () => {

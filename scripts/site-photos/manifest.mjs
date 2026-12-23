@@ -22,10 +22,14 @@ export const MANIFEST_VERSION = 1;
 export const ENCODING_VERSION = 'e1';
 
 /** Widths generated below the photo's own width (never upscaled). */
-export const STANDARD_WIDTHS = [320, 640, 960, 1280, 1600];
+export const STANDARD_WIDTHS = [320, 640, 960, 1280, 1600, 1920, 2560];
 
-/** The widest variant, even when the original is larger. */
-export const MAX_WIDTH = 1920;
+/**
+ * The widest variant, even when the original is larger. The photos are wide crops (2.15:1), so a
+ * photo that covers a tall panel is drawn far wider than the panel: at 1440 x 900 the hero and
+ * `/login` draw 1931 px, and a high-density screen needs twice that.
+ */
+export const MAX_WIDTH = 3840;
 
 /** The formats generated for every width, best first. */
 export const FORMATS = ['avif', 'webp'];
