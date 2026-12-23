@@ -496,6 +496,19 @@ Written in English (owner's language rule of December 17). The private beta runs
 - **Manual promotion:** `scripts/beta/deploy-web.sh` builds and uploads a production deployment without the beta domains and prints its URL. That URL is behind Vercel's deployment protection, so `node scripts/beta/smoke.mjs <that url> <api url>` fails there on everything but the API: check it with `npx vercel curl <path> --deployment <that url>` (add `-- -H 'Accept: text/html'` for pages), or run the smoke test on `https://runkay.com` right after promoting. `scripts/beta/promote.sh` backs up the database, deploys the API with `scripts/beta/deploy-api.sh`, waits for `/api/health` and runs `vercel promote`, which moves every production domain to the new deployment. `scripts/beta/promotion-window.mjs` refuses from Friday, December 18 at 18:00 to Sunday the 20th (Lima) unless `RUNKAY_PROMOTE_OWNER_OK=1`, which only the owner's request in chat justifies.
 - **Production safety:** `NODE_ENV=production`, SMTP, Meta and R2 as in the blueprint, no `simulated` payments (the API refuses to start with it). `seed:demo` refuses to run with `RUNKAY_BETA_MODE=true`; the beta has its own idempotent seed (`seed:beta`, block F).
 
+### Direct publication, without the owner's computer
+
+In use since 2026-12-23, at the owner's request: no GitHub Actions and no local tools. `scripts/beta/promote.sh` keeps working.
+
+- **API:** `scripts/beta/publisher/` installs a timer on the Vultr server that looks every two minutes for a new commit in the private repository `runkay-releases`. It only makes outgoing connections, so the firewall stays closed, and its GitHub key can only read that repository. For each release it checks the SHA-256, builds the image (600 MB of memory at most), dumps the database to `/opt/runkay/backups`, tags the running image `runkay-beta-api:before-<release>`, runs the migrations and starts the API. If `/api/health` does not answer it goes back to the previous image; migrations are never reverted.
+- **Publish:** fetch both repositories, run `scripts/beta/publisher/build-release.sh <runkay-backend clone> <runkay-releases clone> [platform commit]`, then commit and push `release.tar.gz` and `release.json` to `main` of `runkay-releases`. That push publishes: do it only with the owner's go-ahead.
+- **Time:** the first release took about 8 minutes from `started` to `live`, most of it building the image while the previous API kept answering.
+- **Go back:** revert the last commit of `runkay-releases` and push.
+- **Follow it:** `SELECT * FROM runkay_ops.publications ORDER BY id DESC` in the beta database: `started`, `backed-up` and then `live`, `rolled-back`, `failed` or `down`. The full logs stay in `/opt/runkay/publisher` on the server.
+- **Not covered:** changes to `render.yaml` or to the API's secrets. They still need `scripts/beta/deploy-api.sh --env-only`. The runtime stages of `runkay-backend/Dockerfile` are repeated in `scripts/beta/publisher/Dockerfile`: change both together.
+- **Web:** `scripts/beta/deploy-web.sh` runs in the agent's cloud environment with a Vercel token limited to the project `runkay-beta`; the deployment is promoted once the API is `live`.
+- **Remove it:** delete the deploy key of `runkay-releases` on GitHub, which cuts the server's access at once, or run `bash /opt/runkay/publisher/install.sh --remove` on the server. The API keeps running. Delete the token on Vercel's Account Tokens page.
+
 ### Loading Perú Trail Series
 
 After the first API deploy has run the migrations, from the owner's computer: `scripts/beta/import-peru-trail-series.sh` (dry run) and then `--apply`. It uses `BETA_DATABASE_URL`, `BETA_PTS_ORGANIZER_EMAIL`, `BETA_DEMO_PASSWORD` and the `S3_*` values from `.env.beta` (`RUNKAY_STORAGE_PROVIDER=s3` so a logo lands in R2), never starts the API's workers and can be run again. Details in [`imports/peru-trail-series/README.md`](../../imports/peru-trail-series/README.md).
