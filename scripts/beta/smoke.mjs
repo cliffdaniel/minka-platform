@@ -56,10 +56,11 @@ if (publicBeta) {
 
         expect(response.status === 200, `status ${response.status}`);
         expect((response.headers.get('x-robots-tag') ?? '').includes('noindex'), 'no X-Robots-Tag');
-        const html = await response.text();
+        // The banner marks «beta» with <strong>, and React may add comments: compare the text.
+        const text = (await response.text()).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
 
         expect(
-            html.includes('Versión beta de demostración. Los datos pueden cambiar.'),
+            text.includes('Versión beta de demostración. Los datos pueden cambiar.'),
             'banner missing',
         );
     });
