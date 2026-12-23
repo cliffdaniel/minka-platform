@@ -3,7 +3,7 @@
  * with a confidence from 0 to 1; only those at or above the threshold can be confirmed in bulk, the
  * rest wait for the photographer's review. Thousands of photos cannot be confirmed one by one.
  */
-import { readEnv } from './env';
+import { readEnv } from './env.js';
 
 export const BIB_AUTOCONFIRM_CONFIDENCE_ENV = 'RUNKAY_BIB_AUTOCONFIRM_CONFIDENCE';
 

@@ -14,8 +14,8 @@ import {
     missingCompanyEnv,
     needsLegalAcceptance,
     PENDING_LEGAL_DATA,
-} from './legal';
-import type { ComplaintInput } from './legal';
+} from './legal.js';
+import type { ComplaintInput } from './legal.js';
 
 const complaint: ComplaintInput = {
     kind: 'claim',

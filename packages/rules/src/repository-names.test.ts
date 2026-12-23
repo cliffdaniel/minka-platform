@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
-import { spanishNameProblems } from './repository-names';
+import { spanishNameProblems } from './repository-names.js';
 
 /**
  * The word list `@runkay/eslint-config` checks the names in the code with (its
@@ -20,7 +20,7 @@ const problems = (path: string): string[] => spanishNameProblems(path, SPANISH_W
 
 /**
  * Every folder and file name in the platform repository and in its submodules is in English (owner,
- * 2026-12-22; sections 1b and 1e of .agents/tasks/web-redesign/INSTRUCTIONS.md), route folders under
+ * 2026-12-22; sections 1b and 1e of .agents/tasks/archive/web-redesign/INSTRUCTIONS.md), route folders under
  * `runkay-web/app/` included: the Spanish public URLs live in the web's rewrites, not in folder
  * names. Only the content of the user-facing legal texts and of the owner's product PDFs stays in
  * Spanish: their names are English too.

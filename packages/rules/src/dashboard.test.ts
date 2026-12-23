@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import type { DashboardPeriod } from './dashboard-periods.js';
 import {
     accountActivity,
     breakdown,
@@ -14,9 +15,8 @@ import {
     recentActivity,
     trend,
     upcomingEvents,
-} from './dashboard';
-import type { DashboardEvent } from './dashboard';
-import type { DashboardPeriod } from './dashboard-periods';
+} from './dashboard.js';
+import type { DashboardEvent } from './dashboard.js';
 
 const now = Date.parse('2027-03-01T15:00:00Z');
 

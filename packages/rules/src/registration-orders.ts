@@ -3,9 +3,9 @@
  * total. In the demo, payment goes by Yape directly to the organizer: the payer uploads the Yape
  * screenshot (payment proof) and the organizer confirms it or rejects it with a reason.
  */
-import { BYTES_PER_MEGABYTE } from './file-sizes';
-import { isJpeg, isWebp, looksLikePng } from './image-signatures';
-import { sumSoles } from './metrics';
+import { BYTES_PER_MEGABYTE } from './file-sizes.js';
+import { isJpeg, isWebp, looksLikePng } from './image-signatures.js';
+import { sumSoles } from './metrics.js';
 
 /** Heaviest payment capture, in megabytes. */
 const PAYMENT_PROOF_MAX_MEGABYTES = 5;

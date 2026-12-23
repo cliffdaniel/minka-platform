@@ -2,15 +2,15 @@
  * The checks of the disciplines and personal bests of an athlete profile. Internal to the rules:
  * `checkAthleteProfile` uses them and gives the messages.
  */
-import { isIsoDate, limaDate, textBetween } from './athlete-fields';
-import { parseDuration } from './athlete-sport';
+import { isIsoDate, limaDate, textBetween } from './athlete-fields.js';
+import { parseDuration } from './athlete-sport.js';
 import type {
     DisciplineInput,
     DisciplineValue,
     PersonalBestInput,
     PersonalBestValue,
-} from './athlete-sport';
-import { isAthleteDiscipline, isSportLevel } from './athletes';
+} from './athlete-sport.js';
+import { isAthleteDiscipline, isSportLevel } from './athletes.js';
 
 /** What a list item may really be: JSON can send `null` items or leave a field out. */
 type Untrusted<T> = { [K in keyof T]?: T[K] | null } | null | undefined;

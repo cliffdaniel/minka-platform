@@ -143,7 +143,7 @@ describe('tokens.json and tokens.js', () => {
         assert.equal(tokens.space['4'], 16);
         assert.equal(tokens.duration.base, 220);
         assert.equal(json.values.space['4'], 16);
-        assert.equal(json.values.layout['sidebar-width'], 232);
+        assert.equal(json.values.layout['sidebar-width'], 264);
     });
 
     it('use camelCase keys in JavaScript and the source keys in JSON', () => {

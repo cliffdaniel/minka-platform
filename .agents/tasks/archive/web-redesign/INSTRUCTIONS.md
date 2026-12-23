@@ -437,7 +437,7 @@ runkay-web (Storybook)            the design system, published at design.runkay.
 - `.agents/` is shared by Claude Code and Codex, like `AGENTS.md`.
 - A work order is "finished" when `docs/handoff.md` says so. Its command in `.claude/commands/` is deleted and its folder moves to `.agents/tasks/archive/`; nothing is lost.
 - `docs/design-system/` disappears once Storybook covers it (section 1d).
-- Move this file and its `reference/` and `mascot/` folders to `.agents/tasks/web-redesign/` in Block 0, and update `.claude/commands/web-redesign.md` in the same commit.
+- Move this file and its `reference/` and `mascot/` folders to `.agents/tasks/archive/web-redesign/` in Block 0, and update `.claude/commands/web-redesign.md` in the same commit.
 - Use `git mv` for every move so history is kept.
 - Update every link, including `AGENTS.md`, `CONTRIBUTING.md`, the READMEs and the instructions themselves.
 - A test fails on a broken relative link in any Markdown file.
@@ -657,7 +657,7 @@ Product components (they name events, organizers or roles) live in `Product/`, a
 
 The paths below are the Spanish URLs users see; the folders behind them are English (section 1b).
 
-The screens are in `.agents/tasks/web-redesign/reference/screens/`. Build each route like its screen.
+The screens are in `.agents/tasks/archive/web-redesign/reference/screens/`. Build each route like its screen.
 
 **Public**
 
@@ -839,7 +839,7 @@ Every route that exists in `src/app` today must have its new design when this wo
     - Timón, from timon.pe;
     - the featured events.
 2. **Album photos** from photographers.
-3. **The site photo pack** (`.agents/tasks/web-redesign/reference/photos/`, committed with the owner's approval of December 22; Unsplash License, credits in `CREDITS.md`), for:
+3. **The site photo pack** (`.agents/tasks/archive/web-redesign/reference/photos/`, committed with the owner's approval of December 22; Unsplash License, credits in `CREDITS.md`), for:
     - marketing sections (home hero, disciplines, cities, auth pages);
     - as the fallback for an event without a cover: pick by discipline, and label it «Foto referencial» with the credit.
 

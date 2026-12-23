@@ -21,7 +21,7 @@ import {
     photoOrderCommissionPercent,
     photoOrderStatusLabels,
     photoPurchaseConsentProblem,
-} from './photo-orders';
+} from './photo-orders.js';
 
 describe('bibs', () => {
     it('normalizes case, spaces, hash signs and leading zeros', () => {

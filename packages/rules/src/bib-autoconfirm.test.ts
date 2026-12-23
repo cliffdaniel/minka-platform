@@ -7,7 +7,7 @@ import {
     bibAutoconfirmProblem,
     DEFAULT_BIB_AUTOCONFIRM_CONFIDENCE,
     isHighConfidenceBib,
-} from './bib-autoconfirm';
+} from './bib-autoconfirm.js';
 
 describe('bib auto-confirmation', () => {
     it('uses 0.95 unless the environment sets a valid threshold', () => {

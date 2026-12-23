@@ -4,13 +4,13 @@
  * environment, never from the code) and the shape of a complaint. The API, web and mobile apply
  * them.
  */
-import { BRAND_NAME } from './beta';
-import { isEmailAddress } from './email-address';
-import { readEnv } from './env';
-import type { FieldErrors, FormCheck } from './form-check';
-import { isDocumentType, normalizeDocument, normalizePhone } from './participants';
-import type { DocumentType } from './participants';
-import { LIMA_UTC_OFFSET_MS } from './units';
+import { BRAND_NAME } from './beta.js';
+import { isEmailAddress } from './email-address.js';
+import { readEnv } from './env.js';
+import type { FieldErrors, FormCheck } from './form-check.js';
+import { isDocumentType, normalizeDocument, normalizePhone } from './participants.js';
+import type { DocumentType } from './participants.js';
+import { LIMA_UTC_OFFSET_MS } from './units.js';
 
 /**
  * Version of the terms and conditions and of the privacy policy, which are accepted together.

@@ -2,20 +2,20 @@
  * `checkAthleteProfile`: validates and normalizes the fields of the athlete profile form, field by
  * field, with the shared messages. Part of the athlete rules (see `athletes`).
  */
-import { clean, isIsoDate, textBetween } from './athlete-fields';
-import { athleteProfileMessages } from './athlete-profile';
+import { clean, isIsoDate, textBetween } from './athlete-fields.js';
+import { athleteProfileMessages } from './athlete-profile.js';
 import type {
     AthleteProfileField,
     AthleteProfileInput,
     AthleteProfileValues,
     CheckProfileOptions,
-} from './athlete-profile';
-import { isPeruRegion } from './athlete-regions';
-import { parseDisciplineList, parsePersonalBestList } from './athlete-sport-check';
-import { guardianMessages, isMinorOn, isSex, isShirtSize } from './athletes';
-import type { FieldErrors, FormCheck } from './form-check';
-import { isDocumentType, normalizeDocument, normalizePhone } from './participants';
-import { MILLISECONDS_PER_DAY } from './units';
+} from './athlete-profile.js';
+import { isPeruRegion } from './athlete-regions.js';
+import { parseDisciplineList, parsePersonalBestList } from './athlete-sport-check.js';
+import { guardianMessages, isMinorOn, isSex, isShirtSize } from './athletes.js';
+import type { FieldErrors, FormCheck } from './form-check.js';
+import { isDocumentType, normalizeDocument, normalizePhone } from './participants.js';
+import { MILLISECONDS_PER_DAY } from './units.js';
 
 const NAME_MIN_LENGTH = 2;
 const NAME_MAX_LENGTH = 80;

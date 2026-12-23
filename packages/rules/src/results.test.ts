@@ -11,7 +11,7 @@ import {
     publicInitials,
     RESULTS_CLUB_MAX_LENGTH,
     resultsMessages,
-} from './results';
+} from './results.js';
 
 describe('results', () => {
     it('reads and writes race times', () => {

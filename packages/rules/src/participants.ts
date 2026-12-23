@@ -1,8 +1,8 @@
 /** The participant of a registration: identity document, phone and emergency contact. */
 
-import { normalizeWhatsapp } from './contact';
-import type { FieldErrors, FormCheck } from './form-check';
-import { MILLISECONDS_PER_DAY } from './units';
+import { normalizeWhatsapp } from './contact.js';
+import type { FieldErrors, FormCheck } from './form-check.js';
+import { MILLISECONDS_PER_DAY } from './units.js';
 
 /** The participant's document type. */
 export type DocumentType = 'dni' | 'ce' | 'passport';

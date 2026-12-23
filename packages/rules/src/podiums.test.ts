@@ -9,8 +9,8 @@ import {
     featuredPodiumMessages,
     PODIUM_PLACES,
     podiumPlaces,
-} from './podiums';
-import type { PodiumCandidate } from './podiums';
+} from './podiums.js';
+import type { PodiumCandidate } from './podiums.js';
 
 type Row = PodiumCandidate & { id: string };
 

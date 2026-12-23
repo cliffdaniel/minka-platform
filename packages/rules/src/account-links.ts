@@ -4,7 +4,7 @@
  */
 
 /** Why a link does not work. */
-import { BRAND_NAME } from './beta';
+import { BRAND_NAME } from './beta.js';
 
 export type AccountLinkProblem = 'invalid' | 'expired' | 'used';
 

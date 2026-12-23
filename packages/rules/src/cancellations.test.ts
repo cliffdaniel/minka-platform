@@ -5,7 +5,7 @@ import {
     athleteCancellationClosed,
     cancellationDeadlineProblem,
     cancellationLimit,
-} from './cancellations';
+} from './cancellations.js';
 
 const eventDate = '2026-12-23T07:00:00-05:00';
 const now = Date.parse('2026-12-16T12:00:00-05:00');

@@ -3,13 +3,13 @@ import type {
     DisciplineValue,
     PersonalBestInput,
     PersonalBestValue,
-} from './athlete-sport';
-import type { Sex, ShirtSize } from './athletes';
+} from './athlete-sport.js';
+import type { Sex, ShirtSize } from './athletes.js';
 /**
  * The athlete profile form: its fields, their labels and messages, and the values once checked
  * (`checkAthleteProfile`). Part of the athlete rules (see `athletes`).
  */
-import type { DocumentType } from './participants';
+import type { DocumentType } from './participants.js';
 
 /** What is typed in the profile form. All optional: each section is saved separately. */
 export interface AthleteProfileInput {

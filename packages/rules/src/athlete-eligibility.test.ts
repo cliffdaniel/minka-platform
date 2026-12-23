@@ -6,7 +6,7 @@ import {
     modalityAgeLabel,
     modalityAgeProblem,
     modalityEligibility,
-} from './athlete-eligibility';
+} from './athlete-eligibility.js';
 
 describe('modality eligibility', () => {
     const eventDate = '2027-01-10T12:00:00Z';
@@ -23,6 +23,13 @@ describe('modality eligibility', () => {
         assert.deepEqual(categoryRule('Mayores de 40 varones'), { sex: 'male', minAge: 41 });
         assert.deepEqual(categoryRule('Hasta 10 años'), { maxAge: 10 });
         assert.deepEqual(categoryRule('5-10 km'), {});
+    });
+
+    it('reads the ages with «años» next to the number or before «a más»', () => {
+        assert.deepEqual(categoryRule('Senior 30 a 39años (running )'), { minAge: 30, maxAge: 39 });
+        assert.deepEqual(categoryRule('Senior de 30 a 39 años'), { minAge: 30, maxAge: 39 });
+        assert.deepEqual(categoryRule('Master D de 70 años a más'), { minAge: 70 });
+        assert.deepEqual(categoryRule('Máster C (60 A MÁS)'), { minAge: 60 });
     });
 
     it('offers only what fits the age on the day of the event', () => {

@@ -3,9 +3,9 @@
  * permissions they need. Today there is one permission, kit pickup. Staff never becomes an
  * organizer and never sees other events.
  */
-import { normalizeRegistrationBib } from './kits';
-import { matchesQuery, normalizeText } from './search';
-import { LIMA_UTC_OFFSET_MS, MILLISECONDS_PER_DAY, MILLISECONDS_PER_MINUTE } from './units';
+import { normalizeRegistrationBib } from './kits.js';
+import { matchesQuery, normalizeText } from './search.js';
+import { LIMA_UTC_OFFSET_MS, MILLISECONDS_PER_DAY, MILLISECONDS_PER_MINUTE } from './units.js';
 
 /** Permissions an organizer can give to a staff member, per event. Only kit pickup for now. */
 export const EVENT_STAFF_PERMISSIONS = ['kit_delivery'] as const;

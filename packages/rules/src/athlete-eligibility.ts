@@ -2,9 +2,9 @@
  * Who can take part in each modality: age and sex on the day of the event, read from the
  * modality's limits and its category names. Part of the athlete rules (see `athletes`).
  */
-import { ADULT_AGE, ageOn, isSex } from './athletes';
-import type { Sex } from './athletes';
-import { categoryLooksMinor } from './face-search';
+import { ADULT_AGE, ageOn, isSex } from './athletes.js';
+import type { Sex } from './athletes.js';
+import { categoryLooksMinor } from './face-search.js';
 
 /** The oldest age an organizer can write as a modality limit. */
 const MODALITY_MAX_AGE = 99;
@@ -13,8 +13,13 @@ const plain = (text: string) => text.toLowerCase().normalize('NFD').replaceAll(/
 
 const FEMALE = /\b(damas?|mujer(es)?|femenin[oa]s?|women|female|chicas)\b/;
 const MALE = /\b(varon(es)?|hombres?|masculin[oa]s?|caballeros?|men|male|chicos)\b/;
-const RANGE = /\b(\d{1,2})\s*(?:-|–|a|al)\s*(\d{1,2})\b(?!\s*(?:k|km|m|mi|millas)\b)/;
-const PLUS = /\b(\d{1,2})\s*(?:\+|a mas|y mas|o mas)(?=\s|$|\b)/;
+
+/** «30 a 39», also when the organizer writes the unit stuck to the number («30 a 39años»). */
+const RANGE =
+    /\b(\d{1,2})\s*(?:-|–|a|al)\s*(\d{1,2})(?:\b|(?=anos?\b))(?!\s*(?:k|km|m|mi|millas)\b)/;
+
+/** «60+», «70 a más», «70 años a más». */
+const PLUS = /\b(\d{1,2})\s*(?:anos?\s*)?(?:\+|a mas|y mas|o mas)(?=\s|$|\b)/;
 const OVER = /\b(?:mayores de|desde|mas de)\s*(\d{1,2})\b(?!\s*(?:k|km|m|mi|millas)\b)/;
 const UNDER = /\b(?:sub|u)[\s-]?(\d{1,2})\b/;
 const UP_TO = /\b(?:hasta)\s*(\d{1,2})\b(?!\s*(?:k|km|m|mi|millas)\b)/;

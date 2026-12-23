@@ -3,10 +3,10 @@
  * document, and self-reported ones from the athlete with evidence (always «no oficial»). In public
  * lists, minors appear with their initials.
  */
-import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv';
-import { BYTES_PER_MEGABYTE } from './file-sizes';
-import { normalizeBib } from './photo-orders';
-import { MILLISECONDS_PER_SECOND, MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units';
+import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv.js';
+import { BYTES_PER_MEGABYTE } from './file-sizes.js';
+import { normalizeBib } from './photo-orders.js';
+import { MILLISECONDS_PER_SECOND, MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units.js';
 
 const SECONDS_PER_HOUR = MINUTES_PER_HOUR * SECONDS_PER_MINUTE;
 

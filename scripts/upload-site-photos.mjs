@@ -13,7 +13,7 @@
  *   node scripts/upload-site-photos.mjs --apply         uploads to the media storage of the
  *                                                       environment (RUNKAY_STORAGE_PROVIDER, with
  *                                                       RUNKAY_STORAGE_DIR or the S3_* variables)
- *   --source <folder>   the pack (default .agents/tasks/web-redesign/reference/photos)
+ *   --source <folder>   the pack (default .agents/tasks/archive/web-redesign/reference/photos)
  *   --out <folder>      the dry run's folder (default runkay-web/public/photos-dev/site-photos)
  *
  * Production (the owner, with the beta's variables): see OWNER_TODO in the web redesign.

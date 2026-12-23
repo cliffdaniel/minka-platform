@@ -7,8 +7,9 @@
  *                                                VERCEL_ORG_ID and VERCEL_PROJECT_ID are set;
  *                                                otherwise the gh-pages fallback, as a dry run
  *   npm run storybook:deploy -- --target gh-pages --push
- *                                                replaces design-system/ on the gh-pages branch
- *                                                and pushes it (as jdanielarenasv)
+ *                                                replaces design-system/, architecture/, the
+ *                                                home page and the diagramas/ redirects on the
+ *                                                gh-pages branch and pushes it (as jdanielarenasv)
  *   --skip-build      publish the build already in runkay-web/storybook-static
  *   --remote <url>    the repository of the gh-pages branch (default: runkay-platform)
  *

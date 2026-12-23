@@ -5,8 +5,8 @@
  * requirements; until then the spot still belongs to whoever offers it. The payment does not change
  * hands: the money is settled outside Runkay.
  */
-import { normalizeEmail } from './claims';
-import { MILLISECONDS_PER_DAY } from './units';
+import { normalizeEmail } from './claims.js';
+import { MILLISECONDS_PER_DAY } from './units.js';
 
 export interface TransferPolicy {
     allowsTransfer: boolean;

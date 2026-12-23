@@ -1,6 +1,6 @@
 # @runkay/eslint-config
 
-The ESLint 9 flat config every Runkay repository shares (section 1c of the [web redesign](../../.agents/tasks/web-redesign/INSTRUCTIONS.md)). Every rule is an error, never a warning.
+The ESLint 9 flat config every Runkay repository shares (section 1c of the [web redesign](../../.agents/tasks/archive/web-redesign/INSTRUCTIONS.md)). Every rule is an error, never a warning.
 
 | Preset        | For                                                            | Adds to `base`                                                                                                     |
 | ------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |

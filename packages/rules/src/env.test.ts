@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { betaAccessCode, isBetaMode } from './beta';
-import { brandRootDomain } from './brand-hosts';
-import { ENV_PREFIX, readEnv } from './env';
-import { faceSearchSettings } from './face-search';
-import { companyFromEnv } from './legal';
-import { photoCommissionPercent } from './photo-orders';
-import { phoneCodeDailyLimit } from './usage-limits';
+import { betaAccessCode, isBetaMode } from './beta.js';
+import { brandRootDomain } from './brand-hosts.js';
+import { ENV_PREFIX, readEnv } from './env.js';
+import { faceSearchSettings } from './face-search.js';
+import { companyFromEnv } from './legal.js';
+import { photoCommissionPercent } from './photo-orders.js';
+import { phoneCodeDailyLimit } from './usage-limits.js';
 
 /** The prefix of the variables before December 2026, built so this file does not name it. */
 const PREVIOUS_PREFIX = `${['MIN', 'KA'].join('')}_`;

@@ -3,9 +3,9 @@
  * events per month, profile progress and recent activity. They work on minimal event and account shapes.
  */
 
-import type { DashboardPeriod } from './dashboard-periods';
-import { isCancelledEvent } from './events';
-import { LIMA_UTC_OFFSET_HOURS, MILLISECONDS_PER_DAY, PERCENT } from './units';
+import type { DashboardPeriod } from './dashboard-periods.js';
+import { isCancelledEvent } from './events.js';
+import { LIMA_UTC_OFFSET_HOURS, MILLISECONDS_PER_DAY, PERCENT } from './units.js';
 
 /** The minimum of an event that these calculations need. */
 export interface DashboardEvent {

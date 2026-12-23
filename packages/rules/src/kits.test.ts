@@ -11,8 +11,8 @@ import {
     parseBibsCsv,
     parseBibStart,
     planBibImport,
-} from './kits';
-import type { BibsCsvRow } from './kits';
+} from './kits.js';
+import type { BibsCsvRow } from './kits.js';
 
 describe('kits and bibs', () => {
     it('normalizes bibs like the photo search', () => {

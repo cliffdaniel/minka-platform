@@ -13,7 +13,7 @@ dist/
 docs/architecture/assets/*.svg
 
 # The redesign's reference pack is kept exactly as the owner approved it.
-.agents/tasks/web-redesign/reference/
+.agents/tasks/archive/web-redesign/reference/
 
 # Local state that Git ignores through global or per-clone excludes.
 .claude/settings.local.json

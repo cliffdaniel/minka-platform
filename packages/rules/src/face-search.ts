@@ -4,12 +4,12 @@
  * The values the owner did not decide can be configured with environment variables.
  */
 
-import { BRAND_NAME } from './beta';
-import { readEnv } from './env';
-import { eventEndsAt } from './events';
-import type { ManagedEvent } from './events';
-import { BYTES_PER_MEGABYTE } from './file-sizes';
-import { MILLISECONDS_PER_DAY } from './units';
+import { BRAND_NAME } from './beta.js';
+import { readEnv } from './env.js';
+import { eventEndsAt } from './events.js';
+import type { ManagedEvent } from './events.js';
+import { BYTES_PER_MEGABYTE } from './file-sizes.js';
+import { MILLISECONDS_PER_DAY } from './units.js';
 
 /**
  * Age of majority: a category for younger ages is for minors. Same value as `ADULT_AGE` in

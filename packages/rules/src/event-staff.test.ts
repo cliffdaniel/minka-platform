@@ -12,7 +12,7 @@ import {
     STAFF_KIT_SEARCH_LIMIT,
     staffAccessEndsAt,
     staffKitSearch,
-} from './event-staff';
+} from './event-staff.js';
 
 describe('event staff', () => {
     it('allows only the kit pickup permission', () => {

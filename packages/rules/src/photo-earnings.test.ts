@@ -10,7 +10,7 @@ import {
     photoOrderAmounts,
     solesAmount,
     subtractSoles,
-} from './index';
+} from './index.js';
 
 describe('photo earnings', () => {
     it('adds the nets of the ledger without rounding errors', () => {

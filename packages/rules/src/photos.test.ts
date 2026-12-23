@@ -14,7 +14,7 @@ import {
     readAlbumPrices,
     watermarkLabel,
     watermarkTextProblem,
-} from './photos';
+} from './photos.js';
 
 const bytes = (...values: number[]) => Uint8Array.from(values);
 const text = (value: string) => Array.from(value, (char) => char.charCodeAt(0));

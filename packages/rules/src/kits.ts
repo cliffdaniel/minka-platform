@@ -3,13 +3,13 @@
  * sees only the minimum data (name, modality, size and bib) and marks «kit entregado». Bibs are
  * assigned one by one or by numbering a whole modality in bulk.
  */
-import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv';
-import { normalizeBib } from './photo-orders';
+import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv.js';
+import { normalizeBib } from './photo-orders.js';
 import {
     RESULTS_CSV_MAX_BYTES,
     RESULTS_CSV_MAX_ROWS,
     RESULTS_DOCUMENT_MAX_LENGTH,
-} from './results';
+} from './results.js';
 
 /** The bib the organizer typed, in the same shape as the photo search by bib. */
 export const normalizeRegistrationBib = (value: string | null | undefined): string | null =>

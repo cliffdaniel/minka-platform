@@ -16,7 +16,7 @@ import {
     shortDayLabel,
     sumSoles,
     totalCapacity,
-} from './metrics';
+} from './metrics.js';
 
 describe('registration metrics', () => {
     it('counts pending and confirmed as registered, never cancelled', () => {

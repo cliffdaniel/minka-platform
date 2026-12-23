@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 /** The pack the owner approved on December 22, 2026, relative to the platform root. */
-export const DEFAULT_SOURCE_DIR = '.agents/tasks/web-redesign/reference/photos';
+export const DEFAULT_SOURCE_DIR = '.agents/tasks/archive/web-redesign/reference/photos';
 
 /** The description file inside the pack. */
 export const SOURCE_FILE = 'site-photos.json';

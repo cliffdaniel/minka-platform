@@ -5,11 +5,11 @@
  * the event alerts, with its own consent (`event-alerts`). Template names, variables and their order follow
  * docs/operations/whatsapp-templates.md exactly: Meta rejects a send whose variables differ.
  */
-import { isMinorOn } from './athletes';
-import { readEnv } from './env';
-import type { Env } from './env';
-import { limaDay } from './metrics';
-import { MILLISECONDS_PER_DAY, MILLISECONDS_PER_MINUTE } from './units';
+import { isMinorOn } from './athletes.js';
+import { readEnv } from './env.js';
+import type { Env } from './env.js';
+import { limaDay } from './metrics.js';
+import { MILLISECONDS_PER_DAY, MILLISECONDS_PER_MINUTE } from './units.js';
 
 /** The amount in a notice shows whole cents: two decimals. */
 const AMOUNT_DECIMALS = 2;

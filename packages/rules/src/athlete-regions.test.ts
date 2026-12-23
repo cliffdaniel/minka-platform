@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
-import { regionForCity } from './athlete-regions';
+import { regionForCity } from './athlete-regions.js';
 
 it('regionForCity recognizes the region of cities and places written by hand', () => {
     assert.equal(regionForCity('Arequipa'), 'Arequipa');

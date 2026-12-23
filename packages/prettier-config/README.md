@@ -1,6 +1,6 @@
 # @runkay/prettier-config
 
-The Prettier config every Runkay repository shares (section 1c of the [web redesign](../../.agents/tasks/web-redesign/INSTRUCTIONS.md)).
+The Prettier config every Runkay repository shares (section 1c of the [web redesign](../../.agents/tasks/archive/web-redesign/INSTRUCTIONS.md)).
 
 | Option           | Value      |
 | ---------------- | ---------- |

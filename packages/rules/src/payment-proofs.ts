@@ -6,10 +6,10 @@
  * organizer (or the photographer) always confirms it by comparing the security code with the
  * notification in their own Yape. The full text is not stored.
  */
-import { fromCents, toCents } from './metrics';
-import type { PaymentProofCheck } from './payment-proof-checks';
-import { parseYapeDate } from './payment-proof-dates';
-import { MILLISECONDS_PER_HOUR, MILLISECONDS_PER_MINUTE } from './units';
+import { fromCents, toCents } from './metrics.js';
+import type { PaymentProofCheck } from './payment-proof-checks.js';
+import { parseYapeDate } from './payment-proof-dates.js';
+import { MILLISECONDS_PER_HOUR, MILLISECONDS_PER_MINUTE } from './units.js';
 
 /** Decimals of an amount in soles: the céntimos. */
 const SOLES_DECIMALS = 2;

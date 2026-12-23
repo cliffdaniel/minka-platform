@@ -181,7 +181,7 @@ node scripts/upload-site-photos.mjs              # dry run: writes everything to
 node scripts/upload-site-photos.mjs --apply      # uploads to RUNKAY_STORAGE_PROVIDER (disk: RUNKAY_STORAGE_DIR; s3: S3_*), manifest last
 ```
 
-The script reads `.agents/tasks/web-redesign/reference/photos/site-photos.json` and refuses everything if a photo lacks its credit, license, alt text or focal point. It takes about three minutes (AVIF is slow) and can be run again: the same photos give the same file names.
+The script reads `.agents/tasks/archive/web-redesign/reference/photos/site-photos.json` and refuses everything if a photo lacks its credit, license, alt text or focal point. It takes about three minutes (AVIF is slow) and can be run again: the same photos give the same file names.
 
 **The web forwards the photos.** The browser uploads each photo to the web (`/dashboard/fotos/{id}/subir`), which streams it to the API with the session token. If there is a proxy in front (nginx, the hosting's load balancer), it must accept bodies of at least 26 MB on the web and on the API (in nginx, `client_max_body_size 30m;`).
 
@@ -565,7 +565,7 @@ The design system is runkay-web's Storybook (web redesign block A): `npm run bui
 | `gh-pages` (the default) | Otherwise, or with `--target gh-pages`; it only pushes when given `--push` | `https://jdanielarenasv.github.io/runkay-platform/design-system/` |
 
 - **Vercel:** it runs `npx --yes vercel deploy runkay-web/storybook-static --prod --yes`, a production deployment of the project that `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` name. The Vercel CLI is fetched by `npx`; it is not a dependency of the repository.
-- **gh-pages:** it clones only the `gh-pages` branch into a temporary folder, replaces its `design-system/` folder with the build, commits and, with `--push`, pushes as a normal fast-forward (`git push git@github.com:jdanielarenasv/runkay-platform.git gh-pages`, so the SSH key must greet `jdanielarenasv`). Everything else on the branch stays, and the branch is never deleted nor force-pushed: GitHub Pages serves it at the address above. Without `--push` it is a dry run that prints where the commit is.
+- **gh-pages:** it clones only the `gh-pages` branch into a temporary folder, replaces its `design-system/` folder with the build, `architecture/` with a copy of `docs/architecture/`, the Spanish home page (`index.html`) and the `diagramas/` redirects with the files in `scripts/storybook-deploy/gh-pages/`, commits and, with `--push`, pushes as a normal fast-forward (`git push git@github.com:jdanielarenasv/runkay-platform.git gh-pages`, so the SSH key must greet `jdanielarenasv`). Everything else on the branch stays, and the branch is never deleted nor force-pushed: GitHub Pages serves it at the address above. Without `--push` it is a dry run that prints where the commit is.
 - `--skip-build` publishes the build already in `runkay-web/storybook-static`; `--remote <url>` publishes the `gh-pages` branch of another repository.
 
 ### Setting up design.runkay.com (owner steps)
