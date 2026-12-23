@@ -19,6 +19,41 @@ import { LIMA_UTC_OFFSET_MS } from './units';
  */
 export const LEGAL_VERSION = '2026-12-20';
 
+/**
+ * What changed in each published version of the terms and the privacy policy, compared with the
+ * version before it, in the words «/aceptar-terminos» shows under «Te contamos qué cambió:». Every
+ * version is listed, oldest first; the first one has no points. A new `LEGAL_VERSION` adds its
+ * entry here (a test checks it). Only the terms and the privacy policy count: the selfie notice and
+ * the photo purchase terms have their own versions.
+ */
+export const legalChanges: Readonly<Record<string, readonly string[]>> = {
+    '2026-12-06': [],
+    '2026-12-16': [
+        'Tu perfil de deportista y tus datos de salud, solo si quieres darlos.',
+        'Inscribir a menores de edad a tu cargo o a otra persona adulta, y ceder tu cupo.',
+        'Cómo se confirman los pagos con Yape.',
+        'Los resultados públicos y tu pasaporte deportivo.',
+        'Las fotos que venden los fotógrafos, con sus propios términos de compra.',
+    ],
+    '2026-12-20': [`El producto ahora se llama ${BRAND_NAME}.`],
+};
+
+/**
+ * What changed since the version the account accepted, newest first. Empty when it never accepted
+ * (`null`), when it accepted the current one, or when its version is not in `legalChanges`: then
+ * nobody knows what it read, and the page asks without a list.
+ */
+export const legalChangesSince = (accepted: string | null | undefined): string[] => {
+    if (!accepted || !Object.hasOwn(legalChanges, accepted)) {
+        return [];
+    }
+
+    return Object.keys(legalChanges)
+        .filter((version) => version > accepted && version <= LEGAL_VERSION)
+        .sort((a, b) => b.localeCompare(a))
+        .flatMap((version) => legalChanges[version] ?? []);
+};
+
 /** Public pages of the legal texts. */
 export const legalPaths = {
     terms: '/terminos',

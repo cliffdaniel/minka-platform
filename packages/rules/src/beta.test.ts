@@ -83,7 +83,16 @@ test('the typed code keeps its case and drops spaces', () => {
 
 test('the copy names the brand from one place and never another organization', () => {
     assert.equal(BRAND_NAME, 'Runkay');
-    assert.equal(betaMessages.gateHeading, 'Beta privada');
+    assert.equal(betaMessages.gateHeading, 'Estamos probando Runkay');
+    assert.equal(betaMessages.gateBadge, 'Beta privada');
+
+    assert.equal(
+        betaMessages.gateHint,
+        'Ingresa el código de acceso que te compartimos para entrar a la versión de prueba.',
+    );
+
+    assert.equal(betaMessages.submit, 'Entrar a la beta');
+    assert.equal(betaMessages.noCode, '¿No tienes código? Pídeselo a quien te invitó.');
 
     assert.equal(
         betaMessages.gatePrompt,

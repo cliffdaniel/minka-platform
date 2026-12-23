@@ -34,7 +34,7 @@ const passBetaGate = async (page, label) => {
     }
 
     await page.getByLabel('Código de acceso').fill(code);
-    await page.getByRole('button', { name: 'Ingresar' }).click();
+    await page.getByRole('button', { name: 'Entrar a la beta' }).click();
     await page.waitForURL((url) => !url.pathname.startsWith('/beta'));
 };
 
@@ -46,7 +46,8 @@ const signIn = async (page) => {
         return;
     }
 
-    await page.goto(`${web}/login`);
+    // The email form: with phone sign-in on, `/login` opens on «Celular».
+    await page.goto(`${web}/login?correo=1`);
     await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
 
     await page
@@ -57,7 +58,9 @@ const signIn = async (page) => {
     await page.waitForURL((url) => !url.pathname.startsWith('/login'));
     await page.waitForLoadState('networkidle');
 
-    if (await page.getByRole('heading', { name: 'Términos y privacidad', level: 1 }).count()) {
+    const terms = /^(Actualizamos nuestros términos|Acepta los términos para empezar)$/;
+
+    if (await page.getByRole('heading', { name: terms, level: 1 }).count()) {
         throw new Error('The screenshot account has to accept the terms itself first.');
     }
 };
