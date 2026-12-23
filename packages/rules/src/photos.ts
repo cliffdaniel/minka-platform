@@ -213,13 +213,19 @@ export const WATERMARK_TEXT_MAX_LENGTH = 80;
 /**
  * The watermark of an album's previews and thumbnails (beta-launch, block E). The album's own text
  * when it has one; otherwise «{organizer} · Foto: {photographer}», with the commercial names.
- * Originals never carry it.
+ * Originals never carry it. Empty when the photos already carry the photographer's own mark
+ * (`ownWatermark`): then nothing is drawn on top.
  */
 export const watermarkLabel = (album: {
+    ownWatermark?: boolean;
     watermarkText?: string | null;
     organizerName?: string | null;
     photographerName: string;
 }): string => {
+    if (album.ownWatermark) {
+        return '';
+    }
+
     const custom = album.watermarkText?.replaceAll(/\s+/g, ' ').trim();
 
     if (custom) {
@@ -232,6 +238,10 @@ export const watermarkLabel = (album: {
 
     return [organizer, credit].filter(Boolean).join(' · ') || BRAND_NAME;
 };
+
+/** Shown next to «Mis fotos ya tienen marca»: what the buyer gets. */
+export const OWN_WATERMARK_HINT =
+    'No dibujamos nada encima: se ve tu marca. Quien compra recibe el archivo tal como lo subiste, con tu marca incluida.';
 
 /** A problem with the album's watermark text, or `null` (empty means «use the default»). */
 export const watermarkTextProblem = (text: string | null | undefined): string | null => {
