@@ -35,6 +35,32 @@ services:
           # sign-in from RUNKAY_SITE_URL, so only https://runkay.com is allowed.
           - key: RUNKAY_OAUTH_REDIRECT_ORIGINS
             sync: false
+          # Social sign-in. A provider is on only when all its keys have a value in .env.beta;
+          # scripts/beta/api-env.py passes to the server only the keys listed in this file.
+          - key: GOOGLE_CLIENT_ID
+            sync: false
+          - key: GOOGLE_CLIENT_SECRET
+            sync: false
+          - key: FACEBOOK_APP_ID
+            sync: false
+          - key: FACEBOOK_APP_SECRET
+            sync: false
+          - key: APPLE_CLIENT_ID
+            sync: false
+          - key: APPLE_TEAM_ID
+            sync: false
+          - key: APPLE_KEY_ID
+            sync: false
+          - key: APPLE_PRIVATE_KEY
+            sync: false
+          - key: STRAVA_CLIENT_ID
+            sync: false
+          - key: STRAVA_CLIENT_SECRET
+            sync: false
+          - key: GARMIN_CLIENT_ID
+            sync: false
+          - key: GARMIN_CLIENT_SECRET
+            sync: false
           - key: RUNKAY_PROXY_KEY
             sync: false
           - key: RUNKAY_DOWNLOAD_SECRET
