@@ -109,7 +109,7 @@ if (publicBeta) {
     await check('the gate page shows the Runkay prompt only', async () => {
         const html = await (await get(`${web}/beta`, { headers: { accept: 'text/html' } })).text();
 
-        expect(html.includes('Ingresa el código que te compartimos'), 'prompt missing');
+        expect(html.includes('Estamos probando Runkay'), 'prompt missing');
         expect(!/Per[uú] Trail/i.test(html), 'mentions another organization');
     });
 }
