@@ -89,8 +89,7 @@ export const betaMessages = {
     /** The lime badge above the heading. */
     gateBadge: 'Beta privada',
     gatePrompt: `Beta privada de ${BRAND_NAME}. Ingresa el código que te compartimos.`,
-    gateHint:
-        'Ingresa el código de acceso que te compartimos para entrar a la versión de prueba.',
+    gateHint: 'Ingresa el código de acceso que te compartimos para entrar a la versión de prueba.',
     codeLabel: 'Código de acceso',
     submit: 'Entrar a la beta',
     /** The small line under the button. */
