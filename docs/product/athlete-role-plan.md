@@ -72,7 +72,7 @@ Actual count of the identifier (excluding proper names and Docker stages): **11 
 - `FEATURES.md` (roles table and «`runner` role»).
 - `docs/operations/dev-users.md`.
 - `docs/architecture/database.html` (values of `users.role`).
-- `docs/design-system/inventario.md`, `index.html`, `patrones.html` and `preview.js`.
+- `docs/design-system/inventario.md`, `index.html`, `patrones.html` and `preview.js` (since retired: the design system now lives in runkay-web's Storybook).
 - `docs/handoff.md` and `docs/project-status.md`.
 
 ## 3. Migration
