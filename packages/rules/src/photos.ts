@@ -18,6 +18,22 @@ const CENTS_ROUNDING_TOLERANCE = 1e-6;
 /** Maximum size of a photo: 25 MB. */
 export const PHOTO_MAX_BYTES = PHOTO_MAX_MEGABYTES * BYTES_PER_MEGABYTE;
 
+/** Biggest piece of a photo sent in one request, in megabytes. */
+const PHOTO_PART_MEGABYTES = 4;
+
+/**
+ * A photo over this size is uploaded in parts of this size: the web's hosting (Vercel) refuses
+ * request bodies over 4.5 MB before they reach the web.
+ */
+export const PHOTO_PART_BYTES = PHOTO_PART_MEGABYTES * BYTES_PER_MEGABYTE;
+
+/** Most parts a photo of the maximum size needs. */
+export const PHOTO_MAX_PARTS = Math.ceil(PHOTO_MAX_BYTES / PHOTO_PART_BYTES);
+
+/** In how many requests a photo of this size is uploaded. */
+export const photoPartCount = (size: number): number =>
+    Math.max(1, Math.ceil(size / PHOTO_PART_BYTES));
+
 /** How many photos can be picked in one upload batch. */
 export const PHOTO_BATCH_LIMIT = 2000;
 

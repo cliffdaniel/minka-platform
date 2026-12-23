@@ -8,9 +8,12 @@ import {
     isAlbumPublic,
     PHOTO_BATCH_LIMIT,
     PHOTO_MAX_BYTES,
+    PHOTO_MAX_PARTS,
+    PHOTO_PART_BYTES,
     photoBatchProblem,
     photoFileProblem,
     photoFormatOf,
+    photoPartCount,
     readAlbumPrices,
     watermarkLabel,
     watermarkTextProblem,
@@ -43,6 +46,14 @@ describe('photo files', () => {
         assert.equal(photoFileProblem({ type: 'image/heic', size: 1000 }), 'format');
         assert.equal(photoFileProblem({ type: 'image/png', size: PHOTO_MAX_BYTES + 1 }), 'size');
         assert.equal(photoFileProblem({ type: 'image/png', size: 0 }), 'empty');
+    });
+
+    it('splits a photo in parts of at most 4 MB', () => {
+        assert.equal(photoPartCount(1000), 1);
+        assert.equal(photoPartCount(PHOTO_PART_BYTES), 1);
+        assert.equal(photoPartCount(PHOTO_PART_BYTES + 1), 2);
+        assert.equal(photoPartCount(PHOTO_MAX_BYTES), PHOTO_MAX_PARTS);
+        assert.equal(PHOTO_MAX_PARTS, 7);
     });
 
     it('limits a batch to 2000 photos', () => {
