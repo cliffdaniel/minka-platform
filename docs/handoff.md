@@ -1,6 +1,17 @@
 # Handoff between agents
 
-Last update: 2026-12-23, Claude Code (uploads over 4 MB published from the cloud).
+Last update: 2026-12-23, Claude Code (academies: directory, page and first visit).
+
+## Academies: directory, page and first visit (2026-12-23)
+
+Owner's request, branch `feat/academies` in the platform, web and backend. **Not merged or published yet;** the submodule references are updated after both merges.
+
+- **API (new, read only):** `GET /api/academies`, `GET /api/academies/{slug}` and `GET /api/academies/{slug}/{cover|coach}`; one additive migration, `CreateAcademies1795640000000`. **Publish the API first:** without it the web's `/academias` shows its notice.
+- **Web:** `/academias`, `/academias/[slug]` and `/academias/[slug]/agendar`, with «Academias» in the menu and footer. The header's links are smaller from 1024 to 1279 px, so six entries fit on one line.
+- **First visit:** it only writes a message for WhatsApp or Instagram. Nothing personal is stored, so there is no new privacy text.
+- **Data:** nothing is seeded. `npm run academies:import` loads `imports/academies/academies.json` (outside Git); see its README. An academy is `hidden` unless the file says `active`.
+- **Waiting for the owner:** the academies' written permission for the photos (the import leaves out a photo without it), their WhatsApp numbers, and their real schedules and plans. The preview used sample schedules and prices: **never load those as real.**
+- **Not built:** the coach's panel (students, attendance, monthly payments) and the sign-up of academies.
 
 ## Published: uploads over 4 MB in parts (2026-12-23)
 
