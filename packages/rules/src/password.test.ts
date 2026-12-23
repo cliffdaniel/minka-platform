@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it, test } from 'node:test';
 
-import { PASSWORD_MAX_BYTES, passwordProblem, passwordStrength } from './password';
+import { PASSWORD_MAX_BYTES, passwordProblem, passwordStrength } from './password.js';
 
 describe('password rule', () => {
     it('asks for at least 12 characters, counted as characters and not UTF-16 units', () => {

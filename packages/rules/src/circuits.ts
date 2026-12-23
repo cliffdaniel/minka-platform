@@ -4,7 +4,7 @@
  * standings groups; only official results count, and the standings are computed from them on every
  * read, so late official results recompute them without deleting anything.
  */
-import { BRAND_NAME } from './beta';
+import { BRAND_NAME } from './beta.js';
 
 /** Default points for each of the first ten places. */
 const DEFAULT_POINTS_BY_PLACE = {

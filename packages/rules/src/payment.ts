@@ -3,7 +3,7 @@
  * online. All of them are optional. The API (validation and normalization) and the web and mobile
  * forms use them.
  */
-import { contactErrorMessages, normalizeWhatsapp } from './contact';
+import { contactErrorMessages, normalizeWhatsapp } from './contact.js';
 
 export type PaymentField = 'yape' | 'yapeHolder' | 'paymentNote';
 

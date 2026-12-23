@@ -8,7 +8,7 @@ import {
     complaintReplyDueAt,
     complaintStatus,
     complaintStatusLabels,
-} from './complaint-replies';
+} from './complaint-replies.js';
 
 describe('complaintReplyDueAt', () => {
     it('gives the end of the 15th business day after the filing day, in Lima', () => {

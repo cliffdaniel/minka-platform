@@ -4,9 +4,9 @@
  * the organizer. A draft is an order still `pending_payment` with a stored screenshot: the
  * organizer does not see it, and the one-step upload of older clients keeps working.
  */
-import type { PaymentProofCheck } from './payment-proof-checks';
-import type { PaymentProofReason } from './payment-proofs';
-import type { RegistrationOrderStatus } from './registration-orders';
+import type { PaymentProofCheck } from './payment-proof-checks.js';
+import type { PaymentProofReason } from './payment-proofs.js';
+import type { RegistrationOrderStatus } from './registration-orders.js';
 
 /**
  * Whether the order holds a draft screenshot: uploaded and read, not sent to the organizer yet.

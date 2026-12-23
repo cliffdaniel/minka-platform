@@ -1,5 +1,5 @@
-import { limaDate } from './athlete-fields';
-import { BRAND_NAME } from './beta';
+import { limaDate } from './athlete-fields.js';
+import { BRAND_NAME } from './beta.js';
 
 /**
  * Athlete profile (ROL-01) and dependents (ROL-02, DEC-06): who they are, what they practice, their

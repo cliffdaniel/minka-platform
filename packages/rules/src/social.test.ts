@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { isSocialProvider, socialProviderName, socialProviders } from './social';
+import { isSocialProvider, socialProviderName, socialProviders } from './social.js';
 
 describe('social sign-in providers', () => {
     it('recognizes only the five supported providers', () => {

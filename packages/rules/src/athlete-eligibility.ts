@@ -2,9 +2,9 @@
  * Who can take part in each modality: age and sex on the day of the event, read from the
  * modality's limits and its category names. Part of the athlete rules (see `athletes`).
  */
-import { ADULT_AGE, ageOn, isSex } from './athletes';
-import type { Sex } from './athletes';
-import { categoryLooksMinor } from './face-search';
+import { ADULT_AGE, ageOn, isSex } from './athletes.js';
+import type { Sex } from './athletes.js';
+import { categoryLooksMinor } from './face-search.js';
 
 /** The oldest age an organizer can write as a modality limit. */
 const MODALITY_MAX_AGE = 99;

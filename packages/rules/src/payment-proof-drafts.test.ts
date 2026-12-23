@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { isDraftPaymentProof, payerProofReading } from './payment-proof-drafts';
-import type { StoredProofReading } from './payment-proof-drafts';
+import { isDraftPaymentProof, payerProofReading } from './payment-proof-drafts.js';
+import type { StoredProofReading } from './payment-proof-drafts.js';
 
 const stored = (overrides: Partial<StoredProofReading<string>>): StoredProofReading<string> => ({
     check: 'match',

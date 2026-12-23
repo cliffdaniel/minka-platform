@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv';
+import { csvHeaderKey, csvSeparator, keysByWord, splitCsvLine } from './csv.js';
 
 describe('csv', () => {
     it('maps each word to its English key, and nothing else', () => {

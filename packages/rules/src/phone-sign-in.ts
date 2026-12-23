@@ -3,10 +3,10 @@
  * sends and checks the codes) and in the web and mobile forms (which validate before sending and
  * show the messages). The number is a Peruvian mobile, like the organizer's WhatsApp.
  */
-import { BRAND_NAME } from './beta';
-import { normalizeWhatsapp } from './contact';
-import type { LegalAcceptanceContext } from './legal';
-import { MILLISECONDS_PER_HOUR, MILLISECONDS_PER_SECOND, SECONDS_PER_MINUTE } from './units';
+import { BRAND_NAME } from './beta.js';
+import { normalizeWhatsapp } from './contact.js';
+import type { LegalAcceptanceContext } from './legal.js';
+import { MILLISECONDS_PER_HOUR, MILLISECONDS_PER_SECOND, SECONDS_PER_MINUTE } from './units.js';
 
 /** Digits of the seconds in a countdown («0:05»). */
 const COUNTDOWN_SECONDS_DIGITS = 2;

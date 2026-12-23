@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { checkParticipant, normalizeDocument, normalizePhone } from './participants';
+import { checkParticipant, normalizeDocument, normalizePhone } from './participants.js';
 import {
     externalRegistrationMessage,
     formatSoles,
@@ -12,7 +12,7 @@ import {
     registrationClosedReason,
     spotsLeft,
     summarizeRegistrations,
-} from './registrations';
+} from './registrations.js';
 
 const now = Date.parse('2027-03-01T12:00:00Z');
 const event = { status: 'published', date: '2027-04-01T12:00:00Z' };

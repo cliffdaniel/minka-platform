@@ -2,8 +2,8 @@
  * Circuit standings (kits-circuits-mobile, block B): the places within a stage group and the
  * standings of a group, computed from the official results on every read.
  */
-import { circuitPoints, circuitPointsTable } from './circuits';
-import type { CircuitRules } from './circuits';
+import { circuitPoints, circuitPointsTable } from './circuits.js';
+import type { CircuitRules } from './circuits.js';
 
 /** Sorts last: a missing position or a person without a place in the final. */
 const NO_POSITION = Number.MAX_SAFE_INTEGER;

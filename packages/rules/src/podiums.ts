@@ -4,7 +4,7 @@
  * the top 3 of each category. Ties: the same time is the same position, unless the official
  * positions tell the two apart.
  */
-import type { ResultSex } from './results';
+import type { ResultSex } from './results.js';
 
 /** Places on a podium. With ties there can be more people than places (two 1sts and a 3rd). */
 export const PODIUM_PLACES = 3;

@@ -8,7 +8,7 @@ import {
     formatPace,
     modalityDistanceKm,
     paceSecondsPerKm,
-} from './distances';
+} from './distances.js';
 
 const MINUTE_MS = 60_000;
 

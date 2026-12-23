@@ -6,7 +6,7 @@ import {
     modalityAgeLabel,
     modalityAgeProblem,
     modalityEligibility,
-} from './athlete-eligibility';
+} from './athlete-eligibility.js';
 
 describe('modality eligibility', () => {
     const eventDate = '2027-01-10T12:00:00Z';

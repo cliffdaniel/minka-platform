@@ -12,7 +12,7 @@ import {
     registrationNeedsDocument,
     signerInitials,
     signerRoleFor,
-} from './document-signing';
+} from './document-signing.js';
 
 describe('document signing', () => {
     it('asks adults, guardians of minors or both, as the organizer chose', () => {

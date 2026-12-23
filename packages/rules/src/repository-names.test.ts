@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
-import { spanishNameProblems } from './repository-names';
+import { spanishNameProblems } from './repository-names.js';
 
 /**
  * The word list `@runkay/eslint-config` checks the names in the code with (its

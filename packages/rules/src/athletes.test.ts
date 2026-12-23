@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { checkHealth } from './athlete-health';
-import { checkAthleteProfile } from './athlete-profile-check';
+import { checkHealth } from './athlete-health.js';
+import { checkAthleteProfile } from './athlete-profile-check.js';
 import {
     listRequirements,
     missingForRegistration,
     profileCompletion,
     publicParticipantName,
-} from './athlete-requirements';
-import { formatDuration, parseDuration } from './athlete-sport';
-import { ageOn, isMinorOn } from './athletes';
+} from './athlete-requirements.js';
+import { formatDuration, parseDuration } from './athlete-sport.js';
+import { ageOn, isMinorOn } from './athletes.js';
 
 const now = Date.parse('2026-12-15T15:00:00Z');
 

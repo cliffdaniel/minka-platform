@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { listMissing, missingProfileParts } from './profile';
+import { listMissing, missingProfileParts } from './profile.js';
 
 describe('incomplete profile', () => {
     it('lists what the profile still needs', () => {

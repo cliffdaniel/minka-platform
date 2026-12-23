@@ -7,7 +7,7 @@ import {
     parseYapeProof,
     paymentProofReasonLabels,
     recipientMatches,
-} from './payment-proofs';
+} from './payment-proofs.js';
 
 // Texts like the ones the OCR reads from the «¡Yapeaste!» screen. They are made up: never real
 // screenshots.

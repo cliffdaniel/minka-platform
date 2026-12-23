@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { canDuplicateEvent, duplicateEventValues, eventFormValues } from './events';
+import { canDuplicateEvent, duplicateEventValues, eventFormValues } from './events.js';
 
 const owner = { id: 'org-1', role: 'organizer' };
 const otherOrganizer = { id: 'org-2', role: 'organizer' };

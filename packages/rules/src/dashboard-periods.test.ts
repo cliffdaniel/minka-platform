@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { isDashboardPeriod, isLegacyDashboardPeriod, parsePeriod } from './dashboard-periods';
+import { isDashboardPeriod, isLegacyDashboardPeriod, parsePeriod } from './dashboard-periods.js';
 
 describe('dashboard periods', () => {
     it('reads the period, defaulting to the next 30 days', () => {

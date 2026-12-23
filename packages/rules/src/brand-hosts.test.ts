@@ -7,8 +7,8 @@ import {
     brandRootDomain,
     brandRootDomainProblem,
     hostNameOf,
-} from './brand-hosts';
-import { RESERVED_BRAND_SLUGS } from './brands';
+} from './brand-hosts.js';
+import { RESERVED_BRAND_SLUGS } from './brands.js';
 
 const env = (value?: string) => ({ [BRAND_ROOT_DOMAIN_ENV]: value });
 

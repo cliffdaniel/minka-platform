@@ -6,13 +6,13 @@
  * Off by default; turning it on needs the consent below and a phone on the profile. Minors never
  * receive anything. The API and the web check the settings with `checkEventAlertSettings`.
  */
-import { isPeruRegion, regionForCity } from './athlete-regions';
-import type { PeruRegion } from './athlete-regions';
-import { readEnv } from './env';
-import type { Env } from './env';
-import type { FieldErrors, FormCheck } from './form-check';
-import { whatsappNoticeBlock } from './whatsapp-notices';
-import type { WhatsAppNoticeBlock, WhatsAppNoticeRecipient } from './whatsapp-notices';
+import { isPeruRegion, regionForCity } from './athlete-regions.js';
+import type { PeruRegion } from './athlete-regions.js';
+import { readEnv } from './env.js';
+import type { Env } from './env.js';
+import type { FieldErrors, FormCheck } from './form-check.js';
+import { whatsappNoticeBlock } from './whatsapp-notices.js';
+import type { WhatsAppNoticeBlock, WhatsAppNoticeRecipient } from './whatsapp-notices.js';
 
 /** Version of the event alerts consent. Raise it when `EVENT_ALERT_CONSENT_TEXT` changes. */
 export const EVENT_ALERT_CONSENT_VERSION = '2026-12-22';

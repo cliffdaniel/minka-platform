@@ -3,8 +3,8 @@
  * sponsors by tier, with a logo and an optional `https` link. Clicks on those links are counted per
  * sponsor and day only (no IP, no account).
  */
-import { BYTES_PER_KILOBYTE } from './file-sizes';
-import { normalizeText } from './search';
+import { BYTES_PER_KILOBYTE } from './file-sizes.js';
+import { normalizeText } from './search.js';
 
 /** An event can list at most this many sponsors. */
 export const SPONSOR_MAX_PER_EVENT = 30;

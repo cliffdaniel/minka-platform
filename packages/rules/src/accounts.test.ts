@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { accountState } from './accounts';
+import { accountState } from './accounts.js';
 
 const now = Date.parse('2027-03-01T12:00:00Z');
 

@@ -8,7 +8,7 @@
  * not modeled: they are not skipped, so the due date can only come earlier than the legal one,
  * never later.
  */
-import { DAYS_PER_WEEK, LIMA_UTC_OFFSET_MS, MILLISECONDS_PER_DAY } from './units';
+import { DAYS_PER_WEEK, LIMA_UTC_OFFSET_MS, MILLISECONDS_PER_DAY } from './units.js';
 
 /** Business days the provider has to answer a sheet (Indecopi). */
 export const COMPLAINT_REPLY_BUSINESS_DAYS = 15;

@@ -2,7 +2,7 @@
  * Text and date helpers the athlete rules share (profile, sport history, health, public names and
  * the passport). Internal to the rules: not part of the package's API.
  */
-import { LIMA_UTC_OFFSET_MS } from './units';
+import { LIMA_UTC_OFFSET_MS } from './units.js';
 
 /** `AAAA-MM-DD`: the date part of an ISO timestamp. */
 export const ISO_DATE_LENGTH = 10;

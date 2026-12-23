@@ -2,8 +2,8 @@
  * Circuit matching (kits-circuits-mobile, block B): which standings group a stage's modality and
  * category feed, and which document recognises the same runner across stages.
  */
-import { modalityDistanceKm } from './distances';
-import { normalizeText } from './search';
+import { modalityDistanceKm } from './distances.js';
+import { normalizeText } from './search.js';
 
 /** Scores of a group suggestion: the same text beats the same distance, which beats one name inside the other. */
 const SAME_TEXT_SCORE = 3;

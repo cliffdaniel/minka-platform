@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { phoneSignInMessages } from './phone-sign-in';
+import { phoneSignInMessages } from './phone-sign-in.js';
 import {
     costLabel,
     DEFAULT_FACE_IMAGE_COST_USD,
@@ -22,7 +22,7 @@ import {
     unitCostProblem,
     usageDay,
     usageMonth,
-} from './usage-limits';
+} from './usage-limits.js';
 
 describe('phone code daily limit', () => {
     it('allows 300 codes a day for all of Runkay unless the environment says otherwise', () => {

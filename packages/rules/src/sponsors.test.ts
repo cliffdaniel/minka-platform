@@ -19,8 +19,8 @@ import {
     sponsorTierLabels,
     sponsorUrlProblem,
     uniqueSponsors,
-} from './sponsors';
-import type { SponsorTier } from './sponsors';
+} from './sponsors.js';
+import type { SponsorTier } from './sponsors.js';
 
 const sponsor = (name: string, tier: SponsorTier, position: number) => ({ name, tier, position });
 

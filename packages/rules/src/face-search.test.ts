@@ -17,7 +17,7 @@ import {
     faceSearchStatus,
     isAdultFace,
     modalitiesIncludeMinors,
-} from './index';
+} from './index.js';
 
 describe('face search settings', () => {
     it('uses the defaults and reads valid values from the environment', () => {

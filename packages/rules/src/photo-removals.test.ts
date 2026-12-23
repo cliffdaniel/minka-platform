@@ -8,7 +8,7 @@ import {
     photoRemovalMessages,
     photoRemovalStatusLabels,
     photoRemovalStatusLabelsFor,
-} from './photo-removals';
+} from './photo-removals.js';
 
 describe('photoRemovalCode', () => {
     it('takes the first six hex characters of the id, without dashes, in upper case', () => {

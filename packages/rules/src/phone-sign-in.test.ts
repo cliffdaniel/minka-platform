@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { normalizeWhatsapp } from './contact';
+import { normalizeWhatsapp } from './contact.js';
 import {
     DEFAULT_PHONE_CODE_CHANNEL,
     formatCountdown,
@@ -22,7 +22,7 @@ import {
     phoneSignInMessages,
     resendWaitSeconds,
     wrongPhoneCodeMessage,
-} from './phone-sign-in';
+} from './phone-sign-in.js';
 
 const now = new Date('2026-12-16T15:00:00Z');
 const secondsAgo = (seconds: number) => new Date(now.getTime() - seconds * 1000);

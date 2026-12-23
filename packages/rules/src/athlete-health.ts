@@ -2,8 +2,8 @@
  * Health data of an athlete: optional and sensitive, saved apart and only with its own consent.
  * Part of the athlete rules (see `athletes`).
  */
-import { clean } from './athlete-fields';
-import type { FormCheck } from './form-check';
+import { clean } from './athlete-fields.js';
+import type { FormCheck } from './form-check.js';
 
 export const BLOOD_TYPES = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'] as const;
 

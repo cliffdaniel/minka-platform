@@ -2,8 +2,8 @@
  * What a profile still lacks to register that person and how complete it is, and how a person's
  * name shows in public lists. Part of the athlete rules (see `athletes`).
  */
-import { clean } from './athlete-fields';
-import { PERCENT } from './units';
+import { clean } from './athlete-fields.js';
+import { PERCENT } from './units.js';
 
 /** The country of residence a profile has unless it says another one. */
 const DEFAULT_COUNTRY = 'PE';

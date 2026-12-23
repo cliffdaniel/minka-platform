@@ -3,7 +3,7 @@
  * show or hide «Editar» and «Cancelar»), and how the edit form is filled.
  */
 
-import { LIMA_UTC_OFFSET_MS, MILLISECONDS_PER_DAY } from './units';
+import { LIMA_UTC_OFFSET_MS, MILLISECONDS_PER_DAY } from './units.js';
 
 /**
  * Why an event cannot be changed. `published` and `draft` say it is already in the requested

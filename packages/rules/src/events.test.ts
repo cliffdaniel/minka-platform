@@ -7,8 +7,8 @@ import {
     eventStage,
     isCancelledEvent,
     refuseEventChange,
-} from './events';
-import type { ManagedEvent } from './events';
+} from './events.js';
+import type { ManagedEvent } from './events.js';
 
 const now = Date.parse('2027-03-01T12:00:00Z');
 const owner = { id: 'org-1', role: 'organizer' };

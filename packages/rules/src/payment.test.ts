@@ -6,7 +6,7 @@ import {
     PAYMENT_NOTE_MAX_LENGTH,
     paymentErrorMessages,
     paymentFieldError,
-} from './payment';
+} from './payment.js';
 
 describe('payment details', () => {
     it('takes the Yape number with the same rule as WhatsApp', () => {
