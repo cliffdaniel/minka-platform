@@ -181,7 +181,7 @@ node scripts/upload-site-photos.mjs              # dry run: writes everything to
 node scripts/upload-site-photos.mjs --apply      # uploads to RUNKAY_STORAGE_PROVIDER (disk: RUNKAY_STORAGE_DIR; s3: S3_*), manifest last
 ```
 
-The script reads `.agents/tasks/web-redesign/reference/photos/site-photos.json` and refuses everything if a photo lacks its credit, license, alt text or focal point. It takes about three minutes (AVIF is slow) and can be run again: the same photos give the same file names.
+The script reads `.agents/tasks/archive/web-redesign/reference/photos/site-photos.json` and refuses everything if a photo lacks its credit, license, alt text or focal point. It takes about three minutes (AVIF is slow) and can be run again: the same photos give the same file names.
 
 **The web forwards the photos.** The browser uploads each photo to the web (`/dashboard/fotos/{id}/subir`), which streams it to the API with the session token. If there is a proxy in front (nginx, the hosting's load balancer), it must accept bodies of at least 26 MB on the web and on the API (in nginx, `client_max_body_size 30m;`).
 

@@ -69,7 +69,7 @@
         "//#test:platform": {
             "inputs": [
                 "scripts/**",
-                ".agents/tasks/web-redesign/reference/photos/**",
+                ".agents/tasks/archive/web-redesign/reference/photos/**",
                 "package.json"
             ],
             "outputs": []

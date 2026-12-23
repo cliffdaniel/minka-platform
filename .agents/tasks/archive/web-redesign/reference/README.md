@@ -1,6 +1,6 @@
 # Runkay web redesign · reference pack
 
-Owner-approved reference for `.agents/tasks/web-redesign/INSTRUCTIONS.md` (December 22, 2026).
+Owner-approved reference for `.agents/tasks/archive/web-redesign/INSTRUCTIONS.md` (December 22, 2026).
 
 - `screens/` — 84 approved screens, one per route, in six sections. They show layout, hierarchy and copy.
 - `mockups/` — the HTML/CSS the screens were rendered from. Open any `.html` in a browser to read exact sizes, colors and spacing (`site.css`, `dash.css`).

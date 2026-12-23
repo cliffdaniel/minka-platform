@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 /**
  * Every relative link in a Markdown file of the platform repository points to a file or folder that
  * exists, and every `#anchor` into a Markdown file names one of its headings (section 1f of
- * .agents/tasks/web-redesign/INSTRUCTIONS.md: moved and translated documents keep working links).
+ * .agents/tasks/archive/web-redesign/INSTRUCTIONS.md: moved and translated documents keep working links).
  * Web addresses and mail links are not checked.
  */
 const ROOT = join(__dirname, '..', '..', '..');
