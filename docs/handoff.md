@@ -1,6 +1,15 @@
 # Handoff between agents
 
-Last update: 2026-12-23, Claude Code (own-watermark albums published from the cloud).
+Last update: 2026-12-23, Claude Code (uploads over 4 MB published from the cloud).
+
+## Published: uploads over 4 MB in parts (2026-12-23)
+
+**On runkay.com since December 23 (afternoon, Lima):** [runkay-backend#72](https://github.com/jdanielarenasv/runkay-backend/pull/72) (merge `dbb5fbbe`), [runkay-web#103](https://github.com/jdanielarenasv/runkay-web/pull/103) (merge `8480240b`) and [runkay-web#104](https://github.com/jdanielarenasv/runkay-web/pull/104) (merge `7143fa93`), platform `97b28dd` for the API.
+
+- **Result:** API release `13f393f` is `live`, no migration, `smoke.mjs --public` 7 of 7. A 4 MB part reaches the web (401 without a session) where a 5 MB body still gets Vercel's 413. **Not checked:** a whole upload over 4.5 MB from a signed-in account on runkay.com; it was checked in a real browser against a local API.
+- **Photos on another site:** two finished events without albums link to their photographer's album (`EventAfterRace/photos-elsewhere.ts` in the web). An album of their own replaces the link by itself.
+- **To go back:** web, promote `dpl_5ecjPgFLBoRcwNEaoMrnmypTGJ5k` (without the links) or `dpl_5Kg1D8qWR2AGxBP4AgsZR98fwYFf` (before the parts); API, image `runkay-beta-api:before-13f393f` or revert the last commit of `runkay-releases`. Go back on the web first: it needs the new API for files over 4 MB.
+- **Backup:** `/opt/runkay/backups/runkay-db-20261223T201700Z.dump` on the server.
 
 ## Published: albums with the photographer's own mark (2026-12-23)
 
