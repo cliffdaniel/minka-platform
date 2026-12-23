@@ -26,7 +26,8 @@
             "$description": "DateBadge, always the same size."
         },
         "sidebar-width": {
-            "$value": "232px"
+            "$value": "264px",
+            "$description": "The dashboard sidebar from 1024 px, as in the reference (dash.css): wide enough that «Libro de reclamaciones» with its badge wraps between words, never inside one."
         },
         "rail-width": {
             "$value": "72px"
