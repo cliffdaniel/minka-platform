@@ -1,6 +1,15 @@
 # Handoff between agents
 
-Last update: 2026-12-22, Claude Code (web redesign, lane I phase 2: athlete panel).
+Last update: 2026-12-23, Claude Code (photographer demo).
+
+## Photographer demo and notices by bib (2026-12-23)
+
+**A photographer sees which registered athletes appear in an album and tells each one by WhatsApp** (branch `feat/photographer-demo` in the platform, backend and web; not pushed). How to show it: [demos/photographer-demo.md](demos/photographer-demo.md).
+
+- **Rules:** notice kind `photos_matched`; `watermarkLabel` returns an empty text with `ownWatermark`.
+- **Backend:** `photo_albums.ownWatermark` and `matchNotices` (migration `AddAlbumMatchNotices1795640000000`), `GET /api/albums/:id/matches` and `POST /api/albums/:id/match-notices` (owner only; bibs, never names or phones). The bulk confirmation leaves bibs nobody registered as suggested.
+- **Web:** `product/photos/AlbumNoticePanel` in the album page. Photos with their own mark are shown whole, with nothing on top. In «Mis fotos» the phone grid has two columns (the price was cut with three) and the package shows only when it saves money.
+- **Open items:** submit the template to Meta (section 8 of [whatsapp-templates.md](operations/whatsapp-templates.md)); album cards still crop their cover photo; the web redesign has to keep `AlbumNoticePanel` when it rebuilds the album page.
 
 ## Web redesign, lane I phase 2: the athlete panel (2026-12-22)
 

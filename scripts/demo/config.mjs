@@ -12,6 +12,8 @@ const args = new Set(process.argv.slice(2));
 
 export const reset = args.has('--reset');
 export const prod = args.has('--prod');
+/** Also creates the photographer demo, from the ignored folder `imports/photographer-demo`. */
+export const photographer = args.has('--photographer');
 
 /** An environment variable, or `undefined` if it is empty. */
 export const envOf = (key) => process.env[key] || undefined;

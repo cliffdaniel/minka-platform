@@ -5,6 +5,7 @@
  *   npm run demo                 starts everything on the `runkay_demo` database (creates it if missing)
  *   npm run demo -- --reset      recreates the demo database and files and seeds again
  *   npm run demo -- --prod       compiled web (`next build` + `next start`) instead of `next dev`
+ *   npm run demo -- --photographer  also creates the photographer demo (docs/demos/photographer-demo.md)
  *
  * Steps: PostgreSQL with Docker Compose → builds @runkay/rules and the backend → migrations → demo
  * seed → backend (4000) and web (3000) listening on 0.0.0.0 → prints the accounts and the address
@@ -28,6 +29,7 @@ import {
     envOf,
     lanAddress,
     pg,
+    photographer,
     prod,
     reset,
     root,
@@ -159,6 +161,26 @@ const seedBackend = (backendDir, backendEnv) => {
     }
 };
 
+/** Creates the photographer demo and prints its accounts; what it did stays in its own log. */
+const seedPhotographer = (backendDir, backendEnv) => {
+    say('▸ Photographer demo (finished events, albums, athletes and photos)');
+
+    const seeded = capture('node', ['dist/scripts/demo-photographer.js', '--apply'], {
+        cwd: backendDir,
+        env: backendEnv,
+    });
+
+    writeFileSync(join(stateDir, 'photographer.log'), `${seeded.stdout}\n${seeded.stderr}`);
+
+    if (seeded.status !== 0) {
+        fail(`The photographer demo failed. Check .demo/photographer.log\n${seeded.stderr}`);
+    }
+
+    for (const line of seeded.stdout.split('\n').filter((line) => line.includes('@'))) {
+        say(`  ${line.trim()}`);
+    }
+};
+
 /** Builds, migrates, seeds and starts the backend; returns its log path. */
 const startBackend = async ({ apiPort, site, storage, keys }) => {
     say('▸ Building @runkay/rules and the backend (turbo, with cache)');
@@ -168,6 +190,11 @@ const startBackend = async ({ apiPort, site, storage, keys }) => {
     const backendEnv = backendEnvironment({ apiPort, site, storage, keys });
 
     seedBackend(backendDir, backendEnv);
+
+    if (photographer) {
+        seedPhotographer(backendDir, backendEnv);
+    }
+
     say(`▸ Backend on 0.0.0.0:${apiPort}`);
 
     const backendLog = launch('backend', ['node', 'dist/main.js'], {
