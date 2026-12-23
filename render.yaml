@@ -101,8 +101,11 @@ services:
             sync: false
           - key: SMTP_PASSWORD
             sync: false
+          # Off since 2026-12-23: Meta restricted the WhatsApp account until the business is verified. It
+          # still accepts each message, so the web said «Te enviamos un código» and nothing arrived. `log`
+          # sends nothing and hides «Celular»; set `meta` again once the account can send.
           - key: RUNKAY_PHONE_CODE_SENDER
-            value: meta
+            value: log
           - key: RUNKAY_META_WA_TOKEN
             sync: false
           - key: RUNKAY_META_WA_PHONE_NUMBER_ID
@@ -113,8 +116,9 @@ services:
             value: whatsapp
           # WhatsApp notices (block G): sent only after Meta approves the six templates in
           # docs/operations/whatsapp-templates.md; the test number reaches only its verified recipients.
+          # Off with the sign-in codes above: it uses the same Meta account.
           - key: RUNKAY_WHATSAPP_NOTICE_SENDER
-            value: meta
+            value: log
           - key: RUNKAY_WHATSAPP_NOTICE_DAILY_LIMIT
             value: '200'
           - key: RUNKAY_WHATSAPP_NOTICE_COST_PEN

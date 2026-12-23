@@ -5,7 +5,7 @@ A photographer finds their past events already on Runkay, uploads photos in bulk
 ## Start it
 
 1. Put the private data in `imports/photographer-demo/` (ignored by Git): `events.json`, `photographer.json`, `images/` and `to-upload/`. Never commit it: it has names, covers and photos.
-2. Run `npm run demo -- --photographer` (add `--reset` to start over). It prints the accounts and the password. It uses its own PostgreSQL (container `runkay-demo-postgres`, volume `runkay-demo_postgres_data`, port 5433) and ports 4100 and 3100, so it runs next to development without touching its database.
+2. Run `npm run demo -- --photographer` (add `--reset` to start over). It prints the accounts, the password and the link of each album; the links are the same on every computer and after `--reset` (a demo created before 2026-12-23 needs one `--reset`). It uses its own PostgreSQL (container `runkay-demo-postgres`, volume `runkay-demo_postgres_data`, port 5433) and ports 4100 and 3100, so it runs next to development without touching its database.
 3. Real photos, only with the photographer's permission: put them in `photos/<event-key>/` named with the bib (`dorsal-504_01.jpg`) and run it again. They replace the generated ones of that event.
 
 `npm run demo:photographer -w runkay-backend` alone shows what it would create; `--apply` creates it. It refuses to run on the beta, in production, on a remote database or storage, or with a real sender of mail, WhatsApp, payments or face search. An event without a confirmed date is left out and reported.

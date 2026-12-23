@@ -171,7 +171,9 @@ const seedPhotographer = (backendDir, backendEnv) => {
         fail(`The photographer demo failed. Check .demo/photographer.log\n${seeded.stderr}`);
     }
 
-    for (const line of seeded.stdout.split('\n').filter((line) => line.includes('@'))) {
+    for (const line of seeded.stdout
+        .split('\n')
+        .filter((line) => line.includes('@') || line.includes('link: '))) {
         say(`  ${line.trim()}`);
     }
 };
