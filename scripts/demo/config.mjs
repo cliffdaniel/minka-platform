@@ -99,15 +99,28 @@ export const lanAddress = () => {
     return candidates.find(privateRange) ?? candidates[0] ?? '127.0.0.1';
 };
 
-// Like Docker Compose: environment → the root `.env` → default value. A database created before the
-// internal rename keeps its password (the one in its `.env`), even though the default value changed.
-const composeEnv = readEnvFile(join(root, '.env'));
-
-export const pg = {
-    user: process.env.POSTGRES_USER || composeEnv.POSTGRES_USER || 'runkay',
-    password: process.env.POSTGRES_PASSWORD || composeEnv.POSTGRES_PASSWORD || 'runkay_secret',
-    port: process.env.POSTGRES_PORT || composeEnv.POSTGRES_PORT || '5432',
+/** Ports of the demo, apart from the development ones (5432, 4000 and 3000) so both can run. */
+export const ports = {
+    database: Number(envOf('RUNKAY_DEMO_DB_PORT') || 5433),
+    api: Number(envOf('RUNKAY_DEMO_API_PORT') || 4100),
+    web: Number(envOf('RUNKAY_DEMO_WEB_PORT') || 3100),
 };
+
+/**
+ * The demo's own PostgreSQL (`docker-compose.demo.yml`). It never reads POSTGRES_* nor the root
+ * `.env`: sharing the development volume between two containers would corrupt it.
+ */
+export const pg = { user: 'runkay_demo', password: 'runkay_demo_local', port: ports.database };
+
+/** `docker` arguments for the demo's Compose project; `-p` wins over COMPOSE_PROJECT_NAME. */
+export const compose = (...commandArgs) => [
+    'compose',
+    '-p',
+    'runkay-demo',
+    '-f',
+    join(root, 'docker-compose.demo.yml'),
+    ...commandArgs,
+];
 
 export const database = envOf('RUNKAY_DEMO_DB') || 'runkay_demo';
 

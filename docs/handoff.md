@@ -9,6 +9,7 @@ Last update: 2026-12-23, Claude Code (photographer demo).
 - **Rules:** notice kind `photos_matched`; `watermarkLabel` returns an empty text with `ownWatermark`.
 - **Backend:** `photo_albums.ownWatermark` and `matchNotices` (migration `AddAlbumMatchNotices1795640000000`), `GET /api/albums/:id/matches` and `POST /api/albums/:id/match-notices` (owner only; bibs, never names or phones). The bulk confirmation leaves bibs nobody registered as suggested.
 - **Web:** `product/photos/AlbumNoticePanel` in the album page. Photos with their own mark are shown whole, with nothing on top. In «Mis fotos» the phone grid has two columns (the price was cut with three) and the package shows only when it saves money.
+- **`npm run demo` has its own PostgreSQL:** container `runkay-demo-postgres`, volume `runkay-demo_postgres_data`, port 5433, API 4100 and web 3100 (`docker-compose.demo.yml`). Never start a second PostgreSQL on the development volume: it corrupts the database.
 - **Open items:** submit the template to Meta (section 8 of [whatsapp-templates.md](operations/whatsapp-templates.md)); album cards still crop their cover photo; the web redesign has to keep `AlbumNoticePanel` when it rebuilds the album page.
 
 ## Web redesign, lane J phase 2: organizer panel pages (2026-12-22)

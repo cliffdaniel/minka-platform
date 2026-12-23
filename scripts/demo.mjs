@@ -7,8 +7,8 @@
  *   npm run demo -- --prod       compiled web (`next build` + `next start`) instead of `next dev`
  *   npm run demo -- --photographer  also creates the photographer demo (docs/demos/photographer-demo.md)
  *
- * Steps: PostgreSQL with Docker Compose → builds @runkay/rules and the backend → migrations → demo
- * seed → backend (4000) and web (3000) listening on 0.0.0.0 → prints the accounts and the address
+ * Steps: the demo's own PostgreSQL (docker-compose.demo.yml) → builds @runkay/rules and the backend → migrations → demo
+ * seed → backend (4100) and web (3100) listening on 0.0.0.0 → prints the accounts and the address
  * to open it from a phone on the same Wi-Fi network. Ctrl+C stops backend and web (PostgreSQL
  * keeps running; its volume is never deleted).
  *
@@ -18,18 +18,22 @@
  * marks the session cookie as `Secure`, and a phone that enters through http://<IP> does not keep it.
  *
  * Optional variables: RUNKAY_DEMO_HOST (IP to announce), RUNKAY_DEMO_API_PORT, RUNKAY_DEMO_WEB_PORT,
- * RUNKAY_DEMO_DB, RUNKAY_SEED_PASSWORD, RUNKAY_ADMIN_PASSWORD, RUNKAY_PROXY_KEY, POSTGRES_USER,
- * POSTGRES_PASSWORD, POSTGRES_PORT.
+ * RUNKAY_DEMO_DB_PORT, RUNKAY_DEMO_DB, RUNKAY_SEED_PASSWORD, RUNKAY_ADMIN_PASSWORD, RUNKAY_PROXY_KEY.
+ *
+ * The demo never touches the development database: it has its own Compose project, container, volume
+ * and ports.
  */
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
+    compose,
     database,
     envOf,
     lanAddress,
     pg,
     photographer,
+    ports,
     prod,
     reset,
     root,
@@ -51,28 +55,19 @@ import {
 // ── Steps ─────────────────────────────────────────────────────────────────────────────────────
 
 const psql = (sql) =>
-    capture('docker', [
-        'compose',
-        'exec',
-        '-T',
-        'postgres',
-        'psql',
-        '-U',
-        pg.user,
-        '-d',
-        'postgres',
-        '-tAc',
-        sql,
-    ]);
+    capture(
+        'docker',
+        compose('exec', '-T', 'postgres', 'psql', '-U', pg.user, '-d', 'postgres', '-tAc', sql),
+    );
 
 const startPostgres = async () => {
-    say('▸ PostgreSQL (docker compose up -d postgres)');
-    run('docker', ['compose', 'up', '-d', 'postgres']);
+    say(`▸ PostgreSQL of the demo (its own container and volume, port ${pg.port})`);
+    run('docker', compose('up', '-d', 'postgres'));
 
     await waitFor(
         'PostgreSQL',
         async () =>
-            capture('docker', ['compose', 'exec', '-T', 'postgres', 'pg_isready', '-U', pg.user])
+            capture('docker', compose('exec', '-T', 'postgres', 'pg_isready', '-U', pg.user))
                 .status === 0,
         60,
     );
@@ -302,8 +297,7 @@ const printSummary = ({ webPort, host, site, passwords, logs }) => {
 };
 
 const main = async () => {
-    const apiPort = Number(envOf('RUNKAY_DEMO_API_PORT') || 4000);
-    const webPort = Number(envOf('RUNKAY_DEMO_WEB_PORT') || 3000);
+    const { api: apiPort, web: webPort } = ports;
 
     await checkPorts(apiPort, webPort);
 

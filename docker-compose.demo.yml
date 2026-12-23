@@ -1,0 +1,20 @@
+# PostgreSQL of `npm run demo`, apart from the development one: its own project, container, volume and
+# port. Two containers on the same volume corrupt the database, so nothing here reads the variables
+# of the root `.env` (POSTGRES_*, RUNKAY_VOLUME_PREFIX).
+name: runkay-demo
+
+services:
+    postgres:
+        image: postgres:16-alpine
+        container_name: runkay-demo-postgres
+        environment:
+            POSTGRES_USER: runkay_demo
+            POSTGRES_PASSWORD: runkay_demo_local
+        ports:
+            - '127.0.0.1:${RUNKAY_DEMO_DB_PORT:-5433}:5432'
+        volumes:
+            - demo_postgres_data:/var/lib/postgresql/data
+
+volumes:
+    demo_postgres_data:
+        name: runkay-demo_postgres_data
