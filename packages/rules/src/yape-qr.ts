@@ -2,9 +2,9 @@
  * The organizer's or photographer's Yape QR and the payment step. The QR is private: only someone
  * with a pending payment to that person sees it, never a public page.
  */
-import { BYTES_PER_MEGABYTE } from './file-sizes';
-import { isJpeg, looksLikePng } from './image-signatures';
-import { formatSoles } from './registrations';
+import { BYTES_PER_MEGABYTE } from './file-sizes.js';
+import { isJpeg, looksLikePng } from './image-signatures.js';
+import { formatSoles } from './registrations.js';
 
 /** Heaviest Yape QR image, in megabytes. */
 const YAPE_QR_MAX_MEGABYTES = 2;

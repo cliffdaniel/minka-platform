@@ -4,9 +4,9 @@
  * them and warns the super administrator; the web shows the month's usage and the estimated cost.
  * The costs are an estimate at the rate each variable sets, not what the provider bills.
  */
-import { readEnv } from './env';
-import { fromCents, limaDay, limaMonthKey, toCents } from './metrics';
-import { PERCENT } from './units';
+import { readEnv } from './env.js';
+import { fromCents, limaDay, limaMonthKey, toCents } from './metrics.js';
+import { PERCENT } from './units.js';
 
 /** A cost label shows whole cents: two decimals. */
 const COST_DECIMALS = 2;

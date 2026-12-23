@@ -8,7 +8,7 @@ import {
     MILLISECONDS_PER_DAY,
     MILLISECONDS_PER_HOUR,
     MILLISECONDS_PER_MINUTE,
-} from './units';
+} from './units.js';
 
 /**
  * Approximate days in a month and a year for «hace 3 meses» and «hace 1 año» (not calendar ones).

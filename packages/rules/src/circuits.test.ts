@@ -6,8 +6,8 @@ import {
     circuitDocumentKey,
     circuitGroupLabel,
     suggestCircuitGroup,
-} from './circuit-matching';
-import { rankCircuitEntries } from './circuit-standings';
+} from './circuit-matching.js';
+import { rankCircuitEntries } from './circuit-standings.js';
 import {
     CIRCUIT_DEFAULT_RULES,
     CIRCUIT_MIN_STAGES_TO_PUBLISH,
@@ -18,8 +18,8 @@ import {
     parseCircuitFirstStageNumber,
     parseCircuitPointsTable,
     parseCircuitRules,
-} from './circuits';
-import type { CircuitRules } from './circuits';
+} from './circuits.js';
+import type { CircuitRules } from './circuits.js';
 
 const rules = (changes: Partial<CircuitRules> = {}): CircuitRules => ({
     ...CIRCUIT_DEFAULT_RULES,

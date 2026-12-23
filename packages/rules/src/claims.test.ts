@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { checkCompanion, companionMessages, normalizeEmail } from './claims';
+import { checkCompanion, companionMessages, normalizeEmail } from './claims.js';
 
 const now = Date.parse('2026-12-16T12:00:00Z');
 

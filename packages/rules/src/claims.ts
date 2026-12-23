@@ -4,17 +4,14 @@
  * turned 18 receives their profile and history. In both cases a single-use link arrives at their
  * e-mail.
  */
-import { athleteProfileMessages } from './athlete-profile';
-import type { AthleteProfileInput, AthleteProfileValues } from './athlete-profile';
-import { checkAthleteProfile } from './athlete-profile-check';
-import { EMAIL_MAX_LENGTH } from './email-address';
-import type { FieldErrors } from './form-check';
+import { checkAthleteProfile } from './athlete-profile-check.js';
+import { athleteProfileMessages } from './athlete-profile.js';
+import type { AthleteProfileInput, AthleteProfileValues } from './athlete-profile.js';
+import { EMAIL_MAX_LENGTH } from './email-address.js';
+import type { FieldErrors } from './form-check.js';
 
 /** How long the link to claim a profile lasts: 30 days. */
 export const PROFILE_CLAIM_TTL_DAYS = 30;
-
-/** Page where the profile is claimed (`?token=`). */
-export const PROFILE_CLAIM_PATH = '/reclamar';
 
 /** `registration`: another adult registered by someone; `coming_of_age`: a minor who turned 18. */
 export type ProfileClaimKind = 'registration' | 'coming_of_age';

@@ -7,7 +7,7 @@ import {
     yapePaymentSteps,
     yapeQrMessages,
     yapeSamePhoneHint,
-} from './yape-qr';
+} from './yape-qr.js';
 
 describe('yape QR', () => {
     it('accepts only PNG and JPEG by their bytes', () => {

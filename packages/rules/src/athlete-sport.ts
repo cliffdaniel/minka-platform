@@ -2,8 +2,8 @@
  * What an athlete practices and their personal bests, as the profile form writes them and as they
  * are saved, and the `h:mm:ss` durations of the marks. Part of the athlete rules (see `athletes`).
  */
-import type { AthleteDiscipline, SportLevel } from './athletes';
-import { MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units';
+import type { AthleteDiscipline, SportLevel } from './athletes.js';
+import { MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units.js';
 
 export interface DisciplineInput {
     discipline: string;

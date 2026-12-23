@@ -2,7 +2,7 @@
  * The payment date of a Yape capture, read from the text of the OCR. Yape shows Lima's time, to the
  * minute. Internal to `payment-proofs.ts`; not part of the package's API.
  */
-import { LIMA_UTC_OFFSET_MS } from './units';
+import { LIMA_UTC_OFFSET_MS } from './units.js';
 
 /** Bounds of a valid clock and calendar: months are counted from 0, like `Date` does. */
 const LAST_MONTH_INDEX = 11;

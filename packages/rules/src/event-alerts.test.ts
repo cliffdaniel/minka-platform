@@ -21,8 +21,8 @@ import {
     eventAlertsByWhatsApp,
     eventAlertSummary,
     isEventAlertDiscipline,
-} from './event-alerts';
-import { WHATSAPP_NOTICE_CONSENT_VERSION } from './whatsapp-notices';
+} from './event-alerts.js';
+import { WHATSAPP_NOTICE_CONSENT_VERSION } from './whatsapp-notices.js';
 
 describe('event alert settings', () => {
     it('keeps the approved consent text and version', () => {

@@ -3,12 +3,12 @@
  * downloads of the original. The API (which decides and stores) and the web (which shows the total
  * before ordering and reports the errors) apply them.
  */
-import { BRAND_NAME } from './beta';
-import { isEmailAddress } from './email-address';
-import { readEnv } from './env';
-import type { FormCheck } from './form-check';
-import { fromCents, toCents } from './metrics';
-import { PERCENT } from './units';
+import { BRAND_NAME } from './beta.js';
+import { isEmailAddress } from './email-address.js';
+import { readEnv } from './env.js';
+import type { FormCheck } from './form-check.js';
+import { fromCents, toCents } from './metrics.js';
+import { PERCENT } from './units.js';
 
 /** A commission is kept in basis points: hundredths of a percent. */
 const BASIS_POINTS_PER_PERCENT = 100;

@@ -12,7 +12,7 @@ import {
     isBetaGateOn,
     isBetaMode,
     normalizeBetaAccessCode,
-} from './beta';
+} from './beta.js';
 
 test('the gate limits match the owner decision', () => {
     assert.equal(BETA_ACCESS_ATTEMPTS, 10);

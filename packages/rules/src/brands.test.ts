@@ -17,7 +17,7 @@ import {
     normalizeWebsite,
     RESERVED_BRAND_SLUGS,
     uniqueBrandSlug,
-} from './brands';
+} from './brands.js';
 
 describe('brand slugs', () => {
     it('derives the slug from the name without accents, symbols or case', () => {

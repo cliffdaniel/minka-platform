@@ -2,9 +2,9 @@
  * Sports passport (athlete demo, phase 7): event history, best times and computed achievements.
  * The API uses it (it builds the passport) and so does the web (it shows it).
  */
-import { ISO_DATE_LENGTH } from './athlete-fields';
-import type { AthleteDiscipline } from './athletes';
-import { BRAND_NAME } from './beta';
+import { ISO_DATE_LENGTH } from './athlete-fields.js';
+import type { AthleteDiscipline } from './athletes.js';
+import { BRAND_NAME } from './beta.js';
 import {
     distanceLabel,
     HALF_MARATHON_KM,
@@ -12,9 +12,9 @@ import {
     isMarathon,
     MARATHON_KM,
     modalityDistanceKm,
-} from './distances';
-import type { ResultSource } from './results';
-import { MILLISECONDS_PER_SECOND } from './units';
+} from './distances.js';
+import type { ResultSource } from './results.js';
+import { MILLISECONDS_PER_SECOND } from './units.js';
 
 /** The athlete discipline that matches an event's sport. */
 export const eventSportDiscipline = (sport: string): AthleteDiscipline => {

@@ -3,9 +3,9 @@
  * site; the product name lives in a single place. The API and the web read the same switches from the
  * environment, except `RUNKAY_BETA_GATE`, which only the web reads.
  */
-import { readEnv } from './env';
-import type { Env } from './env';
-import { MILLISECONDS_PER_MINUTE } from './units';
+import { readEnv } from './env.js';
+import type { Env } from './env.js';
+import { MILLISECONDS_PER_MINUTE } from './units.js';
 
 /** The product name shown to users. The brand will change: keep it here, not spread in the copy. */
 export const BRAND_NAME = 'Runkay';

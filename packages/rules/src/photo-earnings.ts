@@ -5,8 +5,8 @@
  * automatic payments. The balance is the sum of the nets: sales are positive, payouts negative.
  * Entries are never edited or deleted.
  */
-import type { FormCheck } from './form-check';
-import { fromCents, limaDay, sumSoles, toCents } from './metrics';
+import type { FormCheck } from './form-check.js';
+import { fromCents, limaDay, sumSoles, toCents } from './metrics.js';
 
 /** Amounts always show their two decimals: the céntimos. */
 const SOLES_DECIMALS = 2;

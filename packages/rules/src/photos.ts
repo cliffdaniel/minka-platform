@@ -3,11 +3,11 @@
  * prices and the states of the album and of each photo. The API (which decides) and the web (which
  * warns before uploading and shows the states) apply them.
  */
-import { BRAND_NAME } from './beta';
-import { BYTES_PER_MEGABYTE } from './file-sizes';
-import { isJpeg, isPng, isWebp } from './image-signatures';
-import { MAX_MODALITY_PRICE } from './registrations';
-import { CENTS_PER_SOL } from './units';
+import { BRAND_NAME } from './beta.js';
+import { BYTES_PER_MEGABYTE } from './file-sizes.js';
+import { isJpeg, isPng, isWebp } from './image-signatures.js';
+import { MAX_MODALITY_PRICE } from './registrations.js';
+import { CENTS_PER_SOL } from './units.js';
 
 /** Heaviest photo, in megabytes. */
 const PHOTO_MAX_MEGABYTES = 25;

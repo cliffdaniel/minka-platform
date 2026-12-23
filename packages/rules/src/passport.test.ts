@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { distanceLabel, modalityDistanceKm } from './distances';
+import { distanceLabel, modalityDistanceKm } from './distances.js';
 import {
     bestTimes,
     entryTime,
     isPublicPassportSlug,
     passportAchievements,
     passportKilometers,
-} from './passport';
-import type { PassportEntry } from './passport';
+} from './passport.js';
+import type { PassportEntry } from './passport.js';
 
 const entry = (overrides: Partial<PassportEntry>): PassportEntry => ({
     eventId: 'e1',

@@ -13,7 +13,7 @@ import {
     socialLabel,
     socialNetworks,
     whatsappLink,
-} from './contact';
+} from './contact.js';
 
 describe('RUC', () => {
     it('accepts RUCs with a valid prefix and check digit', () => {

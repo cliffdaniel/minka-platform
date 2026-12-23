@@ -3,8 +3,8 @@
  * data and the summary for the organizer. The API applies these rules (it decides), and so do web
  * and mobile (they show the fields and flag them before sending).
  */
-import { BRAND_NAME } from './beta';
-import { CENTS_PER_SOL } from './units';
+import { BRAND_NAME } from './beta.js';
+import { CENTS_PER_SOL } from './units.js';
 
 /** Highest price of a modality, in soles, and highest number of spots. */
 export const MAX_MODALITY_PRICE = 99_999;

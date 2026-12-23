@@ -6,7 +6,7 @@ import {
     needsDoubleCheck,
     parsePaymentProofCheck,
     paymentProofCheckLabel,
-} from './payment-proof-checks';
+} from './payment-proof-checks.js';
 
 describe('payment proof checks', () => {
     it('asks for the extra tap unless it matches', () => {

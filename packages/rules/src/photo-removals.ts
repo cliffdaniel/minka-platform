@@ -5,9 +5,9 @@
  * that were already paid.
  */
 
-import { BRAND_NAME } from './beta';
-import { isEmailAddress } from './email-address';
-import type { FormCheck } from './form-check';
+import { BRAND_NAME } from './beta.js';
+import { isEmailAddress } from './email-address.js';
+import type { FormCheck } from './form-check.js';
 
 /** Shortest reason a removal request can give, in characters. */
 export const PHOTO_REMOVAL_REASON_MIN = 10;

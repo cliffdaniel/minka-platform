@@ -8,7 +8,7 @@ import {
     whatsappNoticeCostPen,
     whatsappNoticeDailyLimit,
     whatsappNoticeLimitAlert,
-} from './usage-limits';
+} from './usage-limits.js';
 import {
     DEFAULT_WHATSAPP_NOTICE_TEMPLATE_PREFIX,
     isWhatsAppNoticeKind,
@@ -31,7 +31,7 @@ import {
     whatsappNoticeVariable,
     whatsappNoticeVariableCount,
     whatsappNoticeVariables,
-} from './whatsapp-notices';
+} from './whatsapp-notices.js';
 
 const link = 'https://beta.example.com/dashboard/inscripciones';
 

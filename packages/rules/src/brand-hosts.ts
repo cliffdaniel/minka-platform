@@ -1,5 +1,5 @@
-import { brandSlugProblem } from './brands';
-import { readEnv } from './env';
+import { brandSlugProblem } from './brands.js';
+import { readEnv } from './env.js';
 
 /**
  * Brand subdomains (events-brands block G): each active brand at `{slug}.<root domain>`, for

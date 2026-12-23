@@ -4,9 +4,9 @@
  * (name, logo, cover, accent and its own page `/marcas/{slug}`, later its own subdomain). One
  * organizer can have several brands; events and circuits may carry one brand of the same organizer.
  */
-import { BRAND_NAME } from './beta';
-import { BYTES_PER_KILOBYTE } from './file-sizes';
-import { normalizeText } from './search';
+import { BRAND_NAME } from './beta.js';
+import { BYTES_PER_KILOBYTE } from './file-sizes.js';
+import { normalizeText } from './search.js';
 
 /** An organizer can have at most this many brands, hidden ones included. */
 export const BRAND_MAX_PER_ORGANIZER = 5;

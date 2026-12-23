@@ -10,7 +10,7 @@ import {
     orderTotal,
     registrationDisplayStatus,
     sniffPaymentProofType,
-} from './registration-orders';
+} from './registration-orders.js';
 
 describe('registration orders', () => {
     it('starts free orders as paid and the rest pending', () => {

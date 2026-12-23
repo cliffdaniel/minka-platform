@@ -4,9 +4,9 @@
  * of each signature. The texts always say «firma electrónica» (Law 27269 and its regulations).
  * Pending legal review.
  */
-import { BRAND_NAME } from './beta';
-import { BYTES_PER_KILOBYTE, BYTES_PER_MEGABYTE } from './file-sizes';
-import { LIMA_UTC_OFFSET_MS } from './units';
+import { BRAND_NAME } from './beta.js';
+import { BYTES_PER_KILOBYTE, BYTES_PER_MEGABYTE } from './file-sizes.js';
+import { LIMA_UTC_OFFSET_MS } from './units.js';
 
 const EVENT_DOCUMENT_MAX_MEGABYTES = 10;
 const SIGNATURE_IMAGE_MAX_KILOBYTES = 60;

@@ -2,7 +2,7 @@
  * Distances read from a modality's name («13K», «21,1 km», «Media maratón»): the events catalog
  * filters by them, results show the pace, and the passport adds up kilometers and best times.
  */
-import { MILLISECONDS_PER_SECOND, MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units';
+import { MILLISECONDS_PER_SECOND, MINUTES_PER_HOUR, SECONDS_PER_MINUTE } from './units.js';
 
 export const HALF_MARATHON_KM = 21.0975;
 export const MARATHON_KM = 42.195;

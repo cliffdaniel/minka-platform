@@ -9,7 +9,7 @@ import {
     transferLimit,
     transferLinkExpiry,
     transferMessages,
-} from './transfers';
+} from './transfers.js';
 
 const eventDate = '2026-12-20T07:00:00-05:00';
 const start = Date.parse(eventDate);

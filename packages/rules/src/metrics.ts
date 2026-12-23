@@ -3,9 +3,9 @@
  * capacity use, the daily series and the months in Peru time. The API uses them (it aggregates in
  * SQL and builds the figures with these rules), and so do web and mobile (they show them).
  */
-import { spotsLeft } from './registrations';
-import type { RegistrationStatus } from './registrations';
-import { CENTS_PER_SOL, MILLISECONDS_PER_DAY, PERCENT } from './units';
+import { spotsLeft } from './registrations.js';
+import type { RegistrationStatus } from './registrations.js';
+import { CENTS_PER_SOL, MILLISECONDS_PER_DAY, PERCENT } from './units.js';
 
 /** `YYYY-MM-DD` and `YYYY-MM`: a Lima day and its month. */
 const DAY_KEY_LENGTH = 'YYYY-MM-DD'.length;

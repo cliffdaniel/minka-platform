@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { circuitStandings } from './circuit-standings';
-import type { CircuitStandingsResult } from './circuit-standings';
-import { CIRCUIT_DEFAULT_RULES } from './circuits';
-import type { CircuitRules } from './circuits';
+import { circuitStandings } from './circuit-standings.js';
+import type { CircuitStandingsResult } from './circuit-standings.js';
+import { CIRCUIT_DEFAULT_RULES } from './circuits.js';
+import type { CircuitRules } from './circuits.js';
 
 const stages = [
     { stageId: 's1', final: false },
