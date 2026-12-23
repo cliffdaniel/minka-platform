@@ -152,3 +152,19 @@ When the organizer did not write kit pickup details, `{{3}}` reads «revisa los 
     5. `https://runkay.com/eventos/3f1c2a9e-0000-4000-8000-000000000000`
 
 `{{4}}` is the event's place and city; «por confirmar» when the event has neither.
+
+## 8. We found photos of you (2026-12-23)
+
+- **Name:** `runkay_photos_matched` (with the same prefix rule). **Category:** utility. **Not submitted to Meta yet:** until it is approved, keep `matchNotices` off outside development.
+- **When:** the photographer turns on «Avisar por WhatsApp a los deportistas» in a public album and presses «Enviar avisos». With it on, publishing the album does not send `runkay_photos_ready`. **To:** adults only, by their own confirmed registration, whose bib is confirmed in a photo and who accepted the notices. Once per account and event, and once more at most if there are new photos.
+- **Body:**
+
+    > Hola {{1}}, encontramos {{2}} en {{3}}. Míralas aquí: {{4}}
+    >
+    > Gracias, el equipo de Runkay.
+
+- **Examples:**
+    1. `Lucía`
+    2. `3 fotos tuyas`
+    3. `Evento de demostración`
+    4. `https://beta.example.com/dashboard/pedidos-fotos`

@@ -14,6 +14,7 @@ import {
     isWhatsAppNoticeKind,
     kitPickupFromDescription,
     limaDayRange,
+    matchedPhotosMessage,
     nextLimaDayStart,
     WHATSAPP_NOTICE_CONSENT_VERSION,
     WHATSAPP_NOTICE_KINDS,
@@ -46,6 +47,7 @@ describe('WhatsApp notice templates', () => {
                 'runkay_documents_pending',
                 'runkay_event_reminder',
                 'runkay_photos_ready',
+                'runkay_photos_matched',
                 'runkay_new_event',
             ],
         );
@@ -173,6 +175,20 @@ describe('WhatsApp notice templates', () => {
         );
     });
 
+    it('tells an athlete how many photos of them an album has', () => {
+        const content = { kind: 'photos_matched', eventTitle: 'Trail Sur', link } as const;
+
+        assert.equal(
+            matchedPhotosMessage('Lucía Quispe', { ...content, photos: 3 }),
+            `Hola Lucía, encontramos 3 fotos tuyas en Trail Sur. Míralas aquí: ${link}`,
+        );
+
+        assert.equal(
+            matchedPhotosMessage(null, { ...content, photos: 1 }),
+            `Hola deportista, encontramos 1 foto tuya en Trail Sur. Míralas aquí: ${link}`,
+        );
+    });
+
     it('matches the variable count of every template', () => {
         const samples = {
             registration_received: {
@@ -197,6 +213,7 @@ describe('WhatsApp notice templates', () => {
             documents_pending: { kind: 'documents_pending', eventTitle: 'E', eventDay: 'D', link },
             event_reminder: { kind: 'event_reminder', eventTitle: 'E', kitPickup: 'K', link },
             photos_ready: { kind: 'photos_ready', eventTitle: 'E', link },
+            photos_matched: { kind: 'photos_matched', photos: 2, eventTitle: 'E', link },
             new_event: { kind: 'new_event', eventTitle: 'E', eventDay: 'D', place: 'P', link },
         } as const;
 

@@ -28,6 +28,8 @@ export const WHATSAPP_NOTICE_KINDS = [
     'documents_pending',
     'event_reminder',
     'photos_ready',
+    /** How many photos of the athlete an album has, sent when its photographer decides. */
+    'photos_matched',
     /** A new event that matches the account's event alerts (a Marketing template, `event-alerts`). */
     'new_event',
 ] as const;
@@ -110,6 +112,7 @@ export type WhatsAppNoticeContent =
     | { kind: 'documents_pending'; eventTitle: string; eventDay: string; link: string }
     | { kind: 'event_reminder'; eventTitle: string; kitPickup: string | null; link: string }
     | { kind: 'photos_ready'; eventTitle: string; link: string }
+    | { kind: 'photos_matched'; photos: number; eventTitle: string; link: string }
     | { kind: 'new_event'; eventTitle: string; eventDay: string; place: string; link: string };
 
 /** Longest text Runkay puts in one variable (Meta allows more; a notice stays short). */
@@ -153,6 +156,10 @@ const kitPickupVariable = (kitPickup: string | null): string => {
     return text;
 };
 
+/** `{{2}}` of the matched photos notice: «1 foto tuya», «3 fotos tuyas». */
+export const matchedPhotosLabel = (photos: number): string =>
+    photos === 1 ? '1 foto tuya' : `${photos} fotos tuyas`;
+
 /** The template's variables in the order of docs/operations/whatsapp-templates.md. */
 export const whatsappNoticeVariables = (
     name: string | null,
@@ -177,12 +184,24 @@ export const whatsappNoticeVariables = (
                 return [content.eventTitle, kitPickupVariable(content.kitPickup), content.link];
             case 'photos_ready':
                 return [content.eventTitle, content.link];
+            case 'photos_matched':
+                return [matchedPhotosLabel(content.photos), content.eventTitle, content.link];
             case 'new_event':
                 return [content.eventTitle, content.eventDay, content.place, content.link];
         }
     })();
 
     return [whatsappNoticeFirstName(name), ...values].map(whatsappNoticeVariable);
+};
+
+/** The matched photos notice as the athlete reads it, for the photographer's preview. */
+export const matchedPhotosMessage = (
+    name: string | null,
+    content: Extract<WhatsAppNoticeContent, { kind: 'photos_matched' }>,
+): string => {
+    const [greeting, photos, eventTitle, link] = whatsappNoticeVariables(name, content);
+
+    return `Hola ${greeting}, encontramos ${photos} en ${eventTitle}. Míralas aquí: ${link}`;
 };
 
 /** How many variables each template has (the greeting included). */
@@ -193,6 +212,7 @@ export const whatsappNoticeVariableCount: Record<WhatsAppNoticeKind, number> = {
     documents_pending: 4,
     event_reminder: 4,
     photos_ready: 3,
+    photos_matched: 4,
     new_event: 5,
 };
 
