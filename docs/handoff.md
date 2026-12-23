@@ -1,11 +1,14 @@
 # Handoff between agents
 
-Last update: 2026-12-23, Claude Code (web redesign published; own-watermark albums ready to publish).
+Last update: 2026-12-23, Claude Code (own-watermark albums published from the cloud).
 
-## Next publication: albums with the photographer's own mark (2026-12-23)
+## Published: albums with the photographer's own mark (2026-12-23)
 
-**Merged, not deployed:** [runkay-backend#70](https://github.com/jdanielarenasv/runkay-backend/pull/70) (merge `66e4d820`) and [runkay-web#101](https://github.com/jdanielarenasv/runkay-web/pull/101) (merge `eb5f2d5a`). **Deploy the API before the web**, as `scripts/beta/promote.sh` does.
+**On runkay.com since December 23 at 12:50 (Lima):** [runkay-backend#70](https://github.com/jdanielarenasv/runkay-backend/pull/70) (merge `66e4d820`) and [runkay-web#101](https://github.com/jdanielarenasv/runkay-web/pull/101) (merge `eb5f2d5a`), platform `387ecaa`. It was the first publication without the owner's computer: see [Direct publication](operations/deployment.md#direct-publication-without-the-owners-computer).
 
+- **Result:** API release `8858990` is `live`, 54 migrations, `smoke.mjs --public` 7 of 7. The new feature itself was not tried by hand on runkay.com.
+- **To go back:** web, promote `dpl_HLGgg1ZeTbJZbtwU7njawVkYavhd`; API, image `runkay-beta-api:before-8858990` on the server. The migration stays: it only adds a column. There is no earlier commit in `runkay-releases` to revert to yet.
+- **Backups:** `/opt/runkay/backups/runkay-db-20261223T174420Z.dump` on the server and the Neon branch `respaldo-antes-de-publicar-387ecaa-2026-12-23`.
 - **«Mis fotos ya tienen marca»** (`ownWatermark` on the album, off by default): Runkay draws nothing on the previews and the web shows each photo whole with «Foto: …». One additive migration, `AddAlbumOwnWatermark1795639000000`.
 - **Skip link:** the two-line beta banner on phones starts the page lower, and the edge of «Saltar al contenido» (`.ds-skip`) peeked out at the top left. It is now transparent until the keyboard reaches it. The banner is off in a normal local run: use `RUNKAY_BETA_MODE=true` on the web to see pages as runkay.com serves them.
 - **Smoke test:** runkay.com is open (`RUNKAY_BETA_GATE=false`), so run `scripts/beta/smoke.mjs --public`; without the flag the access gate checks fail.

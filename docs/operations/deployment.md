@@ -498,10 +498,11 @@ Written in English (owner's language rule of December 17). The private beta runs
 
 ### Direct publication, without the owner's computer
 
-Prepared on 2026-12-23, at the owner's request: no GitHub Actions and no local tools. `scripts/beta/promote.sh` keeps working.
+In use since 2026-12-23, at the owner's request: no GitHub Actions and no local tools. `scripts/beta/promote.sh` keeps working.
 
 - **API:** `scripts/beta/publisher/` installs a timer on the Vultr server that looks every two minutes for a new commit in the private repository `runkay-releases`. It only makes outgoing connections, so the firewall stays closed, and its GitHub key can only read that repository. For each release it checks the SHA-256, builds the image (600 MB of memory at most), dumps the database to `/opt/runkay/backups`, tags the running image `runkay-beta-api:before-<release>`, runs the migrations and starts the API. If `/api/health` does not answer it goes back to the previous image; migrations are never reverted.
 - **Publish:** fetch both repositories, run `scripts/beta/publisher/build-release.sh <runkay-backend clone> <runkay-releases clone> [platform commit]`, then commit and push `release.tar.gz` and `release.json` to `main` of `runkay-releases`. That push publishes: do it only with the owner's go-ahead.
+- **Time:** the first release took about 8 minutes from `started` to `live`, most of it building the image while the previous API kept answering.
 - **Go back:** revert the last commit of `runkay-releases` and push.
 - **Follow it:** `SELECT * FROM runkay_ops.publications ORDER BY id DESC` in the beta database: `started`, `backed-up` and then `live`, `rolled-back`, `failed` or `down`. The full logs stay in `/opt/runkay/publisher` on the server.
 - **Not covered:** changes to `render.yaml` or to the API's secrets. They still need `scripts/beta/deploy-api.sh --env-only`. The runtime stages of `runkay-backend/Dockerfile` are repeated in `scripts/beta/publisher/Dockerfile`: change both together.
