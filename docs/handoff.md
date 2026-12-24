@@ -1,6 +1,14 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (logos and covers of organizers).
+Last update: 2026-12-24, Claude Code (semantic HTML on the whole web).
+
+## Semantic HTML on the whole web (2026-12-24)
+
+Owner's request: the whole web uses correct semantic HTML, changing the design system where needed, with the same look. [runkay-web#140](https://github.com/jdanielarenasv/runkay-web/pull/140) (shared components) and [runkay-web#145](https://github.com/jdanielarenasv/runkay-web/pull/145) (pages), merged and **not deployed yet**: they go out with the next web deployment.
+
+- **Dates:** a visible date or time is a `<time dateTime>`. For a date inside a longer text use `TextWithTime` (`atoms/Time`).
+- **Design system contract:** `KpiList` for rows of figures; `CreditedPhoto`, `Photo` and `CardPhoto` take `as="span"` inside a link or a button; `VisuallyHidden` takes `as` for hidden headings; `FilterBar` is a `<search>`, and other search boxes sit in one.
+- **Left as text:** the dates in circuit standings headers, the event preview card, the club start-time figure and the organizer profile description, because those components take strings.
 
 ## Every organizer with its logo and its own cover (2026-12-24)
 
