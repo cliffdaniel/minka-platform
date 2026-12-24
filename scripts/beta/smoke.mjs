@@ -88,10 +88,7 @@ if (publicBeta) {
         // The banner marks «beta» with <strong>, and React may add comments: compare the text.
         const text = (await response.text()).replaceAll(/<[^>]*>/g, '').replaceAll(/\s+/g, ' ');
 
-        expect(
-            text.includes('Versión beta de demostración. Los datos pueden cambiar.'),
-            'banner missing',
-        );
+        expect(text.includes('Versión beta. Los datos pueden cambiar.'), 'banner missing');
     });
 
     await check('images need no code (an unknown photo is a 404)', async () => {
