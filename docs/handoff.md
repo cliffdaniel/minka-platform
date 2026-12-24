@@ -9,9 +9,9 @@ Owner's request, published on runkay.com on 2026-12-24: [runkay-backend#74](http
 - **API:** release `25020b5` is `live`. To go back: web first, promote `dpl_6UCQUC5pUtSeXC9tanm5TaD4NRsW`; API, image `runkay-beta-api:before-25020b5`.
 - **Web deployments:** `dpl_4v1vfWiXRWreMG7FB8S3phnvvUfR` (first), then runkay-web#114 (sharp banners on phones).
 - **Web:** `/clubes`, `/clubes/[slug]`, `/unirme` and `/administrar`, «Mi club y mi academia» in the profile, and «Clubes» in the menu and footer. The banners are the site's own (`home-hero.css` and `BrandHero`).
-- **Data:** 11 clubs of Arequipa, written straight into the production database, without members, photos or logos. **Never load sample members as real:** a list grows only when the club confirms somebody who asked to join.
+- **Data:** 11 clubs of Arequipa, written straight into the production database, without members. **Never load sample members as real:** a list grows only when the club confirms somebody who asked to join.
 - **First admin of a club:** they press «Administro este club» and a super admin approves on `/clubes/[slug]/administrar`.
-- **Waiting for the owner:** the clubs' permission for their photos and logos. With it, add the files to runkay-web's `public/photos/clubs/<slug>/` with their registry rows, and set `cover`, `logo` and `photos` of the club. Until then the pages show a «Foto referencial» and initials.
+- **Photos and logos (runkay-web#115):** the owner confirmed the clubs' permission on 2026-12-24. The files are in runkay-web's `public/photos/clubs/`, with their registry rows, and the club rows (`cover`, `logo`, `photos`) point to them. Ironside and Óptica Zavala have neither photo nor logo yet; ADES, Imperio, La Resistencia, Psychorunners and Volcanic have only their logo, with a «Foto referencial».
 - **Little is known** of Ironside, Psychorunners, Óptica Zavala, ADES, Imperio and Volcanic: their days and times are to be completed by the club.
 
 ## Academies: directory, page and first visit (2026-12-23)
