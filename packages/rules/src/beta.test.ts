@@ -116,6 +116,6 @@ test('the copy names the brand from one place and never another organization', (
         'Beta privada de Runkay. Ingresa el código que te compartimos.',
     );
 
-    assert.equal(betaMessages.banner, 'Versión beta de demostración. Los datos pueden cambiar.');
+    assert.equal(betaMessages.banner, 'Versión beta. Los datos pueden cambiar.');
     assert.ok(Object.values(betaMessages).every((text) => !/Per[uú] Trail/i.test(text)));
 });
