@@ -11,6 +11,7 @@ import {
     BRAND_NAME,
     isBetaGateOn,
     isBetaMode,
+    isHiddenFromSearch,
     normalizeBetaAccessCode,
 } from './beta.js';
 
@@ -34,6 +35,22 @@ test('the gate is on with the beta unless RUNKAY_BETA_GATE=false (public beta)',
     assert.equal(isBetaGateOn({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'true' }), true);
     assert.equal(isBetaGateOn({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: ' FALSE ' }), false);
     assert.equal(isBetaGateOn({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'no' }), true);
+});
+
+test('the beta is hidden from search engines unless the public beta opens to them', () => {
+    const open = { RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_GATE: 'false' };
+
+    assert.equal(isHiddenFromSearch({}), false);
+    assert.equal(isHiddenFromSearch({ RUNKAY_BETA_INDEXING: 'false' }), false);
+    assert.equal(isHiddenFromSearch({ RUNKAY_BETA_MODE: 'true' }), true);
+    assert.equal(isHiddenFromSearch(open), true);
+    assert.equal(isHiddenFromSearch({ ...open, RUNKAY_BETA_INDEXING: '1' }), true);
+    assert.equal(isHiddenFromSearch({ ...open, RUNKAY_BETA_INDEXING: ' TRUE ' }), false);
+
+    assert.equal(
+        isHiddenFromSearch({ RUNKAY_BETA_MODE: 'true', RUNKAY_BETA_INDEXING: 'true' }),
+        true,
+    );
 });
 
 test('the public beta still requires the access code, so the gate can come back', () => {
