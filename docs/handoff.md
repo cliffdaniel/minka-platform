@@ -1,6 +1,16 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (the clubs' own sharp photos).
+Last update: 2026-12-24, Claude Code (search engines).
+
+## Search engines: every public page can rank (2026-12-24)
+
+Owner's request, with the owner's yes to opening runkay.com to Google while it is in beta.
+
+- **Switch:** `RUNKAY_BETA_INDEXING=true` on the web (Vercel, Production, Config), read through `isHiddenFromSearch` in `@runkay/rules`. The build needs both the variable and this version of the rules. To close it again, remove the variable and publish.
+- **Web:** pages for cities, disciplines and credited photographers, `/sitemap.xml`, JSON-LD, and titles and descriptions per page. Titles, metadata and JSON-LD live in `src/presentation/og/` and `src/presentation/seo/`; a new public page adds its path to `sitemap-paths.ts`.
+- **Brands:** the canonical address is `/marcas/{slug}` on `runkay.com`, no longer the subdomain.
+- **After publishing:** `node scripts/beta/smoke.mjs <web> <api> --public --indexed`.
+- **Waiting for the owner:** verifying `runkay.com` in Google Search Console with their Google account, then sending the sitemap there.
 
 ## Every event on an organizer's page, and First Round 2026 (2026-12-24)
 
