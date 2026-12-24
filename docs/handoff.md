@@ -12,6 +12,29 @@ Owner's request, with the owner's yes to opening runkay.com to Google while it i
 - **After publishing:** `node scripts/beta/smoke.mjs <web> <api> --public --indexed`.
 - **Waiting for the owner:** verifying `runkay.com` in Google Search Console with their Google account, then sending the sitemap there.
 
+## Event photos without blur (2026-12-24)
+
+Owner's request: no event photo has a blurred, faded or covered part. [runkay-web#137](https://github.com/jdanielarenasv/runkay-web/pull/137), merged and **not deployed yet**: Vercel's Hobby plan reached its 5000 uploaded files a day (`api-upload-free`), and `--archive=tgz` is refused too until it resets.
+
+- **Where the blur was:** inside the stored cover files, not in the CSS. Twelve events now show the whole photo from the web's `public/photos/events/`, through `site-event-covers.ts` (`replacesOwn`).
+- **Pending:** the events that need a different photo wait for the owner's choice.
+- **Deploying:** one deployment from the latest master carries every merged change; do not deploy thread by thread.
+
+## Photos load over the Runkay R (2026-12-24)
+
+Owner's request, published on runkay.com on 2026-12-24: [runkay-web#134](https://github.com/jdanielarenasv/runkay-web/pull/134).
+
+- **One value:** `--rk-photo-loading` (runkay-web's `components/shared/photo-loading.css`), the R on `color.soft`. A new photo frame takes `background: var(--rk-photo-loading)`; never on a logo, a QR or a transparent image.
+- **No blurred preview:** `CreditedPhoto` no longer shows the LQIP; the manifests still carry it.
+- **To go back:** promote `dpl_413vv5PTkLX63Pj729UYXG1CYC53`.
+
+## Photo credits (2026-12-24)
+
+Owner's request. [runkay-web#129](https://github.com/jdanielarenasv/runkay-web/pull/129), published as `dpl_BTzwa6jeqUJc4kMn43RbfDnfF97j`.
+
+- **`/creditos`** reads the credits of events, clubs and academies from the API: correct a credit there and the page follows. Only name an author that a source confirms (a publication, a watermark, an album).
+- **Site photo pack:** the 12 authors were checked on Unsplash and each row links to its original (`site-photo-originals.ts`).
+
 ## Every event on an organizer's page, and First Round 2026 (2026-12-24)
 
 Owner's request. [runkay-web#116](https://github.com/jdanielarenasv/runkay-web/pull/116).
@@ -29,7 +52,7 @@ Owner's request, published on runkay.com on 2026-12-24: [runkay-backend#74](http
 - **Data:** 11 clubs of Arequipa, written straight into the production database, without members. **Never load sample members as real:** a list grows only when the club confirms somebody who asked to join.
 - **First admin of a club:** they press «Administro este club» and a super admin approves on `/clubes/[slug]/administrar`.
 - **Photos and logos (runkay-web#115, #117 and #118):** the owner confirmed the clubs' permission on 2026-12-24. The files are in runkay-web's `public/photos/clubs/`, with their registry rows, and the club rows (`cover`, `logo`, `photos`) point to them. **No stand-in photos (owner):** a club without a photo of its own shows its color and logo. The cover is `BrandHero` as is, the photo from edge to edge with the text on it, never split in half (owner, runkay-web#119). No cover in black and white: Beer Run's is now in color (owner, runkay-web#130). Óptica Zavala's podium photo (runkay-web#127) was taken off the same day because the owner said it is not the right one; do not use it again as the cover. Still without a photo: Óptica Zavala and Volcanic (logo only) and Ironside (neither).
-- **Galleries (runkay-web#120 to #126):** the owner wants at least 15 photos per club. The page shows up to 15 in three columns and `ClubPhotoViewer` shows them all. Publish the files first and only then add them to `clubs.photos`. Photos on 2026-12-24: Cima 20, La Resistencia 17, Runnáticos 17, Beer Run 16, ADES 16, Lonccos 15, Imperio 15 and Psychorunners 5; Óptica Zavala, Volcanic and Ironside have none. Compare a new photo with the club's `cover` and `photos` first, since a wider crop of the same one is a repeat; never fill the gap with other people's, repeated or AI-made photos.
+- **Galleries (runkay-web#120 to #126 and #131):** the owner wants at least 15 photos per club. «Galería» goes right after the club's runs: below the members and the events the owner did not find it. The page shows up to 15 in three columns and `ClubPhotoViewer` shows them all. Publish the files first and only then add them to `clubs.photos`. Photos on 2026-12-24: Cima 20, La Resistencia 17, Runnáticos 17, Beer Run 16, ADES 16, Lonccos 15, Imperio 15 and Psychorunners 5; Óptica Zavala, Volcanic and Ironside have none. Compare a new photo with the club's `cover` and `photos` first, since a wider crop of the same one is a repeat; never fill the gap with other people's, repeated or AI-made photos.
 - **Little is known** of Ironside, Psychorunners, Óptica Zavala, ADES, Imperio and Volcanic: their days and times are to be completed by the club.
 
 ## Academies: directory, page and first visit (2026-12-23)
