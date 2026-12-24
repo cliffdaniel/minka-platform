@@ -109,6 +109,6 @@ export const betaMessages = {
     emptyCode: 'Escribe el código que te compartimos.',
     tooManyAttempts: 'Hiciste demasiados intentos. Espera 10 minutos y vuelve a intentarlo.',
     unavailable: 'No pudimos revisar el código. Inténtalo de nuevo en un momento.',
-    banner: 'Versión beta de demostración. Los datos pueden cambiar.',
+    banner: 'Versión beta. Los datos pueden cambiar.',
     apiClosed: 'Esta beta es privada: entra desde la web con el código de acceso.',
 } as const;

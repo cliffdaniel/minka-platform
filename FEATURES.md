@@ -281,7 +281,7 @@ Inicio and Eventos are available to all three roles and Usuarios is reserved for
 
 Approved by the owner in Dec 2026 (`.agents/tasks/archive/access-redesign/`, with the four references).
 
-**Sign-in screen** (`/login`, screens 2-access/01 and 02; rebuilt in the web redesign, lane H, 2026-12-22): `AccessSplit` on C's `AuthSplit` template, with the logo that goes home, the content on the cream, «Beta · Versión de demostración» at the bottom while the beta is on and, on the right, the screen's credited photo («Tu próxima meta empieza aquí.»). On phones the photo becomes a band under the logo. Without photos in the library (production until the owner uploads them), the column centers alone.
+**Sign-in screen** (`/login`, screens 2-access/01 and 02; rebuilt in the web redesign, lane H, 2026-12-22): `AccessSplit` on C's `AuthSplit` template, with the logo that goes home, the content on the cream, «Versión beta» at the bottom while the beta is on and, on the right, the screen's credited photo («Tu próxima meta empieza aquí.»). On phones the photo becomes a band under the logo. Without photos in the library (production until the owner uploads them), the column centers alone.
 
 - **Hola de nuevo:** the subtitle names the channel («Entra con tu celular: te mandamos un código por WhatsApp. Sin contraseñas.»; «Entra con Google o con tu correo.» without phone sign-in). The social sign-in error and the password-changed notices go above «Entrar con» «Celular» | «Correo» (only when the API can send codes; otherwise only the email form shows). `?correo=1` opens «Correo», `?contrasena=cambiada` too.
 - **Celular:** «Número de celular» (fixed `+51`), «Recibir el código por» WhatsApp | SMS when the API offers both, and «Recibir código por WhatsApp» («por SMS» or «Recibir código» when there is a choice).
@@ -670,7 +670,7 @@ Facial data is sensitive data: everything is opt-in, within a single album and w
 - **Limits:** the API checks the code (`POST /api/beta-access`) in constant time, 10 tries per IP every 10 minutes.
 - **API closed to the outside:** with the beta on, the API answers only the web server (`X-Runkay-Proxy-Key`), except `GET /api/health`. The browser loads logos and watermarked photos through the web (`/media/...`).
 - **No indexing:** `robots.txt` disallows everything, every page has `noindex` (metadata and `X-Robots-Tag`).
-- **Banner** (`BetaBanner`): «Versión beta de demostración. Los datos pueden cambiar.» on every page.
+- **Banner** (`BetaBanner`): «Versión beta. Los datos pueden cambiar.» on every page.
 - **Deploy:** `render.yaml` (API, auto deploy off), `runkay-web/vercel.json` (Git deploys off) and `scripts/beta/` (deploy, smoke test, promotion with the demo freeze). See [docs/operations/deployment.md](docs/operations/deployment.md#private-beta-beta-launch-december-2026).
 - **Public beta (2026-12-22):** `RUNKAY_BETA_GATE=false` on the web opens the beta without a code (`isBetaGateOn` in `@runkay/rules`): pages, actions and images need no cookie, `/beta` returns to the page, images are cacheable again; the banner, `noindex`, `robots.txt` and the API answering only the web stay. The online beta at `runkay.com` runs this way.
 - **Open to search engines (2026-12-24):** `RUNKAY_BETA_INDEXING=true` on the web lifts `noindex` from the public pages of the public beta (`isHiddenFromSearch` in `@runkay/rules`). The panel, sign-in and empty or unknown pages stay out.
