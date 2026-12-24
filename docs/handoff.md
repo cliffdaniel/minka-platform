@@ -4,7 +4,7 @@ Last update: 2026-12-23, Claude Code (academies: directory, page and first visit
 
 ## Academies: directory, page and first visit (2026-12-23)
 
-Owner's request, branch `feat/academies` in the platform, web and backend. The owner asked to publish on 2026-12-23.
+Owner's request, merged on 2026-12-23. The owner asked to publish it the same day.
 
 - **API (new, read only):** `GET /api/academies`, `GET /api/academies/{slug}` and `GET /api/academies/{slug}/{cover|coach}`; one additive migration, `CreateAcademies1795640000000`. **Publish the API first:** without it the web's `/academias` shows its notice.
 - **Web:** `/academias`, `/academias/[slug]` and `/academias/[slug]/agendar`, with «Academias» in the menu and footer. The header's links are smaller from 1024 to 1279 px, so six entries fit on one line. The pages reuse the design system's existing pieces: `DirectoryPage`, `OrganizerCard` and `JoinCard` from the organizers' directory, `BrandHero`, `SpaceSection`, `ProgramTimeline` (taken out of `EventProgram`), `KpiCard`, `PriceTag`, `ContactBand` and `TicketSummary`.
