@@ -47,6 +47,7 @@ Without an account, an athlete searches for events, opens each one and checks it
     - «Modalidades» (one card per distance with its start and how many categories it has), «Programa» (only the start and closing times loaded in each modality, in order), «Categorías» (per modality, split by level and by age) and «Recorrido y lugar» (start, finish, end and the Garmin route of each modality that has one).
     - The registration panel shows each modality with its price («Gratis», «S/ 80.00» or «Consultar con el organizador»), its spots («Quedan 12 cupos», «Último cupo», «Sin cupos») and «Inscribirme» on the open ones (see «Event registration»). With a session it says in which modalities the person is already registered and, if there is a pending payment, «Ver cómo pagar». If the event is over, it says so. On the phone it goes before the program.
     - Each modality card adds its price and its spot.
+    - When two modalities share the distance and the discipline («100K» and «100K Relevos»), each web card shows its full name under the distance.
     - For sharing: title, description (date in Peru time, city, discipline and the lowest price), canonical link and a 1200 × 630 Open Graph image (`opengraph-image.tsx`), like the organizer page.
     - Shows who organizes and up to three more events of the same discipline.
     - An invalid ID or an unpublished event gives 404.
