@@ -2,6 +2,14 @@
 
 Last update: 2026-12-24, Claude Code (the clubs' own sharp photos).
 
+## Photos load over the Runkay R (2026-12-24)
+
+Owner's request, published on runkay.com on 2026-12-24: [runkay-web#134](https://github.com/jdanielarenasv/runkay-web/pull/134).
+
+- **One value:** `--rk-photo-loading` (runkay-web's `components/shared/photo-loading.css`), the R on `color.soft`. A new photo frame takes `background: var(--rk-photo-loading)`; never on a logo, a QR or a transparent image.
+- **No blurred preview:** `CreditedPhoto` no longer shows the LQIP; the manifests still carry it.
+- **To go back:** promote `dpl_413vv5PTkLX63Pj729UYXG1CYC53`.
+
 ## Photo credits (2026-12-24)
 
 Owner's request. [runkay-web#129](https://github.com/jdanielarenasv/runkay-web/pull/129), published as `dpl_BTzwa6jeqUJc4kMn43RbfDnfF97j`.
