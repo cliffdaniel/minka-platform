@@ -1,6 +1,14 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (the clubs' own sharp photos).
+Last update: 2026-12-24, Claude Code (event photos without blur).
+
+## Event photos without blur (2026-12-24)
+
+Owner's request: no event photo has a blurred, faded or covered part. [runkay-web#137](https://github.com/jdanielarenasv/runkay-web/pull/137), merged and **not deployed yet**: Vercel's Hobby plan reached its 5000 uploaded files a day (`api-upload-free`), and `--archive=tgz` is refused too until it resets.
+
+- **Where the blur was:** inside the stored cover files, not in the CSS. Twelve events now show the whole photo from the web's `public/photos/events/`, through `site-event-covers.ts` (`replacesOwn`).
+- **Pending:** the events that need a different photo wait for the owner's choice.
+- **Deploying:** one deployment from the latest master carries every merged change; do not deploy thread by thread.
 
 ## Photos load over the Runkay R (2026-12-24)
 
