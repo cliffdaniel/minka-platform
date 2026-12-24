@@ -39,6 +39,7 @@
                 "features": ["Dos días por semana"]
             }
         ],
+        "gallery": ["https://www.instagram.com/p/EJEMPLO/"],
         "cover": {
             "file": "photos/ejemplo.jpg",
             "alt": "Quien entrena, con su equipo en la pista",

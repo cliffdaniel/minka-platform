@@ -47,4 +47,7 @@ A list of academies; see `academies.example.json`.
   7 is Sunday), `time` (`HH:mm`, Lima), `title`, `place` and optional `level`. Optional `scheduleNote`.
 - `trialKind`: `evaluation` or `session`. The page only says «gratuita» when a plan has price `0`.
 - `plans[]`: `name`, `summary`, `price` (monthly soles, `0` free, `null` ask) and `features[]`.
+- Optional `gallery[]`: up to nine links to public Instagram posts (`https://www.instagram.com/p/…/` or
+  `/reel/…/`). The page shows them with Instagram's own player, only when the visitor asks; nothing is
+  copied. Leave out posts where a minor is the subject.
 - Optional `cover` (the coach, big on the page) and `coachPhoto`: `file`, `alt`, `credit`, `permission`.
