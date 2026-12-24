@@ -1,6 +1,17 @@
 # Handoff between agents
 
-Last update: 2026-12-23, Claude Code (academies: directory, page and first visit).
+Last update: 2026-12-24, Claude Code (clubs and their official members).
+
+## Clubs and their official members (2026-12-24)
+
+Owner's request, published on runkay.com on 2026-12-24: [runkay-backend#74](https://github.com/jdanielarenasv/runkay-backend/pull/74) and [runkay-web#113](https://github.com/jdanielarenasv/runkay-web/pull/113).
+
+- **API:** release `25020b5` is `live`. To go back: web first, promote `dpl_6UCQUC5pUtSeXC9tanm5TaD4NRsW`; API, image `runkay-beta-api:before-25020b5`.
+- **Web:** `/clubes`, `/clubes/[slug]`, `/unirme` and `/administrar`, «Mi club y mi academia» in the profile, and «Clubes» in the menu and footer. The banners are the site's own (`home-hero.css` and `BrandHero`).
+- **Data:** 11 clubs of Arequipa, written straight into the production database, without members, photos or logos. **Never load sample members as real:** a list grows only when the club confirms somebody who asked to join.
+- **First admin of a club:** they press «Administro este club» and a super admin approves on `/clubes/[slug]/administrar`.
+- **Waiting for the owner:** the clubs' permission for their photos and logos. With it, add the files to runkay-web's `public/photos/clubs/<slug>/` with their registry rows, and set `cover`, `logo` and `photos` of the club. Until then the pages show a «Foto referencial» and initials.
+- **Little is known** of Ironside, Psychorunners, Óptica Zavala, ADES, Imperio and Volcanic: their days and times are to be completed by the club.
 
 ## Academies: directory, page and first visit (2026-12-23)
 
