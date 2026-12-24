@@ -1,6 +1,15 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (search engines).
+Last update: 2026-12-24, Claude Code (logos and covers of organizers).
+
+## Every organizer with its logo and its own cover (2026-12-24)
+
+Owner's request: no organizer shows only initials, and none uses the image of one of its events as its main cover.
+
+- **Rule:** a brand's cover is a real photo of that organizer or its races, whole, without blur or fade, and not the cover of any of its events.
+- **How they load:** with the API release, from `brand-images/` of the private `runkay-releases` ([deployment](operations/deployment.md)). The photos and logos never go in this repository.
+- **Web:** the credit on the cover ([runkay-web#144](https://github.com/jdanielarenasv/runkay-web/pull/144)) is merged and goes out with the next web deployment.
+- **Pending:** the organizers without a logo or a photo yet, and the cover of Timón, which waits for the owner's yes.
 
 ## Search engines: every public page can rank (2026-12-24)
 
