@@ -7,6 +7,7 @@ Last update: 2026-12-24, Claude Code (clubs and their official members).
 Owner's request, published on runkay.com on 2026-12-24: [runkay-backend#74](https://github.com/jdanielarenasv/runkay-backend/pull/74) and [runkay-web#113](https://github.com/jdanielarenasv/runkay-web/pull/113).
 
 - **API:** release `25020b5` is `live`. To go back: web first, promote `dpl_6UCQUC5pUtSeXC9tanm5TaD4NRsW`; API, image `runkay-beta-api:before-25020b5`.
+- **Web deployments:** `dpl_4v1vfWiXRWreMG7FB8S3phnvvUfR` (first), then runkay-web#114 (sharp banners on phones).
 - **Web:** `/clubes`, `/clubes/[slug]`, `/unirme` and `/administrar`, «Mi club y mi academia» in the profile, and «Clubes» in the menu and footer. The banners are the site's own (`home-hero.css` and `BrandHero`).
 - **Data:** 11 clubs of Arequipa, written straight into the production database, without members, photos or logos. **Never load sample members as real:** a list grows only when the club confirms somebody who asked to join.
 - **First admin of a club:** they press «Administro este club» and a super admin approves on `/clubes/[slug]/administrar`.
