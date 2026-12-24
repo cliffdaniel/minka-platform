@@ -1,6 +1,16 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (semantic HTML on the whole web).
+Last update: 2026-12-24, Claude Code (managers of an organizer page).
+
+## Managers of an organizer page (2026-12-24)
+
+Owner's request: each person runs an organizer's page with their own account, never with a shared password. [runkay-backend#77](https://github.com/jdanielarenasv/runkay-backend/pull/77) and [runkay-web#151](https://github.com/jdanielarenasv/runkay-web/pull/151).
+
+- **API:** release `209d5ea` is `live` since 2026-12-24 at 17:09 (Lima), with its backup. Migration `CreateOrganizerManagers1795680000000` is additive. To go back: image `runkay-beta-api:before-209d5ea`, after the web.
+- **Web:** merged, **not published yet**: it goes out with the next web deployment.
+- **Who is who:** in a session that runs a page, `id` is the person and `organizerId` the page. Check ownership with `runsOrganizer` and `organizerIdOf` (`users/domain/user-role.ts`), never by comparing `id`.
+- **Nobody is invited yet.** Invite only with the owner's yes, once the web is published: the link of the e-mail opens a page of the new web. Then check that the first e-mail arrives; sending was only tested locally.
+- **Known failure:** `tests/public/organizer-space.spec.ts`, «a brand's space», still looks for the organizer's name, which the redesigned page (runkay-web#149) leaves out when it equals the brand's.
 
 ## Semantic HTML on the whole web (2026-12-24)
 
