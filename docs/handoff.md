@@ -1,6 +1,16 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (managers of an organizer page).
+Last update: 2026-12-24, Claude Code (web accessibility).
+
+## Web accessibility, WCAG 2.2 AA (2026-12-24)
+
+Owner's request. [runkay-web#150](https://github.com/jdanielarenasv/runkay-web/pull/150), merged and **not published yet**: it goes out with the next web deployment.
+
+- **Bars fixed to the bottom of a phone:** each one sets `scroll-padding-block-end` on `:root:has(...)`, so Tab never leaves the focus under it. A new bar does the same and joins `tests/a11y/bottom-bars.spec.ts`.
+- **Buttons with `loading`** take the focus back when the action ends (`use-focus-after-pending.ts`), unless the screen moved it.
+- **Text under 24 px on a photo** uses `--rk-banner-halo-small`. The photo is never covered to gain contrast.
+- **Panel pages** export their own `metadata.title`; `panel-titles.test.ts` fails without it.
+- **Pending:** a pass with a real screen reader; joining and managing a club, circuit pages and single order pages; and the contrast on runkay.com once it is published.
 
 ## Managers of an organizer page (2026-12-24)
 
