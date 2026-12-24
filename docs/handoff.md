@@ -1,6 +1,13 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (clubs and their official members).
+Last update: 2026-12-24, Claude Code (every event on an organizer's page).
+
+## Every event on an organizer's page, and First Round 2026 (2026-12-24)
+
+Owner's request. [runkay-web#116](https://github.com/jdanielarenasv/runkay-web/pull/116).
+
+- **Web:** «Eventos realizados» shows every past event (it stopped at six) and «Su temporada» covers the last year and the next six months.
+- **Data:** `featured:powerun-first-round-2026` is written straight into the production database, without `coverKey`. Its cover is in the web's `public/photos/events/`, through `site-event-covers.ts`. The kit in runkay-backend's branch `kit/first-round` can store the cover in the bucket later; the API's cover then wins.
 
 ## Clubs and their official members (2026-12-24)
 
