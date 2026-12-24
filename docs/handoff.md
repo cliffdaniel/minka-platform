@@ -19,6 +19,7 @@ Owner's request, published on runkay.com on 2026-12-24: [runkay-backend#74](http
 - **Data:** 11 clubs of Arequipa, written straight into the production database, without members. **Never load sample members as real:** a list grows only when the club confirms somebody who asked to join.
 - **First admin of a club:** they press «Administro este club» and a super admin approves on `/clubes/[slug]/administrar`.
 - **Photos and logos (runkay-web#115, #117 and #118):** the owner confirmed the clubs' permission on 2026-12-24. The files are in runkay-web's `public/photos/clubs/`, with their registry rows, and the club rows (`cover`, `logo`, `photos`) point to them. **No stand-in photos (owner):** a club without a photo of its own shows its color and logo. The cover is `BrandHero` as is, the photo from edge to edge with the text on it, never split in half (owner, runkay-web#119). Still without a photo: Óptica Zavala and Volcanic (logo only) and Ironside (neither).
+- **Galleries (runkay-web#120):** the owner wants at least 15 photos per club. The page shows up to 15 in three columns and `ClubPhotoViewer` shows them all. Publish the files first and only then add them to `clubs.photos`. What each club still lacks is in the project's shared notes; never fill the gap with other people's, repeated or AI-made photos.
 - **Little is known** of Ironside, Psychorunners, Óptica Zavala, ADES, Imperio and Volcanic: their days and times are to be completed by the club.
 
 ## Academies: directory, page and first visit (2026-12-23)
