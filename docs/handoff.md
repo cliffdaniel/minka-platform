@@ -2,6 +2,13 @@
 
 Last update: 2026-12-24, Claude Code (the clubs' own sharp photos).
 
+## Photo credits (2026-12-24)
+
+Owner's request. [runkay-web#129](https://github.com/jdanielarenasv/runkay-web/pull/129), published as `dpl_BTzwa6jeqUJc4kMn43RbfDnfF97j`.
+
+- **`/creditos`** reads the credits of events, clubs and academies from the API: correct a credit there and the page follows. Only name an author that a source confirms (a publication, a watermark, an album).
+- **Site photo pack:** the 12 authors were checked on Unsplash and each row links to its original (`site-photo-originals.ts`).
+
 ## Every event on an organizer's page, and First Round 2026 (2026-12-24)
 
 Owner's request. [runkay-web#116](https://github.com/jdanielarenasv/runkay-web/pull/116).

@@ -14,8 +14,8 @@ Stock photos from Unsplash (Unsplash License: free to use, credit appreciated). 
 | cycling-peloton.jpg | Markus Spiske | Road cycling peloton | 3840 px | <https://unsplash.com/photos/WUehAgqO5hE> |
 | triathlon-swim.jpg | Markus Spiske | Open-water swimmers | 2333 px | <https://unsplash.com/photos/XcvocqxlQ-A> |
 | kids-run.jpg | Nesnin Shamsheer | Children running on a field | 2304 px | <https://unsplash.com/photos/iMCOLc9twWg> |
-| lima-costa.jpg | Alvaro Palacios | Lima's Costa Verde coastal road | 1568 px | not found |
+| lima-costa.jpg | Alvaro Palacios | Lima's Costa Verde coastal road | 1568 px | <https://unsplash.com/photos/8wGaKutI3IQ> |
 | triathlon-bike.jpg | Tony Pham | Triathletes on time-trial bikes | 3840 px | <https://unsplash.com/photos/K2xGNNcQn_w> |
 
 The event photo of «Corre frente al mar» (cyclists) is already in the app: Cs-wolves, CC BY-SA 4.0.
-Every file is the original at up to 3840 px, cropped to 2.15:1 (the framing of the first 1568 px pack, so the focal points in `site-photos.json` stay valid). `lima-costa.jpg` is still the first 1568 px file: its original was not found on Unsplash.
+Every file is the original at up to 3840 px, cropped to 2.15:1 (the framing of the first 1568 px pack, so the focal points in `site-photos.json` stay valid). `lima-costa.jpg` is still the first 1568 px file: its original was found on December 24, 2026.
