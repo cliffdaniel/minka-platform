@@ -2,6 +2,8 @@
 
 Verified on 2026-12-16 with `npm run verify` (14 of 14) from the root, on branch `feat/rediseno-acceso` (access redesign and phone sign-in), merged into `main` the same day. The backend e2e tests (22 suites, 68 tests, including `phone-sign-in` and `migrations`) ran against a throwaway database and the migrations test confirms that the schema matches the entities. The web stories pass 854/854. The access flow was reviewed at 390 and 1440 px (screenshots in `.agents/tasks/archive/access-redesign/screenshots/`, outside Git). Afterwards, the platform CI passed on `main` with logs free of sensitive data (runkay-platform#29) and with the portfolio screenshots (runkay-platform#31).
 
+2026-12-24, branch `feat/account-roles` (platform, web, backend; PRs [runkay-backend#75](https://github.com/jdanielarenasv/runkay-backend/pull/75) and [runkay-web#141](https://github.com/jdanielarenasv/runkay-web/pull/141)), the owner's request for accounts with several roles. Not merged or published. Verified in a cloud container: backend unit 877 and e2e 159; web unit 4,139, the 276 stories of the touched areas and 14 end-to-end tests on a production build; lint and types in both.
+
 2026-12-24, Beer Run's cover in color ([runkay-web#130](https://github.com/jdanielarenasv/runkay-web/pull/130)): the black and white cover is replaced and Óptica Zavala's cover is removed from its row. Verified: club unit tests, types, lint and `check:photos`.
 
 2026-12-24, club galleries (runkay-web#120 to #126): three-column masonry with a viewer, and 107 new photos of eight clubs, published on runkay.com. Verified: web unit tests, the club and dialog stories, lint, types and `check:photos` for the code (#120), and `check:photos` plus each file answering 200 in production for the photos.
