@@ -6,11 +6,30 @@ Last update: 2026-12-24, Claude Code (accounts with several roles).
 
 Owner's request. [runkay-backend#75](https://github.com/jdanielarenasv/runkay-backend/pull/75) and [runkay-web#141](https://github.com/jdanielarenasv/runkay-web/pull/141), not published yet.
 
-- **Publish the API first:** migration `AddAccountRoles1795660000000` is additive (`users.extraRoles`, `auth_sessions.active_role`) and reversible, and the previous image works with it. The web's new buttons fail against the previous API.
+- **Publish the API first:** migration `AddAccountRoles1795670000000` is additive (`users.extraRoles`, `auth_sessions.active_role`) and reversible, and the previous image works with it. The web's new buttons fail against the previous API.
 - **API:** the roles of an account and the one a request acts with are decided only in `users/domain/user-role.ts` (`heldRoles`, `requestRole`). Any new kind of access goes there.
 - **Web:** pages check roles with `requireRole` (`app/(panel)/panel/require-role.ts`), never by hand: it is what opens the right panel from a link.
 - **The organizer accounts loaded by Runkay** are found by the importers by email and main role: do not change either.
 - **Not built:** a role switcher in Mobile.
+
+## Every organizer with its logo and its own cover (2026-12-24)
+
+Owner's request: no organizer shows only initials, and none uses the image of one of its events as its main cover.
+
+- **Rule:** a brand's cover is a real photo of that organizer or its races, whole, without blur or fade, and not the cover of any of its events.
+- **How they load:** with the API release, from `brand-images/` of the private `runkay-releases` ([deployment](operations/deployment.md)). The photos and logos never go in this repository.
+- **Web:** the credit on the cover ([runkay-web#144](https://github.com/jdanielarenasv/runkay-web/pull/144)) is merged and goes out with the next web deployment.
+- **Pending:** the organizers without a logo or a photo yet, and the cover of Timón, which waits for the owner's yes.
+
+## Search engines: every public page can rank (2026-12-24)
+
+Owner's request, with the owner's yes to opening runkay.com to Google while it is in beta.
+
+- **Switch:** `RUNKAY_BETA_INDEXING=true` on the web (Vercel, Production, Config), read through `isHiddenFromSearch` in `@runkay/rules`. The build needs both the variable and this version of the rules. To close it again, remove the variable and publish.
+- **Web:** pages for cities, disciplines and credited photographers, `/sitemap.xml`, JSON-LD, and titles and descriptions per page. Titles, metadata and JSON-LD live in `src/presentation/og/` and `src/presentation/seo/`; a new public page adds its path to `sitemap-paths.ts`.
+- **Brands:** the canonical address is `/marcas/{slug}` on `runkay.com`, no longer the subdomain.
+- **After publishing:** `node scripts/beta/smoke.mjs <web> <api> --public --indexed`.
+- **Waiting for the owner:** verifying `runkay.com` in Google Search Console with their Google account, then sending the sitemap there.
 
 ## Event photos without blur (2026-12-24)
 

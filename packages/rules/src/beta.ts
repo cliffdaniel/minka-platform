@@ -1,7 +1,7 @@
 /**
  * Beta: a banner on every page, `noindex`, and, unless the owner opens it, one access code for the whole
  * site; the product name lives in a single place. The API and the web read the same switches from the
- * environment, except `RUNKAY_BETA_GATE`, which only the web reads.
+ * environment, except `RUNKAY_BETA_GATE` and `RUNKAY_BETA_INDEXING`, which only the web reads.
  */
 import { readEnv } from './env.js';
 import type { Env } from './env.js';
@@ -14,6 +14,8 @@ export const BETA_MODE_ENV = 'RUNKAY_BETA_MODE';
 export const BETA_ACCESS_CODE_ENV = 'RUNKAY_BETA_ACCESS_CODE';
 /** `false` opens the beta to everyone (public beta): no access code, the banner and `noindex` stay. */
 export const BETA_GATE_ENV = 'RUNKAY_BETA_GATE';
+/** `true` lets search engines index the public beta's public pages; the banner stays. */
+export const BETA_INDEXING_ENV = 'RUNKAY_BETA_INDEXING';
 
 /** The gate's httpOnly cookie, signed by the web server. */
 export const BETA_ACCESS_COOKIE = 'runkay_beta';
@@ -39,6 +41,15 @@ export const isBetaMode = (env: Env): boolean =>
  */
 export const isBetaGateOn = (env: Env): boolean =>
     isBetaMode(env) && readEnv(env, BETA_GATE_ENV)?.trim().toLowerCase() !== 'false';
+
+/**
+ * Whether every page says `noindex`: always in the beta, unless `RUNKAY_BETA_INDEXING=true` opens the
+ * public beta to search engines (decided by the owner on 2026-12-24). Behind the access code nothing is
+ * indexed, whatever the switch says. Off whenever the beta is off.
+ */
+export const isHiddenFromSearch = (env: Env): boolean =>
+    isBetaMode(env) &&
+    (isBetaGateOn(env) || readEnv(env, BETA_INDEXING_ENV)?.trim().toLowerCase() !== 'true');
 
 /** The configured code, or `undefined` when it is missing. */
 export const betaAccessCode = (env: Env): string | undefined => {
