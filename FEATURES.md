@@ -390,9 +390,22 @@ One person has one account and can hold several roles (ROL and ESC-01 of the pro
 - **Which roles:** the account keeps its main role (`users.role`) and adds others (`users.extraRoles`). Nobody adds the super administrator role.
 - **Adding one:** «Cuenta» → «Mis roles» (every role). «Deportista» → «Activar» turns it on at once, as sign-up is open, and goes through the athlete's onboarding. «Organizador» and «Fotógrafo» → «Pedir acceso» writes to the team (`RUNKAY_CONTACT_EMAIL`); a super administrator adds the role in Usuarios → «Más acciones» → «Sumar rol de …», and the person gets an email. «Quitar rol de …» takes back an added role, never the main one, and is refused while the account has events or albums with that role.
 - **Inviting an email that already has an account** creates nothing: the message says to add the role to that account.
-- **Switching:** with two roles or more, the panel's sidebar (and the phone's menu) shows «Cambiar de rol». It does not sign in again. Each session remembers its own role. A link to a page of another role of the account opens that panel by itself (`/dashboard/cambiar-rol`).
+- **Switching:** with two roles or more, the panel's sidebar (and the phone's menu) shows the panel switcher. It does not sign in again. Each session remembers its own role. A link to a page of another role of the account opens that panel by itself (`/dashboard/cambiar-rol`).
 - **Permissions do not mix:** each request acts with one role, and an added role starts empty: it never opens another organizer's events, registrations or payments, nor another photographer's albums or sales.
 - **Mobile:** it opens the session's role and has no switcher yet.
+
+## Managers of an organizer page (Web and Backend)
+
+Several people run one organizer's page, each with their own account, so nobody shares a password. The organizer's account stays the owner of its events, payments, brands and profile (table `organizer_managers`).
+
+- **`/organizadores/[id]/administradores`:** a super administrator invites by email, resends or cancels an invitation, approves or turns down requests and takes the access away. It opens from Usuarios → «Más acciones» → «Administradores de la página», from the organizer's review and from «Por atender» on the home. Anyone else with an account asks for access there («Pide administrar esta página» on the public page).
+- **Invitation:** a link that works once, for 7 days, only with an account of the invited email (`/organizadores/invitacion?token=`). Only its hash is stored; resending voids the previous one.
+- **Requests:** the team gets a notice and sees whether a provider such as Google confirmed the person's email («Correo confirmado» / «Correo sin confirmar»). The person gets an email when approved.
+- **Working on the page:** the panel switcher lists each page the account runs. The session then acts as that organizer (`auth_sessions.organizer_id`), on that page only; «Cuenta», registrations and passport stay the person's. What is recorded about who did something is always the person.
+- **Taking the access away**, or deactivating the organizer, takes effect on the next request, also in open sessions.
+- **Super administrators** open any active organizer's panel with «Abrir su panel», without its password. They accept the terms the first time.
+- **Endpoints:** `GET /api/organizer-managers/mine`, `GET /api/organizer-managers/requests`, `POST /api/organizer-managers/{id}/approve` and `/resend`, `DELETE /api/organizer-managers/{id}`, `GET` and `POST /api/organizers/{id}/managers` and `/access`, `GET /api/organizer-invitations/{token}`, `POST …/accept` and `PUT /api/auth/session/organizer`.
+- **Mobile:** no switcher yet.
 
 ## Forgot my password (Web, Mobile and Backend, all roles)
 
