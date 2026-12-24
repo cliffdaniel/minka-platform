@@ -1,0 +1,50 @@
+[
+    {
+        "slug": "academia-ejemplo",
+        "name": "Academia Ejemplo",
+        "tagline": "Una academia inventada para mostrar el formato.",
+        "city": "Tacna",
+        "focus": "Pista y ruta",
+        "accent": "mint",
+        "status": "hidden",
+        "whatsapp": "999 999 999",
+        "instagram": "academia.ejemplo",
+        "coachName": "Persona Ejemplo",
+        "coachBio": "Dos líneas sobre quien entrena.",
+        "coachInstagram": "persona.ejemplo",
+        "coachMarks": [{ "label": "10K", "value": "35:00" }],
+        "scheduleView": "week",
+        "sessions": [
+            {
+                "days": [2, 4],
+                "time": "05:30",
+                "title": "Pista",
+                "place": "Estadio",
+                "level": "Todos los niveles"
+            }
+        ],
+        "scheduleNote": "Los sábados cambia el punto de encuentro.",
+        "trialKind": "evaluation",
+        "plans": [
+            {
+                "name": "Evaluación",
+                "summary": "Conoce tu nivel",
+                "price": 0,
+                "features": ["Prueba en pista"]
+            },
+            {
+                "name": "Grupo",
+                "summary": "Entrena con el equipo",
+                "price": null,
+                "features": ["Dos días por semana"]
+            }
+        ],
+        "gallery": ["https://www.instagram.com/p/EJEMPLO/"],
+        "cover": {
+            "file": "photos/ejemplo.jpg",
+            "alt": "Quien entrena, con su equipo en la pista",
+            "credit": "Foto: Academia Ejemplo",
+            "permission": { "grantedBy": "Persona Ejemplo", "date": "2026-12-23" }
+        }
+    }
+]
