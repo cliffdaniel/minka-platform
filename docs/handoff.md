@@ -1,6 +1,15 @@
 # Handoff between agents
 
-Last update: 2026-12-25, Claude Code (web release with every approved change).
+Last update: 2026-12-25, Claude Code (publish an event from the site, waiting for approval).
+
+## Publish an event from the site (2026-12-25)
+
+Owner's request: an organizer publishes in one step, and the owner approves by email. The owner saw the design and approved publishing it. [runkay-backend#82](https://github.com/jdanielarenasv/runkay-backend/pull/82) and [runkay-web#175](https://github.com/jdanielarenasv/runkay-web/pull/175), merged; the release goes next. How it works: [FEATURES.md](../FEATURES.md#publish-an-event-from-the-site-web-and-backend).
+
+- **Order:** the API goes first (migration `CreateEventProposals1795710000000`, one new empty table), then the web. To go back, the web first.
+- **API contract:** new `/api/event-proposals` endpoints; nothing that existed changes.
+- **«Publicar evento»** in the header, the home and the events page opens `/publicar-evento` instead of writing to the team. Clubs, academies and photographers still write.
+- **Pending:** the legal terms still say organizer accounts are created by invitation, which needs the owner's approval to change; the panel's own event form has no cover upload; `.rk-review-bar` is not yet in `tests/a11y/bottom-bars.spec.ts` (Tab was checked by hand at 390 px: nothing stays under it).
 
 ## E-mails about cancelled and changed events (2026-12-25)
 
