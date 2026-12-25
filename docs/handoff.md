@@ -72,13 +72,16 @@ Owner's request, with the owner's yes to opening runkay.com to Google while it i
 - **After publishing:** `node scripts/beta/smoke.mjs <web> <api> --public --indexed`.
 - **Waiting for the owner:** verifying `runkay.com` in Google Search Console with their Google account, then sending the sitemap there.
 
-## Event photos without blur (2026-12-24)
+## Event photos without blur (2026-12-24 and 25)
 
-Owner's request: no event photo has a blurred, faded or covered part. [runkay-web#137](https://github.com/jdanielarenasv/runkay-web/pull/137), merged and **not deployed yet**: Vercel's Hobby plan reached its 5000 uploaded files a day (`api-upload-free`), and `--archive=tgz` is refused too until it resets.
+Owner's request, repeated on December 25: no event photo has a blurred, faded or covered part, no cover comes from a stock photo bank, and its people are Peruvian athletes.
 
-- **Where the blur was:** inside the stored cover files, not in the CSS. Twelve events now show the whole photo from the web's `public/photos/events/`, through `site-event-covers.ts` (`replacesOwn`).
-- **Pending:** the events that need a different photo wait for the owner's choice.
-- **Deploying:** one deployment from the latest master carries every merged change; do not deploy thread by thread.
+- **Where the blur was:** inside the stored cover files, not in the CSS.
+- **API:** an API release may bring `event-covers/` ([runkay-backend#80](https://github.com/jdanielarenasv/runkay-backend/pull/80), [deployment](operations/deployment.md)). The clean covers of 28 events go out that way, cropped so the center shows the subject: the published web has no focus for them.
+- **Web:** the same photos, whole and with their focus, in `public/photos/events/` through `site-event-covers.ts` (`replacesOwn`). They go out with the next web deployment.
+- **Stand-ins:** Hunter, Springfield, Ciudad Blanca, Runa Characato, Día del Padre, Cusacani and Miau Run show another Peruvian race or club, with «Foto referencial» in the credit, until their organizers send one.
+- **Importers:** running the featured or Timón import again would store the old covers: update their kits first.
+- **Deploying:** one web deployment from the latest master carries every merged change; do not deploy thread by thread. Vercel's Hobby plan allows 5000 uploaded files a day (`api-upload-free`).
 
 ## Photos load over the Runkay R (2026-12-24)
 
