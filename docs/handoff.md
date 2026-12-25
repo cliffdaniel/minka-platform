@@ -4,7 +4,7 @@ Last update: 2026-12-25, Claude Code (publish an event from the site, waiting fo
 
 ## Publish an event from the site (2026-12-25)
 
-Owner's request: an organizer publishes in one step, and the owner approves by email. Built and tested, **not merged and not published**: it waits for the owner to see the design. Branch `feat/publish-event-form` in runkay-web and in the platform, `feat/event-proposals` in runkay-backend. How it works: [FEATURES.md](../FEATURES.md#publish-an-event-from-the-site-web-and-backend).
+Owner's request: an organizer publishes in one step, and the owner approves by email. The owner saw the design and approved publishing it. [runkay-backend#82](https://github.com/jdanielarenasv/runkay-backend/pull/82) and [runkay-web#175](https://github.com/jdanielarenasv/runkay-web/pull/175), merged; the release goes next. How it works: [FEATURES.md](../FEATURES.md#publish-an-event-from-the-site-web-and-backend).
 
 - **Order:** the API goes first (migration `CreateEventProposals1795710000000`, one new empty table), then the web. To go back, the web first.
 - **API contract:** new `/api/event-proposals` endpoints; nothing that existed changes.
