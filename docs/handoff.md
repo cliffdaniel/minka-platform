@@ -4,9 +4,9 @@ Last update: 2026-12-25, Claude Code (readable event addresses).
 
 ## Readable event addresses (2026-12-25)
 
-`/eventos/andean-raid-2027` instead of an id. [runkay-backend#79](https://github.com/jdanielarenasv/runkay-backend/pull/79) and [runkay-web#159](https://github.com/jdanielarenasv/runkay-web/pull/159). Both merged; the owner asked to publish them. The web goes out with the next web deployment, after the API.
+`/eventos/andean-raid-2027` instead of an id. [runkay-backend#79](https://github.com/jdanielarenasv/runkay-backend/pull/79) and [runkay-web#159](https://github.com/jdanielarenasv/runkay-web/pull/159). The API is live since 2026-12-24 at 23:17 (Lima), release `0d30b90`, with its backup; the 65 published events have their slug. The web is merged and **not published yet**: it goes out with the next web deployment. To go back: image `runkay-beta-api:before-0d30b90`, after the web.
 
-- **Order:** the API goes first. Migration `AddEventSlug1795690000000` is additive (`events.slug`, nullable, with a unique index); events already public get their slug when the API starts. With the previous API the web keeps using ids.
+- **Order:** the API went first. Migration `AddEventSlug1795690000000` is additive (`events.slug`, nullable, with a unique index); events already public get their slug when the API starts. With the previous API the web keeps using ids.
 - **API contract:** `slug` on events, optional, and `GET /api/events/address/:key` (`{ id, slug? }`). A slug never changes, not even with the title: browsers and Google keep the 308 for good. Do not edit one by hand.
 - **Web:** `proxy.ts` resolves the address (`src/infrastructure/events/event-address.ts`). Pass the event, not its id, to `routes.event(...)` and the other public event routes when you have it, so the link needs no redirect.
 - **Still by id, through the redirect:** links where only the id is known (circuits, registrations, an athlete's history). Registration, selfie search and share images answer at the id.
