@@ -1,6 +1,17 @@
 # Handoff between agents
 
-Last update: 2026-12-25, Claude Code (readable event addresses).
+Last update: 2026-12-25, Claude Code (web release with every approved change).
+
+## Web release with every approved change (2026-12-25)
+
+Owner's request («publish everything now»). runkay-web master `6618ab64` is on runkay.com since 2026-12-24 at 23:39 (Lima), as `dpl_7pZK3GJYLp8i8uwDtkmrWUXaLL4F`. Everything that says «not published yet» or «next web deployment» below and was merged by then is live.
+
+- **It brings, among others:** readable event addresses, the clean covers, Peruvian photos in the home ([runkay-web#167](https://github.com/jdanielarenasv/runkay-web/pull/167)), the footer without «Legal» ([#161](https://github.com/jdanielarenasv/runkay-web/pull/161)), selects with the label outside ([#163](https://github.com/jdanielarenasv/runkay-web/pull/163)), the club photos ([#164](https://github.com/jdanielarenasv/runkay-web/pull/164)) and the phone home with the whole runner ([#168](https://github.com/jdanielarenasv/runkay-web/pull/168)).
+- **Left out, not merged:** the new legal texts (runkay-backend#78, runkay-web#157, runkay-platform#171).
+- **Ataca Perú:** six drawn covers with a fade became photos of its own races (API release `74ca533`, `event-covers/`). La Ruta del Sillar, Centauro del Desierto and Trail del Pescador show another of its races («Foto referencial»).
+- **Uploads:** deploy with `--archive=tgz`; without it the daily `api-upload-free` limit runs out.
+- **Checked:** `smoke.mjs --public --indexed` 9 of 9; seven pages at 1440 and 390 px without gradients, blur, broken images or broken links.
+- **To go back:** promote `dpl_71MQSHsM9Y8c6gGhEm2LFyfkveWz`, the web before this release.
 
 ## Readable event addresses (2026-12-25)
 
@@ -77,8 +88,8 @@ Owner's request, with the owner's yes to opening runkay.com to Google while it i
 Owner's request, repeated on December 25: no event photo has a blurred, faded or covered part, no cover comes from a stock photo bank, and its people are Peruvian athletes.
 
 - **Where the blur was:** inside the stored cover files, not in the CSS.
-- **API:** an API release may bring `event-covers/` ([runkay-backend#80](https://github.com/jdanielarenasv/runkay-backend/pull/80), [deployment](operations/deployment.md)). The clean covers of 28 events go out that way, cropped so the center shows the subject: the published web has no focus for them.
-- **Web:** the same photos, whole and with their focus, in `public/photos/events/` through `site-event-covers.ts` (`replacesOwn`). They go out with the next web deployment.
+- **API:** an API release may bring `event-covers/` ([runkay-backend#80](https://github.com/jdanielarenasv/runkay-backend/pull/80), [deployment](operations/deployment.md)). The clean covers of 34 events go out that way, cropped so the center shows the subject: the published web has no focus for them.
+- **Web:** the same photos, whole and with their focus, in `public/photos/events/` through `site-event-covers.ts` (`replacesOwn`). They are live since December 25.
 - **Stand-ins:** Hunter, Springfield, Ciudad Blanca, Runa Characato, Día del Padre, Cusacani and Miau Run show another Peruvian race or club, with «Foto referencial» in the credit, until their organizers send one.
 - **Importers:** running the featured or Timón import again would store the old covers: update their kits first.
 - **Deploying:** one web deployment from the latest master carries every merged change; do not deploy thread by thread. Vercel's Hobby plan allows 5000 uploaded files a day (`api-upload-free`).
