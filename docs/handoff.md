@@ -1,6 +1,16 @@
 # Handoff between agents
 
-Last update: 2026-12-24, Claude Code (web accessibility).
+Last update: 2026-12-25, Claude Code (legal texts).
+
+## Legal texts and complaints book (2026-12-25)
+
+Owner's request: Runkay's legal texts, adapted from those of Pukyu Labs. Branch `feat/legal-texts` in platform, web and backend. **Not published**: it waits for the owner's yes, because no lawyer has reviewed them.
+
+- **Together:** `LEGAL_VERSION` changes, and the web and the API both check it. Release them one right after the other, the API first; in between, sign-ups and registrations are refused as «outdated». Every account accepts the new version on its next visit.
+- **API:** migration `AddComplaintReplyChannel1795690000000` is additive. The new web needs this API: the previous one refuses the form's new fields.
+- **Before publishing:** set `RUNKAY_COMPANY_LEGAL_NAME`, `RUNKAY_COMPANY_RUC`, `RUNKAY_COMPANY_ADDRESS` and `RUNKAY_PRIVACY_EMAIL` on Vercel and on the API. Without them the pages and the receipt say «POR COMPLETAR».
+- **If it does not go out on December 25,** change the three versions to the day it does (`legal.ts`, `photo-orders.ts` and `face-search.ts` in `packages/rules/src`).
+- **Pending:** what stays «POR COMPLETAR» and the lawyer's list, in [docs/legal](legal/README.md).
 
 ## Web accessibility, WCAG 2.2 AA (2026-12-24)
 

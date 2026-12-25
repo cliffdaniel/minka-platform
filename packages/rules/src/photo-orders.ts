@@ -261,7 +261,7 @@ export const checkPhotoBuyer = (
 // ── Purchase terms ─────────────────────────────────────────────────────────────────────────────
 
 /** Version of the photo purchase terms: a date that changes each time the text changes. */
-export const PHOTO_PURCHASE_TERMS_VERSION = '2026-12-08';
+export const PHOTO_PURCHASE_TERMS_VERSION = '2026-12-25';
 
 export const photoPurchaseTermsPath = '/terminos-de-compra-de-fotos';
 

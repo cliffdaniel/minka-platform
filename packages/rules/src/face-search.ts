@@ -26,7 +26,7 @@ type Env = Record<string, string | undefined>;
  * Version of the notice a person accepts to search with their selfie. Changing it requires
  * accepting it again.
  */
-export const FACE_SEARCH_CONSENT_VERSION = '2026-12-19';
+export const FACE_SEARCH_CONSENT_VERSION = '2026-12-25';
 export const faceSearchNoticePath = '/busqueda-por-selfie';
 
 /** Days after the event when an album's facial data is deleted (the owner's decision). */

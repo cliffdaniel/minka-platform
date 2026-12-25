@@ -1,10 +1,19 @@
 # Textos legales de Runkay: qué falta
 
-Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de la demo del deportista). Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Runkay ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
+Estado al 2026-12-25. Los textos de `/terminos`, `/privacidad` y el Libro de Reclamaciones (`/libro-de-reclamaciones`) son **borradores escritos a partir del código**, no por un abogado. Ninguna línea de este archivo afirma que Runkay ya cumple una norma: es la lista de lo que hay que revisar y tramitar.
 
-- Contenido de las páginas: `runkay-web/src/presentation/components/Legal/legal-content.tsx`.
+- Contenido de las páginas: `runkay-web/src/presentation/components/product/legal/` (`TermsSections`, `PrivacySections`, `PhotoPurchaseSections`, `FaceSearchSections`).
 - Versión aceptada por cada cuenta: `LEGAL_VERSION` en `packages/rules/src/legal.ts`. **Cada cambio de texto que se publique debe subir esa versión (con la fecha)**: así las cuentas aceptan la nueva antes de seguir.
 - Datos de la empresa: variables `RUNKAY_COMPANY_LEGAL_NAME`, `RUNKAY_COMPANY_RUC`, `RUNKAY_COMPANY_ADDRESS` y `RUNKAY_PRIVACY_EMAIL` (backend y web). Sin ellas, las páginas dicen «POR COMPLETAR».
+
+## Texts adapted from Pukyu Labs (2026-12-25, version `2026-12-25`)
+
+- The owner asked to adapt the texts already published by Pukyu Labs, whose product Runkay is. The terms and the privacy policy were rewritten and shortened; they now cover clubs, academies, photographers, signed documents, kit staff, the providers outside Peru and the deadlines to answer requests about personal data.
+- Runkay is run by the owner as a natural person under the trade name Pukyu Labs, with the same RUC, address and e-mail. They go only in the `RUNKAY_COMPANY_*` and `RUNKAY_PRIVACY_EMAIL` variables, never in the code; the label is «Nombre o razón social».
+- `PHOTO_PURCHASE_TERMS_VERSION` and `FACE_SEARCH_CONSENT_VERSION` also went to `2026-12-25`. If the texts go out on another day, change the three versions to that day.
+- The complaints book asks a minor's guardian for their address, phone and e-mail, and lets the person choose the reply by e-mail or by letter.
+- **Still «POR COMPLETAR» on the pages:** the registered personal-data banks and their codes, the country of Cloudflare R2 and of Amazon Rekognition, the logs the providers keep, and how long registrations, signed documents and payment screenshots are kept.
+- [ ] For the lawyer: Runkay's role towards the organizer, consent for minors and for health data, the registration of the international transfer, the limits of liability (section 8 of the terms), refunds of photos, and whether a data protection officer is needed.
 
 ## Rename to Runkay (2026-12-20, version `2026-12-20`)
 
@@ -18,11 +27,11 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 
 ### Términos de compra de fotos (Bloque E2)
 
-- [ ] Borrador en [terminos-compra-fotos.md](photo-purchase-terms.md) y en `/terminos-de-compra-de-fotos` (versión `PHOTO_PURCHASE_TERMS_VERSION`). Revisar el alcance de «uso personal», devoluciones de contenido digital, si Runkay vende o intermedia y quién emite el comprobante. Medios de pago y devoluciones siguen «POR COMPLETAR».
+- [ ] Borrador en [terminos-compra-fotos.md](photo-purchase-terms.md) y en `/terminos-de-compra-de-fotos` (versión `PHOTO_PURCHASE_TERMS_VERSION`). Revisar el alcance de «uso personal», devoluciones de contenido digital, si Runkay vende o intermedia y quién emite el comprobante. Medios de pago y devoluciones tienen texto desde el 2026-12-25, por revisar.
 
 ### Búsqueda por selfie y pedidos de retiro (Bloque E3)
 
-- [ ] Borrador en [busqueda-por-selfie.md](selfie-search.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (proveedor y país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/operations/deployment.md](../operations/deployment.md#selfie-search-and-facial-data).
+- [ ] Borrador en [busqueda-por-selfie.md](selfie-search.md) y en `/busqueda-por-selfie` (versión `FACE_SEARCH_CONSENT_VERSION`). Datos biométricos, transferencia internacional al proveedor de reconocimiento (Amazon Rekognition; país «POR COMPLETAR»), plazo de 90 días, menores y personas fotografiadas que no aceptaron nada. Detalle de qué se guarda y dónde en [docs/operations/deployment.md](../operations/deployment.md#selfie-search-and-facial-data).
 - [ ] La política de privacidad dice hoy que no se usa reconocimiento facial: es cierto mientras `RUNKAY_FACE_SEARCH` esté apagada en producción. Antes de encenderla, cambiar el texto y subir `LEGAL_VERSION`.
 
 ### Documentos firmados (cobros-firmas, bloque D, 2026-12-17)
@@ -49,11 +58,11 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 ### Términos y condiciones
 
 - [ ] Que el rol de Runkay quede bien descrito: intermediario entre deportistas y organizadores, que no organiza eventos ni cobra. Revisar si esa descripción basta para limitar la responsabilidad de Runkay frente a un evento que falla, cambia o se cancela.
-- [ ] Límites de responsabilidad y disponibilidad del servicio en beta (sección 8, hoy «POR COMPLETAR»).
+- [ ] Límites de responsabilidad y disponibilidad del servicio en beta (sección 8, con texto por revisar).
 - [ ] Inscripciones hechas por otra persona y **personas menores de edad**: desde la versión `2026-12-16` los menores se inscriben desde «Personas a mi cargo» (ver la sección de la demo del deportista). El formulario antiguo, en el que una cuenta adulta escribía los datos de cualquier participante, dejó de usarse en la web.
 - [ ] Obligaciones del organizador sobre los datos de sus inscritos (los ve y los descarga en CSV). Evaluar si hace falta un contrato o una cláusula de encargo de tratamiento entre Runkay y cada organizador.
 - [ ] Devoluciones: el texto dice que se piden al organizador porque Runkay no recibe el dinero. Confirmar que eso es suficiente frente al Código de Protección y Defensa del Consumidor.
-- [ ] Ley aplicable y jurisdicción (sección 11, hoy «POR COMPLETAR»).
+- [ ] Ley aplicable y jurisdicción (sección 10: leyes del Perú, sin jurisdicción).
 - [ ] Cómo se avisan los cambios de los términos (hoy: nueva versión con fecha y aceptación obligatoria antes de usar el panel web o al inscribirse).
 
 ### Política de privacidad
@@ -79,7 +88,7 @@ Estado al 2026-12-16 (incluye resultados públicos y pasaporte, fases 6 y 7 de l
 
 Ninguno está hecho. Cada uno es un pendiente del dueño.
 
-- [ ] Definir la empresa que opera Runkay y llenar las cuatro variables de entorno (razón social, RUC, domicilio, correo de privacidad).
+- [ ] Titular definido el 2026-12-24 (el dueño, con su RUC). Falta llenar en Vercel y en la API las cuatro variables de entorno (razón social, RUC, domicilio, correo de privacidad).
 - [ ] Inscribir el **banco de datos personales** de usuarios (y, si corresponde, el de reclamos) ante la Autoridad Nacional de Protección de Datos Personales, y poner el número en la política de privacidad.
 - [ ] Crear y atender el buzón del correo de privacidad, con alguien responsable de responder los pedidos de datos y los reclamos dentro de plazo.
 - [ ] Elegir hosting y proveedor de correo, y revisar sus contratos de tratamiento de datos (ver [docs/operations/deployment.md](../operations/deployment.md), «Correo» y «Pendientes»).
