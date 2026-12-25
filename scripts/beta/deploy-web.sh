@@ -16,7 +16,7 @@ VERCEL="npx --yes vercel@latest"
 $VERCEL pull --yes --environment=production "${TOKEN[@]}" >/dev/null
 $VERCEL build --prod "${TOKEN[@]}"
 # The CLI prints JSON when its output is not a terminal: keep only the deployment URL.
-URL="$($VERCEL deploy --prebuilt --prod --skip-domain "${TOKEN[@]}" | node -e '
+URL="$($VERCEL deploy --prebuilt --archive=tgz --prod --skip-domain "${TOKEN[@]}" | node -e '
   let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
     try { console.log(JSON.parse(s).deployment.url); } catch { console.log(s.trim().split("\n").pop()); }
   });')"
