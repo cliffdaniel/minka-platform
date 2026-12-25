@@ -15,6 +15,7 @@ export * from './social.js';
 export * from './time.js';
 export * from './legal.js';
 export * from './complaint-replies.js';
+export * from './complaints.js';
 export * from './metrics.js';
 export * from './photos.js';
 export * from './upload-parts.js';
