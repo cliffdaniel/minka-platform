@@ -85,7 +85,7 @@ Owner's request: the whole web uses correct semantic HTML, changing the design s
 Owner's request. [runkay-backend#75](https://github.com/jdanielarenasv/runkay-backend/pull/75) and [runkay-web#141](https://github.com/jdanielarenasv/runkay-web/pull/141).
 
 - **API:** release `d51a642` is `live` since 2026-12-24 at 14:57 (Lima), with its backup. To go back: image `runkay-beta-api:before-d51a642`, after the web.
-- **Web:** merged, **not published yet**: it goes out with the next web deployment.
+- **Web:** live, checked on runkay.com on 2026-12-25: `/dashboard/cambiar-rol` answers and sends a visitor without a session to sign in. No real account had a second role yet, so the switch with a session was only tested locally.
 - **Order:** the API goes first. Migration `AddAccountRoles1795670000000` is additive (`users.extraRoles`, `auth_sessions.active_role`) and reversible, and the previous image works with it. The web's new buttons fail against the previous API.
 - **API:** the roles of an account and the one a request acts with are decided only in `users/domain/user-role.ts` (`heldRoles`, `requestRole`). Any new kind of access goes there.
 - **Web:** pages check roles with `requireRole` (`app/(panel)/panel/require-role.ts`), never by hand: it is what opens the right panel from a link.
