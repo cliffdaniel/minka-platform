@@ -16,6 +16,8 @@ Verified on 2026-12-16 with `npm run verify` (14 of 14) from the root, on branch
 
 2026-12-24, search engines ([runkay-web#142](https://github.com/jdanielarenasv/runkay-web/pull/142)): pages for cities, disciplines and credited photographers, the sitemap, JSON-LD and the switch `RUNKAY_BETA_INDEXING`. Merged, not published yet. Verified in a cloud container: web unit 4148 and stories 3032, lint, format, types and `check:photos`, the build, and the built site against a mock API.
 
+2026-12-25, clubs directory in three columns with 14 clubs ([runkay-web#162](https://github.com/jdanielarenasv/runkay-web/pull/162), [#164](https://github.com/jdanielarenasv/runkay-web/pull/164), [#169](https://github.com/jdanielarenasv/runkay-web/pull/169)), published on runkay.com. Verified: club, academy and organizer unit tests, both directories' stories, types, lint, `check:photos`, and the pages at 1440 and 390 px.
+
 2026-12-24, Beer Run's cover in color ([runkay-web#130](https://github.com/jdanielarenasv/runkay-web/pull/130)): the black and white cover is replaced and Óptica Zavala's cover is removed from its row. Verified: club unit tests, types, lint and `check:photos`.
 
 2026-12-24, club galleries (runkay-web#120 to #126): three-column masonry with a viewer, and 107 new photos of eight clubs, published on runkay.com. Verified: web unit tests, the club and dialog stories, lint, types and `check:photos` for the code (#120), and `check:photos` plus each file answering 200 in production for the photos.

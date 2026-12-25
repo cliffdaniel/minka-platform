@@ -14,6 +14,14 @@ Owner's request («publish everything now»). runkay-web master `6618ab64` is on
 - **Checked:** `smoke.mjs --public --indexed` 9 of 9; seven pages at 1440 and 390 px without gradients, blur, broken images or broken links.
 - **To go back:** promote `dpl_71MQSHsM9Y8c6gGhEm2LFyfkveWz`, the web before this release.
 
+## Clubs directory with 14 clubs (2026-12-25)
+
+Live. [runkay-web#162](https://github.com/jdanielarenasv/runkay-web/pull/162), [#164](https://github.com/jdanielarenasv/runkay-web/pull/164) and [#169](https://github.com/jdanielarenasv/runkay-web/pull/169).
+
+- **Data, edited in the beta database (table `clubs`):** covers and galleries of Ironside and Óptica Zavala, the cover of Volcanic Runners, and three new rows: `mollendo-running`, `fitrunners-aqp` and `crazy-running`. To hide a club, set its `status` to `hidden`.
+- **Order for new photos:** publish the files with the web first, then point the row to them.
+- **Missing, from the clubs:** real photos of Volcanic Runners (its cover is a landscape, «Foto referencial») and of Crazy Running (its Facebook cover looks AI-made, so it is not used), and Mollendo Running's logo.
+
 ## Readable event addresses (2026-12-25)
 
 `/eventos/andean-raid-2027` instead of an id. [runkay-backend#79](https://github.com/jdanielarenasv/runkay-backend/pull/79) and [runkay-web#159](https://github.com/jdanielarenasv/runkay-web/pull/159). The API is live since 2026-12-24 at 23:17 (Lima), release `0d30b90`, with its backup; the 65 published events have their slug. The web is merged and **not published yet**: it goes out with the next web deployment. To go back: image `runkay-beta-api:before-0d30b90`, after the web.
