@@ -4,7 +4,7 @@ Last update: 2026-12-25, Claude Code (readable event addresses).
 
 ## Readable event addresses (2026-12-25)
 
-`/eventos/andean-raid-2027` instead of an id. [runkay-backend#79](https://github.com/jdanielarenasv/runkay-backend/pull/79) and [runkay-web#159](https://github.com/jdanielarenasv/runkay-web/pull/159). Neither the API nor the web is published yet.
+`/eventos/andean-raid-2027` instead of an id. [runkay-backend#79](https://github.com/jdanielarenasv/runkay-backend/pull/79) and [runkay-web#159](https://github.com/jdanielarenasv/runkay-web/pull/159). Both merged; the owner asked to publish them. The web goes out with the next web deployment, after the API.
 
 - **Order:** the API goes first. Migration `AddEventSlug1795690000000` is additive (`events.slug`, nullable, with a unique index); events already public get their slug when the API starts. With the previous API the web keeps using ids.
 - **API contract:** `slug` on events, optional, and `GET /api/events/address/:key` (`{ id, slug? }`). A slug never changes, not even with the title: browsers and Google keep the 308 for good. Do not edit one by hand.
