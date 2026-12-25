@@ -58,6 +58,8 @@ Owner's request, with the owner's yes to opening runkay.com to Google while it i
 - **Switch:** `RUNKAY_BETA_INDEXING=true` on the web (Vercel, Production, Config), read through `isHiddenFromSearch` in `@runkay/rules`. The build needs both the variable and this version of the rules. To close it again, remove the variable and publish.
 - **Web:** pages for cities, disciplines and credited photographers, `/sitemap.xml`, JSON-LD, and titles and descriptions per page. Titles, metadata and JSON-LD live in `src/presentation/og/` and `src/presentation/seo/`; a new public page adds its path to `sitemap-paths.ts`.
 - **Brands:** the canonical address is `/marcas/{slug}` on `runkay.com`, no longer the subdomain.
+- **Review of every page ([runkay-web#158](https://github.com/jdanielarenasv/runkay-web/pull/158)):** event titles carry the year and the city (`editionName`), and organizers and brands describe their sports, cities and events (`description-text.ts`). An organizer under the same name as its only brand sends search engines to `/marcas/{slug}` (`namesakeBrand`).
+- **Google's record:** the domain already has its `google-site-verification` TXT record in Vercel's DNS; do not delete it.
 - **After publishing:** `node scripts/beta/smoke.mjs <web> <api> --public --indexed`.
 - **Waiting for the owner:** verifying `runkay.com` in Google Search Console with their Google account, then sending the sitemap there.
 
