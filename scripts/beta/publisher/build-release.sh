@@ -31,10 +31,13 @@ cp -r out/json/. .npmrc "$WORK/release/workspace/"
 cp scripts/build-shared-packages.mjs "$WORK/release/workspace/scripts/"
 cp -r runkay-backend/dist "$WORK/release/compiled/backend"
 cp -r packages/rules/dist "$WORK/release/compiled/rules"
-# Logos and covers of brands kept in the private release folder: the API loads them when it starts.
-if [[ -d "$OUT/brand-images" ]]; then
-    cp -r "$OUT/brand-images" "$WORK/release/compiled/backend/brand-images"
-fi
+# Images kept in the private release folder (logos and covers of brands, covers of events): the API
+# loads them when it starts.
+for images in brand-images event-covers; do
+    if [[ -d "$OUT/$images" ]]; then
+        cp -r "$OUT/$images" "$WORK/release/compiled/backend/$images"
+    fi
+done
 cp "$ROOT/scripts/beta/publisher/Dockerfile" "$WORK/release/"
 
 tar -C "$WORK/release" -czf "$OUT/release.tar.gz" .
