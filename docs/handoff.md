@@ -2,6 +2,15 @@
 
 Last update: 2026-12-25, Claude Code (web release with every approved change).
 
+## E-mails about cancelled and changed events (2026-12-25)
+
+The owner approved the design. [runkay-backend#81](https://github.com/jdanielarenasv/runkay-backend/pull/81), API only.
+
+- **How it works:** `updateWhileStatus` and `updateGuarded` queue the notices in `event_notice_emails` within the transaction of the change, and `EventNoticeWorker` sends them. Any new way to cancel or edit an event must go through those two methods.
+- **Migration:** `CreateEventNoticeEmails1795700000000`, one new empty table: earlier changes send nothing.
+- **Follow it:** `SELECT kind, status, count(*) FROM event_notice_emails GROUP BY 1, 2`. `RUNKAY_EVENT_NOTICE_WORKER_INTERVAL_MS=0` stops the sending and keeps the queue.
+- **Limit:** 300 every 24 hours, because the mail account is shared. An event with 1,000 accounts takes about three days; a bigger mail provider lets it go up.
+
 ## Web release with every approved change (2026-12-25)
 
 Owner's request («publish everything now»). runkay-web master `6618ab64` is on runkay.com since 2026-12-24 at 23:39 (Lima), as `dpl_7pZK3GJYLp8i8uwDtkmrWUXaLL4F`. Everything that says «not published yet» or «next web deployment» below and was merged by then is live.
