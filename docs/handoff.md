@@ -1,12 +1,13 @@
 # Handoff between agents
 
-Last update: 2026-12-25, Claude Code (publish an event from the site, waiting for approval).
+Last update: 2026-12-25, Claude Code (publish an event from the site, live).
 
 ## Publish an event from the site (2026-12-25)
 
-Owner's request: an organizer publishes in one step, and the owner approves by email. The owner saw the design and approved publishing it. [runkay-backend#82](https://github.com/jdanielarenasv/runkay-backend/pull/82) and [runkay-web#175](https://github.com/jdanielarenasv/runkay-web/pull/175), merged; the release goes next. How it works: [FEATURES.md](../FEATURES.md#publish-an-event-from-the-site-web-and-backend).
+Owner's request: an organizer publishes in one step, and the owner approves by email. The owner saw the design and approved publishing it. [runkay-backend#82](https://github.com/jdanielarenasv/runkay-backend/pull/82) and [runkay-web#175](https://github.com/jdanielarenasv/runkay-web/pull/175), merged and live on runkay.com since 2026-12-25 at 10:55 (Lima): API release `1eac25a`, web `dpl_ChxRt5WGnsnRYAUf8TJTwiXUkz5v`. How it works: [FEATURES.md](../FEATURES.md#publish-an-event-from-the-site-web-and-backend).
 
-- **Order:** the API goes first (migration `CreateEventProposals1795710000000`, one new empty table), then the web. To go back, the web first.
+- **To go back:** the web first, promoting `dpl_DBqunud3yG21ZNKktqEXCS1L47az`; then, if needed, the API with image `runkay-beta-api:before-1eac25a`. Migration `CreateEventProposals1795710000000` only adds one table.
+- **Checked live:** `smoke.mjs --public --indexed` 9 of 9, and the form at 1440 and 390 px up to the sign-in. Nobody has sent a real event yet: the first one is also the first try of the emails and of Google along this path.
 - **API contract:** new `/api/event-proposals` endpoints; nothing that existed changes.
 - **«Publicar evento»** in the header, the home and the events page opens `/publicar-evento` instead of writing to the team. Clubs, academies and photographers still write.
 - **Pending:** the legal terms still say organizer accounts are created by invitation, which needs the owner's approval to change; the panel's own event form has no cover upload; `.rk-review-bar` is not yet in `tests/a11y/bottom-bars.spec.ts` (Tab was checked by hand at 390 px: nothing stays under it).
